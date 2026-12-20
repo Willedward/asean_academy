@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "N2",
   "primary_outcome": "2.5",
-  "title": "Printers in an office",
+  "title": "Pressure under a brick",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "The time needed for a print job is directly proportional to the number of pages and inversely proportional to the number of printers used. 3 printers print 900 pages in 40 minutes. All the printers work at the same rate."
+      "text": "A solid brick is a cuboid. When it rests on one of its faces on level ground, the pressure on the ground, in g/cm², is inversely proportional to the area of that face, in cm². When the brick rests on each of its three different faces in turn, the pressures are 32 g/cm², 24 g/cm² and 16 g/cm². The smallest face of the brick has an area of 150 cm²."
     }
   ],
   "parts": [
@@ -25,15 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many minutes do 5 printers take to print "
-        },
-        {
-          "type": "inline_math",
-          "latex": "1\\,500"
-        },
-        {
-          "type": "text",
-          "text": " pages?"
+          "text": "Find the area of the largest face of the brick, in cm²."
         }
       ],
       "marks": 2,
@@ -42,15 +34,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "40",
-        "canonical_latex": "40",
+        "canonical_answer": "300",
+        "canonical_latex": "300",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "min",
+          "canonical": "cm²",
           "accepted": [
-            "min"
+            "cm²"
           ],
           "required": false
         }
@@ -61,15 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the printer-minutes needed for one page: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{3\\times40}{900}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The largest face gives the smallest pressure."
             }
           ]
         },
@@ -78,15 +62,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiply by "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1\\,500"
-            },
-            {
-              "type": "text",
-              "text": " pages and share among 5 printers."
+              "text": "Pressure × area is the same for every face."
             }
           ]
         }
@@ -99,15 +75,15 @@
           "content": [
             {
               "type": "text",
-              "text": "One page needs "
+              "text": "Pressure × area is constant: "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{120}{900}=\\frac{2}{15}"
+              "latex": "32\\times150=4\\,800"
             },
             {
               "type": "text",
-              "text": " printer-minutes."
+              "text": "."
             }
           ]
         },
@@ -117,8 +93,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{2}{15}\\times1\\,500\\div5=40"
+              "type": "text",
+              "text": "Largest face: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4\\,800\\div16=300"
+            },
+            {
+              "type": "text",
+              "text": " cm²."
             }
           ]
         }
@@ -130,15 +114,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A job of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "1\\,800"
-        },
-        {
-          "type": "text",
-          "text": " pages starts on 4 printers. After some time 2 of the printers break down, and the other 2 finish the job. The whole job takes 100 minutes. After how many minutes did the printers break down?"
+          "text": "Find the volume of the brick, in cm³."
         }
       ],
       "marks": 4,
@@ -147,15 +123,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "20",
-        "canonical_latex": "20",
+        "canonical_answer": "3000",
+        "canonical_latex": "3000",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "min",
+          "canonical": "cm³",
           "accepted": [
-            "min"
+            "cm³"
           ],
           "required": false
         }
@@ -166,15 +142,31 @@
           "content": [
             {
               "type": "text",
-              "text": "The job needs "
+              "text": "Let the edges be "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{2}{15}\\times1\\,800=240"
+              "latex": "a"
             },
             {
               "type": "text",
-              "text": " printer-minutes."
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": " cm. What do you get if you multiply the areas of the three different faces together?"
             }
           ]
         },
@@ -182,20 +174,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Let the breakdown be after "
-            },
-            {
               "type": "inline_math",
-              "latex": "m"
-            },
-            {
-              "type": "text",
-              "text": " minutes. Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "4m+2(100-m)=240"
+              "latex": "(ab)(bc)(ca)=(abc)^2"
             },
             {
               "type": "text",
@@ -212,7 +192,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The job needs 240 printer-minutes."
+              "text": "The middle face is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4\\,800\\div24=200"
+            },
+            {
+              "type": "text",
+              "text": " cm², so the faces are 150, 200 and 300 cm²."
             }
           ]
         },
@@ -222,8 +210,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4m+2(100-m)=240"
+              "type": "text",
+              "text": "With edges "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(ab)(bc)(ca)=(abc)^2"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -234,7 +254,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "2m=40"
+              "latex": "(abc)^2=150\\times200\\times300=9\\,000\\,000"
             }
           ]
         },
@@ -245,7 +265,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "m=20"
+              "latex": "abc=3\\,000"
             }
           ]
         }
@@ -257,15 +277,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "What is the smallest number of printers that can print the "
-        },
-        {
-          "type": "inline_math",
-          "latex": "1\\,800"
-        },
-        {
-          "type": "text",
-          "text": " pages in less than 25 minutes?"
+          "text": "Find the length of the longest edge of the brick, in cm."
         }
       ],
       "marks": 2,
@@ -274,12 +286,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
+        "canonical_answer": "20",
+        "canonical_latex": "20",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -287,23 +305,7 @@
           "content": [
             {
               "type": "text",
-              "text": "With "
-            },
-            {
-              "type": "inline_math",
-              "latex": "p"
-            },
-            {
-              "type": "text",
-              "text": " printers the job takes "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{240}{p}"
-            },
-            {
-              "type": "text",
-              "text": " minutes."
+              "text": "The longest edge is the one that is not an edge of the smallest face."
             }
           ]
         },
@@ -312,23 +314,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{240}{p}<25"
-            },
-            {
-              "type": "text",
-              "text": ". "
-            },
-            {
-              "type": "inline_math",
-              "latex": "p"
-            },
-            {
-              "type": "text",
-              "text": " is a whole number."
+              "text": "Divide the volume by the area of the smallest face."
             }
           ]
         }
@@ -340,8 +326,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "p>9.6"
+              "type": "text",
+              "text": "The longest edge is at right angles to the smallest face."
             }
           ]
         },
@@ -352,7 +338,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "p=10"
+              "latex": "3\\,000\\div150=20"
             }
           ]
         }
@@ -371,6 +357,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine difficulty 5; needs re-approval before publishing again."
   }
 }

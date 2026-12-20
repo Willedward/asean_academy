@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "N2",
   "primary_outcome": "2.5",
-  "title": "A job that runs late",
+  "title": "Two springs",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,15 @@
   "stem": [
     {
       "type": "text",
-      "text": "A team of workers can finish a job in 20 days. If the team had 5 more workers, the job would take 4 days fewer. All the workers work at the same rate."
+      "text": "The extension of a spring (the amount by which it is longer than its natural length, when nothing hangs on it) is directly proportional to the mass hanging on it. Spring "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A"
+    },
+    {
+      "type": "text",
+      "text": " is 20 cm long when a 3 kg mass hangs on it, and 24 cm long when a 5 kg mass hangs on it."
     }
   ],
   "parts": [
@@ -25,7 +33,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many workers are in the team?"
+          "text": "Find the natural length of spring "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": ", in cm."
         }
       ],
       "marks": 3,
@@ -34,12 +50,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "20",
-        "canonical_latex": "20",
+        "canonical_answer": "14",
+        "canonical_latex": "14",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -47,7 +69,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The amount of work, in worker-days, is the same either way."
+              "text": "The length itself is not proportional to the mass. Look at how the length changes."
             }
           ]
         },
@@ -56,23 +78,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let there be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n"
-            },
-            {
-              "type": "text",
-              "text": " workers. Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "20n=16(n+5)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "2 kg more makes the spring 4 cm longer."
             }
           ]
         }
@@ -84,8 +90,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "20n=16(n+5)"
+              "type": "text",
+              "text": "An extra 2 kg adds 4 cm, so the extension is 2 cm per kg."
             }
           ]
         },
@@ -95,8 +101,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4n=80"
+              "type": "text",
+              "text": "With 3 kg the extension is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3\\times2=6"
+            },
+            {
+              "type": "text",
+              "text": " cm."
             }
           ]
         },
@@ -106,8 +120,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n=20"
+              "type": "text",
+              "text": "Natural length "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=20-6=14"
+            },
+            {
+              "type": "text",
+              "text": " cm."
             }
           ]
         }
@@ -119,7 +141,47 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The team works for 6 days. Then some workers leave, and the job is finished 6 days later than planned. How many workers leave?"
+          "text": "Spring "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " has natural length 10 cm. When equal masses hang on spring "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " and spring "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": ", the two springs are the same length. When each mass is increased by 2 kg, spring "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " becomes 2 cm longer than spring "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": ". Find the length of each spring when they are the same length, in cm."
         }
       ],
       "marks": 3,
@@ -128,12 +190,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "6",
-        "canonical_latex": "6",
+        "canonical_answer": "22",
+        "canonical_latex": "22",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -141,15 +209,23 @@
           "content": [
             {
               "type": "text",
-              "text": "The job is "
+              "text": "Adding 2 kg lengthens spring "
             },
             {
               "type": "inline_math",
-              "latex": "20\\times20=400"
+              "latex": "A"
             },
             {
               "type": "text",
-              "text": " worker-days. Find what is left after 6 days."
+              "text": " by 4 cm. How much does it lengthen spring "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": "?"
             }
           ]
         },
@@ -158,7 +234,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The job now takes 26 days, so the rest is done in 20 days."
+              "text": "Find how many cm spring "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " stretches for each kg, then find the mass that makes the lengths equal."
             }
           ]
         }
@@ -171,15 +255,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Left after 6 days: "
+              "text": "Adding 2 kg lengthens "
             },
             {
               "type": "inline_math",
-              "latex": "400-120=280"
+              "latex": "A"
             },
             {
               "type": "text",
-              "text": " worker-days."
+              "text": " by 4 cm and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4+2=6"
+            },
+            {
+              "type": "text",
+              "text": " cm, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " stretches 3 cm per kg."
             }
           ]
         },
@@ -189,12 +297,32 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "With "
+            },
+            {
               "type": "inline_math",
-              "latex": "280\\div20=14"
+              "latex": "m"
             },
             {
               "type": "text",
-              "text": " workers finish it."
+              "text": " kg on each: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "14+2m=10+3m"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m=4"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -204,8 +332,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "20-14=6"
+              "type": "text",
+              "text": "Length "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=14+2\\times4=22"
+            },
+            {
+              "type": "text",
+              "text": " cm."
             }
           ]
         }
@@ -224,6 +360,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine difficulty 4; needs re-approval before publishing again."
   }
 }

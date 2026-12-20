@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "N2",
   "primary_outcome": "2.5",
-  "title": "A faster train",
+  "title": "A pendulum clock",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A train makes a 240 km journey at a steady speed. If its speed were 20 km/h faster, the journey would take 1 hour less."
+      "text": "The time taken for one swing of a pendulum is directly proportional to the square root of its length. A clock is driven by a pendulum: its hands move on by the same amount at every swing. The clock keeps the correct time when its pendulum is 100 cm long."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the usual speed of the train, in km/h."
+          "text": "The length of the pendulum is changed, and now the clock loses 4 hours every day: when 24 hours have really passed, the clock shows that only 20 hours have passed. Find the new length of the pendulum, in cm."
         }
       ],
       "marks": 4,
@@ -34,15 +34,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "60",
-        "canonical_latex": "60",
+        "canonical_answer": "144",
+        "canonical_latex": "144",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "km/h",
+          "canonical": "cm",
           "accepted": [
-            "km/h"
+            "cm"
           ],
           "required": false
         }
@@ -53,15 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "For a fixed distance, time is inversely proportional to speed: time "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=\\frac{240}{v}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The time the clock shows is proportional to the number of swings. Fewer swings in a day means each swing takes longer."
             }
           ]
         },
@@ -70,23 +62,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Each swing now takes "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{240}{v}-\\frac{240}{v+20}=1"
+              "latex": "\\frac{24}{20}"
             },
             {
               "type": "text",
-              "text": ". Multiply through by "
-            },
-            {
-              "type": "inline_math",
-              "latex": "v(v+20)"
-            },
-            {
-              "type": "text",
-              "text": " and factorise."
+              "text": " of its usual time. How does the length change?"
             }
           ]
         }
@@ -98,8 +82,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{240}{v}-\\frac{240}{v+20}=1"
+              "type": "text",
+              "text": "In 24 hours the pendulum makes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{20}{24}=\\frac{5}{6}"
+            },
+            {
+              "type": "text",
+              "text": " of its usual number of swings."
             }
           ]
         },
@@ -109,8 +101,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4\\,800=v(v+20),\\quad v^2+20v-4\\,800=0"
+              "type": "text",
+              "text": "So each swing takes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{6}{5}"
+            },
+            {
+              "type": "text",
+              "text": " of the usual time."
             }
           ]
         },
@@ -120,8 +120,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(v+80)(v-60)=0"
+              "type": "text",
+              "text": "Swing time is proportional to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\sqrt{\\text{length}}"
+            },
+            {
+              "type": "text",
+              "text": ", so the length is multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\left(\\frac{6}{5}\\right)^2=\\frac{36}{25}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -131,20 +147,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "v>0"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "v=60"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "type": "display_math",
+              "latex": "100\\times\\frac{36}{25}=144"
             }
           ]
         }
@@ -156,31 +160,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "On the return journey, the train travels the first "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": " km at its usual speed and the rest 20 km/h faster. The return journey takes "
-        },
-        {
-          "type": "inline_math",
-          "latex": "3\\frac{1}{2}"
-        },
-        {
-          "type": "text",
-          "text": " hours. Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "Instead, the 100 cm pendulum is shortened by 36%. How many minutes does the clock gain every hour?"
         }
       ],
       "marks": 3,
@@ -189,12 +169,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "120",
-        "canonical_latex": "120",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "min",
+          "accepted": [
+            "min"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -202,7 +188,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The speeds are 60 km/h and 80 km/h. Write the time for each stage."
+              "text": "Find the new length, then the factor by which the time of one swing changes."
             }
           ]
         },
@@ -210,16 +196,12 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Solve "
-            },
-            {
               "type": "inline_math",
-              "latex": "\\frac{x}{60}+\\frac{240-x}{80}=3.5"
+              "latex": "\\sqrt{0.64}=0.8"
             },
             {
               "type": "text",
-              "text": ". Multiply through by 240."
+              "text": ", so each swing takes 0.8 of the usual time."
             }
           ]
         }
@@ -231,8 +213,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{x}{60}+\\frac{240-x}{80}=3.5"
+              "type": "text",
+              "text": "The new length is 64 cm, so each swing takes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\sqrt{\\frac{64}{100}}=0.8"
+            },
+            {
+              "type": "text",
+              "text": " of the usual time."
             }
           ]
         },
@@ -242,8 +232,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4x+3(240-x)=840"
+              "type": "text",
+              "text": "In 60 minutes it makes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{0.8}=1.25"
+            },
+            {
+              "type": "text",
+              "text": " times the usual number of swings, so the clock shows "
+            },
+            {
+              "type": "inline_math",
+              "latex": "60\\times1.25=75"
+            },
+            {
+              "type": "text",
+              "text": " minutes."
             }
           ]
         },
@@ -253,8 +259,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=120"
+              "type": "text",
+              "text": "It gains "
+            },
+            {
+              "type": "inline_math",
+              "latex": "75-60=15"
+            },
+            {
+              "type": "text",
+              "text": " minutes."
             }
           ]
         }
@@ -273,6 +287,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine difficulty 5; needs re-approval before publishing again."
   }
 }

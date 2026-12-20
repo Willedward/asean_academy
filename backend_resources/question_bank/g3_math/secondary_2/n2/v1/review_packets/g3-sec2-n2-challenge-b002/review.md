@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n2-l4-519 — One path on two maps
+## n2-l4-519 — Printing a map on sheets
 
 [Open this question in the HTML preview](index.html#n2-l4-519)
 
@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l5-508 — A field on a map
+## n2-l5-508 — Whole numbers on a map
 
 [Open this question in the HTML preview](index.html#n2-l5-508)
 
@@ -29,7 +29,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l4-520 — Taps filling a tank
+## n2-l4-520 — A shadow on a wall
 
 [Open this question in the HTML preview](index.html#n2-l4-520)
 

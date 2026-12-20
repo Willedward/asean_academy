@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "N2",
   "primary_outcome": "2.5",
-  "title": "A twenty per cent drop",
+  "title": "Whole-number points on a curve",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -23,27 +23,27 @@
     },
     {
       "type": "inline_math",
-      "latex": "x"
+      "latex": "x^2"
     },
     {
       "type": "text",
-      "text": ". When "
+      "text": ", and "
     },
     {
       "type": "inline_math",
-      "latex": "x"
+      "latex": "y=4"
     },
     {
       "type": "text",
-      "text": " is increased by 3, "
+      "text": " when "
     },
     {
       "type": "inline_math",
-      "latex": "y"
+      "latex": "x=6"
     },
     {
       "type": "text",
-      "text": " decreases by 20%."
+      "text": "."
     }
   ],
   "parts": [
@@ -53,7 +53,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the original value of "
+          "text": "How many points "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x,y)"
+        },
+        {
+          "type": "text",
+          "text": " on the graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " against "
         },
         {
           "type": "inline_math",
@@ -61,7 +77,23 @@
         },
         {
           "type": "text",
-          "text": "."
+          "text": " have both "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " positive whole numbers?"
         }
       ],
       "marks": 3,
@@ -70,8 +102,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "12",
-        "canonical_latex": "12",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -83,7 +115,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The new value of "
+              "text": "Write "
             },
             {
               "type": "inline_math",
@@ -91,23 +123,31 @@
             },
             {
               "type": "text",
-              "text": " is "
+              "text": " in terms of "
             },
             {
               "type": "inline_math",
-              "latex": "0.8y"
+              "latex": "x"
             },
             {
               "type": "text",
-              "text": ", and "
+              "text": ". For "
             },
             {
               "type": "inline_math",
-              "latex": "xy"
+              "latex": "y"
             },
             {
               "type": "text",
-              "text": " stays the same."
+              "text": " to be a whole number, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2"
+            },
+            {
+              "type": "text",
+              "text": " must divide exactly into a certain number."
             }
           ]
         },
@@ -115,24 +155,12 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Solve "
-            },
-            {
               "type": "inline_math",
-              "latex": "(x+3)(0.8y)=xy"
+              "latex": "144=2^4\\times3^2"
             },
             {
               "type": "text",
-              "text": ". Divide both sides by "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y"
-            },
-            {
-              "type": "text",
-              "text": " first."
+              "text": ". Which square numbers divide exactly into 144?"
             }
           ]
         }
@@ -144,8 +172,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(x+3)(0.8y)=xy"
+              "type": "inline_math",
+              "latex": "x^2y=6^2\\times4=144"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=\\frac{144}{x^2}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -155,8 +195,36 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.8x+2.4=x"
+              "type": "inline_math",
+              "latex": "144=2^4\\times3^2"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2"
+            },
+            {
+              "type": "text",
+              "text": " divides 144 exactly when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " divides "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2^2\\times3=12"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -166,8 +234,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=12"
+              "type": "inline_math",
+              "latex": "x=1,2,3,4,6,12"
+            },
+            {
+              "type": "text",
+              "text": ", so there are 6 points."
             }
           ]
         }
@@ -179,35 +251,11 @@
       "prompt": [
         {
           "type": "text",
-          "text": "When "
+          "text": "Of these points, find the smallest possible value of "
         },
         {
           "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": " has this original value, "
-        },
-        {
-          "type": "inline_math",
-          "latex": "y=15"
-        },
-        {
-          "type": "text",
-          "text": ". Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": " when "
-        },
-        {
-          "type": "inline_math",
-          "latex": "y=9"
+          "latex": "x+y"
         },
         {
           "type": "text",
@@ -220,8 +268,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "20",
-        "canonical_latex": "20",
+        "canonical_answer": "10",
+        "canonical_latex": "10",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -233,15 +281,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the constant "
-            },
-            {
-              "type": "inline_math",
-              "latex": "k=xy"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "List the points you found in part (a)."
             }
           ]
         },
@@ -250,15 +290,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Then "
+              "text": "Work out "
             },
             {
               "type": "inline_math",
-              "latex": "x=\\frac{k}{y}"
+              "latex": "x+y"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " for each of them."
             }
           ]
         }
@@ -270,8 +310,56 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "k=12\\times15=180"
+              "type": "text",
+              "text": "The points are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(1,144)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(2,36)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3,16)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(4,9)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(6,4)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(12,1)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -281,8 +369,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=\\frac{180}{9}=20"
+              "type": "text",
+              "text": "The sums are 145, 38, 19, 13, 10 and 13, so the smallest is 10."
             }
           ]
         }
@@ -301,6 +389,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine difficulty 4; needs re-approval before publishing again."
   }
 }

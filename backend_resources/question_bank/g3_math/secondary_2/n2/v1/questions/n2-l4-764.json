@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "N2",
   "primary_outcome": "2.5",
-  "title": "Building a road",
+  "title": "Two loudspeakers",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,55 @@
   "stem": [
     {
       "type": "text",
-      "text": "The number of days needed to build a road is directly proportional to its length and inversely proportional to the number of workers. 12 workers build 3 km of road in 20 days. All the workers work at the same rate."
+      "text": "Two loudspeakers "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": " are 12 m apart. At a distance of "
+    },
+    {
+      "type": "inline_math",
+      "latex": "d"
+    },
+    {
+      "type": "text",
+      "text": " m from a speaker, the loudness of that speaker is inversely proportional to "
+    },
+    {
+      "type": "inline_math",
+      "latex": "d^2"
+    },
+    {
+      "type": "text",
+      "text": ". At equal distances, speaker "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A"
+    },
+    {
+      "type": "text",
+      "text": " sounds 9 times as loud as speaker "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": "."
     }
   ],
   "parts": [
@@ -25,7 +73,47 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many workers are needed to build 5 km of road in 25 days?"
+          "text": "Point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": " lies on the straight line between "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": ", and at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": " the two speakers sound equally loud. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AP"
+        },
+        {
+          "type": "text",
+          "text": ", in m."
         }
       ],
       "marks": 3,
@@ -34,12 +122,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "16",
-        "canonical_latex": "16",
+        "canonical_answer": "9",
+        "canonical_latex": "9",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "m",
+          "accepted": [
+            "m"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -47,7 +141,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the number of worker-days needed for 1 km."
+              "text": "Loudness is inversely proportional to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d^2"
+            },
+            {
+              "type": "text",
+              "text": ". How many times farther from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " than from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " must "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " be?"
             }
           ]
         },
@@ -55,8 +181,12 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "\\frac{9}{AP^2}=\\frac{1}{BP^2}"
+            },
+            {
               "type": "text",
-              "text": "5 km needs 5 times as many worker-days. Share them over 25 days."
+              "text": ". Take the square root of both sides."
             }
           ]
         }
@@ -68,16 +198,20 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "\\frac{9}{AP^2}=\\frac{1}{BP^2}"
+            },
+            {
               "type": "text",
-              "text": "1 km needs "
+              "text": ", so "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{12\\times20}{3}=80"
+              "latex": "AP^2=9\\,BP^2"
             },
             {
               "type": "text",
-              "text": " worker-days."
+              "text": "."
             }
           ]
         },
@@ -88,7 +222,23 @@
           "content": [
             {
               "type": "text",
-              "text": "5 km needs 400 worker-days."
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AP=3\\,BP"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AP+BP=12"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -98,8 +248,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "400\\div25=16"
+              "type": "inline_math",
+              "latex": "BP=3"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AP=9"
+            },
+            {
+              "type": "text",
+              "text": " m."
             }
           ]
         }
@@ -111,7 +273,39 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The workers in part (a) start the 5 km road. After 10 days, more workers join so that the road is finished 5 days earlier than planned. How many workers join?"
+          "text": "There is exactly one other point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": " on the line through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " where the two speakers sound equally loud. Find the distance "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BQ"
+        },
+        {
+          "type": "text",
+          "text": ", in m."
         }
       ],
       "marks": 3,
@@ -120,20 +314,46 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "8",
-        "canonical_latex": "8",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "m",
+          "accepted": [
+            "m"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
           "stage": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
               "type": "text",
-              "text": "Find the worker-days left after the first 10 days."
+              "text": " must still be 3 times as far from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " as from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": ". Where else on the line can that happen?"
             }
           ]
         },
@@ -141,8 +361,28 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
               "type": "text",
-              "text": "The road is now finished in 20 days, so 10 days remain."
+              "text": " cannot be between "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": ", so it is beyond one of them. Which one?"
             }
           ]
         }
@@ -155,15 +395,47 @@
           "content": [
             {
               "type": "text",
-              "text": "Left: "
+              "text": "Again "
             },
             {
               "type": "inline_math",
-              "latex": "400-16\\times10=240"
+              "latex": "AQ=3\\,BQ"
             },
             {
               "type": "text",
-              "text": " worker-days."
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": " is nearer "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": ": it lies beyond "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": ", on the side away from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -173,12 +445,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "240\\div10=24"
-            },
-            {
-              "type": "text",
-              "text": " workers are needed."
+              "type": "display_math",
+              "latex": "BQ+12=3\\,BQ"
             }
           ]
         },
@@ -189,7 +457,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "24-16=8"
+              "latex": "BQ=6"
             }
           ]
         }
@@ -208,6 +476,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine difficulty 4; needs re-approval before publishing again."
   }
 }

@@ -7,23 +7,71 @@
   "school_level": "secondary_2",
   "topic_code": "N2",
   "primary_outcome": "2.5",
-  "title": "A contractor's plan",
-  "difficulty": 5,
+  "title": "Pouring between two tanks",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A contractor planned for a team of "
+      "text": "Tanks "
     },
     {
       "type": "inline_math",
-      "latex": "n"
+      "latex": "A"
     },
     {
       "type": "text",
-      "text": " workers to finish a job in 30 days. After 10 days, 6 more workers joined, and the job was finished 4 days earlier than planned. All the workers work at the same rate."
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": " are upright and have flat, level bases of different areas. For a fixed volume of water, the depth of the water in a tank is inversely proportional to the area of the tank's base. Tank "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A"
+    },
+    {
+      "type": "text",
+      "text": " holds water 24 cm deep and tank "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": " holds water 17 cm deep. When all the water from "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A"
+    },
+    {
+      "type": "text",
+      "text": " is poured into "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": ", the water in "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": " is 49 cm deep. Neither tank ever overflows."
     }
   ],
   "parts": [
@@ -33,29 +81,42 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "Find the ratio of the base area of "
         },
         {
           "type": "inline_math",
-          "latex": "n"
+          "latex": "A"
         },
         {
           "type": "text",
-          "text": "."
+          "text": " to the base area of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": ". Give your answer in its simplest form."
         }
       ],
       "marks": 3,
       "primary_outcome": "2.5",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "24",
-        "canonical_latex": "24",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_ratio",
+        "canonical_expression": "4:3",
+        "canonical_latex": "4:3",
+        "variables": [],
+        "domain_constraints": [
+          "positive ratio terms"
+        ],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "terms": 2,
+          "require_simplest_integer_terms": true
+        }
       },
       "hints": [
         {
@@ -63,23 +124,31 @@
           "content": [
             {
               "type": "text",
-              "text": "The job is "
+              "text": "The water from "
             },
             {
               "type": "inline_math",
-              "latex": "30n"
+              "latex": "A"
             },
             {
               "type": "text",
-              "text": " worker-days, and "
+              "text": " raises the water in "
             },
             {
               "type": "inline_math",
-              "latex": "10n"
+              "latex": "B"
             },
             {
               "type": "text",
-              "text": " worker-days are done in the first 10 days."
+              "text": " by a certain depth. Compare that depth with its depth in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -88,27 +157,19 @@
           "content": [
             {
               "type": "text",
-              "text": "The rest takes "
+              "text": "The same volume of water is 24 cm deep in "
             },
             {
               "type": "inline_math",
-              "latex": "30-4-10=16"
+              "latex": "A"
             },
             {
               "type": "text",
-              "text": " days with "
+              "text": " and 32 cm deep in "
             },
             {
               "type": "inline_math",
-              "latex": "n+6"
-            },
-            {
-              "type": "text",
-              "text": " workers. Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "20n=16(n+6)"
+              "latex": "B"
             },
             {
               "type": "text",
@@ -124,8 +185,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "20n=16(n+6)"
+              "type": "text",
+              "text": "The water from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " adds "
+            },
+            {
+              "type": "inline_math",
+              "latex": "49-17=32"
+            },
+            {
+              "type": "text",
+              "text": " cm to the depth in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -135,8 +220,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4n=96"
+              "type": "text",
+              "text": "The same volume is 24 cm deep in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " and 32 cm deep in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": ", and depth is inversely proportional to base area."
             }
           ]
         },
@@ -146,8 +247,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n=24"
+              "type": "text",
+              "text": "Base area of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " : base area of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "inline_math",
+              "latex": "=32:24=4:3"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -159,7 +280,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Suppose instead that 4 workers had left after the first 10 days. How many days later than planned would the job have finished?"
+          "text": "Start again with the original depths. Water is poured from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " into "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " until the two depths are equal. Find this depth, in cm."
         }
       ],
       "marks": 2,
@@ -168,15 +305,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "4",
-        "canonical_latex": "4",
+        "canonical_answer": "21",
+        "canonical_latex": "21",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "days",
+          "canonical": "cm",
           "accepted": [
-            "days"
+            "cm"
           ],
           "required": false
         }
@@ -187,15 +324,15 @@
           "content": [
             {
               "type": "text",
-              "text": "After 10 days, "
+              "text": "All the water would fill "
             },
             {
               "type": "inline_math",
-              "latex": "20\\times24=480"
+              "latex": "B"
             },
             {
               "type": "text",
-              "text": " worker-days are left."
+              "text": " to 49 cm. Now it is spread over both bases together."
             }
           ]
         },
@@ -204,15 +341,23 @@
           "content": [
             {
               "type": "text",
-              "text": "20 workers would take "
+              "text": "The two bases together are "
             },
             {
               "type": "inline_math",
-              "latex": "480\\div20"
+              "latex": "\\frac{7}{3}"
             },
             {
               "type": "text",
-              "text": " more days."
+              "text": " of the base of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -224,12 +369,32 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "All the water fills "
+            },
+            {
               "type": "inline_math",
-              "latex": "480\\div20=24"
+              "latex": "B"
             },
             {
               "type": "text",
-              "text": " more days, 34 days in all."
+              "text": " to 49 cm, and the two bases together are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{4+3}{3}=\\frac{7}{3}"
+            },
+            {
+              "type": "text",
+              "text": " of the base of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -239,8 +404,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "34-30=4"
+              "type": "text",
+              "text": "Depth "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=49\\times\\frac{3}{7}=21"
+            },
+            {
+              "type": "text",
+              "text": " cm."
             }
           ]
         }
@@ -252,7 +425,47 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many workers should have joined after the first 10 days for the job to finish in exactly 25 days?"
+          "text": "Start again with the original depths. Water is poured from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " into "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " until the water in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " is 14 cm deeper than the water in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": ". Find the depth of the water in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": ", in cm."
         }
       ],
       "marks": 2,
@@ -261,12 +474,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "8",
-        "canonical_latex": "8",
+        "canonical_answer": "27",
+        "canonical_latex": "27",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -274,7 +493,7 @@
           "content": [
             {
               "type": "text",
-              "text": "480 worker-days are left after 10 days, and 15 days remain."
+              "text": "Take the base areas as 4 units and 3 units, and find the total volume of water in these units."
             }
           ]
         },
@@ -283,7 +502,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the workers needed, then subtract the 24 already there."
+              "text": "If the water in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " ends "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " cm deep, the total is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4(x+14)+3x"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -295,12 +538,32 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "Volume "
+            },
+            {
               "type": "inline_math",
-              "latex": "480\\div15=32"
+              "latex": "=4\\times24+3\\times17=147"
             },
             {
               "type": "text",
-              "text": " workers are needed."
+              "text": " units, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4(x+14)+3x=147"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=13"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -310,8 +573,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "32-24=8"
+              "type": "text",
+              "text": "Depth in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "inline_math",
+              "latex": "=13+14=27"
+            },
+            {
+              "type": "text",
+              "text": " cm."
             }
           ]
         }
@@ -330,6 +605,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine difficulty 4; needs re-approval before publishing again."
   }
 }
