@@ -251,11 +251,13 @@ def g4_bank_copy(tmp_path, repository_root):
 
 def _restore_legacy_assets(bank):
     """Put regenerated questions back on their original SVGs, so these tests have work to do."""
+    restored = set()
     for path in (bank / "questions").glob("*.json"):
         question = json.loads(path.read_text())
         for asset in question["assets"]:
             if asset["generation_spec"]["renderer"] != "nextscholar-right-triangle-svg-v2":
                 continue
+            restored.add(question["stable_key"])
             asset["path"] = f"assets/{asset['asset_key']}.svg"
             svg = (bank / asset["path"]).read_bytes()
             asset["sha256"] = hashlib.sha256(svg).hexdigest()
@@ -270,7 +272,9 @@ def _restore_legacy_assets(bank):
             question["revision"] = 1
         path.write_text(json.dumps(question, indent=2, ensure_ascii=False) + "\n")
     for path in (bank / "assets").glob("*-r2.svg"):
-        path.unlink()
+        # Only the right-triangle redraws; other questions also reach revision 2.
+        if path.name.replace("-diagram-r2.svg", "") in restored:
+            path.unlink()
 
 
 def _digest(directory):
