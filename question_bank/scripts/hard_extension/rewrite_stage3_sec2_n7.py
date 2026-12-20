@@ -16,10 +16,36 @@ from fractions import Fraction as F
 
 from lib import frac, num, part
 import stage3_assets
+import stage3_sec2_common
 from stage3_sec2_common import one, run
 
 REWRITES = []  # (key, difficulty, title, stem, parts, check)
 TOPICS_OVERRIDE = {}
+DIFFICULTY = {  # audited labels (independent audit, 21 Dec 2026)
+    "n7-l4-501": 4,
+    "n7-l4-519": 4,
+    "n7-l4-520": 3,
+    "n7-l4-521": 4,
+    "n7-l4-757": 3,
+    "n7-l4-758": 4,
+    "n7-l4-759": 3,
+    "n7-l4-760": 3,
+    "n7-l4-761": 4,
+    "n7-l4-762": 3,
+    "n7-l4-763": 4,
+    "n7-l4-764": 3,
+    "n7-l4-770": 3,
+    "n7-l5-503": 3,
+    "n7-l5-504": 4,
+    "n7-l5-505": 4,
+    "n7-l5-508": 4,
+    "n7-l5-765": 3,
+    "n7-l5-766": 4,
+    "n7-l5-767": 3,
+    "n7-l5-768": 3,
+    "n7-l5-771": 4,
+    "n7-l5-772": 4,
+}
 ASSETS = {"n7-l5-505": True}
 
 
@@ -582,5 +608,7 @@ REWRITES.append(("n7-l5-772", 5, "Perimeter and area of a right-angled triangle"
 
 
 if __name__ == "__main__":
+    stage3_sec2_common.NOTE = stage3_sec2_common.AUDITED_NOTE  # labels follow the audit
+    REWRITES[:] = [(k, DIFFICULTY[k], *rest) for k, _, *rest in REWRITES]
     stage3_assets.install(ASSETS)
     sys.exit(run("n7", REWRITES, TOPICS_OVERRIDE, sys.argv))

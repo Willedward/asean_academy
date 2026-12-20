@@ -20,10 +20,33 @@ from itertools import combinations_with_replacement as cwr, product
 from h import lst
 from lib import BANK, frac, num, part, ratio
 import stage3_assets
+import stage3_sec2_common
 from stage3_sec2_common import one, path_of, run
 
 REWRITES = []  # (key, difficulty, title, stem, parts, check)
 TOPICS_OVERRIDE = {}
+DIFFICULTY = {  # audited labels (independent audit, 21 Dec 2026)
+    "s1-l4-519": 3,
+    "s1-l4-520": 3,
+    "s1-l4-521": 3,
+    "s1-l4-759": 3,
+    "s1-l4-760": 3,
+    "s1-l4-761": 3,
+    "s1-l4-762": 4,
+    "s1-l4-766": 4,
+    "s1-l4-767": 4,
+    "s1-l4-772": 4,
+    "s1-l5-508": 5,
+    "s1-l5-752": 4,
+    "s1-l5-754": 4,
+    "s1-l5-757": 3,
+    "s1-l5-763": 4,
+    "s1-l5-764": 4,
+    "s1-l5-768": 4,
+    "s1-l5-769": 3,
+    "s1-l5-770": 4,
+    "s1-l5-771": 3,
+}
 ASSETS = {"s1-l4-759": True, "s1-l4-767": True, "s1-l5-754": True, "s1-l5-768": True}
 
 
@@ -524,7 +547,7 @@ REWRITES.append(("s1-l5-769", 4, "Two pie charts",
            ("M", 1, r"$$\frac{120a+80b}{360}=\frac{96(a+b)}{360}$$"),
            ("M", 1, r"$$24a=16b$$"),
            ("A", 1, r"$$a:b=2:3$$")], "3:2"),
-     part("b", r"School \(B\) has 300 more students than school \(A\). How many more students walk to school in school \(B\) than in school \(A\)?", 2, "1.7",
+     part("b", r"School \(B\) has 300 more students than school \(A\). Find the difference between the numbers of students who walk to school in School \(A\) and School \(B\).", 2, "1.7",
           num(str(walk769)),
           [r"Use the ratio from part (a) to find the number of students in each school.", r"\(a=600\) and \(b=900\)."],
           [("M", 1, r"\(a=600\), \(b=900\)."),
@@ -602,5 +625,7 @@ REWRITES.append(("s1-l5-771", 4, "A square among the data",
 
 
 if __name__ == "__main__":
+    stage3_sec2_common.NOTE = stage3_sec2_common.AUDITED_NOTE  # labels follow the audit
+    REWRITES[:] = [(k, DIFFICULTY[k], *rest) for k, _, *rest in REWRITES]
     stage3_assets.install(ASSETS)
     sys.exit(run("s1", REWRITES, TOPICS_OVERRIDE, sys.argv))
