@@ -641,7 +641,10 @@ def _serialize_item(item: CatalogueReviewItem, reviews: dict, lifecycle: dict) -
                 for row in (subject_review, editorial, *question_reviews)
                 if row is not None
             )
-            if latest_request["created_at"] < latest_review_at:
+            # A later review of a draft needs a fresh request. Content that is already
+            # published keeps its request: re-approving it at the same fingerprint must not
+            # strand it, because the bulk tool only requests drafts.
+            if latest_request["created_at"] < latest_review_at and item.source_status != "published":
                 active_request = None
     blockers = []
     if subject_review is None or subject_review["decision"] != "approved":
