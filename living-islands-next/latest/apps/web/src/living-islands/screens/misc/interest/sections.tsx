@@ -106,7 +106,7 @@ export function Hero({ t, lang, full, onJoin, onCheck }: { t: T; lang: Lang; ful
             {full ? t("Early version: the first group is full", "Versi awal: grup pertama sudah penuh") : <>{t("Early version, opening ", "Versi awal, dibuka ")}<V v={PH.month[lang]} /></>}
           </Label>
           <h1 id="inHeroH" className={`${CT.hero} max-w-[14ch]`}>{accent(t("Get your child *ready* for the ASEAN Scholarship", "Bantu anak Anda *siap* untuk Beasiswa ASEAN"))}</h1>
-          <p className={`${CT.lead} max-w-[44ch] ${MUTED}`}>{t("Maths, English, GAT and interview practice made by former ASEAN scholars, as a game your child wants to open.", "Latihan matematika, bahasa Inggris, GAT, dan wawancara buatan alumni penerima Beasiswa ASEAN, dikemas seperti game, jadi anak Anda senang membukanya.")}</p>
+          <p className={`${CT.lead} max-w-[44ch] ${MUTED}`}>{t("Maths, English, GAT and interview practice made by ASEAN scholars at NUS, as a game your child wants to open.", "Latihan matematika, bahasa Inggris, GAT, dan wawancara buatan penerima beasiswa ASEAN di NUS, dikemas seperti game, jadi anak Anda senang membukanya.")}</p>
           <div className="flex flex-col items-center gap-2 pt-1">
             <JoinButton onClick={onJoin}>{t("Join the list", "Daftar sekarang")}</JoinButton>
             <button type="button" className={QUIET} onClick={onCheck}>{t("or try the free 15-minute maths check", "atau coba cek matematika gratis 15 menit")}</button>
@@ -513,7 +513,7 @@ export function Faq({ t, onPrivacy, onWhatsApp }: { t: T; onPrivacy: () => void;
     [t("Is it in Bahasa Indonesia?", "Apakah dalam Bahasa Indonesia?"), t("Messages and parent pages are in Bahasa Indonesia and English. Lessons are in English, like the test.", "Pesan dan halaman orang tua dalam Bahasa Indonesia dan Inggris. Pelajaran dalam bahasa Inggris, seperti tesnya.")],
     [t("What is the GAT?", "Apa itu GAT?"), t("The General Ability Test. Recent candidates describe 100 questions in 60 minutes, mostly picture grids where you work out the missing piece. It isn't taught at school, so practice helps. MOE doesn't publish the format. Our GAT questions are our own, written to match the style.", "General Ability Test. Menurut peserta baru-baru ini, ada 100 soal dalam 60 menit, sebagian besar berupa kotak pola gambar yang bagian hilangnya harus kamu temukan. Tidak diajarkan di sekolah, jadi latihan sangat membantu. MOE tidak menerbitkan formatnya. Soal GAT kami buatan sendiri, mengikuti gayanya.")],
     [t("Can you promise my child gets the scholarship?", "Apakah anak saya pasti lolos?"), t("No one honestly can. We help your child practise well and show you where they stand.", "Tidak ada yang bisa menjanjikannya dengan jujur. Kami membantu anak Anda berlatih dengan baik dan menunjukkan posisinya.")],
-    [t("Are you part of MOE Singapore?", "Apakah NextScholar bagian dari MOE Singapura?"), t("No. We're former scholars running our own practice platform, not part of or endorsed by MOE or the ASEAN Scholarship.", "Bukan. Kami alumni penerima beasiswa yang menjalankan platform latihan sendiri. NextScholar tidak berafiliasi dengan dan tidak didukung oleh Kementerian Pendidikan Singapura atau Beasiswa ASEAN.")],
+    [t("Are you part of MOE Singapore?", "Apakah NextScholar bagian dari MOE Singapura?"), t("No. We're two ASEAN scholars at NUS running our own practice platform, not part of or endorsed by MOE or the ASEAN Scholarship.", "Bukan. Kami dua penerima beasiswa ASEAN di NUS yang menjalankan platform latihan sendiri. NextScholar tidak berafiliasi dengan dan tidak didukung oleh Kementerian Pendidikan Singapura atau Beasiswa ASEAN.")],
   ];
   return (
     <Band tone="cream" aria-labelledby="inFaqH" inner="grid gap-10 in-[.in-desk]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] in-[.in-desk]:items-start in-[.in-desk]:gap-20">
@@ -594,7 +594,7 @@ export function Footer({ t, logo, onPrivacy, onSignIn, onCheck, onCanApply }: { 
         <div className="grid gap-8 in-[.in-desk]:grid-cols-[minmax(0,6fr)_minmax(0,3fr)_minmax(0,3fr)]">
           <div className="flex flex-col gap-3">
             {logo}
-            <p className={`${CT.small} m-0 max-w-[40ch] ${MUTED}`}>{t("Practice for the ASEAN Scholarship, made by former ASEAN scholars, for families in Indonesia.", "Latihan Beasiswa ASEAN, dibuat oleh alumni penerima Beasiswa ASEAN, untuk keluarga di Indonesia.")}</p>
+            <p className={`${CT.small} m-0 max-w-[40ch] ${MUTED}`}>{t("Practice for the ASEAN Scholarship, made by ASEAN scholars at NUS, for families in Indonesia.", "Latihan Beasiswa ASEAN, dibuat oleh penerima beasiswa ASEAN di NUS, untuk keluarga di Indonesia.")}</p>
           </div>
           <nav aria-label={t("Footer", "Kaki halaman")} className="flex flex-col">
             <b className="pb-1 text-[13px] font-bold tracking-[.04em] text-[#4e6667]">NextScholar</b>

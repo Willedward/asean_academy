@@ -125,23 +125,25 @@ export const LANDING_CSS = `
 .nx .days .s { font-size:14px;color:var(--mute) }
 .nx .days .t { font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;background:var(--sea);border-radius:999px;padding:4px 10px }
 .nx .days li.you .t { background:var(--amber-l) }
-.nx .found { display:grid;gap:56px }
-.in-desk .nx .found { grid-template-columns:7fr 5fr;gap:88px;align-items:center }
-.nx .letter { background:var(--cream);padding:30px 26px }
-.in-desk .nx .letter { padding:48px 48px 44px }
-.nx blockquote:where(:not(.nk *)) { margin:0;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:24px;line-height:1.32;letter-spacing:-.01em;text-wrap:pretty;color:var(--ink) }
-.in-desk .nx blockquote:where(:not(.nk *)) { font-size:32px }
-.nx blockquote p:where(:not(.nk *)) { max-width:none;font-size:inherit;line-height:inherit;margin-bottom:.6em }
-.nx .letter .tlink { margin-top:12px }
-.nx .sig { display:grid;gap:18px;position:relative }
+.nx .fnd { display:grid;gap:48px }
+.in-desk .nx .fnd { grid-template-columns:6fr 5fr;gap:80px;align-items:center }
+.nx .fnd .promise { margin-top:24px;max-width:44ch;padding-left:16px;border-left:3px solid var(--amber);font-weight:700;color:var(--on-ink) }
+.nx .fcards { list-style:none;margin:0;padding:0;display:grid;gap:36px }
+.nx .fcard { background:var(--cream);padding:28px 22px 20px;display:grid;grid-template-columns:64px 1fr;gap:0 16px;align-items:center }
+.in-desk .nx .fcard { padding:30px 30px 22px }
+.nx .fcard .av { width:64px;height:64px;overflow:hidden }
+.nx .fcard .av img { width:100%;height:100%;object-fit:cover;display:block }
+.nx .fcard h3:where(:not(.nk *)) { font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;line-height:1.1;letter-spacing:-.01em;margin:0 }
+.nx .fcard .role { display:block;font-size:14px;color:var(--mute);margin-top:4px }
+.nx .fcard .path:where(:not(.nk *)) { grid-column:1/-1;margin-top:16px;font-size:15.5px;color:var(--mute) }
+.nx .fcard .links:where(:not(.nk *)) { grid-column:1/-1;display:flex;gap:20px;margin-top:4px;font-size:14px }
+.nx .fcard .links a { display:inline-block;padding:10px 0;font-weight:700;color:var(--teal-d);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px }
 .nx .who { display:grid;grid-template-columns:60px 1fr;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--hair-ink) }
 .nx .av { width:60px;height:60px;border-radius:50%;background:var(--butter);border:2px solid var(--amber);display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-size:26px;color:var(--ink) }
 .nx .who b:where(:not(.nk *)) { display:block;font-size:18px }
 .nx .who>div>span:where(:not(.nk *)) { font-size:14px;color:var(--on-ink-2) }
 .nx .vh { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap }
 .nx .disc { background:var(--cream);border:2px solid var(--edge);border-radius:50%;box-shadow:5px 5px 0 var(--amber);padding:12px 12px 8px }
-.nx .found .mas { width:110px;margin:8px 0 0 auto }
-.in-desk .nx .found .mas { width:132px }
 .nx .early { display:grid;gap:56px }
 .in-desk .nx .early { grid-template-columns:1fr 1fr;gap:88px;align-items:center }
 .nx .steps { list-style:none;padding:0;margin:32px 0 0;display:grid;gap:14px }

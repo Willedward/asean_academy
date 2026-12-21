@@ -205,34 +205,53 @@ function WeekAndWins({ t, lang }: { t: T; lang: Lang }) {
   );
 }
 
-/* ---------------- 5. the founders ---------------- */
+/* ---------------- 5. the founders ----------------
+ * Rebuilt 21 Dec 2026 (Alvaro: William's founders block was too long, looked unlike the other sections and read as AI).
+ * Now: one heading, two sentences, one promise line, two compact cards in the same card + sticker style as the rest.
+ * Facts only from William's founders-content.ts (commit a4976314) and the vault. The long letter and the empty photo
+ * journal are dropped; both stay in William's founders-content.ts if they come back. Old version: _archive/founders-2026-12-21-before/.
+ * Alvaro, 21 Dec: both founders are at NUS on the ASEAN Undergraduate Merit Scholarship, so the cards, hero, FAQ,
+ * footer and privacy note say "ASEAN scholars at NUS" (Alvaro came in 2022 on a school scholarship). OPEN: Alvaro's photo. */
+type FounderCard = { name: string; first: string; badge: [string, string]; role: [string, string]; path: [string, string]; photo: string; links: [string, string][] };
+const FOUNDERS: FounderCard[] = [
+  {
+    name: "William Sugiharto", first: "W", photo: "/founders/william.webp",
+    badge: ["ASEAN scholar at NUS", "Penerima beasiswa ASEAN di NUS"],
+    role: ["Co-founder, content and tech", "Pendiri, konten dan teknologi"],
+    path: ["Came to Singapore in 2022 on the ASEAN Scholarship, from SMPK Penabur Serang to Ngee Ann Secondary, then Anglo-Chinese Junior College. Now studying Computer Science and Maths at NUS on the ASEAN Undergraduate Merit Scholarship.",
+      "Ke Singapura pada 2022 dengan Beasiswa ASEAN, dari SMPK Penabur Serang ke Ngee Ann Secondary, lalu Anglo-Chinese Junior College. Sekarang kuliah Ilmu Komputer dan Matematika di NUS dengan ASEAN Undergraduate Merit Scholarship."],
+    links: [["LinkedIn", "https://www.linkedin.com/in/william-sugiharto-33079b284/"], ["Instagram", "https://www.instagram.com/willedward13/"]],
+  },
+  {
+    name: "Alvaro Wijaya", first: "A", photo: "",
+    badge: ["ASEAN scholar at NUS", "Penerima beasiswa ASEAN di NUS"],
+    role: ["Co-founder, product and design", "Pendiri, produk dan desain"],
+    path: ["Came to Singapore in 2022 on a school scholarship, from Surabaya to ACS (Independent) for the Integrated Programme and the IB Diploma. Now studying Business at NUS on the ASEAN Undergraduate Merit Scholarship.",
+      "Ke Singapura pada 2022 dengan beasiswa sekolah, dari Surabaya ke ACS (Independent) untuk Integrated Programme dan IB Diploma. Sekarang kuliah Administrasi Bisnis di NUS dengan ASEAN Undergraduate Merit Scholarship."],
+    links: [["LinkedIn", "https://www.linkedin.com/in/alvarovw/"], ["Instagram", "https://www.instagram.com/alvarovince.w/"]],
+  },
+];
 function Founders({ t, onMentors }: { t: T; onMentors?: () => void }) {
-  const [full, setFull] = useState(false);
-  const roles = [t("Product and design", "Produk dan desain"), t("Content and technology", "Konten dan teknologi")];
   return (
     <section className="ink" aria-labelledby="nx-team">
-      <div className="w found">
-        <div className="card on-ink letter">
-          <h2 id="nx-team" className="vh">{t("From the founders", "Dari para pendiri")}</h2>
-          <span className="sticker l" aria-hidden="true">{t("From the founders", "Dari para pendiri")}</span>
-          <blockquote id="nx-letter">
-            <p>{t("“A few years ago we were the children sitting this test, far from home and guessing what it would ask.", "“Beberapa tahun lalu kami adalah anak-anak yang mengikuti tes ini, jauh dari rumah dan menebak-nebak apa yang akan ditanyakan.")}</p>
-            {full && <>
-              <p>{t("We were lucky to have people who showed us the way.", "Kami beruntung punya orang yang menunjukkan jalannya.")}</p>
-              <p>{t("NextScholar is how we pass that on: practice that looks like the real papers, a clear plan to test day, and a report so you always know how your child is doing.", "NextScholar adalah cara kami meneruskannya: latihan yang mirip soal asli, rencana jelas sampai hari tes, dan laporan agar Anda selalu tahu perkembangan anak Anda.")}</p>
-            </>}
-            <p>{t("We can't promise a scholarship. Nobody honestly can. We can promise your child will walk in prepared.”", "Kami tidak bisa menjanjikan beasiswa. Tidak ada yang bisa menjanjikannya dengan jujur. Yang bisa kami janjikan: anak Anda masuk ruang tes dengan siap.”")}</p>
-          </blockquote>
-          <button type="button" className="tlink linkbtn" aria-expanded={full} aria-controls="nx-letter" onClick={() => setFull(!full)}>{full ? t("Show less", "Tutup") : t("Read the full letter", "Baca surat lengkapnya")}</button>
-        </div>
-        <div className="sig">
-          {PH.founders.map((f, i) => (
-            <div key={f.name} className="who"><span className="av" aria-hidden="true">{f.name[0]}</span><div><b>{f.name}</b><span>{roles[i]}. {t("ASEAN scholar ", "Penerima Beasiswa ASEAN ")}<Val v={f.year} />, <Val v={f.uni} /></span></div></div>
-          ))}
-          <p className="soft" style={{ fontSize: 14 }}>{t("More former scholars join as mentors during the early version. ", "Lebih banyak alumni penerima beasiswa bergabung sebagai mentor selama versi awal. ")}<Chip v={t("[PHOTOS]", "[FOTO]")} /></p>
+      <div className="w fnd">
+        <div>
+          <h2 id="nx-team">{t("We left Indonesia for school in Singapore in 2022", "Kami merantau ke Singapura untuk sekolah pada 2022")}</h2>
+          <p className="lede">{t("William grew up in Serang and Alvaro in Surabaya. A few years ago we were the ones sitting these tests and guessing what they would ask, so NextScholar is the practice we wish someone had handed us back then.", "William besar di Serang, Alvaro di Surabaya. Beberapa tahun lalu kami yang ikut tes ini sambil menebak-nebak soalnya, jadi NextScholar adalah latihan yang dulu kami harap ada.")}</p>
+          <p className="promise">{t("We can't promise a scholarship, since nobody honestly can, but we can make sure your child walks into the test prepared.", "Kami tidak bisa menjanjikan beasiswa, karena tidak ada yang bisa menjanjikannya dengan jujur, tapi kami bisa memastikan anak Anda masuk ruang tes dengan siap.")}</p>
           {onMentors && <button type="button" className="tlink linkbtn on-dark" onClick={onMentors}>{t("Meet the mentors", "Kenali para mentor")}</button>}
-          <Mascot size={96} className="disc" />
         </div>
+        <ul className="fcards">
+          {FOUNDERS.map((f) => (
+            <li key={f.name} className="card on-ink fcard">
+              <span className="sticker">{t(...f.badge)}</span>
+              <span className="av" aria-hidden="true">{f.photo ? <img src={f.photo} alt="" width={64} height={64} loading="lazy" /> : f.first}</span>
+              <div><h3>{f.name}</h3><span className="role">{t(...f.role)}</span></div>
+              <p className="path">{t(...f.path)}</p>
+              <p className="links">{f.links.map(([label, href]) => <a key={href} href={href} target="_blank" rel="noopener noreferrer">{label}<span className="vh"> {f.name}</span></a>)}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -278,7 +297,7 @@ function Questions({ t, onPrivacy, onWhatsApp }: { t: T; onPrivacy: () => void; 
     [t("Is it in Bahasa Indonesia?", "Apakah dalam Bahasa Indonesia?"), t("Messages and parent pages are in Bahasa Indonesia and English. Lessons are in English, like the test.", "Pesan dan halaman orang tua dalam Bahasa Indonesia dan Inggris. Pelajaran dalam bahasa Inggris, seperti tesnya.")],
     [t("What is the GAT?", "Apa itu GAT?"), t("The General Ability Test. Recent candidates describe 100 questions in 60 minutes, mostly picture grids where you work out the missing piece. It isn't taught at school, so practice helps. MOE doesn't publish the format. Our GAT questions are our own, written to match the style.", "General Ability Test. Menurut peserta baru-baru ini, ada 100 soal dalam 60 menit, sebagian besar berupa kotak pola gambar yang bagian hilangnya harus ditemukan. Tidak diajarkan di sekolah, jadi latihan sangat membantu. MOE tidak menerbitkan formatnya. Soal GAT kami buatan sendiri, mengikuti gayanya.")],
     [t("Can you promise my child gets the scholarship?", "Apakah anak saya pasti lolos?"), t("No one honestly can. We help your child practise well and show you where they stand.", "Tidak ada yang bisa menjanjikannya dengan jujur. Kami membantu anak Anda berlatih dengan baik dan menunjukkan posisinya.")],
-    [t("Are you part of MOE Singapore?", "Apakah NextScholar bagian dari MOE Singapura?"), t("No. We're former scholars running our own practice platform, not part of or endorsed by MOE or the ASEAN Scholarship.", "Bukan. Kami alumni penerima beasiswa yang menjalankan platform latihan sendiri. NextScholar tidak berafiliasi dengan dan tidak didukung oleh Kementerian Pendidikan Singapura atau Beasiswa ASEAN.")],
+    [t("Are you part of MOE Singapore?", "Apakah NextScholar bagian dari MOE Singapura?"), t("No. We're two ASEAN scholars at NUS running our own practice platform, not part of or endorsed by MOE or the ASEAN Scholarship.", "Bukan. Kami dua penerima beasiswa ASEAN di NUS yang menjalankan platform latihan sendiri. NextScholar tidak berafiliasi dengan dan tidak didukung oleh Kementerian Pendidikan Singapura atau Beasiswa ASEAN.")],
   ];
   return (
     <section className="sea" aria-labelledby="nx-faq">
@@ -347,7 +366,7 @@ export function FooterV4({ t, onPrivacy, onSignIn, onCheck, onCanApply }: { t: T
     <div className="nx" ref={box}>
       <footer>
         <div className="w">
-          <div><span className="logo"><b>Next</b>Scholar</span><p style={{ fontSize: 15, maxWidth: "40ch" }}>{t("Practice for the ASEAN Scholarship, made by former ASEAN scholars, for families in Indonesia.", "Latihan Beasiswa ASEAN, dibuat oleh alumni penerima Beasiswa ASEAN, untuk keluarga di Indonesia.")}</p><ThemeSwitch t={t} /></div>
+          <div><span className="logo"><b>Next</b>Scholar</span><p style={{ fontSize: 15, maxWidth: "40ch" }}>{t("Practice for the ASEAN Scholarship, made by ASEAN scholars at NUS, for families in Indonesia.", "Latihan Beasiswa ASEAN, dibuat oleh penerima beasiswa ASEAN di NUS, untuk keluarga di Indonesia.")}</p><ThemeSwitch t={t} /></div>
           <nav aria-label={t("Footer", "Kaki halaman")}><h4>NextScholar</h4><ul>{links.map(([l, go]) => <li key={l}><button type="button" className="flink" onClick={go}>{l}</button></li>)}</ul></nav>
           <div><h4>{t("Contact", "Kontak")}</h4><ul><li>WhatsApp <Val v={PH.wa} /></li><li>Email <Val v={PH.email} /></li><li>Instagram <Val v={PH.handle} /></li></ul></div>
           <div className="legal"><span>© 2026 NextScholar</span><span>{t("Not part of, or endorsed by, Singapore's Ministry of Education or the ASEAN Scholarship.", "Tidak berafiliasi dengan dan tidak didukung oleh Kementerian Pendidikan Singapura atau Beasiswa ASEAN.")}</span></div>

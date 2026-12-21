@@ -208,8 +208,8 @@ export const MOTION_CSS = `
 .nx.mo .tile:not(.in) .words span { translate:0 -14px;opacity:0 }
 .nx .words span:nth-child(2) { --d:1 } .nx .words span:nth-child(3) { --d:2 } .nx .words span:nth-child(4) { --d:3 } .nx .words span:nth-child(5) { --d:4 }
 /* the founders' round avatars pop */
-.nx.mo .who .av { transition:scale .45s cubic-bezier(.34,1.56,.64,1) calc(var(--rv,0)*80ms + .2s) }
-.nx.mo .who:not(.in) .av { scale:.4 }
+.nx.mo .who .av, .nx.mo .fcard .av { transition:scale .45s cubic-bezier(.34,1.56,.64,1) calc(var(--rv,0)*80ms + .2s) }
+.nx.mo .who:not(.in) .av, .nx.mo .fcard:not(.in) .av { scale:.4 }
 /* the sign-up mascot peeks up over the form card */
 .nx.mo .formcard .mas { transition:translate .6s cubic-bezier(.34,1.56,.64,1) .45s, opacity .3s .45s }
 .nx.mo .formcard:not(.in) .mas { translate:0 36px;opacity:0 }

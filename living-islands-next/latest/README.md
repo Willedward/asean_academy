@@ -61,6 +61,16 @@ Every screen and the landing page have a dark version. It follows the phone, or 
    A route that has the dark styles can export its own `viewport` with `colorScheme: "light dark"`.
 3. Your own pages use the `--color-ns-*` colours in `src/beta-kit/theme.css`. They need dark values under `:root[data-theme=dark]`. Suggested, not tried in your app: surface `#0b2b2d`, raised `#12393b`, sunken and brand-soft `#1a4447`, line `#2a5658`, line-strong `#8fb1b0`, ink `#eaf2f1`, muted `#a9c3c2`, amber-text `#f2b866`, amber-soft `#483b25`, amber-line `#71552a`, mint-strong and success `#7fd0c6`, coral-strong `#f0a58f`, success-soft `#173f3a`, danger `#ffb0a4`, danger-soft `#3b1f1b`. `ink` and `dark` are used for text in some places and as backgrounds in others, so check those by hand.
 
+## Founders section (22 Dec 2026)
+
+Alvaro found the founders block on `feature/bulk-question-authoring-pipeline` (`interest/founders.tsx` and `founders-content.ts`) too long and unlike the other landing sections. It is rebuilt here in `interest/sections-v4.tsx` (`Founders`) with the same cards, stickers, links, animation and dark mode as the rest of the page: a heading, two sentences, the "we can't promise a scholarship" line, and two short cards. The long letter, the timeline tables, the quote and the empty photo journal are gone. The words come from your `founders-content.ts`, and your photo is copied to `apps/web/public/founders/william.webp` at the same path.
+
+Alvaro confirmed that you are both at NUS on the ASEAN Undergraduate Merit Scholarship. So the cards, the hero, the FAQ, the footer and the privacy note say "ASEAN scholars at NUS" where they said "former ASEAN scholars". The lines about mentors still say "former scholars".
+
+**When you take it over:** swap your `FoundersSection` for this `Founders` (or delete `founders.tsx` and `founders-content.ts` and render `Founders` where it was). Your branch puts it right after the 2027 dates; this copy keeps it after "Short wins that add up". Either works.
+
+Still open: Alvaro's photo (his card shows "A" until then) and the `[BETA MONTH]` placeholder (`PH.month` in `interest/sections.tsx`).
+
 ## Where this disagrees with what is in the repo
 
 Nothing here was settled by overwriting. Each one needs a choice.
