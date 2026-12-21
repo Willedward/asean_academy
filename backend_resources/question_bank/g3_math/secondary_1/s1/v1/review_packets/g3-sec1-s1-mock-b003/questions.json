@@ -1,14 +1,14 @@
 [
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s1-l4-715",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "S1",
     "primary_outcome": "1.1",
-    "title": "Masses of parcels",
+    "title": "Reclassifying parcels",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -16,11 +16,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "The masses of 50 parcels are grouped in a frequency table."
-      },
-      {
-        "type": "display_math",
-        "latex": "\\begin{array}{|c|c|c|c|c|}\\hline \\text{Mass }(m\\text{ kg}) & 0\\le m<2 & 2\\le m<4 & 4\\le m<6 & 6\\le m<8\\\\ \\hline \\text{Frequency} & 3x & 14 & 2x+1 & x+5\\\\ \\hline\\end{array}"
+        "text": "A table groups 8 parcels from 0 to under 2 kg, 12 from 2 to under 4 kg and 5 from 4 to under 6 kg. A second tally says exactly 10 parcels are from 1 to under 3 kg."
       }
     ],
     "parts": [
@@ -30,15 +26,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "What is the largest possible number from 2 to under 3 kg?"
           }
         ],
         "marks": 2,
@@ -47,8 +35,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "5",
-          "canonical_latex": "5",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -60,7 +48,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The frequencies add up to 50."
+                "text": "Compare the two groupings."
               }
             ]
           },
@@ -68,12 +56,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "6x+20=50"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "Every parcel here is in the second tally."
               }
             ]
           }
@@ -83,8 +67,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "3x+14+2x+1+x+5=50"
+                "type": "text",
+                "text": "All ten tallied parcels can be in this group."
               }
             ],
             "mark_type": "M",
@@ -94,8 +78,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "6x=30\\;\\Rightarrow\\;x=5"
+                "type": "text",
+                "text": "The maximum is 10."
               }
             ],
             "mark_type": "A",
@@ -109,7 +93,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "What percentage of the parcels have a mass of at least 4 kg?"
+            "text": "What is the smallest possible number from 2 to under 3 kg?"
           }
         ],
         "marks": 2,
@@ -118,18 +102,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "42",
-          "canonical_latex": "42",
+          "canonical_answer": "2",
+          "canonical_latex": "2",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "%",
-            "accepted": [
-              "%"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -137,7 +115,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Add the frequencies of the last two groups."
+                "text": "How many can be below 2 kg?"
               }
             ]
           },
@@ -145,12 +123,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "11+10"
-              },
-              {
                 "type": "text",
-                "text": " out of 50."
+                "text": "Use all eight places in the first group."
               }
             ]
           }
@@ -160,12 +134,8 @@
             "position": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "2(5)+1+5+5=21"
-              },
-              {
                 "type": "text",
-                "text": " parcels."
+                "text": "At most 8 of the 10 can be below 2 kg."
               }
             ],
             "mark_type": "M",
@@ -175,8 +145,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{21}{50}\\times100\\%=42\\%"
+                "type": "text",
+                "text": "At least 2 remain, and this is possible."
               }
             ],
             "mark_type": "A",
@@ -190,7 +160,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Which group has the most parcels? Give the number of parcels in it."
+            "text": "At most how many parcels weigh at least 3 kg?"
           }
         ],
         "marks": 1,
@@ -212,15 +182,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Work out each frequency with "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=5"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Keep as few as possible below 3 kg."
               }
             ]
           },
@@ -229,31 +191,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Substitute into "
-              },
-              {
-                "type": "inline_math",
-                "latex": "3x"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2x+1"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x+5"
-              },
-              {
-                "type": "text",
-                "text": ", and compare with 14."
+                "text": "Consider the upper part of the middle group."
               }
             ]
           }
@@ -264,18 +202,10 @@
             "content": [
               {
                 "type": "text",
-                "text": "The group "
-              },
-              {
-                "type": "inline_math",
-                "latex": "0\\le m<2"
-              },
-              {
-                "type": "text",
-                "text": ", with 15 parcels."
+                "text": "At most 12 − 2 = 10 in the middle group can qualify. With the last 5 that makes 15."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -293,35 +223,27 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s1-l5-716",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "S1",
     "primary_outcome": "1.1",
-    "title": "Children in 30 families",
-    "difficulty": 5,
+    "title": "Counting households through children",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "30 families were asked how many children they have. Every family has at least 1 child."
-      },
-      {
-        "type": "display_math",
-        "latex": "\\begin{array}{|c|c|c|c|c|}\\hline \\text{Children} & 1 & 2 & 3 & 4\\\\ \\hline \\text{Families} & a & b & 6 & 2\\\\ \\hline\\end{array}"
-      },
-      {
-        "type": "text",
-        "text": "The 30 families have 60 children altogether."
+        "text": "In a village every family has either two or three children. Every child lists their number of siblings once in a survey. The table has equally many entries for one sibling and two siblings. There are eight more two-child families than three-child families."
       }
     ],
     "parts": [
@@ -331,15 +253,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "b"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "How many three-child families are there?"
           }
         ],
         "marks": 4,
@@ -348,8 +262,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "12",
-          "canonical_latex": "12",
+          "canonical_answer": "16",
+          "canonical_latex": "16",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -361,7 +275,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use two facts: the families add up to 30, and the children add up to 60."
+                "text": "Families do not all contribute the same number of replies."
               }
             ]
           },
@@ -369,20 +283,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "a+b=22"
-              },
-              {
                 "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "a+2b+18+8=60"
-              },
-              {
-                "type": "text",
-                "text": ". Subtract the first from the second."
+                "text": "Compare the number of children in each group."
               }
             ]
           }
@@ -392,49 +294,19 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "a+b+8=30\\;\\Rightarrow\\;a+b=22"
+                "type": "text",
+                "text": "For x larger families the two counts are 3x and 2(x + 8). Equating gives x = 16."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 3
           },
           {
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "a+2b+26=60\\;\\Rightarrow\\;a+2b=34"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
                 "type": "text",
-                "text": "Subtracting: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b=34-22"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "b=12"
+                "text": "There are 16 three-child families."
               }
             ],
             "mark_type": "A",
@@ -448,87 +320,17 @@
         "prompt": [
           {
             "type": "text",
-            "text": "What fraction of the families have at least 3 children? Give your answer in its simplest form."
+            "text": "How many two-child families are there?"
           }
         ],
         "marks": 1,
         "primary_outcome": "1.1",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "4/15",
-          "canonical_latex": "\\frac{4}{15}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "6+2"
-              },
-              {
-                "type": "text",
-                "text": " families out of 30."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Simplify "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{8}{30}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{8}{30}=\\frac{4}{15}"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "A year later, 5 of the families with 1 child each have a second child. How many families now have exactly 2 children?"
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "1.1",
-        "secondary_outcomes": [],
-        "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "17",
-          "canonical_latex": "17",
+          "canonical_answer": "24",
+          "canonical_latex": "24",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -540,7 +342,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Those 5 families move from the '1 child' group to the '2 children' group."
+                "text": "Use the difference in family counts."
               }
             ]
           },
@@ -549,15 +351,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b=12"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Add eight."
               }
             ]
           }
@@ -568,7 +362,63 @@
             "content": [
               {
                 "type": "text",
-                "text": "They join the 12 families with 2 children."
+                "text": "16 + 8 = 24. There are 24."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How many entries are in the survey?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "1.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "96",
+          "canonical_latex": "96",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Count both groups of children."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "They contribute equally."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Each group contributes 3 × 16 = 48 entries."
               }
             ],
             "mark_type": "M",
@@ -578,8 +428,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "12+5=17"
+                "type": "text",
+                "text": "There are 96 in total."
               }
             ],
             "mark_type": "A",
@@ -600,59 +450,27 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s1-l4-717",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "S1",
     "primary_outcome": "1.2",
-    "title": "Sport at two schools",
-    "difficulty": 4,
+    "title": "Two sports surveys",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "Pie charts of the same size show the favourite activities at two schools. School "
-      },
-      {
-        "type": "inline_math",
-        "latex": "A"
-      },
-      {
-        "type": "text",
-        "text": " has 600 students, and its angle for sport is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "72^\\circ"
-      },
-      {
-        "type": "text",
-        "text": ". School "
-      },
-      {
-        "type": "inline_math",
-        "latex": "B"
-      },
-      {
-        "type": "text",
-        "text": " has 900 students, and its angle for sport is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "60^\\circ"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": "A pair of pie charts shows that 30% of School A and 50% of School B chose swimming. Across the two schools, 108 of 240 pupils chose it. Each pupil chose one sport."
       }
     ],
     "parts": [
@@ -662,23 +480,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many more students choose sport at school "
-          },
-          {
-            "type": "inline_math",
-            "latex": "B"
-          },
-          {
-            "type": "text",
-            "text": " than at school "
-          },
-          {
-            "type": "inline_math",
-            "latex": "A"
-          },
-          {
-            "type": "text",
-            "text": "?"
+            "text": "How many pupils were surveyed at School A?"
           }
         ],
         "marks": 3,
@@ -687,8 +489,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "30",
-          "canonical_latex": "30",
+          "canonical_answer": "60",
+          "canonical_latex": "60",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -700,7 +502,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "A smaller angle does not mean fewer students: the totals are different."
+                "text": "Imagine both schools at the higher percentage."
               }
             ]
           },
@@ -709,39 +511,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Sport at "
-              },
-              {
-                "type": "inline_math",
-                "latex": "A"
-              },
-              {
-                "type": "text",
-                "text": ": "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{72}{360}\\times600"
-              },
-              {
-                "type": "text",
-                "text": "; at "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
-                "type": "text",
-                "text": ": "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{60}{360}\\times900"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "How many swimmers are missing from that estimate?"
               }
             ]
           }
@@ -752,45 +522,18 @@
             "content": [
               {
                 "type": "text",
-                "text": "School "
-              },
-              {
-                "type": "inline_math",
-                "latex": "A"
-              },
-              {
-                "type": "text",
-                "text": ": 120 students."
+                "text": "Half of 240 is 120. The shortfall of 12 comes from the 20 percentage point gap for A."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 2
           },
           {
             "position": 2,
             "content": [
               {
                 "type": "text",
-                "text": "School "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
-                "type": "text",
-                "text": ": 150 students."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "150-120=30"
+                "text": "12 ÷ 0.2 = 60 pupils."
               }
             ],
             "mark_type": "A",
@@ -804,23 +547,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many more students at school "
-          },
-          {
-            "type": "inline_math",
-            "latex": "B"
-          },
-          {
-            "type": "text",
-            "text": " would need to choose sport for its sport angle to be "
-          },
-          {
-            "type": "inline_math",
-            "latex": "72^\\circ"
-          },
-          {
-            "type": "text",
-            "text": "?"
+            "text": "How many more swimmers were there at B than at A?"
           }
         ],
         "marks": 2,
@@ -829,8 +556,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "30",
-          "canonical_latex": "30",
+          "canonical_answer": "72",
+          "canonical_latex": "72",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -842,15 +569,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{72}{360}"
-              },
-              {
-                "type": "text",
-                "text": " of 900."
+                "text": "Use each school’s own total."
               }
             ]
           },
@@ -859,7 +578,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Compare with 150."
+                "text": "Subtract the two counts."
               }
             ]
           }
@@ -869,8 +588,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{72}{360}\\times900=180"
+                "type": "text",
+                "text": "B has 90 swimmers and A has 18."
               }
             ],
             "mark_type": "M",
@@ -880,8 +599,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "180-150=30"
+                "type": "text",
+                "text": "The difference is 72."
               }
             ],
             "mark_type": "A",
@@ -902,83 +621,27 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s1-l5-718",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "S1",
     "primary_outcome": "1.2",
-    "title": "Changing the key of a pictogram",
-    "difficulty": 5,
+    "title": "Finding the largest pictogram key",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "In a pictogram, each full symbol stands for "
-      },
-      {
-        "type": "inline_math",
-        "latex": "n"
-      },
-      {
-        "type": "text",
-        "text": " books. Class "
-      },
-      {
-        "type": "inline_math",
-        "latex": "A"
-      },
-      {
-        "type": "text",
-        "text": " shows "
-      },
-      {
-        "type": "inline_math",
-        "latex": "5\\frac{1}{2}"
-      },
-      {
-        "type": "text",
-        "text": " symbols and class "
-      },
-      {
-        "type": "inline_math",
-        "latex": "B"
-      },
-      {
-        "type": "text",
-        "text": " shows "
-      },
-      {
-        "type": "inline_math",
-        "latex": "3\\frac{3}{4}"
-      },
-      {
-        "type": "text",
-        "text": " symbols. Class "
-      },
-      {
-        "type": "inline_math",
-        "latex": "A"
-      },
-      {
-        "type": "text",
-        "text": " read 21 more books than class "
-      },
-      {
-        "type": "inline_math",
-        "latex": "B"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": "A pictogram uses only whole and half stars. In row A there are three and a half stars, in row B five stars. Row B represents 18 more visitors than A. A redesign must show exactly the same counts with the largest possible whole number of visitors per star."
       }
     ],
     "parts": [
@@ -988,15 +651,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "n"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "How many visitors did one original star stand for?"
           }
         ],
         "marks": 3,
@@ -1018,23 +673,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Class "
-              },
-              {
-                "type": "inline_math",
-                "latex": "A"
-              },
-              {
-                "type": "text",
-                "text": " has "
-              },
-              {
-                "type": "inline_math",
-                "latex": "5\\frac{1}{2}-3\\frac{3}{4}"
-              },
-              {
-                "type": "text",
-                "text": " more symbols."
+                "text": "Compare the two rows."
               }
             ]
           },
@@ -1042,12 +681,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "1\\frac{3}{4}"
-              },
-              {
                 "type": "text",
-                "text": " symbols stand for 21 books."
+                "text": "The difference is three half-stars."
               }
             ]
           }
@@ -1057,30 +692,19 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "5.5-3.75=1.75"
+                "type": "text",
+                "text": "Three halves mean 18 visitors, so a half means 6."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 2
           },
           {
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "1.75n=21"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "n=12"
+                "type": "text",
+                "text": "A full star means 12."
               }
             ],
             "mark_type": "A",
@@ -1094,23 +718,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The pictogram is redrawn with a new key of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "m"
-          },
-          {
-            "type": "text",
-            "text": " books per symbol, so that both classes are shown by whole numbers of symbols. Find the largest possible whole number "
-          },
-          {
-            "type": "inline_math",
-            "latex": "m"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "How many visitors can one new star represent at most?"
           }
         ],
         "marks": 3,
@@ -1119,8 +727,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "3",
-          "canonical_latex": "3",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1132,23 +740,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Class "
-              },
-              {
-                "type": "inline_math",
-                "latex": "A"
-              },
-              {
-                "type": "text",
-                "text": " read 66 books and class "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
-                "type": "text",
-                "text": " read 45."
+                "text": "The half-star is the smallest allowed drawing."
               }
             ]
           },
@@ -1156,12 +748,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "m"
-              },
-              {
                 "type": "text",
-                "text": " must divide both 66 and 45. Find their HCF."
+                "text": "The full-star value must divide twice each visitor count."
               }
             ]
           }
@@ -1172,73 +760,18 @@
             "content": [
               {
                 "type": "text",
-                "text": "Class "
-              },
-              {
-                "type": "inline_math",
-                "latex": "A"
-              },
-              {
-                "type": "text",
-                "text": ": 66; class "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
-                "type": "text",
-                "text": ": 45."
+                "text": "The counts are 42 and 60. The largest common factor of 84 and 120 is 12."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 2
           },
           {
             "position": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "66=2\\times3\\times11"
-              },
-              {
                 "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "45=3^2\\times5"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "text",
-                "text": "HCF "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=3"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "m=3"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "A full star can represent at most 12."
               }
             ],
             "mark_type": "A",
@@ -1252,7 +785,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "With this new key, how many symbols are drawn altogether for the two classes?"
+            "text": "How many half-star units are used in total with this largest key?"
           }
         ],
         "marks": 2,
@@ -1261,8 +794,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "37",
-          "canonical_latex": "37",
+          "canonical_answer": "17",
+          "canonical_latex": "17",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1274,7 +807,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Divide each total by 3."
+                "text": "Count each full star as two units."
               }
             ]
           },
@@ -1282,20 +815,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "66\\div3"
-              },
-              {
                 "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "45\\div3"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Use the total number of visitors."
               }
             ]
           }
@@ -1306,23 +827,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Class "
-              },
-              {
-                "type": "inline_math",
-                "latex": "A"
-              },
-              {
-                "type": "text",
-                "text": ": 22; class "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
-                "type": "text",
-                "text": ": 15."
+                "text": "There are 102 visitors, six per unit."
               }
             ],
             "mark_type": "M",
@@ -1332,8 +837,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "22+15=37"
+                "type": "text",
+                "text": "That gives 17 units."
               }
             ],
             "mark_type": "A",
@@ -1354,19 +859,19 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s1-l4-719",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "S1",
     "primary_outcome": "1.3",
-    "title": "The same data in two charts",
+    "title": "Reconstructing the full vote",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1374,15 +879,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A bar chart and a pie chart show the same data about how students spend their free time. In the bar chart, the bar for sport is 18 mm tall and the bar for reading is 12 mm tall. In the pie chart, the angle for sport is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "135^\\circ"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": "A bar chart lists 13 votes for red and 12 for blue. The other colours are not shown. On the corresponding pie chart, red occupies more than a right angle but blue occupies at most a right angle. The total number of votes is a multiple of five."
       }
     ],
     "parts": [
@@ -1392,7 +889,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the angle for reading in the pie chart."
+            "text": "How many votes were cast?"
           }
         ],
         "marks": 2,
@@ -1401,18 +898,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "90",
-          "canonical_latex": "90",
+          "canonical_answer": "50",
+          "canonical_latex": "50",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "°",
-            "accepted": [
-              "°"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1420,7 +911,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Angles in the pie chart are proportional to the bar heights."
+                "text": "A right angle represents one quarter."
               }
             ]
           },
@@ -1429,15 +920,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Reading is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{12}{18}"
-              },
-              {
-                "type": "text",
-                "text": " of sport."
+                "text": "Bound the total from both colours."
               }
             ]
           }
@@ -1447,8 +930,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{12}{18}\\times135"
+                "type": "text",
+                "text": "Blue requires at least 48 votes in all, while red requires fewer than 52."
               }
             ],
             "mark_type": "M",
@@ -1458,8 +941,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "90"
+                "type": "text",
+                "text": "Only 50 is divisible by five."
               }
             ],
             "mark_type": "A",
@@ -1473,7 +956,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The bar chart shows every activity. Find the total height of all its bars, in mm."
+            "text": "What combined angle in degrees would the omitted colours occupy?"
           }
         ],
         "marks": 3,
@@ -1482,18 +965,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "48",
-          "canonical_latex": "48",
+          "canonical_answer": "180",
+          "canonical_latex": "180",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "mm",
-            "accepted": [
-              "mm"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1501,15 +978,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The whole pie chart, "
-              },
-              {
-                "type": "inline_math",
-                "latex": "360^\\circ"
-              },
-              {
-                "type": "text",
-                "text": ", stands for all the bars together."
+                "text": "The bar chart is incomplete."
               }
             ]
           },
@@ -1518,15 +987,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Each "
-              },
-              {
-                "type": "inline_math",
-                "latex": "135^\\circ"
-              },
-              {
-                "type": "text",
-                "text": " stands for 18 mm."
+                "text": "Find their share of the full vote."
               }
             ]
           }
@@ -1536,42 +997,19 @@
             "position": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "1^\\circ"
-              },
-              {
                 "type": "text",
-                "text": " stands for "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{18}{135}"
-              },
-              {
-                "type": "text",
-                "text": " mm."
+                "text": "The omitted 25 votes make up half the total."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 2
           },
           {
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "360\\times\\frac{18}{135}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "48"
+                "type": "text",
+                "text": "Their angle is 180°."
               }
             ],
             "mark_type": "A",
@@ -1592,43 +1030,27 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s1-l5-720",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "S1",
     "primary_outcome": "1.3",
-    "title": "Spending shown in two pie charts",
-    "difficulty": 5,
+    "title": "Two budgets shown as pies",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A family's spending is shown in one pie chart for 2025 and one for 2026. They spent $2400 in 2025 and $3000 in 2026. The angle for food is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "120^\\circ"
-      },
-      {
-        "type": "text",
-        "text": " in 2025 and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "108^\\circ"
-      },
-      {
-        "type": "text",
-        "text": " in 2026."
+        "text": "Two equal-sized pie charts show a club’s spending in successive years. In year one equipment occupies 120° and travel 90°. In year two equipment occupies 90° and travel 108°. The amount spent on equipment is unchanged."
       }
     ],
     "parts": [
@@ -1638,26 +1060,22 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How much did the family spend on food in 2026, in dollars?"
+            "text": "What fraction of the first year’s total is the second year’s total? Give a fraction in lowest terms."
           }
         ],
         "marks": 2,
         "primary_outcome": "1.3",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "900",
-          "canonical_latex": "900",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "$",
-            "accepted": [
-              "$"
-            ],
-            "required": false
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "4/3",
+          "canonical_latex": "\\frac{4}{3}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
           }
         },
         "hints": [
@@ -1665,20 +1083,8 @@
             "stage": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "108^\\circ"
-              },
-              {
                 "type": "text",
-                "text": " is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{108}{360}"
-              },
-              {
-                "type": "text",
-                "text": " of the 2026 total."
+                "text": "Equal circles can represent different amounts."
               }
             ]
           },
@@ -1686,12 +1092,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "\\frac{108}{360}\\times3000"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "Use the matching equipment amounts."
               }
             ]
           }
@@ -1701,8 +1103,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{108}{360}=0.3"
+                "type": "text",
+                "text": "A third of year one equals a quarter of year two."
               }
             ],
             "mark_type": "M",
@@ -1712,8 +1114,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "0.3\\times3000=900"
+                "type": "text",
+                "text": "Year two is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{4}{3}"
+              },
+              {
+                "type": "text",
+                "text": " of year one."
               }
             ],
             "mark_type": "A",
@@ -1727,26 +1137,22 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The food angle fell, but did food spending fall? Find the percentage change in food spending from 2025 to 2026 (use a negative number for a fall)."
+            "text": "What fraction of the first travel bill is the second travel bill? Give a fraction in lowest terms."
           }
         ],
         "marks": 2,
         "primary_outcome": "1.3",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "12.5",
-          "canonical_latex": "12.5",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "%",
-            "accepted": [
-              "%"
-            ],
-            "required": false
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "8/5",
+          "canonical_latex": "\\frac{8}{5}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
           }
         },
         "hints": [
@@ -1755,15 +1161,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "2025 food: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{120}{360}\\times2400"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Compare both the angles and the annual totals."
               }
             ]
           },
@@ -1772,7 +1170,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Compare 900 with 800."
+                "text": "Use the total multiplier from the first part."
               }
             ]
           }
@@ -1783,15 +1181,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "2025 food "
+                "text": "The ratio is ("
               },
               {
                 "type": "inline_math",
-                "latex": "=800"
+                "latex": "\\frac{108}{90}"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ") × ("
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{4}{3}"
+              },
+              {
+                "type": "text",
+                "text": ")."
               }
             ],
             "mark_type": "M",
@@ -1801,8 +1207,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{100}{800}\\times100\\%=12.5\\%"
+                "type": "text",
+                "text": "This gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{8}{5}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -1816,15 +1230,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "In 2026 the angle for rent is "
-          },
-          {
-            "type": "inline_math",
-            "latex": "144^\\circ"
-          },
-          {
-            "type": "text",
-            "text": ". Rent was 20% higher in 2026 than in 2025. Find the angle for rent in the 2025 pie chart."
+            "text": "If travel cost 54 dollars more in year two, what was the entire first-year budget in dollars?"
           }
         ],
         "marks": 3,
@@ -1833,18 +1239,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "150",
-          "canonical_latex": "150",
+          "canonical_answer": "360",
+          "canonical_latex": "360",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "°",
-            "accepted": [
-              "°"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1852,15 +1252,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "2026 rent "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=\\frac{144}{360}\\times3000=1200"
-              },
-              {
-                "type": "text",
-                "text": ". Undo the 20% increase."
+                "text": "The increase is a fraction of the first travel bill."
               }
             ]
           },
@@ -1869,15 +1261,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "2025 rent is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "1200\\div1.2"
-              },
-              {
-                "type": "text",
-                "text": "; find its angle out of $2400."
+                "text": "Recover travel spending before total spending."
               }
             ]
           }
@@ -1888,45 +1272,26 @@
             "content": [
               {
                 "type": "text",
-                "text": "2026 rent "
+                "text": "The increase is "
               },
               {
                 "type": "inline_math",
-                "latex": "=1200"
+                "latex": "\\frac{3}{5}"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " of the first travel bill, so that bill was 90 dollars."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 2
           },
           {
             "position": 2,
             "content": [
               {
                 "type": "text",
-                "text": "2025 rent "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=1200\\div1.2=1000"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{1000}{2400}\\times360=150"
+                "text": "It was a quarter of the budget, giving 360 dollars."
               }
             ],
             "mark_type": "A",
@@ -1947,27 +1312,27 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s1-l4-721",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "S1",
     "primary_outcome": "1.4",
-    "title": "Pictures that grow too fast",
-    "difficulty": 4,
+    "title": "A forest of oversized trees",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A poster uses square pictures to show a company's sales. Year 1 sales are 400 units. For year 2, the designer draws a square whose sides are 3 times as long, to show that sales tripled."
+        "text": "In a pictogram, the second tree is drawn three times as wide and three times as tall as the first, with the same shape. Its height correctly shows the change in the number of trees planted. A reader instead uses the areas and reports an increase of 640 trees, using the correct starting number."
       }
     ],
     "parts": [
@@ -1977,7 +1342,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many times as large is the area of the year 2 square as the year 1 square?"
+            "text": "How many times as large is the second picture’s area?"
           }
         ],
         "marks": 1,
@@ -1999,7 +1364,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Area depends on side length times side length."
+                "text": "Consider both dimensions."
               }
             ]
           },
@@ -2007,12 +1372,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "3\\times3"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "Combine the two scale factors."
               }
             ]
           }
@@ -2022,11 +1383,11 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "3^2=9"
+                "type": "text",
+                "text": "Area scales by 3 × 3. The factor is 9."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -2037,7 +1398,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A reader judges the sales by the area of the squares. By how many units would this reader overestimate the year 2 sales?"
+            "text": "How many trees were actually planted in the first year?"
           }
         ],
         "marks": 2,
@@ -2046,8 +1407,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "2400",
-          "canonical_latex": "2400",
+          "canonical_answer": "80",
+          "canonical_latex": "80",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2059,15 +1420,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The reader thinks year 2 is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "9\\times400"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The reader reported an increase."
               }
             ]
           },
@@ -2076,15 +1429,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Actual year 2 sales are "
-              },
-              {
-                "type": "inline_math",
-                "latex": "3\\times400"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Subtract the original one share from nine shares."
               }
             ]
           }
@@ -2095,7 +1440,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Reader: 3600; actual: 1200."
+                "text": "Eight original shares correspond to 640."
               }
             ],
             "mark_type": "M",
@@ -2105,8 +1450,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "3600-1200=2400"
+                "type": "text",
+                "text": "The first year had 80."
               }
             ],
             "mark_type": "A",
@@ -2120,7 +1465,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "In year 3, sales are 4 times the year 1 sales. To show this correctly by area, how many times as long as the year 1 side should the year 3 side be?"
+            "text": "By how many trees did planting really increase?"
           }
         ],
         "marks": 2,
@@ -2129,8 +1474,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "2",
-          "canonical_latex": "2",
+          "canonical_answer": "160",
+          "canonical_latex": "160",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2142,7 +1487,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The area must be 4 times as large."
+                "text": "Return to the height key."
               }
             ]
           },
@@ -2151,7 +1496,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Which number squared gives 4?"
+                "text": "An increase excludes the starting value."
               }
             ]
           }
@@ -2162,15 +1507,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Area factor 4 = (length factor)"
-              },
-              {
-                "type": "inline_math",
-                "latex": "^2"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Height gives 3 × 80 = 240."
               }
             ],
             "mark_type": "M",
@@ -2181,15 +1518,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Length factor "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=2"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The increase was 240 − 80 = 160."
               }
             ],
             "mark_type": "A",
@@ -2210,19 +1539,19 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s1-l4-722",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "S1",
     "primary_outcome": "1.4",
-    "title": "A steep-looking line graph",
+    "title": "Two equally steep lines",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -2230,7 +1559,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A line graph's vertical axis starts at 300, and each 1 cm stands for 25 units. The point for January is 4 cm above the bottom of the axis, and the point for June is 8 cm above it."
+        "text": "Two rising line segments on a cumulative distance–time chart have the same printed length and slope. The first covers 2 hours and the second covers 5 hours because the horizontal scale changes. The vertical scale is constant. The total distance covered in these two periods is 80 km."
       }
     ],
     "parts": [
@@ -2240,7 +1569,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the value shown for June."
+            "text": "How far in kilometres did the traveller go during the second period?"
           }
         ],
         "marks": 2,
@@ -2249,8 +1578,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "500",
-          "canonical_latex": "500",
+          "canonical_answer": "40",
+          "canonical_latex": "40",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2262,7 +1591,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The bottom of the axis is 300, not 0."
+                "text": "Which axis keeps its scale?"
               }
             ]
           },
@@ -2270,12 +1599,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "300+8\\times25"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "Equal rises mean equal distances."
               }
             ]
           }
@@ -2285,8 +1610,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "8\\times25=200"
+                "type": "text",
+                "text": "Both rises are equal and together represent 80 km."
               }
             ],
             "mark_type": "M",
@@ -2296,8 +1621,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "300+200=500"
+                "type": "text",
+                "text": "Each represents 40 km."
               }
             ],
             "mark_type": "A",
@@ -2311,7 +1636,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The June point is twice as high as the January point. Find the actual percentage increase from January to June."
+            "text": "By how many km/h was the first average speed greater?"
           }
         ],
         "marks": 2,
@@ -2320,18 +1645,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "25",
-          "canonical_latex": "25",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "%",
-            "accepted": [
-              "%"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -2339,15 +1658,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "January's value is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "300+4\\times25=400"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Use the actual durations."
               }
             ]
           },
@@ -2356,7 +1667,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Increase as a percentage of 400."
+                "text": "Do not use printed slopes."
               }
             ]
           }
@@ -2367,15 +1678,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "January: 400; increase "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=100"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The speeds are 20 and 8 km/h."
               }
             ],
             "mark_type": "M",
@@ -2385,8 +1688,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{100}{400}\\times100\\%=25\\%"
+                "type": "text",
+                "text": "The difference is 12 km/h."
               }
             ],
             "mark_type": "A",
@@ -2400,7 +1703,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How high above the bottom of the axis, in cm, would a point have to be to show double the January value?"
+            "text": "With a uniform time scale, what percentage of the first segment’s horizontal width should the second span?"
           }
         ],
         "marks": 1,
@@ -2409,18 +1712,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "20",
-          "canonical_latex": "20",
+          "canonical_answer": "250",
+          "canonical_latex": "250",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -2428,7 +1725,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Double January is 800."
+                "text": "Compare elapsed times."
               }
             ]
           },
@@ -2436,12 +1733,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "(800-300)\\div25"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "Use the first width as the base."
               }
             ]
           }
@@ -2451,11 +1744,19 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "(800-300)\\div25=20"
+                "type": "text",
+                "text": "The width ratio should be "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{5}{2}"
+              },
+              {
+                "type": "text",
+                "text": ". That is 250%."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -2473,7 +1774,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   }
 ]

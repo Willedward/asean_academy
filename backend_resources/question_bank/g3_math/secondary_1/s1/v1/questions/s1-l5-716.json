@@ -1,29 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s1-l5-716",
   "bank_key": "g3-sec1-s1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "S1",
   "primary_outcome": "1.1",
-  "title": "Children in 30 families",
-  "difficulty": 5,
+  "title": "Counting households through children",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "30 families were asked how many children they have. Every family has at least 1 child."
-    },
-    {
-      "type": "display_math",
-      "latex": "\\begin{array}{|c|c|c|c|c|}\\hline \\text{Children} & 1 & 2 & 3 & 4\\\\ \\hline \\text{Families} & a & b & 6 & 2\\\\ \\hline\\end{array}"
-    },
-    {
-      "type": "text",
-      "text": "The 30 families have 60 children altogether."
+      "text": "In a village every family has either two or three children. Every child lists their number of siblings once in a survey. The table has equally many entries for one sibling and two siblings. There are eight more two-child families than three-child families."
     }
   ],
   "parts": [
@@ -33,15 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "b"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "How many three-child families are there?"
         }
       ],
       "marks": 4,
@@ -50,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "12",
-        "canonical_latex": "12",
+        "canonical_answer": "16",
+        "canonical_latex": "16",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -63,7 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use two facts: the families add up to 30, and the children add up to 60."
+              "text": "Families do not all contribute the same number of replies."
             }
           ]
         },
@@ -71,20 +55,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "a+b=22"
-            },
-            {
               "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "a+2b+18+8=60"
-            },
-            {
-              "type": "text",
-              "text": ". Subtract the first from the second."
+              "text": "Compare the number of children in each group."
             }
           ]
         }
@@ -93,52 +65,22 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 3,
           "content": [
             {
-              "type": "display_math",
-              "latex": "a+b+8=30\\;\\Rightarrow\\;a+b=22"
+              "type": "text",
+              "text": "For x larger families the two counts are 3x and 2(x + 8). Equating gives x = 16."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "a+2b+26=60\\;\\Rightarrow\\;a+2b=34"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Subtracting: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "b=34-22"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "b=12"
+              "type": "text",
+              "text": "There are 16 three-child families."
             }
           ]
         }
@@ -150,87 +92,17 @@
       "prompt": [
         {
           "type": "text",
-          "text": "What fraction of the families have at least 3 children? Give your answer in its simplest form."
+          "text": "How many two-child families are there?"
         }
       ],
       "marks": 1,
       "primary_outcome": "1.1",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "4/15",
-        "canonical_latex": "\\frac{4}{15}",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "simplest_fraction"
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "6+2"
-            },
-            {
-              "type": "text",
-              "text": " families out of 30."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Simplify "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{8}{30}"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{8}{30}=\\frac{4}{15}"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "A year later, 5 of the families with 1 child each have a second child. How many families now have exactly 2 children?"
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "1.1",
-      "secondary_outcomes": [],
-      "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "17",
-        "canonical_latex": "17",
+        "canonical_answer": "24",
+        "canonical_latex": "24",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -242,7 +114,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Those 5 families move from the '1 child' group to the '2 children' group."
+              "text": "Use the difference in family counts."
             }
           ]
         },
@@ -251,15 +123,63 @@
           "content": [
             {
               "type": "text",
-              "text": "Use "
-            },
-            {
-              "type": "inline_math",
-              "latex": "b=12"
-            },
+              "text": "Add eight."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
             {
               "type": "text",
-              "text": "."
+              "text": "16 + 8 = 24. There are 24."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many entries are in the survey?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "1.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "96",
+        "canonical_latex": "96",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Count both groups of children."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "They contribute equally."
             }
           ]
         }
@@ -272,7 +192,7 @@
           "content": [
             {
               "type": "text",
-              "text": "They join the 12 families with 2 children."
+              "text": "Each group contributes 3 × 16 = 48 entries."
             }
           ]
         },
@@ -282,8 +202,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "12+5=17"
+              "type": "text",
+              "text": "There are 96 in total."
             }
           ]
         }
@@ -302,6 +222,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

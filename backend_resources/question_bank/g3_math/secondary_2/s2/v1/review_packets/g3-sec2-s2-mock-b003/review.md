@@ -40,12 +40,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s2-l4-770 — Raffle tickets
+## s2-l4-770 — Two prize stamps
 
 [Open this question in the HTML preview](index.html#s2-l4-770)
 
 - Outcome: `2.2`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -62,12 +62,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s2-l4-772 — Eating sweets
+## s2-l4-772 — Two ways to change a bag
 
 [Open this question in the HTML preview](index.html#s2-l4-772)
 
 - Outcome: `2.2`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -95,12 +95,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s2-l5-775 — Two numbered balls in order
+## s2-l5-775 — Increasing two-digit numbers
 
 [Open this question in the HTML preview](index.html#s2-l5-775)
 
 - Outcome: `2.2`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `9`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

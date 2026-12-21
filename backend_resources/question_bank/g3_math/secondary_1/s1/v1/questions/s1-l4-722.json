@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s1-l4-722",
   "bank_key": "g3-sec1-s1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "S1",
   "primary_outcome": "1.4",
-  "title": "A steep-looking line graph",
+  "title": "Two equally steep lines",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A line graph's vertical axis starts at 300, and each 1 cm stands for 25 units. The point for January is 4 cm above the bottom of the axis, and the point for June is 8 cm above it."
+      "text": "Two rising line segments on a cumulative distance–time chart have the same printed length and slope. The first covers 2 hours and the second covers 5 hours because the horizontal scale changes. The vertical scale is constant. The total distance covered in these two periods is 80 km."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the value shown for June."
+          "text": "How far in kilometres did the traveller go during the second period?"
         }
       ],
       "marks": 2,
@@ -34,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "500",
-        "canonical_latex": "500",
+        "canonical_answer": "40",
+        "canonical_latex": "40",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -47,7 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The bottom of the axis is 300, not 0."
+              "text": "Which axis keeps its scale?"
             }
           ]
         },
@@ -55,12 +55,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "300+8\\times25"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Equal rises mean equal distances."
             }
           ]
         }
@@ -72,8 +68,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "8\\times25=200"
+              "type": "text",
+              "text": "Both rises are equal and together represent 80 km."
             }
           ]
         },
@@ -83,8 +79,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "300+200=500"
+              "type": "text",
+              "text": "Each represents 40 km."
             }
           ]
         }
@@ -96,7 +92,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The June point is twice as high as the January point. Find the actual percentage increase from January to June."
+          "text": "By how many km/h was the first average speed greater?"
         }
       ],
       "marks": 2,
@@ -105,18 +101,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "25",
-        "canonical_latex": "25",
+        "canonical_answer": "12",
+        "canonical_latex": "12",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "%",
-          "accepted": [
-            "%"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -124,15 +114,7 @@
           "content": [
             {
               "type": "text",
-              "text": "January's value is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "300+4\\times25=400"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Use the actual durations."
             }
           ]
         },
@@ -141,7 +123,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Increase as a percentage of 400."
+              "text": "Do not use printed slopes."
             }
           ]
         }
@@ -154,15 +136,7 @@
           "content": [
             {
               "type": "text",
-              "text": "January: 400; increase "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=100"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The speeds are 20 and 8 km/h."
             }
           ]
         },
@@ -172,8 +146,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{100}{400}\\times100\\%=25\\%"
+              "type": "text",
+              "text": "The difference is 12 km/h."
             }
           ]
         }
@@ -185,7 +159,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How high above the bottom of the axis, in cm, would a point have to be to show double the January value?"
+          "text": "With a uniform time scale, what percentage of the first segment’s horizontal width should the second span?"
         }
       ],
       "marks": 1,
@@ -194,18 +168,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "20",
-        "canonical_latex": "20",
+        "canonical_answer": "250",
+        "canonical_latex": "250",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -213,7 +181,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Double January is 800."
+              "text": "Compare elapsed times."
             }
           ]
         },
@@ -221,12 +189,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "(800-300)\\div25"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Use the first width as the base."
             }
           ]
         }
@@ -234,12 +198,20 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(800-300)\\div25=20"
+              "type": "text",
+              "text": "The width ratio should be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{2}"
+            },
+            {
+              "type": "text",
+              "text": ". That is 250%."
             }
           ]
         }
@@ -258,6 +230,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

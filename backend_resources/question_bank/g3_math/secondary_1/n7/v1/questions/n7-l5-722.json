@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n7-l5-722",
   "bank_key": "g3-sec1-n7-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N7",
   "primary_outcome": "7.4",
-  "title": "Price changes in two steps",
-  "difficulty": 5,
+  "title": "The price on the label",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A shop changes its prices in two steps."
+      "text": "A shop increases a price by 25%. It then discounts the new price by 25%. The final price is 9 dollars below the original."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The price of a lamp was raised by 20%. The new price was then cut by $15. The final price was 5% more than the original price. Find the original price."
+          "text": "Find the original price in dollars."
         }
       ],
       "marks": 3,
@@ -34,18 +34,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "100",
-        "canonical_latex": "100",
+        "canonical_answer": "144",
+        "canonical_latex": "144",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -53,23 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the original price be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "p"
-            },
-            {
-              "type": "text",
-              "text": ". After the rise it is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1.2p"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The percentages use different bases."
             }
           ]
         },
@@ -78,15 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1.2p-15=1.05p"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Work with fractions of the original."
             }
           ]
         }
@@ -95,33 +65,46 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1.2p-15=1.05p"
+              "type": "text",
+              "text": "The two factors give ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{4}"
+            },
+            {
+              "type": "text",
+              "text": ")("
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{4}"
+            },
+            {
+              "type": "text",
+              "text": ") = "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{15}{16}"
+            },
+            {
+              "type": "text",
+              "text": ". The missing sixteenth is 9 dollars."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "0.15p=15"
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "p=100"
+              "type": "text",
+              "text": "The original is 144 dollars."
             }
           ]
         }
@@ -133,7 +116,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The price of a fan was raised by 25%. The new price was then reduced by 20%, and finally $6 was taken off. The final price was $54. Find the original price."
+          "text": "Find the increased price in dollars."
         }
       ],
       "marks": 2,
@@ -142,18 +125,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "60",
-        "canonical_latex": "60",
+        "canonical_answer": "180",
+        "canonical_latex": "180",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -161,23 +138,7 @@
           "content": [
             {
               "type": "text",
-              "text": "A 25% rise multiplies by "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1.25"
-            },
-            {
-              "type": "text",
-              "text": "; a 20% cut multiplies by "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0.8"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Return to the original price."
             }
           ]
         },
@@ -186,23 +147,7 @@
           "content": [
             {
               "type": "text",
-              "text": "What is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1.25\\times0.8"
-            },
-            {
-              "type": "text",
-              "text": "? Then solve for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "q"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Add one quarter."
             }
           ]
         }
@@ -214,20 +159,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "1.25\\times0.8=1"
-            },
-            {
               "type": "text",
-              "text": ", so after the two percentage changes the price is back to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "q"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "One quarter of 144 is 36."
             }
           ]
         },
@@ -237,8 +170,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "q-6=54\\;\\Rightarrow\\;q=60"
+              "type": "text",
+              "text": "The increased price is 180 dollars."
             }
           ]
         }
@@ -250,7 +183,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "For the lamp in part (a), by how many dollars should the raised price have been cut so that the final price equalled the original price?"
+          "text": "What percentage discount on the increased price would restore the original price exactly?"
         }
       ],
       "marks": 2,
@@ -264,13 +197,7 @@
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -278,15 +205,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The raised price was "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1.2\\times100"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Choose the base for the discount."
             }
           ]
         },
@@ -295,7 +214,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Cut it back down to the original price."
+              "text": "Divide the reduction by the higher price."
             }
           ]
         }
@@ -308,11 +227,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Raised price "
+              "text": "The required fraction is "
             },
             {
               "type": "inline_math",
-              "latex": "=120"
+              "latex": "\\frac{36}{180}"
+            },
+            {
+              "type": "text",
+              "text": " = "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{5}"
             },
             {
               "type": "text",
@@ -326,8 +253,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "120-100=20"
+              "type": "text",
+              "text": "The discount is 20%."
             }
           ]
         }
@@ -346,6 +273,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

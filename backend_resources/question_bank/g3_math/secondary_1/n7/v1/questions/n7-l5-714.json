@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n7-l5-714",
   "bank_key": "g3-sec1-n7-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N7",
   "primary_outcome": "7.4",
-  "title": "Three siblings' ages",
-  "difficulty": 5,
+  "title": "Two birthdays",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "The ages of three siblings add up to 43. The middle child is 4 years older than the youngest. In 3 years' time, the eldest will be twice as old as the youngest will be then."
+      "text": "Six years ago a parent was three times a child’s age. In six years the parent will be twice the child’s age. Their birthdays coincide."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How old is the youngest now?"
+          "text": "How old is the child now, in years?"
         }
       ],
       "marks": 4,
@@ -34,18 +34,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "9",
-        "canonical_latex": "9",
+        "canonical_answer": "18",
+        "canonical_latex": "18",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "years",
-          "accepted": [
-            "years"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -53,31 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the youngest be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y"
-            },
-            {
-              "type": "text",
-              "text": ". In 3 years the eldest will be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2(y+3)"
-            },
-            {
-              "type": "text",
-              "text": ", so the eldest is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2(y+3)-3"
-            },
-            {
-              "type": "text",
-              "text": " now."
+              "text": "The age gap never changes."
             }
           ]
         },
@@ -86,7 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Add the three ages and set the total to 43."
+              "text": "Six years ago the gap was twice the child’s age then."
             }
           ]
         }
@@ -95,52 +65,22 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 3,
           "content": [
             {
               "type": "text",
-              "text": "Eldest now: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2(y+3)-3=2y+3"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "For current age x, 2(x − 6) = x + 6."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "y+(y+4)+(2y+3)=43"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "4y=36"
-            }
-          ]
-        },
-        {
-          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "y=9"
+              "type": "text",
+              "text": "The child is 18."
             }
           ]
         }
@@ -152,7 +92,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many years ago was the eldest's age equal to the sum of the other two siblings' ages?"
+          "text": "How old is the parent now?"
         }
       ],
       "marks": 2,
@@ -161,18 +101,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "1",
-        "canonical_latex": "1",
+        "canonical_answer": "42",
+        "canonical_latex": "42",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "years",
-          "accepted": [
-            "years"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -180,15 +114,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The ages now are 9, 13 and 21. Go back "
-            },
-            {
-              "type": "inline_math",
-              "latex": "t"
-            },
-            {
-              "type": "text",
-              "text": " years."
+              "text": "Use the earlier birthday."
             }
           ]
         },
@@ -197,15 +123,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "21-t=(9-t)+(13-t)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Advance both ages by six."
             }
           ]
         }
@@ -217,8 +135,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "21-t=22-2t"
+              "type": "text",
+              "text": "3 × 12 + 6 = 42."
             }
           ]
         },
@@ -228,8 +146,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "t=1"
+              "type": "text",
+              "text": "The parent is 42."
             }
           ]
         }
@@ -241,15 +159,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "In how many years' time will the eldest be "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{3}{2}"
-        },
-        {
-          "type": "text",
-          "text": " times as old as the middle child?"
+          "text": "In how many years will the child be two thirds of the parent’s age?"
         }
       ],
       "marks": 2,
@@ -258,18 +168,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "3",
-        "canonical_latex": "3",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "years",
-          "accepted": [
-            "years"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -277,31 +181,7 @@
           "content": [
             {
               "type": "text",
-              "text": "In "
-            },
-            {
-              "type": "inline_math",
-              "latex": "t"
-            },
-            {
-              "type": "text",
-              "text": " years the eldest is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "21+t"
-            },
-            {
-              "type": "text",
-              "text": " and the middle child is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "13+t"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Write both ages at the same future date."
             }
           ]
         },
@@ -310,15 +190,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2(21+t)=3(13+t)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Add the same time to each."
             }
           ]
         }
@@ -330,8 +202,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "42+2t=39+3t"
+              "type": "text",
+              "text": "3(18 + t) = 2(42 + t)."
             }
           ]
         },
@@ -341,8 +213,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "t=3"
+              "type": "text",
+              "text": "So t = 30 years."
             }
           ]
         }
@@ -361,6 +233,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

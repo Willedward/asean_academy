@@ -1,19 +1,24 @@
 [
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s1-l4-019",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "S1",
     "primary_outcome": "1.1",
-    "title": "Counting brothers and sisters",
+    "title": "Borrowers counted more than once",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "Each of 40 readers borrowed either two or three different books from a display of three titles. The borrowing table shows 32 readers for A, 33 for B and 29 for C. Each reader is counted once for each title they borrowed."
+      }
+    ],
     "parts": [
       {
         "position": 1,
@@ -21,31 +26,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "40 students were asked how many brothers and sisters they have. The frequencies for 0, 1, 2, 3 and 4 brothers and sisters were 6, "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": ", "
-          },
-          {
-            "type": "inline_math",
-            "latex": "2x-1"
-          },
-          {
-            "type": "text",
-            "text": ", "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x+3"
-          },
-          {
-            "type": "text",
-            "text": " and 4. How many students have exactly 2 brothers and sisters?"
+            "text": "How many readers borrowed all three titles?"
           }
         ],
         "marks": 4,
@@ -54,8 +35,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "13",
-          "canonical_latex": "13",
+          "canonical_answer": "14",
+          "canonical_latex": "14",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -67,7 +48,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The frequencies add up to the number of students."
+                "text": "Count the entries made by one reader."
               }
             ]
           },
@@ -76,23 +57,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "6+x+(2x-1)+(x+3)+4=40"
-              },
-              {
-                "type": "text",
-                "text": ", then work out "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2x-1"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Give each reader two entries first."
               }
             ]
           }
@@ -102,41 +67,19 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "6+x+2x-1+x+3+4=40"
+                "type": "text",
+                "text": "There are 94 entries. Two each would make 80, and each reader of all three adds exactly one extra entry."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 3
           },
           {
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "4x+12=40"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x=7"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "2(7)-1=13"
+                "type": "text",
+                "text": "94 − 80 = 14 readers."
               }
             ],
             "mark_type": "A",
@@ -157,24 +100,29 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s1-l4-020",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "S1",
     "primary_outcome": "1.2",
-    "title": "How students travel",
+    "title": "A smudged survey total",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "A pie chart shows how between 70 and 90 pupils travel to school. Each chose one mode. The cycling sector is 135° and the walking sector is 72°. The rest go by bus or car. The bus count is one more than twice the car count."
+      }
+    ],
     "parts": [
       {
         "position": 1,
@@ -182,31 +130,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A pie chart shows how 480 students travel to school. The angle for bus is twice the angle for car, and the angle for walking is "
-          },
-          {
-            "type": "inline_math",
-            "latex": "30^\\circ"
-          },
-          {
-            "type": "text",
-            "text": " more than the angle for car. The angle for cycling is "
-          },
-          {
-            "type": "inline_math",
-            "latex": "54^\\circ"
-          },
-          {
-            "type": "text",
-            "text": " and the angle for MRT is "
-          },
-          {
-            "type": "inline_math",
-            "latex": "96^\\circ"
-          },
-          {
-            "type": "text",
-            "text": ". How many students walk to school?"
+            "text": "How many pupils go by bus?"
           }
         ],
         "marks": 5,
@@ -215,8 +139,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "100",
-          "canonical_latex": "100",
+          "canonical_answer": "23",
+          "canonical_latex": "23",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -228,23 +152,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let the car angle be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "c^\\circ"
-              },
-              {
-                "type": "text",
-                "text": ". The five angles add up to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "360^\\circ"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Use the fact that every sector counts whole pupils."
               }
             ]
           },
@@ -253,7 +161,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the walking angle, then the fraction of 480 it stands for."
+                "text": "Which totals allow both "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{3}{8}"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{5}"
+              },
+              {
+                "type": "text",
+                "text": " of the pupils to be whole numbers?"
               }
             ]
           }
@@ -263,60 +187,19 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "c+2c+(c+30)+54+96=360"
+                "type": "text",
+                "text": "The total is a multiple of 8 and 5, hence 80. After 30 cyclists and 16 walkers, 34 remain. If c travel by car then 3c + 1 = 34, giving c = 11."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 4
           },
           {
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "4c+180=360\\;\\Rightarrow\\;c=45"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
                 "type": "text",
-                "text": "Walking angle "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=75^\\circ"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{75}{360}\\times480"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 5,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "100"
+                "text": "The bus count is 23."
               }
             ],
             "mark_type": "A",
@@ -337,24 +220,29 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s1-l4-021",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "S1",
     "primary_outcome": "1.3",
-    "title": "From a bar chart to a pie chart",
+    "title": "The missing age boundary",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "A grouped bar chart records 9, 14, 11 and 6 pupils in the age bands 10–11, 12–13, 14–15 and 16–17. Only these totals survive. A new pie chart must show the share aged 13 to 15 inclusive, using ages in completed years."
+      }
+    ],
     "parts": [
       {
         "position": 1,
@@ -362,71 +250,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A bar chart shows the numbers of four kinds of plant sold: 18 of kind "
-          },
-          {
-            "type": "inline_math",
-            "latex": "A"
-          },
-          {
-            "type": "text",
-            "text": ", 24 of kind "
-          },
-          {
-            "type": "inline_math",
-            "latex": "B"
-          },
-          {
-            "type": "text",
-            "text": ", "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": " of kind "
-          },
-          {
-            "type": "inline_math",
-            "latex": "C"
-          },
-          {
-            "type": "text",
-            "text": " and 30 of kind "
-          },
-          {
-            "type": "inline_math",
-            "latex": "D"
-          },
-          {
-            "type": "text",
-            "text": ". The same data is then shown in a pie chart, where kind "
-          },
-          {
-            "type": "inline_math",
-            "latex": "C"
-          },
-          {
-            "type": "text",
-            "text": " has an angle of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "120^\\circ"
-          },
-          {
-            "type": "text",
-            "text": ". Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "What is the difference in degrees between the largest and smallest possible angles of that sector?"
           }
         ],
         "marks": 4,
@@ -435,8 +259,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "36",
-          "canonical_latex": "36",
+          "canonical_answer": "126",
+          "canonical_latex": "126",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -447,36 +271,8 @@
             "stage": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "120^\\circ"
-              },
-              {
                 "type": "text",
-                "text": " is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{3}"
-              },
-              {
-                "type": "text",
-                "text": " of the pie chart, so kind "
-              },
-              {
-                "type": "inline_math",
-                "latex": "C"
-              },
-              {
-                "type": "text",
-                "text": " is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{3}"
-              },
-              {
-                "type": "text",
-                "text": " of all the plants."
+                "text": "Identify the band cut by the new boundary."
               }
             ]
           },
@@ -485,15 +281,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=\\frac{1}{3}(72+x)"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Consider both extreme splits of the band."
               }
             ]
           }
@@ -504,48 +292,26 @@
             "content": [
               {
                 "type": "text",
-                "text": "The other kinds total "
-              },
-              {
-                "type": "inline_math",
-                "latex": "18+24+30=72"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "All 11 in the third band count. Between 0 and 14 in the second band can be 13, so the range spans 14 pupils."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 3
           },
           {
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{x}{72+x}=\\frac{120}{360}=\\frac{1}{3}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
+                "type": "text",
+                "text": "The difference is "
+              },
               {
-                "type": "display_math",
-                "latex": "3x=72+x"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
+                "type": "inline_math",
+                "latex": "\\frac{14}{40}"
+              },
               {
-                "type": "display_math",
-                "latex": "x=36"
+                "type": "text",
+                "text": " × 360° = 126°."
               }
             ],
             "mark_type": "A",
@@ -566,24 +332,29 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s1-l5-008",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "S1",
     "primary_outcome": "1.4",
-    "title": "A bar chart that does not start at zero",
-    "difficulty": 5,
+    "title": "A misleading fundraising poster",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "Two bars show donations on the same linear scale. The taller bar is four times the visible height of the shorter. If the axis started 20 dollars lower, with both donations unchanged, the taller bar would look twice as high as the shorter. The donations total 170 dollars."
+      }
+    ],
     "parts": [
       {
         "position": 1,
@@ -591,55 +362,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "On a bar chart, the vertical axis starts at "
-          },
-          {
-            "type": "inline_math",
-            "latex": "k"
-          },
-          {
-            "type": "text",
-            "text": " instead of 0. The bar for shop "
-          },
-          {
-            "type": "inline_math",
-            "latex": "A"
-          },
-          {
-            "type": "text",
-            "text": " shows a value of 150 and the bar for shop "
-          },
-          {
-            "type": "inline_math",
-            "latex": "B"
-          },
-          {
-            "type": "text",
-            "text": " shows a value of 110. On the chart, bar "
-          },
-          {
-            "type": "inline_math",
-            "latex": "A"
-          },
-          {
-            "type": "text",
-            "text": " looks exactly 3 times as tall as bar "
-          },
-          {
-            "type": "inline_math",
-            "latex": "B"
-          },
-          {
-            "type": "text",
-            "text": ". Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "k"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "At what dollar value did the axis originally start?"
           }
         ],
         "marks": 4,
@@ -648,8 +371,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "90",
-          "canonical_latex": "90",
+          "canonical_answer": "60",
+          "canonical_latex": "60",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -661,15 +384,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Each bar's drawn height stands for its value minus "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Measure each visible height in dollars above the baseline."
               }
             ]
           },
@@ -678,15 +393,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "150-k=3(110-k)"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Moving the baseline adds 20 to each height."
               }
             ]
           }
@@ -697,56 +404,18 @@
             "content": [
               {
                 "type": "text",
-                "text": "Drawn heights: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "150-k"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "110-k"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "If the shorter visible amount is x, then 4x + 20 = 2(x + 20), giving x = 10. The two visible amounts total 50."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 3
           },
           {
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "150-k=3(110-k)"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "2k=180"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "k=90"
+                "type": "text",
+                "text": "The other 120 dollars count the baseline twice. It starts at 60 dollars."
               }
             ],
             "mark_type": "A",
@@ -767,7 +436,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   }
 ]

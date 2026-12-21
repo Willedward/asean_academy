@@ -29,7 +29,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s2-l5-508 — Red, blue and green sectors
+## s2-l5-508 — Twelve sectors
 
 [Open this question in the HTML preview](index.html#s2-l5-508)
 
@@ -40,12 +40,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s2-l5-509 — Estimating the white balls
+## s2-l5-509 — A claim about a bag
 
 [Open this question in the HTML preview](index.html#s2-l5-509)
 
 - Outcome: `2.1`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `6`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -62,12 +62,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s2-l5-510 — Cupcakes on the edge
+## s2-l5-510 — A tray with a missing label
 
 [Open this question in the HTML preview](index.html#s2-l5-510)
 
 - Outcome: `2.2`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `6`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

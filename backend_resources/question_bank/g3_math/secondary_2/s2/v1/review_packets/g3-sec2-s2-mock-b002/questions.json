@@ -1212,22 +1212,22 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s2-l4-761",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "S2",
     "primary_outcome": "2.2",
-    "title": "Favourite fruits",
-    "difficulty": 4,
+    "title": "Raffle colours",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "In a group of 40 pupils, 24 like durian and 18 like rambutan. The number of pupils who like neither fruit is half the number who like both fruits."
+        "text": "Two fifths of a tray of tickets are yellow and twice as many are blue as white. These are the only three colours. Adding four yellow tickets makes yellow exactly as likely as all other colours combined on a random draw."
       }
     ],
     "parts": [
@@ -1237,10 +1237,89 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many pupils like both fruits?"
+            "text": "How many tickets were there at first?"
           }
         ],
         "marks": 3,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "20",
+          "canonical_latex": "20",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The non-yellow count is unchanged."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Its share falls from three fifths to one half."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{3n}{5}"
+              },
+              {
+                "type": "text",
+                "text": " = "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{n + 4}{2}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 2
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "This gives n = 20."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How many tickets are white?"
+          }
+        ],
+        "marks": 2,
         "primary_outcome": "2.2",
         "secondary_outcomes": [],
         "response": {
@@ -1259,23 +1338,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": " pupils like both. Then "
-              },
-              {
-                "type": "inline_math",
-                "latex": "24+18-x"
-              },
-              {
-                "type": "text",
-                "text": " like at least one fruit."
+                "text": "Use the initial total."
               }
             ]
           },
@@ -1284,7 +1347,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Pupils who like at least one fruit plus those who like neither make 40."
+                "text": "Split the remaining tickets in a two-to-one ratio."
               }
             ]
           }
@@ -1295,23 +1358,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Neither: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{x}{2}"
-              },
-              {
-                "type": "text",
-                "text": ". At least one: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "42-x"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The 12 non-yellow tickets make three equal shares."
               }
             ],
             "mark_type": "M",
@@ -1321,104 +1368,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "42-x+\\frac{x}{2}=40"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x=4"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "A pupil is chosen at random. Find the probability that the pupil likes exactly one of the two fruits. Give your answer as a fraction in its simplest form."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "17/20",
-          "canonical_latex": "\\frac{17}{20}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
                 "type": "text",
-                "text": "Durian only is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "24-4"
-              },
-              {
-                "type": "text",
-                "text": "; rambutan only is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "18-4"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Add them and divide by 40."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "20+14=34"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{34}{40}=\\frac{17}{20}"
+                "text": "That leaves 4 white."
               }
             ],
             "mark_type": "A",
@@ -1432,7 +1383,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the probability that the pupil likes rambutan but not durian. Give your answer as a fraction in its simplest form."
+            "text": "What is the probability of blue after the addition? Give a fraction in lowest terms."
           }
         ],
         "marks": 1,
@@ -1441,8 +1392,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "7/20",
-          "canonical_latex": "\\frac{7}{20}",
+          "canonical_expression": "1/3",
+          "canonical_latex": "\\frac{1}{3}",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -1456,7 +1407,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Rambutan but not durian is rambutan only."
+                "text": "Check the new denominator."
               }
             ]
           },
@@ -1464,12 +1415,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "18-4=14"
-              },
-              {
                 "type": "text",
-                "text": " pupils."
+                "text": "Blue tickets are unchanged."
               }
             ]
           }
@@ -1479,11 +1426,19 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{14}{40}=\\frac{7}{20}"
+                "type": "text",
+                "text": "There are 8 blue out of 24. This gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{3}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -1501,51 +1456,27 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s2-l4-762",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "S2",
     "primary_outcome": "2.2",
-    "title": "A lost card",
-    "difficulty": 4,
+    "title": "The absent tile",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "Twenty cards are numbered 1 to 20. One card is lost, and a card is then picked at random from the 19 that are left. The probability that it is even is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\frac{9}{19}"
-      },
-      {
-        "type": "text",
-        "text": ", the probability that it is a multiple of 3 is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\frac{5}{19}"
-      },
-      {
-        "type": "text",
-        "text": " and the probability that it is greater than 15 is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\frac{4}{19}"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": "Twelve tiles numbered 1 to 12 are shuffled. One is lost. The sum of the remaining labels is 70. A tile is drawn uniformly from those left."
       }
     ],
     "parts": [
@@ -1555,7 +1486,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the number on the lost card."
+            "text": "Which number was lost?"
           }
         ],
         "marks": 3,
@@ -1564,8 +1495,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "18",
-          "canonical_latex": "18",
+          "canonical_answer": "8",
+          "canonical_latex": "8",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1577,7 +1508,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Of the 20 cards, 10 are even, 6 are multiples of 3 and 5 are greater than 15."
+                "text": "Compare the two sums."
               }
             ]
           },
@@ -1586,7 +1517,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Each count has dropped by one, so the lost card is in all three groups."
+                "text": "Pair the first number with the last."
               }
             ]
           }
@@ -1597,29 +1528,18 @@
             "content": [
               {
                 "type": "text",
-                "text": "The lost card is even and a multiple of 3, so it is a multiple of 6: 6, 12 or 18."
+                "text": "Six pairs of 13 total 78."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 2
           },
           {
             "position": 2,
             "content": [
               {
                 "type": "text",
-                "text": "It is also greater than 15."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "18"
+                "text": "The lost tile is 78 − 70 = 8."
               }
             ],
             "mark_type": "A",
@@ -1633,7 +1553,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the probability that the card picked is a prime number. Give your answer as a fraction."
+            "text": "What is the probability that the drawn number divides the lost number or is a multiple of it? Give a fraction in lowest terms."
           }
         ],
         "marks": 1,
@@ -1642,8 +1562,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "8/19",
-          "canonical_latex": "\\frac{8}{19}",
+          "canonical_expression": "3/11",
+          "canonical_latex": "\\frac{3}{11}",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -1657,7 +1577,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "List the primes up to 20."
+                "text": "List the possible labels."
               }
             ]
           },
@@ -1666,7 +1586,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The lost card is not prime."
+                "text": "Remove the absent label."
               }
             ]
           }
@@ -1677,18 +1597,18 @@
             "content": [
               {
                 "type": "text",
-                "text": "2, 3, 5, 7, 11, 13, 17 and 19 are all left: "
+                "text": "Only 1, 2 and 4 qualify. The chance is "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{8}{19}"
+                "latex": "\\frac{3}{11}"
               },
               {
                 "type": "text",
                 "text": "."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -1699,7 +1619,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the probability that the card picked is a multiple of 4. Give your answer as a fraction."
+            "text": "What is the probability that the drawn number is exactly half the missing number? Give a fraction in lowest terms."
           }
         ],
         "marks": 1,
@@ -1708,8 +1628,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "5/19",
-          "canonical_latex": "\\frac{5}{19}",
+          "canonical_expression": "1/11",
+          "canonical_latex": "\\frac{1}{11}",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -1723,7 +1643,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "List the multiples of 4 up to 20."
+                "text": "How many tiles remain?"
               }
             ]
           },
@@ -1732,7 +1652,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Check whether the lost card is one of them."
+                "text": "Only one has the required value."
               }
             ]
           }
@@ -1743,18 +1663,18 @@
             "content": [
               {
                 "type": "text",
-                "text": "4, 8, 12, 16 and 20 are all left: "
+                "text": "The required tile is 4. One out of eleven gives "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{5}{19}"
+                "latex": "\\frac{1}{11}"
               },
               {
                 "type": "text",
                 "text": "."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -1772,35 +1692,27 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s2-l5-763",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "S2",
     "primary_outcome": "2.2",
-    "title": "Choosing a pair",
-    "difficulty": 5,
+    "title": "Even totals on a draw",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "Two pupils from a class of "
-      },
-      {
-        "type": "inline_math",
-        "latex": "n"
-      },
-      {
-        "type": "text",
-        "text": " pupils are chosen at random to represent the class. Every pair of pupils is equally likely, and there are 105 possible pairs."
+        "text": "Cards 1 to 10 are shuffled and two are drawn without replacement. Every unordered pair is equally likely."
       }
     ],
     "parts": [
@@ -1810,29 +1722,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "n"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "What is the chance that their sum is even? Give a fraction in lowest terms."
           }
         ],
         "marks": 3,
         "primary_outcome": "2.2",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "15",
-          "canonical_latex": "15",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "4/9",
+          "canonical_latex": "\\frac{4}{9}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
         },
         "hints": [
           {
@@ -1840,23 +1746,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Each of the "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n"
-              },
-              {
-                "type": "text",
-                "text": " pupils can pair with "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n-1"
-              },
-              {
-                "type": "text",
-                "text": " others, but this counts every pair twice."
+                "text": "Which pairs give odd totals?"
               }
             ]
           },
@@ -1865,15 +1755,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{n(n-1)}{2}=105"
-              },
-              {
-                "type": "text",
-                "text": " by factorising."
+                "text": "Count the opposite parities first."
               }
             ]
           }
@@ -1883,38 +1765,27 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "n^2-n-210=0"
+                "type": "text",
+                "text": "There are 45 pairs in all and 5 × 5 = 25 odd totals."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 2
           },
           {
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "(n-15)(n+14)=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
                 "type": "inline_math",
-                "latex": "n"
+                "latex": "\\frac{20}{45}"
               },
               {
                 "type": "text",
-                "text": " is positive, so "
+                "text": " = "
               },
               {
                 "type": "inline_math",
-                "latex": "n=15"
+                "latex": "\\frac{4}{9}"
               },
               {
                 "type": "text",
@@ -1932,21 +1803,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The class has 6 girls. How many of the possible pairs are two boys?"
+            "text": "What is the chance that the sum is a multiple of four? Give a fraction in lowest terms."
           }
         ],
         "marks": 2,
         "primary_outcome": "2.2",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "36",
-          "canonical_latex": "36",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "2/9",
+          "canonical_latex": "\\frac{2}{9}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
         },
         "hints": [
           {
@@ -1954,7 +1827,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "There are 9 boys."
+                "text": "Group the cards by remainder on division by four."
               }
             ]
           },
@@ -1963,7 +1836,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Count the pairs of boys in the same way as in part (a)."
+                "text": "Pair remainders 1 and 3, or two 0s, or two 2s."
               }
             ]
           }
@@ -1973,8 +1846,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{9\\times8}{2}"
+                "type": "text",
+                "text": "The groups have sizes 2, 3, 3, 2 for remainders 0 through 3. The counts are 6 + 1 + 3 = 10."
               }
             ],
             "mark_type": "M",
@@ -1984,8 +1857,20 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "36"
+                "type": "inline_math",
+                "latex": "\\frac{10}{45}"
+              },
+              {
+                "type": "text",
+                "text": " = "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{2}{9}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -1999,7 +1884,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the probability that the pair is one boy and one girl. Give your answer as a fraction in its simplest form."
+            "text": "Among just the pairs with even totals, what fraction have totals divisible by four? Give a fraction in lowest terms."
           }
         ],
         "marks": 2,
@@ -2008,8 +1893,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "18/35",
-          "canonical_latex": "\\frac{18}{35}",
+          "canonical_expression": "1/2",
+          "canonical_latex": "\\frac{1}{2}",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -2023,7 +1908,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Each of the 9 boys can be paired with each of the 6 girls."
+                "text": "Restrict the denominator."
               }
             ]
           },
@@ -2032,7 +1917,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Divide by the 105 pairs."
+                "text": "There were 20 even pairs."
               }
             ]
           }
@@ -2042,8 +1927,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "9\\times6=54"
+                "type": "text",
+                "text": "Of these, 10 qualify."
               }
             ],
             "mark_type": "M",
@@ -2053,8 +1938,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{54}{105}=\\frac{18}{35}"
+                "type": "text",
+                "text": "The fraction is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{2}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -2068,23 +1961,21 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the probability that the pair includes at least one girl. Give your answer as a fraction in its simplest form."
+            "text": "How many pairs have an odd total?"
           }
         ],
         "marks": 1,
         "primary_outcome": "2.2",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "23/35",
-          "canonical_latex": "\\frac{23}{35}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "25",
+          "canonical_latex": "25",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
         },
         "hints": [
           {
@@ -2092,7 +1983,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use the pairs that are two boys."
+                "text": "Pair different parities."
               }
             ]
           },
@@ -2100,12 +1991,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "P(\\text{at least one girl})=1-P(\\text{two boys})"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "Choose one of each."
               }
             ]
           }
@@ -2115,11 +2002,11 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "1-\\frac{36}{105}=\\frac{69}{105}=\\frac{23}{35}"
+                "type": "text",
+                "text": "Five choices for each give 5 × 5. There are 25 pairs."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -2137,39 +2024,31 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s2-l5-764",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "S2",
     "primary_outcome": "2.2",
-    "title": "Two balls taken together",
-    "difficulty": 5,
+    "title": "The size of a bag",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A bag holds "
+        "text": "A bag has equal positive numbers of black and white balls. Two balls are drawn uniformly without replacement. The chance of different colours is "
       },
       {
         "type": "inline_math",
-        "latex": "n"
-      },
-      {
-        "type": "text",
-        "text": " balls: 4 are red and the rest are blue. Two balls are taken out together at random, so every pair of balls is equally likely. The probability that both balls are red is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\frac{2}{15}"
+        "latex": "\\frac{5}{9}"
       },
       {
         "type": "text",
@@ -2183,15 +2062,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "n"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "How many balls are in the bag?"
           }
         ],
         "marks": 4,
@@ -2213,23 +2084,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "From "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n"
-              },
-              {
-                "type": "text",
-                "text": " balls there are "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{n(n-1)}{2}"
-              },
-              {
-                "type": "text",
-                "text": " pairs. Count the pairs of red balls the same way."
+                "text": "Fix the colour of the first ball."
               }
             ]
           },
@@ -2238,15 +2093,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "There are 6 red pairs, so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{6}{n(n-1)\\div2}=\\frac{2}{15}"
-              },
-              {
-                "type": "text",
-                "text": ". Form a quadratic and factorise."
+                "text": "Whichever colour comes first, the same number of opposite balls remain."
               }
             ]
           }
@@ -2257,48 +2104,26 @@
             "content": [
               {
                 "type": "text",
-                "text": "Red pairs: "
+                "text": "With k of each, the chance is k ÷ (2k − 1) = "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{4\\times3}{2}=6"
+                "latex": "\\frac{5}{9}"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ". Thus 9k = 10k − 5 and k = 5."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 3
           },
           {
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{12}{n(n-1)}=\\frac{2}{15}\\quad\\Rightarrow\\quad n(n-1)=90"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "(n-10)(n+9)=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "n=10"
+                "type": "text",
+                "text": "There are 10 balls."
               }
             ],
             "mark_type": "A",
@@ -2312,7 +2137,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the probability that both balls are blue. Give your answer as a fraction in its simplest form."
+            "text": "What is the probability of matching colours? Give a fraction in lowest terms."
           }
         ],
         "marks": 2,
@@ -2321,8 +2146,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "1/3",
-          "canonical_latex": "\\frac{1}{3}",
+          "canonical_expression": "4/9",
+          "canonical_latex": "\\frac{4}{9}",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -2336,7 +2161,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "There are 6 blue balls and 45 pairs in all."
+                "text": "Consider the balls left."
               }
             ]
           },
@@ -2345,7 +2170,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Count the pairs of blue balls."
+                "text": "How many match the first?"
               }
             ]
           }
@@ -2356,15 +2181,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Blue pairs: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{6\\times5}{2}=15"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Four of the nine match."
               }
             ],
             "mark_type": "M",
@@ -2374,8 +2191,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{15}{45}=\\frac{1}{3}"
+                "type": "text",
+                "text": "The probability is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{4}{9}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -2389,10 +2214,76 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the probability that the two balls are different colours. Give your answer as a fraction in its simplest form."
+            "text": "If the first ball were replaced before the second draw, what would be the chance of different colours? Give a fraction in lowest terms."
           }
         ],
         "marks": 1,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "1/2",
+          "canonical_latex": "\\frac{1}{2}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The original balance is restored."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Half are opposite to the first."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Five of ten are opposite. That gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{2}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "label": "d",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Instead, repaint one white ball black in the original bag and draw two without replacement. Find the probability of different colours. Give a fraction in lowest terms."
+          }
+        ],
+        "marks": 2,
         "primary_outcome": "2.2",
         "secondary_outcomes": [],
         "response": {
@@ -2413,7 +2304,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Every pair is two red, two blue or one of each."
+                "text": "Now the first colour matters."
               }
             ]
           },
@@ -2422,65 +2313,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Subtract the answers for two red and two blue from 1."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "1-\\frac{6}{45}-\\frac{15}{45}=\\frac{24}{45}=\\frac{8}{15}"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 4,
-        "label": "d",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "One more red ball is put into the bag. Find the new probability that two balls taken out together are both red. Give your answer as a fraction in its simplest form."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "2/11",
-          "canonical_latex": "\\frac{2}{11}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The bag now holds 11 balls, 5 of them red."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Count the red pairs and all the pairs again."
+                "text": "Count mixed pairs directly."
               }
             ]
           }
@@ -2491,23 +2324,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Red pairs: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{5\\times4}{2}=10"
-              },
-              {
-                "type": "text",
-                "text": ". All pairs: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{11\\times10}{2}=55"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Six black and four white make 24 mixed pairs among 45."
               }
             ],
             "mark_type": "M",
@@ -2517,8 +2334,20 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{10}{55}=\\frac{2}{11}"
+                "type": "inline_math",
+                "latex": "\\frac{24}{45}"
+              },
+              {
+                "type": "text",
+                "text": " = "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{8}{15}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -2539,423 +2368,19 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s2-l5-765",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "S2",
     "primary_outcome": "2.2",
-    "title": "Beads in a jar",
-    "difficulty": 5,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "A jar holds red beads and yellow beads in the ratio "
-      },
-      {
-        "type": "inline_math",
-        "latex": "7:5"
-      },
-      {
-        "type": "text",
-        "text": ". Kim takes out 10 red beads and puts in 6 yellow beads. A bead is then taken at random, and red and yellow are equally likely."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "How many beads were in the jar at first?"
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "96",
-          "canonical_latex": "96",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Let there be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "7k"
-              },
-              {
-                "type": "text",
-                "text": " red and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "5k"
-              },
-              {
-                "type": "text",
-                "text": " yellow beads at first."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Equally likely means the numbers of red and yellow beads are now equal."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "7k-10=5k+6"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "k=8"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "text",
-                "text": "At first there were "
-              },
-              {
-                "type": "inline_math",
-                "latex": "12\\times8=96"
-              },
-              {
-                "type": "text",
-                "text": " beads."
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Kim then removes some yellow beads, so that the probability of taking a red bead becomes "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{2}{3}"
-          },
-          {
-            "type": "text",
-            "text": ". How many yellow beads does she remove?"
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "23",
-          "canonical_latex": "23",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "After the first change there are 46 red and 46 yellow beads."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Red must be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{2}{3}"
-              },
-              {
-                "type": "text",
-                "text": " of the jar, so yellow is half the number of red."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{46}{92-y}=\\frac{2}{3}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "y=23"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Finally she adds the same number of red beads and yellow beads, so that the probability of taking a red bead becomes "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{3}{5}"
-          },
-          {
-            "type": "text",
-            "text": ". How many beads of each colour does she add?"
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "23",
-          "canonical_latex": "23",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The jar now holds 46 red and 23 yellow beads. Let her add "
-              },
-              {
-                "type": "inline_math",
-                "latex": "z"
-              },
-              {
-                "type": "text",
-                "text": " of each."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{46+z}{69+2z}=\\frac{3}{5}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{46+z}{69+2z}=\\frac{3}{5}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "230+5z=207+6z"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "z=23"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 4,
-        "label": "d",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "How many beads are in the jar at the end?"
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "115",
-          "canonical_latex": "115",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Add "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2z"
-              },
-              {
-                "type": "text",
-                "text": " beads to the 69 in the jar after part (b)."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Use "
-              },
-              {
-                "type": "inline_math",
-                "latex": "z"
-              },
-              {
-                "type": "text",
-                "text": " from part (c)."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "69+2\\times23=115"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 9,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "s2-l5-766",
-    "bank_key": "g3-sec2-s2-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_2",
-    "topic_code": "S2",
-    "primary_outcome": "2.2",
-    "title": "Swimming and badminton",
+    "title": "Sealed sets of ribbons",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -2963,31 +2388,23 @@
     "stem": [
       {
         "type": "text",
-        "text": "In a group of 60 students, each student swims, plays badminton, does both or does neither. For a student chosen at random, the probability that the student swims is "
+        "text": "A box contains at most 80 ribbons. A uniform draw gives red with probability "
       },
       {
         "type": "inline_math",
-        "latex": "\\frac{1}{2}"
+        "latex": "\\frac{3}{10}"
       },
       {
         "type": "text",
-        "text": ", the probability that the student plays badminton is "
+        "text": " and blue with probability "
       },
       {
         "type": "inline_math",
-        "latex": "\\frac{2}{5}"
+        "latex": "\\frac{1}{5}"
       },
       {
         "type": "text",
-        "text": " and the probability that the student does neither is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\frac{1}{4}"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": ". All others are gold. All the red and blue ribbons together can be packed into sets of seven with no leftovers."
       }
     ],
     "parts": [
@@ -2997,17 +2414,17 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many students do both activities?"
+            "text": "How many ribbons are in the box?"
           }
         ],
-        "marks": 2,
+        "marks": 3,
         "primary_outcome": "2.2",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "9",
-          "canonical_latex": "9",
+          "canonical_answer": "70",
+          "canonical_latex": "70",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -3019,7 +2436,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Change each probability into a number of students."
+                "text": "Which totals allow whole numbers of each colour?"
               }
             ]
           },
@@ -3028,7 +2445,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "30 swim, 24 play badminton and 45 do at least one activity."
+                "text": "Half the ribbons fill sets of seven."
               }
             ]
           }
@@ -3038,19 +2455,19 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "30+24-45"
+                "type": "text",
+                "text": "The total must be a multiple of 10 and of 14. The smallest common multiple is 70, and the next exceeds 80."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 2
           },
           {
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "9"
+                "type": "text",
+                "text": "There are 70 ribbons."
               }
             ],
             "mark_type": "A",
@@ -3064,23 +2481,21 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the probability that a student chosen at random does exactly one of the two activities. Give your answer as a fraction in its simplest form."
+            "text": "How many reds must be dyed blue to allow packing with two reds and five blues in each set?"
           }
         ],
         "marks": 2,
         "primary_outcome": "2.2",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "3/5",
-          "canonical_latex": "\\frac{3}{5}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "11",
+          "canonical_latex": "11",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
         },
         "hints": [
           {
@@ -3088,23 +2503,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Swim only is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "30-9"
-              },
-              {
-                "type": "text",
-                "text": " and badminton only is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "24-9"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Find the number of sets."
               }
             ]
           },
@@ -3113,7 +2512,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Add them and divide by 60."
+                "text": "Compare the required and actual red counts."
               }
             ]
           }
@@ -3123,8 +2522,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "21+15=36"
+                "type": "text",
+                "text": "Five sets need ten red ribbons. There were 21 red ribbons."
               }
             ],
             "mark_type": "M",
@@ -3134,8 +2533,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{36}{60}=\\frac{3}{5}"
+                "type": "text",
+                "text": "Dye 11 blue."
               }
             ],
             "mark_type": "A",
@@ -3149,124 +2548,17 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Some new students, who swim but do not play badminton, join the group. Now the probability that a student chosen at random swims but does not play badminton is "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{1}{2}"
-          },
-          {
-            "type": "text",
-            "text": ". How many new students join?"
+            "text": "What is the probability of gold in a uniform draw from all the ribbons after dyeing? Give a fraction in lowest terms."
           }
         ],
-        "marks": 2,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "18",
-          "canonical_latex": "18",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Let "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": " students join. Swim only becomes "
-              },
-              {
-                "type": "inline_math",
-                "latex": "21+x"
-              },
-              {
-                "type": "text",
-                "text": " out of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "60+x"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{21+x}{60+x}=\\frac{1}{2}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "42+2x=60+x"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x=18"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 4,
-        "label": "d",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the probability that a student chosen at random from the larger group does both activities. Give your answer as a fraction in its simplest form."
-          }
-        ],
-        "marks": 1,
+        "marks": 3,
         "primary_outcome": "2.2",
         "secondary_outcomes": [],
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "3/26",
-          "canonical_latex": "\\frac{3}{26}",
+          "canonical_expression": "1/2",
+          "canonical_latex": "\\frac{1}{2}",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -3280,7 +2572,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The number doing both has not changed."
+                "text": "Gold is unchanged."
               }
             ]
           },
@@ -3289,15 +2581,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The group now has "
-              },
-              {
-                "type": "inline_math",
-                "latex": "60+18"
-              },
-              {
-                "type": "text",
-                "text": " students."
+                "text": "Use the original probabilities."
               }
             ]
           }
@@ -3307,11 +2591,446 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{9}{78}=\\frac{3}{26}"
+                "type": "text",
+                "text": "1 − "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{3}{10}"
+              },
+              {
+                "type": "text",
+                "text": " − "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{5}"
+              },
+              {
+                "type": "text",
+                "text": " = "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{2}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "M",
+            "mark_value": 2
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "That is the gold share."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "label": "d",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "What is the chance of blue when drawing one ribbon uniformly from the packed sets after dyeing? Give a fraction in lowest terms."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "5/7",
+          "canonical_latex": "\\frac{5}{7}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Leave out gold."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Every set has the same composition."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Five of each seven ribbons are now blue. The chance is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{5}{7}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 9,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "s2-l5-766",
+    "bank_key": "g3-sec2-s2-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "S2",
+    "primary_outcome": "2.2",
+    "title": "Sports club lists",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Among 48 students, 27 swim and 21 play badminton. A student picked uniformly has probability "
+      },
+      {
+        "type": "inline_math",
+        "latex": "\\frac{1}{4}"
+      },
+      {
+        "type": "text",
+        "text": " of doing neither."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How many students do neither?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the whole group."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find one quarter."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "48 ÷ 4 = 12."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Twelve do neither."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How many do both?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The club totals happen to sum to 48."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare the total entries with the number taking part."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "There are 36 participants but 48 entries."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The excess 12 are counted twice."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "What is the probability of doing exactly one sport? Give a fraction in lowest terms."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "1/2",
+          "canonical_latex": "\\frac{1}{2}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Start with those taking part."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Remove the overlap."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "36 − 12 = 24 students do just one."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{24}{48}"
+              },
+              {
+                "type": "text",
+                "text": " = "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{2}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "label": "d",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "For a uniform draw among participants only, what is the chance of swimming only? Give a fraction in lowest terms."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "5/12",
+          "canonical_latex": "\\frac{5}{12}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Exclude those in neither club."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Remove dual members from the swimming list."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "There are 27 − 12 = 15 swimmers only among 36 participants. "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{15}{36}"
+              },
+              {
+                "type": "text",
+                "text": " = "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{5}{12}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -3329,7 +3048,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   }
 ]

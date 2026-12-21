@@ -282,7 +282,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s2-l5-505 — At least two equal results
+## s2-l5-505 — A three-letter lock
 
 [Open this question in the HTML preview](index.html#s2-l5-505)
 

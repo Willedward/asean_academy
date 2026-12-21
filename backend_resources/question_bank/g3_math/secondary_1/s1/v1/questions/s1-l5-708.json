@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s1-l5-708",
   "bank_key": "g3-sec1-s1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "S1",
   "primary_outcome": "1.1",
-  "title": "Chess players in a club",
-  "difficulty": 5,
+  "title": "Entries on three registers",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "In a club, 60% of the members are boys and the rest are girls. 25% of the boys and 40% of the girls play chess. 62 members play chess."
+      "text": "Each of 30 pupils attends one, two or three workshops. There are 58 attendance entries in all. Twice as many pupils attend just one workshop as attend all three."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many members are in the club?"
+          "text": "How many attend all three workshops?"
         }
       ],
       "marks": 4,
@@ -34,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "200",
-        "canonical_latex": "200",
+        "canonical_answer": "2",
+        "canonical_latex": "2",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -47,31 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let there be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n"
-            },
-            {
-              "type": "text",
-              "text": " members. Boys who play chess: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0.25\\times0.6n"
-            },
-            {
-              "type": "text",
-              "text": ". Girls who play chess: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0.4\\times0.4n"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Imagine two entries per pupil."
             }
           ]
         },
@@ -80,15 +56,74 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0.15n+0.16n=62"
-            },
+              "text": "Those attending one and three make opposite adjustments."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 3,
+          "content": [
             {
               "type": "text",
-              "text": "."
+              "text": "Compared with 60, the deficit is 2. Each group of two singles and one triple produces a deficit of one."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Thus 2 pupils attend all three."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many attend exactly two?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "1.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "24",
+        "canonical_latex": "24",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Exclude the two extreme groups."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The singles are twice the triples."
             }
           ]
         }
@@ -101,71 +136,33 @@
           "content": [
             {
               "type": "text",
-              "text": "Boys who play: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0.15n"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "There are 4 singles and 2 triples."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Girls who play: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0.16n"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "0.31n=62"
-            }
-          ]
-        },
-        {
-          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n=200"
+              "type": "text",
+              "text": "That leaves 30 − 6 = 24."
             }
           ]
         }
       ]
     },
     {
-      "position": 2,
-      "label": "b",
+      "position": 3,
+      "label": "c",
       "prompt": [
         {
           "type": "text",
-          "text": "How many girls do not play chess?"
+          "text": "How many entries come from pupils attending exactly two workshops?"
         }
       ],
-      "marks": 2,
+      "marks": 3,
       "primary_outcome": "1.1",
       "secondary_outcomes": [],
       "response": {
@@ -184,7 +181,7 @@
           "content": [
             {
               "type": "text",
-              "text": "There are 80 girls."
+              "text": "Count entries instead of people."
             }
           ]
         },
@@ -193,7 +190,7 @@
           "content": [
             {
               "type": "text",
-              "text": "60% of the girls do not play chess."
+              "text": "Each contributes twice."
             }
           ]
         }
@@ -202,19 +199,11 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
               "type": "text",
-              "text": "Girls: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0.4\\times200=80"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Double the 24 pupils."
             }
           ]
         },
@@ -224,110 +213,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.6\\times80=48"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Some boys then join the club, so that boys make up "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{2}{3}"
-        },
-        {
-          "type": "text",
-          "text": " of the members. How many boys join?"
-        }
-      ],
-      "marks": 3,
-      "primary_outcome": "1.1",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "40",
-        "canonical_latex": "40",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
               "type": "text",
-              "text": "There are 120 boys. Let "
-            },
-            {
-              "type": "inline_math",
-              "latex": "b"
-            },
-            {
-              "type": "text",
-              "text": " boys join."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "120+b=\\frac{2}{3}(200+b)"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "120+b=\\frac{2}{3}(200+b)"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "360+3b=400+2b"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "b=40"
+              "text": "They contribute 48 entries."
             }
           ]
         }
@@ -346,6 +233,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

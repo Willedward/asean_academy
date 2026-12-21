@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s2-l5-508",
   "bank_key": "g3-sec2-s2-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "S2",
   "primary_outcome": "2.1",
-  "title": "Red, blue and green sectors",
+  "title": "Twelve sectors",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,15 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A spinner has red, blue and green sectors. The angle of the blue sector is twice the angle of the red sector, and the angle of the green sector is "
-    },
-    {
-      "type": "inline_math",
-      "latex": "60^\\circ"
-    },
-    {
-      "type": "text",
-      "text": " more than the angle of the blue sector."
+      "text": "A spinner has 12 equal sectors, each red, green or blue. Red is less likely than green, green less likely than blue, but red and green together are more likely than blue. All colours occur."
     }
   ],
   "parts": [
@@ -33,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the angle of the red sector, in degrees."
+          "text": "How many sectors are blue?"
         }
       ],
       "marks": 2,
@@ -42,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "60",
-        "canonical_latex": "60",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -55,23 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the red angle be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "r^\\circ"
-            },
-            {
-              "type": "text",
-              "text": " and write the other two angles in terms of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "r"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Compare the largest count with the average."
             }
           ]
         },
@@ -80,15 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The three angles add up to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "360^\\circ"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The largest count is less than half the total."
             }
           ]
         }
@@ -100,8 +68,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "r+2r+(2r+60)=360"
+              "type": "text",
+              "text": "It must exceed 4 because the counts differ, and be below 6."
             }
           ]
         },
@@ -111,8 +79,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "r=60"
+              "type": "text",
+              "text": "Only 5 works."
             }
           ]
         }
@@ -124,21 +92,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The spinner is spun 150 times. Find the expected number of times it lands on blue."
+          "text": "What is the probability of red? Give a fraction in lowest terms."
         }
       ],
       "marks": 2,
       "primary_outcome": "2.1",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "50",
-        "canonical_latex": "50",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "1/4",
+        "canonical_latex": "\\frac{1}{4}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
+        }
       },
       "hints": [
         {
@@ -146,7 +116,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the angle of the blue sector first."
+              "text": "Split the remaining seven."
             }
           ]
         },
@@ -154,20 +124,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "P(\\text{blue})"
-            },
-            {
               "type": "text",
-              "text": " is the blue angle divided by "
-            },
-            {
-              "type": "inline_math",
-              "latex": "360^\\circ"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Both counts must be below five and unequal."
             }
           ]
         }
@@ -180,23 +138,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Blue is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "120^\\circ"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "P(\\text{blue})=\\frac{120}{360}=\\frac{1}{3}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Only 3 and 4 are possible, with red smaller."
             }
           ]
         },
@@ -206,8 +148,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{1}{3}\\times150=50"
+              "type": "inline_math",
+              "latex": "\\frac{3}{12}"
+            },
+            {
+              "type": "text",
+              "text": " = "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -219,7 +173,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Part of the green sector is repainted yellow, so that the probability of green becomes equal to the probability of red plus the probability of yellow. Find the angle of the yellow sector, in degrees."
+          "text": "What is the least number of blue sectors to repaint red so that red becomes strictly more likely than either other colour?"
         }
       ],
       "marks": 2,
@@ -228,8 +182,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "60",
-        "canonical_latex": "60",
+        "canonical_answer": "2",
+        "canonical_latex": "2",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -241,23 +195,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Green is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "180^\\circ"
-            },
-            {
-              "type": "text",
-              "text": " before the change. Let the yellow angle be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y^\\circ"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Compare all three colours."
             }
           ]
         },
@@ -266,23 +204,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Green becomes "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(180-y)^\\circ"
-            },
-            {
-              "type": "text",
-              "text": ". Set it equal to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(60+y)^\\circ"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "One repaint makes a three-way tie."
             }
           ]
         }
@@ -294,8 +216,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "180-y=60+y"
+              "type": "text",
+              "text": "After two changes the counts are 5, 4 and 3."
             }
           ]
         },
@@ -305,8 +227,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "y=60"
+              "type": "text",
+              "text": "Two are needed."
             }
           ]
         }
@@ -325,6 +247,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

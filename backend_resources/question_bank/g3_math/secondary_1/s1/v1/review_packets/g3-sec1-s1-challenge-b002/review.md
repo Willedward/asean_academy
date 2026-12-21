@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## s1-l4-019 — Counting brothers and sisters
+## s1-l4-019 — Borrowers counted more than once
 
 [Open this question in the HTML preview](index.html#s1-l4-019)
 
@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s1-l4-020 — How students travel
+## s1-l4-020 — A smudged survey total
 
 [Open this question in the HTML preview](index.html#s1-l4-020)
 
@@ -29,7 +29,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s1-l4-021 — From a bar chart to a pie chart
+## s1-l4-021 — The missing age boundary
 
 [Open this question in the HTML preview](index.html#s1-l4-021)
 
@@ -40,12 +40,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s1-l5-008 — A bar chart that does not start at zero
+## s1-l5-008 — A misleading fundraising poster
 
 [Open this question in the HTML preview](index.html#s1-l5-008)
 
 - Outcome: `1.4`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

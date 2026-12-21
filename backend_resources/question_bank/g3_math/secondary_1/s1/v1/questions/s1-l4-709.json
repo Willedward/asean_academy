@@ -1,37 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s1-l4-709",
   "bank_key": "g3-sec1-s1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "S1",
   "primary_outcome": "1.2",
-  "title": "Monthly sales on a line graph",
-  "difficulty": 4,
+  "title": "A cumulative line graph",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A line graph shows a shop's sales of bicycles from January to May. The sales were 40, "
-    },
-    {
-      "type": "inline_math",
-      "latex": "x"
-    },
-    {
-      "type": "text",
-      "text": ", 55, "
-    },
-    {
-      "type": "inline_math",
-      "latex": "x+10"
-    },
-    {
-      "type": "text",
-      "text": " and 65 bicycles. The total for the five months was 260 bicycles."
+      "text": "A line graph shows the cumulative number of orders at the end of each of four days, starting from zero. The four plotted totals add to 180. Each plotted total after the first is twice the preceding total."
     }
   ],
   "parts": [
@@ -41,15 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "How many orders came in on day 3 alone?"
         }
       ],
       "marks": 3,
@@ -58,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "45",
-        "canonical_latex": "45",
+        "canonical_answer": "24",
+        "canonical_latex": "24",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -71,7 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Add the five months and set the total equal to 260."
+              "text": "The plotted points include earlier sales."
             }
           ]
         },
@@ -79,12 +55,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "2x+170=260"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Express the four heights as multiples of the first."
             }
           ]
         }
@@ -93,33 +65,22 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
-              "type": "display_math",
-              "latex": "40+x+55+x+10+65=260"
+              "type": "text",
+              "text": "The heights are in the ratio 1 to 2 to 4 to 8. One part is 180 ÷ 15 = 12."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "2x=90"
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=45"
+              "type": "text",
+              "text": "Day 3 adds 48 − 24 = 24 orders."
             }
           ]
         }
@@ -131,7 +92,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the largest increase in sales from one month to the next."
+          "text": "What percentage of all four days’ orders arrived on day 4?"
         }
       ],
       "marks": 2,
@@ -140,8 +101,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
+        "canonical_answer": "50",
+        "canonical_latex": "50",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -153,7 +114,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The sales were 40, 45, 55, 55 and 65."
+              "text": "Use the final cumulative total."
             }
           ]
         },
@@ -162,7 +123,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Work out each month-to-month change."
+              "text": "Subtract day 3’s height."
             }
           ]
         }
@@ -175,15 +136,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Changes: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "+5,\\;+10,\\;0,\\;+10"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The last day adds 96 − 48 = 48."
             }
           ]
         },
@@ -194,7 +147,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The largest increase is 10 bicycles."
+              "text": "That is 50% of 96."
             }
           ]
         }
@@ -213,6 +166,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

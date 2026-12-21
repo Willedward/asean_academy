@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s1-l4-711",
   "bank_key": "g3-sec1-s1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "S1",
   "primary_outcome": "1.2",
-  "title": "Favourite fruit",
+  "title": "An unlabelled sector",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,23 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "240 people chose their favourite fruit from apple, banana, mango and orange. On a pie chart of the results, the angle for mango is "
-    },
-    {
-      "type": "inline_math",
-      "latex": "60^\\circ"
-    },
-    {
-      "type": "text",
-      "text": ". 30 more people chose orange than mango, and the numbers choosing apple and banana are in the ratio "
-    },
-    {
-      "type": "inline_math",
-      "latex": "3:2"
-    },
-    {
-      "type": "text",
-      "text": "."
+      "text": "A pie chart shows four fruit choices. The sector angles are in the ratio 2 to 3 to 4 to 6 in increasing order. Mango was chosen by 18 more pupils than pear. Each pupil made one choice and there were fewer than 100 pupils."
     }
   ],
   "parts": [
@@ -41,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the angle for orange."
+          "text": "Find the total number of pupils."
         }
       ],
       "marks": 2,
@@ -50,18 +34,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "105",
-        "canonical_latex": "105",
+        "canonical_answer": "90",
+        "canonical_latex": "90",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "°",
-          "accepted": [
-            "°"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -69,15 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Mango: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{60}{360}\\times240=40"
-            },
-            {
-              "type": "text",
-              "text": " people, so orange has 70."
+              "text": "Each ratio part must count a whole number of pupils."
             }
           ]
         },
@@ -86,15 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Each person is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "360\\div240=1.5^\\circ"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Test which possible gaps between ratio terms can account for 18."
             }
           ]
         }
@@ -107,15 +69,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Orange: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "40+30=70"
-            },
-            {
-              "type": "text",
-              "text": " people."
+              "text": "There are 15 parts. With fewer than 100 pupils, one part is at most 6. Only the gap of 3 with 6 per part works."
             }
           ]
         },
@@ -125,8 +79,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "70\\times1.5=105"
+              "type": "text",
+              "text": "Thus there are 90 pupils."
             }
           ]
         }
@@ -138,7 +92,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the angle for apple."
+          "text": "Find the angle of the mango sector in degrees."
         }
       ],
       "marks": 3,
@@ -147,18 +101,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "117",
-        "canonical_latex": "117",
+        "canonical_answer": "144",
+        "canonical_latex": "144",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "°",
-          "accepted": [
-            "°"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -166,15 +114,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Apple and banana together have "
-            },
-            {
-              "type": "inline_math",
-              "latex": "240-40-70"
-            },
-            {
-              "type": "text",
-              "text": " people."
+              "text": "Identify the pair three parts apart."
             }
           ]
         },
@@ -183,15 +123,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Share them in the ratio "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3:2"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Mango is the larger of those two."
             }
           ]
         }
@@ -200,41 +132,30 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
               "type": "text",
-              "text": "Apple and banana: 130 people."
+              "text": "The only pair is 3 and 6, so mango takes 6 parts."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Apple: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{3}{5}\\times130=78"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "78\\times1.5=117"
+              "type": "text",
+              "text": "Its angle is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{6}{15}"
+            },
+            {
+              "type": "text",
+              "text": " × 360° = 144°."
             }
           ]
         }
@@ -253,6 +174,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

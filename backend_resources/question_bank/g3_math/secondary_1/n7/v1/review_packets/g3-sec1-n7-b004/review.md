@@ -271,12 +271,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l4-016 — Two-digit number from its digits
+## n7-l4-016 — Queues at the ferry
 
 [Open this question in the HTML preview](index.html#n7-l4-016)
 
 - Outcome: `7.4`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `3`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

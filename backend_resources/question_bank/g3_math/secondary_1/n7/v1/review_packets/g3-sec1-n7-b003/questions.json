@@ -3314,19 +3314,24 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n7-l5-003",
     "bank_key": "g3-sec1-n7-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "N7",
     "primary_outcome": "7.4",
-    "title": "Rows of seats after rearrangement",
+    "title": "The folded programme",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "A booklet is made of nested sheets folded in half. Pages are numbered from 1 in order, including both covers. The four page numbers printed on one sheet total 114."
+      }
+    ],
     "parts": [
       {
         "position": 1,
@@ -3334,23 +3339,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A hall has "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": " rows with 18 seats in each row. After 4 rows are removed and 6 seats are added to each remaining row, the total number of seats is unchanged. Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "How many pages are there in the booklet?"
           }
         ],
         "marks": 3,
@@ -3359,8 +3348,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "16",
-          "canonical_latex": "16",
+          "canonical_answer": "56",
+          "canonical_latex": "56",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -3372,15 +3361,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The original total is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "18x"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Picture the outer sheet first."
               }
             ]
           },
@@ -3389,15 +3370,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The rearranged total is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "24(x-4)"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "As you go in one sheet, the first two numbers rise as the last two fall."
               }
             ]
           }
@@ -3407,30 +3380,19 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "18x=24x-96"
+                "type": "text",
+                "text": "For n pages the outer sheet has 1, 2, n − 1 and n. Every sheet has this same sum, 2n + 2."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 2
           },
           {
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "6x=96"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x=16"
+                "type": "text",
+                "text": "2n + 2 = 114 gives 56 pages."
               }
             ],
             "mark_type": "A",
@@ -3454,7 +3416,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   }
 ]

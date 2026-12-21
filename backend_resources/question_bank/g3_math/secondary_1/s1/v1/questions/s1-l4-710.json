@@ -1,45 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s1-l4-710",
   "bank_key": "g3-sec1-s1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "S1",
   "primary_outcome": "1.2",
-  "title": "A pictogram of cars",
-  "difficulty": 4,
+  "title": "The lost pictogram key",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "In a pictogram, each full symbol stands for "
-    },
-    {
-      "type": "inline_math",
-      "latex": "k"
-    },
-    {
-      "type": "text",
-      "text": " cars. Monday shows "
-    },
-    {
-      "type": "inline_math",
-      "latex": "4\\frac{1}{2}"
-    },
-    {
-      "type": "text",
-      "text": " symbols, Tuesday shows 6 symbols and Wednesday shows "
-    },
-    {
-      "type": "inline_math",
-      "latex": "3\\frac{1}{4}"
-    },
-    {
-      "type": "text",
-      "text": " symbols. 33 more cars passed on Tuesday than on Wednesday."
+      "text": "In a pictogram a full wheel stands for the same number of bicycles in every row. Row A shows two and three quarter wheels, B four wheels and C one and a half wheels. The total is 99 bicycles."
     }
   ],
   "parts": [
@@ -49,15 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "k"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "How many bicycles does one full wheel represent?"
         }
       ],
       "marks": 3,
@@ -79,15 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Tuesday has "
-            },
-            {
-              "type": "inline_math",
-              "latex": "6-3\\frac{1}{4}"
-            },
-            {
-              "type": "text",
-              "text": " more symbols than Wednesday."
+              "text": "Use a smaller symbol as your unit."
             }
           ]
         },
@@ -95,12 +55,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "2\\frac{3}{4}"
-            },
-            {
               "type": "text",
-              "text": " symbols stand for 33 cars."
+              "text": "Count quarter wheels."
             }
           ]
         }
@@ -109,33 +65,22 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
-              "type": "display_math",
-              "latex": "6-3.25=2.75"
+              "type": "text",
+              "text": "There are 11 + 16 + 6 = 33 quarters. Each represents 3 bicycles."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "2.75k=33"
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "k=12"
+              "type": "text",
+              "text": "One full wheel represents 12."
             }
           ]
         }
@@ -147,7 +92,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many cars passed on Monday?"
+          "text": "How many more bicycles are in B than A?"
         }
       ],
       "marks": 1,
@@ -156,8 +101,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "54",
-        "canonical_latex": "54",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -169,15 +114,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Monday shows "
-            },
-            {
-              "type": "inline_math",
-              "latex": "4\\frac{1}{2}"
-            },
-            {
-              "type": "text",
-              "text": " symbols."
+              "text": "Compare quarter wheels."
             }
           ]
         },
@@ -185,12 +122,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "4.5\\times12"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "There are five extra quarters."
             }
           ]
         }
@@ -198,12 +131,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4.5\\times12=54"
+              "type": "text",
+              "text": "Five groups of three give 15. B has 15 more."
             }
           ]
         }
@@ -215,7 +148,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "On Thursday, 66 cars passed. How many symbols should be drawn for Thursday?"
+          "text": "How many bicycles must move from B to C to equalise those rows?"
         }
       ],
       "marks": 1,
@@ -224,8 +157,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "5.5",
-        "canonical_latex": "5.5",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -237,7 +170,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Each symbol stands for 12 cars."
+              "text": "Each move affects both rows."
             }
           ]
         },
@@ -246,7 +179,7 @@
           "content": [
             {
               "type": "text",
-              "text": "How many lots of 12 make 66? Half a symbol stands for 6 cars."
+              "text": "The gap closes by two."
             }
           ]
         }
@@ -254,16 +187,20 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "B and C have 48 and 18. Move "
+            },
+            {
               "type": "inline_math",
-              "latex": "66\\div12=5.5"
+              "latex": "\\frac{48 - 18}{2}"
             },
             {
               "type": "text",
-              "text": " symbols."
+              "text": " = 15."
             }
           ]
         }
@@ -282,6 +219,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

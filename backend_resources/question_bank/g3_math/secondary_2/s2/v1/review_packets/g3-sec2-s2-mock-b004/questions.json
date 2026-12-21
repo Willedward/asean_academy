@@ -577,30 +577,22 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s2-l4-779",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "S2",
     "primary_outcome": "2.2",
-    "title": "Spinners A and B",
-    "difficulty": 4,
+    "title": "A divisibility game",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "Spinner A has 5 equal sectors numbered 1, 2, 3, 4 and 5. Spinner B has 4 equal sectors: "
-      },
-      {
-        "type": "inline_math",
-        "latex": "k"
-      },
-      {
-        "type": "text",
-        "text": " of them show 1 and the rest show 2. Both spinners are spun, and the two numbers are added."
+        "text": "Two independent fair spinners are numbered 1 to 4 and 1 to 6 respectively. You win when the larger result is an exact multiple of the smaller, with ties excluded."
       }
     ],
     "parts": [
@@ -610,143 +602,17 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The probability that the sum is even is "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{9}{20}"
-          },
-          {
-            "type": "text",
-            "text": ". Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "k"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "What is the probability of winning? Give a fraction in lowest terms."
           }
         ],
         "marks": 3,
         "primary_outcome": "2.2",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "1",
-          "canonical_latex": "1",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "There are "
-              },
-              {
-                "type": "inline_math",
-                "latex": "5\\times4=20"
-              },
-              {
-                "type": "text",
-                "text": " equally likely outcomes. The sum is even when both numbers are odd or both are even."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Spinner A has 3 odd and 2 even numbers. Spinner B has "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k"
-              },
-              {
-                "type": "text",
-                "text": " odd and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "4-k"
-              },
-              {
-                "type": "text",
-                "text": " even sectors."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Even sums: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "3k+2(4-k)=k+8"
-              },
-              {
-                "type": "text",
-                "text": " outcomes."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{k+8}{20}=\\frac{9}{20}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "k=1"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the probability that the sum is 6. Give your answer as a fraction in its simplest form."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "1/5",
-          "canonical_latex": "\\frac{1}{5}",
+          "canonical_expression": "1/2",
+          "canonical_latex": "\\frac{1}{2}",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -760,7 +626,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Spinner B shows 1 on one sector and 2 on three sectors."
+                "text": "List outcomes by the first spinner."
               }
             ]
           },
@@ -769,7 +635,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "A sum of 6 needs 5 with 1, or 4 with 2."
+                "text": "Include wins in either direction and exclude ties."
               }
             ]
           }
@@ -780,7 +646,84 @@
             "content": [
               {
                 "type": "text",
-                "text": "5 and 1: 1 outcome. 4 and 2: 3 outcomes."
+                "text": "For first results 1, 2, 3, 4 the winning second results are respectively {2,3,4,5,6}, {1,4,6}, {1,6}, {1,2}."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 2
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "There are 12 wins out of 24, giving "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{2}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "What is the probability of winning with the first result smaller? Give a fraction in lowest terms."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "1/3",
+          "canonical_latex": "\\frac{1}{3}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Keep only larger second results."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Count row by row."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The four counts become 5, 2, 1 and 0."
               }
             ],
             "mark_type": "M",
@@ -790,8 +733,20 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{4}{20}=\\frac{1}{5}"
+                "type": "inline_math",
+                "latex": "\\frac{8}{24}"
+              },
+              {
+                "type": "text",
+                "text": " = "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{3}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -812,7 +767,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
@@ -1107,14 +1062,14 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s2-l4-781",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "S2",
     "primary_outcome": "2.2",
-    "title": "A painted cube",
+    "title": "A cube with its corners removed",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1122,7 +1077,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A solid wooden cube is painted on all six faces and then cut into 27 identical small cubes. One small cube is picked at random. Give each answer as a fraction in its simplest form."
+        "text": "A solid cube of side 4 cm is painted on the outside and cut into unit cubes. The eight corner cubes are discarded. One remaining cube is chosen uniformly."
       }
     ],
     "parts": [
@@ -1132,23 +1087,21 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the probability that the small cube has exactly two painted faces."
+            "text": "How many remaining cubes have exactly two painted faces?"
           }
         ],
         "marks": 2,
         "primary_outcome": "2.2",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "4/9",
-          "canonical_latex": "\\frac{4}{9}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "24",
+          "canonical_latex": "24",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
         },
         "hints": [
           {
@@ -1156,7 +1109,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Small cubes with two painted faces lie along an edge of the big cube, but not at a corner."
+                "text": "Locate cubes on edges."
               }
             ]
           },
@@ -1165,7 +1118,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "A cube has 12 edges."
+                "text": "Exclude the two ends of each edge."
               }
             ]
           }
@@ -1176,7 +1129,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "One such cube on each of the 12 edges: 12 cubes."
+                "text": "Each of 12 edges has two non-corner cubes."
               }
             ],
             "mark_type": "M",
@@ -1186,8 +1139,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{12}{27}=\\frac{4}{9}"
+                "type": "text",
+                "text": "That gives 24."
               }
             ],
             "mark_type": "A",
@@ -1201,7 +1154,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the probability that the small cube has exactly one painted face."
+            "text": "Find the probability of exactly one painted face. Give a fraction in lowest terms."
           }
         ],
         "marks": 2,
@@ -1210,8 +1163,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "2/9",
-          "canonical_latex": "\\frac{2}{9}",
+          "canonical_expression": "3/7",
+          "canonical_latex": "\\frac{3}{7}",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -1225,7 +1178,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "These cubes are at the centre of a face of the big cube."
+                "text": "Look at the centre of each face."
               }
             ]
           },
@@ -1234,7 +1187,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "A cube has 6 faces."
+                "text": "Count only the remaining cubes in the denominator."
               }
             ]
           }
@@ -1245,7 +1198,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "One on each of the 6 faces: 6 cubes."
+                "text": "Each face has four interior squares. There are 24 such cubes among 56."
               }
             ],
             "mark_type": "M",
@@ -1255,8 +1208,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{6}{27}=\\frac{2}{9}"
+                "type": "text",
+                "text": "This gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{3}{7}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -1270,7 +1231,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the probability that the small cube has at least two painted faces."
+            "text": "Find the probability of no painted faces. Give a fraction in lowest terms."
           }
         ],
         "marks": 1,
@@ -1279,8 +1240,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "20/27",
-          "canonical_latex": "\\frac{20}{27}",
+          "canonical_expression": "1/7",
+          "canonical_latex": "\\frac{1}{7}",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -1294,7 +1255,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The 8 corner cubes have three painted faces."
+                "text": "Look inside the original cube."
               }
             ]
           },
@@ -1303,7 +1264,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Add the corner cubes to the cubes from part (a)."
+                "text": "The inner side is two."
               }
             ]
           }
@@ -1313,11 +1274,19 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{12+8}{27}=\\frac{20}{27}"
+                "type": "text",
+                "text": "Eight of 56 are unpainted. The chance is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{7}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -1335,35 +1304,27 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s2-l5-782",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "S2",
     "primary_outcome": "2.2",
-    "title": "Cycling to school",
-    "difficulty": 5,
+    "title": "Cyclists in two year groups",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A class has 45 pupils. The probability that a pupil chosen at random is a boy is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\frac{4}{9}"
-      },
-      {
-        "type": "text",
-        "text": ". Three quarters of the boys and three fifths of the girls cycle to school."
+        "text": "One quarter of Year A and two thirds of Year B cycle to school. There are 60 students across the two groups, and a student picked uniformly from both groups together has a one-half chance of cycling."
       }
     ],
     "parts": [
@@ -1373,7 +1334,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many pupils in the class cycle to school?"
+            "text": "How many students are in Year A?"
           }
         ],
         "marks": 2,
@@ -1382,8 +1343,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "30",
-          "canonical_latex": "30",
+          "canonical_answer": "24",
+          "canonical_latex": "24",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1395,7 +1356,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the numbers of boys and girls first."
+                "text": "The two groups need not have equal sizes."
               }
             ]
           },
@@ -1404,7 +1365,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "There are 20 boys and 25 girls."
+                "text": "If everyone cycled at Year B’s rate there would be 40 cyclists."
               }
             ]
           }
@@ -1415,23 +1376,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Boys: "
+                "text": "Each Year A student lowers that estimate by "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{3}{4}\\times20=15"
+                "latex": "\\frac{2}{3}"
               },
               {
                 "type": "text",
-                "text": ". Girls: "
+                "text": " − "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{3}{5}\\times25=15"
+                "latex": "\\frac{1}{4}"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " = "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{5}{12}"
+              },
+              {
+                "type": "text",
+                "text": ". The shortfall is 10."
               }
             ],
             "mark_type": "M",
@@ -1441,8 +1410,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "15+15=30"
+                "type": "text",
+                "text": "10 × "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{12}{5}"
+              },
+              {
+                "type": "text",
+                "text": " = 24."
               }
             ],
             "mark_type": "A",
@@ -1456,17 +1433,73 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the probability that a pupil chosen at random is a girl who does not cycle to school. Give your answer as a fraction in its simplest form."
+            "text": "How many Year A students cycle?"
           }
         ],
         "marks": 1,
         "primary_outcome": "2.2",
         "secondary_outcomes": [],
         "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "6",
+          "canonical_latex": "6",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the Year A rate."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the group into quarters."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "24 ÷ 4 = 6. Six cycle."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "If a cyclist is picked uniformly, what is the chance they are in Year A? Give a fraction in lowest terms."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "2/9",
-          "canonical_latex": "\\frac{2}{9}",
+          "canonical_expression": "1/5",
+          "canonical_latex": "\\frac{1}{5}",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -1479,12 +1512,8 @@
             "stage": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "25-15"
-              },
-              {
                 "type": "text",
-                "text": " girls do not cycle."
+                "text": "Only cyclists enter the draw."
               }
             ]
           },
@@ -1493,7 +1522,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Divide by the 45 pupils."
+                "text": "There are 30 cyclists."
               }
             ]
           }
@@ -1503,104 +1532,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{10}{45}=\\frac{2}{9}"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Some girls who cycle to school join the class. Now the probability that a pupil chosen at random cycles to school is "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{3}{4}"
-          },
-          {
-            "type": "text",
-            "text": ". How many girls join?"
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "15",
-          "canonical_latex": "15",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
                 "type": "text",
-                "text": "Let "
-              },
-              {
-                "type": "inline_math",
-                "latex": "g"
-              },
-              {
-                "type": "text",
-                "text": " girls join. Then "
-              },
-              {
-                "type": "inline_math",
-                "latex": "30+g"
-              },
-              {
-                "type": "text",
-                "text": " of the "
-              },
-              {
-                "type": "inline_math",
-                "latex": "45+g"
-              },
-              {
-                "type": "text",
-                "text": " pupils cycle."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{30+g}{45+g}=\\frac{3}{4}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "120+4g=135+3g"
+                "text": "Six are in Year A."
               }
             ],
             "mark_type": "M",
@@ -1610,8 +1543,20 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "g=15"
+                "type": "inline_math",
+                "latex": "\\frac{6}{30}"
+              },
+              {
+                "type": "text",
+                "text": " = "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{5}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -1625,7 +1570,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the probability that a pupil chosen at random from the larger class is a girl. Give your answer as a fraction in its simplest form."
+            "text": "If a student is picked uniformly from all 60, what is the chance of a Year A non-cyclist? Give a fraction in lowest terms."
           }
         ],
         "marks": 1,
@@ -1634,8 +1579,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "2/3",
-          "canonical_latex": "\\frac{2}{3}",
+          "canonical_expression": "3/10",
+          "canonical_latex": "\\frac{3}{10}",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -1649,15 +1594,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "There are now "
-              },
-              {
-                "type": "inline_math",
-                "latex": "25+15"
-              },
-              {
-                "type": "text",
-                "text": " girls."
+                "text": "Count Year A non-cyclists."
               }
             ]
           },
@@ -1666,7 +1603,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The class now has 60 pupils."
+                "text": "Restore the full denominator."
               }
             ]
           }
@@ -1676,11 +1613,27 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{40}{60}=\\frac{2}{3}"
+                "type": "text",
+                "text": "18 of the 60 qualify. "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{18}{60}"
+              },
+              {
+                "type": "text",
+                "text": " = "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{3}{10}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -1691,100 +1644,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many boys who do not cycle must then join so that a pupil chosen at random is equally likely to be a boy or a girl?"
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "20",
-          "canonical_latex": "20",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Equally likely means the same number of boys and girls."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "There are 20 boys and 40 girls."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "40-20=20"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 7,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "s2-l5-783",
-    "bank_key": "g3-sec2-s2-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_2",
-    "topic_code": "S2",
-    "primary_outcome": "2.2",
-    "title": "Moving balls between bags",
-    "difficulty": 5,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "Bag A holds 1 red ball and 9 blue balls. Bag B holds 9 red balls and 6 blue balls."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the probability of taking a red ball from bag B. Give your answer as a fraction in its simplest form."
+            "text": "If a non-cyclist is picked uniformly, what is the chance they are in Year A? Give a fraction in lowest terms."
           }
         ],
         "marks": 1,
@@ -1808,7 +1668,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Bag B holds 15 balls."
+                "text": "Restrict the sample space."
               }
             ]
           },
@@ -1817,7 +1677,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "9 of them are red."
+                "text": "There are 30 non-cyclists."
               }
             ]
           }
@@ -1827,11 +1687,130 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{9}{15}=\\frac{3}{5}"
+                "type": "text",
+                "text": "The same 18 now count out of 30. "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{18}{30}"
+              },
+              {
+                "type": "text",
+                "text": " = "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{3}{5}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 7,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "s2-l5-783",
+    "bank_key": "g3-sec2-s2-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "S2",
+    "primary_outcome": "2.2",
+    "title": "An unseen transfer",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Bag A contains two red balls and one blue. Bag B contains one red and two blue. A uniformly chosen ball from A is put in B without looking. A ball is then chosen uniformly from B."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "What is the chance the transferred ball is red? Give a fraction in lowest terms."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "2/3",
+          "canonical_latex": "\\frac{2}{3}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Start with A."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use its original contents."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "There are two reds among three balls. The chance is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{2}{3}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -1841,34 +1820,24 @@
         "label": "b",
         "prompt": [
           {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
             "type": "text",
-            "text": " red balls are moved from bag B to bag A. Then the probability of taking a red ball is the same for both bags. Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "What is the probability that the ball drawn from B is red? Give a fraction in lowest terms."
           }
         ],
         "marks": 4,
         "primary_outcome": "2.2",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "5",
-          "canonical_latex": "5",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "5/12",
+          "canonical_latex": "\\frac{5}{12}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
         },
         "hints": [
           {
@@ -1876,39 +1845,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Bag A then holds "
-              },
-              {
-                "type": "inline_math",
-                "latex": "1+x"
-              },
-              {
-                "type": "text",
-                "text": " red balls out of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "10+x"
-              },
-              {
-                "type": "text",
-                "text": "; bag B holds "
-              },
-              {
-                "type": "inline_math",
-                "latex": "9-x"
-              },
-              {
-                "type": "text",
-                "text": " out of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "15-x"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Label balls of the same colour separately."
               }
             ]
           },
@@ -1917,15 +1854,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Set the two probabilities equal and cross-multiply. The "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x^2"
-              },
-              {
-                "type": "text",
-                "text": " terms cancel."
+                "text": "For each transfer, list the four possible draws."
               }
             ]
           }
@@ -1935,41 +1864,27 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{1+x}{10+x}=\\frac{9-x}{15-x}"
+                "type": "text",
+                "text": "The two red transfers each leave two red choices. The blue transfer leaves one. That makes five red outcomes among twelve equally likely ones."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 3
           },
           {
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "15+14x-x^2=90-x-x^2"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
+                "type": "text",
+                "text": "The chance is "
+              },
               {
-                "type": "display_math",
-                "latex": "15x=75"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
+                "type": "inline_math",
+                "latex": "\\frac{5}{12}"
+              },
               {
-                "type": "display_math",
-                "latex": "x=5"
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -1983,10 +1898,76 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find this probability. Give your answer as a fraction in its simplest form."
+            "text": "What is the chance the selected ball is the very one just transferred? Give a fraction in lowest terms."
           }
         ],
         "marks": 1,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "1/4",
+          "canonical_latex": "\\frac{1}{4}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Focus on identity rather than colour."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "B now contains four balls."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Exactly one of four is the transferred ball. Its chance is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{4}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "label": "d",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Among the equally likely outcomes ending in red, what fraction draw the transferred ball itself? Give a fraction in lowest terms."
+          }
+        ],
+        "marks": 3,
         "primary_outcome": "2.2",
         "secondary_outcomes": [],
         "response": {
@@ -2007,7 +1988,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Bag A now holds 6 red and 9 blue balls."
+                "text": "Use only red-ending outcomes."
               }
             ]
           },
@@ -2016,73 +1997,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Divide the red balls by the total."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{6}{15}=\\frac{2}{5}"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 4,
-        "label": "d",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Next, some blue balls are moved from bag A to bag B, so that the probability of taking a red ball from bag A becomes "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{1}{2}"
-          },
-          {
-            "type": "text",
-            "text": ". Find the probability of taking a red ball from bag B now. Give your answer as a fraction in its simplest form."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "4/13",
-          "canonical_latex": "\\frac{4}{13}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Bag A needs as many blue balls as red balls."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Bag B held 4 red and 6 blue balls before these blue balls arrived."
+                "text": "A red transfer must be selected again."
               }
             ]
           }
@@ -2093,29 +2008,26 @@
             "content": [
               {
                 "type": "text",
-                "text": "Bag A has 6 red balls, so 3 of its 9 blue balls move."
+                "text": "Each of the two red transfers contributes one such outcome out of five red endings."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 2
           },
           {
             "position": 2,
             "content": [
               {
                 "type": "text",
-                "text": "Bag B now holds 4 red and 9 blue balls."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
+                "text": "That gives "
+              },
               {
-                "type": "display_math",
-                "latex": "\\frac{4}{13}"
+                "type": "inline_math",
+                "latex": "\\frac{2}{5}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -2136,43 +2048,27 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s2-l5-784",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "S2",
     "primary_outcome": "2.2",
-    "title": "Coins and a spinner",
-    "difficulty": 4,
+    "title": "A spinner and two coins",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "Three fair coins are tossed, and a fair spinner with four equal sectors numbered 0, 1, 2 and 3 is spun. "
-      },
-      {
-        "type": "inline_math",
-        "latex": "H"
-      },
-      {
-        "type": "text",
-        "text": " is the number of coins showing heads and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "S"
-      },
-      {
-        "type": "text",
-        "text": " is the number on the spinner. Give each answer as a fraction in its simplest form."
+        "text": "A fair spinner numbered 1 to 4 is spun once and two fair coins are tossed. All results are independent. The score is the spinner number plus two for each head."
       }
     ],
     "parts": [
@@ -2182,17 +2078,73 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the probability that exactly two coins show heads."
+            "text": "What is the highest possible score?"
           }
         ],
         "marks": 1,
         "primary_outcome": "2.2",
         "secondary_outcomes": [],
         "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "8",
+          "canonical_latex": "8",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Maximise both contributions."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use two heads."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "4 + 4 = 8. The maximum is 8."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the chance of a score of 5. Give a fraction in lowest terms."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "3/8",
-          "canonical_latex": "\\frac{3}{8}",
+          "canonical_expression": "3/16",
+          "canonical_latex": "\\frac{3}{16}",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -2206,7 +2158,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "List the 8 equally likely results for the three coins."
+                "text": "Count the two orders of a single head."
               }
             ]
           },
@@ -2215,7 +2167,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "HHT, HTH and THH."
+                "text": "Pair each head count with a spinner value."
               }
             ]
           }
@@ -2225,11 +2177,266 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{3}{8}"
+                "type": "text",
+                "text": "A 3 with one head gives two outcomes and a 1 with two heads gives one."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Three of 16 give "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{3}{16}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the chance of scoring at least 6. Give a fraction in lowest terms."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "5/16",
+          "canonical_latex": "\\frac{5}{16}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Split by number of heads."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "One head requires a 4."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "One head gives two outcomes. Two heads allow 2, 3 or 4, giving three more."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 2
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Five of 16 give "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{5}{16}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "label": "d",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the chance that the score is twice the spinner number. Give a fraction in lowest terms."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "3/16",
+          "canonical_latex": "\\frac{3}{16}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The added points must equal the spinner value."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Zero is not on the spinner."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "A 2 with one head or a 4 with two heads gives three outcomes. The probability is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{3}{16}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 7,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "s2-l5-785",
+    "bank_key": "g3-sec2-s2-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "S2",
+    "primary_outcome": "2.2",
+    "title": "Four seats in a row",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "An, Ben, Cai and Dev sit in a row. All seating orders are equally likely."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How many orders are possible?"
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "24",
+          "canonical_latex": "24",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Fill seats from left to right."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Choices decrease by one."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "4 × 3 × 2 × 1 = 24. There are 24 orders."
+              }
+            ],
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -2240,15 +2447,243 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the probability that "
+            "text": "Find the chance An and Ben sit together. Give a fraction in lowest terms."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "1/2",
+          "canonical_latex": "\\frac{1}{2}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Count the possible adjacent seat pairs."
+              }
+            ]
           },
           {
-            "type": "inline_math",
-            "latex": "H=S"
-          },
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Allow both orders in each pair."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Three locations, two orders for An and Ben and two orders for the others give 12. "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{12}{24}"
+              },
+              {
+                "type": "text",
+                "text": " = "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{2}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
           {
             "type": "text",
-            "text": "."
+            "text": "Find the chance An sits next to Ben and Cai sits next to Dev. Give a fraction in lowest terms."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "1/3",
+          "canonical_latex": "\\frac{1}{3}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Both pairs must fit."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The middle two seats cannot form a pair here."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Choose which pair goes first and the order inside each pair. This gives 2 × 2 × 2 = 8."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{8}{24}"
+              },
+              {
+                "type": "text",
+                "text": " = "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{3}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "label": "d",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Among orders where An and Ben sit together, what fraction have one of them in the leftmost seat? Give a fraction in lowest terms."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "1/3",
+          "canonical_latex": "\\frac{1}{3}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare the three locations of their pair."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Only one location includes that seat."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Four of the twelve orders use the first two seats for An and Ben."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{4}{12}"
+              },
+              {
+                "type": "text",
+                "text": " = "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{3}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 5,
+        "label": "e",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the chance that An is left of Ben and Cai is left of Dev, with no requirement to sit together. Give a fraction in lowest terms."
           }
         ],
         "marks": 2,
@@ -2272,15 +2707,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "There are "
-              },
-              {
-                "type": "inline_math",
-                "latex": "8\\times4=32"
-              },
-              {
-                "type": "text",
-                "text": " equally likely outcomes."
+                "text": "First choose two seats for An and Ben."
               }
             ]
           },
@@ -2289,15 +2716,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "For each value of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "S"
-              },
-              {
-                "type": "text",
-                "text": ", count the coin results with that many heads: 1, 3, 3 and 1."
+                "text": "Both internal orders are fixed."
               }
             ]
           }
@@ -2307,117 +2726,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "1+3+3+1=8"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{8}{32}=\\frac{1}{4}"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the probability that "
-          },
-          {
-            "type": "inline_math",
-            "latex": "H>S"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "3/8",
-          "canonical_latex": "\\frac{3}{8}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
                 "type": "text",
-                "text": "Take each value of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "S"
-              },
-              {
-                "type": "text",
-                "text": " in turn and count the coin results with more heads."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "S=0"
-              },
-              {
-                "type": "text",
-                "text": " needs at least one head; "
-              },
-              {
-                "type": "inline_math",
-                "latex": "S=3"
-              },
-              {
-                "type": "text",
-                "text": " is never beaten."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "S=0"
-              },
-              {
-                "type": "text",
-                "text": ": 7 results. "
-              },
-              {
-                "type": "inline_math",
-                "latex": "S=1"
-              },
-              {
-                "type": "text",
-                "text": ": 4 results."
+                "text": "The six choices of seats for An and Ben each give exactly one order."
               }
             ],
             "mark_type": "M",
@@ -2428,478 +2738,19 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "S=2"
+                "latex": "\\frac{6}{24}"
               },
               {
                 "type": "text",
-                "text": ": 1 result. "
-              },
-              {
-                "type": "inline_math",
-                "latex": "S=3"
-              },
-              {
-                "type": "text",
-                "text": ": none."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{7+4+1}{32}=\\frac{3}{8}"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 4,
-        "label": "d",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the probability that "
-          },
-          {
-            "type": "inline_math",
-            "latex": "H<S"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "3/8",
-          "canonical_latex": "\\frac{3}{8}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Exactly one of "
+                "text": " = "
               },
               {
                 "type": "inline_math",
-                "latex": "H=S"
+                "latex": "\\frac{1}{4}"
               },
               {
                 "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "H>S"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "H<S"
-              },
-              {
-                "type": "text",
-                "text": " happens."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Use your answers to parts (b) and (c)."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "1-\\frac{1}{4}-\\frac{3}{8}=\\frac{3}{8}"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 7,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "s2-l5-785",
-    "bank_key": "g3-sec2-s2-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_2",
-    "topic_code": "S2",
-    "primary_outcome": "2.2",
-    "title": "Four friends in a row",
-    "difficulty": 4,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "Ali, Ben, Chen and Devi sit in a row of four seats in a random order, and every order is equally likely. Give each probability as a fraction in its simplest form."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "How many different orders are possible?"
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "24",
-          "canonical_latex": "24",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Any of the 4 friends can take the first seat, then any of the other 3 the second seat, and so on."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Multiply the numbers of choices for each seat."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "4\\times3\\times2\\times1=24"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the probability that Ali sits in one of the two end seats."
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "1/2",
-          "canonical_latex": "\\frac{1}{2}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Ali is equally likely to sit in any of the 4 seats."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "2 of the 4 seats are end seats."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{2}{4}=\\frac{1}{2}"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the probability that Ali and Ben sit next to each other."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "1/2",
-          "canonical_latex": "\\frac{1}{2}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "There are 3 pairs of neighbouring seats, and Ali and Ben can sit in a pair in 2 ways."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Chen and Devi then fill the other two seats in 2 ways."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "3\\times2\\times2=12"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{12}{24}=\\frac{1}{2}"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 4,
-        "label": "d",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the probability that Ali and Ben sit in the two end seats."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "1/6",
-          "canonical_latex": "\\frac{1}{6}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Ali and Ben can take the two end seats in 2 ways."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Chen and Devi fill the middle two seats in 2 ways."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "2\\times2=4"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{4}{24}=\\frac{1}{6}"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 5,
-        "label": "e",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the probability that Chen sits in the left-end seat and Ali and Ben are not next to each other."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "1/12",
-          "canonical_latex": "\\frac{1}{12}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "With Chen in the left-end seat, the others fill seats 2, 3 and 4."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Ali and Ben are not neighbours only if they take seats 2 and 4."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Ali and Ben in seats 2 and 4 (2 ways), with Devi in seat 3: 2 orders."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{2}{24}=\\frac{1}{12}"
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -2920,7 +2771,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   }
 ]

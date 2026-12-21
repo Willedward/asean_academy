@@ -1,29 +1,37 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s2-l5-765",
   "bank_key": "g3-sec2-s2-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "S2",
   "primary_outcome": "2.2",
-  "title": "Beads in a jar",
-  "difficulty": 5,
+  "title": "Sealed sets of ribbons",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A jar holds red beads and yellow beads in the ratio "
+      "text": "A box contains at most 80 ribbons. A uniform draw gives red with probability "
     },
     {
       "type": "inline_math",
-      "latex": "7:5"
+      "latex": "\\frac{3}{10}"
     },
     {
       "type": "text",
-      "text": ". Kim takes out 10 red beads and puts in 6 yellow beads. A bead is then taken at random, and red and yellow are equally likely."
+      "text": " and blue with probability "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\frac{1}{5}"
+    },
+    {
+      "type": "text",
+      "text": ". All others are gold. All the red and blue ribbons together can be packed into sets of seven with no leftovers."
     }
   ],
   "parts": [
@@ -33,7 +41,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many beads were in the jar at first?"
+          "text": "How many ribbons are in the box?"
         }
       ],
       "marks": 3,
@@ -42,8 +50,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "96",
-        "canonical_latex": "96",
+        "canonical_answer": "70",
+        "canonical_latex": "70",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -55,23 +63,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let there be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "7k"
-            },
-            {
-              "type": "text",
-              "text": " red and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5k"
-            },
-            {
-              "type": "text",
-              "text": " yellow beads at first."
+              "text": "Which totals allow whole numbers of each colour?"
             }
           ]
         },
@@ -80,7 +72,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Equally likely means the numbers of red and yellow beads are now equal."
+              "text": "Half the ribbons fill sets of seven."
             }
           ]
         }
@@ -89,41 +81,22 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
-              "type": "display_math",
-              "latex": "7k-10=5k+6"
+              "type": "text",
+              "text": "The total must be a multiple of 10 and of 14. The smallest common multiple is 70, and the next exceeds 80."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "k=8"
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "text",
-              "text": "At first there were "
-            },
-            {
-              "type": "inline_math",
-              "latex": "12\\times8=96"
-            },
-            {
-              "type": "text",
-              "text": " beads."
+              "text": "There are 70 ribbons."
             }
           ]
         }
@@ -135,15 +108,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Kim then removes some yellow beads, so that the probability of taking a red bead becomes "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{2}{3}"
-        },
-        {
-          "type": "text",
-          "text": ". How many yellow beads does she remove?"
+          "text": "How many reds must be dyed blue to allow packing with two reds and five blues in each set?"
         }
       ],
       "marks": 2,
@@ -152,8 +117,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "23",
-        "canonical_latex": "23",
+        "canonical_answer": "11",
+        "canonical_latex": "11",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -165,7 +130,7 @@
           "content": [
             {
               "type": "text",
-              "text": "After the first change there are 46 red and 46 yellow beads."
+              "text": "Find the number of sets."
             }
           ]
         },
@@ -174,15 +139,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Red must be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{2}{3}"
-            },
-            {
-              "type": "text",
-              "text": " of the jar, so yellow is half the number of red."
+              "text": "Compare the required and actual red counts."
             }
           ]
         }
@@ -194,8 +151,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{46}{92-y}=\\frac{2}{3}"
+              "type": "text",
+              "text": "Five sets need ten red ribbons. There were 21 red ribbons."
             }
           ]
         },
@@ -205,8 +162,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "y=23"
+              "type": "text",
+              "text": "Dye 11 blue."
             }
           ]
         }
@@ -218,29 +175,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Finally she adds the same number of red beads and yellow beads, so that the probability of taking a red bead becomes "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{3}{5}"
-        },
-        {
-          "type": "text",
-          "text": ". How many beads of each colour does she add?"
+          "text": "What is the probability of gold in a uniform draw from all the ribbons after dyeing? Give a fraction in lowest terms."
         }
       ],
       "marks": 3,
       "primary_outcome": "2.2",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "23",
-        "canonical_latex": "23",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "1/2",
+        "canonical_latex": "\\frac{1}{2}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
+        }
       },
       "hints": [
         {
@@ -248,15 +199,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The jar now holds 46 red and 23 yellow beads. Let her add "
-            },
-            {
-              "type": "inline_math",
-              "latex": "z"
-            },
-            {
-              "type": "text",
-              "text": " of each."
+              "text": "Gold is unchanged."
             }
           ]
         },
@@ -265,15 +208,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{46+z}{69+2z}=\\frac{3}{5}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Use the original probabilities."
             }
           ]
         }
@@ -282,33 +217,46 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{46+z}{69+2z}=\\frac{3}{5}"
+              "type": "text",
+              "text": "1 − "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{10}"
+            },
+            {
+              "type": "text",
+              "text": " − "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{5}"
+            },
+            {
+              "type": "text",
+              "text": " = "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "230+5z=207+6z"
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "z=23"
+              "type": "text",
+              "text": "That is the gold share."
             }
           ]
         }
@@ -320,21 +268,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many beads are in the jar at the end?"
+          "text": "What is the chance of blue when drawing one ribbon uniformly from the packed sets after dyeing? Give a fraction in lowest terms."
         }
       ],
       "marks": 1,
       "primary_outcome": "2.2",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "115",
-        "canonical_latex": "115",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "5/7",
+        "canonical_latex": "\\frac{5}{7}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
+        }
       },
       "hints": [
         {
@@ -342,15 +292,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Add "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2z"
-            },
-            {
-              "type": "text",
-              "text": " beads to the 69 in the jar after part (b)."
+              "text": "Leave out gold."
             }
           ]
         },
@@ -359,15 +301,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use "
-            },
-            {
-              "type": "inline_math",
-              "latex": "z"
-            },
-            {
-              "type": "text",
-              "text": " from part (c)."
+              "text": "Every set has the same composition."
             }
           ]
         }
@@ -375,12 +309,20 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "69+2\\times23=115"
+              "type": "text",
+              "text": "Five of each seven ribbons are now blue. The chance is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{7}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -399,6 +341,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

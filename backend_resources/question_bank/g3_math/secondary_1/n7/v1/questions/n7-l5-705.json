@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n7-l5-705",
   "bank_key": "g3-sec1-n7-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N7",
   "primary_outcome": "7.4",
-  "title": "Changing the beads in a jar",
-  "difficulty": 5,
+  "title": "Beads on loan",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A jar contains only red beads and blue beads, in the ratio 3 : 5. Then 24 red beads are added and 10% of the blue beads are removed. The ratio of red beads to blue beads becomes 5 : 6."
+      "text": "Red beads are one third of a collection. After four extra red beads are borrowed, exactly half are red."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many blue beads were in the jar at first?"
+          "text": "How many beads were there originally?"
         }
       ],
       "marks": 3,
@@ -34,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "160",
-        "canonical_latex": "160",
+        "canonical_answer": "12",
+        "canonical_latex": "12",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -47,23 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let there be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3k"
-            },
-            {
-              "type": "text",
-              "text": " red and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5k"
-            },
-            {
-              "type": "text",
-              "text": " blue beads at first. 90% of the blue beads remain."
+              "text": "Track the beads that are not red."
             }
           ]
         },
@@ -72,15 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{3k+24}{0.9\\times5k}=\\frac{5}{6}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Their count is two thirds of the old total and half the new."
             }
           ]
         }
@@ -89,53 +65,38 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{3k+24}{4.5k}=\\frac{5}{6}"
+              "type": "text",
+              "text": "For original total n, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2n}{3}"
+            },
+            {
+              "type": "text",
+              "text": " = "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{n + 4}{2}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "18k+144=22.5k\\ \\Rightarrow\\ 4.5k=144"
-            },
-            {
-              "type": "text",
-              "text": "so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "k=32"
-            },
-            {
-              "type": "text",
-              "text": " and there were "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5\\times32"
-            },
-            {
-              "type": "text",
-              "text": " blue beads."
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "160"
+              "type": "text",
+              "text": "Hence 4n = 3n + 12, giving 12."
             }
           ]
         }
@@ -147,23 +108,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Next, "
-        },
-        {
-          "type": "inline_math",
-          "latex": "n"
-        },
-        {
-          "type": "text",
-          "text": " red beads are taken out so that red beads make up 40% of the beads in the jar. Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "n"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "How many are red after borrowing?"
         }
       ],
       "marks": 3,
@@ -172,8 +117,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "24",
-        "canonical_latex": "24",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -185,7 +130,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find how many red and blue beads are in the jar before any red beads are taken out."
+              "text": "Include the loan."
             }
           ]
         },
@@ -194,7 +139,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Only red beads are removed, so the blue beads become 60% of the new total."
+              "text": "Half of the enlarged collection is red."
             }
           ]
         }
@@ -203,57 +148,22 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
               "type": "text",
-              "text": "Before: red "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=96+24=120"
-            },
-            {
-              "type": "text",
-              "text": " and blue "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=0.9\\times160=144"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The new total is 16."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Blue beads are 60% of the new total, so the new total is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "144\\div0.6=240"
-            },
-            {
-              "type": "text",
-              "text": " and there are 96 red beads."
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n=120-96=24"
+              "type": "text",
+              "text": "Eight are red."
             }
           ]
         }
@@ -265,7 +175,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Go back to the jar just after the 24 red beads were added and 10% of the blue beads were removed. Instead of taking out red beads, Mei adds some blue beads. How many blue beads must she add so that red beads make up 40% of the beads?"
+          "text": "Instead of returning the loan, some red beads are repainted blue. What is the fewest to repaint so that fewer than one third are red?"
         }
       ],
       "marks": 2,
@@ -274,8 +184,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "36",
-        "canonical_latex": "36",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -287,7 +197,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The number of red beads stays the same this time."
+              "text": "The total stays fixed."
             }
           ]
         },
@@ -296,7 +206,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the total for which the red beads are 40%, then subtract the beads already in the jar."
+              "text": "Compare with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{16}{3}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -309,23 +227,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Red beads stay at 120, so the total must be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "120\\div0.4=300"
-            },
-            {
-              "type": "text",
-              "text": ". The jar holds "
-            },
-            {
-              "type": "inline_math",
-              "latex": "120+144=264"
-            },
-            {
-              "type": "text",
-              "text": " beads."
+              "text": "At most 5 may remain red."
             }
           ]
         },
@@ -335,8 +237,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "300-264=36"
+              "type": "text",
+              "text": "Repaint 8 − 5 = 3."
             }
           ]
         }
@@ -355,6 +257,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

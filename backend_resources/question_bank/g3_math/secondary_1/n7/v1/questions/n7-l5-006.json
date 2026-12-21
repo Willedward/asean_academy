@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n7-l5-006",
   "bank_key": "g3-sec1-n7-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N7",
   "primary_outcome": "7.3",
-  "title": "Two taps and a drain",
+  "title": "Three taps in pairs",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,39 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "Tap "
-    },
-    {
-      "type": "inline_math",
-      "latex": "A"
-    },
-    {
-      "type": "text",
-      "text": " alone fills an empty tank in 6 hours. Taps "
-    },
-    {
-      "type": "inline_math",
-      "latex": "A"
-    },
-    {
-      "type": "text",
-      "text": " and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "B"
-    },
-    {
-      "type": "text",
-      "text": " together fill it in 4 hours. A drain "
-    },
-    {
-      "type": "inline_math",
-      "latex": "C"
-    },
-    {
-      "type": "text",
-      "text": ", when open, lets water out at a steady rate."
+      "text": "Working at constant rates, taps A and B fill an empty tank in 12 minutes, B and C in 15 minutes, and C and A in 20 minutes."
     }
   ],
   "parts": [
@@ -57,15 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many hours does tap "
-        },
-        {
-          "type": "inline_math",
-          "latex": "B"
-        },
-        {
-          "type": "text",
-          "text": " alone take to fill the empty tank?"
+          "text": "How many minutes would all three need together?"
         }
       ],
       "marks": 2,
@@ -74,18 +34,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "12",
-        "canonical_latex": "12",
+        "canonical_answer": "10",
+        "canonical_latex": "10",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "h",
-          "accepted": [
-            "h"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -93,7 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Work with the fraction of the tank each tap fills in one hour."
+              "text": "Measure work in tankfuls per minute."
             }
           ]
         },
@@ -102,31 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let tap "
-            },
-            {
-              "type": "inline_math",
-              "latex": "B"
-            },
-            {
-              "type": "text",
-              "text": " take "
-            },
-            {
-              "type": "inline_math",
-              "latex": "b"
-            },
-            {
-              "type": "text",
-              "text": " hours, so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{6}+\\frac{1}{b}=\\frac{1}{4}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Count how often each tap appears."
             }
           ]
         }
@@ -138,8 +68,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{1}{b}=\\frac{1}{4}-\\frac{1}{6}=\\frac{1}{12}"
+              "type": "text",
+              "text": "The rates sum to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5 + 4 + 3}{60}"
+            },
+            {
+              "type": "text",
+              "text": ", counting every tap twice."
             }
           ]
         },
@@ -149,8 +87,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "b=12"
+              "type": "text",
+              "text": "Together they fill "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{10}"
+            },
+            {
+              "type": "text",
+              "text": " per minute, taking 10 minutes."
             }
           ]
         }
@@ -162,39 +108,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "With "
-        },
-        {
-          "type": "inline_math",
-          "latex": "A"
-        },
-        {
-          "type": "text",
-          "text": ", "
-        },
-        {
-          "type": "inline_math",
-          "latex": "B"
-        },
-        {
-          "type": "text",
-          "text": " and "
-        },
-        {
-          "type": "inline_math",
-          "latex": "C"
-        },
-        {
-          "type": "text",
-          "text": " all open, the empty tank fills in 10 hours. How long would drain "
-        },
-        {
-          "type": "inline_math",
-          "latex": "C"
-        },
-        {
-          "type": "text",
-          "text": " alone take to empty a full tank? Give your answer in minutes."
+          "text": "Find A’s time alone in minutes."
         }
       ],
       "marks": 2,
@@ -203,18 +117,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "400",
-        "canonical_latex": "400",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "min",
-          "accepted": [
-            "min"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -222,23 +130,7 @@
           "content": [
             {
               "type": "text",
-              "text": "If the drain empties a full tank in "
-            },
-            {
-              "type": "inline_math",
-              "latex": "t"
-            },
-            {
-              "type": "text",
-              "text": " hours, it removes "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{t}"
-            },
-            {
-              "type": "text",
-              "text": " of the tank each hour."
+              "text": "Remove the other two rates together."
             }
           ]
         },
@@ -247,23 +139,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{4}-\\frac{1}{t}=\\frac{1}{10}"
-            },
-            {
-              "type": "text",
-              "text": ", then change "
-            },
-            {
-              "type": "inline_math",
-              "latex": "t"
-            },
-            {
-              "type": "text",
-              "text": " hours to minutes."
+              "text": "Which pair excludes A?"
             }
           ]
         }
@@ -275,20 +151,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{1}{t}=\\frac{1}{4}-\\frac{1}{10}=\\frac{3}{20}"
-            },
-            {
               "type": "text",
-              "text": "so "
+              "text": "A fills "
             },
             {
               "type": "inline_math",
-              "latex": "t=\\frac{20}{3}"
+              "latex": "\\frac{1}{10}"
             },
             {
               "type": "text",
-              "text": " hours."
+              "text": " − "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{15}"
+            },
+            {
+              "type": "text",
+              "text": " = "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{30}"
+            },
+            {
+              "type": "text",
+              "text": " per minute."
             }
           ]
         },
@@ -298,8 +186,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{20}{3}\\times60=400"
+              "type": "text",
+              "text": "It takes 30 minutes."
             }
           ]
         }
@@ -311,31 +199,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The tank holds 900 litres. It starts empty, and taps "
-        },
-        {
-          "type": "inline_math",
-          "latex": "A"
-        },
-        {
-          "type": "text",
-          "text": " and "
-        },
-        {
-          "type": "inline_math",
-          "latex": "B"
-        },
-        {
-          "type": "text",
-          "text": " are opened together. After 2 hours, drain "
-        },
-        {
-          "type": "inline_math",
-          "latex": "C"
-        },
-        {
-          "type": "text",
-          "text": " is also opened and left open. How many hours after the taps were opened is the tank full?"
+          "text": "Find C’s time alone in minutes."
         }
       ],
       "marks": 2,
@@ -344,18 +208,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "7",
-        "canonical_latex": "7",
+        "canonical_answer": "60",
+        "canonical_latex": "60",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "h",
-          "accepted": [
-            "h"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -363,7 +221,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find how much water is in the tank after the first 2 hours."
+              "text": "Choose a different pair."
             }
           ]
         },
@@ -372,15 +230,7 @@
           "content": [
             {
               "type": "text",
-              "text": "With all three open, the tank gains "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{10}"
-            },
-            {
-              "type": "text",
-              "text": " of 900 litres each hour. Find the time to fill the rest."
+              "text": "Subtract the A and B rate."
             }
           ]
         }
@@ -393,31 +243,31 @@
           "content": [
             {
               "type": "text",
-              "text": "After 2 hours the tank holds "
+              "text": "C fills "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{2}{4}\\times900=450"
+              "latex": "\\frac{1}{10}"
             },
             {
               "type": "text",
-              "text": " litres. With all three open it gains "
+              "text": " − "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{900}{10}=90"
+              "latex": "\\frac{1}{12}"
             },
             {
               "type": "text",
-              "text": " litres per hour, so the other 450 litres take "
+              "text": " = "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{450}{90}=5"
+              "latex": "\\frac{1}{60}"
             },
             {
               "type": "text",
-              "text": " hours."
+              "text": " per minute."
             }
           ]
         },
@@ -427,8 +277,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2+5=7"
+              "type": "text",
+              "text": "It takes 60 minutes."
             }
           ]
         }
@@ -447,6 +297,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

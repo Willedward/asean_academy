@@ -1,18 +1,23 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s1-l4-021",
   "bank_key": "g3-sec1-s1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "S1",
   "primary_outcome": "1.3",
-  "title": "From a bar chart to a pie chart",
+  "title": "The missing age boundary",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [],
+  "stem": [
+    {
+      "type": "text",
+      "text": "A grouped bar chart records 9, 14, 11 and 6 pupils in the age bands 10–11, 12–13, 14–15 and 16–17. Only these totals survive. A new pie chart must show the share aged 13 to 15 inclusive, using ages in completed years."
+    }
+  ],
   "parts": [
     {
       "position": 1,
@@ -20,71 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A bar chart shows the numbers of four kinds of plant sold: 18 of kind "
-        },
-        {
-          "type": "inline_math",
-          "latex": "A"
-        },
-        {
-          "type": "text",
-          "text": ", 24 of kind "
-        },
-        {
-          "type": "inline_math",
-          "latex": "B"
-        },
-        {
-          "type": "text",
-          "text": ", "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": " of kind "
-        },
-        {
-          "type": "inline_math",
-          "latex": "C"
-        },
-        {
-          "type": "text",
-          "text": " and 30 of kind "
-        },
-        {
-          "type": "inline_math",
-          "latex": "D"
-        },
-        {
-          "type": "text",
-          "text": ". The same data is then shown in a pie chart, where kind "
-        },
-        {
-          "type": "inline_math",
-          "latex": "C"
-        },
-        {
-          "type": "text",
-          "text": " has an angle of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "120^\\circ"
-        },
-        {
-          "type": "text",
-          "text": ". Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "What is the difference in degrees between the largest and smallest possible angles of that sector?"
         }
       ],
       "marks": 4,
@@ -93,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "36",
-        "canonical_latex": "36",
+        "canonical_answer": "126",
+        "canonical_latex": "126",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -105,36 +46,8 @@
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "120^\\circ"
-            },
-            {
               "type": "text",
-              "text": " is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{3}"
-            },
-            {
-              "type": "text",
-              "text": " of the pie chart, so kind "
-            },
-            {
-              "type": "inline_math",
-              "latex": "C"
-            },
-            {
-              "type": "text",
-              "text": " is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{3}"
-            },
-            {
-              "type": "text",
-              "text": " of all the plants."
+              "text": "Identify the band cut by the new boundary."
             }
           ]
         },
@@ -143,15 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x=\\frac{1}{3}(72+x)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Consider both extreme splits of the band."
             }
           ]
         }
@@ -160,52 +65,30 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 3,
           "content": [
             {
               "type": "text",
-              "text": "The other kinds total "
-            },
-            {
-              "type": "inline_math",
-              "latex": "18+24+30=72"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "All 11 in the third band count. Between 0 and 14 in the second band can be 13, so the range spans 14 pupils."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{x}{72+x}=\\frac{120}{360}=\\frac{1}{3}"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "3x=72+x"
-            }
-          ]
-        },
-        {
-          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=36"
+              "type": "text",
+              "text": "The difference is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{14}{40}"
+            },
+            {
+              "type": "text",
+              "text": " × 360° = 126°."
             }
           ]
         }
@@ -224,6 +107,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }
