@@ -6,13 +6,19 @@
  * Tailwind keeps styling those.
  * ---------------------------------------------------------------------------------------------- */
 export const LANDING_CSS = `
-.nx { --ink:#0f3d40;--ink2:#0a2a2c;--teal:#1b7f88;--teal-d:#176f77;--cream:#fffaf0;--sea:#e6f0ef;--line:#e4e1d8;--mute:#4e6667;--amber:#f2a93b;--amber-l:#f6e3b4; --mint:#cfeae5;--peach:#fad5c7;--butter:#f8e7b8;--on-ink:#f4f1ea;--on-ink-2:#cfe6e2; font-family:Figtree,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased }
+.nx { --ink:#0f3d40;--ink2:#0a2a2c;--teal:#1b7f88;--teal-d:#176f77;--cream:#fffaf0;--sea:#e6f0ef;--line:#e4e1d8;--mute:#4e6667;--amber:#f2a93b;--amber-l:#f6e3b4; --mint:#cfeae5;--peach:#fad5c7;--butter:#f8e7b8;--on-ink:#f4f1ea;--on-ink-2:#cfe6e2;
+  /* 21 Dec 2026 (dark mode, design/dark-mode-plan-2026-12.md): the colours that used to be written out below, now named so
+     landing-dark.ts can swap them. In light they are exactly the old values. --band is the dark band, --edge the comic
+     outline, --shade its hard shadow (both were --ink). */
+  --band:var(--ink);--edge:var(--ink);--shade:var(--ink);--card:#fff;--track:#9cc9c4;--soft2:#3f5a5b;--strike:#5c6d6d;--rust:#9a4a22;--ok-btn:#17796f;
+  --chip-fg:#7a4f22;--chip-bg:#fff4dc;--chip-line:#b88a42;--wa-bg:#e7f6e9;--wa-fg:#173f2b;--wa-meta:#3f5f4c;--hair-ink:rgba(244,241,234,.22);
+  font-family:Figtree,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased }
 .nx *:where(:not(.nk *)) { box-sizing:border-box;min-width:0 }
 .nx .w { max-width:1120px;margin:0 auto;padding:0 20px }
 .in-desk .nx .w { padding:0 40px }
 .nx section:where(:not(.nk *)) { padding:72px 0 }
 .in-desk .nx section:where(:not(.nk *)) { padding:120px 0 }
-.nx .ink { background:var(--ink);color:var(--on-ink) }
+.nx .ink { background:var(--band);color:var(--on-ink) }
 .nx .sea { background:var(--sea) }
 .nx .cream { background:var(--cream) }
 .nx h2:where(:not(.nk *)) { font-family:Fraunces,Georgia,serif;font-weight:600;font-size:36px;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance }
@@ -23,14 +29,14 @@ export const LANDING_CSS = `
 .nx .lede { color:var(--mute);margin-top:18px;max-width:48ch }
 .nx .ink .lede, .nx .ink .soft { color:var(--on-ink-2) }
 .nx .soft { color:var(--mute) }
-.nx .chip { display:inline-block;font:700 11px/1.5 Figtree,sans-serif;color:#7a4f22;background:#fff4dc;border:1px dashed #b88a42;border-radius:4px;padding:0 5px;white-space:nowrap;vertical-align:1px }
+.nx .chip { display:inline-block;font:700 11px/1.5 Figtree,sans-serif;color:var(--chip-fg);background:var(--chip-bg);border:1px dashed var(--chip-line);border-radius:4px;padding:0 5px;white-space:nowrap;vertical-align:1px }
 .nx a:where(:not(.nk *)) { color:inherit }
 .nx .tlink { display:inline-block;font-weight:700;color:var(--teal-d);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;margin-top:20px }
 .nx .btn { display:inline-flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:0 10px 0 28px;border-radius:999px;background:var(--teal);color:#fff;font:700 16px Figtree,sans-serif;border:0;cursor:pointer;text-decoration:none;box-shadow:0 4px 0 var(--ink2);transition:transform .12s,box-shadow .12s }
 .nx .btn:hover { transform:translateY(2px);box-shadow:0 2px 0 var(--ink2) }
 .nx .btn i:where(:not(.nk *)) { width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center }
 .nx .btn:focus-visible, .nx summary:focus-visible:where(:not(.nk *)), .nx a:focus-visible:where(:not(.nk *)), .nx button:focus-visible:where(:not(.nk *)) { outline:3px solid var(--amber);outline-offset:3px }
-.nx .card { background:#fff;border:2px solid var(--ink);border-radius:24px;box-shadow:7px 7px 0 var(--ink);position:relative;color:var(--ink) }
+.nx .card { background:var(--card);border:2px solid var(--edge);border-radius:24px;box-shadow:7px 7px 0 var(--shade);position:relative;color:var(--ink) }
 .nx .card.on-ink { box-shadow:7px 7px 0 var(--amber) }
 .nx .sticker { position:absolute;top:-15px;right:22px;background:var(--amber);color:var(--ink2);font:800 12px/1 Figtree,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:8px 12px;border-radius:8px;transform:rotate(3deg);z-index:2;white-space:nowrap }
 .nx .sticker.l { right:auto;left:22px;transform:rotate(-3deg) }
@@ -39,7 +45,7 @@ export const LANDING_CSS = `
 .nx .tilt-a { transform:rotate(-1.2deg) }
 .nx .tilt-b { transform:rotate(.9deg) }
 .nx .tilt-c { transform:rotate(-.6deg) }
-.nx .phone { --s:.58;position:relative;width:calc(360px*var(--s));height:calc(780px*var(--s));border:2px solid var(--ink);border-radius:30px;overflow:hidden;background:#fbfaf7;box-shadow:6px 6px 0 var(--ink);flex:none }
+.nx .phone { --s:.58;position:relative;width:calc(360px*var(--s));height:calc(780px*var(--s));border:2px solid var(--edge);border-radius:30px;overflow:hidden;background:#fbfaf7;box-shadow:6px 6px 0 var(--shade);flex:none }
 .nx:where(:not(.in-desk *)) .phone { --s:.5 }
 .nx .phone>div:where(:not(.nk *)) { position:absolute;left:0;top:0;transform-origin:top left;width:360px;height:780px }
 .nx .tl { padding:56px 0 64px!important;background:var(--cream) }
@@ -51,10 +57,10 @@ export const LANDING_CSS = `
 .nx .tl .src { font-size:13px;color:var(--mute);margin-top:6px }
 .nx .stops { list-style:none;margin:28px 0 0;padding:0;display:grid }
 .nx .stop { position:relative;padding:0 0 22px 30px }
-.nx .stop::before { content:"";position:absolute;left:6px;top:8px;bottom:-8px;width:2px;background:#9cc9c4 }
+.nx .stop::before { content:"";position:absolute;left:6px;top:8px;bottom:-8px;width:2px;background:var(--track) }
 .nx .stop:last-child::before { display:none }
-.nx .stop::after { content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:50%;background:var(--cream);border:2px solid var(--ink) }
-.nx .stop.key::after { background:var(--amber);border-color:var(--ink);box-shadow:0 0 0 5px var(--amber-l) }
+.nx .stop::after { content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:50%;background:var(--cream);border:2px solid var(--edge) }
+.nx .stop.key::after { background:var(--amber);border-color:var(--edge);box-shadow:0 0 0 5px var(--amber-l) }
 .nx .stop .when { font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;line-height:1.1;display:block }
 .nx .stop .what { font-size:15px;color:var(--mute);display:block;margin-top:2px }
 .in-desk .nx .stops { grid-template-columns:1.3fr 1fr 1fr 1fr 1fr;margin-top:36px }
@@ -87,18 +93,18 @@ export const LANDING_CSS = `
 .nx .b-math .ph { margin:20px -24px 0;height:250px;overflow:hidden;border-radius:0 0 22px 22px;display:flex;justify-content:center }
 .in-desk .nx .b-math .ph { flex:1;height:auto;min-height:300px }
 .nx .b-math .ph .phone { margin-top:12px;transform:rotate(3deg) }
-.nx .b-eng { background:#fff }
+.nx .b-eng { background:var(--card) }
 .nx .b-gat { background:var(--mint) }
 .nx .b-int { background:var(--peach) }
 .in-desk .nx .b-int { grid-column:2/4 }
-.nx .frag { margin-top:16px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:11px 13px;font-size:14px;line-height:1.5 }
+.nx .frag { margin-top:16px;background:var(--card);border:2px solid var(--edge);border-radius:12px;padding:11px 13px;font-size:14px;line-height:1.5 }
 .nx .frag .mk { float:right;font-weight:800;font-size:11px;background:var(--amber-l);border-radius:5px;padding:1px 6px;margin-left:8px }
-.nx .frag s:where(:not(.nk *)) { color:#5c6d6d }
-.nx .frag .note { display:block;margin-top:6px;color:#9a4a22;font-weight:700 }
+.nx .frag s:where(:not(.nk *)) { color:var(--strike) }
+.nx .frag .note { display:block;margin-top:6px;color:var(--rust);font-weight:700 }
 .nx .gat { flex:none;display:grid;grid-template-columns:repeat(3,24px);gap:4px }
-.nx .gat i:where(:not(.nk *)) { width:24px;height:24px;border:2px solid var(--ink);border-radius:5px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px }
-.nx .gat i.f { background:var(--ink) }
-.nx .gat i.h { background:linear-gradient(90deg,var(--ink) 50%,transparent 50%) }
+.nx .gat i:where(:not(.nk *)) { width:24px;height:24px;border:2px solid var(--edge);border-radius:5px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px }
+.nx .gat i.f { background:var(--edge) }
+.nx .gat i.h { background:linear-gradient(90deg,var(--edge) 50%,transparent 50%) }
 .nx .gat i.q { border-style:dashed;color:var(--teal-d) }
 .nx .frag.gatw { display:flex;gap:14px;align-items:center }
 .nx .week { display:grid;gap:56px }
@@ -106,9 +112,9 @@ export const LANDING_CSS = `
 .nx .wk-visual { position:relative;height:calc(780px*.5 + 40px);margin-top:36px;max-width:440px }
 .in-desk .nx .wk-visual { height:calc(780px*.58 + 40px) }
 .nx .wk-visual .phone { position:absolute;left:10px;top:20px;transform:rotate(-4deg) }
-.nx .wa { position:absolute;right:0;bottom:30px;width:min(260px,62%);background:#e7f6e9;border:2px solid var(--ink);border-radius:4px 18px 18px 18px;padding:12px 14px 10px;box-shadow:5px 5px 0 var(--ink) }
-.nx .wa p:where(:not(.nk *)) { font-size:14.5px;color:#173f2b }
-.nx .wa .meta { display:flex;justify-content:space-between;font-size:12px;color:#3f5f4c;margin-top:6px }
+.nx .wa { position:absolute;right:0;bottom:30px;width:min(260px,62%);background:var(--wa-bg);border:2px solid var(--edge);border-radius:4px 18px 18px 18px;padding:12px 14px 10px;box-shadow:5px 5px 0 var(--shade) }
+.nx .wa p:where(:not(.nk *)) { font-size:14.5px;color:var(--wa-fg) }
+.nx .wa .meta { display:flex;justify-content:space-between;font-size:12px;color:var(--wa-meta);margin-top:6px }
 .nx .tt { padding:10px 24px }
 .in-desk .nx .tt { padding:14px 36px }
 .nx .days { list-style:none;margin:0;padding:0 }
@@ -128,22 +134,22 @@ export const LANDING_CSS = `
 .nx blockquote p:where(:not(.nk *)) { max-width:none;font-size:inherit;line-height:inherit;margin-bottom:.6em }
 .nx .letter .tlink { margin-top:12px }
 .nx .sig { display:grid;gap:18px;position:relative }
-.nx .who { display:grid;grid-template-columns:60px 1fr;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(244,241,234,.22) }
+.nx .who { display:grid;grid-template-columns:60px 1fr;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--hair-ink) }
 .nx .av { width:60px;height:60px;border-radius:50%;background:var(--butter);border:2px solid var(--amber);display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-size:26px;color:var(--ink) }
 .nx .who b:where(:not(.nk *)) { display:block;font-size:18px }
 .nx .who>div>span:where(:not(.nk *)) { font-size:14px;color:var(--on-ink-2) }
 .nx .vh { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap }
-.nx .disc { background:var(--cream);border:2px solid var(--ink);border-radius:50%;box-shadow:5px 5px 0 var(--amber);padding:12px 12px 8px }
+.nx .disc { background:var(--cream);border:2px solid var(--edge);border-radius:50%;box-shadow:5px 5px 0 var(--amber);padding:12px 12px 8px }
 .nx .found .mas { width:110px;margin:8px 0 0 auto }
 .in-desk .nx .found .mas { width:132px }
 .nx .early { display:grid;gap:56px }
 .in-desk .nx .early { grid-template-columns:1fr 1fr;gap:88px;align-items:center }
 .nx .steps { list-style:none;padding:0;margin:32px 0 0;display:grid;gap:14px }
-.nx .steps li:where(:not(.nk *)) { display:grid;grid-template-columns:40px 1fr;gap:16px;padding:16px 18px;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink) }
-.nx .steps .k { width:34px;height:34px;border-radius:50%;background:var(--amber);border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--ink2) }
+.nx .steps li:where(:not(.nk *)) { display:grid;grid-template-columns:40px 1fr;gap:16px;padding:16px 18px;background:var(--card);border:2px solid var(--edge);border-radius:18px;box-shadow:4px 4px 0 var(--shade) }
+.nx .steps .k { width:34px;height:34px;border-radius:50%;background:var(--amber);border:2px solid var(--edge);display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--ink2) }
 .nx .steps b:where(:not(.nk *)) { display:block;font-size:17px;font-weight:800;margin-bottom:2px }
 .nx .steps span:where(:not(.nk *)) { font-size:15px;color:var(--mute) }
-.nx .price { padding:30px 26px;box-shadow:8px 8px 0 var(--ink) }
+.nx .price { padding:30px 26px;box-shadow:8px 8px 0 var(--shade) }
 .in-desk .nx .price { padding:40px }
 .nx .price .amt { font-family:Fraunces,Georgia,serif;font-size:72px;font-weight:600;line-height:.9;letter-spacing:-.03em }
 .nx .price ul:where(:not(.nk *)) { list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:11px }
@@ -153,8 +159,8 @@ export const LANDING_CSS = `
 .nx .price .after { font-size:13px;color:var(--mute);margin-top:16px;text-align:center;max-width:none }
 .nx .faq { display:grid;gap:40px }
 .in-desk .nx .faq { grid-template-columns:4fr 7fr;gap:80px;align-items:start }
-.nx details { background:#fff;border:2px solid var(--ink);border-radius:16px;margin-bottom:12px }
-.nx details[open] { box-shadow:5px 5px 0 var(--ink);background:#fff }
+.nx details { background:var(--card);border:2px solid var(--edge);border-radius:16px;margin-bottom:12px }
+.nx details[open] { box-shadow:5px 5px 0 var(--shade);background:var(--card) }
 .nx summary:where(:not(.nk *)) { list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:17px 20px;font-weight:800;font-size:17px }
 .nx summary:where(:not(.nk *))::-webkit-details-marker { display:none }
 .nx summary svg:where(:not(.nk *)) { flex:none;transition:transform .2s }
@@ -162,8 +168,8 @@ export const LANDING_CSS = `
 .nx details p:where(:not(.nk *)) { padding:0 56px 20px 20px;color:var(--mute);font-size:16px }
 .nx .ask { margin-top:32px;padding:24px 22px 22px;background:var(--butter);position:relative }
 .nx .ask b:where(:not(.nk *)) { display:block;font-size:19px;margin-bottom:4px;max-width:70% }
-.nx .ask p:where(:not(.nk *)) { font-size:15px;color:#3f5a5b;max-width:76% }
-.nx .ask .btn { height:46px;margin-top:16px;background:#17796f;font-size:15px;padding:0 22px }
+.nx .ask p:where(:not(.nk *)) { font-size:15px;color:var(--soft2);max-width:76% }
+.nx .ask .btn { height:46px;margin-top:16px;background:var(--ok-btn);font-size:15px;padding:0 22px }
 .nx .ask .mas { position:absolute;right:14px;top:-34px;width:78px }
 @media (prefers-reduced-motion:reduce) {
   .nx *:where(:not(.nk *)) { transition:none!important }
@@ -192,8 +198,8 @@ export const LANDING_CSS = `
 .nx .choose h3:where(:not(.nk *)) { font-family:Fraunces,Georgia,serif;font-weight:600;font-size:26px;letter-spacing:-.01em }
 .in-desk .nx .choose h3:where(:not(.nk *)) { font-size:34px }
 .nx .tabs { display:flex;gap:8px;margin:18px 0 22px;flex-wrap:wrap }
-.nx .tabs button { height:44px;padding:0 20px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:700 15px Figtree,sans-serif;cursor:pointer }
-.nx .tabs button[aria-selected=true] { background:var(--amber);box-shadow:3px 3px 0 var(--ink) }
+.nx .tabs button { height:44px;padding:0 20px;border:2px solid var(--edge);border-radius:999px;background:var(--card);color:var(--ink);font:700 15px Figtree,sans-serif;cursor:pointer }
+.nx .tabs button[aria-selected=true] { background:var(--amber);box-shadow:3px 3px 0 var(--shade) }
 .nx .facts3 { display:grid;gap:18px }
 .in-desk .nx .facts3 { grid-template-columns:repeat(3,1fr);gap:0 }
 .nx .fact3 { padding:14px 0;border-top:1px solid var(--line) }
@@ -203,12 +209,12 @@ export const LANDING_CSS = `
 .nx .fact3 b:where(:not(.nk *)) { font-family:Fraunces,Georgia,serif;font-weight:600;font-size:26px;line-height:1.1;letter-spacing:-.01em;display:block }
 .in-desk .nx .fact3 b:where(:not(.nk *)) { font-size:30px }
 .nx .choose .note { font-size:13px;color:var(--mute);margin-top:20px }
-.nx .cover { margin-top:56px;padding:26px 22px 28px;background:#fff }
+.nx .cover { margin-top:56px;padding:26px 22px 28px;background:var(--card) }
 .in-desk .nx .cover { margin-top:80px;padding:36px 44px 40px }
 .nx .cover h3:where(:not(.nk *)) { font-family:Fraunces,Georgia,serif;font-weight:600;font-size:26px }
 .in-desk .nx .cover h3:where(:not(.nk *)) { font-size:34px }
 .nx .chips { display:flex;flex-wrap:wrap;gap:10px;min-height:96px }
-.nx .chips span:where(:not(.nk *)) { border:2px solid var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14.5px;background:var(--cream) }
+.nx .chips span:where(:not(.nk *)) { border:2px solid var(--edge);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14.5px;background:var(--cream) }
 .nx .chips span:nth-child(3n+1):where(:not(.nk *)) { background:var(--butter) }
 .nx .chips span:nth-child(3n+2):where(:not(.nk *)) { background:var(--mint) }
 .nx .chips span:nth-child(3n):where(:not(.nk *)) { background:var(--peach) }
@@ -227,23 +233,23 @@ export const LANDING_CSS = `
 .nx .tile.t2 { background:var(--mint) }
 .nx .tile.t3 { background:var(--peach) }
 .nx .week7 { display:flex;gap:8px;margin-top:18px }
-.nx .week7 i:where(:not(.nk *)) { width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px }
+.nx .week7 i:where(:not(.nk *)) { width:30px;height:30px;border-radius:50%;border:2px solid var(--edge);background:var(--card);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px }
 .nx .week7 i.on { background:var(--amber) }
 .nx .words { display:flex;flex-wrap:wrap;gap:8px;margin-top:18px }
-.nx .words span:where(:not(.nk *)) { background:#fff;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;font-weight:700;font-size:14px }
+.nx .words span:where(:not(.nk *)) { background:var(--card);border:2px solid var(--edge);border-radius:10px;padding:4px 10px;font-weight:700;font-size:14px }
 .nx .words span:nth-child(2n):where(:not(.nk *)) { transform:rotate(-2deg) }
 .nx .words span:nth-child(2n+1):where(:not(.nk *)) { transform:rotate(1.5deg) }
 .nx .board { margin-top:18px;display:grid;gap:10px }
 .nx .board div:where(:not(.nk *)) { display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;font-weight:700;font-size:14px }
-.nx .board em:where(:not(.nk *)) { font-style:normal;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;font-size:12px }
-.nx .board .bar { height:12px;border-radius:99px;background:#fff;border:2px solid var(--ink);overflow:hidden }
+.nx .board em:where(:not(.nk *)) { font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--card);border:2px solid var(--edge);display:grid;place-items:center;font-size:12px }
+.nx .board .bar { height:12px;border-radius:99px;background:var(--card);border:2px solid var(--edge);overflow:hidden }
 .nx .board .bar b:where(:not(.nk *)) { display:block;height:100%;background:var(--teal) }
 .nx .notsure { margin-top:64px;padding:26px 22px;background:var(--butter);display:grid;gap:20px;align-items:center }
 .in-desk .nx .notsure { margin-top:96px;grid-template-columns:auto 1fr auto;gap:36px;padding:30px 44px }
 .nx .notsure .mas { width:84px }
 .nx .notsure h3:where(:not(.nk *)) { font-family:Fraunces,Georgia,serif;font-weight:600;font-size:26px }
 .in-desk .nx .notsure h3:where(:not(.nk *)) { font-size:32px }
-.nx .notsure p:where(:not(.nk *)) { color:#3f5a5b;font-size:15.5px;margin-top:4px }
+.nx .notsure p:where(:not(.nk *)) { color:var(--soft2);font-size:15.5px;margin-top:4px }
 .nx:where(:not(.in-desk *)) .tiles { display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:24px 20px 26px;margin:0 -20px;scrollbar-width:none }
 .nx:where(:not(.in-desk *)) .tiles::-webkit-scrollbar { display:none }
 .nx:where(:not(.in-desk *)) .tile { flex:0 0 80%;scroll-snap-align:center }
@@ -269,4 +275,10 @@ export const LANDING_CSS = `
 .nx:where(:not(.in-desk *)) .fact3 { display:block }
 .nx:where(:not(.in-desk *)) .fact3 b:where(:not(.nk *)) { text-align:left;margin-top:2px }
 .nx .disc { aspect-ratio:1;display:grid;place-items:center }
+/* 21 Dec 2026: the Light / Dark / Auto switch in the footer (./theme-switch.tsx) */
+.nx .modes { display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px;font-size:14px }
+.nx .modes .seg { display:inline-flex;padding:3px;border:1px solid rgba(255,255,255,.22);border-radius:999px }
+.nx .modes button { min-height:36px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--on-ink-2);font:700 13px Figtree,sans-serif;cursor:pointer }
+.nx .modes button:hover { color:#fff }
+.nx .modes button[aria-pressed=true] { background:var(--on-ink);color:#0a2a2c }
 `;

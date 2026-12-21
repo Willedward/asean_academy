@@ -35,6 +35,7 @@ import { FOCUS, PHEAD, card, eye, h2, kb, pbadge, small } from "./ui";
 import { SCROLL_HINT, useCompact } from "../../../components/compact";
 import { GatReviewNote } from "../../gat/gat-review-note";
 import { DISPLAY, WaffleGrid } from "../../../components/calm/calm";
+import { dkFill, dkText } from "../../../lib/dark";
 
 export type ProgSubject = Subject | "all";
 
@@ -54,7 +55,7 @@ export interface ProgressTabProps {
   mastery?: MasteryLog;
 }
 
-const acc = (s: Subject) => ({ "--acc": SUBJECTS[s].accent }) as CSSProperties;
+const acc = (s: Subject) => ({ "--acc": dkText(SUBJECTS[s].accent) }) as CSSProperties;
 const islandKey = (i: number) => ISLANDS[i]?.key ?? String(i);
 
 /* Class bundles for this tab (the prototype's pg* classes in pages.css). */
@@ -115,7 +116,7 @@ export function ProgressTab(props: ProgressTabProps) {
         {chips.map((t) => {
           const on = subject === t.key;
           return (
-            <button key={t.key} type="button" style={{ "--acc": t.acc, "--accf": t.fill } as CSSProperties} aria-pressed={on} onClick={() => onSubject(t.key)}
+            <button key={t.key} type="button" style={{ "--acc": dkText(t.acc), "--accf": dkFill(t.fill) } as CSSProperties} aria-pressed={on} onClick={() => onSubject(t.key)}
               className={`${cc ? "flex-none" : ""} inline-flex h-[38px] cursor-pointer items-center gap-[7px] rounded-[20px] border-[3px] border-b-4 border-ns-dark pl-[10px] pr-[14px] font-ns text-[14px] font-bold leading-none [transition:transform_.15s_ease,background_.2s_ease,color_.2s_ease] hover:[transform:translateY(-1px)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#0f3d40] active:not-disabled:translate-y-[2px] active:not-disabled:border-b-2 motion-reduce:active:not-disabled:translate-y-0 ${on ? "bg-[var(--accf)] text-white" : "bg-[#fffaf0] text-ns-ink"}`}>
               <ChipIcon subject={t.key} className={`h-[18px] w-[18px] ${on ? "text-white" : "text-[var(--acc)]"}`} /><span>{t.label}</span>
             </button>
@@ -493,7 +494,7 @@ function ProgAll({ player, progress, fresh, onSubject }: ProgressTabProps) {
         <ul className="flex flex-col gap-[10px]">
           {WEEK_SAMPLE.strong.map((x) => (
             <li key={x.subject} className="flex flex-wrap items-center gap-[10px] rounded-[12px] border-2 border-[#efe4cc] bg-white px-3 py-[10px] text-[14px] text-[#23484a] [&_b]:text-ns-ink">
-              <span className="inline-flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full border-2 border-[var(--acc)] bg-[#fffaf0] text-[var(--acc)]" style={{ "--acc": x.acc } as CSSProperties}><ChipIcon subject={x.subject} className="h-[15px] w-[15px]" /></span>
+              <span className="inline-flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full border-2 border-[var(--acc)] bg-[#fffaf0] text-[var(--acc)]" style={{ "--acc": dkText(x.acc) } as CSSProperties}><ChipIcon subject={x.subject} className="h-[15px] w-[15px]" /></span>
               <b>Strong:</b> {x.strong} <span className="text-[#c9b98f]">·</span> <b>Next:</b> {x.next}
             </li>
           ))}

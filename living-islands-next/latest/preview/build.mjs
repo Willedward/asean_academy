@@ -70,8 +70,13 @@ const faces = FONTS.map(([fam, path, wght, style]) => {
   } else url = `data:font/woff2;base64,${readFileSync(path).toString("base64")}`;
   return `@font-face{font-family:${fam};src:url(${url}) format("woff2");font-weight:${wght};font-style:${style};font-display:swap}`;
 }).join("");
-/* F-042: never let Android "dark mode for sites" force-darken the cream pages and the hornbill art */
+/* F-042: never let Android "dark mode for sites" force-darken the cream pages and the hornbill art.
+   Dark mode (21 Dec 2026, design/dark-mode-plan-2026-12.md): the landing page now has a real dark theme, so it declares
+   "light dark" (below, in head) and Chrome's auto-dark leaves it alone because the page says it handles dark itself.
+   Phase 2 (22 Dec 2026): the app screens have one too (look-dark.css), so the full preview does the same. */
 const css = faces + `:root{--font-figtree:Figtree;--font-display:Fraunces,Georgia,serif;color-scheme:light}` + readFileSync(`${OUT}/tw.css`, "utf8") + cssModules;
+/* the landing's mode script (lib/theme-boot.js): sets <html data-theme> before the first paint, so dark never flashes cream */
+const themeBoot = `<script>${readFileSync("../apps/web/src/living-islands/lib/theme-boot.js", "utf8").replace(/<\/script/g, "<\\/script")}</script>`;
 
 /* F-014: the public files the code asks for (assetUrl() reads this map). By default the MP3s are copied next to the page
    and the map points at them, so the 7 MB of music is fetched on first play instead of blocking the first paint
@@ -90,11 +95,11 @@ const assetScript = LANDING ? "" : `<script>window.__LI_ASSETS=${JSON.stringify(
 
 /* F-003: a real document (no quirks mode; phones lay it out at device width; screen readers know the language) */
 const head = (title, desc, extra = "") => `<!doctype html>
-<html lang="en">
+<html lang="en"${LANDING ? ' data-page="landing"' : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="only light">
+<meta name="color-scheme" content="light dark">
 <title>${title}</title>
 <meta name="claude:search" content="Clickable preview of the NextScholar student app and its landing page. Open a screen from the Demo menu: an illustrated island map, maths, English and GAT lessons, timed mocks, AI essay feedback, parent and admin pages. Bright picture-book style with a hornbill guide. Sample data only.">
 <meta name="description" content="${desc}">
@@ -107,8 +112,10 @@ let html;
 if (LANDING) {
   const TITLE = process.env.LI_TITLE || "NextScholar: get your child ready for the ASEAN Scholarship";
   html = `${head(TITLE, "Maths, English, GAT and interview practice made by former ASEAN scholars, as a game your child wants to open. Join the list for the early version.", `<meta name="theme-color" content="#fffaf0"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 44 L44 12' stroke='%230F3D40' stroke-width='10' stroke-linecap='round'/%3E%3Cpath d='M32 52 L52 32' stroke='%23C87A1E' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E">${fontLinks}`)}
+${themeBoot}
 <style>${css}
 html,body{margin:0;height:100%;background:#fffaf0}
+html[data-theme=dark],html[data-theme=dark] body{background:#0b2b2d;color-scheme:dark}
 </style>
 </head>
 <body>
@@ -124,8 +131,10 @@ ${appScript}
   const gf = "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap";
   html = `${head(TITLE, "Living Islands rebuilt in the NextScholar app's own stack (React, TypeScript, Tailwind).", `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${gf}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="${gf}"></noscript>`)}
+${themeBoot}
 <style>${css}
 body{background:#efe9dc;margin:0}
+html[data-theme=dark],html[data-theme=dark] body{background:#071f21;color-scheme:dark}
 .li-preview-page{max-width:1240px;margin:0 auto;padding:4px max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px));font-family:var(--font-ns)}
 </style>
 ${hiddenFlag}

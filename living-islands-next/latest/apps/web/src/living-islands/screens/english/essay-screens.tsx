@@ -19,6 +19,7 @@ import { RangeBar } from "./essay-review-student";
 import { E, EC, TITLE_FONT } from "./english-ui";
 import { GAME_BACK } from "../../components/game-ui";
 import { CheckIcon, GlyphIcon, PencilIcon } from "../../components/icons";
+import { dk } from "../../lib/dark";
 
 /* ------------------------------------------------------------------------------------------------
  * Essay practice for the composition stops (E6 to E9). Approved by Alvaro, 3 Nov 2026.
@@ -566,7 +567,7 @@ function CommentRow({ c, on, onPick }: { c: EssayComment; on: boolean; onPick: (
   return (
     <button type="button" data-cc={c.id} onClick={onPick} aria-pressed={on}
       className="flex w-full cursor-pointer items-start gap-2 rounded-[12px] border-2 px-2.5 py-1.5 text-left text-[14px] leading-snug text-[#0f3d40] transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#0f3d40]"
-      style={{ borderColor: on ? col.ink : "transparent", background: on ? col.bg : "#fbf8f1" }}>
+      style={{ borderColor: on ? col.ink : "transparent", background: on ? col.bg : dk("#fbf8f1", "#0d3033") }}>
       <span aria-hidden className={cx("mt-[1px] flex h-5 w-5 flex-none items-center justify-center rounded-full text-[11px] font-black text-white", c.kind === "good" ? "bg-[#1f9d6b]" : "bg-[#b5462d]")}>{c.kind === "good" ? <CheckIcon /> : <PencilIcon />}</span>
       <span className="flex min-w-0 flex-col">
         <span className="text-[13px] font-extrabold italic" style={{ color: col.ink }}>“{c.quote.length > 60 ? `${c.quote.slice(0, 57).trimEnd()}...` : c.quote}”</span>

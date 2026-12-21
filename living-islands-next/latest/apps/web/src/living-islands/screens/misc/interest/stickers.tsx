@@ -40,7 +40,7 @@ export function Sticker({ tone, tilt, className = "", children, caption, drift }
   const d = drift === undefined ? undefined : DRIFT[drift % DRIFT.length]!;
   const vars = d && ({ "--i": drift, "--dur": `${d[0]}s`, "--dx": `${d[1]}px`, "--dy": `${d[2]}px`, "--dr": `${d[3]}deg`, "--depth": d[4] } as CSSProperties);
   return (
-    <div aria-hidden="true" className={`absolute [backface-visibility:hidden] ${d ? "ns-card" : ""} ${className}`} style={{ rotate: `${tilt}deg`, ...vars }}>
+    <div aria-hidden="true" className={`ns-art absolute [backface-visibility:hidden] ${d ? "ns-card" : ""} ${className}`} style={{ rotate: `${tilt}deg`, ...vars }}>
       <div className={`flex flex-col gap-2 rounded-[20px] p-2.5 ${TONES[tone]} ${FLOAT} ${d ? "ns-drift" : ""}`}>
         {children}
         {caption && <span className="px-1 pb-0.5 font-[Figtree,sans-serif] text-[12px] leading-none font-bold tracking-[.02em] text-[#0f3d40]/70">{caption}</span>}

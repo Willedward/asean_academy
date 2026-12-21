@@ -36,6 +36,7 @@ import { BP, BrandHead, BrandLogo, PAGE } from "./parent-brand";
 import { FOCUS, TickIcon } from "../../components/brand-ui";
 import { WaffleGrid } from "../../components/calm/calm";
 import { useInitialDev, PV_BAR, PV_CLOSE, PV_PHONE, PV_SCROLL, PV_WIN, PvChrome, PvNotes, PvSeg, PvTitle, PvCompact, PvToast, PvUrl, StageLayer, pvStage, usePvCompact } from "../misc/stage-layer";
+import { dk } from "../../lib/dark";
 
 export type ParentScreen = "message" | "report" | "compare" | "expired" | "email";
 type Scr = "msg" | "report" | "gone" | "email";
@@ -452,7 +453,7 @@ function Message({ c, onOpen }: { c: PageCtx; onOpen: () => void }) {
  * work on, one that improved), this month vs last month, by subject, where the marks went, the dates ahead, the PDF.
  * Numbers come from month-report.ts. Calm: changes are shown plainly, a dip in grey, never in red. */
 const SUBJ: Record<SubjectKey, { c: string; en: string; id: string }> = {
-  maths: { c: "#0f3d40", en: "Maths", id: "Matematika" },
+  maths: { c: dk("#0f3d40", "#e3c27a"), en: "Maths", id: "Matematika" },
   english: { c: "#1b7f88", en: "English", id: "Bahasa Inggris" },
   gat: { c: "#8cc3c5", en: "GAT (General Ability)", id: "GAT (Kemampuan Umum)" },
 };

@@ -19,7 +19,7 @@ export function Svg({ markup, className }: { markup: string; className?: string 
   const m = SVG_RE.exec(markup);
   if (!m) return null;
   const head = m[1] ?? "";
-  return <svg className={className} viewBox={attr(head, "viewBox")} width={attr(head, "width")} height={attr(head, "height")} aria-hidden dangerouslySetInnerHTML={{ __html: m[2] ?? "" }} />;
+  return <svg className={className ? `li-fig ${className}` : "li-fig"} viewBox={attr(head, "viewBox")} width={attr(head, "width")} height={attr(head, "height")} aria-hidden dangerouslySetInnerHTML={{ __html: m[2] ?? "" }} />;
 }
 
 const HL_PIC = "rounded outline-4 outline-offset-2 outline-[#f2a93b]";

@@ -6,7 +6,9 @@ import type { Player } from "../../../types";
 import { GOOGLE_EMAIL, QUESTION_REPORTS_SENT, SELECTION_TEST, SELECTION_TESTS } from "./data";
 import { parentLinksLine, useParentStore } from "../../parent/parent-store";
 import { h2, kb, small, useCard } from "./ui";
+import { ThemeSwitch } from "../../../components/theme-switch";
 import { celebrateStore, useCelebrateSetting } from "../../misc/celebrate-store";
+import { useCompact } from "../../../components/compact";
 import { LiteContext } from "../../../lib/viewport";
 import { audioContext, soundsStore, useSoundsSetting } from "../../../lib/audio";
 import { playSfx } from "../../../lib/sfx";
@@ -55,10 +57,13 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
   const lite = useContext(LiteContext);
   const delIn = useRef<HTMLInputElement>(null);
   const card = useCard();
+  const compact = useCompact();
   useEffect(() => { if (delOpen) delIn.current?.focus(); }, [delOpen]);
 
   return (
     <>
+      {/* dark mode (22 Dec 2026): on this device only, so it sits by the title, not with the game settings */}
+      <ThemeSwitch className={compact ? "order-first flex justify-between" : "absolute right-10 top-[74px] z-[2] flex"} />
       <div className={card("left-10 top-[156px] h-[458px] w-[560px]")}>
         <h2 className={h2()}>Account</h2>
         <label className={FLD}><span>Display name</span><input className={INPUT} type="text" value={name} maxLength={30} onChange={(e) => setName(e.target.value)} /></label>

@@ -9,6 +9,7 @@
  * In the app the prompts, marks and comments come from the essay feedback API.
  * ---------------------------------------------------------------------------------------------- */
 import type { CriterionKey, EssayComment, Marks } from "./essay-rules";
+import { dk } from "../../lib/dark";
 
 export interface EssayPrompt {
   key: string;
@@ -106,11 +107,11 @@ export function checkpointPrompts(): EssayPrompt[] {
 export interface Criterion { key: CriterionKey; label: string; rubricName: string; ask: string; colour: { bg: string; strong: string; ink: string } }
 /** Student labels are short; rubricName is the plan's own wording. The band descriptors are in the plan (6.2). */
 export const CRITERIA: Record<CriterionKey, Criterion> = {
-  task: { key: "task", label: "Task and ideas", rubricName: "Task fulfilment and ideas", ask: "Did you answer every part, with real detail?", colour: { bg: "#fde4dc", strong: "#f6b8a5", ink: "#8f3b23" } },
-  organisation: { key: "organisation", label: "Organisation", rubricName: "Organisation and cohesion", ask: "Does each paragraph have one job, and do they link?", colour: { bg: "#d4f0ea", strong: "#97dccd", ink: "#0e5f55" } },
-  vocabulary: { key: "vocabulary", label: "Vocabulary", rubricName: "Vocabulary and register", ask: "Are your words precise and right for the reader?", colour: { bg: "#fdecc4", strong: "#f6cf74", ink: "#7a5208" } },
-  grammar: { key: "grammar", label: "Sentences and grammar", rubricName: "Sentence control and grammar", ask: "Are sentences clear, correct and varied?", colour: { bg: "#e9e0f8", strong: "#c8b4ee", ink: "#4d3388" } },
-  mechanics: { key: "mechanics", label: "Spelling and punctuation", rubricName: "Mechanics", ask: "Spelling, punctuation and paragraphs", colour: { bg: "#dbe9f7", strong: "#a8c8ec", ink: "#1f4f82" } },
+  task: { key: "task", label: "Task and ideas", rubricName: "Task fulfilment and ideas", ask: "Did you answer every part, with real detail?", colour: { bg: dk("#fde4dc", "#5a342a"), strong: dk("#f6b8a5", "#a35a45"), ink: dk("#8f3b23", "#ffb8a3") } },
+  organisation: { key: "organisation", label: "Organisation", rubricName: "Organisation and cohesion", ask: "Does each paragraph have one job, and do they link?", colour: { bg: dk("#d4f0ea", "#1d5750"), strong: dk("#97dccd", "#2f8577"), ink: dk("#0e5f55", "#97dccd") } },
+  vocabulary: { key: "vocabulary", label: "Vocabulary", rubricName: "Vocabulary and register", ask: "Are your words precise and right for the reader?", colour: { bg: dk("#fdecc4", "#58451c"), strong: dk("#f6cf74", "#8f6d1f"), ink: dk("#7a5208", "#f6cf74") } },
+  grammar: { key: "grammar", label: "Sentences and grammar", rubricName: "Sentence control and grammar", ask: "Are sentences clear, correct and varied?", colour: { bg: dk("#e9e0f8", "#463a66"), strong: dk("#c8b4ee", "#7560a8"), ink: dk("#4d3388", "#cfbdf2") } },
+  mechanics: { key: "mechanics", label: "Spelling and punctuation", rubricName: "Mechanics", ask: "Spelling, punctuation and paragraphs", colour: { bg: dk("#dbe9f7", "#28486b"), strong: dk("#a8c8ec", "#467bb0"), ink: dk("#1f4f82", "#a8c8ec") } },
 };
 
 /** "What a good answer mentions" for each prompt. SAMPLE lists by Claude; William writes the real ones (W82). */

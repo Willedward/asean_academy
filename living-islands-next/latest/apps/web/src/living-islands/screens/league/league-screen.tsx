@@ -38,7 +38,7 @@ export function Avatar({ id, size = 28, name }: { id: AvatarId | string; size?: 
   const a = avatarOf(id), art = name ? nameArt(name) : { icon: a.icon };
   const Icon = "icon" in art ? AVATAR_ICON[art.icon] : null;
   return (
-    <span aria-hidden className="flex flex-none items-center justify-center rounded-full border-2 border-ns-dark li-title font-ns font-bold text-[#0f3d40]" style={{ width: size, height: size, background: a.bg, fontSize: Math.round(size * 0.4) }}>
+    <span aria-hidden className="li-own flex flex-none items-center justify-center rounded-full border-2 border-ns-dark li-title font-ns font-bold text-[#0f3d40]" style={{ width: size, height: size, background: a.bg, fontSize: Math.round(size * 0.4) }}>
       {Icon ? <Icon size={Math.round(size * 0.58)} strokeWidth={2.2} /> : "initials" in art ? art.initials : null}
     </span>
   );

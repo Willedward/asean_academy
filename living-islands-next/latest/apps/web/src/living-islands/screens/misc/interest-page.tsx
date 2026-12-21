@@ -39,6 +39,7 @@ import { ThanksScene } from "./interest/hero-scene";
 import { Hero, PH } from "./interest/sections";
 import { BelowHero, FooterV4 } from "./interest/sections-v4";
 import { Arrow, CTA, FOCUS, SERIF, SURFACES, TickIcon, V, btn } from "./interest/calm-ui";
+import { LANDING_DARK_CSS } from "./interest/landing-dark";
 import { PV_SCROLL, PvToast, StageLayer, pvStage, useInsideMain, usePvCompact } from "./stage-layer";
 
 export type InterestState = "page" | "errors" | "joined" | "already" | "full";
@@ -530,7 +531,8 @@ function useInterest({ state = "page", lang: lang0 = "en", dev, compact, onJoin,
     /** the sample state the page is in now (the reviewer bar's Screen switch) */
     cur, view, open,
     /** the page or the thanks screen, to put in the scroll box */
-    content: scr === "thanks" ? thanks : page,
+    /* 21 Dec 2026: the dark mode rules ride along with the page and the thanks screen (they wait for data-theme="dark") */
+    content: <><style>{LANDING_DARK_CSS}</style>{scr === "thanks" ? thanks : page}</>,
     sheet, toast, onKey, scrollRef,
   };
 }
@@ -559,7 +561,8 @@ export function InterestPage({ lang = "en", onJoin, onAction, onClose }: {
   const compact = usePvCompact();
   return <InterestCore lang={lang} dev={compact ? "phone" : "desk"} compact={compact} onJoin={onJoin} onAction={onAction} onClose={onClose} frame={(p) => (
     <StageLayer layer="intPage" label="Interest page" z={72} lang={p.lang}>
-      <div className="contents" onKeyDown={p.onKey}>
+      {/* ns-land: the landing's dark mode applies inside this wrapper only (./interest/landing-dark.ts) */}
+      <div className="ns-land contents" onKeyDown={p.onKey}>
         {compact ? (
           <div className="flex min-h-0 flex-col">
             <div className="pv-phone relative flex min-h-0 flex-1 flex-col bg-[#fffaf0]">

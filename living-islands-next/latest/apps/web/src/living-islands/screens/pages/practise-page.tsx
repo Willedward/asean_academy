@@ -17,6 +17,7 @@ import { masteryAt, slipShort, spotOfIslands } from "../review/mastery";
 import { nextBackLine, useTryAgainCounts } from "../../student-store";
 import { CheckIcon } from "../../components/icons";
 import { PAGE_TITLE, SectionLabel } from "../../components/calm/calm";
+import { dkFill, dkText } from "../../lib/dark";
 
 /* ------------------------------------------------------------------------------------------------
  * Practise, by subject (prototype v24 pracInner / pickerInner, extended in v25.14 by psChips, psEnglish,
@@ -49,7 +50,7 @@ import { PAGE_TITLE, SectionLabel } from "../../components/calm/calm";
 type Chip = "all" | Subject | "mocks";
 
 const html = (s: string) => ({ __html: s });
-const acc = (c: string) => ({ "--acc": c }) as CSSProperties;
+const acc = (c: string) => ({ "--acc": dkText(c) }) as CSSProperties;
 
 /* ---------------- sample data ---------------- */
 
@@ -296,7 +297,7 @@ export function PractisePage(props: PageProps & { tab?: string }) {
               + (on ? "bg-[var(--accf)] text-white [&_svg]:text-white" : "bg-[#fffaf0] text-ns-ink [&_svg]:text-[var(--acc)]")}
             data-psub={c.key}
             data-chip={c.key}
-            style={{ ...acc(c.accent), "--accf": c.fill } as CSSProperties}
+            style={{ ...acc(c.accent), "--accf": dkFill(c.fill) } as CSSProperties}
             aria-pressed={on}
             onClick={() => pick(c.key)}
           >
@@ -541,7 +542,7 @@ export function PractisePage(props: PageProps & { tab?: string }) {
               const isDone = done.includes(k), isCur = k === cur, open = isDone || isCur;
               const inner = (
                 <>
-                  <span className={"mx-auto mb-[2px] mt-2 box-border flex size-[54px] items-center justify-center rounded-[16px] border-[3px] border-b-[5px] border-ns-dark li-title font-ns text-[18px] font-extrabold leading-none " + (open ? "bg-[var(--acc)] text-white" : "bg-[#e9dfc8] text-[#8a9a97]")} style={acc("#b5462d")}>{m.code}</span>
+                  <span className={"mx-auto mb-[2px] mt-2 box-border flex size-[54px] items-center justify-center rounded-[16px] border-[3px] border-b-[5px] border-ns-dark li-title font-ns text-[18px] font-extrabold leading-none " + (open ? "bg-[var(--acc)] text-white" : "bg-[#e9dfc8] text-[#8a9a97]")} style={{ "--acc": "#b5462d" } as CSSProperties}>{m.code}</span>
                   <b className="text-[14px]">{m.title}</b>
                   <span className={SMALL}>{isDone ? `${m.lessons} of ${m.lessons} lessons · Learned` : isCur ? `${en.lesson} of ${m.lessons} lessons` : `Opens after ${MODULES[k - 1]?.code ?? "the one before"}`}</span>
                 </>

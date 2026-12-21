@@ -4,7 +4,8 @@
  *   import "@/living-islands/index.css";
  * The preview (preview/preview.css) imports this same file, so the preview and the app can't drift apart.
  * A test (index-css.test.ts) fails if a .css file in this folder is missing here.
- * look.css and look-world.css stay last: they are unlayered on purpose and restyle the study screens (see HANDOVER).
+ * look.css and look-world.css stay last of the light styles: they are unlayered on purpose and restyle the study screens (see HANDOVER).
+ * Dark mode (22 Dec 2026) comes after them: look-dark.css is generated from everything above (npm run dark), dark-extra.css is by hand.
  */
 @import "./living-islands.css";
 @import "./screens/learn-anim.css";
@@ -21,3 +22,6 @@
 /* phase 35: the study layer; Calm islands (phase 36) adds its block to look.css. Last, after every other style. */
 @import "./look.css";
 @import "./look-world.css";
+/* dark mode: only matches <html data-theme="dark"> */
+@import "./look-dark.css";
+@import "./dark-extra.css";

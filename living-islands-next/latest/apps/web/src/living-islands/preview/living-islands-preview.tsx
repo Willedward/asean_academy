@@ -83,6 +83,7 @@ import { GAME_FOCUS, GAME_PRESS } from "../components/game-ui";
 import { LookContext, STUDY_LOOK, WORLD_LOOK } from "../lib/look";
 import { liveHref, type LiveLearner } from "../live/live-learner";
 import { newPlayer } from "../sample-player";
+import { useThemeMode } from "../lib/theme-mode";
 
 /* phase 35: full-screen layers that are study screens (look.css data-ui="study"); GAT, English and words decide per
    screen inside their own layer, because they hold both maps (world) and lessons (study) */
@@ -217,6 +218,7 @@ function backdrop(o: Overlay): { band: string; base?: string } {
  *  doesn't have yet (English position, GAT, streak, league, parent, billing) start fresh rather than showing sample
  *  numbers. Render it in the browser only (the stores are module-level, audit F-024). */
 export function LivingIslandsPreview({ live }: { live?: LiveLearner } = {}) {
+  useThemeMode(); // dark mode: keeps <html data-theme> right on every screen (lib/theme-mode.ts)
   useState(() => { if (live) { studentStore.startLive({ firstName: live.firstName, fullName: live.fullName, track: live.track }); applicationStore.demo("fresh"); } return 0; });
   const student = useStudent();
   /* phase 21: the family's plan (the sample is on the full plan); a locked button opens planStore.lock.

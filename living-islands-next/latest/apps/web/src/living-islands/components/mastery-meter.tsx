@@ -3,6 +3,7 @@
  * U-04: the word beside it is the shared Started / Learned / Mastered (levelWord). Rules in lib/mastery.ts. */
 import { LEVELS, levelWord, nextHint, slipLine, type Mastery } from "../lib/mastery";
 import { isCompact, useDevice } from "../lib/viewport";
+import { dk } from "../lib/dark";
 
 /** Lit colour per level (New is a quiet sand colour, Mastered is gold). */
 export const LEVEL_COLOR = ["#c9bfa6", "#ff9f7a", "#9bdccf", "#2fb5a5", "#f2a93b"] as const;
@@ -17,7 +18,7 @@ export function MasteryMeter({ m, wide }: { m: Mastery; wide?: boolean }) {
   return (
     <span className="inline-flex flex-none items-center gap-1.5" role="img" aria-label={label(m)} title={`${label(m)}. ${slipLine(m) ?? nextHint(m)}`}>
       <span className="inline-flex gap-[2px]">
-        {LEVELS.map((_, j) => <i key={j} className="block h-2 w-[9px] rounded-[4px] border border-ns-dark/25" style={{ background: j <= m.level ? LEVEL_COLOR[m.level] : OFF }} />)}
+        {LEVELS.map((_, j) => <i key={j} className="block h-2 w-[9px] rounded-[4px] border border-ns-dark/25" style={{ background: j <= m.level ? LEVEL_COLOR[m.level] : dk(OFF, "#2a5658") }} />)}
       </span>
       {m.slipFrom !== undefined && <b className={`${compact ? "text-[15px]" : "text-[11px]"} font-black leading-none text-[#8a3418]`} aria-hidden>↓</b>}
       {wide && <span className={`whitespace-nowrap ${compact ? "text-[13px]" : "text-[11px]"} font-black text-[#4e6667]`}>{levelWord(m.level)}</span>}

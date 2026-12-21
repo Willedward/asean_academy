@@ -32,6 +32,7 @@ import {
   type LevelRange, type ReviewComment, type RewriteCheck,
 } from "./essay-review-rules";
 import { E, EC, TITLE_FONT } from "./english-ui";
+import { dk, dkText } from "../../lib/dark";
 
 export type ReviewScreen = "review" | "rewrite" | "errors" | "photo" | "waiting" | "failed" | "hold";
 export const REVIEW_SCREENS: ReviewScreen[] = ["review", "rewrite", "errors", "photo", "waiting", "failed", "hold"];
@@ -89,12 +90,12 @@ export function EssayReviewFlow({ code, start, stage, onClose, onAction }: {
 
 /* ---------- the level range: five steps, the range shaded ---------- */
 
-export function RangeBar({ r, ink = "#0f3d40", small }: { r: LevelRange; ink?: string; small?: boolean }) {
+export function RangeBar({ r, ink = dkText("#0f3d40"), small }: { r: LevelRange; ink?: string; small?: boolean }) {
   return (
     <span className="flex items-center gap-[3px]" role="img" aria-label={`${rangeLabel(r)}, on a scale from ${LEVEL_NAME[1]} to ${LEVEL_NAME[LEVEL_MAX]}`}>
       {Array.from({ length: LEVEL_MAX }, (_, i) => {
         const on = i + 1 >= r.low && i + 1 <= r.high;
-        return <span key={i} className={cx("rounded-full border-2 border-ns-dark", small ? "h-2.5 w-4" : "h-3.5 w-7")} style={{ background: on ? ink : "#fff" }} />;
+        return <span key={i} className={cx("rounded-full border-2 border-ns-dark", small ? "h-2.5 w-4" : "h-3.5 w-7")} style={{ background: on ? ink : dk("#fff", "#0d3033") }} />;
       })}
     </span>
   );
@@ -234,7 +235,7 @@ function RewriteView({ compact, head, onMet, onDone }: { compact: boolean; head:
     setRes(r); setTries((t) => t + 1);
     if (r.result === "met") onMet();
   };
-  const tone = res?.result === "met" ? { bg: "#d8f2e4", ink: "#0e6b47", title: "Target met" } : res?.result === "partly" ? { bg: "#fdecc4", ink: "#7a5208", title: "Nearly there" } : { bg: "#fde4dc", ink: "#8f3b23", title: "Not yet" };
+  const tone = res?.result === "met" ? { bg: dk("#d8f2e4", "#1b4f3d"), ink: dk("#0e6b47", "#8fe0bd"), title: "Target met" } : res?.result === "partly" ? { bg: dk("#fdecc4", "#4a3b1c"), ink: dk("#7a5208", "#f6cf74"), title: "Nearly there" } : { bg: dk("#fde4dc", "#4f302a"), ink: dk("#8f3b23", "#ffb8a3"), title: "Not yet" };
 
   return (
     <div className={compact ? "flex flex-col gap-3" : "grid min-h-0 flex-1 grid-cols-[1fr_360px] gap-5"}>

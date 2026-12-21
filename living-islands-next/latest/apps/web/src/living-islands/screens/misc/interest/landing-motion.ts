@@ -218,20 +218,20 @@ export const MOTION_CSS = `
 /* laptop: cards lift a little under the mouse */
 @media (hover:hover) and (pointer:fine) {
   .nx.mo .card.done { transition:translate .2s cubic-bezier(.22,.75,.3,1), box-shadow .2s, opacity .6s }
-  .nx.mo .card.done:where(.tile, .b-math, .b-eng, .b-gat, .b-int, .stat):hover { translate:-2px -3px;box-shadow:10px 10px 0 var(--ink) }
+  .nx.mo .card.done:where(.tile, .b-math, .b-eng, .b-gat, .b-int, .stat):hover { translate:-2px -3px;box-shadow:10px 10px 0 var(--shade,var(--ink)) }
   .nx.mo .card.on-ink.done:where(.stat):hover { box-shadow:10px 10px 0 var(--amber) }
   .nx.mo .steps li { transition:translate .2s, box-shadow .2s, opacity .6s }
-  .nx.mo .steps li.done:hover { translate:-2px -2px;box-shadow:6px 6px 0 var(--ink) }
+  .nx.mo .steps li.done:hover { translate:-2px -2px;box-shadow:6px 6px 0 var(--shade,var(--ink)) }
 }
 }
 /* the "typing" bubble sits where the note's bottom-left corner lands */
-.nx .wk-visual > .typing { display:none;gap:5px;position:absolute;bottom:30px;left:calc(100% - min(260px,62%));background:#e7f6e9;border:2px solid var(--ink);border-radius:4px 18px 18px 18px;padding:13px 15px;box-shadow:5px 5px 0 var(--ink);transform-origin:0 100%;z-index:1 }
-.nx .wk-visual > .typing i { width:7px;height:7px;border-radius:50%;background:#3f5f4c;display:block }
+.nx .wk-visual > .typing { display:none;gap:5px;position:absolute;bottom:30px;left:calc(100% - min(260px,62%));background:var(--wa-bg,#e7f6e9);border:2px solid var(--edge,var(--ink));border-radius:4px 18px 18px 18px;padding:13px 15px;box-shadow:5px 5px 0 var(--shade,var(--ink));transform-origin:0 100%;z-index:1 }
+.nx .wk-visual > .typing i { width:7px;height:7px;border-radius:50%;background:var(--wa-meta,#3f5f4c);display:block }
 /* the demo parts that only show while moving */
 .nx .q { position:relative }
 .nx .q .ans, .nx .q .ok, .nx .q .spk { position:absolute;pointer-events:none;opacity:0 }
-.nx .q .ans { inset:2px;border-radius:2px;background:linear-gradient(90deg,var(--ink) 50%,transparent 50%) }
-.nx .q .ok { right:-9px;top:-9px;width:16px;height:16px;border-radius:50%;background:#2f9e6a;border:2px solid var(--ink);display:grid;place-items:center }
+.nx .q .ans { inset:2px;border-radius:2px;background:linear-gradient(90deg,var(--edge,var(--ink)) 50%,transparent 50%) }
+.nx .q .ok { right:-9px;top:-9px;width:16px;height:16px;border-radius:50%;background:#2f9e6a;border:2px solid var(--edge,var(--ink));display:grid;place-items:center }
 .nx .q .spk { left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--amber) }
 .nx .q .spk:nth-of-type(1) { --a:-55deg } .nx .q .spk:nth-of-type(2) { --a:0deg;background:var(--teal) } .nx .q .spk:nth-of-type(3) { --a:55deg }
 .nx .frag.loop { position:relative }

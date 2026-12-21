@@ -15,6 +15,7 @@ import { RANKS, WARDROBE, enCounts, mathsCounts, mathsData, ptCounts, wardrobeOp
 import { HornbillHead, ProgRing } from "./icons";
 import { FOCUS, PHEAD, eye, h2, kb, small, useCard } from "./ui";
 import { useCompact } from "../../../components/compact";
+import { dkText } from "../../../lib/dark";
 
 const TILE = "rounded-[12px] border-2 border-[#efe4cc] bg-white";
 
@@ -40,7 +41,7 @@ export function ProfileTab({ player, progress, stage, outfit, onWear, onOpenProg
   const barPct = player.xpForLevel ? Math.round((player.xpIntoLevel / player.xpForLevel) * 100) : 0;
 
   const subj = (k: Subject, big: number, of: number, line: string) => (
-    <button type="button" style={{ "--acc": SUBJECTS[k].accent } as CSSProperties} onClick={() => onOpenProgress(k)}
+    <button type="button" style={{ "--acc": dkText(SUBJECTS[k].accent) } as CSSProperties} onClick={() => onOpenProgress(k)}
       className="flex min-w-0 cursor-pointer items-center gap-2 rounded-[16px] border-2 border-l-[6px] border-[#efe4cc] border-l-[var(--acc)] bg-white p-2 text-left text-ns-ink [transition:transform_.15s_ease,border-color_.2s_ease] hover:border-[var(--acc)] hover:[transform:translateY(-2px)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#f2a93b]">
       <ProgRing pct={of ? big / of : 0} col={SUBJECTS[k].accent} className={cc ? "h-14 w-14 flex-none" : "h-[46px] w-[46px] flex-none"} />
       <span className="flex min-w-0 flex-col">

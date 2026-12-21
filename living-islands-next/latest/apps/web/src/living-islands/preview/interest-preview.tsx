@@ -49,7 +49,7 @@ export function InterestPreview({ state = "page", lang: lang0 = "en", onClose, o
     const langSeg = <PvSeg<Lang> cur={p.lang} label="Language" opts={[["en", "EN"], ["id", "ID"]]} onPick={p.changeLang} />;
     if (compact) return (
       <StageLayer layer="intL" label="Interest page" z={72} lang={p.lang}>
-        <div className="contents" onKeyDown={p.onKey}>
+        <div className="ns-land contents" onKeyDown={p.onKey}>
           <PvCompact title="Interest page" scroller={p.scrollRef} notes={notes} url={url(false)} sheet={p.sheet} toast={<PvToast text={p.toast} />}
             close={close} controls={<>{screenSeg}{langSeg}</>}>
             <div className={`in-phone min-h-full ${PAGE_SKIN}`}>{p.content}</div>
@@ -59,7 +59,7 @@ export function InterestPreview({ state = "page", lang: lang0 = "en", onClose, o
     );
     return (
       <StageLayer layer="intL" label="Interest page" z={72} lang={p.lang}>
-        <div className="contents" onKeyDown={p.onKey}>
+        <div className="ns-land contents" onKeyDown={p.onKey}>
           <div className={PV_BAR}>
             <PvTitle title="Interest page" sub="The public sign-up page, before the beta. Brand look." />
             {screenSeg}

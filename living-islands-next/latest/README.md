@@ -38,6 +38,29 @@ Paths are inside `apps/web/src/living-islands/`. "Demo" is the group in the Jump
 | **GAT lessons, Pattern guide, Spot the pattern** | `screens/gat/`, `lib/gat-notes.ts` | GAT | Progress per lesson |
 | **Calmer, more grown-up look** | `components/calm/`, `components/calm-app/`, `look.css` | every screen | Nothing |
 
+## Dark mode (22 Dec 2026)
+
+Every screen and the landing page have a dark version. It follows the phone, or the person picks Light, Dark or Auto: in **Me > Settings** in the app, and in the footer of the landing page. The choice is saved on the device.
+
+- `lib/theme-boot.js` runs in the page's head and sets `<html data-theme>` before the first paint. `lib/theme-mode.ts` keeps it up to date: call `useThemeMode()` once in the layout.
+- `look-dark.css` is generated. `preview/scripts/build-dark-css.mjs` reads the finished CSS and writes the dark version of every rule that sets a colour. After changing a colour class run `npm run dark` in `preview/`; `npm run verify` stops if the file is out of date. No class was renamed.
+- `dark-extra.css` is the hand-written part (drawings keep their colours, GAT pictures stay on white). `lib/dark.ts` is for colours set in TypeScript. The landing page has its own rules in `screens/misc/interest/landing-dark.ts`.
+- The island maps and other drawings stay bright on purpose.
+- Not checked: tablet, Safari, Firefox, Samsung Internet, and every pop-up one by one.
+
+**When you take it over**
+
+1. Move `index.css` (it imports the two dark files), `lib/theme-mode.ts`, `lib/theme-boot.js` and `useThemeMode()` together with the screens. Run the generator against your own build, because your copy of the screens has different classes.
+2. Your `apps/web/src/app/layout.tsx` sets no colour scheme, so Android's "dark mode for sites" may darken your pages by itself. Until your pages have dark colours, add this there. Not included in this pull request, because it changes the live app:
+
+   ```ts
+   import type { Metadata, Viewport } from "next";
+   export const viewport: Viewport = { colorScheme: "only light" };
+   ```
+
+   A route that has the dark styles can export its own `viewport` with `colorScheme: "light dark"`.
+3. Your own pages use the `--color-ns-*` colours in `src/beta-kit/theme.css`. They need dark values under `:root[data-theme=dark]`. Suggested, not tried in your app: surface `#0b2b2d`, raised `#12393b`, sunken and brand-soft `#1a4447`, line `#2a5658`, line-strong `#8fb1b0`, ink `#eaf2f1`, muted `#a9c3c2`, amber-text `#f2b866`, amber-soft `#483b25`, amber-line `#71552a`, mint-strong and success `#7fd0c6`, coral-strong `#f0a58f`, success-soft `#173f3a`, danger `#ffb0a4`, danger-soft `#3b1f1b`. `ink` and `dark` are used for text in some places and as backgrounds in others, so check those by hand.
+
 ## Where this disagrees with what is in the repo
 
 Nothing here was settled by overwriting. Each one needs a choice.
