@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n6-l4-707",
   "bank_key": "g3-sec1-n6-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N6",
   "primary_outcome": "6.1",
-  "title": "A rectangle and its diagonal",
-  "difficulty": 4,
+  "title": "A tilted square",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -19,19 +19,19 @@
     },
     {
       "type": "text",
-      "text": " is a rectangle with "
+      "text": " is a square, with its vertices labelled in order. "
     },
     {
       "type": "inline_math",
-      "latex": "A(-2,\\,1)"
+      "latex": "A"
     },
     {
       "type": "text",
-      "text": ", "
+      "text": " is the point "
     },
     {
       "type": "inline_math",
-      "latex": "B(6,\\,1)"
+      "latex": "(1,\\,2)"
     },
     {
       "type": "text",
@@ -39,19 +39,19 @@
     },
     {
       "type": "inline_math",
-      "latex": "C(6,\\,k)"
+      "latex": "B"
     },
     {
       "type": "text",
-      "text": ", where "
+      "text": " is the point "
     },
     {
       "type": "inline_math",
-      "latex": "k>1"
+      "latex": "(4,\\,6)"
     },
     {
       "type": "text",
-      "text": ". The area of the rectangle is 40 square units."
+      "text": "."
     }
   ],
   "parts": [
@@ -61,15 +61,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "k"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "Find the area of the square, in square units."
         }
       ],
       "marks": 2,
@@ -78,8 +70,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "6",
-        "canonical_latex": "6",
+        "canonical_answer": "25",
+        "canonical_latex": "25",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -90,20 +82,8 @@
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "AB"
-            },
-            {
               "type": "text",
-              "text": " is horizontal, so its length is the difference of the "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x"
-            },
-            {
-              "type": "text",
-              "text": "-coordinates."
+              "text": "The square is tilted. Draw the smallest rectangle with sides along the grid lines that contains it."
             }
           ]
         },
@@ -111,20 +91,24 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "AB=8"
-            },
-            {
               "type": "text",
-              "text": ", so "
+              "text": "The side "
             },
             {
               "type": "inline_math",
-              "latex": "BC=40\\div8"
+              "latex": "AB"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " goes 3 across and 4 up. The surrounding square is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7\\times7"
+            },
+            {
+              "type": "text",
+              "text": "; take away four right-angled triangles."
             }
           ]
         }
@@ -136,20 +120,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "AB=8"
-            },
-            {
               "type": "text",
-              "text": ", so "
+              "text": "The square fits in a "
             },
             {
               "type": "inline_math",
-              "latex": "BC=5"
+              "latex": "7\\times7"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " grid square with four triangles of legs 3 and 4 cut off."
             }
           ]
         },
@@ -159,8 +139,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "k=1+5=6"
+              "type": "inline_math",
+              "latex": "49-4\\times\\frac{1}{2}\\times3\\times4=25"
             }
           ]
         }
@@ -172,15 +152,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The diagonal "
+          "text": "There are two such squares. In one of them, "
         },
         {
           "type": "inline_math",
-          "latex": "AC"
+          "latex": "D"
         },
         {
           "type": "text",
-          "text": " crosses the "
+          "text": " has a negative "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate. For that square, find the "
         },
         {
           "type": "inline_math",
@@ -188,68 +176,33 @@
         },
         {
           "type": "text",
-          "text": "-axis. Find the "
+          "text": "-coordinate of "
         },
         {
           "type": "inline_math",
-          "latex": "y"
+          "latex": "C"
         },
         {
           "type": "text",
-          "text": "-coordinate of the crossing point. Give your answer as a fraction."
+          "text": "."
         }
       ],
       "marks": 3,
       "primary_outcome": "6.1",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "9/4",
-        "canonical_latex": "\\frac{9}{4}",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "simplest_fraction"
-        }
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "9",
+        "canonical_latex": "9",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
       },
       "hints": [
         {
           "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Find the gradient of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "AC"
-            },
-            {
-              "type": "text",
-              "text": " from "
-            },
-            {
-              "type": "inline_math",
-              "latex": "A(-2,\\,1)"
-            },
-            {
-              "type": "text",
-              "text": " to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "C(6,\\,6)"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
           "content": [
             {
               "type": "text",
@@ -261,15 +214,32 @@
             },
             {
               "type": "text",
-              "text": " to the "
+              "text": " to "
             },
             {
               "type": "inline_math",
-              "latex": "y"
+              "latex": "B"
             },
             {
               "type": "text",
-              "text": "-axis, "
+              "text": " is 3 across and 4 up. Turn this step through a right angle."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "A quarter turn of '3 across, 4 up' is '4 back, 3 up' (or '4 across, 3 down'). Which one gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D"
+            },
+            {
+              "type": "text",
+              "text": " a negative "
             },
             {
               "type": "inline_math",
@@ -277,23 +247,7 @@
             },
             {
               "type": "text",
-              "text": " increases by 2, so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y"
-            },
-            {
-              "type": "text",
-              "text": " increases by "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2\\times"
-            },
-            {
-              "type": "text",
-              "text": " the gradient."
+              "text": "-coordinate?"
             }
           ]
         }
@@ -305,16 +259,28 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "BC"
+            },
+            {
               "type": "text",
-              "text": "Gradient of "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "AC=\\frac{5}{8}"
+              "latex": "AD"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": " turned through a right angle: either 4 left and 3 up, or 4 right and 3 down."
             }
           ]
         },
@@ -324,8 +290,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "y=1+2\\times\\frac{5}{8}"
+              "type": "text",
+              "text": "4 left and 3 up from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D=(-3,\\,5)"
+            },
+            {
+              "type": "text",
+              "text": ", with a negative "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-coordinate."
             }
           ]
         },
@@ -335,8 +325,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "y=\\frac{9}{4}"
+              "type": "inline_math",
+              "latex": "C=(4-4,\\,6+3)=(0,\\,9)"
+            },
+            {
+              "type": "text",
+              "text": ": the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-coordinate is 9."
             }
           ]
         }
@@ -355,6 +357,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }

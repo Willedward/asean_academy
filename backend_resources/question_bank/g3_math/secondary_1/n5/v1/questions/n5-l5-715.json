@@ -1,29 +1,57 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n5-l5-715",
   "bank_key": "g3-sec1-n5-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N5",
   "primary_outcome": "5.1",
-  "title": "Sharing stamps",
-  "difficulty": 5,
+  "title": "Sums with one number left out",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Siti has "
+      "text": "Letters stand for unknown numbers. In parts (a) and (b), "
     },
     {
       "type": "inline_math",
-      "latex": "x"
+      "latex": "a"
     },
     {
       "type": "text",
-      "text": " stamps. She gives one quarter of them to Ben, and then she gives 6 stamps to Chen."
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "b"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "c"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "d"
+    },
+    {
+      "type": "text",
+      "text": " are four numbers such that"
+    },
+    {
+      "type": "display_math",
+      "latex": "b+c+d=20,\\quad a+c+d=22,\\quad a+b+d=24,\\quad a+b+c=27."
     }
   ],
   "parts": [
@@ -33,98 +61,11 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find an expression, in terms of "
+          "text": "Find the value of "
         },
         {
           "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": ", for the number of stamps Siti has left."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "5.1",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "3*x/4-6",
-        "canonical_latex": "\\frac{3x}{4}-6",
-        "variables": [
-          "x"
-        ],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "any"
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "After giving a quarter away she has "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{3}{4}"
-            },
-            {
-              "type": "text",
-              "text": " of her stamps."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Then subtract 6."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "x-\\frac{x}{4}=\\frac{3x}{4}"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{3x}{4}-6"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Siti now has half of the stamps she started with. Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
+          "latex": "a+b+c+d"
         },
         {
           "type": "text",
@@ -137,8 +78,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "24",
-        "canonical_latex": "24",
+        "canonical_answer": "31",
+        "canonical_latex": "31",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -150,15 +91,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{3x}{4}-6=\\frac{x}{2}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Add all four equations. How many times does each letter appear?"
             }
           ]
         },
@@ -167,7 +100,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiply both sides by 4 to clear the fractions."
+              "text": "Each letter is left out once, so it appears 3 times."
             }
           ]
         }
@@ -179,8 +112,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3x-24=2x"
+              "type": "text",
+              "text": "Adding: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3(a+b+c+d)=93"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -190,8 +131,79 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=24"
+              "type": "inline_math",
+              "latex": "a+b+c+d=31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the largest of the four numbers."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "11",
+        "canonical_latex": "11",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Which equation leaves out the largest number?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract each equation from your answer to part (a)."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "a=31-20=11,\\ b=9,\\ c=7,\\ d=4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The largest is 11."
             }
           ]
         }
@@ -203,7 +215,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Ben had 10 stamps before Siti's gift. Ben then gives some stamps back to Siti, and now Siti has 3 times as many stamps as Ben. How many stamps does Ben give back?"
+          "text": "Four different whole numbers "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p<q<r<s"
+        },
+        {
+          "type": "text",
+          "text": " are added in pairs, in all six possible ways. The six totals are 11, 13, 14, 15, 16 and 18. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "s"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 3,
@@ -212,8 +240,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "9",
-        "canonical_latex": "9",
+        "canonical_answer": "10",
+        "canonical_latex": "10",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -225,15 +253,7 @@
           "content": [
             {
               "type": "text",
-              "text": "After part (b), Siti has 12 stamps and Ben has "
-            },
-            {
-              "type": "inline_math",
-              "latex": "10+6=16"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "As in part (a), add all six totals. Also: which pair gives the smallest total, and which gives the largest?"
             }
           ]
         },
@@ -241,24 +261,44 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "p+q=11"
+            },
+            {
               "type": "text",
-              "text": "Let Ben give back "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "s"
+              "latex": "r+s=18"
             },
             {
               "type": "text",
-              "text": " stamps and solve "
+              "text": "; the second smallest total is "
             },
             {
               "type": "inline_math",
-              "latex": "12+s=3(16-s)"
+              "latex": "p+r"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p+s"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q+r"
+            },
+            {
+              "type": "text",
+              "text": " are 14 and 15 in some order."
             }
           ]
         }
@@ -271,7 +311,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Siti has 12 and Ben has 16."
+              "text": "Each number is in 3 pairs, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3(p+q+r+s)=87"
+            },
+            {
+              "type": "text",
+              "text": " and the total is 29. The smallest is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p+q=11"
+            },
+            {
+              "type": "text",
+              "text": ", the largest "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r+s=18"
+            },
+            {
+              "type": "text",
+              "text": ", and the second smallest is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p+r=13"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -281,8 +353,72 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "12+s=48-3s"
+              "type": "text",
+              "text": "Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q-r=-2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q+r"
+            },
+            {
+              "type": "text",
+              "text": " is 14 or 15. As "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r"
+            },
+            {
+              "type": "text",
+              "text": " are whole numbers, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q+r"
+            },
+            {
+              "type": "text",
+              "text": " is even: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q+r=14"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q=6"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r=8"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -292,8 +428,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "s=9"
+              "type": "inline_math",
+              "latex": "s=18-8=10"
+            },
+            {
+              "type": "text",
+              "text": " (and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p=5"
+            },
+            {
+              "type": "text",
+              "text": "; check "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p+s=15"
+            },
+            {
+              "type": "text",
+              "text": ")."
             }
           ]
         }
@@ -312,6 +468,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }

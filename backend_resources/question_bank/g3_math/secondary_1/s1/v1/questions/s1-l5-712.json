@@ -1,53 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s1-l5-712",
   "bank_key": "g3-sec1-s1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "S1",
   "primary_outcome": "1.2",
-  "title": "A pie chart that changes",
-  "difficulty": 5,
+  "title": "New voters in a reader poll",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A pie chart shows the favourite subjects of the 36 students in a class. The angles are Maths "
-    },
-    {
-      "type": "inline_math",
-      "latex": "x^\\circ"
-    },
-    {
-      "type": "text",
-      "text": ", Science "
-    },
-    {
-      "type": "inline_math",
-      "latex": "(x+20)^\\circ"
-    },
-    {
-      "type": "text",
-      "text": ", English "
-    },
-    {
-      "type": "inline_math",
-      "latex": "2x^\\circ"
-    },
-    {
-      "type": "text",
-      "text": " and Art "
-    },
-    {
-      "type": "inline_math",
-      "latex": "60^\\circ"
-    },
-    {
-      "type": "text",
-      "text": "."
+      "text": "In a pie chart, adventure books occupy 90°. After 12 new readers all vote for adventure, that sector becomes 120°. Each reader has one vote. The mystery sector originally measured 135°. No original votes change."
     }
   ],
   "parts": [
@@ -57,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many students chose English?"
+          "text": "How many readers voted originally?"
         }
       ],
       "marks": 3,
@@ -66,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "14",
-        "canonical_latex": "14",
+        "canonical_answer": "96",
+        "canonical_latex": "96",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -79,23 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The angles add up to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "360^\\circ"
-            },
-            {
-              "type": "text",
-              "text": ", and each student is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "360\\div36=10^\\circ"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Which votes stay unchanged?"
             }
           ]
         },
@@ -104,15 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "4x+80=360"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Compare the shares outside adventure."
             }
           ]
         }
@@ -121,41 +65,22 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4x+80=360\\;\\Rightarrow\\;x=70"
+              "type": "text",
+              "text": "Three quarters of the original total equal two thirds of the new total. So 9n = 8(n + 12)."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "English: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "140^\\circ"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "140\\div10=14"
+              "type": "text",
+              "text": "There were 96 readers."
             }
           ]
         }
@@ -167,7 +92,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "4 new students join the class, and all of them choose Art. The pie chart is redrawn for the 40 students. Find the new angle for Art."
+          "text": "What is the new mystery angle in degrees?"
         }
       ],
       "marks": 3,
@@ -176,18 +101,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "90",
-        "canonical_latex": "90",
+        "canonical_answer": "120",
+        "canonical_latex": "120",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "°",
-          "accepted": [
-            "°"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -195,7 +114,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Art had 6 students and now has 10."
+              "text": "Keep the mystery count fixed."
             }
           ]
         },
@@ -204,15 +123,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Each student is now "
-            },
-            {
-              "type": "inline_math",
-              "latex": "360\\div40=9^\\circ"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Only its share changes."
             }
           ]
         }
@@ -221,49 +132,38 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
               "type": "text",
-              "text": "Art: "
+              "text": "Originally "
             },
             {
               "type": "inline_math",
-              "latex": "6+4=10"
+              "latex": "\\frac{135}{360}"
             },
             {
               "type": "text",
-              "text": " students."
+              "text": " of the readers chose mystery."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Each student is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "9^\\circ"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "10\\times9=90"
+              "type": "text",
+              "text": "The new angle is 135 × "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{96}{108}"
+            },
+            {
+              "type": "text",
+              "text": " = 120°."
             }
           ]
         }
@@ -275,7 +175,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the new angle for Maths."
+          "text": "How many further readers, all choosing other genres, would return adventure to 90°?"
         }
       ],
       "marks": 2,
@@ -284,18 +184,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "63",
-        "canonical_latex": "63",
+        "canonical_answer": "36",
+        "canonical_latex": "36",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "°",
-          "accepted": [
-            "°"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -303,7 +197,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Maths still has 7 students."
+              "text": "Keep the adventure count at 36."
             }
           ]
         },
@@ -312,15 +206,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use "
-            },
-            {
-              "type": "inline_math",
-              "latex": "9^\\circ"
-            },
-            {
-              "type": "text",
-              "text": " per student."
+              "text": "It must become a quarter again."
             }
           ]
         }
@@ -333,15 +219,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Maths: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "70\\div10=7"
-            },
-            {
-              "type": "text",
-              "text": " students."
+              "text": "The total must become 144."
             }
           ]
         },
@@ -351,8 +229,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "7\\times9=63"
+              "type": "text",
+              "text": "That needs 144 − 108 = 36 readers."
             }
           ]
         }
@@ -371,6 +249,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

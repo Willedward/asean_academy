@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n6-l5-714",
   "bank_key": "g3-sec1-n6-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N6",
   "primary_outcome": "6.5",
-  "title": "A point fixed by two gradients",
-  "difficulty": 5,
+  "title": "How many different gradients?",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -19,11 +19,19 @@
     },
     {
       "type": "text",
-      "text": " is the origin "
+      "text": " is the origin. The point "
     },
     {
       "type": "inline_math",
-      "latex": "(0,\\,0)"
+      "latex": "P(p,\\,q)"
+    },
+    {
+      "type": "text",
+      "text": " has "
+    },
+    {
+      "type": "inline_math",
+      "latex": "p"
     },
     {
       "type": "text",
@@ -31,47 +39,15 @@
     },
     {
       "type": "inline_math",
-      "latex": "Q"
+      "latex": "q"
     },
     {
       "type": "text",
-      "text": " is the point "
+      "text": " both whole numbers from 1 to 6, so there are 36 possible points "
     },
     {
       "type": "inline_math",
-      "latex": "(9,\\,3)"
-    },
-    {
-      "type": "text",
-      "text": ". The point "
-    },
-    {
-      "type": "inline_math",
-      "latex": "P(a,\\,b)"
-    },
-    {
-      "type": "text",
-      "text": " is such that the gradient of "
-    },
-    {
-      "type": "inline_math",
-      "latex": "OP"
-    },
-    {
-      "type": "text",
-      "text": " is 2 and the gradient of "
-    },
-    {
-      "type": "inline_math",
-      "latex": "PQ"
-    },
-    {
-      "type": "text",
-      "text": " is "
-    },
-    {
-      "type": "inline_math",
-      "latex": "-\\frac{1}{2}"
+      "latex": "P"
     },
     {
       "type": "text",
@@ -85,18 +61,275 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "How many different values can the gradient of "
         },
         {
           "type": "inline_math",
-          "latex": "a"
+          "latex": "OP"
         },
         {
           "type": "text",
-          "text": "."
+          "text": " take?"
         }
       ],
       "marks": 4,
+      "primary_outcome": "6.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "23",
+        "canonical_latex": "23",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The gradient is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{q}{p}"
+            },
+            {
+              "type": "text",
+              "text": ". Different points can give the same gradient, such as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(1,\\,1)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(2,\\,2)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Count the fractions "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{q}{p}"
+            },
+            {
+              "type": "text",
+              "text": " already in simplest form: for each "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p"
+            },
+            {
+              "type": "text",
+              "text": ", which "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q"
+            },
+            {
+              "type": "text",
+              "text": " from 1 to 6 have no common factor with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p"
+            },
+            {
+              "type": "text",
+              "text": "?"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Each gradient is counted once by the point where "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{q}{p}"
+            },
+            {
+              "type": "text",
+              "text": " is in its simplest form, so count pairs with no common factor."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "p=1"
+            },
+            {
+              "type": "text",
+              "text": ": 6 values of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q"
+            },
+            {
+              "type": "text",
+              "text": "; "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p=2"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q=1,3,5"
+            },
+            {
+              "type": "text",
+              "text": " (3)."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "p=3"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q=1,2,4,5"
+            },
+            {
+              "type": "text",
+              "text": " (4); "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p=4"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q=1,3,5"
+            },
+            {
+              "type": "text",
+              "text": " (3); "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p=5"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q=1,2,3,4,6"
+            },
+            {
+              "type": "text",
+              "text": " (5); "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p=6"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q=1,5"
+            },
+            {
+              "type": "text",
+              "text": " (2)."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "6+3+4+3+5+2=23"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many of the 36 points "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": " give a gradient of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": "?"
+        }
+      ],
+      "marks": 1,
       "primary_outcome": "6.5",
       "secondary_outcomes": [],
       "response": {
@@ -114,28 +347,16 @@
           "stage": 1,
           "content": [
             {
-              "type": "text",
-              "text": "The gradient of "
-            },
-            {
               "type": "inline_math",
-              "latex": "OP"
+              "latex": "q"
             },
             {
               "type": "text",
-              "text": " is "
+              "text": " must be half of "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{b}{a}=2"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "b=2a"
+              "latex": "p"
             },
             {
               "type": "text",
@@ -147,24 +368,12 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Then the gradient of "
-            },
-            {
               "type": "inline_math",
-              "latex": "PQ"
+              "latex": "p"
             },
             {
               "type": "text",
-              "text": " is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{3-2a}{9-a}=-\\frac{1}{2}"
-            },
-            {
-              "type": "text",
-              "text": ". Cross-multiply."
+              "text": " must be even."
             }
           ]
         }
@@ -172,121 +381,16 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "b=2a"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{3-2a}{9-a}=-\\frac{1}{2}"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "6-4a=-9+a"
-            }
-          ]
-        },
-        {
-          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "a=3"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "b"
-        },
-        {
-          "type": "text",
-          "text": "."
-        }
-      ],
-      "marks": 1,
-      "primary_outcome": "6.5",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "6",
-        "canonical_latex": "6",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Use "
-            },
-            {
               "type": "inline_math",
-              "latex": "b=2a"
+              "latex": "(2,1),(4,2),(6,3)"
             },
             {
               "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "a=3"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "b=6"
+              "text": ": 3 points."
             }
           ]
         }
@@ -297,28 +401,8 @@
       "label": "c",
       "prompt": [
         {
-          "type": "inline_math",
-          "latex": "OPQR"
-        },
-        {
           "type": "text",
-          "text": " is a parallelogram, with its vertices in that order. Find the "
-        },
-        {
-          "type": "inline_math",
-          "latex": "y"
-        },
-        {
-          "type": "text",
-          "text": "-coordinate of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "R"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "How many of the different gradients in part (a) are greater than 1?"
         }
       ],
       "marks": 2,
@@ -327,8 +411,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "-3",
-        "canonical_latex": "-3",
+        "canonical_answer": "11",
+        "canonical_latex": "11",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -340,47 +424,23 @@
           "content": [
             {
               "type": "text",
-              "text": "In a parallelogram "
+              "text": "If "
             },
             {
               "type": "inline_math",
-              "latex": "OPQR"
+              "latex": "\\frac{q}{p}"
             },
             {
               "type": "text",
-              "text": ", the step from "
+              "text": " is one of the gradients, is "
             },
             {
               "type": "inline_math",
-              "latex": "P"
+              "latex": "\\frac{p}{q}"
             },
             {
               "type": "text",
-              "text": " to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "Q"
-            },
-            {
-              "type": "text",
-              "text": " is the same as the step from "
-            },
-            {
-              "type": "inline_math",
-              "latex": "O"
-            },
-            {
-              "type": "text",
-              "text": " to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "R"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " also one?"
             }
           ]
         },
@@ -389,23 +449,23 @@
           "content": [
             {
               "type": "text",
-              "text": "From "
+              "text": "Swapping "
             },
             {
               "type": "inline_math",
-              "latex": "P(3,\\,6)"
+              "latex": "p"
             },
             {
               "type": "text",
-              "text": " to "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "Q(9,\\,3)"
+              "latex": "q"
             },
             {
               "type": "text",
-              "text": ": 6 right, 3 down."
+              "text": " pairs each gradient below 1 with one above 1. Which gradient has no partner?"
             }
           ]
         }
@@ -418,15 +478,23 @@
           "content": [
             {
               "type": "text",
-              "text": "From "
+              "text": "Swapping "
             },
             {
               "type": "inline_math",
-              "latex": "O"
+              "latex": "p"
             },
             {
               "type": "text",
-              "text": ", move 6 right and 3 down."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q"
+            },
+            {
+              "type": "text",
+              "text": " turns each gradient below 1 into one above 1, so there are as many above 1 as below; only the gradient 1 is its own partner."
             }
           ]
         },
@@ -437,35 +505,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "R"
-            },
-            {
-              "type": "text",
-              "text": " is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(6,\\,-3)"
-            },
-            {
-              "type": "text",
-              "text": ", so its "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y"
-            },
-            {
-              "type": "text",
-              "text": "-coordinate is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "-3"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "latex": "\\frac{23-1}{2}=11"
             }
           ]
         }
@@ -484,6 +524,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }

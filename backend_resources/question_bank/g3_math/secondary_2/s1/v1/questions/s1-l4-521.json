@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s1-l4-521",
   "bank_key": "g3-sec2-s1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "S1",
   "primary_outcome": "1.8",
-  "title": "Two more numbers",
-  "difficulty": 4,
+  "title": "Two overlapping groups",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -20,7 +20,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The mean of a set of numbers is 15. When the numbers 27 and 31 are added to the set, the mean becomes 17. How many numbers were in the set at first?"
+          "text": "A list contains 13 numbers. The mean of the first 7 numbers is 20, and the mean of the last 7 numbers is 30. The mean of all 13 numbers is 24. Find the 7th number in the list."
         }
       ],
       "marks": 4,
@@ -29,8 +29,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "12",
-        "canonical_latex": "12",
+        "canonical_answer": "38",
+        "canonical_latex": "38",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -42,23 +42,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let there be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n"
-            },
-            {
-              "type": "text",
-              "text": " numbers at first. Their total is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "15n"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The first 7 numbers and the last 7 numbers make 14 numbers, but the list has only 13. Which number is in both groups?"
             }
           ]
         },
@@ -67,23 +51,7 @@
           "content": [
             {
               "type": "text",
-              "text": "After the two numbers are added there are "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n+2"
-            },
-            {
-              "type": "text",
-              "text": " numbers with total "
-            },
-            {
-              "type": "inline_math",
-              "latex": "15n+58"
-            },
-            {
-              "type": "text",
-              "text": ". Use the new mean."
+              "text": "Add the totals of the two groups and compare with the total of all 13 numbers."
             }
           ]
         }
@@ -96,11 +64,19 @@
           "content": [
             {
               "type": "text",
-              "text": "New total: "
+              "text": "The first 7 add up to "
             },
             {
               "type": "inline_math",
-              "latex": "15n+27+31=15n+58"
+              "latex": "140"
+            },
+            {
+              "type": "text",
+              "text": " and the last 7 add up to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "210"
             },
             {
               "type": "text",
@@ -114,8 +90,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "15n+58=17(n+2)"
+              "type": "text",
+              "text": "All 13 add up to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "13\\times24=312"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -125,8 +109,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2n=24"
+              "type": "text",
+              "text": "The 7th number is in both groups, so it is counted twice in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "140+210"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -137,7 +129,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "n=12"
+              "latex": "350-312=38"
             }
           ]
         }
@@ -156,6 +148,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

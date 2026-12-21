@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n5-l4-711",
   "bank_key": "g3-sec1-n5-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N5",
   "primary_outcome": "5.4",
-  "title": "Two phone plans",
+  "title": "A plan with free minutes",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -23,7 +23,7 @@
     },
     {
       "type": "text",
-      "text": " costs $10 a month plus $0.10 for each minute of calls. Plan "
+      "text": " charges $0.10 for each minute of calls, with no monthly fee. Plan "
     },
     {
       "type": "inline_math",
@@ -31,7 +31,7 @@
     },
     {
       "type": "text",
-      "text": " costs $30 a month, which includes the first 100 minutes of calls; each minute after that costs $0.05. In one month, "
+      "text": " charges $9 a month, which includes the first 120 minutes of calls; each minute after that costs $0.25. In one month, "
     },
     {
       "type": "inline_math",
@@ -43,11 +43,11 @@
     },
     {
       "type": "inline_math",
-      "latex": "m>100"
+      "latex": "m"
     },
     {
       "type": "text",
-      "text": "."
+      "text": " is a whole number."
     }
   ],
   "parts": [
@@ -82,8 +82,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "10+m/10",
-        "canonical_latex": "10+0.1m",
+        "canonical_expression": "m/10",
+        "canonical_latex": "\\frac{m}{10}",
         "variables": [
           "m"
         ],
@@ -99,7 +99,7 @@
           "content": [
             {
               "type": "text",
-              "text": "There is a fixed part and a part for each minute."
+              "text": "Each minute costs $0.10."
             }
           ]
         },
@@ -108,7 +108,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Each minute costs $0.10."
+              "text": "Multiply."
             }
           ]
         }
@@ -116,12 +116,24 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "10+0.1m"
+              "type": "inline_math",
+              "latex": "\\frac{m}{10}"
+            },
+            {
+              "type": "text",
+              "text": " dollars (or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.1m"
+            },
+            {
+              "type": "text",
+              "text": ")."
             }
           ]
         }
@@ -133,7 +145,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find an expression, in terms of "
+          "text": "Given that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m>120"
+        },
+        {
+          "type": "text",
+          "text": ", find an expression, in terms of "
         },
         {
           "type": "inline_math",
@@ -158,8 +178,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "25+m/20",
-        "canonical_latex": "25+0.05m",
+        "canonical_expression": "m/4-21",
+        "canonical_latex": "\\frac{m}{4}-21",
         "variables": [
           "m"
         ],
@@ -175,15 +195,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Only "
-            },
-            {
-              "type": "inline_math",
-              "latex": "m-100"
-            },
-            {
-              "type": "text",
-              "text": " minutes are charged."
+              "text": "Only the minutes after the first 120 are charged."
             }
           ]
         },
@@ -192,15 +204,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Expand "
+              "text": "There are "
             },
             {
               "type": "inline_math",
-              "latex": "30+0.05(m-100)"
+              "latex": "m-120"
             },
             {
               "type": "text",
-              "text": " and collect the number terms."
+              "text": " such minutes."
             }
           ]
         }
@@ -212,8 +224,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "30+0.05(m-100)"
+              "type": "inline_math",
+              "latex": "9+0.25(m-120)"
             }
           ]
         },
@@ -223,8 +235,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "25+0.05m"
+              "type": "inline_math",
+              "latex": "=0.25m-21"
+            },
+            {
+              "type": "text",
+              "text": " dollars."
             }
           ]
         }
@@ -236,7 +252,31 @@
       "prompt": [
         {
           "type": "text",
-          "text": "For how many minutes of calls do the two plans cost the same?"
+          "text": "For how many whole numbers of minutes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m"
+        },
+        {
+          "type": "text",
+          "text": " is plan "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " cheaper than plan "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": "?"
         }
       ],
       "marks": 3,
@@ -245,18 +285,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "300",
-        "canonical_latex": "300",
+        "canonical_answer": "49",
+        "canonical_latex": "49",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "minutes",
-          "accepted": [
-            "minutes"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -264,7 +298,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Set your two expressions equal."
+              "text": "Plan "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " has one rule up to 120 minutes and another after that. Look at each range separately."
             }
           ]
         },
@@ -273,11 +315,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Up to 120 minutes, plan "
             },
             {
               "type": "inline_math",
-              "latex": "10+0.1m=25+0.05m"
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " costs $9. After that, compare "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.25m-21"
+            },
+            {
+              "type": "text",
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.1m"
             },
             {
               "type": "text",
@@ -293,8 +351,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "10+0.1m=25+0.05m"
+              "type": "text",
+              "text": "For "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m\\le120"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " is cheaper when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.1m>9"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m=91"
+            },
+            {
+              "type": "text",
+              "text": " to 120: 30 values."
             }
           ]
         },
@@ -304,8 +394,48 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.05m=15"
+              "type": "text",
+              "text": "For "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m>120"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.25m-21<0.1m"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.15m<21"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m<140"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m=121"
+            },
+            {
+              "type": "text",
+              "text": " to 139, 19 values."
             }
           ]
         },
@@ -315,8 +445,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "m=300"
+              "type": "inline_math",
+              "latex": "30+19=49"
             }
           ]
         }
@@ -335,6 +465,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }

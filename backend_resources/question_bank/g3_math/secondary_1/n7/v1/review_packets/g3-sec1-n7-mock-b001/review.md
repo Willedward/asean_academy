@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l4-702 — Same time, faster speed
+## n7-l4-702 — One train at two speeds
 
 [Open this question in the HTML preview](index.html#n7-l4-702)
 
@@ -51,12 +51,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l5-705 — Changing the beads in a jar
+## n7-l5-705 — Beads on loan
 
 [Open this question in the HTML preview](index.html#n7-l5-705)
 
 - Outcome: `7.4`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

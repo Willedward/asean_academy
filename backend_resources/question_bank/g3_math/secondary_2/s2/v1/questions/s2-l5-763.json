@@ -1,29 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s2-l5-763",
   "bank_key": "g3-sec2-s2-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "S2",
   "primary_outcome": "2.2",
-  "title": "Choosing a pair",
-  "difficulty": 5,
+  "title": "Even totals on a draw",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Two pupils from a class of "
-    },
-    {
-      "type": "inline_math",
-      "latex": "n"
-    },
-    {
-      "type": "text",
-      "text": " pupils are chosen at random to represent the class. Every pair of pupils is equally likely, and there are 105 possible pairs."
+      "text": "Cards 1 to 10 are shuffled and two are drawn without replacement. Every unordered pair is equally likely."
     }
   ],
   "parts": [
@@ -33,29 +25,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "n"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "What is the chance that their sum is even? Give a fraction in lowest terms."
         }
       ],
       "marks": 3,
       "primary_outcome": "2.2",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "15",
-        "canonical_latex": "15",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "4/9",
+        "canonical_latex": "\\frac{4}{9}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
+        }
       },
       "hints": [
         {
@@ -63,23 +49,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Each of the "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n"
-            },
-            {
-              "type": "text",
-              "text": " pupils can pair with "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n-1"
-            },
-            {
-              "type": "text",
-              "text": " others, but this counts every pair twice."
+              "text": "Which pairs give odd totals?"
             }
           ]
         },
@@ -88,15 +58,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{n(n-1)}{2}=105"
-            },
-            {
-              "type": "text",
-              "text": " by factorising."
+              "text": "Count the opposite parities first."
             }
           ]
         }
@@ -105,41 +67,30 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n^2-n-210=0"
+              "type": "text",
+              "text": "There are 45 pairs in all and 5 × 5 = 25 odd totals."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "(n-15)(n+14)=0"
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "inline_math",
-              "latex": "n"
+              "latex": "\\frac{20}{45}"
             },
             {
               "type": "text",
-              "text": " is positive, so "
+              "text": " = "
             },
             {
               "type": "inline_math",
-              "latex": "n=15"
+              "latex": "\\frac{4}{9}"
             },
             {
               "type": "text",
@@ -155,21 +106,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The class has 6 girls. How many of the possible pairs are two boys?"
+          "text": "What is the chance that the sum is a multiple of four? Give a fraction in lowest terms."
         }
       ],
       "marks": 2,
       "primary_outcome": "2.2",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "36",
-        "canonical_latex": "36",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "2/9",
+        "canonical_latex": "\\frac{2}{9}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
+        }
       },
       "hints": [
         {
@@ -177,7 +130,7 @@
           "content": [
             {
               "type": "text",
-              "text": "There are 9 boys."
+              "text": "Group the cards by remainder on division by four."
             }
           ]
         },
@@ -186,7 +139,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Count the pairs of boys in the same way as in part (a)."
+              "text": "Pair remainders 1 and 3, or two 0s, or two 2s."
             }
           ]
         }
@@ -198,8 +151,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{9\\times8}{2}"
+              "type": "text",
+              "text": "The groups have sizes 2, 3, 3, 2 for remainders 0 through 3. The counts are 6 + 1 + 3 = 10."
             }
           ]
         },
@@ -209,8 +162,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "36"
+              "type": "inline_math",
+              "latex": "\\frac{10}{45}"
+            },
+            {
+              "type": "text",
+              "text": " = "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{9}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -222,7 +187,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the probability that the pair is one boy and one girl. Give your answer as a fraction in its simplest form."
+          "text": "Among just the pairs with even totals, what fraction have totals divisible by four? Give a fraction in lowest terms."
         }
       ],
       "marks": 2,
@@ -231,8 +196,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "18/35",
-        "canonical_latex": "\\frac{18}{35}",
+        "canonical_expression": "1/2",
+        "canonical_latex": "\\frac{1}{2}",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -246,7 +211,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Each of the 9 boys can be paired with each of the 6 girls."
+              "text": "Restrict the denominator."
             }
           ]
         },
@@ -255,7 +220,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide by the 105 pairs."
+              "text": "There were 20 even pairs."
             }
           ]
         }
@@ -267,8 +232,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "9\\times6=54"
+              "type": "text",
+              "text": "Of these, 10 qualify."
             }
           ]
         },
@@ -278,8 +243,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{54}{105}=\\frac{18}{35}"
+              "type": "text",
+              "text": "The fraction is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -291,23 +264,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the probability that the pair includes at least one girl. Give your answer as a fraction in its simplest form."
+          "text": "How many pairs have an odd total?"
         }
       ],
       "marks": 1,
       "primary_outcome": "2.2",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "23/35",
-        "canonical_latex": "\\frac{23}{35}",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "simplest_fraction"
-        }
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "25",
+        "canonical_latex": "25",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
       },
       "hints": [
         {
@@ -315,7 +286,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use the pairs that are two boys."
+              "text": "Pair different parities."
             }
           ]
         },
@@ -323,12 +294,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "P(\\text{at least one girl})=1-P(\\text{two boys})"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Choose one of each."
             }
           ]
         }
@@ -336,12 +303,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1-\\frac{36}{105}=\\frac{69}{105}=\\frac{23}{35}"
+              "type": "text",
+              "text": "Five choices for each give 5 × 5. There are 25 pairs."
             }
           ]
         }
@@ -360,6 +327,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

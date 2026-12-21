@@ -1,45 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n6-l4-758",
   "bank_key": "g3-sec2-n6-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "N6",
   "primary_outcome": "6.6",
-  "title": "A ball in the air",
-  "difficulty": 4,
+  "title": "A lorry in a tunnel",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A ball is thrown upwards. Its height, "
-    },
-    {
-      "type": "inline_math",
-      "latex": "h"
-    },
-    {
-      "type": "text",
-      "text": " m, after "
-    },
-    {
-      "type": "inline_math",
-      "latex": "t"
-    },
-    {
-      "type": "text",
-      "text": " seconds is "
-    },
-    {
-      "type": "inline_math",
-      "latex": "h=1.5+30t-5t^2"
-    },
-    {
-      "type": "text",
-      "text": "."
+      "text": "The entrance to a tunnel is in the shape of a parabola standing on level ground. It is 12 m wide at ground level, and its highest point is 9 m above the ground."
     }
   ],
   "parts": [
@@ -49,122 +25,17 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the two times at which the ball is "
-        },
-        {
-          "type": "inline_math",
-          "latex": "26.5"
-        },
-        {
-          "type": "text",
-          "text": " m above the ground, in seconds."
+          "text": "Find the height of the entrance at a point 3 m from one end, measured along the ground, in m."
         }
       ],
       "marks": 3,
       "primary_outcome": "6.6",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "ordered_numeric_list",
-        "canonical_expression": "[1,5]",
-        "canonical_latex": "1,\\;5",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "order": "ascending",
-          "allow_equivalent_fractions": true
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Set "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1.5+30t-5t^2=26.5"
-            },
-            {
-              "type": "text",
-              "text": " and rearrange."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Divide by 5 to get "
-            },
-            {
-              "type": "inline_math",
-              "latex": "t^2-6t+5=0"
-            },
-            {
-              "type": "text",
-              "text": ", then factorise."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "5t^2-30t+25=0"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "t^2-6t+5=(t-1)(t-5)=0"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "t=1\\text{ or }t=5"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find the greatest height of the ball, in m."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "6.7",
-      "secondary_outcomes": [],
-      "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "46.5",
-        "canonical_latex": "46.5",
+        "canonical_answer": "6.75",
+        "canonical_latex": "6.75",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -182,7 +53,31 @@
           "content": [
             {
               "type": "text",
-              "text": "The greatest height is on the line of symmetry, halfway between the two times in part (a)."
+              "text": "Take one end of the entrance as the origin. The parabola meets the ground at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=0"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=12"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=kx(12-x)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -191,11 +86,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Substitute "
+              "text": "The highest point is halfway across, at "
             },
             {
               "type": "inline_math",
-              "latex": "t=3"
+              "latex": "x=6"
             },
             {
               "type": "text",
@@ -211,8 +106,144 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "y=kx(12-x)"
+            },
+            {
+              "type": "text",
+              "text": ", and the highest point is at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=6"
+            },
+            {
+              "type": "text",
+              "text": ", by symmetry."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "k\\times6\\times6=9"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=\\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
               "type": "display_math",
-              "latex": "t=\\frac{1+5}{2}=3"
+              "latex": "y=\\frac{1}{4}\\times3\\times9=6.75"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A lorry has a rectangular cross-section and is 5 m tall. It drives through the middle of the entrance. Find the greatest possible width of the lorry, in m."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "6.7",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "m",
+          "accepted": [
+            "m"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The top corners of the lorry touch the arch when the height of the arch is 5 m."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Solve "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{4}x(12-x)=5"
+            },
+            {
+              "type": "text",
+              "text": ". The two answers are the same distance from the middle."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{4}x(12-x)=5"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2-12x+20=0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x-2)(x-10)=0"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -222,8 +253,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1.5+90-45=46.5"
+              "type": "text",
+              "text": "The corners can be at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=10"
+            },
+            {
+              "type": "text",
+              "text": ": the width is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8"
+            },
+            {
+              "type": "text",
+              "text": " m."
             }
           ]
         }
@@ -242,6 +297,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

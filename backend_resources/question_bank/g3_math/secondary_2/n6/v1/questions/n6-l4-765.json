@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n6-l4-765",
   "bank_key": "g3-sec2-n6-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "N6",
   "primary_outcome": "6.6",
-  "title": "Ticket prices",
-  "difficulty": 4,
+  "title": "Profit from tickets",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -23,7 +23,15 @@
     },
     {
       "type": "text",
-      "text": " for a ticket. At this price it sells "
+      "text": " for a ticket, where "
+    },
+    {
+      "type": "inline_math",
+      "latex": "5\\le x\\le30"
+    },
+    {
+      "type": "text",
+      "text": ". At this price it sells "
     },
     {
       "type": "inline_math",
@@ -31,11 +39,11 @@
     },
     {
       "type": "text",
-      "text": " tickets, so its takings are "
+      "text": " tickets. Each ticket sold costs the theatre \\$5 to provide, so its profit is "
     },
     {
       "type": "inline_math",
-      "latex": "\\$R"
+      "latex": "\\$P"
     },
     {
       "type": "text",
@@ -43,7 +51,7 @@
     },
     {
       "type": "inline_math",
-      "latex": "R=x(600-20x)"
+      "latex": "P=(x-5)(600-20x)"
     },
     {
       "type": "text",
@@ -57,7 +65,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the two ticket prices for which the takings are \\$4000."
+          "text": "Find the two ticket prices for which the profit is \\$2000. Give them in increasing order."
         }
       ],
       "marks": 3,
@@ -66,8 +74,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "ordered_numeric_list",
-        "canonical_expression": "[10,20]",
-        "canonical_latex": "10,\\;20",
+        "canonical_expression": "[10,25]",
+        "canonical_latex": "10,\\;25",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -82,15 +90,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Set "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x(600-20x)=4\\,000"
-            },
-            {
-              "type": "text",
-              "text": " and rearrange."
+              "text": "Take out the common factor 20 from the second bracket first."
             }
           ]
         },
@@ -98,16 +98,12 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Divide by 20 to get "
-            },
-            {
               "type": "inline_math",
-              "latex": "x^2-30x+200=0"
+              "latex": "(x-5)(30-x)=100"
             },
             {
               "type": "text",
-              "text": ", then factorise."
+              "text": ". Expand and factorise."
             }
           ]
         }
@@ -120,7 +116,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "20x^2-600x+4\\,000=0"
+              "latex": "20(x-5)(30-x)=2000\\;\\Rightarrow\\;(x-5)(30-x)=100"
             }
           ]
         },
@@ -131,7 +127,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x^2-30x+200=(x-10)(x-20)=0"
+              "latex": "-x^2+35x-150=100\\;\\Rightarrow\\;x^2-35x+250=0"
             }
           ]
         },
@@ -141,8 +137,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=10\\text{ or }x=20"
+              "type": "inline_math",
+              "latex": "(x-10)(x-25)=0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=10"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=25"
             }
           ]
         }
@@ -154,7 +166,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the greatest possible takings, in dollars."
+          "text": "Find the greatest possible profit, in dollars."
         }
       ],
       "marks": 2,
@@ -163,18 +175,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "4500",
-        "canonical_latex": "4\\,500",
+        "canonical_answer": "3125",
+        "canonical_latex": "3125",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -182,7 +188,23 @@
           "content": [
             {
               "type": "text",
-              "text": "The greatest value is on the line of symmetry, halfway between the two prices in part (a)."
+              "text": "The profit is zero when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=5"
+            },
+            {
+              "type": "text",
+              "text": " and when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=30"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -191,15 +213,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Substitute "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x=15"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The greatest profit is halfway between these prices (not halfway between 0 and 30)."
             }
           ]
         }
@@ -211,8 +225,36 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=15"
+              "type": "inline_math",
+              "latex": "P=0"
+            },
+            {
+              "type": "text",
+              "text": " at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=5"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=30"
+            },
+            {
+              "type": "text",
+              "text": ", so the line of symmetry is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=17.5"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -223,7 +265,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "15\\times(600-300)=4\\,500"
+              "latex": "P=12.5\\times(600-350)=12.5\\times250=3125"
             }
           ]
         }
@@ -242,6 +284,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

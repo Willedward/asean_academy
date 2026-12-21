@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n5-l5-754",
   "bank_key": "g3-sec2-n5-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "N5",
   "primary_outcome": "5.14",
-  "title": "Factorise, then simplify",
+  "title": "When is it a whole number?",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,11 +15,19 @@
   "stem": [
     {
       "type": "text",
-      "text": "Work with the expressions "
+      "text": "This question is about the expression "
     },
     {
       "type": "inline_math",
-      "latex": "2x^2-5x-12"
+      "latex": "\\dfrac{2x^2-5x-12}{x^2-16}"
+    },
+    {
+      "type": "text",
+      "text": ", where "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x\\neq4"
     },
     {
       "type": "text",
@@ -27,7 +35,7 @@
     },
     {
       "type": "inline_math",
-      "latex": "x^2-16"
+      "latex": "x\\neq-4"
     },
     {
       "type": "text",
@@ -66,7 +74,7 @@
         "domain_constraints": [],
         "accepted_equivalents": [],
         "checker_config": {
-          "form": "factorised"
+          "form": "factorised_completely"
         }
       },
       "hints": [
@@ -75,19 +83,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Look for "
+              "text": "Look for two numbers that multiply to "
             },
             {
               "type": "inline_math",
-              "latex": "(2x+p)(x+q)"
+              "latex": "2\\times(-12)=-24"
             },
             {
               "type": "text",
-              "text": " with "
+              "text": " and add to "
             },
             {
               "type": "inline_math",
-              "latex": "pq=-12"
+              "latex": "-5"
             },
             {
               "type": "text",
@@ -99,12 +107,16 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "-8"
+            },
+            {
               "type": "text",
-              "text": "The middle term is "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "2q+p=-5"
+              "latex": "3"
             },
             {
               "type": "text",
@@ -120,28 +132,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "p=3"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "q=-4"
-            },
-            {
-              "type": "text",
-              "text": " give "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2(-4)+3=-5"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "type": "display_math",
+              "latex": "2x^2-8x+3x-12=2x(x-4)+3(x-4)"
             }
           ]
         },
@@ -189,7 +181,7 @@
         "domain_constraints": [],
         "accepted_equivalents": [],
         "checker_config": {
-          "form": "factorised"
+          "form": "factorised_completely"
         }
       },
       "hints": [
@@ -219,7 +211,7 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
@@ -244,14 +236,6 @@
         },
         {
           "type": "text",
-          "text": ", where "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x\\ne\\pm4"
-        },
-        {
-          "type": "text",
           "text": "."
         }
       ],
@@ -266,9 +250,7 @@
         "variables": [
           "x"
         ],
-        "domain_constraints": [
-          "x+4 != 0"
-        ],
+        "domain_constraints": [],
         "accepted_equivalents": [],
         "checker_config": {
           "form": "simplified_fraction"
@@ -280,7 +262,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use your factors from (a) and (b)."
+              "text": "Use parts (a) and (b)."
             }
           ]
         },
@@ -289,7 +271,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Cancel the common factor."
+              "text": "Cancel the common factor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x-4"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -325,31 +315,29 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the value of the expression when "
+          "text": "Find the value of "
         },
         {
           "type": "inline_math",
-          "latex": "x=6"
+          "latex": "x"
         },
         {
           "type": "text",
-          "text": ". Give your answer as a fraction in its simplest form."
+          "text": " for which the expression is equal to 1."
         }
       ],
       "marks": 1,
       "primary_outcome": "5.11",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "3/2",
-        "canonical_latex": "\\frac{3}{2}",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "simplest_fraction"
-        }
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "1",
+        "canonical_latex": "1",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
       },
       "hints": [
         {
@@ -357,7 +345,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Substitute into your simplified fraction."
+              "text": "Use part (c)."
             }
           ]
         },
@@ -366,7 +354,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "\\frac{15}{10}"
+              "latex": "2x+3=x+4"
             },
             {
               "type": "text",
@@ -378,12 +366,24 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{2(6)+3}{6+4}=\\frac{15}{10}=\\frac{3}{2}"
+              "type": "inline_math",
+              "latex": "2x+3=x+4"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=1"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -395,7 +395,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the value of "
+          "text": "Find the sum of all the integers "
         },
         {
           "type": "inline_math",
@@ -403,31 +403,21 @@
         },
         {
           "type": "text",
-          "text": " for which the expression equals "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{7}{5}"
-        },
-        {
-          "type": "text",
-          "text": ". Give your answer as a fraction."
+          "text": " for which the value of the expression is an integer."
         }
       ],
       "marks": 2,
       "primary_outcome": "5.11",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "13/3",
-        "canonical_latex": "\\frac{13}{3}",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "simplest_fraction"
-        }
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "-16",
+        "canonical_latex": "-16",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
       },
       "hints": [
         {
@@ -435,15 +425,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Write "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{2x+3}{x+4}=\\frac{7}{5}"
+              "latex": "\\frac{2x+3}{x+4}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " as a whole number plus a fraction with a constant numerator."
             }
           ]
         },
@@ -451,16 +441,28 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "2x+3=2(x+4)-5"
+            },
+            {
               "type": "text",
-              "text": "Cross-multiply: "
+              "text": ", so the expression is "
             },
             {
               "type": "inline_math",
-              "latex": "5(2x+3)=7(x+4)"
+              "latex": "2-\\frac{5}{x+4}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". When is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{x+4}"
+            },
+            {
+              "type": "text",
+              "text": " an integer?"
             }
           ]
         }
@@ -472,8 +474,60 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "10x+15=7x+28"
+              "type": "inline_math",
+              "latex": "\\frac{2x+3}{x+4}=2-\\frac{5}{x+4}"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+4"
+            },
+            {
+              "type": "text",
+              "text": " must be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-5"
+            },
+            {
+              "type": "text",
+              "text": " (none of these gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=\\pm4"
+            },
+            {
+              "type": "text",
+              "text": ")."
             }
           ]
         },
@@ -483,8 +537,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=\\frac{13}{3}"
+              "type": "inline_math",
+              "latex": "x=-3,\\,-5,\\,1,\\,-9"
+            },
+            {
+              "type": "text",
+              "text": "; their sum is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-16"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -503,6 +569,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

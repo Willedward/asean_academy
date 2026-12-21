@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "g1-l5-713",
   "bank_key": "g3-sec1-g1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "G1",
   "primary_outcome": "1.6",
-  "title": "Polygons around a point",
-  "difficulty": 5,
+  "title": "Tiles round a point",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Some regular polygons fit together exactly around a point, with no gaps or overlaps."
+      "text": "Regular polygons, all with sides of the same length, fit together exactly around a point, with no gaps or overlaps."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A square, a regular hexagon and one other regular polygon fit exactly around a point. How many sides does the other polygon have?"
+          "text": "A regular pentagon and two other regular polygons fit exactly around a point. The other two polygons have different numbers of sides from each other and from the pentagon. Find the larger of their numbers of sides."
         }
       ],
       "marks": 4,
@@ -34,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "12",
-        "canonical_latex": "12",
+        "canonical_answer": "20",
+        "canonical_latex": "20",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -47,19 +47,27 @@
           "content": [
             {
               "type": "text",
-              "text": "The interior angles of a square and a regular hexagon are "
+              "text": "The pentagon's angle is "
             },
             {
               "type": "inline_math",
-              "latex": "90^\\circ"
+              "latex": "108^\\circ"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": ", so the other two interior angles add up to "
             },
             {
               "type": "inline_math",
-              "latex": "120^\\circ"
+              "latex": "252^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". Write each interior angle as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "180^\\circ-\\frac{360^\\circ}{n}"
             },
             {
               "type": "text",
@@ -72,19 +80,27 @@
           "content": [
             {
               "type": "text",
-              "text": "The third polygon's interior angle is "
+              "text": "You need "
             },
             {
               "type": "inline_math",
-              "latex": "360-210=150^\\circ"
+              "latex": "\\frac{360}{b}+\\frac{360}{c}=108"
             },
             {
               "type": "text",
-              "text": ", so its exterior angle is "
+              "text": ". The smaller polygon's exterior angle is more than half of "
             },
             {
               "type": "inline_math",
-              "latex": "30^\\circ"
+              "latex": "108^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". Try the possible values of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
             },
             {
               "type": "text",
@@ -100,20 +116,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Square "
-            },
-            {
               "type": "inline_math",
-              "latex": "90^\\circ"
+              "latex": "(180-\\frac{360}{b})+(180-\\frac{360}{c})=252"
             },
             {
               "type": "text",
-              "text": ", hexagon "
+              "text": ", so "
             },
             {
               "type": "inline_math",
-              "latex": "120^\\circ"
+              "latex": "\\frac{360}{b}+\\frac{360}{c}=108"
             },
             {
               "type": "text",
@@ -128,11 +140,43 @@
           "content": [
             {
               "type": "text",
-              "text": "Third interior angle "
+              "text": "If "
             },
             {
               "type": "inline_math",
-              "latex": "=150^\\circ"
+              "latex": "b<c"
+            },
+            {
+              "type": "text",
+              "text": ", then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{360}{b}>54"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b\\le6"
+            },
+            {
+              "type": "text",
+              "text": "; also "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{360}{b}<108"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b\\ge4"
             },
             {
               "type": "text",
@@ -146,16 +190,52 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "b=4"
+            },
+            {
               "type": "text",
-              "text": "Exterior angle "
+              "text": ": "
             },
             {
               "type": "inline_math",
-              "latex": "=30^\\circ"
+              "latex": "\\frac{360}{c}=18"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=20"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=5"
+            },
+            {
+              "type": "text",
+              "text": " is not allowed; "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=6"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{360}{c}=48"
+            },
+            {
+              "type": "text",
+              "text": ", not a whole number of sides."
             }
           ]
         },
@@ -165,8 +245,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n=360\\div30=12"
+              "type": "text",
+              "text": "A square and a 20-sided polygon: 20 sides."
             }
           ]
         }
@@ -178,7 +258,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the exterior angle of that polygon, in degrees."
+          "text": "Find one exterior angle of that polygon, in degrees."
         }
       ],
       "marks": 1,
@@ -187,8 +267,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "30",
-        "canonical_latex": "30",
+        "canonical_answer": "18",
+        "canonical_latex": "18",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -206,11 +286,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Interior + exterior "
+              "text": "Use "
             },
             {
               "type": "inline_math",
-              "latex": "=180^\\circ"
+              "latex": "\\frac{360^\\circ}{n}"
             },
             {
               "type": "text",
@@ -223,7 +303,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "180-150"
+              "latex": "n=20"
             },
             {
               "type": "text",
@@ -235,12 +315,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "30"
+              "type": "inline_math",
+              "latex": "360^\\circ\\div20=18^\\circ"
             }
           ]
         }
@@ -252,7 +332,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Two regular octagons and one other regular polygon fit exactly around a point. How many sides does the other polygon have?"
+          "text": "Two regular pentagons and one other regular polygon fit exactly around a point. How many sides does the other polygon have?"
         }
       ],
       "marks": 2,
@@ -261,8 +341,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "4",
-        "canonical_latex": "4",
+        "canonical_answer": "10",
+        "canonical_latex": "10",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -274,15 +354,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Each interior angle of a regular octagon is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "135^\\circ"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "What angle is left after the two pentagons?"
             }
           ]
         },
@@ -291,15 +363,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The gap left is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "360-270"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Which regular polygon has that interior angle?"
             }
           ]
         }
@@ -311,12 +375,16 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "360^\\circ-2\\times108^\\circ=144^\\circ"
+            },
+            {
               "type": "text",
-              "text": "Gap "
+              "text": ", so its exterior angle is "
             },
             {
               "type": "inline_math",
-              "latex": "=360-2\\times135=90^\\circ"
+              "latex": "36^\\circ"
             },
             {
               "type": "text",
@@ -330,16 +398,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "A "
-            },
-            {
               "type": "inline_math",
-              "latex": "90^\\circ"
+              "latex": "360\\div36=10"
             },
             {
               "type": "text",
-              "text": " angle: a square, 4 sides."
+              "text": " sides"
             }
           ]
         }
@@ -358,6 +422,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

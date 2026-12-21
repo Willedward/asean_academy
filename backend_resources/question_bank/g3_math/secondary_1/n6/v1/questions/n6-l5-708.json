@@ -1,65 +1,73 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n6-l5-708",
   "bank_key": "g3-sec1-n6-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N6",
   "primary_outcome": "6.1",
-  "title": "A trapezium on a grid",
-  "difficulty": 5,
+  "title": "A triangle from its midpoints",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "inline_math",
-      "latex": "ABCD"
+      "latex": "ABC"
     },
     {
       "type": "text",
-      "text": " is a trapezium with "
+      "text": " is a triangle. The midpoint of "
     },
     {
       "type": "inline_math",
-      "latex": "A(0,\\,0)"
+      "latex": "BC"
     },
     {
       "type": "text",
-      "text": ", "
+      "text": " is "
     },
     {
       "type": "inline_math",
-      "latex": "B(10,\\,0)"
+      "latex": "P(2,\\,3)"
     },
     {
       "type": "text",
-      "text": ", "
+      "text": ", the midpoint of "
     },
     {
       "type": "inline_math",
-      "latex": "C(7,\\,6)"
+      "latex": "CA"
     },
     {
       "type": "text",
-      "text": " and "
+      "text": " is "
     },
     {
       "type": "inline_math",
-      "latex": "D(k,\\,6)"
+      "latex": "Q(6,\\,1)"
     },
     {
       "type": "text",
-      "text": ", where "
+      "text": " and the midpoint of "
     },
     {
       "type": "inline_math",
-      "latex": "k<7"
+      "latex": "AB"
     },
     {
       "type": "text",
-      "text": ". Its area is 48 square units."
+      "text": " is "
+    },
+    {
+      "type": "inline_math",
+      "latex": "R(5,\\,6)"
+    },
+    {
+      "type": "text",
+      "text": "."
     }
   ],
   "parts": [
@@ -69,11 +77,19 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "Find the "
         },
         {
           "type": "inline_math",
-          "latex": "k"
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
         },
         {
           "type": "text",
@@ -86,8 +102,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "1",
-        "canonical_latex": "1",
+        "canonical_answer": "-2",
+        "canonical_latex": "-2",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -99,23 +115,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The parallel sides are "
+              "text": "Joining the midpoints of two sides gives a line parallel to the third side and half as long. What shape is "
             },
             {
               "type": "inline_math",
-              "latex": "AB"
+              "latex": "CPRQ"
             },
             {
               "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "DC"
-            },
-            {
-              "type": "text",
-              "text": ". The height is 6."
+              "text": "?"
             }
           ]
         },
@@ -124,15 +132,39 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "DC=7-k"
+              "latex": "CPRQ"
             },
             {
               "type": "text",
-              "text": ". Use area "
+              "text": " is a parallelogram, so the step from "
             },
             {
               "type": "inline_math",
-              "latex": "=\\frac{1}{2}(\\text{sum of parallel sides})\\times\\text{height}"
+              "latex": "R"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " equals the step from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
             },
             {
               "type": "text",
@@ -148,8 +180,36 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{1}{2}(10+7-k)\\times6=48"
+              "type": "inline_math",
+              "latex": "PR"
+            },
+            {
+              "type": "text",
+              "text": " is parallel to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "CA"
+            },
+            {
+              "type": "text",
+              "text": " and half its length, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PR=CQ"
+            },
+            {
+              "type": "text",
+              "text": " as steps: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "CPRQ"
+            },
+            {
+              "type": "text",
+              "text": " is a parallelogram."
             }
           ]
         },
@@ -159,8 +219,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "17-k=16"
+              "type": "text",
+              "text": "From "
+            },
+            {
+              "type": "inline_math",
+              "latex": "R"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " is 3 left and 3 down, so from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " is also 3 left and 3 down."
             }
           ]
         },
@@ -170,8 +262,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "k=1"
+              "type": "inline_math",
+              "latex": "C=(3,\\,-2)"
+            },
+            {
+              "type": "text",
+              "text": ": the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-coordinate is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -187,163 +299,21 @@
         },
         {
           "type": "inline_math",
-          "latex": "BD"
-        },
-        {
-          "type": "text",
-          "text": ". Give your answer as a fraction."
-        }
-      ],
-      "marks": 1,
-      "primary_outcome": "6.1",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "-2/3",
-        "canonical_latex": "-\\frac{2}{3}",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "simplest_fraction"
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "B"
-            },
-            {
-              "type": "text",
-              "text": " is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(10,\\,0)"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "D"
-            },
-            {
-              "type": "text",
-              "text": " is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(1,\\,6)"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Gradient "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=\\frac{\\text{change in }y}{\\text{change in }x}"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{6-0}{1-10}=-\\frac{2}{3}"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "The point "
-        },
-        {
-          "type": "inline_math",
-          "latex": "E"
-        },
-        {
-          "type": "text",
-          "text": " lies on the "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "-axis, and "
-        },
-        {
-          "type": "inline_math",
-          "latex": "DE"
-        },
-        {
-          "type": "text",
-          "text": " is parallel to "
-        },
-        {
-          "type": "inline_math",
-          "latex": "CB"
-        },
-        {
-          "type": "text",
-          "text": ". Find the "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "-coordinate of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "E"
+          "latex": "BC"
         },
         {
           "type": "text",
           "text": "."
         }
       ],
-      "marks": 3,
+      "marks": 1,
       "primary_outcome": "6.1",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "4",
-        "canonical_latex": "4",
+        "canonical_answer": "-5",
+        "canonical_latex": "-5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -355,15 +325,123 @@
           "content": [
             {
               "type": "text",
-              "text": "Parallel lines have the same gradient. Find the gradient of "
+              "text": "Which line through two of the midpoints is parallel to "
             },
             {
               "type": "inline_math",
-              "latex": "CB"
+              "latex": "BC"
+            },
+            {
+              "type": "text",
+              "text": "?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "QR"
+            },
+            {
+              "type": "text",
+              "text": " is parallel to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC"
             },
             {
               "type": "text",
               "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Gradient of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "QR=\\frac{6-1}{5-6}=-5"
+            },
+            {
+              "type": "text",
+              "text": ", so the gradient of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the area of triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABC"
+        },
+        {
+          "type": "text",
+          "text": ", in square units."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "6.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "36",
+        "canonical_latex": "36",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the area of triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PQR"
+            },
+            {
+              "type": "text",
+              "text": " first, using a rectangle around it."
             }
           ]
         },
@@ -372,39 +450,15 @@
           "content": [
             {
               "type": "text",
-              "text": "From "
+              "text": "The three midpoint lines cut "
             },
             {
               "type": "inline_math",
-              "latex": "C"
+              "latex": "ABC"
             },
             {
               "type": "text",
-              "text": " to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "B"
-            },
-            {
-              "type": "text",
-              "text": " you go 3 right and 6 down. Do the same kind of step from "
-            },
-            {
-              "type": "inline_math",
-              "latex": "D"
-            },
-            {
-              "type": "text",
-              "text": " down to the "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x"
-            },
-            {
-              "type": "text",
-              "text": "-axis."
+              "text": " into four identical triangles."
             }
           ]
         }
@@ -417,11 +471,35 @@
           "content": [
             {
               "type": "text",
-              "text": "Gradient of "
+              "text": "Rectangle around "
             },
             {
               "type": "inline_math",
-              "latex": "CB=\\frac{0-6}{10-7}=-2"
+              "latex": "PQR"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " from 2 to 6, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " from 1 to 6, area 20. Take away triangles "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}\\times4\\times2+\\frac{1}{2}\\times1\\times5+\\frac{1}{2}\\times3\\times3=11"
             },
             {
               "type": "text",
@@ -436,15 +514,31 @@
           "content": [
             {
               "type": "text",
-              "text": "From "
+              "text": "Area of "
             },
             {
               "type": "inline_math",
-              "latex": "D(1,\\,6)"
+              "latex": "PQR=9"
             },
             {
               "type": "text",
-              "text": ", falling 6 needs 3 to the right."
+              "text": ". The midpoint lines split "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABC"
+            },
+            {
+              "type": "text",
+              "text": " into 4 copies of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PQR"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -454,20 +548,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "E"
-            },
-            {
               "type": "text",
-              "text": " is "
+              "text": "Area of "
             },
             {
               "type": "inline_math",
-              "latex": "(4,\\,0)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "latex": "ABC=36"
             }
           ]
         }
@@ -486,6 +572,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }

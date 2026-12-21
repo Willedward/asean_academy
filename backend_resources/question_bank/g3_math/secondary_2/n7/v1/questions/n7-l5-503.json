@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "n7-l5-503",
   "bank_key": "g3-sec2-n7-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "N7",
   "primary_outcome": "7.9",
-  "title": "Roots that differ by two",
-  "difficulty": 4,
+  "title": "Sharing a bill",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -20,23 +20,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The equation "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x^{2}+px+24=0"
-        },
-        {
-          "type": "text",
-          "text": " has two roots that differ by 2. Find the positive value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "p"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "A group of friends share a restaurant bill of \\$360 equally. If there had been 2 more friends in the group, each person would have paid \\$6 less. How many friends are in the group?"
         }
       ],
       "marks": 5,
@@ -58,23 +42,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the roots be "
+              "text": "Let there be "
             },
             {
               "type": "inline_math",
-              "latex": "r"
+              "latex": "n"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": " friends, each paying "
             },
             {
               "type": "inline_math",
-              "latex": "r+2"
+              "latex": "p"
             },
             {
               "type": "text",
-              "text": ". Their product is the constant term."
+              "text": " dollars. Write two equations, one for each situation."
             }
           ]
         },
@@ -82,20 +66,32 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "np=360"
+            },
+            {
               "type": "text",
-              "text": "Solve "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "r(r+2)=24"
+              "latex": "(n+2)(p-6)=360"
             },
             {
               "type": "text",
-              "text": ", then use the sum of the roots to find "
+              "text": ". Expand the second and use the first to find "
             },
             {
               "type": "inline_math",
               "latex": "p"
+            },
+            {
+              "type": "text",
+              "text": " in terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
             },
             {
               "type": "text",
@@ -107,70 +103,35 @@
       "solution": [
         {
           "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "np=360,\\qquad(n+2)(p-6)=360"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
               "type": "text",
-              "text": "If the roots are "
+              "text": "Expanding: "
             },
             {
               "type": "inline_math",
-              "latex": "r"
+              "latex": "np-6n+2p-12=360"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": ". Since "
             },
             {
               "type": "inline_math",
-              "latex": "r+2"
-            },
-            {
-              "type": "text",
-              "text": ", then "
-            },
-            {
-              "type": "inline_math",
-              "latex": "r(r+2)=24"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "r=4"
-            },
-            {
-              "type": "text",
-              "text": " or "
-            },
-            {
-              "type": "inline_math",
-              "latex": "r=-6"
-            },
-            {
-              "type": "text",
-              "text": ". The roots are "
-            },
-            {
-              "type": "inline_math",
-              "latex": "4,6"
-            },
-            {
-              "type": "text",
-              "text": " or "
-            },
-            {
-              "type": "inline_math",
-              "latex": "-6,-4"
-            },
-            {
-              "type": "text",
-              "text": ". For "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x^2+px+24=(x-a)(x-b)"
+              "latex": "np=360"
             },
             {
               "type": "text",
@@ -178,34 +139,66 @@
             },
             {
               "type": "inline_math",
-              "latex": "p=-(a+b)"
+              "latex": "2p=6n+12"
             },
             {
               "type": "text",
-              "text": ". "
+              "text": ", so "
             },
             {
-              "type": "display_math",
-              "latex": "p=-(4+6)\\text{ or }p=-(-6+(-4))"
+              "type": "inline_math",
+              "latex": "p=3n+6"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 4
+          ]
         },
         {
-          "position": 2,
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "The positive value is "
-            },
+              "type": "display_math",
+              "latex": "n(3n+6)=360\\;\\Rightarrow\\;n^2+2n-120=0"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
             {
               "type": "display_math",
-              "latex": "p=10"
+              "latex": "(n+12)(n-10)=0"
             }
-          ],
+          ]
+        },
+        {
+          "position": 5,
           "mark_type": "A",
-          "mark_value": 1
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "n>0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=10"
+            },
+            {
+              "type": "text",
+              "text": " friends."
+            }
+          ]
         }
       ]
     }
@@ -225,6 +218,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Awaiting Mathematics and editorial review."
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

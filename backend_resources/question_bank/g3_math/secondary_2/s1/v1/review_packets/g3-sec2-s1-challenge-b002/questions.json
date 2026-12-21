@@ -1,15 +1,15 @@
 [
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s1-l4-519",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "S1",
     "primary_outcome": "1.10",
-    "title": "A missing frequency",
-    "difficulty": 4,
+    "title": "How high could the real mean be?",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -29,7 +29,7 @@
           },
           {
             "type": "text",
-            "text": " minutes, that some people waited at a clinic. Waiting times: "
+            "text": " minutes, that 25 people waited at a clinic. Every time is a whole number of minutes. "
           },
           {
             "type": "inline_math",
@@ -37,7 +37,7 @@
           },
           {
             "type": "text",
-            "text": ": 5 people; "
+            "text": ": 4 people; "
           },
           {
             "type": "inline_math",
@@ -45,7 +45,7 @@
           },
           {
             "type": "text",
-            "text": ": 8 people; "
+            "text": ": 6 people; "
           },
           {
             "type": "inline_math",
@@ -53,15 +53,7 @@
           },
           {
             "type": "text",
-            "text": ": "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": " people; "
+            "text": ": 10 people; "
           },
           {
             "type": "inline_math",
@@ -69,15 +61,7 @@
           },
           {
             "type": "text",
-            "text": ": 11 people. The estimated mean waiting time is 23 minutes. Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": ": 5 people. The estimated mean found from mid-values is 21.4 minutes, but the actual mean may be different. Find the greatest possible value of the actual mean waiting time, in minutes."
           }
         ],
         "marks": 5,
@@ -86,12 +70,18 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "11",
-          "canonical_latex": "11",
+          "canonical_answer": "26.4",
+          "canonical_latex": "26.4",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "minutes",
+            "accepted": [
+              "minutes"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -99,15 +89,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use the mid-values 5, 15, 25 and 35. The estimated total time is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "5(5)+15(8)+25x+35(11)"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The mid-value estimate pretends every time is in the middle of its class. What is the largest time each person in a class could really have waited?"
               }
             ]
           },
@@ -116,15 +98,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Set the estimated total divided by "
+                "text": "Every time in "
               },
               {
                 "type": "inline_math",
-                "latex": "24+x"
+                "latex": "0<t\\le10"
               },
               {
                 "type": "text",
-                "text": " equal to 23 and solve."
+                "text": " is at most 10, every time in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "10<t\\le20"
+              },
+              {
+                "type": "text",
+                "text": " is at most 20, and so on. Use these largest values."
               }
             ]
           }
@@ -135,15 +125,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Total: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "25+120+25x+385=530+25x"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The actual mean is greatest when every time is as large as its class allows."
               }
             ],
             "mark_type": "M",
@@ -154,15 +136,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Number of people: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "24+x"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The largest whole-number times are 10, 20, 30 and 40 minutes."
               }
             ],
             "mark_type": "M",
@@ -173,7 +147,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "530+25x=23(24+x)"
+                "latex": "4\\times10+6\\times20+10\\times30+5\\times40=660"
               }
             ],
             "mark_type": "M",
@@ -184,7 +158,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "2x=22"
+                "latex": "\\frac{660}{25}"
               }
             ],
             "mark_type": "M",
@@ -195,7 +169,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "x=11"
+                "latex": "26.4\\text{ minutes}"
               }
             ],
             "mark_type": "A",
@@ -216,20 +190,20 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s1-l4-520",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "S1",
     "primary_outcome": "1.7",
-    "title": "Where does the axis start?",
-    "difficulty": 4,
+    "title": "Three bars on a cut-off axis",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -241,7 +215,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A bar chart compares the sales of shops "
+            "text": "A bar chart shows the sales of three shops, "
           },
           {
             "type": "inline_math",
@@ -249,11 +223,19 @@
           },
           {
             "type": "text",
-            "text": " and "
+            "text": ", "
           },
           {
             "type": "inline_math",
             "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "C"
           },
           {
             "type": "text",
@@ -265,7 +247,7 @@
           },
           {
             "type": "text",
-            "text": ", and each 1 cm of height stands for 20 sales. The bar for "
+            "text": " sales, and each 1 cm of height stands for the same number of sales. The bars for "
           },
           {
             "type": "inline_math",
@@ -273,7 +255,7 @@
           },
           {
             "type": "text",
-            "text": " is 2 cm tall and the bar for "
+            "text": ", "
           },
           {
             "type": "inline_math",
@@ -281,7 +263,15 @@
           },
           {
             "type": "text",
-            "text": " is 5 cm tall. In fact, shop "
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "C"
+          },
+          {
+            "type": "text",
+            "text": " are 3 cm, 5 cm and 9 cm tall. In fact, shop "
           },
           {
             "type": "inline_math",
@@ -289,7 +279,23 @@
           },
           {
             "type": "text",
-            "text": " made 50% more sales than shop "
+            "text": " made 25% more sales than shop "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": ", and shop "
+          },
+          {
+            "type": "inline_math",
+            "latex": "C"
+          },
+          {
+            "type": "text",
+            "text": " made 120 more sales than shop "
           },
           {
             "type": "inline_math",
@@ -314,8 +320,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "80",
-          "canonical_latex": "80",
+          "canonical_answer": "100",
+          "canonical_latex": "100",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -327,7 +333,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The sales of "
+                "text": "Let each 1 cm stand for "
+              },
+              {
+                "type": "inline_math",
+                "latex": "u"
+              },
+              {
+                "type": "text",
+                "text": " sales. Then shop "
               },
               {
                 "type": "inline_math",
@@ -335,31 +349,23 @@
               },
               {
                 "type": "text",
-                "text": " are "
+                "text": " made "
               },
               {
                 "type": "inline_math",
-                "latex": "s+2\\times20"
+                "latex": "s+3u"
               },
               {
                 "type": "text",
-                "text": ", and the sales of "
+                "text": " sales. Which fact gives "
               },
               {
                 "type": "inline_math",
-                "latex": "B"
+                "latex": "u"
               },
               {
                 "type": "text",
-                "text": " are "
-              },
-              {
-                "type": "inline_math",
-                "latex": "s+5\\times20"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " straight away?"
               }
             ]
           },
@@ -368,15 +374,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "50% more means 1.5 times as many: "
+                "text": "The bars for "
               },
               {
                 "type": "inline_math",
-                "latex": "s+100=1.5(s+40)"
+                "latex": "C"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " differ by 6 cm, which stands for 120 sales. Then use the 25% fact."
               }
             ]
           }
@@ -387,31 +401,39 @@
             "content": [
               {
                 "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
                 "latex": "A"
               },
               {
                 "type": "text",
-                "text": ": "
+                "text": " differ by "
               },
               {
                 "type": "inline_math",
-                "latex": "s+40"
+                "latex": "9-3=6"
               },
               {
                 "type": "text",
-                "text": ". "
+                "text": " cm, so "
               },
               {
                 "type": "inline_math",
-                "latex": "B"
+                "latex": "6u=120"
               },
               {
                 "type": "text",
-                "text": ": "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "s+100"
+                "latex": "u=20"
               },
               {
                 "type": "text",
@@ -425,8 +447,20 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "s+100=1.5(s+40)"
+                "type": "inline_math",
+                "latex": "A=s+60"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B=s+100"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -437,7 +471,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "0.5s=40"
+                "latex": "s+100=1.25(s+60)\\;\\Rightarrow\\;s+100=1.25s+75"
               }
             ],
             "mark_type": "M",
@@ -448,7 +482,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "s=80"
+                "latex": "0.25s=25\\;\\Rightarrow\\;s=100"
               }
             ],
             "mark_type": "A",
@@ -469,20 +503,20 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s1-l4-521",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "S1",
     "primary_outcome": "1.8",
-    "title": "Two more numbers",
-    "difficulty": 4,
+    "title": "Two overlapping groups",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -494,7 +528,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The mean of a set of numbers is 15. When the numbers 27 and 31 are added to the set, the mean becomes 17. How many numbers were in the set at first?"
+            "text": "A list contains 13 numbers. The mean of the first 7 numbers is 20, and the mean of the last 7 numbers is 30. The mean of all 13 numbers is 24. Find the 7th number in the list."
           }
         ],
         "marks": 4,
@@ -503,8 +537,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "12",
-          "canonical_latex": "12",
+          "canonical_answer": "38",
+          "canonical_latex": "38",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -516,23 +550,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let there be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n"
-              },
-              {
-                "type": "text",
-                "text": " numbers at first. Their total is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "15n"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The first 7 numbers and the last 7 numbers make 14 numbers, but the list has only 13. Which number is in both groups?"
               }
             ]
           },
@@ -541,23 +559,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "After the two numbers are added there are "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n+2"
-              },
-              {
-                "type": "text",
-                "text": " numbers with total "
-              },
-              {
-                "type": "inline_math",
-                "latex": "15n+58"
-              },
-              {
-                "type": "text",
-                "text": ". Use the new mean."
+                "text": "Add the totals of the two groups and compare with the total of all 13 numbers."
               }
             ]
           }
@@ -568,11 +570,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "New total: "
+                "text": "The first 7 add up to "
               },
               {
                 "type": "inline_math",
-                "latex": "15n+27+31=15n+58"
+                "latex": "140"
+              },
+              {
+                "type": "text",
+                "text": " and the last 7 add up to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "210"
               },
               {
                 "type": "text",
@@ -586,8 +596,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "15n+58=17(n+2)"
+                "type": "text",
+                "text": "All 13 add up to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "13\\times24=312"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -597,8 +615,16 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2n=24"
+                "type": "text",
+                "text": "The 7th number is in both groups, so it is counted twice in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "140+210"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -609,7 +635,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "n=12"
+                "latex": "350-312=38"
               }
             ],
             "mark_type": "A",
@@ -630,19 +656,19 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s1-l5-508",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "S1",
     "primary_outcome": "1.8",
-    "title": "Two hidden numbers",
+    "title": "The missing card",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -655,55 +681,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The six numbers 3, 5, 8, 9, "
+            "text": "Each of the whole numbers "
           },
           {
             "type": "inline_math",
-            "latex": "x"
+            "latex": "1,2,3,\\ldots,n"
           },
           {
             "type": "text",
-            "text": " and "
+            "text": " is written on its own card. One card is removed. The mean of the numbers on the remaining cards is "
           },
           {
             "type": "inline_math",
-            "latex": "y"
+            "latex": "40\\tfrac{3}{4}"
           },
           {
             "type": "text",
-            "text": " have a mean of 7 and a median of 7.5. "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": " and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y"
-          },
-          {
-            "type": "text",
-            "text": " are whole numbers and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x<y"
-          },
-          {
-            "type": "text",
-            "text": ". Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": ". Find the number on the card that was removed."
           }
         ],
         "marks": 5,
@@ -712,8 +706,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "10",
-          "canonical_latex": "10",
+          "canonical_answer": "61",
+          "canonical_latex": "61",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -725,15 +719,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "The mean gives "
+                "text": "The mean of "
               },
               {
                 "type": "inline_math",
-                "latex": "x+y=6\\times7-25=17"
+                "latex": "1,2,\\ldots,n"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{n+1}{2}"
+              },
+              {
+                "type": "text",
+                "text": ". Removing one card cannot change the mean very much. Roughly how big is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": "?"
               }
             ]
           },
@@ -742,7 +752,39 @@
             "content": [
               {
                 "type": "text",
-                "text": "The median is the mean of the 3rd and 4th numbers in order, so they add to 15. Try the pairs that add to 17."
+                "text": "The mean of the remaining "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n-1"
+              },
+              {
+                "type": "text",
+                "text": " cards is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{163}{4}"
+              },
+              {
+                "type": "text",
+                "text": ", so their total is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{163(n-1)}{4}"
+              },
+              {
+                "type": "text",
+                "text": ", a whole number. So "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n-1"
+              },
+              {
+                "type": "text",
+                "text": " is a multiple of 4."
               }
             ]
           }
@@ -752,8 +794,40 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x+y=42-25=17"
+                "type": "text",
+                "text": "Removing the largest card gives the smallest mean, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{n}{2}"
+              },
+              {
+                "type": "text",
+                "text": "; removing card 1 gives the largest, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{n+2}{2}"
+              },
+              {
+                "type": "text",
+                "text": ". So "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{n}{2}\\le40.75\\le\\frac{n+2}{2}"
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "79.5\\le n\\le81.5"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -764,7 +838,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The 3rd and 4th numbers in order add up to 15."
+                "text": "The remaining total "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{163(n-1)}{4}"
+              },
+              {
+                "type": "text",
+                "text": " is a whole number, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n-1"
+              },
+              {
+                "type": "text",
+                "text": " is a multiple of 4."
               }
             ],
             "mark_type": "M",
@@ -775,74 +865,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "With "
+                "text": "So "
               },
               {
                 "type": "inline_math",
-                "latex": "x\\le6"
+                "latex": "n=81"
               },
               {
                 "type": "text",
-                "text": " the middle pair is at most "
+                "text": ", with 80 cards left, totalling "
               },
               {
                 "type": "inline_math",
-                "latex": "6+8"
-              },
-              {
-                "type": "text",
-                "text": " or "
-              },
-              {
-                "type": "inline_math",
-                "latex": "5+8"
-              },
-              {
-                "type": "text",
-                "text": ", too small; with "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=8"
-              },
-              {
-                "type": "text",
-                "text": " it is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "8+8"
-              },
-              {
-                "type": "text",
-                "text": ", too big."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "x=7"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y=10"
-              },
-              {
-                "type": "text",
-                "text": ": the order is 3, 5, 7, 8, 9, 10 and the median is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{7+8}{2}=7.5"
+                "latex": "80\\times40.75=3260"
               },
               {
                 "type": "text",
@@ -853,11 +888,22 @@
             "mark_value": 1
           },
           {
+            "position": 4,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "1+2+\\cdots+81=\\frac{81\\times82}{2}=3321"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
             "position": 5,
             "content": [
               {
                 "type": "display_math",
-                "latex": "y=10"
+                "latex": "3321-3260=61"
               }
             ],
             "mark_type": "A",
@@ -878,7 +924,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 5 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   }
 ]

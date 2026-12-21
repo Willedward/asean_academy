@@ -282,12 +282,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s2-l5-501 — Three-spin constrained total
+## s2-l5-501 — Repeated scores
 
 [Open this question in the HTML preview](index.html#s2-l5-501)
 
 - Outcome: `2.2`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

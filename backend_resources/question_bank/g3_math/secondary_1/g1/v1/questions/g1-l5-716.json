@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "g1-l5-716",
   "bank_key": "g3-sec1-g1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "G1",
   "primary_outcome": "1.2",
-  "title": "Bisectors of neighbouring angles",
-  "difficulty": 5,
+  "title": "Two bisectors in a straight line",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Three rays "
+      "text": "Four rays "
     },
     {
       "type": "inline_math",
@@ -31,7 +31,7 @@
     },
     {
       "type": "text",
-      "text": " and "
+      "text": ", "
     },
     {
       "type": "inline_math",
@@ -39,7 +39,15 @@
     },
     {
       "type": "text",
-      "text": " start from "
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "OD"
+    },
+    {
+      "type": "text",
+      "text": " go round the point "
     },
     {
       "type": "inline_math",
@@ -47,35 +55,11 @@
     },
     {
       "type": "text",
-      "text": ", with "
+      "text": " in that order, so "
     },
     {
       "type": "inline_math",
-      "latex": "OB"
-    },
-    {
-      "type": "text",
-      "text": " between "
-    },
-    {
-      "type": "inline_math",
-      "latex": "OA"
-    },
-    {
-      "type": "text",
-      "text": " and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "OC"
-    },
-    {
-      "type": "text",
-      "text": ", and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "\\angle AOB+\\angle BOC<360^\\circ"
+      "latex": "\\angle AOB+\\angle BOC+\\angle COD+\\angle DOA=360^\\circ"
     },
     {
       "type": "text",
@@ -107,11 +91,35 @@
     },
     {
       "type": "inline_math",
-      "latex": "\\angle BOC"
+      "latex": "\\angle COD"
     },
     {
       "type": "text",
-      "text": "."
+      "text": ", and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "P"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "O"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "Q"
+    },
+    {
+      "type": "text",
+      "text": " lie on a straight line."
     }
   ],
   "parts": [
@@ -120,12 +128,8 @@
       "label": "a",
       "prompt": [
         {
-          "type": "text",
-          "text": "Given that "
-        },
-        {
           "type": "inline_math",
-          "latex": "\\angle AOB=110^\\circ"
+          "latex": "\\angle BOC=(3x+10)^\\circ"
         },
         {
           "type": "text",
@@ -133,127 +137,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "\\angle BOC=130^\\circ"
-        },
-        {
-          "type": "text",
-          "text": ", find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\angle POQ"
-        },
-        {
-          "type": "text",
-          "text": ", in degrees."
-        }
-      ],
-      "marks": 3,
-      "primary_outcome": "1.2",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "120",
-        "canonical_latex": "120",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "°",
-          "accepted": [
-            "°"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "\\angle POQ=\\angle POB+\\angle BOQ"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Each part is half of its angle."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\angle POB=55^\\circ"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\angle BOQ=65^\\circ"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "55+65=120"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Now "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\angle AOB=x^\\circ"
-        },
-        {
-          "type": "text",
-          "text": ", "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\angle BOC=2x^\\circ"
-        },
-        {
-          "type": "text",
-          "text": " and "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\angle POQ=105^\\circ"
+          "latex": "\\angle DOA=(5x-30)^\\circ"
         },
         {
           "type": "text",
@@ -268,14 +152,14 @@
           "text": "."
         }
       ],
-      "marks": 2,
+      "marks": 3,
       "primary_outcome": "1.2",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "70",
-        "canonical_latex": "70",
+        "canonical_answer": "20",
+        "canonical_latex": "20",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -286,12 +170,72 @@
           "stage": 1,
           "content": [
             {
+              "type": "text",
+              "text": "Let "
+            },
+            {
               "type": "inline_math",
-              "latex": "\\angle POQ=\\frac{x}{2}+\\frac{2x}{2}"
+              "latex": "\\angle AOB=2p"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle COD=2q"
+            },
+            {
+              "type": "text",
+              "text": ". Write "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle POQ"
+            },
+            {
+              "type": "text",
+              "text": " (through "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": ") and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle QOP"
+            },
+            {
+              "type": "text",
+              "text": " (through "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": ")."
             }
           ]
         },
@@ -300,15 +244,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Both of these are "
             },
             {
               "type": "inline_math",
-              "latex": "1.5x=105"
+              "latex": "180^\\circ"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". What does that tell you about "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BOC"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle DOA"
+            },
+            {
+              "type": "text",
+              "text": "?"
             }
           ]
         }
@@ -320,43 +280,150 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{x}{2}+x=105"
+              "type": "text",
+              "text": "Let "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle AOB=2p"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle COD=2q"
+            },
+            {
+              "type": "text",
+              "text": ". Going round through "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p+\\angle BOC+q=180^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Going round the other way through "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q+\\angle DOA+p=180^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BOC=\\angle DOA"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=70"
+              "type": "inline_math",
+              "latex": "3x+10=5x-30"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=20"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
       ]
     },
     {
-      "position": 3,
-      "label": "c",
+      "position": 2,
+      "label": "b",
       "prompt": [
         {
-          "type": "text",
-          "text": "For the angles in part (b), find the angle "
-        },
-        {
           "type": "inline_math",
-          "latex": "\\angle COA"
+          "latex": "\\angle AOB"
         },
         {
           "type": "text",
-          "text": " that does not contain "
+          "text": " is "
         },
         {
           "type": "inline_math",
-          "latex": "OB"
+          "latex": "40^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " larger than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle COD"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle COD"
         },
         {
           "type": "text",
@@ -369,8 +436,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "150",
-        "canonical_latex": "150",
+        "canonical_answer": "90",
+        "canonical_latex": "90",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -387,24 +454,12 @@
           "stage": 1,
           "content": [
             {
-              "type": "text",
-              "text": "The three angles around "
-            },
-            {
               "type": "inline_math",
-              "latex": "O"
+              "latex": "\\angle BOC=\\angle DOA=70^\\circ"
             },
             {
               "type": "text",
-              "text": " add up to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "360^\\circ"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": ". What is left for the other two angles?"
             }
           ]
         },
@@ -413,7 +468,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "360-70-140"
+              "latex": "\\angle AOB+\\angle COD=220^\\circ"
             },
             {
               "type": "text",
@@ -429,8 +484,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\angle AOB+\\angle BOC=210"
+              "type": "inline_math",
+              "latex": "\\angle AOB+\\angle COD=360^\\circ-70^\\circ-70^\\circ=220^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -440,8 +499,121 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "360-210=150"
+              "type": "inline_math",
+              "latex": "2\\angle COD+40^\\circ=220^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle COD=90^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle POC"
+        },
+        {
+          "type": "text",
+          "text": ", in degrees."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "1.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "135",
+        "canonical_latex": "135",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\angle POC=\\angle POB+\\angle BOC"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\angle AOB=130^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\angle AOB=130^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle POB=65^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\angle POC=65^\\circ+70^\\circ=135^\\circ"
             }
           ]
         }
@@ -460,6 +632,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

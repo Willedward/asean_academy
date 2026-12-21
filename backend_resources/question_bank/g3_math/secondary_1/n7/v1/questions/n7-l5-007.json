@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n7-l5-007",
   "bank_key": "g3-sec1-n7-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N7",
   "primary_outcome": "7.4",
-  "title": "A growing pattern of sticks",
-  "difficulty": 4,
+  "title": "Fences in a row",
+  "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Figures are made from sticks. Figure 1 uses 8 sticks, Figure 2 uses 13 sticks and Figure 3 uses 18 sticks. The pattern continues in the same way."
+      "text": "A row of identical square animal pens shares sides between neighbours. Each side takes three rails. A farmer uses 207 rails in several separate straight rows, with no sides shared between rows."
     }
   ],
   "parts": [
@@ -25,41 +25,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Write an expression, in terms of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "n"
-        },
-        {
-          "type": "text",
-          "text": ", for the number of sticks in Figure "
-        },
-        {
-          "type": "inline_math",
-          "latex": "n"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "How many rails extend an existing row by one pen?"
         }
       ],
       "marks": 1,
       "primary_outcome": "7.4",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "5*n+3",
-        "canonical_latex": "5n+3",
-        "variables": [
-          "n"
-        ],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "any"
-        }
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "9",
+        "canonical_latex": "9",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
       },
       "hints": [
         {
@@ -67,7 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "How many sticks are added from one figure to the next?"
+              "text": "One side is already built."
             }
           ]
         },
@@ -76,15 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The number goes up by 5 each time. Compare Figure 1 with "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5\\times1"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Count the new sides."
             }
           ]
         }
@@ -92,24 +64,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "text",
-              "text": "Each figure uses 5 more sticks than the one before, and Figure 1 uses "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5\\times1+3"
-            },
-            {
-              "type": "text",
-              "text": " sticks."
-            },
-            {
-              "type": "display_math",
-              "latex": "5n+3"
+              "text": "Three new sides are needed. That is 9 rails."
             }
           ]
         }
@@ -121,7 +81,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Which figure uses 128 sticks?"
+          "text": "What is the least possible number of rows?"
         }
       ],
       "marks": 2,
@@ -130,8 +90,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "25",
-        "canonical_latex": "25",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -143,7 +103,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Set your expression from (a) equal to 128."
+              "text": "Each row needs one extra end."
             }
           ]
         },
@@ -152,15 +112,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve the equation for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Express 69 sides as three per pen plus ends."
             }
           ]
         }
@@ -172,8 +124,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "5n+3=128\\ \\Rightarrow\\ 5n=125"
+              "type": "text",
+              "text": "For n pens and r rows, 3n + r = 69, so r must be a positive multiple of 3."
             }
           ]
         },
@@ -183,8 +135,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n=25"
+              "type": "text",
+              "text": "Three rows work with 22 pens, for example 8, 7 and 7."
             }
           ]
         }
@@ -196,7 +148,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Bala uses exactly 293 sticks to make 11 figures. Each of his figures is either a Figure 4 or a Figure 6. How many copies of Figure 6 does he make?"
+          "text": "What is the largest possible number of rows?"
         }
       ],
       "marks": 3,
@@ -205,8 +157,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "4",
-        "canonical_latex": "4",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -218,7 +170,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the number of sticks in Figure 4 and in Figure 6."
+              "text": "Each row needs at least one pen."
             }
           ]
         },
@@ -227,23 +179,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y"
-            },
-            {
-              "type": "text",
-              "text": " be the number of copies of Figure 6, so there are "
-            },
-            {
-              "type": "inline_math",
-              "latex": "11-y"
-            },
-            {
-              "type": "text",
-              "text": " copies of Figure 4. Form an equation for the total number of sticks."
+              "text": "Use the same remainder condition as before."
             }
           ]
         }
@@ -252,49 +188,22 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
               "type": "text",
-              "text": "Figure 4 uses "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5\\times4+3=23"
-            },
-            {
-              "type": "text",
-              "text": " sticks and Figure 6 uses "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5\\times6+3=33"
-            },
-            {
-              "type": "text",
-              "text": " sticks."
+              "text": "Each row uses at least four sides so r is at most 17. It must be a multiple of 3."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "23(11-y)+33y=293\\ \\Rightarrow\\ 253+10y=293"
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "y=4"
+              "type": "text",
+              "text": "Fifteen rows work with 18 pens, three doubles and twelve singles."
             }
           ]
         }
@@ -313,6 +222,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

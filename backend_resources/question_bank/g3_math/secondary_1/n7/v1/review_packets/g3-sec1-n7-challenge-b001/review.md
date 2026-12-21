@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l5-006 — Two taps and a drain
+## n7-l5-006 — Three taps in pairs
 
 [Open this question in the HTML preview](index.html#n7-l5-006)
 
@@ -40,12 +40,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l5-007 — A growing pattern of sticks
+## n7-l5-007 — Fences in a row
 
 [Open this question in the HTML preview](index.html#n7-l5-007)
 
 - Outcome: `7.4`
-- Difficulty: `4`
+- Difficulty: `5`
 - Marks: `6`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

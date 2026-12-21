@@ -1,25 +1,25 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n5-l5-769",
   "bank_key": "g3-sec2-n5-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "N5",
   "primary_outcome": "5.13",
-  "title": "Grouping a cubic",
-  "difficulty": 5,
+  "title": "Grouping to factorise",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Consider "
+      "text": "Consider the expression "
     },
     {
       "type": "inline_math",
-      "latex": "x^3+2x^2-9x-18"
+      "latex": "x^2-y^2+4x+4y"
     },
     {
       "type": "text",
@@ -37,7 +37,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "x^3+2x^2-9x-18"
+          "latex": "x^2-y^2+4x+4y"
         },
         {
           "type": "text",
@@ -50,10 +50,11 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "(x+2)*(x-3)*(x+3)",
-        "canonical_latex": "(x+2)(x-3)(x+3)",
+        "canonical_expression": "(x+y)*(x-y+4)",
+        "canonical_latex": "(x+y)(x-y+4)",
         "variables": [
-          "x"
+          "x",
+          "y"
         ],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -67,15 +68,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Group the first two terms and the last two terms: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x^2(x+2)-9(x+2)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Group the first two terms and the last two terms."
             }
           ]
         },
@@ -83,16 +76,20 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "x^2-y^2=(x+y)(x-y)"
+            },
+            {
               "type": "text",
-              "text": "Take out "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "(x+2)"
+              "latex": "4x+4y=4(x+y)"
             },
             {
               "type": "text",
-              "text": ", then factorise the difference of two squares."
+              "text": "."
             }
           ]
         }
@@ -105,7 +102,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x^2(x+2)-9(x+2)"
+              "latex": "x^2-y^2=(x+y)(x-y)"
             }
           ]
         },
@@ -116,7 +113,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "(x+2)(x^2-9)"
+              "latex": "4x+4y=4(x+y)"
             }
           ]
         },
@@ -127,7 +124,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "(x+2)(x-3)(x+3)"
+              "latex": "(x+y)(x-y)+4(x+y)=(x+y)(x-y+4)"
             }
           ]
         }
@@ -139,11 +136,11 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Solve "
+          "text": "Hence, without a calculator, find the value of "
         },
         {
           "type": "inline_math",
-          "latex": "x^3+2x^2-9x-18=0"
+          "latex": "57^2-43^2+4\\times57+4\\times43"
         },
         {
           "type": "text",
@@ -154,10 +151,121 @@
       "primary_outcome": "5.13",
       "secondary_outcomes": [],
       "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "1800",
+        "canonical_latex": "1800",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use part (a) with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=57"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=43"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "(57+43)(57-43+4)"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "(57+43)(57-43+4)=100\\times18"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "1800"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " are positive whole numbers such that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2-y^2+4x+4y=35"
+        },
+        {
+          "type": "text",
+          "text": ". Find all the possible values of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x+y"
+        },
+        {
+          "type": "text",
+          "text": ". Give them in increasing order."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.13",
+      "secondary_outcomes": [],
+      "response": {
         "type": "algebraic_expression",
         "comparison_mode": "ordered_numeric_list",
-        "canonical_expression": "[-3,-2,3]",
-        "canonical_latex": "-3,\\;-2,\\;3",
+        "canonical_expression": "[5,7,35]",
+        "canonical_latex": "5,\\;7,\\;35",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -172,7 +280,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Use your factorisation from part (a)."
+              "text": "By part (a), "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x+y)(x-y+4)=35"
+            },
+            {
+              "type": "text",
+              "text": ". Both brackets are whole numbers."
             }
           ]
         },
@@ -181,7 +297,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Set each factor equal to zero."
+              "text": "Try each factor pair of 35, and check that "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " come out as positive whole numbers."
             }
           ]
         }
@@ -193,97 +325,38 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(x+2)(x-3)(x+3)=0"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "x=-3,\\ -2\\text{ or }3"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Use part (a) to find the value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "98^3+2\\times98^2-9\\times98-18"
-        },
-        {
-          "type": "text",
-          "text": " without a calculator."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "5.13",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "959500",
-        "canonical_latex": "959\\,500",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Put "
-            },
-            {
               "type": "inline_math",
-              "latex": "x=98"
+              "latex": "x+y\\ge2"
             },
             {
               "type": "text",
-              "text": " into the factorised form."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
+              "text": ", so "
+            },
             {
               "type": "inline_math",
-              "latex": "(98+2)(98-3)(98+3)=100\\times95\\times101"
+              "latex": "(x+y,\\,x-y+4)=(5,7),(7,5)"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(35,1)"
+            },
+            {
+              "type": "text",
+              "text": ", giving "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x,y)=(4,1),(4,3),(16,19)"
             },
             {
               "type": "text",
               "text": "."
             }
           ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "100\\times95\\times101"
-            }
-          ]
         },
         {
           "position": 2,
@@ -291,8 +364,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "9\\,500\\times101=959\\,500"
+              "type": "inline_math",
+              "latex": "x+y=5,\\;7,\\;35"
             }
           ]
         }
@@ -311,6 +384,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

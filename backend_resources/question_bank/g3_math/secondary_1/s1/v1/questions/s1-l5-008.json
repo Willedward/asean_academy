@@ -1,18 +1,23 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s1-l5-008",
   "bank_key": "g3-sec1-s1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "S1",
   "primary_outcome": "1.4",
-  "title": "A bar chart that does not start at zero",
-  "difficulty": 5,
+  "title": "A misleading fundraising poster",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [],
+  "stem": [
+    {
+      "type": "text",
+      "text": "Two bars show donations on the same linear scale. The taller bar is four times the visible height of the shorter. If the axis started 20 dollars lower, with both donations unchanged, the taller bar would look twice as high as the shorter. The donations total 170 dollars."
+    }
+  ],
   "parts": [
     {
       "position": 1,
@@ -20,55 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "On a bar chart, the vertical axis starts at "
-        },
-        {
-          "type": "inline_math",
-          "latex": "k"
-        },
-        {
-          "type": "text",
-          "text": " instead of 0. The bar for shop "
-        },
-        {
-          "type": "inline_math",
-          "latex": "A"
-        },
-        {
-          "type": "text",
-          "text": " shows a value of 150 and the bar for shop "
-        },
-        {
-          "type": "inline_math",
-          "latex": "B"
-        },
-        {
-          "type": "text",
-          "text": " shows a value of 110. On the chart, bar "
-        },
-        {
-          "type": "inline_math",
-          "latex": "A"
-        },
-        {
-          "type": "text",
-          "text": " looks exactly 3 times as tall as bar "
-        },
-        {
-          "type": "inline_math",
-          "latex": "B"
-        },
-        {
-          "type": "text",
-          "text": ". Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "k"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "At what dollar value did the axis originally start?"
         }
       ],
       "marks": 4,
@@ -77,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "90",
-        "canonical_latex": "90",
+        "canonical_answer": "60",
+        "canonical_latex": "60",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -90,15 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Each bar's drawn height stands for its value minus "
-            },
-            {
-              "type": "inline_math",
-              "latex": "k"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Measure each visible height in dollars above the baseline."
             }
           ]
         },
@@ -107,15 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "150-k=3(110-k)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Moving the baseline adds 20 to each height."
             }
           ]
         }
@@ -124,60 +65,22 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 3,
           "content": [
             {
               "type": "text",
-              "text": "Drawn heights: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "150-k"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "110-k"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "If the shorter visible amount is x, then 4x + 20 = 2(x + 20), giving x = 10. The two visible amounts total 50."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "150-k=3(110-k)"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "2k=180"
-            }
-          ]
-        },
-        {
-          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "k=90"
+              "type": "text",
+              "text": "The other 120 dollars count the baseline twice. It starts at 60 dollars."
             }
           ]
         }
@@ -196,6 +99,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

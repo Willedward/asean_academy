@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n6-l5-711",
   "bank_key": "g3-sec1-n6-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N6",
   "primary_outcome": "6.3",
-  "title": "Three car hire firms",
-  "difficulty": 5,
+  "title": "When is the middle firm cheapest?",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -47,7 +47,7 @@
     },
     {
       "type": "text",
-      "text": ", "
+      "text": " and "
     },
     {
       "type": "inline_math",
@@ -63,19 +63,27 @@
     },
     {
       "type": "text",
-      "text": " and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "C=45+0.3d"
-    },
-    {
-      "type": "text",
-      "text": " for firm "
+      "text": ". Firm "
     },
     {
       "type": "inline_math",
       "latex": "C"
+    },
+    {
+      "type": "text",
+      "text": " charges a fixed fee of "
+    },
+    {
+      "type": "inline_math",
+      "latex": "F"
+    },
+    {
+      "type": "text",
+      "text": " dollars plus $0.30 per km, so "
+    },
+    {
+      "type": "inline_math",
+      "latex": "C=F+0.3d"
     },
     {
       "type": "text",
@@ -119,13 +127,7 @@
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "km",
-          "accepted": [
-            "km"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -141,16 +143,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Solve "
-            },
-            {
               "type": "inline_math",
               "latex": "30+0.5d=0.8d"
-            },
-            {
-              "type": "text",
-              "text": "."
             }
           ]
         }
@@ -162,8 +156,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.3d=30"
+              "type": "inline_math",
+              "latex": "30=0.3d"
             }
           ]
         },
@@ -173,8 +167,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
+              "type": "inline_math",
               "latex": "d=100"
+            },
+            {
+              "type": "text",
+              "text": " km"
             }
           ]
         }
@@ -186,11 +184,19 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the distance at which firms "
+          "text": "When "
         },
         {
           "type": "inline_math",
-          "latex": "A"
+          "latex": "F=45"
+        },
+        {
+          "type": "text",
+          "text": ", find the distance at which firms "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
         },
         {
           "type": "text",
@@ -211,18 +217,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "75",
-        "canonical_latex": "75",
+        "canonical_answer": "90",
+        "canonical_latex": "90",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "km",
-          "accepted": [
-            "km"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -230,7 +230,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Set the two costs equal."
+              "text": "Set "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.8d=45+0.3d"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -239,11 +247,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Solve for "
             },
             {
               "type": "inline_math",
-              "latex": "30+0.5d=45+0.3d"
+              "latex": "d"
             },
             {
               "type": "text",
@@ -259,8 +267,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.2d=15"
+              "type": "inline_math",
+              "latex": "0.5d=45"
             }
           ]
         },
@@ -270,8 +278,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "d=75"
+              "type": "inline_math",
+              "latex": "d=90"
+            },
+            {
+              "type": "text",
+              "text": " km"
             }
           ]
         }
@@ -283,7 +295,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Firm "
+          "text": "Find the smallest whole number "
+        },
+        {
+          "type": "inline_math",
+          "latex": "F"
+        },
+        {
+          "type": "text",
+          "text": " for which there is some distance at which firm "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " is cheaper than both firm "
         },
         {
           "type": "inline_math",
@@ -291,15 +319,15 @@
         },
         {
           "type": "text",
-          "text": " is the cheapest of the three for short distances. Find the longest whole number of km for which firm "
+          "text": " and firm "
         },
         {
           "type": "inline_math",
-          "latex": "B"
+          "latex": "C"
         },
         {
           "type": "text",
-          "text": " is cheaper than both other firms."
+          "text": "."
         }
       ],
       "marks": 3,
@@ -308,30 +336,20 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "89",
-        "canonical_latex": "89",
+        "canonical_answer": "51",
+        "canonical_latex": "51",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "km",
-          "accepted": [
-            "km"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "B"
-            },
-            {
               "type": "text",
-              "text": " is cheaper than "
+              "text": "Firm "
             },
             {
               "type": "inline_math",
@@ -339,15 +357,7 @@
             },
             {
               "type": "text",
-              "text": " when "
-            },
-            {
-              "type": "inline_math",
-              "latex": "d<100"
-            },
-            {
-              "type": "text",
-              "text": ". Find when "
+              "text": " is cheaper than "
             },
             {
               "type": "inline_math",
@@ -355,7 +365,7 @@
             },
             {
               "type": "text",
-              "text": " is cheaper than "
+              "text": " only beyond some distance. What must be true of firm "
             },
             {
               "type": "inline_math",
@@ -363,7 +373,7 @@
             },
             {
               "type": "text",
-              "text": " too."
+              "text": " there?"
             }
           ]
         },
@@ -372,15 +382,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Just beyond 100 km, "
             },
             {
               "type": "inline_math",
-              "latex": "0.8d<45+0.3d"
+              "latex": "A"
             },
             {
               "type": "text",
-              "text": ". Both conditions must hold."
+              "text": " beats "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": ". At 100 km both cost $80. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " can only win if firm "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " costs more than $80 at 100 km."
             }
           ]
         }
@@ -393,7 +427,55 @@
           "content": [
             {
               "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " is cheaper than "
+            },
+            {
+              "type": "inline_math",
               "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " only when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d>100"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " has the steeper graph of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
             },
             {
               "type": "text",
@@ -405,23 +487,7 @@
             },
             {
               "type": "text",
-              "text": " when "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0.5d<45"
-            },
-            {
-              "type": "text",
-              "text": ", that is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "d<90"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " only for distances below where they meet."
             }
           ]
         },
@@ -432,11 +498,51 @@
           "content": [
             {
               "type": "text",
-              "text": "Both hold when "
+              "text": "So "
             },
             {
               "type": "inline_math",
-              "latex": "d<90"
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " must meet beyond 100 km: at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d=100"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " must cost more than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": "'s $80: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "F+30>80"
             },
             {
               "type": "text",
@@ -450,8 +556,20 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "F>50"
+            },
+            {
               "type": "text",
-              "text": "The longest whole number is 89 km."
+              "text": ", so the smallest whole number is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "F=51"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -463,7 +581,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the lowest cost of hiring a car to drive 80 km, in dollars."
+          "text": "With this value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "F"
+        },
+        {
+          "type": "text",
+          "text": ", find the greatest whole number of km for which firm "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " is the cheapest of the three."
         }
       ],
       "marks": 1,
@@ -472,18 +606,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "64",
-        "canonical_latex": "64",
+        "canonical_answer": "104",
+        "canonical_latex": "104",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -491,49 +619,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Work out all three costs for "
+              "text": "Find where "
             },
-            {
-              "type": "inline_math",
-              "latex": "d=80"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "80 is less than 90, so part (c) tells you which firm is cheapest."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
             {
               "type": "inline_math",
               "latex": "A"
             },
             {
               "type": "text",
-              "text": ": $70, "
-            },
-            {
-              "type": "inline_math",
-              "latex": "B"
-            },
-            {
-              "type": "text",
-              "text": ": $64, "
+              "text": " and "
             },
             {
               "type": "inline_math",
@@ -541,7 +635,41 @@
             },
             {
               "type": "text",
-              "text": ": $69. The lowest is $64."
+              "text": " meet."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "30+0.5d=51+0.3d"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "0.2d<21"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d<105"
+            },
+            {
+              "type": "text",
+              "text": ": the greatest whole number is 104 km."
             }
           ]
         }
@@ -560,6 +688,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }

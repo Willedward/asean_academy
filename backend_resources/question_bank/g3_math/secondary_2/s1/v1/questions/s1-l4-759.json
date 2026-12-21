@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s1-l4-759",
   "bank_key": "g3-sec2-s1-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -8,7 +8,7 @@
   "topic_code": "S1",
   "primary_outcome": "1.5",
   "title": "Goals in a season",
-  "difficulty": 4,
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -29,7 +29,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the mean number of goals per match."
+          "text": "Find the median number of goals per match."
         }
       ],
       "marks": 2,
@@ -38,8 +38,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2.4",
-        "canonical_latex": "2.4",
+        "canonical_answer": "2.5",
+        "canonical_latex": "2.5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -51,7 +51,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiply each number of goals by its number of dots, then add."
+              "text": "With 20 matches, the median is the mean of the 10th and 11th values."
             }
           ]
         },
@@ -60,7 +60,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide by 20."
+              "text": "Count the dots from the left: 2 zeros, 4 ones, 4 twos, ..."
             }
           ]
         }
@@ -72,8 +72,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0(2)+1(4)+2(4)+3(6)+4(2)+5(2)=48"
+              "type": "text",
+              "text": "There are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2+4+4=10"
+            },
+            {
+              "type": "text",
+              "text": " matches with 2 goals or fewer, so the 10th value is 2 and the 11th is 3."
             }
           ]
         },
@@ -84,7 +92,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "48\\div20=2.4"
+              "latex": "\\frac{2+3}{2}=2.5"
             }
           ]
         }
@@ -96,23 +104,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The team then scores no goals in each of its next "
-        },
-        {
-          "type": "inline_math",
-          "latex": "n"
-        },
-        {
-          "type": "text",
-          "text": " matches. Find the smallest value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "n"
-        },
-        {
-          "type": "text",
-          "text": " for which the mean for all its matches is less than 2."
+          "text": "The team then plays some more matches and scores at most 4 goals in each of them. Afterwards, the mean number of goals per match over all its matches is exactly 3. Find the least possible number of extra matches."
         }
       ],
       "marks": 3,
@@ -121,8 +113,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "5",
-        "canonical_latex": "5",
+        "canonical_answer": "12",
+        "canonical_latex": "12",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -134,15 +126,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The total stays 48, and there are "
+              "text": "Find the total so far. For a mean of 3, how many goals short of "
             },
             {
               "type": "inline_math",
-              "latex": "20+n"
+              "latex": "3\\times20"
             },
             {
               "type": "text",
-              "text": " matches."
+              "text": " is the team?"
             }
           ]
         },
@@ -151,23 +143,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Each extra match can make up at most "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{48}{20+n}<2"
+              "latex": "4-3=1"
             },
             {
               "type": "text",
-              "text": ". "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n"
-            },
-            {
-              "type": "text",
-              "text": " is a whole number."
+              "text": " goal of the shortfall."
             }
           ]
         }
@@ -179,8 +163,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{48}{20+n}<2"
+              "type": "text",
+              "text": "Total so far: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "48"
+            },
+            {
+              "type": "text",
+              "text": " goals, which is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "60-48=12"
+            },
+            {
+              "type": "text",
+              "text": " fewer than a mean of 3 needs."
             }
           ]
         },
@@ -190,8 +190,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "48<40+2n,\\quad n>4"
+              "type": "text",
+              "text": "Each extra match needs 3 goals to keep the mean at 3, and gives at most 4, so it reduces the shortfall by at most 1."
             }
           ]
         },
@@ -201,8 +201,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n=5"
+              "type": "text",
+              "text": "At least 12 extra matches (12 matches of 4 goals give "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{96}{32}=3"
+            },
+            {
+              "type": "text",
+              "text": ")."
             }
           ]
         }
@@ -215,7 +223,7 @@
       "asset_key": "s1-l4-759-diagram",
       "kind": "chart",
       "format": "svg",
-      "path": "assets/s1-l4-759-diagram.svg",
+      "path": "assets/s1-l4-759-diagram-r2.svg",
       "alt_text": "Dot diagram of 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 5, 5.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
@@ -535,6 +543,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

@@ -1,15 +1,15 @@
 [
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n6-l4-765",
     "bank_key": "g3-sec2-n6-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "N6",
     "primary_outcome": "6.6",
-    "title": "Ticket prices",
-    "difficulty": 4,
+    "title": "Profit from tickets",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -24,7 +24,15 @@
       },
       {
         "type": "text",
-        "text": " for a ticket. At this price it sells "
+        "text": " for a ticket, where "
+      },
+      {
+        "type": "inline_math",
+        "latex": "5\\le x\\le30"
+      },
+      {
+        "type": "text",
+        "text": ". At this price it sells "
       },
       {
         "type": "inline_math",
@@ -32,11 +40,11 @@
       },
       {
         "type": "text",
-        "text": " tickets, so its takings are "
+        "text": " tickets. Each ticket sold costs the theatre \\$5 to provide, so its profit is "
       },
       {
         "type": "inline_math",
-        "latex": "\\$R"
+        "latex": "\\$P"
       },
       {
         "type": "text",
@@ -44,7 +52,7 @@
       },
       {
         "type": "inline_math",
-        "latex": "R=x(600-20x)"
+        "latex": "P=(x-5)(600-20x)"
       },
       {
         "type": "text",
@@ -58,7 +66,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the two ticket prices for which the takings are \\$4000."
+            "text": "Find the two ticket prices for which the profit is \\$2000. Give them in increasing order."
           }
         ],
         "marks": 3,
@@ -67,8 +75,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "ordered_numeric_list",
-          "canonical_expression": "[10,20]",
-          "canonical_latex": "10,\\;20",
+          "canonical_expression": "[10,25]",
+          "canonical_latex": "10,\\;25",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -83,15 +91,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Set "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x(600-20x)=4\\,000"
-              },
-              {
-                "type": "text",
-                "text": " and rearrange."
+                "text": "Take out the common factor 20 from the second bracket first."
               }
             ]
           },
@@ -99,16 +99,12 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Divide by 20 to get "
-              },
-              {
                 "type": "inline_math",
-                "latex": "x^2-30x+200=0"
+                "latex": "(x-5)(30-x)=100"
               },
               {
                 "type": "text",
-                "text": ", then factorise."
+                "text": ". Expand and factorise."
               }
             ]
           }
@@ -119,7 +115,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "20x^2-600x+4\\,000=0"
+                "latex": "20(x-5)(30-x)=2000\\;\\Rightarrow\\;(x-5)(30-x)=100"
               }
             ],
             "mark_type": "M",
@@ -130,7 +126,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "x^2-30x+200=(x-10)(x-20)=0"
+                "latex": "-x^2+35x-150=100\\;\\Rightarrow\\;x^2-35x+250=0"
               }
             ],
             "mark_type": "M",
@@ -140,8 +136,24 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=10\\text{ or }x=20"
+                "type": "inline_math",
+                "latex": "(x-10)(x-25)=0"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=10"
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=25"
               }
             ],
             "mark_type": "A",
@@ -155,7 +167,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the greatest possible takings, in dollars."
+            "text": "Find the greatest possible profit, in dollars."
           }
         ],
         "marks": 2,
@@ -164,18 +176,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "4500",
-          "canonical_latex": "4\\,500",
+          "canonical_answer": "3125",
+          "canonical_latex": "3125",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "$",
-            "accepted": [
-              "$"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -183,7 +189,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The greatest value is on the line of symmetry, halfway between the two prices in part (a)."
+                "text": "The profit is zero when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=5"
+              },
+              {
+                "type": "text",
+                "text": " and when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=30"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -192,15 +214,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Substitute "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=15"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The greatest profit is halfway between these prices (not halfway between 0 and 30)."
               }
             ]
           }
@@ -210,8 +224,36 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=15"
+                "type": "inline_math",
+                "latex": "P=0"
+              },
+              {
+                "type": "text",
+                "text": " at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=5"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=30"
+              },
+              {
+                "type": "text",
+                "text": ", so the line of symmetry is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=17.5"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -222,7 +264,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "15\\times(600-300)=4\\,500"
+                "latex": "P=12.5\\times(600-350)=12.5\\times250=3125"
               }
             ],
             "mark_type": "A",
@@ -243,19 +285,19 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n6-l4-766",
     "bank_key": "g3-sec2-n6-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "N6",
     "primary_outcome": "6.7",
-    "title": "Two points at the same height",
+    "title": "The lowest turning point",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -263,27 +305,377 @@
     "stem": [
       {
         "type": "text",
-        "text": "The graph of a quadratic function passes through "
+        "text": "The graph of "
       },
       {
         "type": "inline_math",
-        "latex": "(-1,7)"
+        "latex": "y=x^2+bx+12"
       },
       {
         "type": "text",
-        "text": " and "
+        "text": " crosses the "
       },
       {
         "type": "inline_math",
-        "latex": "(5,7)"
+        "latex": "x"
       },
       {
         "type": "text",
-        "text": ". Its minimum value is "
+        "text": "-axis at two different points, and both of their "
       },
       {
         "type": "inline_math",
-        "latex": "-2"
+        "latex": "x"
+      },
+      {
+        "type": "text",
+        "text": "-coordinates are positive whole numbers."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "One such graph crosses the "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": "-axis at "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x=3"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x=4"
+          },
+          {
+            "type": "text",
+            "text": ". Find its minimum value. Give your answer as a fraction."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "6.7",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "-1/4",
+          "canonical_latex": "-\\frac{1}{4}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The minimum is halfway between the two crossing points."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "y=(x-3)(x-4)"
+              },
+              {
+                "type": "text",
+                "text": " at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=3.5"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "At "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=3.5"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=0.5\\times(-0.5)=-\\frac{1}{4}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the least possible minimum value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y"
+          },
+          {
+            "type": "text",
+            "text": ", over all such graphs. Give your answer as a fraction."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "6.7",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "-121/4",
+          "canonical_latex": "-\\frac{121}{4}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "If the graph crosses at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=p"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=q"
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=(x-p)(x-q)"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "pq=12"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "At the halfway point, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=-\\left(\\frac{q-p}{2}\\right)^2"
+              },
+              {
+                "type": "text",
+                "text": ". Which pair makes this lowest?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "y=(x-p)(x-q)"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "pq=12"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(p,q)=(1,12),(2,6),(3,4)"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The minimum is at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=\\frac{p+q}{2}"
+              },
+              {
+                "type": "text",
+                "text": ", where "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=\\frac{q-p}{2}\\times\\left(-\\frac{q-p}{2}\\right)=-\\left(\\frac{q-p}{2}\\right)^2"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "This is lowest when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "q-p"
+              },
+              {
+                "type": "text",
+                "text": " is largest: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p=1"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "q=12"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "-\\left(\\frac{11}{2}\\right)^2=-\\frac{121}{4}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n6-l4-767",
+    "bank_key": "g3-sec2-n6-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "N6",
+    "primary_outcome": "6.7",
+    "title": "Values on an interval",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "This question is about "
+      },
+      {
+        "type": "inline_math",
+        "latex": "y=x^2-6x+8"
       },
       {
         "type": "text",
@@ -297,11 +689,847 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the equation of the line of symmetry. Give the value of "
+            "text": "Find the least value of "
           },
           {
             "type": "inline_math",
-            "latex": "x"
+            "latex": "y"
+          },
+          {
+            "type": "text",
+            "text": " for "
+          },
+          {
+            "type": "inline_math",
+            "latex": "0\\le x\\le2"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "6.7",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "0",
+          "canonical_latex": "0",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the line of symmetry of the graph first. Is it inside the interval "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0\\le x\\le2"
+              },
+              {
+                "type": "text",
+                "text": "?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The graph crosses the "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": "-axis at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=2"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=4"
+              },
+              {
+                "type": "text",
+                "text": ", so the line of symmetry is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=3"
+              },
+              {
+                "type": "text",
+                "text": ". To the left of it, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": " decreases as "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " increases."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "y=(x-2)(x-4)"
+              },
+              {
+                "type": "text",
+                "text": ", so the line of symmetry is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=3"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "x=3"
+              },
+              {
+                "type": "text",
+                "text": " is outside "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0\\le x\\le2"
+              },
+              {
+                "type": "text",
+                "text": ", and for "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x<3"
+              },
+              {
+                "type": "text",
+                "text": " the value of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": " decreases as "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " increases."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "The least value is at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=2"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=0"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "For "
+          },
+          {
+            "type": "inline_math",
+            "latex": "0\\le x\\le k"
+          },
+          {
+            "type": "text",
+            "text": ", the greatest value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y"
+          },
+          {
+            "type": "text",
+            "text": " is 8. Find the largest possible value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "k"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "6.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "6",
+          "canonical_latex": "6",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "y=8"
+              },
+              {
+                "type": "text",
+                "text": " when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=0"
+              },
+              {
+                "type": "text",
+                "text": ". Where else is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=8"
+              },
+              {
+                "type": "text",
+                "text": "?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Beyond that point, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": " is more than 8."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "x^2-6x+8=8"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x(x-6)=0"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=8"
+              },
+              {
+                "type": "text",
+                "text": " at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=0"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=6"
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y>8"
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x>6"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "k=6"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n6-l4-768",
+    "bank_key": "g3-sec2-n6-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "N6",
+    "primary_outcome": "6.7",
+    "title": "A reflected parabola",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "This question is about the graph of "
+      },
+      {
+        "type": "inline_math",
+        "latex": "y=x^2-4x+7"
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the minimum value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "6.7",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "3",
+          "canonical_latex": "3",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find two values of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " that give the same value of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "y=7"
+              },
+              {
+                "type": "text",
+                "text": " when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=0"
+              },
+              {
+                "type": "text",
+                "text": " and when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=4"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "y=x(x-4)+7"
+              },
+              {
+                "type": "text",
+                "text": " is 7 at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=0"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=4"
+              },
+              {
+                "type": "text",
+                "text": ", so the line of symmetry is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=2"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "y=4-8+7=3"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The graph is reflected in the line "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x=5"
+          },
+          {
+            "type": "text",
+            "text": ". The new graph has equation "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y=x^2+px+q"
+          },
+          {
+            "type": "text",
+            "text": ". Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "q"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "6.7",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "67",
+          "canonical_latex": "67",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "q"
+              },
+              {
+                "type": "text",
+                "text": " is the value of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": " on the new graph when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=0"
+              },
+              {
+                "type": "text",
+                "text": ". Which point of the old graph is reflected to the point of the new graph with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=0"
+              },
+              {
+                "type": "text",
+                "text": "?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Reflecting in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=5"
+              },
+              {
+                "type": "text",
+                "text": " sends "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=10"
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=0"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "q"
+              },
+              {
+                "type": "text",
+                "text": " is the "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": "-value of the new graph at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=0"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The reflection in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=5"
+              },
+              {
+                "type": "text",
+                "text": " sends the point of the old graph with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=10"
+              },
+              {
+                "type": "text",
+                "text": " to the point with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=0"
+              },
+              {
+                "type": "text",
+                "text": ", keeping its "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": "-value."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "q=10^2-4\\times10+7=67"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n6-l5-769",
+    "bank_key": "g3-sec2-n6-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "N6",
+    "primary_outcome": "6.7",
+    "title": "Horizontal lines across a parabola",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "This question is about the graph of "
+      },
+      {
+        "type": "inline_math",
+        "latex": "y=x^2-6x+5"
+      },
+      {
+        "type": "text",
+        "text": " and horizontal lines "
+      },
+      {
+        "type": "inline_math",
+        "latex": "y=k"
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The line "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x=m"
+          },
+          {
+            "type": "text",
+            "text": " is the line of symmetry of the graph. Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "m"
           },
           {
             "type": "text",
@@ -314,8 +1542,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "2",
-          "canonical_latex": "2",
+          "canonical_answer": "3",
+          "canonical_latex": "3",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -327,15 +1555,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Two points with the same "
+                "text": "Factorise "
               },
               {
                 "type": "inline_math",
-                "latex": "y"
+                "latex": "x^2-6x+5"
               },
               {
                 "type": "text",
-                "text": "-value are reflections of each other."
+                "text": "."
               }
             ]
           },
@@ -344,11 +1572,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "The line of symmetry is halfway between "
+                "text": "The graph crosses the "
               },
               {
                 "type": "inline_math",
-                "latex": "x=-1"
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": "-axis at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=1"
               },
               {
                 "type": "text",
@@ -370,611 +1606,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=\\frac{-1+5}{2}=2"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y"
-          },
-          {
-            "type": "text",
-            "text": "-coordinate of the point where the graph crosses the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y"
-          },
-          {
-            "type": "text",
-            "text": "-axis."
-          }
-        ],
-        "marks": 4,
-        "primary_outcome": "6.7",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "2",
-          "canonical_latex": "2",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The minimum point lies on the line of symmetry from part (a). Write the function as "
-              },
-              {
                 "type": "inline_math",
-                "latex": "y=a(x-h)^2+k"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Use the point "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(5,7)"
-              },
-              {
-                "type": "text",
-                "text": " to find "
-              },
-              {
-                "type": "inline_math",
-                "latex": "a"
-              },
-              {
-                "type": "text",
-                "text": ", then put "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=0"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "y=a(x-2)^2-2"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "7=9a-2"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "a=1"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "y=(0-2)^2-2=2"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 5,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "n6-l4-767",
-    "bank_key": "g3-sec2-n6-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_2",
-    "topic_code": "N6",
-    "primary_outcome": "6.7",
-    "title": "A maximum point",
-    "difficulty": 4,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "The graph of "
-      },
-      {
-        "type": "inline_math",
-        "latex": "y=-x^2+bx+c"
-      },
-      {
-        "type": "text",
-        "text": " has its maximum point at "
-      },
-      {
-        "type": "inline_math",
-        "latex": "(2,9)"
-      },
-      {
-        "type": "text",
-        "text": "."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "c"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "6.7",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "5",
-          "canonical_latex": "5",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The line of symmetry of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y=-x^2+bx+c"
-              },
-              {
-                "type": "text",
-                "text": " is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=\\frac{b}{2}"
-              },
-              {
-                "type": "text",
-                "text": ", so find "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b"
-              },
-              {
-                "type": "text",
-                "text": " first."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Then substitute the point "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(2,9)"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{b}{2}=2,\\quad b=4"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "9=-4+8+c"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "c=5"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "-coordinates of the points where the graph crosses the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "-axis."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "6.6",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "ordered_numeric_list",
-          "canonical_expression": "[-1,5]",
-          "canonical_latex": "-1,\\;5",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "order": "ascending",
-            "allow_equivalent_fractions": true
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "-x^2+4x+5=0"
-              },
-              {
-                "type": "text",
-                "text": ", which is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x^2-4x-5=0"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Factorise."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "(x-5)(x+1)=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x=-1\\text{ or }x=5"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 5,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "n6-l4-768",
-    "bank_key": "g3-sec2-n6-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_2",
-    "topic_code": "N6",
-    "primary_outcome": "6.7",
-    "title": "Equal values",
-    "difficulty": 4,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "For the function "
-      },
-      {
-        "type": "inline_math",
-        "latex": "y=x^2+bx+c"
-      },
-      {
-        "type": "text",
-        "text": ", the value of "
-      },
-      {
-        "type": "inline_math",
-        "latex": "y"
-      },
-      {
-        "type": "text",
-        "text": " when "
-      },
-      {
-        "type": "inline_math",
-        "latex": "x=2"
-      },
-      {
-        "type": "text",
-        "text": " is the same as the value of "
-      },
-      {
-        "type": "inline_math",
-        "latex": "y"
-      },
-      {
-        "type": "text",
-        "text": " when "
-      },
-      {
-        "type": "inline_math",
-        "latex": "x=6"
-      },
-      {
-        "type": "text",
-        "text": ". When "
-      },
-      {
-        "type": "inline_math",
-        "latex": "x=0"
-      },
-      {
-        "type": "text",
-        "text": ", "
-      },
-      {
-        "type": "inline_math",
-        "latex": "y=11"
-      },
-      {
-        "type": "text",
-        "text": "."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "b"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "6.7",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "-8",
-          "canonical_latex": "-8",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Equal "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y"
-              },
-              {
-                "type": "text",
-                "text": "-values at "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=2"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=6"
-              },
-              {
-                "type": "text",
-                "text": " mean the line of symmetry is halfway between them."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "The line of symmetry is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=-\\frac{b}{2}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Line of symmetry "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=4"
+                "latex": "y=(x-1)(x-5)"
               },
               {
                 "type": "text",
@@ -982,22 +1615,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "-\\frac{b}{2}=4"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "b=-8"
+                "latex": "m=\\frac{1+5}{2}=3"
               }
             ],
             "mark_type": "A",
@@ -1011,282 +1629,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the minimum value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "6.7",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "-5",
-          "canonical_latex": "-5",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "c=11"
-              },
-              {
-                "type": "text",
-                "text": ", from "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=0"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Substitute "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=4"
-              },
-              {
-                "type": "text",
-                "text": " into "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y=x^2-8x+11"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "c=11"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "y=16-32+11"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "-5"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 5,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "n6-l5-769",
-    "bank_key": "g3-sec2-n6-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_2",
-    "topic_code": "N6",
-    "primary_outcome": "6.7",
-    "title": "Three points on a parabola",
-    "difficulty": 5,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "The graph of "
-      },
-      {
-        "type": "inline_math",
-        "latex": "y=a(x-h)^2+k"
-      },
-      {
-        "type": "text",
-        "text": " passes through the points "
-      },
-      {
-        "type": "inline_math",
-        "latex": "(0,5)"
-      },
-      {
-        "type": "text",
-        "text": ", "
-      },
-      {
-        "type": "inline_math",
-        "latex": "(2,-3)"
-      },
-      {
-        "type": "text",
-        "text": " and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "(6,5)"
-      },
-      {
-        "type": "text",
-        "text": "."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "h"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "6.7",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "3",
-          "canonical_latex": "3",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "(0,5)"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(6,5)"
-              },
-              {
-                "type": "text",
-                "text": " have the same "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y"
-              },
-              {
-                "type": "text",
-                "text": "-value."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "The line of symmetry "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=h"
-              },
-              {
-                "type": "text",
-                "text": " is halfway between them."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "h=\\frac{0+6}{2}=3"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find "
+            "text": "For how many integer values of "
           },
           {
             "type": "inline_math",
@@ -1294,1583 +1637,26 @@
           },
           {
             "type": "text",
-            "text": "."
+            "text": " does the line "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y=k"
+          },
+          {
+            "type": "text",
+            "text": " meet the graph at two points that both have positive "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": "-coordinates?"
           }
         ],
         "marks": 3,
-        "primary_outcome": "6.7",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "-4",
-          "canonical_latex": "-4",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Substitute "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(0,5)"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(2,-3)"
-              },
-              {
-                "type": "text",
-                "text": " into "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y=a(x-3)^2+k"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "You get "
-              },
-              {
-                "type": "inline_math",
-                "latex": "9a+k=5"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "a+k=-3"
-              },
-              {
-                "type": "text",
-                "text": ". Subtract."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "9a+k=5,\\quad a+k=-3"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "8a=8,\\quad a=1"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "k=-4"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "-coordinates of the points where the graph crosses the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "-axis."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "6.6",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "ordered_numeric_list",
-          "canonical_expression": "[1,5]",
-          "canonical_latex": "1,\\;5",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "order": "ascending",
-            "allow_equivalent_fractions": true
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(x-3)^2-4=0"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "x-3=\\pm2"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "(x-3)^2=4"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x=1\\text{ or }x=5"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 4,
-        "label": "d",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the greatest value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y"
-          },
-          {
-            "type": "text",
-            "text": " for "
-          },
-          {
-            "type": "inline_math",
-            "latex": "0\\le x\\le4"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "6.7",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "5",
-          "canonical_latex": "5",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The graph has a minimum at "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=3"
-              },
-              {
-                "type": "text",
-                "text": ", so on "
-              },
-              {
-                "type": "inline_math",
-                "latex": "0\\le x\\le4"
-              },
-              {
-                "type": "text",
-                "text": " the greatest value is at an end."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Compare "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=0"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=4"
-              },
-              {
-                "type": "text",
-                "text": ": which is further from "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=3"
-              },
-              {
-                "type": "text",
-                "text": "?"
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "x=0"
-              },
-              {
-                "type": "text",
-                "text": " is further from the line of symmetry, so the greatest value is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y=5"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 7,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "n6-l5-770",
-    "bank_key": "g3-sec2-n6-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_2",
-    "topic_code": "N6",
-    "primary_outcome": "6.7",
-    "title": "A minimum on the x-axis",
-    "difficulty": 5,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "The minimum point of the graph of "
-      },
-      {
-        "type": "inline_math",
-        "latex": "y=x^2-2kx+k+6"
-      },
-      {
-        "type": "text",
-        "text": ", where "
-      },
-      {
-        "type": "inline_math",
-        "latex": "k"
-      },
-      {
-        "type": "text",
-        "text": " is positive, lies on the "
-      },
-      {
-        "type": "inline_math",
-        "latex": "x"
-      },
-      {
-        "type": "text",
-        "text": "-axis."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "k"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 4,
-        "primary_outcome": "6.7",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "3",
-          "canonical_latex": "3",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Complete the square: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y=(x-k)^2-k^2+k+6"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "The minimum value is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "-k^2+k+6"
-              },
-              {
-                "type": "text",
-                "text": ", and it must be 0."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "y=(x-k)^2-k^2+k+6"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "-k^2+k+6=0,\\quad k^2-k-6=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "(k-3)(k+2)=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "k"
-              },
-              {
-                "type": "text",
-                "text": " is positive, so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k=3"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "-coordinate of the minimum point."
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "6.7",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "3",
-          "canonical_latex": "3",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The minimum point is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(k,0)"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Use your value of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x=3"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y"
-          },
-          {
-            "type": "text",
-            "text": "-coordinate of the point where the graph crosses the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y"
-          },
-          {
-            "type": "text",
-            "text": "-axis."
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "6.6",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "9",
-          "canonical_latex": "9",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The equation is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y=x^2-6x+9"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Put "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=0"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "y=9"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 4,
-        "label": "d",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "One other point on the graph has the same "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y"
-          },
-          {
-            "type": "text",
-            "text": "-value as the point in part (c). Find its "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "-coordinate."
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "6.7",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "6",
-          "canonical_latex": "6",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Reflect the point "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(0,9)"
-              },
-              {
-                "type": "text",
-                "text": " in the line of symmetry."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "The line of symmetry is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=3"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x=6"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 7,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "n6-l5-771",
-    "bank_key": "g3-sec2-n6-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_2",
-    "topic_code": "N6",
-    "primary_outcome": "6.7",
-    "title": "Moving a parabola up",
-    "difficulty": 5,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "The graph of "
-      },
-      {
-        "type": "inline_math",
-        "latex": "y=x^2+px+q"
-      },
-      {
-        "type": "text",
-        "text": " crosses the "
-      },
-      {
-        "type": "inline_math",
-        "latex": "x"
-      },
-      {
-        "type": "text",
-        "text": "-axis at "
-      },
-      {
-        "type": "inline_math",
-        "latex": "A"
-      },
-      {
-        "type": "text",
-        "text": " and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "B"
-      },
-      {
-        "type": "text",
-        "text": ". The distance "
-      },
-      {
-        "type": "inline_math",
-        "latex": "AB"
-      },
-      {
-        "type": "text",
-        "text": " is 8 units, and the line of symmetry of the graph is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "x=1"
-      },
-      {
-        "type": "text",
-        "text": "."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "-coordinates of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "A"
-          },
-          {
-            "type": "text",
-            "text": " and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "B"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "6.7",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "ordered_numeric_list",
-          "canonical_expression": "[-3,5]",
-          "canonical_latex": "-3,\\;5",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "order": "ascending",
-            "allow_equivalent_fractions": true
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "A"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
-                "type": "text",
-                "text": " are reflections of each other in the line "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=1"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Each is 4 units from the line of symmetry."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "1-4\\text{ and }1+4"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x=-3\\text{ or }x=5"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "q"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "6.6",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "-15",
-          "canonical_latex": "-15",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Write the function in factorised form using the roots from part (a)."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "y=(x+3)(x-5)"
-              },
-              {
-                "type": "text",
-                "text": ". Expand it."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "y=(x+3)(x-5)=x^2-2x-15"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "q=-15"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "The graph is moved up by "
-          },
-          {
-            "type": "inline_math",
-            "latex": "k"
-          },
-          {
-            "type": "text",
-            "text": " units so that it touches the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "-axis at one point. Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "k"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "6.7",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "16",
-          "canonical_latex": "16",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Find the minimum value of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y=x^2-2x-15"
-              },
-              {
-                "type": "text",
-                "text": ", at "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=1"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Moving the graph up by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k"
-              },
-              {
-                "type": "text",
-                "text": " raises the minimum by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k"
-              },
-              {
-                "type": "text",
-                "text": "; it must become 0."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Minimum value: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "1-2-15=-16"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "k=16"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 4,
-        "label": "d",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Instead, the original graph is moved up by 7 units. Find the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "-coordinates of the points where the new graph crosses the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "-axis."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "6.6",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "ordered_numeric_list",
-          "canonical_expression": "[-2,4]",
-          "canonical_latex": "-2,\\;4",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "order": "ascending",
-            "allow_equivalent_fractions": true
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The new function is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y=x^2-2x-15+7=x^2-2x-8"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Factorise."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x^2-2x-8=(x-4)(x+2)"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x=-2\\text{ or }x=4"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 8,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "n6-l5-772",
-    "bank_key": "g3-sec2-n6-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_2",
-    "topic_code": "N6",
-    "primary_outcome": "6.7",
-    "title": "Two parabolas",
-    "difficulty": 5,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "The graphs of "
-      },
-      {
-        "type": "inline_math",
-        "latex": "y=x^2-6x+8"
-      },
-      {
-        "type": "text",
-        "text": " and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "y=-x^2+2x+8"
-      },
-      {
-        "type": "text",
-        "text": " are drawn on the same axes."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "-coordinates of the points where the two graphs meet."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "6.6",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "ordered_numeric_list",
-          "canonical_expression": "[0,4]",
-          "canonical_latex": "0,\\;4",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "order": "ascending",
-            "allow_equivalent_fractions": true
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Set the two expressions equal."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "2x^2-8x=0"
-              },
-              {
-                "type": "text",
-                "text": ". Factorise."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x^2-6x+8=-x^2+2x+8"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "2x^2-8x=2x(x-4)=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x=0\\text{ or }x=4"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the distance between the turning points of the two graphs. Give your answer in the form "
-          },
-          {
-            "type": "inline_math",
-            "latex": "a\\sqrt{b}"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "6.7",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "exact_surd",
-          "canonical_expression": "2\\sqrt{26}",
-          "canonical_latex": "2\\sqrt{26}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {}
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Complete the square for each: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y=(x-3)^2-1"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y=-(x-1)^2+9"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Use Pythagoras' theorem with the differences in "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Turning points "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(3,-1)"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(1,9)"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\sqrt{2^2+10^2}=\\sqrt{104}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\sqrt{104}=2\\sqrt{26}"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "For "
-          },
-          {
-            "type": "inline_math",
-            "latex": "0\\le x\\le4"
-          },
-          {
-            "type": "text",
-            "text": ", find the greatest vertical distance between the two graphs."
-          }
-        ],
-        "marks": 2,
         "primary_outcome": "6.7",
         "secondary_outcomes": [],
         "response": {
@@ -2889,19 +1675,480 @@
             "content": [
               {
                 "type": "text",
-                "text": "For "
+                "text": "Find the lowest point of the graph and the point where it crosses the "
               },
               {
                 "type": "inline_math",
-                "latex": "0\\le x\\le4"
+                "latex": "y"
               },
               {
                 "type": "text",
-                "text": " the second graph is above the first. The distance is "
+                "text": "-axis."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Picture a horizontal line moving up from the lowest point. When does the left-hand meeting point stop having a positive "
               },
               {
                 "type": "inline_math",
-                "latex": "(-x^2+2x+8)-(x^2-6x+8)=-2x^2+8x"
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": "-coordinate?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The minimum point is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(3,\\,-4)"
+              },
+              {
+                "type": "text",
+                "text": ", and the graph crosses the "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": "-axis at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(0,\\,5)"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The line meets the graph twice only if "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k>-4"
+              },
+              {
+                "type": "text",
+                "text": ". The left-hand point has "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x>0"
+              },
+              {
+                "type": "text",
+                "text": " only while "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k<5"
+              },
+              {
+                "type": "text",
+                "text": "; at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=5"
+              },
+              {
+                "type": "text",
+                "text": " it is at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=0"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "-4<k<5"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=-3,-2,\\ldots,4"
+              },
+              {
+                "type": "text",
+                "text": ", which is 8 values."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": "-coordinates of the points where the line "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y=12"
+          },
+          {
+            "type": "text",
+            "text": " meets the graph. Give them in increasing order."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "6.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "ordered_numeric_list",
+          "canonical_expression": "[-1,7]",
+          "canonical_latex": "-1,\\;7",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "order": "ascending",
+            "allow_equivalent_fractions": true
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Solve "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x^2-6x+5=12"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "x^2-6x-7=0"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "x^2-6x-7=0\\;\\Rightarrow\\;(x+1)(x-7)=0"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "x=-1\\text{ or }x=7"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "label": "d",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The line "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y=k"
+          },
+          {
+            "type": "text",
+            "text": " meets the graph at two points that are 6 units apart. Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "k"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "6.7",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The two points are the same distance from the line of symmetry."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "They are at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=3-3"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=3+3"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The points are at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=0"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=6"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=5"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 7,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n6-l5-770",
+    "bank_key": "g3-sec2-n6-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "N6",
+    "primary_outcome": "6.7",
+    "title": "The highest turning point",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "For each value of "
+      },
+      {
+        "type": "inline_math",
+        "latex": "k"
+      },
+      {
+        "type": "text",
+        "text": ", the graph of "
+      },
+      {
+        "type": "inline_math",
+        "latex": "y=x^2-2kx+4k-3"
+      },
+      {
+        "type": "text",
+        "text": " has a minimum point."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "As "
+          },
+          {
+            "type": "inline_math",
+            "latex": "k"
+          },
+          {
+            "type": "text",
+            "text": " changes, the minimum point moves. Find the greatest possible value of the "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y"
+          },
+          {
+            "type": "text",
+            "text": "-coordinate of the minimum point."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "6.7",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "1",
+          "canonical_latex": "1",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find two values of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " that always give the same value of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": ": try "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=0"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=2k"
               },
               {
                 "type": "text",
@@ -2914,7 +2161,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Its greatest value is halfway between its roots 0 and 4."
+                "text": "The minimum point is at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=k"
+              },
+              {
+                "type": "text",
+                "text": ", where "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=-k^2+4k-3"
+              },
+              {
+                "type": "text",
+                "text": ". This is a quadratic in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": "; find where it is greatest."
               }
             ]
           }
@@ -2924,20 +2195,558 @@
             "position": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "y=x(x-2k)+4k-3"
+              },
+              {
                 "type": "text",
-                "text": "Distance "
+                "text": " takes the same value at "
               },
               {
                 "type": "inline_math",
-                "latex": "=-2x^2+8x"
+                "latex": "x=0"
               },
               {
                 "type": "text",
-                "text": ", greatest at "
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=2k"
+              },
+              {
+                "type": "text",
+                "text": ", so the line of symmetry is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=k"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "At "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=k"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=k^2-2k^2+4k-3=-k^2+4k-3=-(k-1)(k-3)"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "As a function of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": ", this is zero at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=1"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=3"
+              },
+              {
+                "type": "text",
+                "text": ", so it is greatest at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=2"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "-(2-1)(2-3)=1"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "k"
+          },
+          {
+            "type": "text",
+            "text": " that gives this greatest value."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "6.7",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "2",
+          "canonical_latex": "2",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use your working for part (a)."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Halfway between "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=1"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=3"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "k=2"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "For this value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "k"
+          },
+          {
+            "type": "text",
+            "text": ", find the "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y"
+          },
+          {
+            "type": "text",
+            "text": "-coordinate of the point where the graph crosses the "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y"
+          },
+          {
+            "type": "text",
+            "text": "-axis."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "6.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Put "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=0"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "4k-3"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "4\\times2-3=5"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "label": "d",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "For this value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "k"
+          },
+          {
+            "type": "text",
+            "text": ", one other point on the graph has the same "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y"
+          },
+          {
+            "type": "text",
+            "text": "-coordinate as the point in part (c). Find its "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": "-coordinate."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "6.7",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "4",
+          "canonical_latex": "4",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the line of symmetry, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=k"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The point is as far to the right of "
               },
               {
                 "type": "inline_math",
                 "latex": "x=2"
+              },
+              {
+                "type": "text",
+                "text": " as "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=0"
+              },
+              {
+                "type": "text",
+                "text": " is to the left."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "x=2k=4"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 7,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n6-l5-771",
+    "bank_key": "g3-sec2-n6-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "N6",
+    "primary_outcome": "6.7",
+    "title": "Parallel chords",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "This question is about the graph of "
+      },
+      {
+        "type": "inline_math",
+        "latex": "y=x^2-6x+10"
+      },
+      {
+        "type": "text",
+        "text": " and straight lines with gradient 2."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the minimum value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "6.7",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "1",
+          "canonical_latex": "1",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find two values of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " that give the same value of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "y=10"
+              },
+              {
+                "type": "text",
+                "text": " at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=0"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=6"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "y=x(x-6)+10"
+              },
+              {
+                "type": "text",
+                "text": " is 10 at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=0"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=6"
+              },
+              {
+                "type": "text",
+                "text": ", so the line of symmetry is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=3"
               },
               {
                 "type": "text",
@@ -2952,7 +2761,471 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "-8+16=8"
+                "latex": "y=9-18+10=1"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": "-coordinates of the points where the line "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y=2x+3"
+          },
+          {
+            "type": "text",
+            "text": " meets the graph. Give them in increasing order."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "6.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "ordered_numeric_list",
+          "canonical_expression": "[1,7]",
+          "canonical_latex": "1,\\;7",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "order": "ascending",
+            "allow_equivalent_fractions": true
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Solve "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x^2-6x+10=2x+3"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "x^2-8x+7=0"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "x^2-8x+7=0\\;\\Rightarrow\\;(x-1)(x-7)=0"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "x=1\\text{ or }x=7"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A line "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y=2x+c"
+          },
+          {
+            "type": "text",
+            "text": " meets the graph at two points, "
+          },
+          {
+            "type": "inline_math",
+            "latex": "P"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "Q"
+          },
+          {
+            "type": "text",
+            "text": ". The "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": "-coordinate of the midpoint of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "PQ"
+          },
+          {
+            "type": "text",
+            "text": " is the same for every such line. Find it."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "6.7",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "4",
+          "canonical_latex": "4",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": "-coordinates of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": " are the values of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " where "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x^2-8x+10-c=0"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The graph of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=x^2-8x+10-c"
+              },
+              {
+                "type": "text",
+                "text": " is symmetrical about the same line for every "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": " are where "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x^2-8x+(10-c)=0"
+              },
+              {
+                "type": "text",
+                "text": ". The graph of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x^2-8x+(10-c)"
+              },
+              {
+                "type": "text",
+                "text": " takes equal values at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=0"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=8"
+              },
+              {
+                "type": "text",
+                "text": ", so its line of symmetry is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=4"
+              },
+              {
+                "type": "text",
+                "text": " for every "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The two roots are symmetrical about "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=4"
+              },
+              {
+                "type": "text",
+                "text": ", so the midpoint has "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=4"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "label": "d",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "c"
+          },
+          {
+            "type": "text",
+            "text": " for which the line "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y=2x+c"
+          },
+          {
+            "type": "text",
+            "text": " meets the graph at exactly one point."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "6.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "-6",
+          "canonical_latex": "-6",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "As the line moves, the two meeting points stay symmetrical about "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=4"
+              },
+              {
+                "type": "text",
+                "text": ". What happens when they join up?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The single meeting point has "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=4"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The meeting points are symmetrical about "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=4"
+              },
+              {
+                "type": "text",
+                "text": ", so they join up at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=4"
+              },
+              {
+                "type": "text",
+                "text": ", where "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=16-24+10=2"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "2=2\\times4+c"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c=-6"
               }
             ],
             "mark_type": "A",
@@ -2973,7 +3246,561 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n6-l5-772",
+    "bank_key": "g3-sec2-n6-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "N6",
+    "primary_outcome": "6.7",
+    "title": "Two ships",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "At noon, ship "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": " is at a harbour "
+      },
+      {
+        "type": "inline_math",
+        "latex": "O"
+      },
+      {
+        "type": "text",
+        "text": " and sails due east at 4 km/h. At the same moment, ship "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " is 10 km due north of "
+      },
+      {
+        "type": "inline_math",
+        "latex": "O"
+      },
+      {
+        "type": "text",
+        "text": " and sails due south, towards "
+      },
+      {
+        "type": "inline_math",
+        "latex": "O"
+      },
+      {
+        "type": "text",
+        "text": ", at 3 km/h. Consider the first 3 hours after noon, "
+      },
+      {
+        "type": "inline_math",
+        "latex": "0\\le t\\le3"
+      },
+      {
+        "type": "text",
+        "text": ", where "
+      },
+      {
+        "type": "inline_math",
+        "latex": "t"
+      },
+      {
+        "type": "text",
+        "text": " is the time in hours after noon."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the time "
+          },
+          {
+            "type": "inline_math",
+            "latex": "t"
+          },
+          {
+            "type": "text",
+            "text": ", other than "
+          },
+          {
+            "type": "inline_math",
+            "latex": "t=0"
+          },
+          {
+            "type": "text",
+            "text": ", at which the ships are exactly 10 km apart."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "6.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "2.4",
+          "canonical_latex": "2.4",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "After "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t"
+              },
+              {
+                "type": "text",
+                "text": " hours, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4t"
+              },
+              {
+                "type": "text",
+                "text": " km east of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "O"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(10-3t)"
+              },
+              {
+                "type": "text",
+                "text": " km north of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "O"
+              },
+              {
+                "type": "text",
+                "text": ". Use Pythagoras' theorem."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The square of the distance is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "16t^2+(10-3t)^2=25t^2-60t+100"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The square of the distance is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "s=(4t)^2+(10-3t)^2=25t^2-60t+100"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "25t^2-60t+100=100\\;\\Rightarrow\\;5t(5t-12)=0"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "t=\\frac{12}{5}=2.4"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the shortest distance between the ships, in km."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "6.7",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "8",
+          "canonical_latex": "8",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "km",
+            "accepted": [
+              "km"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The square of the distance is a quadratic function of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t"
+              },
+              {
+                "type": "text",
+                "text": ". Part (a) gives two times when it has the same value."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "It is least halfway between "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=0"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=2.4"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "s=100"
+              },
+              {
+                "type": "text",
+                "text": " at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=0"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=2.4"
+              },
+              {
+                "type": "text",
+                "text": ", so the graph of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "s"
+              },
+              {
+                "type": "text",
+                "text": " is symmetrical about "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=1.2"
+              },
+              {
+                "type": "text",
+                "text": ", where "
+              },
+              {
+                "type": "inline_math",
+                "latex": "s"
+              },
+              {
+                "type": "text",
+                "text": " is least."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "s=25\\times1.44-72+100=64"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "The shortest distance is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\sqrt{64}=8"
+              },
+              {
+                "type": "text",
+                "text": " km."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "At what time "
+          },
+          {
+            "type": "inline_math",
+            "latex": "t"
+          },
+          {
+            "type": "text",
+            "text": ", other than "
+          },
+          {
+            "type": "inline_math",
+            "latex": "t=0.5"
+          },
+          {
+            "type": "text",
+            "text": ", is the distance between the ships the same as at "
+          },
+          {
+            "type": "inline_math",
+            "latex": "t=0.5"
+          },
+          {
+            "type": "text",
+            "text": "?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "6.7",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "1.9",
+          "canonical_latex": "1.9",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the line of symmetry from part (b)."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The two times are the same distance from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=1.2"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "t=0.5"
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0.7"
+              },
+              {
+                "type": "text",
+                "text": " before "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=1.2"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The other time is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0.7"
+              },
+              {
+                "type": "text",
+                "text": " after it: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=1.9"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 8,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   }
 ]

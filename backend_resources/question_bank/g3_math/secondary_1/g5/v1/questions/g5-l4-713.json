@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "g5-l4-713",
   "bank_key": "g3-sec1-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "G5",
   "primary_outcome": "5.4",
-  "title": "Filling a tank",
-  "difficulty": 4,
+  "title": "A cubic metre of small cubes",
+  "difficulty": 2,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A cuboid tank is 1.2 m long, 80 cm wide and 50 cm deep."
+      "text": "A solid cube of side 1 m is cut into small cubes of side 1 cm, with no waste."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the volume of the tank, in m³."
+          "text": "The small cubes are placed in one straight line, touching. How long is the line, in km?"
         }
       ],
       "marks": 2,
@@ -34,15 +34,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "0.48",
-        "canonical_latex": "0.48",
+        "canonical_answer": "10",
+        "canonical_latex": "10",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "m³",
+          "canonical": "km",
           "accepted": [
-            "m³"
+            "km"
           ],
           "required": false
         }
@@ -53,7 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Change every length to metres first."
+              "text": "How many 1 cm cubes are there in 1 m³? Remember 1 m = 100 cm along each of three edges."
             }
           ]
         },
@@ -61,12 +61,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "1.2\\times0.8\\times0.5"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Change the length in cm into km: 1 km = 100 000 cm."
             }
           ]
         }
@@ -78,24 +74,20 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "100\\times100\\times100=1\\,000\\,000"
+            },
+            {
               "type": "text",
-              "text": "80 cm "
+              "text": " cubes, making a line "
             },
             {
               "type": "inline_math",
-              "latex": "=0.8"
+              "latex": "1\\,000\\,000"
             },
             {
               "type": "text",
-              "text": " m, 50 cm "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=0.5"
-            },
-            {
-              "type": "text",
-              "text": " m."
+              "text": " cm long."
             }
           ]
         },
@@ -105,8 +97,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1.2\\times0.8\\times0.5=0.48"
+              "type": "inline_math",
+              "latex": "1\\,000\\,000\\div100\\,000=10"
+            },
+            {
+              "type": "text",
+              "text": " km"
             }
           ]
         }
@@ -118,7 +114,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Water flows into the empty tank at 4 litres per minute. How many minutes does it take to fill the tank?"
+          "text": "Find the total surface area of all the small cubes, in m²."
         }
       ],
       "marks": 2,
@@ -127,15 +123,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "120",
-        "canonical_latex": "120",
+        "canonical_answer": "600",
+        "canonical_latex": "600",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "minutes",
+          "canonical": "m²",
           "accepted": [
-            "minutes"
+            "m²"
           ],
           "required": false
         }
@@ -146,15 +142,7 @@
           "content": [
             {
               "type": "text",
-              "text": "1 m³ "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=1000"
-            },
-            {
-              "type": "text",
-              "text": " litres."
+              "text": "Each small cube has a surface area of 6 cm²."
             }
           ]
         },
@@ -163,7 +151,7 @@
           "content": [
             {
               "type": "text",
-              "text": "0.48 m³ is 480 litres."
+              "text": "1 m² = 10 000 cm²."
             }
           ]
         }
@@ -175,16 +163,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "0.48 m³ "
-            },
-            {
               "type": "inline_math",
-              "latex": "=480"
+              "latex": "1\\,000\\,000\\times6=6\\,000\\,000"
             },
             {
               "type": "text",
-              "text": " litres."
+              "text": " cm²."
             }
           ]
         },
@@ -194,8 +178,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "480\\div4=120"
+              "type": "inline_math",
+              "latex": "6\\,000\\,000\\div10\\,000=600"
+            },
+            {
+              "type": "text",
+              "text": " m²"
             }
           ]
         }
@@ -207,7 +195,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the area of the base of the tank, in cm²."
+          "text": "If the cube were cut into cubes of side 1 mm instead and placed in a line, how long would the line be, in km?"
         }
       ],
       "marks": 1,
@@ -216,15 +204,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "9600",
-        "canonical_latex": "9600",
+        "canonical_answer": "1000",
+        "canonical_latex": "1000",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "cm²",
+          "canonical": "km",
           "accepted": [
-            "cm²"
+            "km"
           ],
           "required": false
         }
@@ -235,7 +223,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use centimetres: 120 cm by 80 cm."
+              "text": "How many 1 mm cubes are there in 1 m³?"
             }
           ]
         },
@@ -243,12 +231,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "120\\times80"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Each edge of the big cube holds a thousand 1 mm cubes. Change mm to m, then m to km."
             }
           ]
         }
@@ -256,12 +240,40 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "120\\times80=9600"
+              "type": "inline_math",
+              "latex": "1000^3=10^9"
+            },
+            {
+              "type": "text",
+              "text": " cubes, a line "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10^9"
+            },
+            {
+              "type": "text",
+              "text": " mm "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=10^6"
+            },
+            {
+              "type": "text",
+              "text": " m "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=1000"
+            },
+            {
+              "type": "text",
+              "text": " km."
             }
           ]
         }
@@ -280,6 +292,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

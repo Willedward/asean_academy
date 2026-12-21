@@ -1,21 +1,37 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s2-l5-509",
   "bank_key": "g3-sec2-s2-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "S2",
   "primary_outcome": "2.1",
-  "title": "Estimating the white balls",
-  "difficulty": 4,
+  "title": "A claim about a bag",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A bag holds 5 red balls and some white balls. Ravi takes a ball at random, notes its colour and puts it back. He does this 200 times and gets red 40 times."
+      "text": "A bag contains black and white beads. Its owner says the chance of white on a uniform draw is strictly between "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\frac{1}{3}"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\frac{3}{8}"
+    },
+    {
+      "type": "text",
+      "text": ". Both colours are present."
     }
   ],
   "parts": [
@@ -25,7 +41,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Use his results to estimate the number of white balls in the bag."
+          "text": "What is the smallest possible number of beads?"
         }
       ],
       "marks": 2,
@@ -34,8 +50,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "20",
-        "canonical_latex": "20",
+        "canonical_answer": "11",
+        "canonical_latex": "11",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -47,15 +63,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The relative frequency of red estimates "
-            },
-            {
-              "type": "inline_math",
-              "latex": "P(\\text{red})"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Try small white counts before small totals."
             }
           ]
         },
@@ -64,23 +72,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Let there be "
+              "text": "For w whites, the total must be above "
             },
             {
               "type": "inline_math",
-              "latex": "w"
+              "latex": "\\frac{8w}{3}"
             },
             {
               "type": "text",
-              "text": " white balls. Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{5}{5+w}=\\frac{40}{200}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " but below 3w."
             }
           ]
         }
@@ -92,8 +92,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{5}{5+w}=\\frac{1}{5}"
+              "type": "text",
+              "text": "For 1, 2 or 3 whites no whole total lies strictly between the bounds. Four whites allow 11."
             }
           ]
         },
@@ -103,8 +103,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "w=20"
+              "type": "text",
+              "text": "The least total is 11."
             }
           ]
         }
@@ -116,15 +116,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Using your estimate, Ravi adds the same number of red balls and white balls, so that the probability of taking a red ball becomes "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{1}{3}"
-        },
-        {
-          "type": "text",
-          "text": ". How many balls of each colour does he add?"
+          "text": "For that smallest bag, how many are white?"
         }
       ],
       "marks": 2,
@@ -133,8 +125,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -146,31 +138,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let him add "
-            },
-            {
-              "type": "inline_math",
-              "latex": "k"
-            },
-            {
-              "type": "text",
-              "text": " of each colour, so there are "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5+k"
-            },
-            {
-              "type": "text",
-              "text": " red out of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "25+2k"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Use the strict bounds."
             }
           ]
         },
@@ -179,15 +147,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{5+k}{25+2k}=\\frac{1}{3}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Compare a third of 11 and three eighths of 11."
             }
           ]
         }
@@ -199,8 +159,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "15+3k=25+2k"
+              "type": "text",
+              "text": "Only four lies between them."
             }
           ]
         },
@@ -210,8 +170,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "k=10"
+              "type": "text",
+              "text": "Four beads are white."
             }
           ]
         }
@@ -223,7 +183,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "He then removes some white balls, so that red and white are equally likely. How many white balls does he remove?"
+          "text": "Find the next larger possible total."
         }
       ],
       "marks": 2,
@@ -232,8 +192,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "15",
-        "canonical_latex": "15",
+        "canonical_answer": "14",
+        "canonical_latex": "14",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -245,7 +205,7 @@
           "content": [
             {
               "type": "text",
-              "text": "After part (b) the bag holds 15 red and 30 white balls."
+              "text": "Consider five whites next."
             }
           ]
         },
@@ -254,7 +214,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Equally likely means the same number of each colour."
+              "text": "Apply the same strict bounds."
             }
           ]
         }
@@ -267,23 +227,7 @@
           "content": [
             {
               "type": "text",
-              "text": "There are "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5+10=15"
-            },
-            {
-              "type": "text",
-              "text": " red and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "20+10=30"
-            },
-            {
-              "type": "text",
-              "text": " white balls."
+              "text": "Five whites give 13 and a third < n < 15, so 14 works. Six or more need over 16."
             }
           ]
         },
@@ -293,8 +237,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "30-15=15"
+              "type": "text",
+              "text": "The next total is 14."
             }
           ]
         }
@@ -313,6 +257,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

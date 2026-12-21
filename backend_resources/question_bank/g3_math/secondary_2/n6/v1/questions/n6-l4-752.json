@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n6-l4-752",
   "bank_key": "g3-sec2-n6-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "N6",
   "primary_outcome": "6.6",
-  "title": "Fencing a pen against a wall",
+  "title": "A pen against a short wall",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A farmer uses 40 m of fencing to make three sides of a rectangular pen. The fourth side is a long wall. The two sides at right angles to the wall are each "
+      "text": "A farmer uses exactly 40 m of fencing to make three sides of a rectangular pen. The fourth side is part of a straight wall that is only 18 m long, so the side of the pen along the wall is at most 18 m. The two sides at right angles to the wall are each "
     },
     {
       "type": "inline_math",
@@ -37,7 +37,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "x=8"
+          "latex": "x=15"
         },
         {
           "type": "text",
@@ -50,18 +50,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "192",
-        "canonical_latex": "192",
+        "canonical_answer": "150",
+        "canonical_latex": "150",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "m²",
-          "accepted": [
-            "m²"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -69,11 +63,11 @@
           "content": [
             {
               "type": "text",
-              "text": "The side parallel to the wall is "
+              "text": "The side along the wall is "
             },
             {
               "type": "inline_math",
-              "latex": "(40-2x)"
+              "latex": "40-2x"
             },
             {
               "type": "text",
@@ -85,16 +79,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Area is "
-            },
-            {
               "type": "inline_math",
-              "latex": "x(40-2x)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "latex": "15\\times10"
             }
           ]
         }
@@ -102,12 +88,28 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "8(40-16)=192"
+              "type": "text",
+              "text": "The side along the wall is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40-30=10"
+            },
+            {
+              "type": "text",
+              "text": " m, so the area is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "150"
+            },
+            {
+              "type": "text",
+              "text": " m²."
             }
           ]
         }
@@ -119,7 +121,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the two values of "
+          "text": "The area of the pen is 192 m². Find "
         },
         {
           "type": "inline_math",
@@ -127,24 +129,21 @@
         },
         {
           "type": "text",
-          "text": " for which the area is 150 m². Give them in increasing order."
+          "text": "."
         }
       ],
       "marks": 2,
       "primary_outcome": "6.6",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "ordered_numeric_list",
-        "canonical_expression": "[5,15]",
-        "canonical_latex": "5,\\;15",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "order": "ascending",
-          "allow_equivalent_fractions": true
-        }
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "12",
+        "canonical_latex": "12",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
       },
       "hints": [
         {
@@ -156,11 +155,11 @@
             },
             {
               "type": "inline_math",
-              "latex": "x(40-2x)=150"
+              "latex": "x(40-2x)=192"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " by factorising."
             }
           ]
         },
@@ -169,15 +168,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide by 2 to get "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x^2-20x+75=0"
-            },
-            {
-              "type": "text",
-              "text": ", then factorise."
+              "text": "Check each solution against the length of the wall."
             }
           ]
         }
@@ -189,8 +180,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x^2-20x+75=0,\\quad (x-5)(x-15)=0"
+              "type": "inline_math",
+              "latex": "x(40-2x)=192"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2-20x+96=0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x-8)(x-12)=0"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -200,8 +211,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=5,\\ 15"
+              "type": "inline_math",
+              "latex": "x=8"
+            },
+            {
+              "type": "text",
+              "text": " needs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "24"
+            },
+            {
+              "type": "text",
+              "text": " m of wall, which is too long, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=12"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -222,18 +253,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "200",
-        "canonical_latex": "200",
+        "canonical_answer": "198",
+        "canonical_latex": "198",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "m²",
-          "accepted": [
-            "m²"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -241,7 +266,7 @@
           "content": [
             {
               "type": "text",
-              "text": "By symmetry, the greatest area is halfway between the two values in (b)."
+              "text": "Without the wall's length limit, where would the greatest area be? Is that allowed here?"
             }
           ]
         },
@@ -250,15 +275,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Substitute "
+              "text": "The side along the wall is at most 18 m, so "
             },
             {
               "type": "inline_math",
-              "latex": "x=10"
+              "latex": "x\\ge11"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". Is the area increasing or decreasing for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x\\ge11"
+            },
+            {
+              "type": "text",
+              "text": "?"
             }
           ]
         }
@@ -271,11 +304,43 @@
           "content": [
             {
               "type": "text",
-              "text": "The line of symmetry is "
+              "text": "The area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x(40-2x)"
+            },
+            {
+              "type": "text",
+              "text": " is zero at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=0"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=20"
+            },
+            {
+              "type": "text",
+              "text": ", so its greatest value is at "
             },
             {
               "type": "inline_math",
               "latex": "x=10"
+            },
+            {
+              "type": "text",
+              "text": ". That needs 20 m of wall, which is not allowed: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x\\ge11"
             },
             {
               "type": "text",
@@ -289,8 +354,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "10(40-20)=200"
+              "type": "text",
+              "text": "For "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x\\ge11"
+            },
+            {
+              "type": "text",
+              "text": " the area decreases as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " increases, so the greatest area is at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=11"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "11\\times18=198"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -309,6 +406,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

@@ -1,53 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "g5-l4-715",
   "bank_key": "g3-sec1-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "G5",
   "primary_outcome": "5.2",
-  "title": "A square without a quarter circle",
-  "difficulty": 4,
+  "title": "A circle between two squares",
+  "difficulty": 2,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A square "
-    },
-    {
-      "type": "inline_math",
-      "latex": "ABCD"
-    },
-    {
-      "type": "text",
-      "text": " has sides of 14 cm. A quarter circle with centre "
-    },
-    {
-      "type": "inline_math",
-      "latex": "A"
-    },
-    {
-      "type": "text",
-      "text": " and radius 14 cm is drawn inside the square, from "
-    },
-    {
-      "type": "inline_math",
-      "latex": "B"
-    },
-    {
-      "type": "text",
-      "text": " to "
-    },
-    {
-      "type": "inline_math",
-      "latex": "D"
-    },
-    {
-      "type": "text",
-      "text": ". The region of the square outside the quarter circle is shaded. Take "
+      "text": "A circle has radius 7 cm. A large square is drawn around it, with each side touching the circle. A small square is drawn inside it, with all four corners on the circle. Take "
     },
     {
       "type": "inline_math",
@@ -73,7 +41,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the area of the shaded region, in cm²."
+          "text": "Find the area inside the large square but outside the circle, in cm²."
         }
       ],
       "marks": 2,
@@ -101,15 +69,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Shaded area = square "
-            },
-            {
-              "type": "inline_math",
-              "latex": "-"
-            },
-            {
-              "type": "text",
-              "text": " quarter circle."
+              "text": "How long is a side of the large square?"
             }
           ]
         },
@@ -118,15 +78,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Quarter circle: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{4}\\times\\frac{22}{7}\\times14^2"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "It equals the diameter of the circle."
             }
           ]
         }
@@ -139,11 +91,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Quarter circle "
+              "text": "Large square "
             },
             {
               "type": "inline_math",
-              "latex": "=154"
+              "latex": "=14\\times14=196"
+            },
+            {
+              "type": "text",
+              "text": " cm²; circle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{22}{7}\\times7^2=154"
             },
             {
               "type": "text",
@@ -157,8 +117,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
+              "type": "inline_math",
               "latex": "196-154=42"
+            },
+            {
+              "type": "text",
+              "text": " cm²"
             }
           ]
         }
@@ -170,7 +134,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the perimeter of the shaded region, in cm."
+          "text": "Find the area inside the circle but outside the small square, in cm²."
         }
       ],
       "marks": 3,
@@ -179,15 +143,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "50",
-        "canonical_latex": "50",
+        "canonical_answer": "56",
+        "canonical_latex": "56",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "cm",
+          "canonical": "cm²",
           "accepted": [
-            "cm"
+            "cm²"
           ],
           "required": false
         }
@@ -198,31 +162,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The shaded region is bounded by "
-            },
-            {
-              "type": "inline_math",
-              "latex": "BC"
-            },
-            {
-              "type": "text",
-              "text": ", "
-            },
-            {
-              "type": "inline_math",
-              "latex": "CD"
-            },
-            {
-              "type": "text",
-              "text": " and the arc "
-            },
-            {
-              "type": "inline_math",
-              "latex": "BD"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "You cannot easily find the side of the small square. What are its diagonals?"
             }
           ]
         },
@@ -231,15 +171,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The arc is a quarter of the circumference "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2\\pi\\times14"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The diagonals of the small square are diameters of the circle, 14 cm long, and they cross at right angles."
             }
           ]
         }
@@ -252,15 +184,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Arc "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=\\frac{1}{4}\\times2\\times\\frac{22}{7}\\times14=22"
-            },
-            {
-              "type": "text",
-              "text": " cm."
+              "text": "The diagonals of the small square are diameters: 14 cm, crossing at right angles at the centre."
             }
           ]
         },
@@ -270,8 +194,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "14+14+22"
+              "type": "text",
+              "text": "It is made of 4 right-angled triangles with legs 7 cm: area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4\\times\\frac12\\times7\\times7=98"
+            },
+            {
+              "type": "text",
+              "text": " cm²."
             }
           ]
         },
@@ -281,8 +213,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "50"
+              "type": "inline_math",
+              "latex": "154-98=56"
+            },
+            {
+              "type": "text",
+              "text": " cm²"
             }
           ]
         }
@@ -301,6 +237,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

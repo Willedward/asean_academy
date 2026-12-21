@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "g1-l5-719",
   "bank_key": "g3-sec1-g1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "G1",
   "primary_outcome": "1.4",
-  "title": "Three isosceles triangles in one",
+  "title": "One cut, two isosceles triangles",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -31,31 +31,7 @@
     },
     {
       "type": "text",
-      "text": ". The point "
-    },
-    {
-      "type": "inline_math",
-      "latex": "D"
-    },
-    {
-      "type": "text",
-      "text": " lies on "
-    },
-    {
-      "type": "inline_math",
-      "latex": "AC"
-    },
-    {
-      "type": "text",
-      "text": ", and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "AD=BD=BC"
-    },
-    {
-      "type": "text",
-      "text": "."
+      "text": ". One straight cut through a vertex divides the triangle into two smaller triangles, and both of them are isosceles. Give each answer in degrees."
     }
   ],
   "parts": [
@@ -65,7 +41,31 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "The cut goes from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " to a point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "D"
+        },
+        {
+          "type": "text",
+          "text": " on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC"
+        },
+        {
+          "type": "text",
+          "text": ". There are two possible values of "
         },
         {
           "type": "inline_math",
@@ -73,7 +73,7 @@
         },
         {
           "type": "text",
-          "text": ", in degrees."
+          "text": ". Find the larger one."
         }
       ],
       "marks": 4,
@@ -105,11 +105,27 @@
             },
             {
               "type": "inline_math",
-              "latex": "\\angle BAC=x"
+              "latex": "\\angle BAC=a"
             },
             {
               "type": "text",
-              "text": ". Triangle "
+              "text": ". In triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BDC"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BDC"
+            },
+            {
+              "type": "text",
+              "text": " is an exterior angle of triangle "
             },
             {
               "type": "inline_math",
@@ -117,31 +133,15 @@
             },
             {
               "type": "text",
-              "text": " is isosceles with "
+              "text": ", so it is larger than "
             },
             {
               "type": "inline_math",
-              "latex": "AD=BD"
+              "latex": "a"
             },
             {
               "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\angle ABD=x"
-            },
-            {
-              "type": "text",
-              "text": ", and the exterior angle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\angle BDC=2x"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": ". Which pairs of angles could be equal in each small triangle?"
             }
           ]
         },
@@ -150,15 +150,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Triangle "
+              "text": "Try "
             },
             {
               "type": "inline_math",
-              "latex": "BDC"
+              "latex": "DA=DB"
             },
             {
               "type": "text",
-              "text": " is isosceles with "
+              "text": " in triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABD"
+            },
+            {
+              "type": "text",
+              "text": ", which gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BDC=2a"
+            },
+            {
+              "type": "text",
+              "text": ", with either "
             },
             {
               "type": "inline_math",
@@ -166,19 +182,19 @@
             },
             {
               "type": "text",
-              "text": ", so "
+              "text": " or "
             },
             {
               "type": "inline_math",
-              "latex": "\\angle BCD=2x"
+              "latex": "CB=CD"
             },
             {
               "type": "text",
-              "text": ". And "
+              "text": " in triangle "
             },
             {
               "type": "inline_math",
-              "latex": "\\angle ABC=\\angle ACB=2x"
+              "latex": "BDC"
             },
             {
               "type": "text",
@@ -194,8 +210,12 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "Let "
+            },
+            {
               "type": "inline_math",
-              "latex": "\\angle ABD=x"
+              "latex": "\\angle BAC=a"
             },
             {
               "type": "text",
@@ -203,11 +223,83 @@
             },
             {
               "type": "inline_math",
-              "latex": "\\angle BDC=2x"
+              "latex": "\\angle C=90^\\circ-\\frac a2"
             },
             {
               "type": "text",
-              "text": " (exterior angle)."
+              "text": ". The only choice for triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABD"
+            },
+            {
+              "type": "text",
+              "text": " that leads to an answer is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DA=DB"
+            },
+            {
+              "type": "text",
+              "text": " ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "BA=BD"
+            },
+            {
+              "type": "text",
+              "text": " leaves no isosceles triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BDC"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB=AD"
+            },
+            {
+              "type": "text",
+              "text": " puts "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D"
+            },
+            {
+              "type": "text",
+              "text": " at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": "), so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle ABD=a"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BDC=2a"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -217,20 +309,72 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "BD=BC"
-            },
-            {
               "type": "text",
-              "text": ", so "
+              "text": "In triangle "
             },
             {
               "type": "inline_math",
-              "latex": "\\angle BCA=\\angle BDC=2x"
+              "latex": "BDC"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "CB=CD"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle CBD=\\angle BDC=2a"
+            },
+            {
+              "type": "text",
+              "text": ", and the angle sum of triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BDC"
+            },
+            {
+              "type": "text",
+              "text": " then makes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BAC=\\frac{180}{7}^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " (see part (b)). ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "DB=DC"
+            },
+            {
+              "type": "text",
+              "text": " would need "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BDC=180-2C=a"
+            },
+            {
+              "type": "text",
+              "text": ", not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2a"
+            },
+            {
+              "type": "text",
+              "text": ".)"
             }
           ]
         },
@@ -241,23 +385,15 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "AB=AC"
+              "latex": "BD=BC"
             },
             {
               "type": "text",
-              "text": ", so "
+              "text": " gives "
             },
             {
               "type": "inline_math",
-              "latex": "\\angle ABC=2x"
-            },
-            {
-              "type": "text",
-              "text": "; in triangle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "ABC"
+              "latex": "\\angle BDC=\\angle C"
             },
             {
               "type": "text",
@@ -265,7 +401,15 @@
             },
             {
               "type": "inline_math",
-              "latex": "x+2x+2x=180"
+              "latex": "2a=90-\\frac a2"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a=36"
             },
             {
               "type": "text",
@@ -279,8 +423,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=36"
+              "type": "text",
+              "text": "The larger value is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "36^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -292,34 +444,30 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "Find the smaller possible value of "
         },
         {
           "type": "inline_math",
-          "latex": "\\angle DBC"
+          "latex": "\\angle BAC"
         },
         {
           "type": "text",
-          "text": ", in degrees."
+          "text": " in part (a), as a fraction in its simplest form."
         }
       ],
       "marks": 2,
       "primary_outcome": "1.4",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "36",
-        "canonical_latex": "36",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "°",
-          "accepted": [
-            "°"
-          ],
-          "required": false
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "180/7",
+        "canonical_latex": "\\frac{180}{7}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
         }
       },
       "hints": [
@@ -327,8 +475,20 @@
           "stage": 1,
           "content": [
             {
+              "type": "text",
+              "text": "Look again at the case "
+            },
+            {
               "type": "inline_math",
-              "latex": "\\angle DBC=\\angle ABC-\\angle ABD"
+              "latex": "CB=CD"
+            },
+            {
+              "type": "text",
+              "text": " in triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BDC"
             },
             {
               "type": "text",
@@ -340,8 +500,36 @@
           "stage": 2,
           "content": [
             {
+              "type": "text",
+              "text": "The angles of triangle "
+            },
+            {
               "type": "inline_math",
-              "latex": "72-36"
+              "latex": "BDC"
+            },
+            {
+              "type": "text",
+              "text": " are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2a"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2a"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "90-\\frac a2"
             },
             {
               "type": "text",
@@ -358,15 +546,15 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "\\angle ABC=72^\\circ"
+              "latex": "2a+2a+90-\\frac a2=180"
             },
             {
               "type": "text",
-              "text": ", "
+              "text": ", so "
             },
             {
               "type": "inline_math",
-              "latex": "\\angle ABD=36^\\circ"
+              "latex": "\\frac72a=90"
             },
             {
               "type": "text",
@@ -380,8 +568,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "72-36=36"
+              "type": "inline_math",
+              "latex": "a=\\frac{180}{7}"
             }
           ]
         }
@@ -393,15 +581,39 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "Instead, the cut goes from "
         },
         {
           "type": "inline_math",
-          "latex": "\\angle ABC"
+          "latex": "A"
         },
         {
           "type": "text",
-          "text": ", in degrees."
+          "text": " to a point on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle BAC"
+        },
+        {
+          "type": "text",
+          "text": " is obtuse. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle BAC"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 1,
@@ -410,8 +622,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "72",
-        "canonical_latex": "72",
+        "canonical_answer": "108",
+        "canonical_latex": "108",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -429,11 +641,35 @@
           "content": [
             {
               "type": "text",
-              "text": "It is "
+              "text": "Let the cut be "
             },
             {
               "type": "inline_math",
-              "latex": "2x"
+              "latex": "AD"
+            },
+            {
+              "type": "text",
+              "text": ". Try making triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABD"
+            },
+            {
+              "type": "text",
+              "text": " have equal angles at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
             },
             {
               "type": "text",
@@ -445,8 +681,20 @@
           "stage": 2,
           "content": [
             {
+              "type": "text",
+              "text": "If "
+            },
+            {
               "type": "inline_math",
-              "latex": "2\\times36"
+              "latex": "\\angle BAD=\\angle B"
+            },
+            {
+              "type": "text",
+              "text": ", then the other triangle must have "
+            },
+            {
+              "type": "inline_math",
+              "latex": "CA=CD"
             },
             {
               "type": "text",
@@ -458,12 +706,68 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "72"
+              "type": "text",
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BAD=\\angle B=b"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "CA=CD"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle CAD=\\angle CDA=2b"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a=3b"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5b=180"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=36"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BAC=108^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -482,6 +786,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

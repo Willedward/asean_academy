@@ -1,15 +1,15 @@
 [
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n5-l4-019",
     "bank_key": "g3-sec1-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "N5",
     "primary_outcome": "5.3",
-    "title": "Hiring a van",
-    "difficulty": 4,
+    "title": "Dots inside a triangle",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -21,39 +21,71 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A company charges "
+            "text": "On a grid of dots 1 cm apart, a triangle is drawn with its corners at the dots "
           },
           {
             "type": "inline_math",
-            "latex": "C"
+            "latex": "(0,\\,0)"
           },
           {
             "type": "text",
-            "text": " dollars to hire a van for "
+            "text": ", "
           },
           {
             "type": "inline_math",
-            "latex": "d"
+            "latex": "(12,\\,0)"
           },
           {
             "type": "text",
-            "text": " days and drive it "
+            "text": " and "
           },
           {
             "type": "inline_math",
-            "latex": "k"
+            "latex": "(0,\\,8)"
           },
           {
             "type": "text",
-            "text": " km, where "
+            "text": ". For any shape like this, with straight sides and its corners on dots, Pick's formula says"
+          },
+          {
+            "type": "display_math",
+            "latex": "A=I+\\frac{B}{2}-1,"
+          },
+          {
+            "type": "text",
+            "text": "where "
           },
           {
             "type": "inline_math",
-            "latex": "C=40d+0.5k+20"
+            "latex": "A"
           },
           {
             "type": "text",
-            "text": ". Ravi hires the van and drives exactly 60 km each day. His bill is $370. For how many days does he hire the van?"
+            "text": " is the area in cm², "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": " is the number of dots on the edges of the shape (corners included) and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "I"
+          },
+          {
+            "type": "text",
+            "text": " is the number of dots inside it. Use the formula to find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "I"
+          },
+          {
+            "type": "text",
+            "text": " for this triangle."
           }
         ],
         "marks": 4,
@@ -62,50 +94,32 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "5",
-          "canonical_latex": "5",
+          "canonical_answer": "37",
+          "canonical_latex": "37",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "days",
-            "accepted": [
-              "days"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
             "stage": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
                 "type": "text",
-                "text": "In "
+                "text": " is easy to find. The hard part is "
               },
               {
                 "type": "inline_math",
-                "latex": "d"
+                "latex": "B"
               },
               {
                 "type": "text",
-                "text": " days he drives "
-              },
-              {
-                "type": "inline_math",
-                "latex": "60d"
-              },
-              {
-                "type": "text",
-                "text": " km, so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k=60d"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": ": which dots lie exactly on the sloping side?"
               }
             ]
           },
@@ -114,23 +128,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Substitute "
+                "text": "Along the sloping side, "
               },
               {
                 "type": "inline_math",
-                "latex": "k=60d"
+                "latex": "x"
               },
               {
                 "type": "text",
-                "text": " and solve "
+                "text": " goes up by 12 while "
               },
               {
                 "type": "inline_math",
-                "latex": "40d+30d+20=370"
+                "latex": "y"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " goes down by 8. What are the smallest whole-number steps that keep you on the line?"
               }
             ]
           }
@@ -140,8 +154,12 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "k=60d"
+                "type": "inline_math",
+                "latex": "A=\\frac{1}{2}\\times12\\times8=48"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -151,8 +169,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "370=40d+0.5(60d)+20"
+                "type": "text",
+                "text": "The sloping side moves in steps of 3 across and 2 down ("
+              },
+              {
+                "type": "inline_math",
+                "latex": "12:8=3:2"
+              },
+              {
+                "type": "text",
+                "text": "), so it passes through 5 dots including its two ends."
               }
             ],
             "mark_type": "M",
@@ -162,8 +188,12 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "70d=350"
+                "type": "inline_math",
+                "latex": "B=13+8+3=24"
+              },
+              {
+                "type": "text",
+                "text": ": 13 dots along the bottom, 8 more up the left side and 3 more between the ends of the slope."
               }
             ],
             "mark_type": "M",
@@ -173,8 +203,20 @@
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "d=5"
+                "type": "inline_math",
+                "latex": "48=I+12-1"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "I=37"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -195,20 +237,20 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n5-l4-020",
     "bank_key": "g3-sec1-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "N5",
     "primary_outcome": "5.4",
-    "title": "Ages in six years",
-    "difficulty": 4,
+    "title": "Sharing out pens",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -220,15 +262,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Mei is "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": " years old. Her brother is 3 years older than Mei, and their mother is 4 times as old as Mei. In 6 years' time, their mother's age will be 15 more than the sum of the ages of Mei and her brother. Find Mei's age now."
+            "text": "A teacher has some pens to share among the students in her class. If she gives every student 3 pens, she has 8 pens left over. If instead she tries to give every student 5 pens, she can give 5 pens to every student except the last one, and the last student gets at least 1 pen but fewer than 3 pens. How many pens does she have?"
           }
         ],
         "marks": 5,
@@ -237,18 +271,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "12",
-          "canonical_latex": "12",
+          "canonical_answer": "26",
+          "canonical_latex": "26",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "years",
-            "accepted": [
-              "years"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -256,39 +284,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Write each age in 6 years' time in terms of "
+                "text": "Let the class have "
               },
               {
                 "type": "inline_math",
-                "latex": "x"
+                "latex": "s"
               },
               {
                 "type": "text",
-                "text": ": Mei "
+                "text": " students. Write the number of pens in terms of "
               },
               {
                 "type": "inline_math",
-                "latex": "x+6"
+                "latex": "s"
               },
               {
                 "type": "text",
-                "text": ", her brother "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x+9"
-              },
-              {
-                "type": "text",
-                "text": ", their mother "
-              },
-              {
-                "type": "inline_math",
-                "latex": "4x+6"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " from the first sentence."
               }
             ]
           },
@@ -297,11 +309,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "The second way gives "
               },
               {
                 "type": "inline_math",
-                "latex": "4x+6=(x+6)+(x+9)+15"
+                "latex": "5(s-1)"
+              },
+              {
+                "type": "text",
+                "text": " pens to the others. The pens left for the last student are between 1 and 2. Write this as two inequalities in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "s"
               },
               {
                 "type": "text",
@@ -316,27 +336,61 @@
             "content": [
               {
                 "type": "text",
-                "text": "In 6 years: Mei "
+                "text": "With "
               },
               {
                 "type": "inline_math",
-                "latex": "x+6"
+                "latex": "s"
               },
               {
                 "type": "text",
-                "text": ", brother "
+                "text": " students there are "
               },
               {
                 "type": "inline_math",
-                "latex": "x+9"
+                "latex": "3s+8"
               },
               {
                 "type": "text",
-                "text": ", mother "
+                "text": " pens."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The last student gets "
               },
               {
                 "type": "inline_math",
-                "latex": "4x+6"
+                "latex": "(3s+8)-5(s-1)=13-2s"
+              },
+              {
+                "type": "text",
+                "text": " pens."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "1\\le13-2s\\le2"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "11\\le2s\\le12"
               },
               {
                 "type": "text",
@@ -347,33 +401,31 @@
             "mark_value": 1
           },
           {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "4x+6=(2x+15)+15"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "4x+6=2x+30"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2x=24"
+                "type": "inline_math",
+                "latex": "s"
+              },
+              {
+                "type": "text",
+                "text": " is a whole number, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2s=12"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "s=6"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -383,8 +435,12 @@
             "position": 5,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=12"
+                "type": "inline_math",
+                "latex": "3\\times6+8=26"
+              },
+              {
+                "type": "text",
+                "text": " pens (check: five students get 25, the last gets 1)."
               }
             ],
             "mark_type": "A",
@@ -405,20 +461,20 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n5-l4-021",
     "bank_key": "g3-sec1-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "N5",
     "primary_outcome": "5.5",
-    "title": "Two sequences cross",
-    "difficulty": 4,
+    "title": "Numbers in both sequences",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -438,7 +494,7 @@
           },
           {
             "type": "text",
-            "text": " is 7, 12, 17, 22, … and sequence "
+            "text": " is 4, 11, 18, 25, … and sequence "
           },
           {
             "type": "inline_math",
@@ -446,47 +502,7 @@
           },
           {
             "type": "text",
-            "text": " is 100, 97, 94, 91, … Both sequences continue in the same way. Find the smallest value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "n"
-          },
-          {
-            "type": "text",
-            "text": " for which the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "n"
-          },
-          {
-            "type": "text",
-            "text": "th term of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "P"
-          },
-          {
-            "type": "text",
-            "text": " is greater than the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "n"
-          },
-          {
-            "type": "text",
-            "text": "th term of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "Q"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": " is 6, 11, 16, 21, … Both sequences go on in the same way for ever. The numbers that appear in both sequences, written in increasing order, form a new sequence. Find the 20th number of the new sequence."
           }
         ],
         "marks": 5,
@@ -495,8 +511,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "13",
-          "canonical_latex": "13",
+          "canonical_answer": "676",
+          "canonical_latex": "676",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -508,31 +524,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n"
-              },
-              {
-                "type": "text",
-                "text": "th term of each sequence. "
-              },
-              {
-                "type": "inline_math",
-                "latex": "Q"
-              },
-              {
-                "type": "text",
-                "text": " goes down by 3 each time, so its rule starts with "
-              },
-              {
-                "type": "inline_math",
-                "latex": "-3n"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Find the first number that is in both sequences. Then ask: how far must you go to reach the next one?"
               }
             ]
           },
@@ -541,31 +533,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The rules are "
+                "text": "From one common number, "
               },
               {
                 "type": "inline_math",
-                "latex": "5n+2"
+                "latex": "P"
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": " moves in steps of 7 and "
               },
               {
                 "type": "inline_math",
-                "latex": "103-3n"
+                "latex": "Q"
               },
               {
                 "type": "text",
-                "text": ". Find where they are equal; the answer to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "8n=101"
-              },
-              {
-                "type": "text",
-                "text": " is not a whole number, so take the next whole number."
+                "text": " in steps of 5. When do both land on the same number again?"
               }
             ]
           }
@@ -576,14 +560,6 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "n"
-              },
-              {
-                "type": "text",
-                "text": "th term of "
-              },
-              {
-                "type": "inline_math",
                 "latex": "P"
               },
               {
@@ -592,7 +568,23 @@
               },
               {
                 "type": "inline_math",
-                "latex": "5n+2"
+                "latex": "7n-3"
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5n+1"
               },
               {
                 "type": "text",
@@ -606,24 +598,50 @@
             "position": 2,
             "content": [
               {
+                "type": "text",
+                "text": "The first number in both is 11."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "From a common number, the next common number is the smallest step that is a multiple of both 7 and 5, which is 35."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "text",
+                "text": "So the new sequence is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "11,46,81,\\ldots"
+              },
+              {
+                "type": "text",
+                "text": ", with "
+              },
+              {
                 "type": "inline_math",
                 "latex": "n"
               },
               {
                 "type": "text",
-                "text": "th term of "
+                "text": "th term "
               },
               {
                 "type": "inline_math",
-                "latex": "Q"
-              },
-              {
-                "type": "text",
-                "text": ": "
-              },
-              {
-                "type": "inline_math",
-                "latex": "103-3n"
+                "latex": "35n-24"
               },
               {
                 "type": "text",
@@ -634,33 +652,15 @@
             "mark_value": 1
           },
           {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "5n+2=103-3n\\;\\Rightarrow\\;8n=101"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "n=12.625"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
             "position": 5,
             "content": [
               {
                 "type": "text",
-                "text": "The smallest whole number above 12.625 is 13. (The 13th terms are 67 and 64.)"
+                "text": "20th number "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=35\\times20-24=676"
               }
             ],
             "mark_type": "A",
@@ -681,67 +681,27 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n5-l5-008",
     "bank_key": "g3-sec1-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "N5",
     "primary_outcome": "5.8",
-    "title": "Four consecutive odd numbers",
-    "difficulty": 5,
+    "title": "Sums of consecutive numbers",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "For a whole number "
-      },
-      {
-        "type": "inline_math",
-        "latex": "n"
-      },
-      {
-        "type": "text",
-        "text": ", the numbers "
-      },
-      {
-        "type": "inline_math",
-        "latex": "2n+1"
-      },
-      {
-        "type": "text",
-        "text": ", "
-      },
-      {
-        "type": "inline_math",
-        "latex": "2n+3"
-      },
-      {
-        "type": "text",
-        "text": ", "
-      },
-      {
-        "type": "inline_math",
-        "latex": "2n+5"
-      },
-      {
-        "type": "text",
-        "text": " and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "2n+7"
-      },
-      {
-        "type": "text",
-        "text": " are four consecutive odd numbers."
+        "text": "In this question, consecutive numbers are positive whole numbers that follow one another, such as 6, 7, 8."
       }
     ],
     "parts": [
@@ -751,7 +711,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find their sum and write it in fully factorised form."
+            "text": "Find, in fully factorised form, the sum of the four consecutive numbers that start with "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
         "marks": 2,
@@ -760,8 +728,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "8*(n+2)",
-          "canonical_latex": "8(n+2)",
+          "canonical_expression": "2*(2*n+3)",
+          "canonical_latex": "2(2n+3)",
           "variables": [
             "n"
           ],
@@ -777,15 +745,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Collect the "
+                "text": "The numbers are "
               },
               {
                 "type": "inline_math",
-                "latex": "n"
+                "latex": "n,\\ n+1,\\ n+2,\\ n+3"
               },
               {
                 "type": "text",
-                "text": " terms and the number terms."
+                "text": "."
               }
             ]
           },
@@ -794,15 +762,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Take out the highest common factor of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "8n"
-              },
-              {
-                "type": "text",
-                "text": " and 16."
+                "text": "Add them, then take out the common factor."
               }
             ]
           }
@@ -812,8 +772,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "8n+16"
+                "type": "inline_math",
+                "latex": "n+(n+1)+(n+2)+(n+3)=4n+6"
               }
             ],
             "mark_type": "M",
@@ -823,8 +783,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "8(n+2)"
+                "type": "inline_math",
+                "latex": "=2(2n+3)"
               }
             ],
             "mark_type": "A",
@@ -838,7 +798,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the largest whole number that divides the sum of every four consecutive odd numbers."
+            "text": "Find the smallest number greater than 100 that is the sum of three consecutive numbers and is also the sum of four consecutive numbers."
           }
         ],
         "marks": 1,
@@ -847,8 +807,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "8",
-          "canonical_latex": "8",
+          "canonical_answer": "102",
+          "canonical_latex": "102",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -860,7 +820,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Look at your factorised form. Is there a factor that is always there?"
+                "text": "Write the sum of three consecutive numbers in factorised form too."
               }
             ]
           },
@@ -869,23 +829,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Try "
+                "text": "A sum of four is "
               },
               {
                 "type": "inline_math",
-                "latex": "n=0"
+                "latex": "2\\times"
               },
               {
                 "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n=1"
-              },
-              {
-                "type": "text",
-                "text": ": the sums are 16 and 24."
+                "text": "(an odd number). A sum of three is a multiple of 3."
               }
             ]
           }
@@ -896,26 +848,26 @@
             "content": [
               {
                 "type": "text",
-                "text": "Every sum is "
+                "text": "Three: "
               },
               {
                 "type": "inline_math",
-                "latex": "8(n+2)"
+                "latex": "3(n+1)"
               },
               {
                 "type": "text",
-                "text": ", and "
+                "text": ", a multiple of 3. Four: twice an odd number, so even but not a multiple of 4. The first number above 100 that is a multiple of 6 but not of 4 is 102 "
               },
               {
                 "type": "inline_math",
-                "latex": "\\text{HCF}(16,24)=8"
+                "latex": "(33+34+35=24+25+26+27)"
               },
               {
                 "type": "text",
-                "text": ", so the answer is 8."
+                "text": "."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -926,7 +878,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The sum of four consecutive odd numbers is 168. Find the largest of the four numbers."
+            "text": "How many numbers less than 1000 are the sum of three consecutive numbers, and also the sum of four consecutive numbers, and also the sum of five consecutive numbers?"
           }
         ],
         "marks": 2,
@@ -935,8 +887,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "45",
-          "canonical_latex": "45",
+          "canonical_answer": "17",
+          "canonical_latex": "17",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -948,15 +900,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "A sum of five consecutive numbers is "
               },
               {
                 "type": "inline_math",
-                "latex": "8(n+2)=168"
+                "latex": "5(n+2)"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ". Combine this with what you found in part (b)."
               }
             ]
           },
@@ -965,15 +917,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The largest number is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2n+7"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The number must be a multiple of 30 but not a multiple of 4. Which multiples of 30 are not multiples of 4?"
               }
             ]
           }
@@ -983,8 +927,24 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "n+2=21\\;\\Rightarrow\\;n=19"
+                "type": "text",
+                "text": "It must be a multiple of 3, 2 and 5, so a multiple of 30, and not a multiple of 4. These are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "30,90,150,\\ldots"
+              },
+              {
+                "type": "text",
+                "text": ": every second multiple of 30, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "60k+30"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -994,8 +954,28 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2(19)+7=45"
+                "type": "inline_math",
+                "latex": "60k+30<1000"
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=0"
+              },
+              {
+                "type": "text",
+                "text": " to 16: 17 numbers (30 is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "9+10+11=6+7+8+9=4+5+6+7+8"
+              },
+              {
+                "type": "text",
+                "text": ")."
               }
             ],
             "mark_type": "A",
@@ -1016,7 +996,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   }
 ]

@@ -51,67 +51,67 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s2-l4-761 — Favourite fruits
+## s2-l4-761 — Raffle colours
 
 [Open this question in the HTML preview](index.html#s2-l4-761)
 
 - Outcome: `2.2`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `6`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s2-l4-762 — A lost card
+## s2-l4-762 — The absent tile
 
 [Open this question in the HTML preview](index.html#s2-l4-762)
 
 - Outcome: `2.2`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s2-l5-763 — Choosing a pair
+## s2-l5-763 — Even totals on a draw
 
 [Open this question in the HTML preview](index.html#s2-l5-763)
 
 - Outcome: `2.2`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s2-l5-764 — Two balls taken together
+## s2-l5-764 — The size of a bag
 
 [Open this question in the HTML preview](index.html#s2-l5-764)
 
 - Outcome: `2.2`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `9`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s2-l5-765 — Beads in a jar
+## s2-l5-765 — Sealed sets of ribbons
 
 [Open this question in the HTML preview](index.html#s2-l5-765)
 
 - Outcome: `2.2`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `9`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s2-l5-766 — Swimming and badminton
+## s2-l5-766 — Sports club lists
 
 [Open this question in the HTML preview](index.html#s2-l5-766)
 
 - Outcome: `2.2`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

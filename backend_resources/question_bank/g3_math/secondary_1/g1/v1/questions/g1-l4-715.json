@@ -1,45 +1,29 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "g1-l4-715",
   "bank_key": "g3-sec1-g1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "G1",
   "primary_outcome": "1.2",
-  "title": "Four angles in a ratio",
-  "difficulty": 4,
+  "title": "Six angles, evenly spaced",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Four angles "
+      "text": "Six angles fit together exactly around a point. Each is a whole number of degrees, no two are equal, and the smallest is at least "
     },
     {
       "type": "inline_math",
-      "latex": "a"
+      "latex": "20^\\circ"
     },
     {
       "type": "text",
-      "text": ", "
-    },
-    {
-      "type": "inline_math",
-      "latex": "b"
-    },
-    {
-      "type": "text",
-      "text": ", "
-    },
-    {
-      "type": "inline_math",
-      "latex": "c"
-    },
-    {
-      "type": "text",
-      "text": " and "
+      "text": ". Arranged in order of size, each angle is the same number of degrees, "
     },
     {
       "type": "inline_math",
@@ -47,31 +31,7 @@
     },
     {
       "type": "text",
-      "text": " meet at a point. "
-    },
-    {
-      "type": "inline_math",
-      "latex": "a:b=2:3"
-    },
-    {
-      "type": "text",
-      "text": ", "
-    },
-    {
-      "type": "inline_math",
-      "latex": "c=a+b"
-    },
-    {
-      "type": "text",
-      "text": " and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "d=60^\\circ"
-    },
-    {
-      "type": "text",
-      "text": "."
+      "text": ", larger than the one before."
     }
   ],
   "parts": [
@@ -81,15 +41,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "How many different values can "
         },
         {
           "type": "inline_math",
-          "latex": "b"
+          "latex": "d"
         },
         {
           "type": "text",
-          "text": ", in degrees."
+          "text": " take?"
         }
       ],
       "marks": 4,
@@ -98,34 +58,40 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "90",
-        "canonical_latex": "90",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "°",
-          "accepted": [
-            "°"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
           "stage": 1,
           "content": [
             {
+              "type": "text",
+              "text": "Call the smallest angle "
+            },
+            {
               "type": "inline_math",
-              "latex": "a+b+c=360-60=300"
+              "latex": "a"
             },
             {
               "type": "text",
-              "text": ", and "
+              "text": ". Write the total of the six angles in terms of "
             },
             {
               "type": "inline_math",
-              "latex": "c=a+b"
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
             },
             {
               "type": "text",
@@ -138,23 +104,47 @@
           "content": [
             {
               "type": "text",
-              "text": "So "
+              "text": "You should get "
             },
             {
               "type": "inline_math",
-              "latex": "a+b=150"
+              "latex": "2a+5d=120"
             },
             {
               "type": "text",
-              "text": ". Share 150 in the ratio "
+              "text": ". Since "
             },
             {
               "type": "inline_math",
-              "latex": "2:3"
+              "latex": "a"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " is a whole number, what must be true of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": "? And how large can "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " be if "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a\\ge20"
+            },
+            {
+              "type": "text",
+              "text": "?"
             }
           ]
         }
@@ -166,8 +156,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "a+b+c=300"
+              "type": "inline_math",
+              "latex": "a+(a+d)+\\dots+(a+5d)=6a+15d=360"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2a+5d=120"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -177,8 +179,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2(a+b)=300\\;\\Rightarrow\\;a+b=150"
+              "type": "inline_math",
+              "latex": "5d=120-2a"
+            },
+            {
+              "type": "text",
+              "text": " is even, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " is even."
             }
           ]
         },
@@ -188,8 +202,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "b=\\frac{3}{5}\\times150"
+              "type": "inline_math",
+              "latex": "a\\ge20"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5d\\le80"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d\\le16"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -199,8 +233,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "90"
+              "type": "inline_math",
+              "latex": "d=2,4,6,\\dots,16"
+            },
+            {
+              "type": "text",
+              "text": ": 8 values."
             }
           ]
         }
@@ -212,15 +250,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "c"
-        },
-        {
-          "type": "text",
-          "text": ", in degrees."
+          "text": "Find the largest that any one of the angles can be, in degrees."
         }
       ],
       "marks": 1,
@@ -229,8 +259,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "150",
-        "canonical_latex": "150",
+        "canonical_answer": "100",
+        "canonical_latex": "100",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -247,8 +277,20 @@
           "stage": 1,
           "content": [
             {
+              "type": "text",
+              "text": "The largest angle is "
+            },
+            {
               "type": "inline_math",
-              "latex": "c=a+b"
+              "latex": "a+5d"
+            },
+            {
+              "type": "text",
+              "text": ". Use "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2a+5d=120"
             },
             {
               "type": "text",
@@ -261,11 +303,19 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "60+90"
+              "latex": "a+5d=60+2.5d"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ": make "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " as large as possible."
             }
           ]
         }
@@ -273,12 +323,40 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "150"
+              "type": "inline_math",
+              "latex": "a+5d=60+2.5d"
+            },
+            {
+              "type": "text",
+              "text": ", largest when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d=16"
+            },
+            {
+              "type": "text",
+              "text": " ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "a=20"
+            },
+            {
+              "type": "text",
+              "text": "): "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -297,6 +375,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

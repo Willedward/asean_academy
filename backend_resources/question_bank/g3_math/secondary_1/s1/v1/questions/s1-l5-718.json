@@ -1,77 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s1-l5-718",
   "bank_key": "g3-sec1-s1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "S1",
   "primary_outcome": "1.2",
-  "title": "Changing the key of a pictogram",
-  "difficulty": 5,
+  "title": "Finding the largest pictogram key",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "In a pictogram, each full symbol stands for "
-    },
-    {
-      "type": "inline_math",
-      "latex": "n"
-    },
-    {
-      "type": "text",
-      "text": " books. Class "
-    },
-    {
-      "type": "inline_math",
-      "latex": "A"
-    },
-    {
-      "type": "text",
-      "text": " shows "
-    },
-    {
-      "type": "inline_math",
-      "latex": "5\\frac{1}{2}"
-    },
-    {
-      "type": "text",
-      "text": " symbols and class "
-    },
-    {
-      "type": "inline_math",
-      "latex": "B"
-    },
-    {
-      "type": "text",
-      "text": " shows "
-    },
-    {
-      "type": "inline_math",
-      "latex": "3\\frac{3}{4}"
-    },
-    {
-      "type": "text",
-      "text": " symbols. Class "
-    },
-    {
-      "type": "inline_math",
-      "latex": "A"
-    },
-    {
-      "type": "text",
-      "text": " read 21 more books than class "
-    },
-    {
-      "type": "inline_math",
-      "latex": "B"
-    },
-    {
-      "type": "text",
-      "text": "."
+      "text": "A pictogram uses only whole and half stars. In row A there are three and a half stars, in row B five stars. Row B represents 18 more visitors than A. A redesign must show exactly the same counts with the largest possible whole number of visitors per star."
     }
   ],
   "parts": [
@@ -81,15 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "n"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "How many visitors did one original star stand for?"
         }
       ],
       "marks": 3,
@@ -111,23 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Class "
-            },
-            {
-              "type": "inline_math",
-              "latex": "A"
-            },
-            {
-              "type": "text",
-              "text": " has "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5\\frac{1}{2}-3\\frac{3}{4}"
-            },
-            {
-              "type": "text",
-              "text": " more symbols."
+              "text": "Compare the two rows."
             }
           ]
         },
@@ -135,12 +55,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "1\\frac{3}{4}"
-            },
-            {
               "type": "text",
-              "text": " symbols stand for 21 books."
+              "text": "The difference is three half-stars."
             }
           ]
         }
@@ -149,33 +65,22 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
-              "type": "display_math",
-              "latex": "5.5-3.75=1.75"
+              "type": "text",
+              "text": "Three halves mean 18 visitors, so a half means 6."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "1.75n=21"
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n=12"
+              "type": "text",
+              "text": "A full star means 12."
             }
           ]
         }
@@ -187,23 +92,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The pictogram is redrawn with a new key of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "m"
-        },
-        {
-          "type": "text",
-          "text": " books per symbol, so that both classes are shown by whole numbers of symbols. Find the largest possible whole number "
-        },
-        {
-          "type": "inline_math",
-          "latex": "m"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "How many visitors can one new star represent at most?"
         }
       ],
       "marks": 3,
@@ -212,8 +101,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "3",
-        "canonical_latex": "3",
+        "canonical_answer": "12",
+        "canonical_latex": "12",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -225,23 +114,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Class "
-            },
-            {
-              "type": "inline_math",
-              "latex": "A"
-            },
-            {
-              "type": "text",
-              "text": " read 66 books and class "
-            },
-            {
-              "type": "inline_math",
-              "latex": "B"
-            },
-            {
-              "type": "text",
-              "text": " read 45."
+              "text": "The half-star is the smallest allowed drawing."
             }
           ]
         },
@@ -249,12 +122,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "m"
-            },
-            {
               "type": "text",
-              "text": " must divide both 66 and 45. Find their HCF."
+              "text": "The full-star value must divide twice each visitor count."
             }
           ]
         }
@@ -263,77 +132,22 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
               "type": "text",
-              "text": "Class "
-            },
-            {
-              "type": "inline_math",
-              "latex": "A"
-            },
-            {
-              "type": "text",
-              "text": ": 66; class "
-            },
-            {
-              "type": "inline_math",
-              "latex": "B"
-            },
-            {
-              "type": "text",
-              "text": ": 45."
+              "text": "The counts are 42 and 60. The largest common factor of 84 and 120 is 12."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "66=2\\times3\\times11"
-            },
-            {
-              "type": "text",
-              "text": ", "
-            },
-            {
-              "type": "inline_math",
-              "latex": "45=3^2\\times5"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "text",
-              "text": "HCF "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=3"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "m=3"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "A full star can represent at most 12."
             }
           ]
         }
@@ -345,7 +159,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "With this new key, how many symbols are drawn altogether for the two classes?"
+          "text": "How many half-star units are used in total with this largest key?"
         }
       ],
       "marks": 2,
@@ -354,8 +168,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "37",
-        "canonical_latex": "37",
+        "canonical_answer": "17",
+        "canonical_latex": "17",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -367,7 +181,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide each total by 3."
+              "text": "Count each full star as two units."
             }
           ]
         },
@@ -375,20 +189,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "66\\div3"
-            },
-            {
               "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "45\\div3"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Use the total number of visitors."
             }
           ]
         }
@@ -401,23 +203,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Class "
-            },
-            {
-              "type": "inline_math",
-              "latex": "A"
-            },
-            {
-              "type": "text",
-              "text": ": 22; class "
-            },
-            {
-              "type": "inline_math",
-              "latex": "B"
-            },
-            {
-              "type": "text",
-              "text": ": 15."
+              "text": "There are 102 visitors, six per unit."
             }
           ]
         },
@@ -427,8 +213,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "22+15=37"
+              "type": "text",
+              "text": "That gives 17 units."
             }
           ]
         }
@@ -447,6 +233,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

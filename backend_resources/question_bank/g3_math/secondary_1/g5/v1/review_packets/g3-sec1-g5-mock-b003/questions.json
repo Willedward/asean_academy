@@ -1,22 +1,130 @@
 [
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "g5-l4-714",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "G5",
     "primary_outcome": "5.1",
-    "title": "Same area, different shapes",
-    "difficulty": 4,
+    "title": "Three parts of a trapezium",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
+        "type": "inline_math",
+        "latex": "ABCD"
+      },
+      {
         "type": "text",
-        "text": "A trapezium has a height of 6 cm and an area of 54 cm². One of its parallel sides is twice as long as the other."
+        "text": " is a trapezium with "
+      },
+      {
+        "type": "inline_math",
+        "latex": "AB"
+      },
+      {
+        "type": "text",
+        "text": " parallel to "
+      },
+      {
+        "type": "inline_math",
+        "latex": "DC"
+      },
+      {
+        "type": "text",
+        "text": ", "
+      },
+      {
+        "type": "inline_math",
+        "latex": "AB=4"
+      },
+      {
+        "type": "text",
+        "text": " cm and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "DC=14"
+      },
+      {
+        "type": "text",
+        "text": " cm. Its height is not given. Points "
+      },
+      {
+        "type": "inline_math",
+        "latex": "E"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "F"
+      },
+      {
+        "type": "text",
+        "text": " lie on "
+      },
+      {
+        "type": "inline_math",
+        "latex": "DC"
+      },
+      {
+        "type": "text",
+        "text": ", in the order "
+      },
+      {
+        "type": "inline_math",
+        "latex": "D,E,F,C"
+      },
+      {
+        "type": "text",
+        "text": ", and the lines "
+      },
+      {
+        "type": "inline_math",
+        "latex": "AE"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "BF"
+      },
+      {
+        "type": "text",
+        "text": " cut the trapezium into triangle "
+      },
+      {
+        "type": "inline_math",
+        "latex": "ADE"
+      },
+      {
+        "type": "text",
+        "text": ", quadrilateral "
+      },
+      {
+        "type": "inline_math",
+        "latex": "ABFE"
+      },
+      {
+        "type": "text",
+        "text": " and triangle "
+      },
+      {
+        "type": "inline_math",
+        "latex": "BCF"
+      },
+      {
+        "type": "text",
+        "text": "."
       }
     ],
     "parts": [
@@ -26,7 +134,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the length of the longer parallel side, in cm."
+            "text": "The three parts have equal areas. Find the length of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "EF"
+          },
+          {
+            "type": "text",
+            "text": ", in cm."
           }
         ],
         "marks": 3,
@@ -35,8 +151,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "12",
-          "canonical_latex": "12",
+          "canonical_answer": "2",
+          "canonical_latex": "2",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -54,23 +170,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let the shorter side be "
+                "text": "Call the height "
               },
               {
                 "type": "inline_math",
-                "latex": "a"
+                "latex": "h"
               },
               {
                 "type": "text",
-                "text": " cm, so the longer is "
+                "text": ". Write the area of the trapezium and of triangle "
               },
               {
                 "type": "inline_math",
-                "latex": "2a"
+                "latex": "ADE"
               },
               {
                 "type": "text",
-                "text": " cm."
+                "text": " in terms of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -79,15 +203,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "The height cancels when you set triangle "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{2}(3a)\\times6=54"
+                "latex": "ADE"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " equal to one third of the trapezium."
               }
             ]
           }
@@ -97,8 +221,24 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{1}{2}(a+2a)\\times6=54"
+                "type": "text",
+                "text": "Trapezium area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\frac12(4+14)h=9h"
+              },
+              {
+                "type": "text",
+                "text": ", so each part is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3h"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -108,8 +248,28 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "9a=54\\;\\Rightarrow\\;a=6"
+                "type": "inline_math",
+                "latex": "\\frac12\\times DE\\times h=3h"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "DE=6"
+              },
+              {
+                "type": "text",
+                "text": " cm; likewise "
+              },
+              {
+                "type": "inline_math",
+                "latex": "CF=6"
+              },
+              {
+                "type": "text",
+                "text": " cm."
               }
             ],
             "mark_type": "M",
@@ -119,8 +279,12 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2a=12"
+                "type": "inline_math",
+                "latex": "EF=14-6-6=2"
+              },
+              {
+                "type": "text",
+                "text": " cm"
               }
             ],
             "mark_type": "A",
@@ -134,7 +298,47 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A parallelogram has the same area, and its base is equal to the longer parallel side of the trapezium. Find its height, in cm."
+            "text": "Instead, the areas of triangle "
+          },
+          {
+            "type": "inline_math",
+            "latex": "ADE"
+          },
+          {
+            "type": "text",
+            "text": ", quadrilateral "
+          },
+          {
+            "type": "inline_math",
+            "latex": "ABFE"
+          },
+          {
+            "type": "text",
+            "text": " and triangle "
+          },
+          {
+            "type": "inline_math",
+            "latex": "BCF"
+          },
+          {
+            "type": "text",
+            "text": " are in the ratio "
+          },
+          {
+            "type": "inline_math",
+            "latex": "1:2:1"
+          },
+          {
+            "type": "text",
+            "text": ". Find the length of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "EF"
+          },
+          {
+            "type": "text",
+            "text": ", in cm."
           }
         ],
         "marks": 2,
@@ -143,8 +347,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "4.5",
-          "canonical_latex": "4.5",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -162,15 +366,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Area of a parallelogram = base "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\times"
-              },
-              {
-                "type": "text",
-                "text": " height."
+                "text": "Each triangle is now a quarter of the trapezium."
               }
             ]
           },
@@ -178,12 +374,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
                 "type": "inline_math",
-                "latex": "12h=54"
+                "latex": "\\frac12\\times DE\\times h=\\frac14\\times9h"
               },
               {
                 "type": "text",
@@ -197,8 +389,20 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "12h=54"
+                "type": "inline_math",
+                "latex": "\\frac12\\times DE\\times h=\\frac94h"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "DE=CF=4.5"
+              },
+              {
+                "type": "text",
+                "text": " cm."
               }
             ],
             "mark_type": "M",
@@ -208,8 +412,12 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "h=4.5"
+                "type": "inline_math",
+                "latex": "EF=14-9=5"
+              },
+              {
+                "type": "text",
+                "text": " cm"
               }
             ],
             "mark_type": "A",
@@ -230,59 +438,27 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "g5-l4-715",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "G5",
     "primary_outcome": "5.2",
-    "title": "A square without a quarter circle",
-    "difficulty": 4,
+    "title": "A circle between two squares",
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A square "
-      },
-      {
-        "type": "inline_math",
-        "latex": "ABCD"
-      },
-      {
-        "type": "text",
-        "text": " has sides of 14 cm. A quarter circle with centre "
-      },
-      {
-        "type": "inline_math",
-        "latex": "A"
-      },
-      {
-        "type": "text",
-        "text": " and radius 14 cm is drawn inside the square, from "
-      },
-      {
-        "type": "inline_math",
-        "latex": "B"
-      },
-      {
-        "type": "text",
-        "text": " to "
-      },
-      {
-        "type": "inline_math",
-        "latex": "D"
-      },
-      {
-        "type": "text",
-        "text": ". The region of the square outside the quarter circle is shaded. Take "
+        "text": "A circle has radius 7 cm. A large square is drawn around it, with each side touching the circle. A small square is drawn inside it, with all four corners on the circle. Take "
       },
       {
         "type": "inline_math",
@@ -308,7 +484,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the area of the shaded region, in cm²."
+            "text": "Find the area inside the large square but outside the circle, in cm²."
           }
         ],
         "marks": 2,
@@ -336,15 +512,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Shaded area = square "
-              },
-              {
-                "type": "inline_math",
-                "latex": "-"
-              },
-              {
-                "type": "text",
-                "text": " quarter circle."
+                "text": "How long is a side of the large square?"
               }
             ]
           },
@@ -353,15 +521,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Quarter circle: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{4}\\times\\frac{22}{7}\\times14^2"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "It equals the diameter of the circle."
               }
             ]
           }
@@ -372,11 +532,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Quarter circle "
+                "text": "Large square "
               },
               {
                 "type": "inline_math",
-                "latex": "=154"
+                "latex": "=14\\times14=196"
+              },
+              {
+                "type": "text",
+                "text": " cm²; circle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\frac{22}{7}\\times7^2=154"
               },
               {
                 "type": "text",
@@ -390,8 +558,12 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
+                "type": "inline_math",
                 "latex": "196-154=42"
+              },
+              {
+                "type": "text",
+                "text": " cm²"
               }
             ],
             "mark_type": "A",
@@ -405,7 +577,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the perimeter of the shaded region, in cm."
+            "text": "Find the area inside the circle but outside the small square, in cm²."
           }
         ],
         "marks": 3,
@@ -414,15 +586,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "50",
-          "canonical_latex": "50",
+          "canonical_answer": "56",
+          "canonical_latex": "56",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "cm",
+            "canonical": "cm²",
             "accepted": [
-              "cm"
+              "cm²"
             ],
             "required": false
           }
@@ -433,31 +605,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The shaded region is bounded by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "BC"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "CD"
-              },
-              {
-                "type": "text",
-                "text": " and the arc "
-              },
-              {
-                "type": "inline_math",
-                "latex": "BD"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "You cannot easily find the side of the small square. What are its diagonals?"
               }
             ]
           },
@@ -466,15 +614,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The arc is a quarter of the circumference "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2\\pi\\times14"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The diagonals of the small square are diameters of the circle, 14 cm long, and they cross at right angles."
               }
             ]
           }
@@ -485,15 +625,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Arc "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=\\frac{1}{4}\\times2\\times\\frac{22}{7}\\times14=22"
-              },
-              {
-                "type": "text",
-                "text": " cm."
+                "text": "The diagonals of the small square are diameters: 14 cm, crossing at right angles at the centre."
               }
             ],
             "mark_type": "M",
@@ -503,8 +635,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "14+14+22"
+                "type": "text",
+                "text": "It is made of 4 right-angled triangles with legs 7 cm: area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4\\times\\frac12\\times7\\times7=98"
+              },
+              {
+                "type": "text",
+                "text": " cm²."
               }
             ],
             "mark_type": "M",
@@ -514,8 +654,12 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "50"
+                "type": "inline_math",
+                "latex": "154-98=56"
+              },
+              {
+                "type": "text",
+                "text": " cm²"
               }
             ],
             "mark_type": "A",
@@ -536,257 +680,27 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "g5-l4-716",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "G5",
     "primary_outcome": "5.3",
-    "title": "A triangular prism",
-    "difficulty": 4,
+    "title": "Rolling a sheet two ways",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A prism has a cross-section that is a right-angled triangle with sides 6 cm, 8 cm and 10 cm. Its total surface area is 288 cm²."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the length of the prism, in cm."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "5.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "10",
-          "canonical_latex": "10",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The triangle has area "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{2}\\times6\\times8"
-              },
-              {
-                "type": "text",
-                "text": ", and there are two of them."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "The three rectangles together have area (perimeter of triangle) "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\times"
-              },
-              {
-                "type": "text",
-                "text": " length."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Triangles: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2\\times24=48"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "48+24l=288"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "l=10"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the volume of the prism, in cm³."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "5.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "240",
-          "canonical_latex": "240",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm³",
-            "accepted": [
-              "cm³"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Volume = area of cross-section "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\times"
-              },
-              {
-                "type": "text",
-                "text": " length."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "24\\times10"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "24\\times10"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "240"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 5,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "g5-l5-717",
-    "bank_key": "g3-sec1-g5-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_1",
-    "topic_code": "G5",
-    "primary_outcome": "5.3",
-    "title": "Cutting a cylinder in half",
-    "difficulty": 5,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "A closed cylinder has radius 7 cm and a total surface area of 748 cm². Take "
+        "text": "A rectangular sheet of card is 22 cm by 14 cm. It can be rolled into an open-ended cylinder in two ways, joining a pair of opposite edges exactly with no overlap. Take "
       },
       {
         "type": "inline_math",
@@ -812,7 +726,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the height of the cylinder, in cm."
+            "text": "The sheet is rolled so that the 22 cm edges go round the cylinder and the height is 14 cm. Find the volume inside the cylinder, in cm³."
           }
         ],
         "marks": 3,
@@ -821,120 +735,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "10",
-          "canonical_latex": "10",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Total surface area "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=2\\pi r^2+2\\pi rh"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "2\\pi r^2=308"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2\\pi r=44"
-              },
-              {
-                "type": "text",
-                "text": ", so solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "308+44h=748"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "308+44h=748"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "44h=440"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "h=10"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the volume of the cylinder, in cm³."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "5.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "1540",
-          "canonical_latex": "1540",
+          "canonical_answer": "539",
+          "canonical_latex": "539",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -952,15 +754,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Volume "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=\\pi r^2h"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The 22 cm edge becomes the circumference of the circular end."
               }
             ]
           },
@@ -969,7 +763,15 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "154\\times10"
+                "latex": "2\\pi r=22"
+              },
+              {
+                "type": "text",
+                "text": ". Find "
+              },
+              {
+                "type": "inline_math",
+                "latex": "r"
               },
               {
                 "type": "text",
@@ -983,8 +785,20 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "154\\times10"
+                "type": "inline_math",
+                "latex": "2\\times\\frac{22}{7}\\times r=22"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "r=3.5"
+              },
+              {
+                "type": "text",
+                "text": " cm."
               }
             ],
             "mark_type": "M",
@@ -994,109 +808,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "1540"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "The cylinder is cut in half along its length, through the centres of both circular ends. Find the total surface area of one half, in cm²."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "5.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "514",
-          "canonical_latex": "514",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm²",
-            "accepted": [
-              "cm²"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "One half has half the curved surface, two semicircles, and a new flat rectangle."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "The rectangle is the diameter by the height: "
-              },
-              {
                 "type": "inline_math",
-                "latex": "14\\times10"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Half curved surface "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=220"
-              },
-              {
-                "type": "text",
-                "text": "; two semicircles "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=154"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Rectangle "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=14\\times10=140"
+                "latex": "V=\\frac{22}{7}\\times3.5^2\\times14"
               },
               {
                 "type": "text",
@@ -1110,8 +823,446 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "220+154+140=514"
+                "type": "inline_math",
+                "latex": "V=539"
+              },
+              {
+                "type": "text",
+                "text": " cm³"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the ratio of the volume in part (a) to the volume when the sheet is rolled the other way (the 14 cm edges go round and the height is 22 cm), in its simplest form."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "exact_ratio",
+          "canonical_expression": "11:7",
+          "canonical_latex": "11:7",
+          "variables": [],
+          "domain_constraints": [
+            "positive ratio terms"
+          ],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "terms": 2,
+            "require_simplest_integer_terms": true
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write the volume using the circumference "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " and the height "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "r=\\frac{C}{2\\pi}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "V=\\pi r^2h=\\frac{C^2h}{4\\pi}"
+              },
+              {
+                "type": "text",
+                "text": ". Compare "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C^2h"
+              },
+              {
+                "type": "text",
+                "text": " for the two ways."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "V=\\frac{C^2h}{4\\pi}"
+              },
+              {
+                "type": "text",
+                "text": ", so the ratio is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "22^2\\times14:14^2\\times22"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "=22:14=11:7"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "g5-l5-717",
+    "bank_key": "g3-sec1-g5-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "G5",
+    "primary_outcome": "5.3",
+    "title": "A pool with a sloping floor",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "A swimming pool is 25 m long and 10 m wide. Its floor slopes evenly, so the pool is 1 m deep at the shallow end and 3 m deep at the deep end. The ends and sides are vertical."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the volume of water the pool holds when full, in m³."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "5.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "500",
+          "canonical_latex": "500",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "m³",
+            "accepted": [
+              "m³"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The pool is a prism. Which face is its cross-section?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The side wall is a trapezium with parallel sides 1 m and 3 m, 25 m apart."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The side wall is a trapezium: area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac12(1+3)\\times25=50"
+              },
+              {
+                "type": "text",
+                "text": " m²."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The pool is a prism of length (width) 10 m."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "50\\times10=500"
+              },
+              {
+                "type": "text",
+                "text": " m³"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The empty pool is filled. Find the volume of water in it at the moment the water first covers the whole floor, in m³."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "250",
+          "canonical_latex": "250",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "m³",
+            "accepted": [
+              "m³"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "At that moment, how deep is the water at the deep end?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The water's side view is a right-angled triangle."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The water just reaches the shallow end's floor, so it is 2 m deep at the deep end: its side view is a triangle with legs 25 m and 2 m."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac12\\times25\\times2\\times10=250"
+              },
+              {
+                "type": "text",
+                "text": " m³"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Water is pumped into the empty pool at 50 m³ per hour. How many minutes does it take until the water is 1 m deep at the deep end?"
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "5.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "75",
+          "canonical_latex": "75",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "minutes",
+            "accepted": [
+              "minutes"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The water is again a triangular prism. How far along the pool does it reach?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The floor rises 2 m over 25 m, so 1 m over 12.5 m."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The floor rises 2 m over 25 m, so water 1 m deep at the deep end reaches 12.5 m along the pool."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Its side view is a triangle: volume "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac12\\times12.5\\times1\\times10=62.5"
+              },
+              {
+                "type": "text",
+                "text": " m³."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "62.5\\div50=1.25"
+              },
+              {
+                "type": "text",
+                "text": " h "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=75"
+              },
+              {
+                "type": "text",
+                "text": " minutes"
               }
             ],
             "mark_type": "A",
@@ -1132,27 +1283,27 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "g5-l4-718",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "G5",
     "primary_outcome": "5.4",
-    "title": "Fertilising a field",
-    "difficulty": 4,
+    "title": "Rain on a catchment",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A rectangular field is 0.6 km long and 250 m wide."
+        "text": "In a storm, 30 mm of rain falls evenly on a catchment area of 2 km²."
       }
     ],
     "parts": [
@@ -1162,7 +1313,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the area of the field, in km²."
+            "text": "Find the volume of rain that falls on the catchment, in m³."
           }
         ],
         "marks": 2,
@@ -1171,232 +1322,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "0.15",
-          "canonical_latex": "0.15",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "km²",
-            "accepted": [
-              "km²"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Change 250 m to km."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "0.6\\times0.25"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "250 m "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=0.25"
-              },
-              {
-                "type": "text",
-                "text": " km."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "0.6\\times0.25=0.15"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Fertiliser is spread at 40 g per m². It is sold in 25 kg bags. How many bags are needed?"
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "5.4",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "240",
-          "canonical_latex": "240",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The area is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "600\\times250"
-              },
-              {
-                "type": "text",
-                "text": " m²."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Find the total mass in kg, then divide by 25."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Area "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=150\\,000"
-              },
-              {
-                "type": "text",
-                "text": " m²."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Fertiliser "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=150\\,000\\times40\\text{ g}=6000"
-              },
-              {
-                "type": "text",
-                "text": " kg."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "6000\\div25=240"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 5,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "g5-l5-719",
-    "bank_key": "g3-sec1-g5-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_1",
-    "topic_code": "G5",
-    "primary_outcome": "5.4",
-    "title": "Collecting rain from a roof",
-    "difficulty": 5,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "1 cm of rain falls on a flat roof 12 m by 8 m. All of the rain runs into an empty cuboid tank whose base is 1.2 m by 0.8 m."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the volume of rain that falls on the roof, in m³."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "5.4",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "0.96",
-          "canonical_latex": "0.96",
+          "canonical_answer": "60000",
+          "canonical_latex": "60000",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1414,7 +1341,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Change 1 cm to metres."
+                "text": "Change both measurements into metres first."
               }
             ]
           },
@@ -1422,12 +1349,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "12\\times8\\times0.01"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "1 km² = 1 000 000 m², and 30 mm = 0.03 m."
               }
             ]
           }
@@ -1437,12 +1360,32 @@
             "position": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "2"
+              },
+              {
                 "type": "text",
-                "text": "1 cm "
+                "text": " km² "
               },
               {
                 "type": "inline_math",
-                "latex": "=0.01"
+                "latex": "=2\\,000\\,000"
+              },
+              {
+                "type": "text",
+                "text": " m² and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "30"
+              },
+              {
+                "type": "text",
+                "text": " mm "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=0.03"
               },
               {
                 "type": "text",
@@ -1456,8 +1399,12 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "12\\times8\\times0.01=0.96"
+                "type": "inline_math",
+                "latex": "2\\,000\\,000\\times0.03=60\\,000"
+              },
+              {
+                "type": "text",
+                "text": " m³"
               }
             ],
             "mark_type": "A",
@@ -1471,402 +1418,24 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many litres is this?"
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "5.4",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "960",
-          "canonical_latex": "960",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "litres",
-            "accepted": [
-              "litres"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "1 m³ "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=1000"
-              },
-              {
-                "type": "text",
-                "text": " litres."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "0.96\\times1000"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "960"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the depth of water in the tank, in cm."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "5.4",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "100",
-          "canonical_latex": "100",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Depth = volume "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\div"
-              },
-              {
-                "type": "text",
-                "text": " base area."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "The base area is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "1.2\\times0.8=0.96"
-              },
-              {
-                "type": "text",
-                "text": " m²."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "0.96\\div0.96=1\\text{ m}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "1\\text{ m}=100\\text{ cm}"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 4,
-        "label": "d",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "The tank is 1.5 m deep. Starting from empty, how many cm of rain on the roof would fill it exactly?"
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "5.4",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "1.5",
-          "canonical_latex": "1.5",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Each 1 cm of rain raises the tank's water by 1 m."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "So the tank's depth in m equals the rain needed in cm."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "1 cm of rain "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\to"
-              },
-              {
-                "type": "text",
-                "text": " 1 m in the tank."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "1.5 m needs 1.5 cm of rain."
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 7,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "g5-l4-720",
-    "bank_key": "g3-sec1-g5-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_1",
-    "topic_code": "G5",
-    "primary_outcome": "5.5",
-    "title": "An L-shaped prism",
-    "difficulty": 4,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "A prism has an L-shaped cross-section: a rectangle 10 cm by 6 cm with a rectangle 4 cm by 3 cm cut from one corner. The prism is 15 cm long."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the volume of the prism, in cm³."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "5.5",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "720",
-          "canonical_latex": "720",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm³",
-            "accepted": [
-              "cm³"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Volume = area of cross-section "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\times"
-              },
-              {
-                "type": "text",
-                "text": " length."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Cross-section: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "60-12"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Cross-section "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=60-12=48"
-              },
-              {
-                "type": "text",
-                "text": " cm²."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "48\\times15=720"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the total surface area of the prism, in cm²."
+            "text": "40% of this rain flows into a reservoir with vertical sides and a surface area of 0.5 km². By how many cm does the water level in the reservoir rise?"
           }
         ],
         "marks": 3,
-        "primary_outcome": "5.5",
+        "primary_outcome": "5.4",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "576",
-          "canonical_latex": "576",
+          "canonical_answer": "4.8",
+          "canonical_latex": "4.8",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "cm²",
+            "canonical": "cm",
             "accepted": [
-              "cm²"
+              "cm"
             ],
             "required": false
           }
@@ -1877,7 +1446,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The perimeter of the L-shape is the same as the perimeter of the 10 by 6 rectangle."
+                "text": "Find the volume that reaches the reservoir, and the reservoir's area in m²."
               }
             ]
           },
@@ -1886,15 +1455,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Surface area = 2 cross-sections + perimeter "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\times"
-              },
-              {
-                "type": "text",
-                "text": " length."
+                "text": "Rise = volume ÷ surface area. Then change metres into centimetres."
               }
             ]
           }
@@ -1904,16 +1465,12 @@
             "position": 1,
             "content": [
               {
-                "type": "text",
-                "text": "Perimeter "
-              },
-              {
                 "type": "inline_math",
-                "latex": "=2(10+6)=32"
+                "latex": "40\\%\\times60\\,000=24\\,000"
               },
               {
                 "type": "text",
-                "text": " cm."
+                "text": " m³."
               }
             ],
             "mark_type": "M",
@@ -1923,8 +1480,28 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2\\times48+32\\times15"
+                "type": "inline_math",
+                "latex": "0.5"
+              },
+              {
+                "type": "text",
+                "text": " km² "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=500\\,000"
+              },
+              {
+                "type": "text",
+                "text": " m², so the rise is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "24\\,000\\div500\\,000=0.048"
+              },
+              {
+                "type": "text",
+                "text": " m."
               }
             ],
             "mark_type": "M",
@@ -1934,8 +1511,20 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "96+480=576"
+                "type": "inline_math",
+                "latex": "0.048"
+              },
+              {
+                "type": "text",
+                "text": " m "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=4.8"
+              },
+              {
+                "type": "text",
+                "text": " cm"
               }
             ],
             "mark_type": "A",
@@ -1956,43 +1545,27 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "g5-l5-721",
+    "revision": 2,
+    "stable_key": "g5-l5-719",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "G5",
-    "primary_outcome": "5.5",
-    "title": "A block with a hole",
-    "difficulty": 5,
+    "primary_outcome": "5.4",
+    "title": "Thin sheets and thin wire",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A cuboid block is 20 cm by 20 cm by 14 cm tall. A cylindrical hole of radius 7 cm is drilled straight down through the middle, from the top face to the bottom face. Take "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\pi"
-      },
-      {
-        "type": "text",
-        "text": " as "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\frac{22}{7}"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": "Metal and paint can be spread very thin. Give each answer in the units asked for."
       }
     ],
     "parts": [
@@ -2002,417 +1575,17 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the volume of the block that is left, in cm³."
+            "text": "A cube of gold of side 10 cm is hammered into a flat sheet 0.02 mm thick, with no change in volume. Find the area of the sheet, in m²."
           }
         ],
         "marks": 2,
-        "primary_outcome": "5.5",
+        "primary_outcome": "5.4",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "3444",
-          "canonical_latex": "3444",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm³",
-            "accepted": [
-              "cm³"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Subtract the cylinder's volume from the cuboid's."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Cylinder: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{22}{7}\\times49\\times14"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "5600-2156"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "3444"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the total surface area of the block that is left, including the inside of the hole, in cm²."
-          }
-        ],
-        "marks": 4,
-        "primary_outcome": "5.5",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "2228",
-          "canonical_latex": "2228",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm²",
-            "accepted": [
-              "cm²"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Start with the cuboid's surface area, then remove the two circles cut from the top and bottom."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Then add the curved surface of the hole, "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2\\pi rh"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Cuboid: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2(400)+4(280)=1920"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Remove two circles: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "1920-2\\times154=1612"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "text",
-                "text": "Inside of the hole: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2\\times\\frac{22}{7}\\times7\\times14=616"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "1612+616=2228"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "The metal has a mass of 2 g per cm³. Find the mass of the block, in g."
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "5.5",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "6888",
-          "canonical_latex": "6888",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "g",
-            "accepted": [
-              "g"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Mass = volume "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\times"
-              },
-              {
-                "type": "text",
-                "text": " mass per cm³."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "3444\\times2"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "3444\\times2=6888"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 7,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "g5-l5-722",
-    "bank_key": "g3-sec1-g5-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_1",
-    "topic_code": "G5",
-    "primary_outcome": "5.5",
-    "title": "A model house",
-    "difficulty": 5,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "A shed is a cuboid 10 m long, 8 m wide and 6 m high, with a roof shaped as a triangular prism on top. The roof's triangular ends have a base of 8 m, a height of 3 m and sloping sides of 5 m, and the roof is 10 m long."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the volume of the shed, in m³."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "5.5",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "600",
-          "canonical_latex": "600",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "m³",
-            "accepted": [
-              "m³"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Add the cuboid and the triangular prism."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Prism: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{2}\\times8\\times3\\times10"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "480+120"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "600"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the total outside surface area of the shed, including the floor, in m²."
-          }
-        ],
-        "marks": 4,
-        "primary_outcome": "5.5",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "420",
-          "canonical_latex": "420",
+          "canonical_answer": "50",
+          "canonical_latex": "50",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2430,7 +1603,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Faces: the floor, four walls, two sloping roof rectangles and two triangular ends. The top of the cuboid is hidden."
+                "text": "Volume = area × thickness. Use centimetres throughout."
               }
             ]
           },
@@ -2439,31 +1612,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Walls: two of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "10\\times6"
-              },
-              {
-                "type": "text",
-                "text": " and two of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "8\\times6"
-              },
-              {
-                "type": "text",
-                "text": ". Roof: two of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "5\\times10"
-              },
-              {
-                "type": "text",
-                "text": " and two triangles of area 12."
+                "text": "0.02 mm = 0.002 cm, and 1 m² = 10 000 cm²."
               }
             ]
           }
@@ -2474,15 +1623,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Floor 80; walls "
+                "text": "Area "
               },
               {
                 "type": "inline_math",
-                "latex": "120+96=216"
+                "latex": "=1000\\div0.002=500\\,000"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " cm²."
               }
             ],
             "mark_type": "M",
@@ -2492,46 +1641,78 @@
             "position": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Roof rectangles "
-              },
-              {
                 "type": "inline_math",
-                "latex": "2\\times50=100"
+                "latex": "500\\,000\\div10\\,000=50"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " m²"
               }
             ],
-            "mark_type": "M",
+            "mark_type": "A",
             "mark_value": 1
-          },
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
           {
-            "position": 3,
+            "type": "text",
+            "text": "Write the area of the sheet in cm²."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "5.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "500000",
+          "canonical_latex": "500000",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm²",
+            "accepted": [
+              "cm²"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
             "content": [
               {
                 "type": "text",
-                "text": "Triangular ends "
-              },
+                "text": "Look at your working for part (a)."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "1 m² = 10 000 cm²."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
               {
                 "type": "inline_math",
-                "latex": "2\\times12=24"
+                "latex": "500\\,000"
               },
               {
                 "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "80+216+100+24=420"
+                "text": " cm²"
               }
             ],
             "mark_type": "A",
@@ -2545,24 +1726,24 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Everything except the floor is painted. One litre of paint covers 10 m². How many litres are needed?"
+            "text": "One litre of paint is spread evenly in a layer 0.1 mm thick. What area does it cover, in m²?"
           }
         ],
         "marks": 2,
-        "primary_outcome": "5.5",
+        "primary_outcome": "5.4",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "34",
-          "canonical_latex": "34",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "litres",
+            "canonical": "m²",
             "accepted": [
-              "litres"
+              "m²"
             ],
             "required": false
           }
@@ -2573,7 +1754,504 @@
             "content": [
               {
                 "type": "text",
-                "text": "Subtract the floor from the total."
+                "text": "1 litre = 1000 cm³."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "0.1 mm = 0.01 cm."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=1000\\div0.01=100\\,000"
+              },
+              {
+                "type": "text",
+                "text": " cm²."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "=10"
+              },
+              {
+                "type": "text",
+                "text": " m²"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "label": "d",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A solid copper cylinder 1 m long with radius 7 cm is drawn out into a wire of radius 0.7 mm, with no change in volume. How long is the wire, in km?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "km",
+            "accepted": [
+              "km"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The volume is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\pi r^2\\times"
+              },
+              {
+                "type": "text",
+                "text": " length. Compare the two radii in the same unit."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "7 cm = 70 mm, which is 100 times 0.7 mm. What happens to the length when the radius is divided by 100?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The radius is divided by 100, so the cross-section is divided by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "100^2=10\\,000"
+              },
+              {
+                "type": "text",
+                "text": " and the length is multiplied by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "10\\,000"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "1\\times10\\,000=10\\,000"
+              },
+              {
+                "type": "text",
+                "text": " m "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=10"
+              },
+              {
+                "type": "text",
+                "text": " km"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 7,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "g5-l4-720",
+    "bank_key": "g3-sec1-g5-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "G5",
+    "primary_outcome": "5.5",
+    "title": "A staircase of cubes",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "A solid staircase is made of 1 cm cubes. It has 6 steps, each 1 cm high and 1 cm deep, and the staircase is 5 cm wide. From the side, it looks like columns of 1, 2, 3, 4, 5 and 6 cubes standing next to each other."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the volume of the staircase, in cm³."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "105",
+          "canonical_latex": "105",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm³",
+            "accepted": [
+              "cm³"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the area of the side view first."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The side view is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1+2+3+4+5+6"
+              },
+              {
+                "type": "text",
+                "text": " squares of 1 cm²."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Side face "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=1+2+\\dots+6=21"
+              },
+              {
+                "type": "text",
+                "text": " cm², and the staircase is a prism of length 5 cm."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Volume "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=21\\times5=105"
+              },
+              {
+                "type": "text",
+                "text": " cm³"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the total surface area of the staircase, in cm²."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "5.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "162",
+          "canonical_latex": "162",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm²",
+            "accepted": [
+              "cm²"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Look at the staircase from each of the six directions. The two side faces are easy."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "From above you see all the treads, and from the front all the risers. What total area do you see from above? From the front?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The two side faces: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2\\times21=42"
+              },
+              {
+                "type": "text",
+                "text": " cm²."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Seen from above, the treads cover "
+              },
+              {
+                "type": "inline_math",
+                "latex": "6\\times5=30"
+              },
+              {
+                "type": "text",
+                "text": " cm²; the bottom, the risers seen from the front, and the back are each "
+              },
+              {
+                "type": "inline_math",
+                "latex": "30"
+              },
+              {
+                "type": "text",
+                "text": " cm² too."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Total "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=42+4\\times30=162"
+              },
+              {
+                "type": "text",
+                "text": " cm²"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "g5-l5-721",
+    "bank_key": "g3-sec1-g5-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "G5",
+    "primary_outcome": "5.5",
+    "title": "A stacked cake",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "A cake is made of three solid cylinders stacked on top of each other, with their centres in a vertical line. From the bottom, their radii are 21 cm, 14 cm and 7 cm, and each is 5 cm tall. Take "
+      },
+      {
+        "type": "inline_math",
+        "latex": "\\pi"
+      },
+      {
+        "type": "text",
+        "text": " as "
+      },
+      {
+        "type": "inline_math",
+        "latex": "\\frac{22}{7}"
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the volume of the cake, in cm³."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "10780",
+          "canonical_latex": "10780",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm³",
+            "accepted": [
+              "cm³"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Add the three cylinders."
               }
             ]
           },
@@ -2582,7 +2260,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "340\\div10"
+                "latex": "\\pi\\times(7^2+14^2+21^2)\\times5"
               },
               {
                 "type": "text",
@@ -2596,8 +2274,12 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "420-80=340"
+                "type": "inline_math",
+                "latex": "\\frac{22}{7}\\times(49+196+441)\\times5=\\frac{22}{7}\\times686\\times5"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2607,8 +2289,575 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "34"
+                "type": "inline_math",
+                "latex": "=10\\,780"
+              },
+              {
+                "type": "text",
+                "text": " cm³"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the total surface area of the cake, including the bottom, in cm²."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "5.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "4092",
+          "canonical_latex": "4092",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm²",
+            "accepted": [
+              "cm²"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Look down on the cake from above. What area of top surface do you see altogether?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The exposed top rings and the small top circle together make one circle of radius 21 cm. Then add the bottom and the three curved surfaces."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Seen from above, the top surfaces fill a circle of radius 21 cm: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{22}{7}\\times441=1386"
+              },
+              {
+                "type": "text",
+                "text": " cm²."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The bottom is another 1386 cm²."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Curved surfaces "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=2\\times\\frac{22}{7}\\times(7+14+21)\\times5=1320"
+              },
+              {
+                "type": "text",
+                "text": " cm²."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "text",
+                "text": "Total "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=1386+1386+1320=4092"
+              },
+              {
+                "type": "text",
+                "text": " cm²"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Every surface except the bottom is covered in icing. Find the area that is iced, in cm²."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "5.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "2706",
+          "canonical_latex": "2706",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm²",
+            "accepted": [
+              "cm²"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Take the bottom away from part (b)."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The bottom is a circle of radius 21 cm."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "4092-1386=2706"
+              },
+              {
+                "type": "text",
+                "text": " cm²"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 7,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "g5-l5-722",
+    "bank_key": "g3-sec1-g5-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "G5",
+    "primary_outcome": "5.5",
+    "title": "An open wooden box",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "An open box (with no lid) is made of wood 1 cm thick. On the outside it measures 20 cm long, 15 cm wide and 12 cm high. The base and all four walls are 1 cm thick."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the capacity of the box (the volume of the space inside it), in cm³."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "2574",
+          "canonical_latex": "2574",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm³",
+            "accepted": [
+              "cm³"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the inside length, width and height. Which dimensions lose 2 cm and which lose only 1 cm?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "There is no lid, so the height only loses the base."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Inside: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "18"
+              },
+              {
+                "type": "text",
+                "text": " cm by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "13"
+              },
+              {
+                "type": "text",
+                "text": " cm by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "11"
+              },
+              {
+                "type": "text",
+                "text": " cm."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "18\\times13\\times11=2574"
+              },
+              {
+                "type": "text",
+                "text": " cm³"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the total surface area of the wood, counting the outside, the inside and the top edges of the walls, in cm²."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "5.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "2122",
+          "canonical_latex": "2122",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm²",
+            "accepted": [
+              "cm²"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Treat the outside, the inside and the top rim separately."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The rim is the outside rectangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "20\\times15"
+              },
+              {
+                "type": "text",
+                "text": " with the inside rectangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "18\\times13"
+              },
+              {
+                "type": "text",
+                "text": " taken away."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Outside (four walls and the bottom): "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2(20+15)\\times12+20\\times15=840+300=1140"
+              },
+              {
+                "type": "text",
+                "text": " cm²."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Inside (inner walls and floor): "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2(18+13)\\times11+18\\times13=682+234=916"
+              },
+              {
+                "type": "text",
+                "text": " cm²."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Rim: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "20\\times15-18\\times13=300-234=66"
+              },
+              {
+                "type": "text",
+                "text": " cm²."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "text",
+                "text": "Total "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=1140+916+66=2122"
+              },
+              {
+                "type": "text",
+                "text": " cm²"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the volume of wood in the box, in cm³."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "1026",
+          "canonical_latex": "1026",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm³",
+            "accepted": [
+              "cm³"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Take the inside space away from the outside block."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Outside block "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=20\\times15\\times12"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Outside block "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=3600"
+              },
+              {
+                "type": "text",
+                "text": " cm³."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Wood "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=3600-2574=1026"
+              },
+              {
+                "type": "text",
+                "text": " cm³"
               }
             ],
             "mark_type": "A",
@@ -2629,7 +2878,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   }
 ]

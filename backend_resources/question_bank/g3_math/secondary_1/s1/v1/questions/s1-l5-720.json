@@ -1,37 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s1-l5-720",
   "bank_key": "g3-sec1-s1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "S1",
   "primary_outcome": "1.3",
-  "title": "Spending shown in two pie charts",
-  "difficulty": 5,
+  "title": "Two budgets shown as pies",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A family's spending is shown in one pie chart for 2025 and one for 2026. They spent $2400 in 2025 and $3000 in 2026. The angle for food is "
-    },
-    {
-      "type": "inline_math",
-      "latex": "120^\\circ"
-    },
-    {
-      "type": "text",
-      "text": " in 2025 and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "108^\\circ"
-    },
-    {
-      "type": "text",
-      "text": " in 2026."
+      "text": "Two equal-sized pie charts show a club’s spending in successive years. In year one equipment occupies 120° and travel 90°. In year two equipment occupies 90° and travel 108°. The amount spent on equipment is unchanged."
     }
   ],
   "parts": [
@@ -41,26 +25,22 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How much did the family spend on food in 2026, in dollars?"
+          "text": "What fraction of the first year’s total is the second year’s total? Give a fraction in lowest terms."
         }
       ],
       "marks": 2,
       "primary_outcome": "1.3",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "900",
-        "canonical_latex": "900",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "4/3",
+        "canonical_latex": "\\frac{4}{3}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
         }
       },
       "hints": [
@@ -68,20 +48,8 @@
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "108^\\circ"
-            },
-            {
               "type": "text",
-              "text": " is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{108}{360}"
-            },
-            {
-              "type": "text",
-              "text": " of the 2026 total."
+              "text": "Equal circles can represent different amounts."
             }
           ]
         },
@@ -89,12 +57,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "\\frac{108}{360}\\times3000"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Use the matching equipment amounts."
             }
           ]
         }
@@ -106,8 +70,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{108}{360}=0.3"
+              "type": "text",
+              "text": "A third of year one equals a quarter of year two."
             }
           ]
         },
@@ -117,8 +81,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.3\\times3000=900"
+              "type": "text",
+              "text": "Year two is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{4}{3}"
+            },
+            {
+              "type": "text",
+              "text": " of year one."
             }
           ]
         }
@@ -130,26 +102,22 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The food angle fell, but did food spending fall? Find the percentage change in food spending from 2025 to 2026 (use a negative number for a fall)."
+          "text": "What fraction of the first travel bill is the second travel bill? Give a fraction in lowest terms."
         }
       ],
       "marks": 2,
       "primary_outcome": "1.3",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "12.5",
-        "canonical_latex": "12.5",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "%",
-          "accepted": [
-            "%"
-          ],
-          "required": false
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "8/5",
+        "canonical_latex": "\\frac{8}{5}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
         }
       },
       "hints": [
@@ -158,15 +126,7 @@
           "content": [
             {
               "type": "text",
-              "text": "2025 food: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{120}{360}\\times2400"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Compare both the angles and the annual totals."
             }
           ]
         },
@@ -175,7 +135,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Compare 900 with 800."
+              "text": "Use the total multiplier from the first part."
             }
           ]
         }
@@ -188,15 +148,23 @@
           "content": [
             {
               "type": "text",
-              "text": "2025 food "
+              "text": "The ratio is ("
             },
             {
               "type": "inline_math",
-              "latex": "=800"
+              "latex": "\\frac{108}{90}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ") × ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{4}{3}"
+            },
+            {
+              "type": "text",
+              "text": ")."
             }
           ]
         },
@@ -206,8 +174,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{100}{800}\\times100\\%=12.5\\%"
+              "type": "text",
+              "text": "This gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{8}{5}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -219,15 +195,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "In 2026 the angle for rent is "
-        },
-        {
-          "type": "inline_math",
-          "latex": "144^\\circ"
-        },
-        {
-          "type": "text",
-          "text": ". Rent was 20% higher in 2026 than in 2025. Find the angle for rent in the 2025 pie chart."
+          "text": "If travel cost 54 dollars more in year two, what was the entire first-year budget in dollars?"
         }
       ],
       "marks": 3,
@@ -236,18 +204,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "150",
-        "canonical_latex": "150",
+        "canonical_answer": "360",
+        "canonical_latex": "360",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "°",
-          "accepted": [
-            "°"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -255,15 +217,7 @@
           "content": [
             {
               "type": "text",
-              "text": "2026 rent "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=\\frac{144}{360}\\times3000=1200"
-            },
-            {
-              "type": "text",
-              "text": ". Undo the 20% increase."
+              "text": "The increase is a fraction of the first travel bill."
             }
           ]
         },
@@ -272,15 +226,7 @@
           "content": [
             {
               "type": "text",
-              "text": "2025 rent is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1200\\div1.2"
-            },
-            {
-              "type": "text",
-              "text": "; find its angle out of $2400."
+              "text": "Recover travel spending before total spending."
             }
           ]
         }
@@ -289,49 +235,30 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
               "type": "text",
-              "text": "2026 rent "
+              "text": "The increase is "
             },
             {
               "type": "inline_math",
-              "latex": "=1200"
+              "latex": "\\frac{3}{5}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " of the first travel bill, so that bill was 90 dollars."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "2025 rent "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=1200\\div1.2=1000"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{1000}{2400}\\times360=150"
+              "type": "text",
+              "text": "It was a quarter of the budget, giving 360 dollars."
             }
           ]
         }
@@ -350,6 +277,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

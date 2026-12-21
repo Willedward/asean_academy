@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n6-l5-719",
   "bank_key": "g3-sec1-n6-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N6",
   "primary_outcome": "6.4",
-  "title": "Three walkers on one road",
-  "difficulty": 5,
+  "title": "Buses on the road",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -31,7 +31,7 @@
     },
     {
       "type": "text",
-      "text": " are 18 km apart on a straight road. Ali leaves "
+      "text": " are 12 km apart on a straight road. Buses leave "
     },
     {
       "type": "inline_math",
@@ -39,7 +39,7 @@
     },
     {
       "type": "text",
-      "text": " at noon and walks towards "
+      "text": " for "
     },
     {
       "type": "inline_math",
@@ -47,7 +47,7 @@
     },
     {
       "type": "text",
-      "text": " at 4 km/h. At the same time Ben leaves "
+      "text": " every 10 minutes, at 8:00, 8:10, 8:20, and so on. Each bus travels at 36 km/h (0.6 km per minute), so the trip takes 20 minutes. Ali leaves "
     },
     {
       "type": "inline_math",
@@ -55,7 +55,7 @@
     },
     {
       "type": "text",
-      "text": " and walks towards "
+      "text": " at 8:05 and cycles along the road towards "
     },
     {
       "type": "inline_math",
@@ -63,23 +63,7 @@
     },
     {
       "type": "text",
-      "text": " at 6 km/h. One hour later, Chen leaves "
-    },
-    {
-      "type": "inline_math",
-      "latex": "P"
-    },
-    {
-      "type": "text",
-      "text": " and cycles towards "
-    },
-    {
-      "type": "inline_math",
-      "latex": "Q"
-    },
-    {
-      "type": "text",
-      "text": " at 6 km/h. Let "
+      "text": " at 18 km/h (0.3 km per minute). Let "
     },
     {
       "type": "inline_math",
@@ -87,7 +71,7 @@
     },
     {
       "type": "text",
-      "text": " be the number of hours after noon and "
+      "text": " be the number of minutes after 8:00 and "
     },
     {
       "type": "inline_math",
@@ -95,7 +79,7 @@
     },
     {
       "type": "text",
-      "text": " be the distance from "
+      "text": " the distance from "
     },
     {
       "type": "inline_math",
@@ -103,19 +87,19 @@
     },
     {
       "type": "text",
-      "text": " in km, so Ali's graph is "
+      "text": " in km. The graph of the 8:00 bus is "
     },
     {
       "type": "inline_math",
-      "latex": "d=4t"
+      "latex": "d=0.6t"
     },
     {
       "type": "text",
-      "text": " and Ben's is "
+      "text": " and Ali's graph is "
     },
     {
       "type": "inline_math",
-      "latex": "d=18-6t"
+      "latex": "d=12-0.3(t-5)"
     },
     {
       "type": "text",
@@ -129,7 +113,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": " in terms of "
         },
         {
           "type": "inline_math",
@@ -137,26 +129,32 @@
         },
         {
           "type": "text",
-          "text": " when Ali and Ben meet."
+          "text": " for the bus that leaves "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": " at 8:30."
         }
       ],
       "marks": 2,
       "primary_outcome": "6.4",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "1.8",
-        "canonical_latex": "1.8",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "hours",
-          "accepted": [
-            "hours"
-          ],
-          "required": false
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "3*t/5-18",
+        "canonical_latex": "0.6t-18",
+        "variables": [
+          "t"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "any"
         }
       },
       "hints": [
@@ -165,15 +163,7 @@
           "content": [
             {
               "type": "text",
-              "text": "They meet when they are the same distance from "
-            },
-            {
-              "type": "inline_math",
-              "latex": "P"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "This bus starts 30 minutes later than the 8:00 bus."
             }
           ]
         },
@@ -182,11 +172,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Its graph is the 8:00 bus graph moved 30 to the right: replace "
             },
             {
               "type": "inline_math",
-              "latex": "4t=18-6t"
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": " by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t-30"
             },
             {
               "type": "text",
@@ -202,8 +200,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "10t=18"
+              "type": "inline_math",
+              "latex": "d=0.6(t-30)"
             }
           ]
         },
@@ -213,8 +211,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "t=1.8"
+              "type": "inline_math",
+              "latex": "d=0.6t-18"
             }
           ]
         }
@@ -226,7 +224,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How far from "
+          "text": "Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t"
+        },
+        {
+          "type": "text",
+          "text": " when Ali reaches "
         },
         {
           "type": "inline_math",
@@ -234,7 +240,7 @@
         },
         {
           "type": "text",
-          "text": " do Ali and Ben meet, in km?"
+          "text": "."
         }
       ],
       "marks": 1,
@@ -243,18 +249,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "7.2",
-        "canonical_latex": "7.2",
+        "canonical_answer": "45",
+        "canonical_latex": "45",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "km",
-          "accepted": [
-            "km"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -262,7 +262,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Use Ali's graph."
+              "text": "At "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d=0"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -270,8 +286,12 @@
           "stage": 2,
           "content": [
             {
+              "type": "text",
+              "text": "Solve "
+            },
+            {
               "type": "inline_math",
-              "latex": "d=4\\times1.8"
+              "latex": "12-0.3(t-5)=0"
             },
             {
               "type": "text",
@@ -283,12 +303,32 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "d=7.2"
+              "type": "inline_math",
+              "latex": "0.3(t-5)=12"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t-5=40"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=45"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -300,15 +340,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Chen's graph is "
-        },
-        {
-          "type": "inline_math",
-          "latex": "d=6(t-1)"
-        },
-        {
-          "type": "text",
-          "text": ". Find "
+          "text": "Find "
         },
         {
           "type": "inline_math",
@@ -316,7 +348,15 @@
         },
         {
           "type": "text",
-          "text": " when Chen meets Ben."
+          "text": " when Ali meets the bus that left "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": " at 8:30."
         }
       ],
       "marks": 2,
@@ -325,18 +365,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2",
-        "canonical_latex": "2",
+        "canonical_answer": "35",
+        "canonical_latex": "35",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "hours",
-          "accepted": [
-            "hours"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -344,15 +378,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Chen has been cycling for "
+              "text": "Set the two expressions for "
             },
             {
               "type": "inline_math",
-              "latex": "t-1"
+              "latex": "d"
             },
             {
               "type": "text",
-              "text": " hours."
+              "text": " equal."
             }
           ]
         },
@@ -360,16 +394,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Solve "
-            },
-            {
               "type": "inline_math",
-              "latex": "6(t-1)=18-6t"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "latex": "0.6t-18=13.5-0.3t"
             }
           ]
         }
@@ -381,8 +407,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "12t=24"
+              "type": "inline_math",
+              "latex": "0.9t=31.5"
             }
           ]
         },
@@ -392,8 +418,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "t=2"
+              "type": "inline_math",
+              "latex": "t=35"
+            },
+            {
+              "type": "text",
+              "text": " (8:35, 3 km from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": ")."
             }
           ]
         }
@@ -405,7 +443,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Chen catches up with Ali. How far from "
+          "text": "How many buses going from "
         },
         {
           "type": "inline_math",
@@ -413,7 +451,31 @@
         },
         {
           "type": "text",
-          "text": " does this happen, in km?"
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": " does Ali meet on the road, not counting any bus at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": " or at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": "?"
         }
       ],
       "marks": 3,
@@ -422,18 +484,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "12",
-        "canonical_latex": "12",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "km",
-          "accepted": [
-            "km"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -441,15 +497,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "6(t-1)=4t"
-            },
-            {
-              "type": "text",
-              "text": " to find when."
+              "text": "Ali's line crosses the line of every bus that is on the road while he is. Which is the first bus and which is the last?"
             }
           ]
         },
@@ -458,15 +506,47 @@
           "content": [
             {
               "type": "text",
-              "text": "Then use either graph to find "
+              "text": "The bus leaving at "
             },
             {
               "type": "inline_math",
-              "latex": "d"
+              "latex": "s"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " minutes is on the road from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=s"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=s+20"
+            },
+            {
+              "type": "text",
+              "text": ". Ali is on the road until "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=45"
+            },
+            {
+              "type": "text",
+              "text": ". Does he meet the 8:00 bus? A bus that leaves "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " at or after 8:45?"
             }
           ]
         }
@@ -478,8 +558,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "6t-6=4t"
+              "type": "text",
+              "text": "The 8:00 bus reaches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": " at 8:20, after Ali has left "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": ", so they pass on the road (at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=15"
+            },
+            {
+              "type": "text",
+              "text": "). Each later bus is on the road while Ali is, as long as it leaves "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " before Ali arrives there."
             }
           ]
         },
@@ -489,8 +601,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "t=3"
+              "type": "text",
+              "text": "Ali reaches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " at 8:45, so a bus leaving at 8:50 is too late, while the 8:40 bus meets him at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=41\\frac{2}{3}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -500,8 +628,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "d=4\\times3=12"
+              "type": "text",
+              "text": "Buses leaving at 8:00, 8:10, 8:20, 8:30, 8:40: 5 buses."
             }
           ]
         }
@@ -520,6 +648,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }

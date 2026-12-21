@@ -18,12 +18,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s2-l5-752 — A jar of sweets
+## s2-l5-752 — Sealed prize envelopes
 
 [Open this question in the HTML preview](index.html#s2-l5-752)
 
 - Outcome: `2.1`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -51,7 +51,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s2-l5-755 — Red and blue discs
+## s2-l5-755 — A pair with different colours
 
 [Open this question in the HTML preview](index.html#s2-l5-755)
 

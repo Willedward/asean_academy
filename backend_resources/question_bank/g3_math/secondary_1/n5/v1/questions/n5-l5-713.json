@@ -1,21 +1,29 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n5-l5-713",
   "bank_key": "g3-sec1-n5-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N5",
   "primary_outcome": "5.5",
-  "title": "Hexagonal tables",
-  "difficulty": 5,
+  "title": "A sequence of fractions",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Hexagonal tables are pushed together in a straight row. One table seats 6 people, a row of 2 tables seats 10 people and a row of 3 tables seats 14 people."
+      "text": "A sequence of fractions begins"
+    },
+    {
+      "type": "display_math",
+      "latex": "\\frac{2}{5},\\ \\frac{5}{9},\\ \\frac{8}{13},\\ \\frac{11}{17},\\ \\ldots"
+    },
+    {
+      "type": "text",
+      "text": "The numerators and the denominators each follow a linear pattern. The fractions are written exactly as the patterns give them, even if they could be simplified."
     }
   ],
   "parts": [
@@ -33,7 +41,7 @@
         },
         {
           "type": "text",
-          "text": ", for the number of people a row of "
+          "text": ", for the "
         },
         {
           "type": "inline_math",
@@ -41,7 +49,7 @@
         },
         {
           "type": "text",
-          "text": " tables seats."
+          "text": "th fraction."
         }
       ],
       "marks": 2,
@@ -50,8 +58,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "4*n+2",
-        "canonical_latex": "4n+2",
+        "canonical_expression": "(3*n-1)/(4*n+1)",
+        "canonical_latex": "\\frac{3n-1}{4n+1}",
         "variables": [
           "n"
         ],
@@ -67,7 +75,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Each extra table adds the same number of seats."
+              "text": "Find the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": "th term of 2, 5, 8, 11, … and of 5, 9, 13, 17, … separately."
             }
           ]
         },
@@ -76,15 +92,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The number of seats goes up by 4 each time. Compare "
-            },
-            {
-              "type": "inline_math",
-              "latex": "4n"
-            },
-            {
-              "type": "text",
-              "text": " with 6, 10, 14."
+              "text": "Numerators go up by 3, denominators by 4."
             }
           ]
         }
@@ -97,7 +105,23 @@
           "content": [
             {
               "type": "text",
-              "text": "The common difference is 4."
+              "text": "Numerators "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3n-1"
+            },
+            {
+              "type": "text",
+              "text": ", denominators "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4n+1"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -107,8 +131,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4n+2"
+              "type": "inline_math",
+              "latex": "\\frac{3n-1}{4n+1}"
             }
           ]
         }
@@ -120,7 +144,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A café has 50 tables. They are set out as 10 rows of 5 tables. How many people can be seated?"
+          "text": "Which term of the sequence is equal to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": "?"
         }
       ],
       "marks": 2,
@@ -129,8 +161,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "220",
-        "canonical_latex": "220",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -142,15 +174,23 @@
           "content": [
             {
               "type": "text",
-              "text": "One row of 5 tables seats "
+              "text": "Set the "
             },
             {
               "type": "inline_math",
-              "latex": "4(5)+2"
+              "latex": "n"
             },
             {
               "type": "text",
-              "text": " people."
+              "text": "th term equal to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{3}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -159,114 +199,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiply by the number of rows."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "One row seats 22."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "10\\times22=220"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "The 50 tables are set out instead as "
-        },
-        {
-          "type": "inline_math",
-          "latex": "r"
-        },
-        {
-          "type": "text",
-          "text": " equal rows. Find an expression, in terms of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "r"
-        },
-        {
-          "type": "text",
-          "text": ", for the number of people that can be seated. Simplify your answer."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "5.5",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "200+2*r",
-        "canonical_latex": "200+2r",
-        "variables": [
-          "r"
-        ],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "any"
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Each row has "
+              "text": "Cross-multiply: "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{50}{r}"
-            },
-            {
-              "type": "text",
-              "text": " tables."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Each row seats "
-            },
-            {
-              "type": "inline_math",
-              "latex": "4\\times\\frac{50}{r}+2"
-            },
-            {
-              "type": "text",
-              "text": " people; multiply by "
-            },
-            {
-              "type": "inline_math",
-              "latex": "r"
+              "latex": "3(3n-1)=2(4n+1)"
             },
             {
               "type": "text",
@@ -282,8 +219,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "r\\left(\\frac{200}{r}+2\\right)"
+              "type": "inline_math",
+              "latex": "9n-3=8n+2"
             }
           ]
         },
@@ -293,20 +230,48 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "200+2r"
+              "type": "inline_math",
+              "latex": "n=5"
+            },
+            {
+              "type": "text",
+              "text": ": the 5th term is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{14}{21}=\\frac{2}{3}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
       ]
     },
     {
-      "position": 4,
-      "label": "d",
+      "position": 3,
+      "label": "c",
       "prompt": [
         {
           "type": "text",
-          "text": "How many tables are in each row if exactly 250 people can be seated?"
+          "text": "For each term, work out "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4\\times"
+        },
+        {
+          "type": "text",
+          "text": "(numerator) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\ 3\\times"
+        },
+        {
+          "type": "text",
+          "text": "(denominator). Show that the answer is the same for every term, and find it."
         }
       ],
       "marks": 2,
@@ -315,8 +280,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2",
-        "canonical_latex": "2",
+        "canonical_answer": "-7",
+        "canonical_latex": "-7",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -328,15 +293,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "200+2r=250"
-            },
-            {
-              "type": "text",
-              "text": " to find the number of rows."
+              "text": "Use your expressions from part (a)."
             }
           ]
         },
@@ -345,7 +302,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Then share the 50 tables among the rows."
+              "text": "Expand "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4(3n-1)-3(4n+1)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -357,8 +322,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2r=50\\;\\Rightarrow\\;r=25"
+              "type": "inline_math",
+              "latex": "4(3n-1)-3(4n+1)=12n-4-12n-3"
             }
           ]
         },
@@ -368,8 +333,127 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "50\\div25=2"
+              "type": "inline_math",
+              "latex": "=-7"
+            },
+            {
+              "type": "text",
+              "text": " for every "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "label": "d",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many of the first 100 terms can be simplified?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "14",
+        "canonical_latex": "14",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "If a whole number divides both the numerator and the denominator, what must it also divide, by part (c)?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Any common factor divides 7, so it is 7. When is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3n-1"
+            },
+            {
+              "type": "text",
+              "text": " a multiple of 7?"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "A common factor divides "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4(3n-1)-3(4n+1)=-7"
+            },
+            {
+              "type": "text",
+              "text": ", so it must be 7. The 5th term "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{14}{21}"
+            },
+            {
+              "type": "text",
+              "text": " works, and then every 7th term after it: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=5,12,19,\\ldots"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "n=7k+5\\le100"
+            },
+            {
+              "type": "text",
+              "text": " for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=0"
+            },
+            {
+              "type": "text",
+              "text": " to 13: 14 terms."
             }
           ]
         }
@@ -388,6 +472,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }

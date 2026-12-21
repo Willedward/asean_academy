@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "g1-l4-721",
   "bank_key": "g3-sec1-g1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "G1",
   "primary_outcome": "1.6",
-  "title": "A pentagon's angles",
+  "title": "Angles going up by five",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,47 +15,23 @@
   "stem": [
     {
       "type": "text",
-      "text": "The interior angles of a pentagon are "
+      "text": "The interior angles of a convex polygon, arranged in order of size, start at "
     },
     {
       "type": "inline_math",
-      "latex": "x^\\circ"
+      "latex": "120^\\circ"
     },
     {
       "type": "text",
-      "text": ", "
+      "text": " and each is "
     },
     {
       "type": "inline_math",
-      "latex": "(x+10)^\\circ"
+      "latex": "5^\\circ"
     },
     {
       "type": "text",
-      "text": ", "
-    },
-    {
-      "type": "inline_math",
-      "latex": "(x+20)^\\circ"
-    },
-    {
-      "type": "text",
-      "text": ", "
-    },
-    {
-      "type": "inline_math",
-      "latex": "(x+30)^\\circ"
-    },
-    {
-      "type": "text",
-      "text": " and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "(x+40)^\\circ"
-    },
-    {
-      "type": "text",
-      "text": "."
+      "text": " larger than the one before."
     }
   ],
   "parts": [
@@ -65,7 +41,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the largest interior angle, in degrees."
+          "text": "How many sides does the polygon have?"
         }
       ],
       "marks": 3,
@@ -74,18 +50,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "128",
-        "canonical_latex": "128",
+        "canonical_answer": "9",
+        "canonical_latex": "9",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "°",
-          "accepted": [
-            "°"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -93,15 +63,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The interior angles of a pentagon add up to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3\\times180=540^\\circ"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Work with the exterior angles instead of the interior ones."
             }
           ]
         },
@@ -110,15 +72,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "The exterior angles start at "
             },
             {
               "type": "inline_math",
-              "latex": "5x+100=540"
+              "latex": "60^\\circ"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " and go down by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". What must they add up to?"
             }
           ]
         }
@@ -130,8 +100,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "5x+100=540"
+              "type": "text",
+              "text": "The exterior angles are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "60^\\circ,55^\\circ,50^\\circ,\\dots"
+            },
+            {
+              "type": "text",
+              "text": ", and they add up to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -141,8 +127,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=88"
+              "type": "inline_math",
+              "latex": "60+55+50+45+40+35+30+25+20=360"
+            },
+            {
+              "type": "text",
+              "text": " (the polygon is convex, so every exterior angle is positive)."
             }
           ]
         },
@@ -152,8 +142,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "88+40=128"
+              "type": "text",
+              "text": "9 sides"
             }
           ]
         }
@@ -165,7 +155,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the exterior angle at the vertex with the smallest interior angle, in degrees."
+          "text": "Find its largest interior angle, in degrees."
         }
       ],
       "marks": 2,
@@ -174,8 +164,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "92",
-        "canonical_latex": "92",
+        "canonical_answer": "160",
+        "canonical_latex": "160",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -193,15 +183,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The smallest interior angle is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "88^\\circ"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Which exterior angle is the smallest?"
             }
           ]
         },
@@ -210,15 +192,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Interior + exterior "
+              "text": "Interior angle "
             },
             {
               "type": "inline_math",
-              "latex": "=180^\\circ"
+              "latex": "=180^\\circ-"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " exterior angle."
             }
           ]
         }
@@ -231,11 +213,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Smallest angle "
+              "text": "The smallest exterior angle is "
             },
             {
               "type": "inline_math",
-              "latex": "=88^\\circ"
+              "latex": "20^\\circ"
             },
             {
               "type": "text",
@@ -249,8 +231,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "180-88=92"
+              "type": "text",
+              "text": "Largest interior angle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=160^\\circ"
             }
           ]
         }
@@ -269,6 +255,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

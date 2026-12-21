@@ -1,121 +1,73 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "g1-l5-717",
   "bank_key": "g3-sec1-g1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "G1",
   "primary_outcome": "1.3",
-  "title": "A line through a vertex",
-  "difficulty": 5,
+  "title": "Folding a strip of paper",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "In triangle "
+      "text": "A long strip of paper has straight, parallel top and bottom edges. It is folded along a straight crease "
     },
     {
       "type": "inline_math",
-      "latex": "ABC"
+      "latex": "PQ"
     },
     {
       "type": "text",
-      "text": ", a straight line "
+      "text": ", with "
     },
     {
       "type": "inline_math",
-      "latex": "l"
+      "latex": "P"
     },
     {
       "type": "text",
-      "text": " is drawn through "
+      "text": " on the top edge and "
     },
     {
       "type": "inline_math",
-      "latex": "A"
+      "latex": "Q"
     },
     {
       "type": "text",
-      "text": ", parallel to "
+      "text": " on the bottom edge. The part of the strip to the right of "
     },
     {
       "type": "inline_math",
-      "latex": "BC"
+      "latex": "PQ"
     },
     {
       "type": "text",
-      "text": ". The angle between "
+      "text": " is folded over on top of the rest. After folding, the part of the top edge that was to the right of "
     },
     {
       "type": "inline_math",
-      "latex": "l"
+      "latex": "P"
     },
     {
       "type": "text",
-      "text": " and "
+      "text": " runs from "
     },
     {
       "type": "inline_math",
-      "latex": "AB"
+      "latex": "P"
     },
     {
       "type": "text",
-      "text": " (on the same side as "
+      "text": " down to the bottom edge, meeting it at "
     },
     {
       "type": "inline_math",
-      "latex": "B"
-    },
-    {
-      "type": "text",
-      "text": ") is "
-    },
-    {
-      "type": "inline_math",
-      "latex": "2x^\\circ"
-    },
-    {
-      "type": "text",
-      "text": ". The angle between "
-    },
-    {
-      "type": "inline_math",
-      "latex": "l"
-    },
-    {
-      "type": "text",
-      "text": " and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "AC"
-    },
-    {
-      "type": "text",
-      "text": " (on the same side as "
-    },
-    {
-      "type": "inline_math",
-      "latex": "C"
-    },
-    {
-      "type": "text",
-      "text": ") is "
-    },
-    {
-      "type": "inline_math",
-      "latex": "3x^\\circ"
-    },
-    {
-      "type": "text",
-      "text": ". Also "
-    },
-    {
-      "type": "inline_math",
-      "latex": "\\angle BAC=(x+30)^\\circ"
+      "latex": "R"
     },
     {
       "type": "text",
@@ -129,15 +81,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "The crease makes an acute angle of "
         },
         {
           "type": "inline_math",
-          "latex": "x"
+          "latex": "64^\\circ"
         },
         {
           "type": "text",
-          "text": "."
+          "text": " with each edge. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle PRQ"
+        },
+        {
+          "type": "text",
+          "text": ", in degrees."
         }
       ],
       "marks": 3,
@@ -146,12 +106,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "25",
-        "canonical_latex": "25",
+        "canonical_answer": "52",
+        "canonical_latex": "52",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -159,23 +125,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The three angles at "
+              "text": "Folding does not change angles. What is "
             },
             {
               "type": "inline_math",
-              "latex": "A"
+              "latex": "\\angle QPR"
             },
             {
               "type": "text",
-              "text": " lie along the straight line "
-            },
-            {
-              "type": "inline_math",
-              "latex": "l"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "?"
             }
           ]
         },
@@ -184,11 +142,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Use alternate angles to find "
             },
             {
               "type": "inline_math",
-              "latex": "2x+(x+30)+3x=180"
+              "latex": "\\angle PQR"
+            },
+            {
+              "type": "text",
+              "text": ", then the angle sum of triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PQR"
             },
             {
               "type": "text",
@@ -204,8 +170,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2x+(x+30)+3x=180"
+              "type": "text",
+              "text": "Before folding, the top edge to the right of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " made "
+            },
+            {
+              "type": "inline_math",
+              "latex": "64^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PQ"
+            },
+            {
+              "type": "text",
+              "text": ", so after folding "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle QPR=64^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -215,8 +213,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "6x=150"
+              "type": "text",
+              "text": "Alternate angles (the edges are parallel): "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle PQR=64^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -226,8 +232,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=25"
+              "type": "inline_math",
+              "latex": "\\angle PRQ=180^\\circ-128^\\circ=52^\\circ"
             }
           ]
         }
@@ -238,16 +244,20 @@
       "label": "b",
       "prompt": [
         {
+          "type": "inline_math",
+          "latex": "PR=7.5"
+        },
+        {
           "type": "text",
-          "text": "Find "
+          "text": " cm. Find the length of "
         },
         {
           "type": "inline_math",
-          "latex": "\\angle ABC"
+          "latex": "QR"
         },
         {
           "type": "text",
-          "text": ", in degrees."
+          "text": ", in cm."
         }
       ],
       "marks": 2,
@@ -256,15 +266,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "50",
-        "canonical_latex": "50",
+        "canonical_answer": "7.5",
+        "canonical_latex": "7.5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "°",
+          "canonical": "cm",
           "accepted": [
-            "°"
+            "cm"
           ],
           "required": false
         }
@@ -274,28 +284,8 @@
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "\\angle ABC"
-            },
-            {
               "type": "text",
-              "text": " and the angle between "
-            },
-            {
-              "type": "inline_math",
-              "latex": "l"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "AB"
-            },
-            {
-              "type": "text",
-              "text": " are alternate angles."
+              "text": "Look at the two angles you found in part (a)."
             }
           ]
         },
@@ -303,20 +293,16 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "2x"
-            },
-            {
               "type": "text",
-              "text": " with "
+              "text": "Triangle "
             },
             {
               "type": "inline_math",
-              "latex": "x=25"
+              "latex": "PQR"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " has two equal angles."
             }
           ]
         }
@@ -329,11 +315,27 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "\\angle ABC=2x"
+              "latex": "\\angle QPR=\\angle PQR"
             },
             {
               "type": "text",
-              "text": " (alternate angles)."
+              "text": ", so triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PQR"
+            },
+            {
+              "type": "text",
+              "text": " is isosceles with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "RP=RQ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -343,8 +345,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "50"
+              "type": "inline_math",
+              "latex": "QR=7.5"
+            },
+            {
+              "type": "text",
+              "text": " cm"
             }
           ]
         }
@@ -355,28 +361,24 @@
       "label": "c",
       "prompt": [
         {
-          "type": "inline_math",
-          "latex": "BC"
-        },
-        {
           "type": "text",
-          "text": " is extended beyond "
+          "text": "A second strip is folded in the same way, and this time "
         },
         {
           "type": "inline_math",
-          "latex": "C"
+          "latex": "\\angle PRQ"
         },
         {
           "type": "text",
-          "text": ". Find the exterior angle at "
+          "text": " is 4 times "
         },
         {
           "type": "inline_math",
-          "latex": "C"
+          "latex": "\\angle QPR"
         },
         {
           "type": "text",
-          "text": ", in degrees."
+          "text": ". Find the acute angle between the crease and the edges, in degrees."
         }
       ],
       "marks": 2,
@@ -385,8 +387,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "105",
-        "canonical_latex": "105",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -403,12 +405,24 @@
           "stage": 1,
           "content": [
             {
+              "type": "text",
+              "text": "Call the acute angle "
+            },
+            {
               "type": "inline_math",
-              "latex": "\\angle ACB=3x=75^\\circ"
+              "latex": "\\theta"
             },
             {
               "type": "text",
-              "text": " (alternate angles)."
+              "text": ". Part (a) shows "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle QPR=\\angle PQR=\\theta"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -417,11 +431,11 @@
           "content": [
             {
               "type": "text",
-              "text": "The exterior angle is "
+              "text": "Then "
             },
             {
               "type": "inline_math",
-              "latex": "180-75"
+              "latex": "\\angle PRQ=180^\\circ-2\\theta"
             },
             {
               "type": "text",
@@ -437,8 +451,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\angle ACB=75^\\circ"
+              "type": "inline_math",
+              "latex": "180-2\\theta=4\\theta"
             }
           ]
         },
@@ -448,8 +462,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "180-75=105"
+              "type": "inline_math",
+              "latex": "\\theta=30^\\circ"
             }
           ]
         }
@@ -468,6 +482,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

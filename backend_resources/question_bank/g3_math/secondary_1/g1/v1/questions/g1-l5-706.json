@@ -1,37 +1,33 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "g1-l5-706",
   "bank_key": "g3-sec1-g1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "G1",
   "primary_outcome": "1.6",
-  "title": "A pentagon and a hexagon on one side",
-  "difficulty": 4,
+  "title": "A triangle inside a pentagon",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
-    {
-      "type": "text",
-      "text": "A regular pentagon "
-    },
     {
       "type": "inline_math",
       "latex": "ABCDE"
     },
     {
       "type": "text",
-      "text": " and a regular hexagon "
+      "text": " is a regular pentagon. An equilateral triangle "
     },
     {
       "type": "inline_math",
-      "latex": "ABPQRS"
+      "latex": "ABF"
     },
     {
       "type": "text",
-      "text": " share the side "
+      "text": " is drawn on the side "
     },
     {
       "type": "inline_math",
@@ -39,31 +35,15 @@
     },
     {
       "type": "text",
-      "text": " and lie on opposite sides of it. The vertices of each polygon are named in order, so "
+      "text": ", with "
     },
     {
       "type": "inline_math",
-      "latex": "E"
+      "latex": "F"
     },
     {
       "type": "text",
-      "text": " and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "S"
-    },
-    {
-      "type": "text",
-      "text": " are both joined to "
-    },
-    {
-      "type": "inline_math",
-      "latex": "A"
-    },
-    {
-      "type": "text",
-      "text": ". Give each answer in degrees."
+      "text": " inside the pentagon. Give each answer in degrees."
     }
   ],
   "parts": [
@@ -87,7 +67,13 @@
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -99,7 +85,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "(5-2)\\times180^\\circ"
+              "latex": "540^\\circ"
             },
             {
               "type": "text",
@@ -112,7 +98,7 @@
           "content": [
             {
               "type": "text",
-              "text": "A regular pentagon has five equal angles."
+              "text": "All five are equal."
             }
           ]
         }
@@ -120,11 +106,11 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
+              "type": "inline_math",
               "latex": "540^\\circ\\div5=108^\\circ"
             }
           ]
@@ -137,7 +123,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find one interior angle of the hexagon."
+          "text": "Find one exterior angle of the pentagon."
         }
       ],
       "marks": 1,
@@ -146,12 +132,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "120",
-        "canonical_latex": "120",
+        "canonical_answer": "72",
+        "canonical_latex": "72",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -159,7 +151,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Use the exterior angle of a regular hexagon."
+              "text": "The exterior angles add up to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -168,15 +168,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Each exterior angle is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "360^\\circ\\div6"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "All five are equal."
             }
           ]
         }
@@ -184,12 +176,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "180^\\circ-60^\\circ=120^\\circ"
+              "type": "inline_math",
+              "latex": "360^\\circ\\div5=72^\\circ"
             }
           ]
         }
@@ -205,19 +197,11 @@
         },
         {
           "type": "inline_math",
-          "latex": "\\angle EAS"
+          "latex": "\\angle EAF"
         },
         {
           "type": "text",
-          "text": ", the angle at "
-        },
-        {
-          "type": "inline_math",
-          "latex": "A"
-        },
-        {
-          "type": "text",
-          "text": " outside both polygons."
+          "text": "."
         }
       ],
       "marks": 2,
@@ -226,24 +210,34 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "132",
-        "canonical_latex": "132",
+        "canonical_answer": "48",
+        "canonical_latex": "48",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
           "stage": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "\\angle EAB"
+            },
+            {
               "type": "text",
-              "text": "Three angles meet at the point "
+              "text": " is split into two angles by "
             },
             {
               "type": "inline_math",
-              "latex": "A"
+              "latex": "AF"
             },
             {
               "type": "text",
@@ -255,12 +249,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Angles at a point add up to "
-            },
-            {
               "type": "inline_math",
-              "latex": "360^\\circ"
+              "latex": "\\angle FAB=60^\\circ"
             },
             {
               "type": "text",
@@ -276,8 +266,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\angle EAS=360^\\circ-\\angle EAB-\\angle BAS"
+              "type": "inline_math",
+              "latex": "\\angle EAB=108^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle FAB=60^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -287,8 +289,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "360^\\circ-108^\\circ-120^\\circ=132^\\circ"
+              "type": "inline_math",
+              "latex": "\\angle EAF=108^\\circ-60^\\circ=48^\\circ"
             }
           ]
         }
@@ -304,7 +306,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "\\angle AES"
+          "latex": "\\angle AFE"
         },
         {
           "type": "text",
@@ -317,12 +319,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "24",
-        "canonical_latex": "24",
+        "canonical_answer": "66",
+        "canonical_latex": "66",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -330,11 +338,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Both polygons have the same side length, since they share "
+              "text": "Compare the lengths "
             },
             {
               "type": "inline_math",
-              "latex": "AB"
+              "latex": "AE"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AF"
             },
             {
               "type": "text",
@@ -347,23 +363,7 @@
           "content": [
             {
               "type": "text",
-              "text": "So "
-            },
-            {
-              "type": "inline_math",
-              "latex": "AE=AS"
-            },
-            {
-              "type": "text",
-              "text": " and triangle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "AES"
-            },
-            {
-              "type": "text",
-              "text": " is isosceles."
+              "text": "Both equal the side of the pentagon."
             }
           ]
         }
@@ -376,19 +376,19 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "AE=AB=AS"
+              "latex": "AE=AB=AF"
             },
             {
               "type": "text",
-              "text": ", so "
+              "text": ", so triangle "
             },
             {
               "type": "inline_math",
-              "latex": "\\angle AES=\\angle ASE"
+              "latex": "AEF"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " is isosceles."
             }
           ]
         },
@@ -398,8 +398,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\angle AES=\\frac{180^\\circ-132^\\circ}{2}=24^\\circ"
+              "type": "inline_math",
+              "latex": "\\angle AFE=\\frac{180^\\circ-48^\\circ}{2}=66^\\circ"
             }
           ]
         }
@@ -415,23 +415,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "\\angle DES"
-        },
-        {
-          "type": "text",
-          "text": ", the angle inside the pentagon between "
-        },
-        {
-          "type": "inline_math",
-          "latex": "ED"
-        },
-        {
-          "type": "text",
-          "text": " and "
-        },
-        {
-          "type": "inline_math",
-          "latex": "ES"
+          "latex": "\\angle EFD"
         },
         {
           "type": "text",
@@ -449,27 +433,45 @@
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "ES"
-            },
-            {
               "type": "text",
-              "text": " splits the pentagon's angle at "
+              "text": "The pentagon and the triangle are both symmetrical about the line through "
             },
             {
               "type": "inline_math",
-              "latex": "E"
+              "latex": "D"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " and the midpoint of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": ". Where is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "F"
+            },
+            {
+              "type": "text",
+              "text": "?"
             }
           ]
         },
@@ -477,12 +479,32 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "F"
+            },
+            {
               "type": "text",
-              "text": "Subtract your answer to (d) from the interior angle "
+              "text": " lies on that line, so "
             },
             {
               "type": "inline_math",
-              "latex": "AED"
+              "latex": "FD"
+            },
+            {
+              "type": "text",
+              "text": " bisects "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle CDE"
+            },
+            {
+              "type": "text",
+              "text": ". Then look at triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "EFD"
             },
             {
               "type": "text",
@@ -498,8 +520,36 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\angle DES=\\angle AED-\\angle AES"
+              "type": "inline_math",
+              "latex": "F"
+            },
+            {
+              "type": "text",
+              "text": " is on the line of symmetry through "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle FDE=54^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "; and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle FED=108^\\circ-66^\\circ=42^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -509,8 +559,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "108^\\circ-24^\\circ=84^\\circ"
+              "type": "inline_math",
+              "latex": "\\angle EFD=180^\\circ-54^\\circ-42^\\circ=84^\\circ"
             }
           ]
         }
@@ -529,6 +579,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

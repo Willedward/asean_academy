@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s2-l5-752",
   "bank_key": "g3-sec2-s2-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "S2",
   "primary_outcome": "2.1",
-  "title": "A jar of sweets",
-  "difficulty": 4,
+  "title": "Sealed prize envelopes",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A jar holds 60 sweets, each strawberry, lemon or orange. For a sweet picked at random, the probability of strawberry is 0.25 and the probability of lemon is 0.4."
+      "text": "Exactly one sixth of the envelopes in a box are winners. Six more winning envelopes are put in. The chance of a win on a uniform draw is now one quarter."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many orange sweets are in the jar?"
+          "text": "How many envelopes were in the box at first?"
         }
       ],
       "marks": 2,
@@ -34,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "21",
-        "canonical_latex": "21",
+        "canonical_answer": "54",
+        "canonical_latex": "54",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -46,12 +46,8 @@
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "P(\\text{orange})=1-0.25-0.4"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Focus on losing envelopes."
             }
           ]
         },
@@ -60,7 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiply that probability by 60."
+              "text": "Their number remains fixed."
             }
           ]
         }
@@ -72,8 +68,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "P(\\text{orange})=0.35"
+              "type": "text",
+              "text": "Five sixths of the old total equal three quarters of the new. Thus 10n = 9(n + 6)."
             }
           ]
         },
@@ -83,8 +79,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.35\\times60=21"
+              "type": "text",
+              "text": "The original total is 54."
             }
           ]
         }
@@ -96,88 +92,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Ali eats 3 strawberry sweets and 5 orange sweets. Find the probability that a sweet now picked at random is lemon. Give it as a fraction in its simplest form."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "2.2",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "6/13",
-        "canonical_latex": "\\frac{6}{13}",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "simplest_fraction"
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "There are 24 lemon sweets, and 8 fewer sweets in all."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "\\frac{24}{52}"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{24}{60-8}=\\frac{24}{52}"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{6}{13}"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "He then eats some lemon sweets, and the probability of picking lemon becomes "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{1}{3}"
-        },
-        {
-          "type": "text",
-          "text": ". How many lemon sweets does he eat?"
+          "text": "How many were winners originally?"
         }
       ],
       "marks": 2,
@@ -186,8 +101,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
+        "canonical_answer": "9",
+        "canonical_latex": "9",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -199,23 +114,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let him eat "
-            },
-            {
-              "type": "inline_math",
-              "latex": "e"
-            },
-            {
-              "type": "text",
-              "text": " lemon sweets. Write "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{24-e}{52-e}=\\frac{1}{3}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Use the old share."
             }
           ]
         },
@@ -224,7 +123,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Cross-multiply and solve."
+              "text": "Divide by six."
             }
           ]
         }
@@ -236,8 +135,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "72-3e=52-e"
+              "type": "text",
+              "text": "A sixth of 54 is 9."
             }
           ]
         },
@@ -247,30 +146,30 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "e=10"
+              "type": "text",
+              "text": "There were 9 winners."
             }
           ]
         }
       ]
     },
     {
-      "position": 4,
-      "label": "d",
+      "position": 3,
+      "label": "c",
       "prompt": [
         {
           "type": "text",
-          "text": "Find the probability that a sweet picked at random after (c) is not strawberry. Give it as a fraction in its simplest form."
+          "text": "After the addition what is the chance of drawing a loser? Give a fraction in lowest terms."
         }
       ],
-      "marks": 1,
-      "primary_outcome": "2.1",
+      "marks": 2,
+      "primary_outcome": "2.2",
       "secondary_outcomes": [],
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "5/7",
-        "canonical_latex": "\\frac{5}{7}",
+        "canonical_expression": "3/4",
+        "canonical_latex": "\\frac{3}{4}",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -284,7 +183,7 @@
           "content": [
             {
               "type": "text",
-              "text": "There are now 42 sweets, 12 of them strawberry."
+              "text": "There are just two results."
             }
           ]
         },
@@ -292,12 +191,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "P(\\text{not strawberry})=1-P(\\text{strawberry})"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Use the new winning chance."
             }
           ]
         }
@@ -305,12 +200,95 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "M",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1-\\frac{12}{42}=\\frac{30}{42}=\\frac{5}{7}"
+              "type": "text",
+              "text": "The complement is 1 − "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "It is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{4}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "label": "d",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "After the addition, how many losers must be converted to winners to give equal chances?"
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "2.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The new total stays fixed."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Aim for half of it."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "There must be 30 winners instead of 15. Convert 15."
             }
           ]
         }
@@ -329,6 +307,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

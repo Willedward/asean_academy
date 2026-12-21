@@ -2106,15 +2106,15 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n6-l5-706",
     "bank_key": "g3-sec1-n6-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "N6",
     "primary_outcome": "6.5",
-    "title": "A triangle from three points",
-    "difficulty": 4,
+    "title": "A triangle and a parallel line",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -2125,7 +2125,7 @@
       },
       {
         "type": "inline_math",
-        "latex": "A(-2,\\ 1)"
+        "latex": "A(-3,\\ 0)"
       },
       {
         "type": "text",
@@ -2133,7 +2133,7 @@
       },
       {
         "type": "inline_math",
-        "latex": "B(4,\\ 4)"
+        "latex": "B(3,\\ 4)"
       },
       {
         "type": "text",
@@ -2163,7 +2163,7 @@
           },
           {
             "type": "text",
-            "text": "."
+            "text": ". Give your answer as a fraction."
           }
         ],
         "marks": 1,
@@ -2172,8 +2172,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "1/2",
-          "canonical_latex": "\\frac{1}{2}",
+          "canonical_expression": "2/3",
+          "canonical_latex": "\\frac{2}{3}",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -2187,7 +2187,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Vertical change divided by horizontal change."
+                "text": "Rise over run."
               }
             ]
           },
@@ -2212,7 +2212,7 @@
               },
               {
                 "type": "text",
-                "text": ": up 3, right 6."
+                "text": ": 6 across, 4 up."
               }
             ]
           }
@@ -2222,11 +2222,11 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{4-1}{4-(-2)}=\\frac{1}{2}"
+                "type": "inline_math",
+                "latex": "\\frac{4}{6}=\\frac{2}{3}"
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -2245,21 +2245,23 @@
           },
           {
             "type": "text",
-            "text": "."
+            "text": ". Give your answer as a fraction."
           }
         ],
         "marks": 1,
         "primary_outcome": "6.5",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "-2",
-          "canonical_latex": "-2",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "-4/3",
+          "canonical_latex": "-\\frac{4}{3}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
         },
         "hints": [
           {
@@ -2267,7 +2269,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "From "
+                "text": "Going from "
               },
               {
                 "type": "inline_math",
@@ -2283,15 +2285,7 @@
               },
               {
                 "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": " increases by 2."
+                "text": ", does the line go up or down?"
               }
             ]
           },
@@ -2299,12 +2293,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "y"
-              },
-              {
                 "type": "text",
-                "text": " falls by 4."
+                "text": "3 across and 4 down."
               }
             ]
           }
@@ -2314,11 +2304,11 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{0-4}{6-4}=-2"
+                "type": "inline_math",
+                "latex": "-\\frac{4}{3}"
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -2374,12 +2364,16 @@
             "stage": 1,
             "content": [
               {
+                "type": "text",
+                "text": "Use "
+              },
+              {
                 "type": "inline_math",
-                "latex": "m"
+                "latex": "m=\\frac{2}{3}"
               },
               {
                 "type": "text",
-                "text": " is your gradient from (a)."
+                "text": " and one of the points."
               }
             ]
           },
@@ -2388,19 +2382,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Substitute the coordinates of "
+                "text": "Substitute "
               },
               {
                 "type": "inline_math",
-                "latex": "A"
-              },
-              {
-                "type": "text",
-                "text": " or "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B"
+                "latex": "A(-3,\\,0)"
               },
               {
                 "type": "text",
@@ -2414,8 +2400,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "1=\\frac{1}{2}(-2)+c"
+                "type": "inline_math",
+                "latex": "0=\\frac{2}{3}\\times(-3)+c"
               }
             ],
             "mark_type": "M",
@@ -2425,7 +2411,7 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
+                "type": "inline_math",
                 "latex": "c=2"
               }
             ],
@@ -2489,8 +2475,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "-3",
-          "canonical_latex": "-3",
+          "canonical_answer": "-4",
+          "canonical_latex": "-4",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2502,15 +2488,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The parallel line has gradient "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{2}"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Parallel lines have the same gradient."
               }
             ]
           },
@@ -2523,7 +2501,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "C(6,\\ 0)"
+                "latex": "C(6,\\,0)"
               },
               {
                 "type": "text",
@@ -2531,7 +2509,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "y=\\frac{1}{2}x+d"
+                "latex": "y=\\frac{2}{3}x+d"
               },
               {
                 "type": "text",
@@ -2545,11 +2523,23 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "0=\\frac{1}{2}(6)+d,\\quad d=-3"
+                "type": "inline_math",
+                "latex": "0=4+d"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d=-4"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -2560,7 +2550,31 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the area of triangle "
+            "text": "The point "
+          },
+          {
+            "type": "inline_math",
+            "latex": "E"
+          },
+          {
+            "type": "text",
+            "text": " is on the "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y"
+          },
+          {
+            "type": "text",
+            "text": "-axis, and triangle "
+          },
+          {
+            "type": "inline_math",
+            "latex": "ABE"
+          },
+          {
+            "type": "text",
+            "text": " has the same area as triangle "
           },
           {
             "type": "inline_math",
@@ -2568,7 +2582,39 @@
           },
           {
             "type": "text",
-            "text": ", in square units."
+            "text": ". "
+          },
+          {
+            "type": "inline_math",
+            "latex": "E"
+          },
+          {
+            "type": "text",
+            "text": " is not the point "
+          },
+          {
+            "type": "inline_math",
+            "latex": "(0,\\ d)"
+          },
+          {
+            "type": "text",
+            "text": " from part (d). Find the "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y"
+          },
+          {
+            "type": "text",
+            "text": "-coordinate of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "E"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
         "marks": 3,
@@ -2577,8 +2623,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "15",
-          "canonical_latex": "15",
+          "canonical_answer": "8",
+          "canonical_latex": "8",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2590,7 +2636,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Draw the rectangle with sides parallel to the axes that just encloses the triangle."
+                "text": "Triangles on the same base "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": " have equal areas when their third corners are the same distance from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": ". Where are all such points?"
               }
             ]
           },
@@ -2599,15 +2661,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Subtract the three right-angled triangles outside "
+                "text": "They lie on two lines parallel to "
               },
               {
                 "type": "inline_math",
-                "latex": "ABC"
+                "latex": "AB"
               },
               {
                 "type": "text",
-                "text": " from the rectangle."
+                "text": ", one on each side. Part (d) gives one of them."
               }
             ]
           }
@@ -2618,43 +2680,35 @@
             "content": [
               {
                 "type": "text",
-                "text": "The rectangle runs from "
+                "text": "Same base "
               },
               {
                 "type": "inline_math",
-                "latex": "x=-2"
+                "latex": "AB"
               },
               {
                 "type": "text",
-                "text": " to "
+                "text": " and same area means the same distance from line "
               },
               {
                 "type": "inline_math",
-                "latex": "x=6"
+                "latex": "AB"
               },
               {
                 "type": "text",
-                "text": " and from "
+                "text": ": "
               },
               {
                 "type": "inline_math",
-                "latex": "y=0"
+                "latex": "E"
               },
               {
                 "type": "text",
-                "text": " to "
+                "text": " lies on a line parallel to "
               },
               {
                 "type": "inline_math",
-                "latex": "y=4"
-              },
-              {
-                "type": "text",
-                "text": ": area "
-              },
-              {
-                "type": "inline_math",
-                "latex": "8\\times4=32"
+                "latex": "AB"
               },
               {
                 "type": "text",
@@ -2669,27 +2723,43 @@
             "content": [
               {
                 "type": "text",
-                "text": "Outside triangles: "
+                "text": "The line through "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{2}(6)(3)=9"
+                "latex": "C"
               },
               {
                 "type": "text",
-                "text": ", "
+                "text": " crosses the "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{2}(2)(4)=4"
+                "latex": "y"
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": "-axis 6 units below "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{2}(8)(1)=4"
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": " (at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-4"
+              },
+              {
+                "type": "text",
+                "text": " against 2). The other parallel line is 6 units above: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=\\frac{2}{3}x+8"
               },
               {
                 "type": "text",
@@ -2703,8 +2773,20 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "32-9-4-4=15"
+                "type": "inline_math",
+                "latex": "E=(0,\\,8)"
+              },
+              {
+                "type": "text",
+                "text": ": the "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": "-coordinate is 8."
               }
             ],
             "mark_type": "A",
@@ -2725,7 +2807,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   }
 ]

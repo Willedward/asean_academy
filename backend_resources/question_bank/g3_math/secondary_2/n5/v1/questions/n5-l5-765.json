@@ -1,29 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n5-l5-765",
   "bank_key": "g3-sec2-n5-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "N5",
   "primary_outcome": "5.10",
-  "title": "The lens formula",
-  "difficulty": 5,
+  "title": "Average speed there and back",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "For a lens, "
-    },
-    {
-      "type": "inline_math",
-      "latex": "\\frac{1}{f}=\\frac{1}{u}+\\frac{1}{v}"
-    },
-    {
-      "type": "text",
-      "text": ", where "
+      "text": "Ali cycles from home to the library at "
     },
     {
       "type": "inline_math",
@@ -31,7 +23,7 @@
     },
     {
       "type": "text",
-      "text": ", "
+      "text": " km/h and back home along the same road at "
     },
     {
       "type": "inline_math",
@@ -39,15 +31,23 @@
     },
     {
       "type": "text",
-      "text": " and "
+      "text": " km/h. His average speed for the whole journey is "
     },
     {
       "type": "inline_math",
-      "latex": "f"
+      "latex": "A"
     },
     {
       "type": "text",
-      "text": " are positive."
+      "text": " km/h, where "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A=\\dfrac{2uv}{u+v}"
+    },
+    {
+      "type": "text",
+      "text": "."
     }
   ],
   "parts": [
@@ -74,11 +74,11 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "u*f/(u-f)",
-        "canonical_latex": "\\frac{uf}{u-f}",
+        "canonical_expression": "A*u/(2*u-A)",
+        "canonical_latex": "\\frac{Au}{2u-A}",
         "variables": [
-          "u",
-          "f"
+          "A",
+          "u"
         ],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -92,15 +92,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Subtract "
+              "text": "Multiply both sides by "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{1}{u}"
+              "latex": "u+v"
             },
             {
               "type": "text",
-              "text": " from both sides, then write the right side as a single fraction."
+              "text": " and collect the terms in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v"
+            },
+            {
+              "type": "text",
+              "text": " on one side."
             }
           ]
         },
@@ -109,11 +117,27 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "\\frac{1}{v}=\\frac{1}{f}-\\frac{1}{u}=\\frac{u-f}{uf}"
+              "latex": "Au+Av=2uv"
             },
             {
               "type": "text",
-              "text": ". Turn both sides upside down."
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Au=2uv-Av"
+            },
+            {
+              "type": "text",
+              "text": ". Take out the common factor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -126,7 +150,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{1}{v}=\\frac{1}{f}-\\frac{1}{u}"
+              "latex": "Au+Av=2uv"
             }
           ]
         },
@@ -137,7 +161,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{1}{v}=\\frac{u-f}{uf}"
+              "latex": "Au=v(2u-A)"
             }
           ]
         },
@@ -148,7 +172,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "v=\\frac{uf}{u-f}"
+              "latex": "v=\\frac{Au}{2u-A}"
             }
           ]
         }
@@ -172,7 +196,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "u=30"
+          "latex": "u=12"
         },
         {
           "type": "text",
@@ -180,7 +204,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "f=20"
+          "latex": "A=15"
         },
         {
           "type": "text",
@@ -193,8 +217,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "60",
-        "canonical_latex": "60",
+        "canonical_answer": "20",
+        "canonical_latex": "20",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -206,7 +230,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Substitute into your formula from part (a)."
+              "text": "Substitute into part (a)."
             }
           ]
         },
@@ -215,11 +239,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "\\frac{30\\times20}{30-20}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "latex": "\\frac{15\\times12}{24-15}"
             }
           ]
         }
@@ -227,12 +247,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{600}{10}=60"
+              "latex": "v=\\frac{180}{9}=20"
             }
           ]
         }
@@ -244,27 +264,51 @@
       "prompt": [
         {
           "type": "text",
-          "text": "With "
+          "text": "On another day "
         },
         {
           "type": "inline_math",
-          "latex": "f=20"
+          "latex": "u=12"
         },
         {
           "type": "text",
-          "text": ", find the value of "
+          "text": ". However fast Ali rides back, his average speed "
         },
         {
           "type": "inline_math",
-          "latex": "u"
+          "latex": "A"
         },
         {
           "type": "text",
-          "text": " for which "
+          "text": " is always less than a certain whole number "
         },
         {
           "type": "inline_math",
-          "latex": "v=u"
+          "latex": "N"
+        },
+        {
+          "type": "text",
+          "text": ", but by riding back fast enough he can make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " as close to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "N"
+        },
+        {
+          "type": "text",
+          "text": " as he likes. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "N"
         },
         {
           "type": "text",
@@ -277,8 +321,187 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "40",
-        "canonical_latex": "40",
+        "canonical_answer": "24",
+        "canonical_latex": "24",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use part (a) with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "u=12"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v=\\frac{12A}{24-A}"
+            },
+            {
+              "type": "text",
+              "text": ". What must be true of the denominator for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v"
+            },
+            {
+              "type": "text",
+              "text": " to be positive?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "As "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " gets close to 24, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v"
+            },
+            {
+              "type": "text",
+              "text": " becomes very large."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "u=12"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v=\\frac{12A}{24-A}"
+            },
+            {
+              "type": "text",
+              "text": ". For "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v"
+            },
+            {
+              "type": "text",
+              "text": " to be positive, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A<24"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "As "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " approaches 24, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v"
+            },
+            {
+              "type": "text",
+              "text": " grows without limit, so any "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " below 24 can be reached: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "N=24"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "label": "d",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "On a third day, Ali's average speed for the whole journey was 50% more than his speed on the way to the library. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v\\div u"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.11",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -294,36 +517,24 @@
             },
             {
               "type": "inline_math",
-              "latex": "v=u"
+              "latex": "A=1.5u"
             },
             {
               "type": "text",
-              "text": " in the original formula: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{20}=\\frac{2}{u}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " into part (a)."
             }
           ]
         },
         {
           "stage": 2,
           "content": [
-            {
-              "type": "text",
-              "text": "Solve for "
-            },
             {
               "type": "inline_math",
               "latex": "u"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " cancels."
             }
           ]
         }
@@ -336,7 +547,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{1}{20}=\\frac{1}{u}+\\frac{1}{u}=\\frac{2}{u}"
+              "latex": "v=\\frac{1.5u\\times u}{2u-1.5u}=\\frac{1.5u^2}{0.5u}=3u"
             }
           ]
         },
@@ -347,114 +558,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "u=40"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 4,
-      "label": "d",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "With "
-        },
-        {
-          "type": "inline_math",
-          "latex": "f=20"
-        },
-        {
-          "type": "text",
-          "text": ", "
-        },
-        {
-          "type": "inline_math",
-          "latex": "u"
-        },
-        {
-          "type": "text",
-          "text": " is increased from 30 to 60. By how much does "
-        },
-        {
-          "type": "inline_math",
-          "latex": "v"
-        },
-        {
-          "type": "text",
-          "text": " decrease?"
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "5.11",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "30",
-        "canonical_latex": "30",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Find "
-            },
-            {
-              "type": "inline_math",
-              "latex": "v"
-            },
-            {
-              "type": "text",
-              "text": " when "
-            },
-            {
-              "type": "inline_math",
-              "latex": "u=60"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Subtract it from your answer to part (b)."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "v=\\frac{60\\times20}{40}=30"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "60-30=30"
+              "latex": "v\\div u=3"
             }
           ]
         }
@@ -473,6 +577,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

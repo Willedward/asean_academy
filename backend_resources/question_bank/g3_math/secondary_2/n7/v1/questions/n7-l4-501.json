@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "n7-l4-501",
   "bank_key": "g3-sec2-n7-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "N7",
   "primary_outcome": "7.10",
-  "title": "A two-digit number and its reversal",
+  "title": "Walking down a moving escalator",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -20,7 +20,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The tens digit of a two-digit number is 2 more than its units digit. The sum of the number and the number with its digits reversed is 110. Form simultaneous equations and find the two-digit number."
+          "text": "An escalator moves downwards at a steady speed. Ann walks down the moving escalator, stepping at a steady rate, and steps on exactly 30 steps on her way from the top to the bottom. Ben walks down the same moving escalator, stepping at twice Ann's rate, and steps on exactly 40 steps. How many steps of the escalator are visible between the top and the bottom?"
         }
       ],
       "marks": 4,
@@ -29,8 +29,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "64",
-        "canonical_latex": "64",
+        "canonical_answer": "60",
+        "canonical_latex": "60",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -42,31 +42,15 @@
           "content": [
             {
               "type": "text",
-              "text": "If the tens digit is "
+              "text": "While Ann walks, the escalator also carries her down. Let "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "N"
             },
             {
               "type": "text",
-              "text": " and the units digit is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y"
-            },
-            {
-              "type": "text",
-              "text": ", the number is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "10x+y"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " be the number of visible steps and compare how far the escalator moves while Ann takes 30 steps."
             }
           ]
         },
@@ -75,23 +59,31 @@
           "content": [
             {
               "type": "text",
-              "text": "The sum simplifies to "
+              "text": "Let the escalator move "
             },
             {
               "type": "inline_math",
-              "latex": "11(x+y)=110"
+              "latex": "r"
             },
             {
               "type": "text",
-              "text": ". Use this with "
+              "text": " steps in the time Ann takes one step. Ben takes one step in half that time, so the escalator moves "
             },
             {
               "type": "inline_math",
-              "latex": "x=y+2"
+              "latex": "\\frac{r}{2}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " steps per step of Ben's. Write "
+            },
+            {
+              "type": "inline_math",
+              "latex": "N"
+            },
+            {
+              "type": "text",
+              "text": " in two ways."
             }
           ]
         }
@@ -99,53 +91,79 @@
       "solution": [
         {
           "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
               "type": "text",
-              "text": "Write the two equations and simplify. "
-            },
-            {
-              "type": "display_math",
-              "latex": "x=y+2,\\quad(10x+y)+(10y+x)=110\\Rightarrow11(x+y)=110\\Rightarrow x+y=10"
-            },
-            {
-              "type": "text",
-              "text": " So "
+              "text": "Let the escalator move "
             },
             {
               "type": "inline_math",
-              "latex": "y=4"
+              "latex": "r"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": " steps while Ann takes one step. Then "
             },
             {
               "type": "inline_math",
-              "latex": "x=6"
+              "latex": "N=30+30r"
             },
             {
               "type": "text",
               "text": "."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 3
+          ]
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
               "type": "text",
-              "text": "The number is "
+              "text": "Ben steps twice as fast, so the escalator moves "
             },
             {
-              "type": "display_math",
-              "latex": "64"
+              "type": "inline_math",
+              "latex": "\\frac{r}{2}"
+            },
+            {
+              "type": "text",
+              "text": " steps per step of Ben's: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "N=40+40\\times\\frac{r}{2}=40+20r"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
-          ],
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "30+30r=40+20r\\;\\Rightarrow\\;r=1"
+            }
+          ]
+        },
+        {
+          "position": 4,
           "mark_type": "A",
-          "mark_value": 1
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "N=30+30=60"
+            }
+          ]
         }
       ]
     }
@@ -165,6 +183,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Awaiting Mathematics and editorial review."
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

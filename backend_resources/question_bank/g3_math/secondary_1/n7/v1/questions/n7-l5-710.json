@@ -1,37 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n7-l5-710",
   "bank_key": "g3-sec1-n7-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N7",
   "primary_outcome": "7.3",
-  "title": "Filling a tank with two pipes",
-  "difficulty": 5,
+  "title": "A repeating pump cycle",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Pipe A alone fills an empty tank in 6 hours. Pipe B alone fills it in 4 hours. So in one hour, A fills "
-    },
-    {
-      "type": "inline_math",
-      "latex": "\\frac{1}{6}"
-    },
-    {
-      "type": "text",
-      "text": " of the tank and B fills "
-    },
-    {
-      "type": "inline_math",
-      "latex": "\\frac{1}{4}"
-    },
-    {
-      "type": "text",
-      "text": " of it."
+      "text": "Pump A fills a tank in 12 minutes, B in 18 minutes. Starting with an empty tank, they alternate, A for one minute then B for one minute, at constant rates until the tank is full."
     }
   ],
   "parts": [
@@ -41,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Starting with an empty tank, pipe A is opened. One hour later pipe B is opened too. How many hours after A was opened is the tank full?"
+          "text": "How many seconds does filling take?"
         }
       ],
       "marks": 3,
@@ -50,18 +34,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "3",
-        "canonical_latex": "3",
+        "canonical_answer": "860",
+        "canonical_latex": "860",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "hours",
-          "accepted": [
-            "hours"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -69,23 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "After one hour, "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{6}"
-            },
-            {
-              "type": "text",
-              "text": " of the tank is full. Let both pipes then run for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "t"
-            },
-            {
-              "type": "text",
-              "text": " hours."
+              "text": "Count full two-minute cycles first."
             }
           ]
         },
@@ -94,15 +56,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Each cycle fills "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{1}{6}+t\\left(\\frac{1}{6}+\\frac{1}{4}\\right)=1"
+              "latex": "\\frac{5}{36}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " of the tank."
             }
           ]
         }
@@ -111,41 +73,38 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{1}{6}+\\frac{5}{12}t=1"
+              "type": "text",
+              "text": "Seven cycles fill "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{35}{36}"
+            },
+            {
+              "type": "text",
+              "text": ". The last "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{36}"
+            },
+            {
+              "type": "text",
+              "text": " takes A one third of a minute."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{5}{12}t=\\frac{5}{6}\\;\\Rightarrow\\;t=2"
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "text",
-              "text": "Total "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1+2=3"
-            },
-            {
-              "type": "text",
-              "text": " hours."
+              "text": "The total is 840 + 20 = 860 seconds."
             }
           ]
         }
@@ -157,7 +116,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Another day, both pipes are opened together on an empty tank. After a while pipe B is turned off, and A carries on alone. The tank is full exactly 4 hours after the start. For how many minutes was pipe B open?"
+          "text": "How many whole minutes does B run?"
         }
       ],
       "marks": 2,
@@ -166,18 +125,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "80",
-        "canonical_latex": "80",
+        "canonical_answer": "7",
+        "canonical_latex": "7",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "minutes",
-          "accepted": [
-            "minutes"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -185,15 +138,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Pipe A runs the whole 4 hours. Let B run for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "b"
-            },
-            {
-              "type": "text",
-              "text": " hours."
+              "text": "Identify the final pump."
             }
           ]
         },
@@ -202,15 +147,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{4}{6}+\\frac{b}{4}=1"
-            },
-            {
-              "type": "text",
-              "text": ", then change hours to minutes."
+              "text": "Count complete cycles."
             }
           ]
         }
@@ -222,8 +159,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{b}{4}=\\frac{1}{3}\\;\\Rightarrow\\;b=\\frac{4}{3}"
+              "type": "text",
+              "text": "B finishes seven turns."
             }
           ]
         },
@@ -233,12 +170,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "\\frac{4}{3}"
-            },
-            {
               "type": "text",
-              "text": " hours is 80 minutes."
+              "text": "That is 7 minutes."
             }
           ]
         }
@@ -250,7 +183,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A drain empties a full tank in 12 hours. With A, B and the drain all open from the start, how many hours does the empty tank take to fill?"
+          "text": "If B goes first instead, how many seconds does filling take?"
         }
       ],
       "marks": 2,
@@ -259,18 +192,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "3",
-        "canonical_latex": "3",
+        "canonical_answer": "870",
+        "canonical_latex": "870",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "hours",
-          "accepted": [
-            "hours"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -278,15 +205,7 @@
           "content": [
             {
               "type": "text",
-              "text": "In one hour the tank gains "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{6}+\\frac{1}{4}-\\frac{1}{12}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The complete cycles do not change."
             }
           ]
         },
@@ -295,15 +214,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Simplify that fraction, then solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "c\\times(\\text{that fraction})=1"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The slower pump now fills the last gap."
             }
           ]
         }
@@ -315,8 +226,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{2+3-1}{12}=\\frac{1}{3}"
+              "type": "text",
+              "text": "B needs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{18}{36}"
+            },
+            {
+              "type": "text",
+              "text": " minute for the last "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{36}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -326,8 +253,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "c=3"
+              "type": "text",
+              "text": "The time is 840 + 30 = 870 seconds."
             }
           ]
         }
@@ -346,6 +273,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

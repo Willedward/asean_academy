@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "g5-l5-721",
   "bank_key": "g3-sec1-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "G5",
   "primary_outcome": "5.5",
-  "title": "A block with a hole",
-  "difficulty": 5,
+  "title": "A stacked cake",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A cuboid block is 20 cm by 20 cm by 14 cm tall. A cylindrical hole of radius 7 cm is drilled straight down through the middle, from the top face to the bottom face. Take "
+      "text": "A cake is made of three solid cylinders stacked on top of each other, with their centres in a vertical line. From the bottom, their radii are 21 cm, 14 cm and 7 cm, and each is 5 cm tall. Take "
     },
     {
       "type": "inline_math",
@@ -41,7 +41,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the volume of the block that is left, in cm³."
+          "text": "Find the volume of the cake, in cm³."
         }
       ],
       "marks": 2,
@@ -50,8 +50,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "3444",
-        "canonical_latex": "3444",
+        "canonical_answer": "10780",
+        "canonical_latex": "10780",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -69,7 +69,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Subtract the cylinder's volume from the cuboid's."
+              "text": "Add the three cylinders."
             }
           ]
         },
@@ -77,12 +77,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Cylinder: "
-            },
-            {
               "type": "inline_math",
-              "latex": "\\frac{22}{7}\\times49\\times14"
+              "latex": "\\pi\\times(7^2+14^2+21^2)\\times5"
             },
             {
               "type": "text",
@@ -98,8 +94,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "5600-2156"
+              "type": "inline_math",
+              "latex": "\\frac{22}{7}\\times(49+196+441)\\times5=\\frac{22}{7}\\times686\\times5"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -109,8 +109,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3444"
+              "type": "inline_math",
+              "latex": "=10\\,780"
+            },
+            {
+              "type": "text",
+              "text": " cm³"
             }
           ]
         }
@@ -122,7 +126,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the total surface area of the block that is left, including the inside of the hole, in cm²."
+          "text": "Find the total surface area of the cake, including the bottom, in cm²."
         }
       ],
       "marks": 4,
@@ -131,8 +135,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2228",
-        "canonical_latex": "2228",
+        "canonical_answer": "4092",
+        "canonical_latex": "4092",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -150,7 +154,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Start with the cuboid's surface area, then remove the two circles cut from the top and bottom."
+              "text": "Look down on the cake from above. What area of top surface do you see altogether?"
             }
           ]
         },
@@ -159,15 +163,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Then add the curved surface of the hole, "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2\\pi rh"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The exposed top rings and the small top circle together make one circle of radius 21 cm. Then add the bottom and the three curved surfaces."
             }
           ]
         }
@@ -180,15 +176,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Cuboid: "
+              "text": "Seen from above, the top surfaces fill a circle of radius 21 cm: "
             },
             {
               "type": "inline_math",
-              "latex": "2(400)+4(280)=1920"
+              "latex": "\\frac{22}{7}\\times441=1386"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " cm²."
             }
           ]
         },
@@ -199,15 +195,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Remove two circles: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1920-2\\times154=1612"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The bottom is another 1386 cm²."
             }
           ]
         },
@@ -218,15 +206,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Inside of the hole: "
+              "text": "Curved surfaces "
             },
             {
               "type": "inline_math",
-              "latex": "2\\times\\frac{22}{7}\\times7\\times14=616"
+              "latex": "=2\\times\\frac{22}{7}\\times(7+14+21)\\times5=1320"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " cm²."
             }
           ]
         },
@@ -236,8 +224,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1612+616=2228"
+              "type": "text",
+              "text": "Total "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=1386+1386+1320=4092"
+            },
+            {
+              "type": "text",
+              "text": " cm²"
             }
           ]
         }
@@ -249,7 +245,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The metal has a mass of 2 g per cm³. Find the mass of the block, in g."
+          "text": "Every surface except the bottom is covered in icing. Find the area that is iced, in cm²."
         }
       ],
       "marks": 1,
@@ -258,15 +254,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "6888",
-        "canonical_latex": "6888",
+        "canonical_answer": "2706",
+        "canonical_latex": "2706",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "g",
+          "canonical": "cm²",
           "accepted": [
-            "g"
+            "cm²"
           ],
           "required": false
         }
@@ -277,15 +273,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Mass = volume "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\times"
-            },
-            {
-              "type": "text",
-              "text": " mass per cm³."
+              "text": "Take the bottom away from part (b)."
             }
           ]
         },
@@ -293,12 +281,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "3444\\times2"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "The bottom is a circle of radius 21 cm."
             }
           ]
         }
@@ -306,12 +290,16 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3444\\times2=6888"
+              "type": "inline_math",
+              "latex": "4092-1386=2706"
+            },
+            {
+              "type": "text",
+              "text": " cm²"
             }
           ]
         }
@@ -330,6 +318,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

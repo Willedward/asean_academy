@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n7-l4-764",
   "bank_key": "g3-sec2-n7-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "N7",
   "primary_outcome": "7.9",
-  "title": "Consecutive numbers",
-  "difficulty": 4,
+  "title": "A sliding ladder",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "This question is about consecutive whole numbers."
+      "text": "A ladder 25 m long leans against a vertical wall on level ground. Its foot is 7 m from the wall and its top is 24 m above the ground. The ladder starts to slide: its top moves down the wall and its foot moves away from the wall."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Two consecutive positive even numbers have a product of 168. Find the larger number."
+          "text": "How far, in m, has the top slid down when the foot is 15 m from the wall?"
         }
       ],
       "marks": 3,
@@ -34,12 +34,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "14",
-        "canonical_latex": "14",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "m",
+          "accepted": [
+            "m"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -47,27 +53,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the numbers be "
+              "text": "Let the top slide down "
             },
             {
               "type": "inline_math",
-              "latex": "n"
+              "latex": "d"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": " m. Use Pythagoras' theorem with the new height "
             },
             {
               "type": "inline_math",
-              "latex": "n+2"
-            },
-            {
-              "type": "text",
-              "text": ". Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n(n+2)=168"
+              "latex": "24-d"
             },
             {
               "type": "text",
@@ -80,19 +78,27 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "n^2+2n-168=0"
+              "latex": "(24-d)^2=625-225=400"
             },
             {
               "type": "text",
-              "text": ". Find two numbers that multiply to "
+              "text": ". Write "
             },
             {
               "type": "inline_math",
-              "latex": "-168"
+              "latex": "400"
             },
             {
               "type": "text",
-              "text": " and add to 2."
+              "text": " as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20^2"
+            },
+            {
+              "type": "text",
+              "text": " and factorise."
             }
           ]
         }
@@ -105,7 +111,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "n^2+2n-168=0"
+              "latex": "(24-d)^2+15^2=25^2\\;\\Rightarrow\\;(24-d)^2=400"
             }
           ]
         },
@@ -116,7 +122,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "(n+14)(n-12)=0"
+              "latex": "(24-d)^2-20^2=0\\;\\Rightarrow\\;(4-d)(44-d)=0"
             }
           ]
         },
@@ -127,11 +133,19 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "n=12"
+              "latex": "d=4"
             },
             {
               "type": "text",
-              "text": ", so the larger number is 14."
+              "text": " ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "d=44"
+            },
+            {
+              "type": "text",
+              "text": " is impossible, as the top is only 24 m high)."
             }
           ]
         }
@@ -143,7 +157,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The squares of three consecutive positive whole numbers add up to 110. Find the smallest of the three numbers."
+          "text": "At one moment, the top has slid down exactly as far as the foot has moved out. How far, in m, has the top slid down at that moment?"
         }
       ],
       "marks": 3,
@@ -152,12 +166,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "5",
-        "canonical_latex": "5",
+        "canonical_answer": "17",
+        "canonical_latex": "17",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "m",
+          "accepted": [
+            "m"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -165,27 +185,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the numbers be "
+              "text": "Let both distances be "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "d"
             },
             {
               "type": "text",
-              "text": ", "
+              "text": " m. The top is at "
             },
             {
               "type": "inline_math",
-              "latex": "x+1"
+              "latex": "24-d"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": " and the foot at "
             },
             {
               "type": "inline_math",
-              "latex": "x+2"
+              "latex": "7+d"
             },
             {
               "type": "text",
@@ -197,20 +217,16 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "3x^2+6x+5=110"
-            },
-            {
               "type": "text",
-              "text": " simplifies to "
+              "text": "Expand "
             },
             {
               "type": "inline_math",
-              "latex": "x^2+2x-35=0"
+              "latex": "(24-d)^2+(7+d)^2=625"
             },
             {
               "type": "text",
-              "text": "."
+              "text": "; the constant terms cancel."
             }
           ]
         }
@@ -223,7 +239,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x^2+(x+1)^2+(x+2)^2=110"
+              "latex": "(24-d)^2+(7+d)^2=625"
             }
           ]
         },
@@ -234,7 +250,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x^2+2x-35=(x+7)(x-5)=0"
+              "latex": "576-48d+d^2+49+14d+d^2=625\\;\\Rightarrow\\;2d^2-34d=0\\;\\Rightarrow\\;2d(d-17)=0"
             }
           ]
         },
@@ -244,8 +260,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=5"
+              "type": "inline_math",
+              "latex": "d\\neq0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d=17"
+            },
+            {
+              "type": "text",
+              "text": " m (the top is then 7 m high and the foot 24 m out)."
             }
           ]
         }
@@ -264,6 +292,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

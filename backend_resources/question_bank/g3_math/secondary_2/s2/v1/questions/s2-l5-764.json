@@ -1,33 +1,25 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s2-l5-764",
   "bank_key": "g3-sec2-s2-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "S2",
   "primary_outcome": "2.2",
-  "title": "Two balls taken together",
-  "difficulty": 5,
+  "title": "The size of a bag",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A bag holds "
+      "text": "A bag has equal positive numbers of black and white balls. Two balls are drawn uniformly without replacement. The chance of different colours is "
     },
     {
       "type": "inline_math",
-      "latex": "n"
-    },
-    {
-      "type": "text",
-      "text": " balls: 4 are red and the rest are blue. Two balls are taken out together at random, so every pair of balls is equally likely. The probability that both balls are red is "
-    },
-    {
-      "type": "inline_math",
-      "latex": "\\frac{2}{15}"
+      "latex": "\\frac{5}{9}"
     },
     {
       "type": "text",
@@ -41,15 +33,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "n"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "How many balls are in the bag?"
         }
       ],
       "marks": 4,
@@ -71,23 +55,7 @@
           "content": [
             {
               "type": "text",
-              "text": "From "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n"
-            },
-            {
-              "type": "text",
-              "text": " balls there are "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{n(n-1)}{2}"
-            },
-            {
-              "type": "text",
-              "text": " pairs. Count the pairs of red balls the same way."
+              "text": "Fix the colour of the first ball."
             }
           ]
         },
@@ -96,15 +64,7 @@
           "content": [
             {
               "type": "text",
-              "text": "There are 6 red pairs, so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{6}{n(n-1)\\div2}=\\frac{2}{15}"
-            },
-            {
-              "type": "text",
-              "text": ". Form a quadratic and factorise."
+              "text": "Whichever colour comes first, the same number of opposite balls remain."
             }
           ]
         }
@@ -113,52 +73,30 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 3,
           "content": [
             {
               "type": "text",
-              "text": "Red pairs: "
+              "text": "With k of each, the chance is k ÷ (2k − 1) = "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{4\\times3}{2}=6"
+              "latex": "\\frac{5}{9}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". Thus 9k = 10k − 5 and k = 5."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{12}{n(n-1)}=\\frac{2}{15}\\quad\\Rightarrow\\quad n(n-1)=90"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "(n-10)(n+9)=0"
-            }
-          ]
-        },
-        {
-          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n=10"
+              "type": "text",
+              "text": "There are 10 balls."
             }
           ]
         }
@@ -170,7 +108,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the probability that both balls are blue. Give your answer as a fraction in its simplest form."
+          "text": "What is the probability of matching colours? Give a fraction in lowest terms."
         }
       ],
       "marks": 2,
@@ -179,8 +117,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "1/3",
-        "canonical_latex": "\\frac{1}{3}",
+        "canonical_expression": "4/9",
+        "canonical_latex": "\\frac{4}{9}",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -194,7 +132,7 @@
           "content": [
             {
               "type": "text",
-              "text": "There are 6 blue balls and 45 pairs in all."
+              "text": "Consider the balls left."
             }
           ]
         },
@@ -203,7 +141,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Count the pairs of blue balls."
+              "text": "How many match the first?"
             }
           ]
         }
@@ -216,15 +154,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Blue pairs: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{6\\times5}{2}=15"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Four of the nine match."
             }
           ]
         },
@@ -234,8 +164,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{15}{45}=\\frac{1}{3}"
+              "type": "text",
+              "text": "The probability is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{4}{9}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -247,10 +185,76 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the probability that the two balls are different colours. Give your answer as a fraction in its simplest form."
+          "text": "If the first ball were replaced before the second draw, what would be the chance of different colours? Give a fraction in lowest terms."
         }
       ],
       "marks": 1,
+      "primary_outcome": "2.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "1/2",
+        "canonical_latex": "\\frac{1}{2}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The original balance is restored."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Half are opposite to the first."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Five of ten are opposite. That gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "label": "d",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Instead, repaint one white ball black in the original bag and draw two without replacement. Find the probability of different colours. Give a fraction in lowest terms."
+        }
+      ],
+      "marks": 2,
       "primary_outcome": "2.2",
       "secondary_outcomes": [],
       "response": {
@@ -271,7 +275,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Every pair is two red, two blue or one of each."
+              "text": "Now the first colour matters."
             }
           ]
         },
@@ -280,65 +284,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Subtract the answers for two red and two blue from 1."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "1-\\frac{6}{45}-\\frac{15}{45}=\\frac{24}{45}=\\frac{8}{15}"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 4,
-      "label": "d",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "One more red ball is put into the bag. Find the new probability that two balls taken out together are both red. Give your answer as a fraction in its simplest form."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "2.2",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "2/11",
-        "canonical_latex": "\\frac{2}{11}",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "simplest_fraction"
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The bag now holds 11 balls, 5 of them red."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Count the red pairs and all the pairs again."
+              "text": "Count mixed pairs directly."
             }
           ]
         }
@@ -351,23 +297,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Red pairs: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{5\\times4}{2}=10"
-            },
-            {
-              "type": "text",
-              "text": ". All pairs: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{11\\times10}{2}=55"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Six black and four white make 24 mixed pairs among 45."
             }
           ]
         },
@@ -377,8 +307,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{10}{55}=\\frac{2}{11}"
+              "type": "inline_math",
+              "latex": "\\frac{24}{45}"
+            },
+            {
+              "type": "text",
+              "text": " = "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{8}{15}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -397,6 +339,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

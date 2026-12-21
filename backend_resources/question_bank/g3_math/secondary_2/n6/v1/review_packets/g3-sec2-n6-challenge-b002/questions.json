@@ -1,14 +1,14 @@
 [
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n6-l4-519",
     "bank_key": "g3-sec2-n6-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "N6",
     "primary_outcome": "6.6",
-    "title": "Through two points",
+    "title": "Two points with swapped coordinates",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -21,19 +21,11 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The graph of "
+            "text": "Two different points, "
           },
           {
             "type": "inline_math",
-            "latex": "y=x^2+bx+c"
-          },
-          {
-            "type": "text",
-            "text": " passes through the points "
-          },
-          {
-            "type": "inline_math",
-            "latex": "(1,2)"
+            "latex": "P(p,\\,q)"
           },
           {
             "type": "text",
@@ -41,15 +33,23 @@
           },
           {
             "type": "inline_math",
-            "latex": "(3,6)"
+            "latex": "Q(q,\\,p)"
           },
           {
             "type": "text",
-            "text": ". Find "
+            "text": ", both lie on the graph of "
           },
           {
             "type": "inline_math",
-            "latex": "c"
+            "latex": "y=x^2-4x"
+          },
+          {
+            "type": "text",
+            "text": ". Find the value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "p+q"
           },
           {
             "type": "text",
@@ -75,11 +75,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Substitute each point into the equation to get two equations in "
+                "text": "Write down the two equations that say "
               },
               {
                 "type": "inline_math",
-                "latex": "b"
+                "latex": "P"
               },
               {
                 "type": "text",
@@ -87,11 +87,11 @@
               },
               {
                 "type": "inline_math",
-                "latex": "c"
+                "latex": "Q"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " are on the graph."
               }
             ]
           },
@@ -100,31 +100,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "You should get "
+                "text": "Subtract one equation from the other and factorise. You know that "
               },
               {
                 "type": "inline_math",
-                "latex": "b+c=1"
+                "latex": "p\\neq q"
               },
               {
                 "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "3b+c=-3"
-              },
-              {
-                "type": "text",
-                "text": ". Subtract to find "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b"
-              },
-              {
-                "type": "text",
-                "text": " first."
+                "text": "."
               }
             ]
           }
@@ -134,8 +118,20 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "1+b+c=2,\\quad b+c=1"
+                "type": "inline_math",
+                "latex": "q=p^2-4p"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p=q^2-4q"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -145,8 +141,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "9+3b+c=6,\\quad 3b+c=-3"
+                "type": "text",
+                "text": "Subtracting: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "q-p=(p^2-q^2)-4(p-q)=(p-q)(p+q-4)"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -156,8 +160,28 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2b=-4,\\quad b=-2"
+                "type": "inline_math",
+                "latex": "p\\neq q"
+              },
+              {
+                "type": "text",
+                "text": ", so divide by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p-q"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-1=p+q-4"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -168,7 +192,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "c=3"
+                "latex": "p+q=3"
               }
             ],
             "mark_type": "A",
@@ -189,19 +213,19 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n6-l4-520",
     "bank_key": "g3-sec2-n6-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "N6",
     "primary_outcome": "6.6",
-    "title": "A rectangle of given area",
+    "title": "The price of a coffee",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -214,213 +238,17 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A rectangle has a perimeter of 36 cm. One side is "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": " cm long, so its area is "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y=x(18-x)"
-          },
-          {
-            "type": "text",
-            "text": " cm². Find the two possible values of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": " when the area is 77 cm²."
+            "text": "A café sells 205 cups of coffee a day at \\$2.00 a cup. For every 10 cents it adds to the price, it sells 5 fewer cups a day, and for every 10 cents it takes off the price, it sells 5 more cups a day. The price is always a whole number of 10 cents. Find the greatest possible daily takings from coffee, in dollars."
           }
         ],
         "marks": 4,
         "primary_outcome": "6.6",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "ordered_numeric_list",
-          "canonical_expression": "[7,11]",
-          "canonical_latex": "7,\\;11",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "order": "ascending",
-            "allow_equivalent_fractions": true
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Set "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x(18-x)=77"
-              },
-              {
-                "type": "text",
-                "text": " and rearrange into the form "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x^2+bx+c=0"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Factorise "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x^2-18x+77"
-              },
-              {
-                "type": "text",
-                "text": ": find two numbers that multiply to 77 and add to 18."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "18x-x^2=77"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x^2-18x+77=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "(x-7)(x-11)=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x=7\\text{ or }x=11"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 4,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "n6-l4-521",
-    "bank_key": "g3-sec2-n6-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_2",
-    "topic_code": "N6",
-    "primary_outcome": "6.7",
-    "title": "From the line of symmetry to the minimum",
-    "difficulty": 4,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [],
-    "parts": [
-      {
-        "position": 1,
-        "label": null,
-        "prompt": [
-          {
-            "type": "text",
-            "text": "The graph of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y=2x^2+bx+7"
-          },
-          {
-            "type": "text",
-            "text": " has the line "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x=3"
-          },
-          {
-            "type": "text",
-            "text": " as its line of symmetry. Find the minimum value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 4,
-        "primary_outcome": "6.7",
-        "secondary_outcomes": [],
-        "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "-11",
-          "canonical_latex": "-11",
+          "canonical_answer": "465",
+          "canonical_latex": "465",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -432,23 +260,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The line of symmetry of "
+                "text": "Let the price be raised by "
               },
               {
                 "type": "inline_math",
-                "latex": "y=ax^2+bx+c"
+                "latex": "n"
               },
               {
                 "type": "text",
-                "text": " is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=-\\frac{b}{2a}"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " lots of 10 cents. Write the takings as a product of two brackets, and find when each bracket is zero."
               }
             ]
           },
@@ -457,23 +277,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find "
+                "text": "The takings are "
               },
               {
                 "type": "inline_math",
-                "latex": "b"
+                "latex": "0.5(20+n)(41-n)"
               },
               {
                 "type": "text",
-                "text": ", then substitute "
+                "text": ". The graph is symmetrical about the line halfway between its zeros, but "
               },
               {
                 "type": "inline_math",
-                "latex": "x=3"
+                "latex": "n"
               },
               {
                 "type": "text",
-                "text": " to find the minimum value."
+                "text": " must be a whole number."
               }
             ]
           }
@@ -483,8 +303,16 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "-\\frac{b}{4}=3"
+                "type": "text",
+                "text": "Takings "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=(2+0.1n)(205-5n)=0.5(20+n)(41-n)"
+              },
+              {
+                "type": "text",
+                "text": " dollars."
               }
             ],
             "mark_type": "M",
@@ -494,8 +322,32 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "b=-12"
+                "type": "text",
+                "text": "The takings are zero when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=-20"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=41"
+              },
+              {
+                "type": "text",
+                "text": ", so the graph is symmetrical about "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=10.5"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -505,8 +357,28 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "y=2(3)^2-12(3)+7"
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " must be a whole number, so the best values are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=10"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=11"
+              },
+              {
+                "type": "text",
+                "text": ", which give equal takings."
               }
             ],
             "mark_type": "M",
@@ -517,7 +389,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "-11"
+                "latex": "0.5\\times30\\times31=465"
               }
             ],
             "mark_type": "A",
@@ -538,20 +410,20 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "n6-l5-508",
+    "revision": 2,
+    "stable_key": "n6-l4-521",
     "bank_key": "g3-sec2-n6-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "N6",
     "primary_outcome": "6.7",
-    "title": "Touching the x-axis",
-    "difficulty": 5,
+    "title": "Over the wall",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -563,31 +435,31 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The graph of "
+            "text": "A ball is thrown from a point "
           },
           {
             "type": "inline_math",
-            "latex": "y=x^2+px+q"
+            "latex": "O"
           },
           {
             "type": "text",
-            "text": " passes through "
+            "text": " on level ground and lands on the ground 10 m from "
           },
           {
             "type": "inline_math",
-            "latex": "(0,9)"
+            "latex": "O"
           },
           {
             "type": "text",
-            "text": " and touches the "
+            "text": ". Its path is part of the graph of "
           },
           {
             "type": "inline_math",
-            "latex": "x"
+            "latex": "y=ax^2+bx"
           },
           {
             "type": "text",
-            "text": "-axis at exactly one point. Its line of symmetry is to the right of the "
+            "text": ", where "
           },
           {
             "type": "inline_math",
@@ -595,11 +467,278 @@
           },
           {
             "type": "text",
-            "text": "-axis. Find "
+            "text": " m is its height when it is "
           },
           {
             "type": "inline_math",
-            "latex": "p"
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": " m from "
+          },
+          {
+            "type": "inline_math",
+            "latex": "O"
+          },
+          {
+            "type": "text",
+            "text": ", measured horizontally. On the way, the ball just passes over the top of a vertical wall that is 4.8 m high and stands 2 m from "
+          },
+          {
+            "type": "inline_math",
+            "latex": "O"
+          },
+          {
+            "type": "text",
+            "text": ". Find the greatest height of the ball, in m."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "6.7",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "7.5",
+          "canonical_latex": "7.5",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "m",
+            "accepted": [
+              "m"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The graph meets the "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": "-axis at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=0"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=10"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=kx(10-x)"
+              },
+              {
+                "type": "text",
+                "text": " for some number "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the top of the wall to find "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": ". Where is the line of symmetry?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The ball is at height 0 when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=0"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=10"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=kx(10-x)"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "At the wall, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k\\times2\\times8=4.8"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=0.3"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "By symmetry, the greatest height is halfway between 0 and 10, at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=5"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "0.3\\times5\\times5=7.5"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 4,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n6-l5-508",
+    "bank_key": "g3-sec2-n6-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "N6",
+    "primary_outcome": "6.7",
+    "title": "Exactly nine integers",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "inline_math",
+            "latex": "a"
+          },
+          {
+            "type": "text",
+            "text": " is a positive whole number. For exactly 9 integer values of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": ", the value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y=(x-a)(x-3a)"
+          },
+          {
+            "type": "text",
+            "text": " is negative. Find the minimum value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y"
           },
           {
             "type": "text",
@@ -612,8 +751,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "-6",
-          "canonical_latex": "-6",
+          "canonical_answer": "-25",
+          "canonical_latex": "-25",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -625,23 +764,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The point "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(0,9)"
-              },
-              {
-                "type": "text",
-                "text": " gives "
-              },
-              {
-                "type": "inline_math",
-                "latex": "q"
-              },
-              {
-                "type": "text",
-                "text": ". A graph that touches the "
+                "text": "Sketch the graph. It crosses the "
               },
               {
                 "type": "inline_math",
@@ -649,15 +772,31 @@
               },
               {
                 "type": "text",
-                "text": "-axis at one point has its minimum point on the "
+                "text": "-axis at "
               },
               {
                 "type": "inline_math",
-                "latex": "x"
+                "latex": "x=a"
               },
               {
                 "type": "text",
-                "text": "-axis."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=3a"
+              },
+              {
+                "type": "text",
+                "text": ". Where is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": " negative?"
               }
             ]
           },
@@ -665,16 +804,28 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "y<0"
+              },
+              {
                 "type": "text",
-                "text": "Complete the square: "
+                "text": " for the integers strictly between "
               },
               {
                 "type": "inline_math",
-                "latex": "y=\\left(x+\\frac{p}{2}\\right)^2+9-\\frac{p^2}{4}"
+                "latex": "a"
               },
               {
                 "type": "text",
-                "text": ". The minimum value must be 0."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3a"
+              },
+              {
+                "type": "text",
+                "text": ". How many are there? Then use the line of symmetry."
               }
             ]
           }
@@ -684,8 +835,32 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "q=9"
+                "type": "text",
+                "text": "The graph crosses the "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": "-axis at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=a"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=3a"
+              },
+              {
+                "type": "text",
+                "text": " and is below the axis between them."
               }
             ],
             "mark_type": "M",
@@ -696,11 +871,66 @@
             "content": [
               {
                 "type": "text",
-                "text": "Minimum value: "
+                "text": "The integers strictly between "
               },
               {
                 "type": "inline_math",
-                "latex": "9-\\frac{p^2}{4}=0"
+                "latex": "a"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3a"
+              },
+              {
+                "type": "text",
+                "text": " are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a+1,\\ldots,3a-1"
+              },
+              {
+                "type": "text",
+                "text": ": there are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2a-1"
+              },
+              {
+                "type": "text",
+                "text": " of them."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "2a-1=9"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=5"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=(x-5)(x-15)"
               },
               {
                 "type": "text",
@@ -711,30 +941,19 @@
             "mark_value": 1
           },
           {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "p^2=36,\\quad p=\\pm6"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
             "position": 4,
             "content": [
               {
                 "type": "text",
-                "text": "The line of symmetry is "
+                "text": "The minimum is on the line of symmetry, "
               },
               {
                 "type": "inline_math",
-                "latex": "x=-\\frac{p}{2}"
+                "latex": "x=10"
               },
               {
                 "type": "text",
-                "text": ", which must be positive."
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -745,7 +964,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "p=-6"
+                "latex": "y=5\\times(-5)=-25"
               }
             ],
             "mark_type": "A",
@@ -766,7 +985,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   }
 ]
