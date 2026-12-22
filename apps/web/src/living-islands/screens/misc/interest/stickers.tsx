@@ -8,7 +8,7 @@
  * screen readers, everything inside is hidden. `backface-visibility: hidden` keeps tiny text in tilted cards from
  * blurring on Windows Chrome (F-090).
  * ---------------------------------------------------------------------------------------------- */
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import { HornbillPortrait } from "../../../components/hornbills";
 import { FLOAT } from "./calm-ui";
@@ -16,22 +16,32 @@ import { FLOAT } from "./calm-ui";
 const CANVAS_W = 360;
 
 /** A crop of a 360 x 780 app screen, scaled to `w` px wide, showing `h` px from `top` (canvas px). */
-export function ScreenCrop({ w, h, top = 0, children, className = "" }: { w: number; h: number; top?: number; children: ReactNode; className?: string }) {
+export function ScreenCrop({ w, h, top = 0, pan = false, children, className = "" }: { w: number; h: number; top?: number;
+  /** 20 Dec 2026: the screen inside slowly scrolls a little, as if someone were using it (hero only, see landing-motion.ts). */
+  pan?: boolean; children: ReactNode; className?: string }) {
   const k = w / CANVAS_W;
   return (
     <div aria-hidden="true" className={`relative overflow-hidden rounded-[12px] ${className}`} style={{ width: w, height: h }}>
-      <div className="absolute left-0 origin-top-left" style={{ width: CANVAS_W, height: 780, top: -top * k, transform: `scale(${k})` }}>{children}</div>
+      <div className={`absolute left-0 origin-top-left${pan ? " ns-pan" : ""}`} style={{ width: CANVAS_W, height: 780, top: -top * k, transform: `scale(${k})` }}>{children}</div>
     </div>
   );
 }
 
 const TONES = { sea: "bg-[#d5e9e6]", cream: "bg-[#fff3dc]", gold: "bg-[#fbe2a8]", coral: "bg-[#f7d3c4]", white: "bg-white", mint: "bg-[#cdeadf]" } as const;
 
-/** One tilted card. `tilt` in degrees. A still picture. */
-export function Sticker({ tone, tilt, className = "", children, caption }: { tone: keyof typeof TONES; tilt: number; className?: string; children: ReactNode; caption?: string }) {
+/* 20 Dec 2026: how each hero card drifts (seconds, px, px, degrees) and how far it follows the mouse on a laptop.
+   Different numbers per card so they never move in step. Only used when motion is allowed (landing-motion.ts). */
+const DRIFT: [number, number, number, number, number][] = [
+  [7.4, 6, 9, 1.4, 14], [8.6, -7, 7, -1.2, 9], [6.8, 5, 10, -1.6, 16], [9.2, -6, 8, 1.2, 11], [7.9, 4, 6, 1, 6], [8.2, -5, 9, -1.3, 12],
+];
+
+/** One tilted card. `tilt` in degrees. A still picture; in the hero it may drift (`drift` = its place in the group). */
+export function Sticker({ tone, tilt, className = "", children, caption, drift }: { tone: keyof typeof TONES; tilt: number; className?: string; children: ReactNode; caption?: string; drift?: number }) {
+  const d = drift === undefined ? undefined : DRIFT[drift % DRIFT.length]!;
+  const vars = d && ({ "--i": drift, "--dur": `${d[0]}s`, "--dx": `${d[1]}px`, "--dy": `${d[2]}px`, "--dr": `${d[3]}deg`, "--depth": d[4] } as CSSProperties);
   return (
-    <div aria-hidden="true" className={`absolute [backface-visibility:hidden] ${className}`} style={{ rotate: `${tilt}deg` }}>
-      <div className={`flex flex-col gap-2 rounded-[20px] p-2.5 ${TONES[tone]} ${FLOAT}`}>
+    <div aria-hidden="true" className={`ns-art absolute [backface-visibility:hidden] ${d ? "ns-card" : ""} ${className}`} style={{ rotate: `${tilt}deg`, ...vars }}>
+      <div className={`flex flex-col gap-2 rounded-[20px] p-2.5 ${TONES[tone]} ${FLOAT} ${d ? "ns-drift" : ""}`}>
         {children}
         {caption && <span className="px-1 pb-0.5 font-[Figtree,sans-serif] text-[12px] leading-none font-bold tracking-[.02em] text-[#0f3d40]/70">{caption}</span>}
       </div>

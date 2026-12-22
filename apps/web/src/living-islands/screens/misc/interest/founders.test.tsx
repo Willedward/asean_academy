@@ -110,20 +110,36 @@ describe("the founders block", () => {
 });
 
 describe("the landing page", () => {
+  it("remembers the landing theme without changing the learner theme", () => {
+    const previous = document.documentElement.dataset.theme;
+    const page = render(<InterestPage />);
+    fireEvent.click(screen.getByRole("button", { name: "Dark" }));
+    expect(page.container.querySelector(".ns-land")).toHaveAttribute("data-theme", "dark");
+    expect(document.documentElement.dataset.theme).toBe(previous);
+    page.unmount();
+    render(<InterestPage lang="id" />);
+    expect(screen.getByRole("button", { name: "Gelap" })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Otomatis" }));
+    expect(screen.getByRole("button", { name: "Otomatis" })).toHaveAttribute("aria-pressed", "true");
+    localStorage.removeItem("ns-theme");
+  });
+
   for (const lang of ["en", "id"] as const) {
     it(`puts the founders right after the dates, leads with Secondary 3, and shows no bracket text in the founders block (${lang})`, () => {
       const onAction = vi.fn();
       const { container } = render(<InterestPage lang={lang} onAction={onAction} />);
       const ids = [...container.querySelectorAll("section[aria-labelledby]")].map((s) => s.getAttribute("aria-labelledby"));
       expect(ids.indexOf("nx-team")).toBe(ids.indexOf("nx-dates") + 1);
-      /* the founders' part of the page: no bracket text (the hero's [BETA MONTH] chip is a known placeholder) */
-      for (const id of ["nx-team", "nx-check"]) expect(container.querySelector(`section[aria-labelledby=${id}]`)?.textContent, id).not.toMatch(/[[\]]/);
+      expect(container.querySelectorAll(".fcard")).toHaveLength(2);
+      expect(container.querySelector(".fcard img")).toHaveAttribute("src", "/founders/william.webp");
+      expect(container.textContent).toContain(lang === "en" ? "January 2027" : "Januari 2027");
+      expect(container.textContent).not.toMatch(/BETA MONTH|BULAN BETA/);
       expect(container.textContent).not.toMatch(/SD kelas 5 (to|sampai) SMP kelas 8/);
       expect(container.textContent).not.toMatch(/marked by former scholars|dinilai oleh alumni/);
       const tabs = screen.getAllByRole("tab").map((x) => x.textContent);
       expect(tabs[0]).toBe("Secondary 3");
       expect(tabs[1]).toMatch(lang === "id" ? /menyusul/ : /coming later/);
-      fireEvent.click(container.querySelector<HTMLButtonElement>(".fd-band button")!);
+      fireEvent.click(screen.getByRole("button", { name: /or try the free|atau coba cek/i }));
       expect(onAction).toHaveBeenCalledWith("short-check");
     });
   }
