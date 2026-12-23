@@ -90,8 +90,7 @@ export function EnglishMockCard() {
         <Eyebrow>FULL MOCK · SECTION 1</Eyebrow>
         <H2>Practise the whole paper</H2>
         <Muted className="mt-1">
-          Each mock follows the reported 90-minute format. It is practice, not
-          an official score. Section 2 is the separate timed composition.
+          Paper 1 lasts 90 minutes. Submit each group before time runs out. Only submitted answers count, and leaving will not pause the timer. After a 10-minute break, choose one of two topics and type your composition in 30 minutes. Your last saved draft is submitted automatically.
         </Muted>
       </div>
       <ul className="m-0 flex list-none flex-col gap-3 p-0">
@@ -106,7 +105,7 @@ export function EnglishMockCard() {
               <div className="mt-2 flex flex-wrap gap-2">
                 <Tag icon={Clock}>{mock.estimated_minutes} minutes</Tag>
                 {mock.expected_part_count ? (
-                  <Tag>{mock.expected_part_count} scored parts</Tag>
+                  <Tag>{mock.expected_part_count} marks</Tag>
                 ) : null}
               </div>
             </div>
@@ -134,7 +133,7 @@ export function EnglishMockCard() {
                 icon={ArrowRight}
                 href={`/english/diagnostics/${mock.result_session_id}/result`}
               >
-                View results
+                View results and composition
               </Button>
             ) : null}
             {mock.status === "locked" ? (

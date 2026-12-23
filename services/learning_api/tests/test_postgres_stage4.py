@@ -1551,4 +1551,22 @@ def test_postgres_english_full_mock_sessions_are_separate_per_form():
     assert repository.next_assignment(learner_id, sessions["mock_b"]["session_id"])[
         "question_key"
     ] == "ev-l5-102"
-
+    sid = sessions["mock_a"]["session_id"]
+    with psycopg.connect(database_url) as connection:
+        connection.execute(
+            "update english_diagnostic_sessions set started_at=now()-interval '101 minutes' where id=%s",
+            (sid,),
+        )
+    assert repository.next_assignment(learner_id, sid) is None
+    expired = repository.latest(learner_id, "mock_a")
+    assert expired["status"] == "completed"
+    assert expired["completed_at"] == expired["deadline_at"]
+    assert expired["score"] == 0 and expired["total_parts"] == 60
+    assert sum(row["total_parts"] for row in expired["task_scores"]) == 60
+    assert repository.session(learner_id, sid)["status"] == "completed"
+    assert repository.latest(learner_id, "mock_b")["status"] == "active"
+    data = dict(topic="narrative", text="The day began", version=0, submit=False)
+    repository.save_composition(learner_id, sid, data)
+    assert repository.session(learner_id, sid)["composition_response"]["text"] == data["text"]
+    result = repository.save_composition(learner_id, sid, dict(data, version=1, submit=True))
+    assert result["composition_response"]["submitted_at"]

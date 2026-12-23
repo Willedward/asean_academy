@@ -229,18 +229,14 @@ class EnglishEssaySelfReviewCriterionRequest(ApiModel):
     criterion_key: str = Field(pattern=r"^[a-z][a-z0-9_]+$")
     selected_band_level: int = Field(ge=1, le=5)
     evidence_note: Annotated[str, StringConstraints(min_length=1, max_length=1000)]
-    improvement_action: Annotated[
-        str, StringConstraints(min_length=1, max_length=1000)
-    ]
+    improvement_action: Annotated[str, StringConstraints(min_length=1, max_length=1000)]
 
 
 class CreateEnglishEssaySelfReviewRequest(ApiModel):
     criterion_reflections: list[EnglishEssaySelfReviewCriterionRequest] = Field(
         min_length=3, max_length=6
     )
-    overall_reflection: Annotated[
-        str, StringConstraints(min_length=1, max_length=2000)
-    ]
+    overall_reflection: Annotated[str, StringConstraints(min_length=1, max_length=2000)]
     disclaimer_acknowledged: Literal[True]
 
 
@@ -373,9 +369,7 @@ class EnglishEssayFeedbackCriterionReportResponse(ApiModel):
     criterion_key: str
     criterion_title: str
     preparation_level: int | None = Field(default=None, ge=1, le=5)
-    evidence_spans: list[EnglishEssayEvidenceSpanResponse] = Field(
-        default_factory=list
-    )
+    evidence_spans: list[EnglishEssayEvidenceSpanResponse] = Field(default_factory=list)
     observed_evidence: str | None = None
     what_works: str
     next_step: str
@@ -396,9 +390,7 @@ class CreateEnglishEssayUsefulnessRequest(ApiModel):
     feedback_id: UUID
     feedback_source: EnglishEssayFeedbackSource
     rating: EnglishEssayUsefulnessRating
-    note: Annotated[
-        str | None, StringConstraints(strip_whitespace=True, max_length=1000)
-    ] = None
+    note: Annotated[str | None, StringConstraints(strip_whitespace=True, max_length=1000)] = None
 
 
 class EnglishEssayFeedbackReportDetailResponse(ApiModel):
@@ -407,9 +399,9 @@ class EnglishEssayFeedbackReportDetailResponse(ApiModel):
     rubric_key: str
     rubric_revision: int = Field(ge=1)
     feedback_source: EnglishEssayFeedbackSource
-    preparation_estimate: Literal[
-        "limited", "emerging", "developing", "secure", "strong"
-    ] | None = None
+    preparation_estimate: (
+        Literal["limited", "emerging", "developing", "secure", "strong"] | None
+    ) = None
     criterion_feedback: list[EnglishEssayFeedbackCriterionReportResponse]
     overall_summary: str
     strengths: list[str] = Field(min_length=1)
@@ -546,7 +538,28 @@ class EnglishDiagnosticTaskScoreResponse(ApiModel):
     recommended_lesson_title: str
 
 
+class EnglishCompositionSave(ApiModel):
+    topic: Literal["narrative", "discursive"]
+    text: str = Field(max_length=12000)
+    version: int = Field(ge=0)
+    submit: bool = False
+
+
+class EnglishCompositionWindow(ApiModel):
+    topic: Literal["narrative", "discursive"] | None = None
+    text: str = ""
+    version: int = 0
+    submitted_at: datetime | None = None
+    starts_at: datetime
+    ends_at: datetime
+    narrative: str | None = None
+    discursive: str | None = None
+
+
 class EnglishDiagnosticSessionResponse(ApiModel):
+    composition: EnglishCompositionWindow | None = None
+    deadline_at: datetime | None = None
+    server_now: datetime | None = None
     session_id: str
     status: Literal["active", "completed"]
     purpose: EnglishDiagnosticPurpose
@@ -673,18 +686,14 @@ class SubmitEnglishAttemptRequest(ApiModel):
     session_id: str
     question_key: str = Field(pattern=r"^(ev|eg|eb|eo|er|ex)-l[1-5]-[0-9]{3,4}$")
     question_revision: int = Field(ge=1)
-    answers: dict[str, EnglishAnswerText | EnglishAnswerList] = Field(
-        min_length=1, max_length=20
-    )
+    answers: dict[str, EnglishAnswerText | EnglishAnswerList] = Field(min_length=1, max_length=20)
 
 
 class SubmitEnglishCheckpointAttemptRequest(ApiModel):
     session_id: str
     question_key: str = Field(pattern=r"^(ev|eg|eb|eo|er|ex)-l[1-5]-[0-9]{3,4}$")
     question_revision: int = Field(ge=1)
-    answers: dict[str, EnglishAnswerText | EnglishAnswerList] = Field(
-        min_length=1, max_length=20
-    )
+    answers: dict[str, EnglishAnswerText | EnglishAnswerList] = Field(min_length=1, max_length=20)
 
 
 class SubmitEnglishDiagnosticAttemptRequest(SubmitEnglishCheckpointAttemptRequest):
