@@ -4686,8 +4686,8 @@ def test_full_mocks_unlock_in_order_and_hide_answers_until_the_end():
     app = application()
     mocks = request(app, "GET", "/api/v1/english/mocks")
     assert mocks.status_code == 200, mocks.text
-    # Mocks C and D are pinned before their questions land, so they show as in preparation.
-    pending = ["content_pending", "content_pending"]
+    # Mocks C and D now have their questions, so all four start locked.
+    pending = ["locked", "locked"]
     assert [item["purpose"] for item in mocks.json()["mocks"]] == [
         "mock_a",
         "mock_b",
