@@ -2,7 +2,9 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { AdminPaymentsPanel } from "@/components/admin-payments-panel";
-import { amountDigits, lastAccessDay, rupiah, whatsappLink, whatsappMessage } from "@/lib/api/payments";
+import {
+  amountDigits, lastAccessDay, normalizeWhatsapp, paymentCall, rupiah, whatsappLink, whatsappMessage,
+} from "@/lib/api/payments";
 
 import { OverseasDetails, PayForm } from "./pay-form";
 import { isRenewalDue, PayStatus } from "./pay-status";
@@ -184,6 +186,65 @@ describe("Paying from outside Indonesia", () => {
     expect(sent.amount_hold_token).toBe("hold-p1-0123456789abcdef");
     expect(sent.parent_email).toBe("ibu@example.com");
     expect(sent.screenshot.media_type).toBe("image/jpeg");
+  });
+});
+
+/** Fills in step 3 and sends it, the way a parent would. */
+async function fillAndSend(container: HTMLElement, whatsapp: string) {
+  for (const [label, value] of [[/Your child's email/, "kid@example.com"], [/Type your child's email again/, "kid@example.com"],
+    [/Your name/, "Ibu"], [/WhatsApp/, whatsapp], [/born in/, "2012-05"]] as const) {
+    fireEvent.change(screen.getByLabelText(label), { target: { value } });
+  }
+  fireEvent.click(screen.getByLabelText(/I have read the privacy notice/));
+  fireEvent.click(screen.getByLabelText(/AI tutor/));
+  const bytes = new Uint8Array([0xff, 0xd8, 0xff, 0xe0]);
+  const receipt = Object.assign(new File([bytes], "receipt.jpg", { type: "image/jpeg" }), { arrayBuffer: async () => bytes.buffer });
+  fireEvent.change(screen.getByLabelText(/Screenshot or receipt/), { target: { files: [receipt] } });
+  fireEvent.submit(container.querySelector("form")!);
+}
+
+describe("WhatsApp numbers and form errors", () => {
+  it("turns an Indonesian 08... number into +628...", () => {
+    expect(normalizeWhatsapp("0812 3456 7890")).toBe("+6281234567890");
+    expect(normalizeWhatsapp("0812-3456-7890")).toBe("+6281234567890");
+    expect(normalizeWhatsapp("+62 812 3456 7890")).toBe("+6281234567890");
+    expect(normalizeWhatsapp("+65 9123 4567")).toBe("+6591234567");
+    expect(normalizeWhatsapp("81234567890")).toBeNull();
+    expect(normalizeWhatsapp("0812")).toBeNull();
+  });
+
+  it("sends a number typed as 0812... as +62812...", async () => {
+    const fetchMock = respond({
+      "payments/options": qris, "payments/amount": hold, payments: { status_token: "t", reference: "NSP-ABC234" },
+    });
+    const onSubmitted = vi.fn();
+    const { container } = render(<PayForm onSubmitted={onSubmitted} />);
+    await screen.findByTestId("pay-amount");
+    await fillAndSend(container, "0812 3456 7890");
+    await waitFor(() => expect(onSubmitted).toHaveBeenCalled());
+    const sent = JSON.parse(String(fetchMock.mock.calls.find(([url]) => String(url) === "/api/v1/payments")?.[1]?.body));
+    expect(sent.parent_whatsapp).toBe("+6281234567890");
+  });
+
+  it("refuses a number that is not a phone number before sending anything", async () => {
+    const fetchMock = respond({ "payments/options": qris, "payments/amount": hold });
+    const { container } = render(<PayForm />);
+    await screen.findByTestId("pay-amount");
+    await fillAndSend(container, "12345");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Check your WhatsApp number");
+    expect(fetchMock).toHaveBeenCalledTimes(2); // The options and the amount; nothing was sent.
+  });
+
+  it("names the refused field from the API's details.fields, not the API contract message", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({
+      error: {
+        code: "validation_error", message: "The request did not match the API contract.",
+        details: { fields: [{ loc: ["body", "parent_agreement", "birth_month"], msg: "Value error, Students must be at least 12 years old.", type: "value_error" }] },
+      },
+    }), { status: 422, headers: { "content-type": "application/json" } })));
+    const caught: Error = await paymentCall("payments", {}).then(() => new Error("no error"), (error: Error) => error);
+    expect(caught.message).toContain("Birth month: Students must be at least 12 years old.");
+    expect(caught.message).not.toContain("API contract");
   });
 });
 
