@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-import { choiceFrom, PayForm } from "@/components/payments/pay-form";
+import { PayForm } from "@/components/payments/pay-form";
+import { choiceFrom } from "@/lib/api/payments";
 
 export const metadata: Metadata = { title: "Subscribe", robots: { index: false } };
 
