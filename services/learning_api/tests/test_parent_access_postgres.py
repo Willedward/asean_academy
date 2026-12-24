@@ -90,3 +90,18 @@ def test_a_parent_sees_only_linked_children(family):  # noqa: F811
     linked_children(app, users, as_user)
     as_user("other")
     assert request(app, "GET", "/api/v1/parent/children").json()["children"] == []
+
+
+def test_linking_keeps_the_ai_tutor_a_paying_parent_agreed_to(family):  # noqa: F811
+    """The pay form can't be sent without the AI tutor box, so linking must not turn the tutor off."""
+    app, users, as_user, url = family
+    payment(url, email=f"{users['child']}@example.test", student=users["child"], days_left=10)
+    (child,) = linked_children(app, users, as_user)
+    assert child["consents"]["aiTutor"] is True
+
+
+def test_linking_without_an_approved_parent_payment_leaves_the_ai_tutor_off(family):  # noqa: F811
+    app, users, as_user, url = family
+    payment(url, email=f"{users['child']}@example.test", status="awaiting_approval")
+    (child,) = linked_children(app, users, as_user)
+    assert child["consents"]["aiTutor"] is False

@@ -298,10 +298,34 @@ class ParentRepository:
                 "update guardian_link_codes set used_at = now(), used_by = %s where id = %s",
                 (guardian.learner_id, row["id"]),
             )
-            # Learning data is required, so linking records it as agreed. Every other switch starts off.
-            if not self._consents(connection, str(row["student_id"]))["learning"]:
-                self._record(connection, str(row["student_id"]), guardian.learner_id, {"learning": True}, request_id)
+            # Learning data is required, so linking records it as agreed. Every other switch starts off,
+            # except the AI tutor when a parent already agreed to it on the pay form (see _paid_tutor_agreement).
+            student_id = str(row["student_id"])
+            if not self._consents(connection, student_id)["learning"]:
+                self._record(connection, student_id, guardian.learner_id, {"learning": True}, request_id)
+            if not self._has_choice(connection, student_id, "aiTutor") and self._paid_tutor_agreement(connection, student_id):
+                self._record(connection, student_id, guardian.learner_id, {"aiTutor": True}, request_id)
         return self.children(guardian.learner_id)
+
+    def _has_choice(self, connection, student_id: str, key: str) -> bool:
+        return connection.execute(
+            "select 1 from guardian_consent_events where student_id = %s and consent_key = %s limit 1",
+            (student_id, key),
+        ).fetchone() is not None
+
+    def _paid_tutor_agreement(self, connection, student_id: str) -> bool:
+        """True when a parent sent an approved payment for this child through the pay form. The form cannot be
+        sent without ticking the AI tutor box (PaymentSubmission.agreed_tutor, and agreed_tutor on a tutor
+        upgrade), so that parent already agreed to the tutor. Payments staff record by hand have created_by set
+        and no such box, so they don't count. Without this, linking a parent turned the paid-for tutor off."""
+        return connection.execute(
+            """select 1 from payment_requests
+               where (student_id = %(s)s or (student_id is null and child_email =
+                      (select lower(btrim(email)) from profiles where id = %(s)s)))
+                 and status = 'approved' and created_by is null and submitted_at is not null
+               limit 1""",
+            {"s": student_id},
+        ).fetchone() is not None
 
     def _consents(self, connection, student_id: str) -> dict[str, bool]:
         rows = connection.execute(
