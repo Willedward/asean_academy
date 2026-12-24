@@ -5303,7 +5303,7 @@ export interface components {
         /** CreateEnglishDiagnosticSessionRequest */
         CreateEnglishDiagnosticSessionRequest: {
             /** Expected Purpose */
-            expected_purpose?: ("baseline" | "endline" | "mock_a" | "mock_b") | null;
+            expected_purpose?: ("baseline" | "endline" | "mock_a" | "mock_b" | "mock_c" | "mock_d") | null;
         };
         /** CreateEnglishEssayDraftRequest */
         CreateEnglishEssayDraftRequest: {
@@ -5365,7 +5365,7 @@ export interface components {
              * Purpose
              * @enum {string}
              */
-            purpose: "mock_a" | "mock_b";
+            purpose: "mock_a" | "mock_b" | "mock_c" | "mock_d";
         };
         /** CreateEnglishPracticeSessionRequest */
         CreateEnglishPracticeSessionRequest: {
@@ -6163,7 +6163,7 @@ export interface components {
             /** Message */
             message: string;
             /** Purpose */
-            purpose?: ("baseline" | "endline" | "mock_a" | "mock_b") | null;
+            purpose?: ("baseline" | "endline" | "mock_a" | "mock_b" | "mock_c" | "mock_d") | null;
             /** Question Count */
             question_count?: number | null;
             /** Result Session Id */
@@ -6205,7 +6205,7 @@ export interface components {
              * Purpose
              * @enum {string}
              */
-            purpose: "baseline" | "endline" | "mock_a" | "mock_b";
+            purpose: "baseline" | "endline" | "mock_a" | "mock_b" | "mock_c" | "mock_d";
             /** Question Count */
             question_count: number;
             /** Resolved Count */
@@ -7099,7 +7099,7 @@ export interface components {
              * Purpose
              * @enum {string}
              */
-            purpose: "mock_a" | "mock_b";
+            purpose: "mock_a" | "mock_b" | "mock_c" | "mock_d";
             /** Result Session Id */
             result_session_id?: string | null;
             /** Session Id */

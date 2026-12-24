@@ -14,8 +14,8 @@ EnglishLessonState = Literal[
     "not_started", "in_progress", "practice_completed", "proficient", "mastered"
 ]
 EnglishPracticeMode = Literal["guided_practice", "retry_review"]
-EnglishDiagnosticPurpose = Literal["baseline", "endline", "mock_a", "mock_b"]
-EnglishMockPurpose = Literal["mock_a", "mock_b"]
+EnglishDiagnosticPurpose = Literal["baseline", "endline", "mock_a", "mock_b", "mock_c", "mock_d"]
+EnglishMockPurpose = Literal["mock_a", "mock_b", "mock_c", "mock_d"]
 EnglishDiagnosticTaskType = Literal[
     "vocabulary_in_context", "banked_cloze", "open_cloze", "reading_comprehension"
 ]

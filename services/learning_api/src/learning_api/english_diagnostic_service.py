@@ -21,11 +21,21 @@ TASK_RECOMMENDATIONS = {
     "reading_comprehension": ("e5-lesson-01", "Reading comprehension"),
 }
 
+# Each mock has its own narrative and discursive topics, held in the full-mock prompt pool
+# so they never appear in essay practice.
 COMPOSITION_TOPICS = {
-    "mock_a": ("quick-decision", "weekend-homework"),
-    "mock_b": ("rain-changed-plans", "community-service"),
+    "mock_a": ("promise-hard-to-keep", "kindness-or-cleverness"),
+    "mock_b": ("same-event-two-views", "famous-people-as-role-models"),
+    "mock_c": ("truth-or-easy-lie", "examinations-or-practical-skills"),
+    "mock_d": ("first-real-responsibility", "space-exploration-spending"),
 }
-MOCK_FORMS = {"mock_a": "english-mock-sec3-a-v1", "mock_b": "english-mock-sec3-b-v1"}
+# Mocks open in this order: A after the baseline, then each after the one before it.
+MOCK_FORMS = {
+    "mock_a": "english-mock-sec3-a-v1",
+    "mock_b": "english-mock-sec3-b-v1",
+    "mock_c": "english-mock-sec3-c-v1",
+    "mock_d": "english-mock-sec3-d-v1",
+}
 DIAGNOSTIC_MINUTES = 60
 
 
@@ -237,7 +247,7 @@ class EnglishDiagnosticService:
         prompts = {
             p.stable_key: p.prompt_text
             for p in self.learning.report.essay_prompts
-            if self.learning._visible(p.status)
+            if self.learning._visible(p.status) and p.exposure_pool == "full_mock"
         }
         narrative, discursive = COMPOSITION_TOPICS[purpose]
         try:
@@ -264,12 +274,15 @@ class EnglishDiagnosticService:
         baseline_done = baseline is not None and baseline["status"] == "completed"
         actions = []
         previous_done = True
+        previous_label = None
         for purpose in MOCK_FORMS:
             form = self._mock_form(purpose)
             session = self.repository.latest(self.learner_id, purpose)
             action = {
                 "purpose": purpose,
-                "title": form.title if form else "English full mock",
+                "title": form.title
+                if form
+                else f"English full mock {purpose.removeprefix('mock_').upper()}",
                 "estimated_minutes": MOCK_MINUTES,
                 "expected_part_count": session["expected_part_count"]
                 if session
@@ -292,7 +305,7 @@ class EnglishDiagnosticService:
             elif not baseline_done:
                 action |= {"status": "locked", "message": "Complete your baseline first."}
             elif not previous_done:
-                action |= {"status": "locked", "message": "Complete mock A first."}
+                action |= {"status": "locked", "message": f"Complete mock {previous_label} first."}
             else:
                 action |= {
                     "status": "start",
@@ -300,6 +313,7 @@ class EnglishDiagnosticService:
                 }
             actions.append(action)
             previous_done = session is not None and session["status"] == "completed"
+            previous_label = purpose.removeprefix("mock_").upper()
         return {"mocks": actions}
 
     def create_mock_session(self, *, purpose: str, idempotency_key: str) -> dict:

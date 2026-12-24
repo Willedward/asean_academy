@@ -1570,3 +1570,49 @@ def test_postgres_english_full_mock_sessions_are_separate_per_form():
     assert repository.session(learner_id, sid)["composition_response"]["text"] == data["text"]
     result = repository.save_composition(learner_id, sid, dict(data, version=1, submit=True))
     assert result["composition_response"]["submitted_at"]
+
+
+@pytest.mark.postgres
+def test_postgres_english_mocks_c_and_d_keep_their_own_sessions_and_compositions():
+    database_url = _database_url()
+    learner_id = str(uuid4())
+    with psycopg.connect(database_url) as connection:
+        connection.execute(
+            "insert into auth.users (id, email) values (%s, %s)",
+            (learner_id, f"{learner_id}@example.test"),
+        )
+    report = validate_english_foundation(
+        Path(__file__).resolve().parents[3] / "backend_resources/english/v1"
+    )
+    # The C and D questions may not have landed yet; mock A's questions stand in so the
+    # enum values and the widened composition check are exercised either way.
+    form = next(item for item in report.forms if item.form_key == "english-mock-sec3-a-v1")
+    questions = {item.stable_key: item for item in report.questions}
+    repository = PostgresEnglishDiagnosticRepository(database_url)
+    for purpose in ("mock_c", "mock_d"):
+        session = repository.create_session(
+            learner_id,
+            exam_profile_key=form.profile_key,
+            purpose=purpose,
+            form_key=f"english-mock-sec3-{purpose[-1]}-v1",
+            form_revision=1,
+            title=f"English full mock {purpose[-1].upper()}",
+            questions=[
+                (key, questions[key].revision, questions[key].question_type)
+                for key in form.question_keys
+            ],
+            expected_part_count=form.expected_scored_part_count,
+            idempotency_key=f"mock-{purpose}",
+            development_drafts=True,
+        )
+        sid = session["session_id"]
+        with psycopg.connect(database_url) as connection:
+            connection.execute(
+                "update english_diagnostic_sessions set started_at=now()-interval '101 minutes' where id=%s",
+                (sid,),
+            )
+        assert repository.next_assignment(learner_id, sid) is None
+        assert repository.latest(learner_id, purpose)["status"] == "completed"
+        data = dict(topic="discursive", text="I agree", version=0, submit=True)
+        result = repository.save_composition(learner_id, sid, data)
+        assert result["composition_response"]["submitted_at"]

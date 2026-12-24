@@ -23,6 +23,8 @@ const NAME: Record<EnglishDiagnosticSessionResponse["purpose"], string> = {
   endline: "Final English check",
   mock_a: "English mock A",
   mock_b: "English mock B",
+  mock_c: "English mock C",
+  mock_d: "English mock D",
 };
 const SKILL: Record<
   EnglishDiagnosticSessionResponse["task_scores"][number]["task_type"],
@@ -86,7 +88,7 @@ function Check({ sessionId }: { sessionId: string }) {
 
   const { session } = t.current;
   const name = NAME[session.purpose];
-  const mock = session.purpose === "mock_a" || session.purpose === "mock_b";
+  const mock = session.purpose.startsWith("mock_");
   /* a mock goes back to the list of mocks, the check to the harbour */
   const home = mock ? "/home/english/mocks" : ENGLISH_HOME;
   if (t.finished || !t.question)

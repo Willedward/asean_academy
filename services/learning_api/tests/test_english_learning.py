@@ -4686,7 +4686,16 @@ def test_full_mocks_unlock_in_order_and_hide_answers_until_the_end():
     app = application()
     mocks = request(app, "GET", "/api/v1/english/mocks")
     assert mocks.status_code == 200, mocks.text
-    assert [item["status"] for item in mocks.json()["mocks"]] == ["locked", "locked"]
+    # Mocks C and D are pinned before their questions land, so they show as in preparation.
+    pending = ["content_pending", "content_pending"]
+    assert [item["purpose"] for item in mocks.json()["mocks"]] == [
+        "mock_a",
+        "mock_b",
+        "mock_c",
+        "mock_d",
+    ]
+    assert [item["status"] for item in mocks.json()["mocks"]] == ["locked", "locked", *pending]
+    assert mocks.json()["mocks"][3]["title"] == "English full mock D"
     refused = request(
         app,
         "POST",
@@ -4706,7 +4715,8 @@ def test_full_mocks_unlock_in_order_and_hide_answers_until_the_end():
     ).json()
     complete_diagnostic(app, baseline["session_id"], "mock-baseline-answer")
     mocks = request(app, "GET", "/api/v1/english/mocks").json()["mocks"]
-    assert [item["status"] for item in mocks] == ["start", "locked"]
+    assert [item["status"] for item in mocks] == ["start", "locked", *pending]
+    assert mocks[1]["message"] == "Complete mock A first."
 
     created = request(
         app,
@@ -4744,8 +4754,43 @@ def test_full_mocks_unlock_in_order_and_hide_answers_until_the_end():
     )
     assert resumed_after_finish.status_code == 409
     mocks = request(app, "GET", "/api/v1/english/mocks").json()["mocks"]
-    assert [item["status"] for item in mocks] == ["completed", "start"]
+    assert [item["status"] for item in mocks] == ["completed", "start", *pending]
     assert mocks[0]["result_session_id"] == session["session_id"]
+    refused = request(
+        app,
+        "POST",
+        "/api/v1/english/mock-sessions",
+        headers={"Idempotency-Key": "mock-c-pending"},
+        json={"purpose": "mock_c"},
+    )
+    assert refused.status_code == 409
+    assert refused.json()["error"]["code"] == "english_mock_not_available"
+
+
+def test_each_mock_has_its_own_mock_only_composition_topics():
+    from question_bank.english_validation import validate_english_foundation
+
+    from learning_api.english_diagnostic_service import COMPOSITION_TOPICS, MOCK_FORMS
+
+    prompts = {
+        prompt.stable_key: prompt
+        for prompt in validate_english_foundation(
+            REPOSITORY_ROOT / "backend_resources/english/v1"
+        ).essay_prompts
+    }
+    assert list(COMPOSITION_TOPICS) == list(MOCK_FORMS) == ["mock_a", "mock_b", "mock_c", "mock_d"]
+    slugs = [slug for pair in COMPOSITION_TOPICS.values() for slug in pair]
+    assert len(set(slugs)) == 8
+    for narrative, discursive in COMPOSITION_TOPICS.values():
+        for slug, family in ((narrative, "narrative"), (discursive, "opinion_discursive")):
+            prompt = prompts[f"english-essay-prompt-{slug}-v1"]
+            assert prompt.exposure_pool == "full_mock"
+            assert prompt.prompt_family == family
+            assert prompt.time_limit_minutes == 30 and prompt.word_count_guidance == 300
+        assert prompts[f"english-essay-prompt-{discursive}-v1"].prompt_text.startswith("‘")
+    practice = [p for p in prompts.values() if p.exposure_pool == "essay_practice"]
+    assert len(practice) == 25
+    assert not {p.stable_key for p in practice} & {f"english-essay-prompt-{s}-v1" for s in slugs}
 
 
 def test_mock_expiry_break_and_composition_are_server_timed(monkeypatch):
@@ -4831,6 +4876,9 @@ def test_mock_expiry_break_and_composition_are_server_timed(monkeypatch):
         Clock.instant += timedelta(minutes=10)
         window = request(app, "GET", path).json()["session"]["composition"]
         assert window["narrative"] and window["discursive"]
+        if purpose == "mock_a":
+            assert window["narrative"].startswith("Write a story about a character who makes a promise")
+            assert window["discursive"].startswith("‘It is more important to be kind")
         response = request(app, "PUT", route, json=data)
         assert response.status_code == 200, response.text
         assert response.json()["composition"]["version"] == 1

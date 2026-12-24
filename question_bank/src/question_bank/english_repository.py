@@ -502,6 +502,9 @@ class EnglishObjectiveImporter:
                         rubric_ids[(prompt.rubric_key, prompt.rubric_revision)],
                     )
                     for prompt in report.essay_prompts
+                    # Full-mock topics are served from the mock paper only, so no
+                    # practice draft can ever be pinned to one.
+                    if prompt.exposure_pool == "essay_practice"
                 ]
                 passage_ids = {
                     (passage.stable_key, passage.revision): self._passage(cursor, passage)
