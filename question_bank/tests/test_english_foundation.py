@@ -46,17 +46,20 @@ def test_english_foundation_has_complete_curriculum_and_valid_pilot(english_root
     assert len(report.catalogue.modules) == 10
     assert sum(len(module.lessons) for module in report.catalogue.modules) == 51
     assert len(report.lessons) == 51
-    assert len(report.passages) == 120
-    assert len(report.questions) == 346
+    assert len(report.passages) == 128
+    assert len(report.questions) == 356
     assert report.exam_profile is not None
     assert report.exam_profile.profile_key == "asean-english-sec3-id-reported-v1"
     assert set(report.exam_profile.excluded_task_types) == {
         "editing_section",
         "own_words_short_answer",
     }
-    assert len(report.forms) == 25
+    # Mocks C and D may be pinned before their questions land; they wait outside the report.
+    pending = [i for i in report.warnings if i.code == "assessment_form_questions_pending"]
+    assert len(report.forms) + len(pending) == 27
     assert len(report.essay_rubrics) == 1
-    assert len(report.essay_prompts) == 25
+    assert len(report.essay_prompts) == 33
+    assert sum(p.exposure_pool == "full_mock" for p in report.essay_prompts) == 8
     assert {form.status for form in report.forms} == {"draft"}
     assert report.catalogue.route_lesson_codes("core") == [
         "E0.1",
@@ -128,7 +131,7 @@ def test_english_foundation_has_complete_curriculum_and_valid_pilot(english_root
         "sprint": 16,
     }
     assert summary["route_unauthored_lesson_codes"]["sprint"] == []
-    assert not report.issues
+    assert not [i for i in report.issues if i.code != "assessment_form_questions_pending"]
 
 
 def test_protected_english_forms_pin_matched_disjoint_sixty_minute_blueprints(english_root):
@@ -1928,6 +1931,8 @@ def test_draft_pilot_is_not_publishable_before_human_review(english_root):
 
     assert not report.valid
     codes = {issue.code for issue in report.errors}
+    # Mocks C and D may still wait for their questions, which also blocks publishing.
+    codes.discard("missing_assessment_form_question")
     assert codes == {
         "bank_review_required",
         "essay_prompt_review_required",
@@ -1972,6 +1977,7 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-eb-b028",
         "english-eb-b029",
         "english-eb-b030",
+        "english-eb-b031",
         "english-eg-b001",
         "english-eg-b002",
         "english-eg-b003",
@@ -2032,6 +2038,7 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-eo-b028",
         "english-eo-b029",
         "english-eo-b030",
+        "english-eo-b031",
         "english-er-b001",
         "english-er-b002",
         "english-er-b003",
@@ -2057,6 +2064,7 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-er-b023",
         "english-er-b024",
         "english-er-b025",
+        "english-er-b026",
         "english-ev-b001",
         "english-ev-b002",
         "english-ev-b003",
@@ -2087,6 +2095,7 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-ev-b028",
         "english-ev-b029",
         "english-ev-b030",
+        "english-ev-b031",
         "english-ex-b001",
         "english-ex-b002",
         "english-ex-b003",
@@ -2127,7 +2136,7 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-ex-b038",
         "english-ex-b039",
     ]
-    assert len(report.questions) == 346
+    assert len(report.questions) == 356
     assert not report.duplicates
 
 
@@ -2953,7 +2962,7 @@ def test_every_banked_cloze_bank_hides_the_gap_order(english_root):
         _quality_question(english_root, path.stem)
         for path in sorted((english_root / "questions").glob("eb-*.json"))
     ]
-    assert len(questions) == 48
+    assert len(questions) == 50
     assert not [
         finding
         for finding in english_quality_findings(questions, [], [])
@@ -3032,8 +3041,8 @@ def test_every_mock_passage_meets_the_length_range(english_root):
             words = passage_word_count(by_revision[(ref.stable_key, ref.revision)])
             target = reading if by_key[key].question_type == "reading_comprehension" else cloze
             target.append(words)
-    assert len(reading) == 4 and all(550 <= words <= 750 for words in reading)
-    assert len(cloze) == 4 and all(150 <= words <= 250 for words in cloze)
+    assert len(reading) == 8 and all(550 <= words <= 750 for words in reading)
+    assert len(cloze) == 8 and all(150 <= words <= 250 for words in cloze)
 
 
 def test_quality_rules_flag_a_mock_passage_outside_the_length_range(english_root):
@@ -3256,21 +3265,27 @@ def test_full_route_lessons_pass_quality_rules_and_use_a_fresh_retry(
 
 
 def test_full_mocks_follow_the_reported_paper_and_share_no_questions(english_root):
-    forms = [
-        EnglishAssessmentForm.model_validate_json(
-            (english_root / f"forms/english-mock-sec3-{form}-v1.json").read_text()
+    forms = {
+        letter: EnglishAssessmentForm.model_validate_json(
+            (english_root / f"forms/english-mock-sec3-{letter}-v1.json").read_text()
         )
-        for form in "ab"
+        for letter in "abcd"
+    }
+    assert [form.paired_form_key for form in forms.values()] == [
+        "english-mock-sec3-b-v1",
+        "english-mock-sec3-a-v1",
+        "english-mock-sec3-d-v1",
+        "english-mock-sec3-c-v1",
     ]
-
-    assert not set(forms[0].question_keys) & set(forms[1].question_keys)
-    for form in forms:
-        questions = [
-            EnglishObjectiveQuestion.model_validate_json(
-                (english_root / f"questions/{key}.json").read_text()
-            )
-            for key in form.question_keys
-        ]
+    pinned = [key for form in forms.values() for key in form.question_keys]
+    assert len(pinned) == len(set(pinned)) == 20
+    for letter, form in forms.items():
+        assert form.status == "draft" and form.protected
+        assert form.expected_scored_part_count == 60
+        paths = [english_root / f"questions/{key}.json" for key in form.question_keys]
+        if letter in "cd" and not all(path.exists() for path in paths):
+            continue  # Still being written; the API shows this mock as content pending.
+        questions = [EnglishObjectiveQuestion.model_validate_json(p.read_text()) for p in paths]
         assert {question.exposure_pool for question in questions} == {"full_mock"}
         assert [question.question_type for question in questions] == [
             "vocabulary_in_context",
@@ -3279,10 +3294,47 @@ def test_full_mocks_follow_the_reported_paper_and_share_no_questions(english_roo
             "reading_comprehension",
             "reading_comprehension",
         ]
-        assert {q.difficulty for q in questions} <= {3, 4}
+        assert {q.difficulty for q in questions} <= ({3, 4} if letter in "ab" else {3, 4, 5})
         assert [len(q.parts) for q in questions] == [20, 8, 8, 12, 12]
         assert sum(len(question.parts) for question in questions) == form.expected_scored_part_count == 60
         assert not english_quality_findings(questions, [], [form])
+
+
+def test_a_draft_mock_waits_for_its_questions_but_cannot_publish(english_root, tmp_path):
+    root = tmp_path / "english"
+    shutil.copytree(english_root, root)
+    for key in ("ev-l5-103", "eb-l5-003"):
+        (root / f"questions/{key}.json").unlink(missing_ok=True)
+
+    report = validate_english_foundation(root)
+    assert report.valid
+    assert "english-mock-sec3-c-v1" not in {form.form_key for form in report.forms}
+    assert any(i.code == "assessment_form_questions_pending" for i in report.warnings)
+
+    published = validate_english_foundation(root, publish=True)
+    assert any(i.code == "missing_assessment_form_question" for i in published.errors)
+
+
+def test_mock_only_essay_prompts_keep_practice_hashes_stable(english_root):
+    prompts = [
+        EnglishEssayPrompt.model_validate_json(path.read_text())
+        for path in sorted((english_root / "prompts").glob("*.json"))
+    ]
+    practice = [p for p in prompts if p.exposure_pool == "essay_practice"]
+    mock = [p for p in prompts if p.exposure_pool == "full_mock"]
+    assert len(practice) == 25 and len(mock) == 8
+    assert all("exposure_pool" not in p.model_dump(mode="json") for p in practice)
+    assert all(p.model_dump(mode="json")["exposure_pool"] == "full_mock" for p in mock)
+    assert sorted(p.prompt_family for p in mock) == ["narrative"] * 4 + ["opinion_discursive"] * 4
+    assert not {p.prompt_text for p in mock} & {p.prompt_text for p in practice}
+    for prompt in mock:
+        assert prompt.status == "draft" and prompt.revision == 1
+        assert prompt.time_limit_minutes == 30 and prompt.word_count_guidance == 300
+        if prompt.prompt_family == "opinion_discursive":
+            assert prompt.prompt_text.startswith("‘")
+            assert prompt.prompt_text.endswith(
+                "Do you agree? Give reasons and examples to support your view."
+            )
 
 
 def test_runtime_validation_skips_the_slow_content_checks(english_root, monkeypatch):

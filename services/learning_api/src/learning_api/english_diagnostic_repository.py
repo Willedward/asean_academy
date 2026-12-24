@@ -21,7 +21,7 @@ MOCK_MINUTES = 90
 
 
 def _deadline(session: dict) -> datetime | None:
-    if session["purpose"] not in ("mock_a", "mock_b"):
+    if session["purpose"] not in ("mock_a", "mock_b", "mock_c", "mock_d"):
         return None
     start = session["started_at"]
     if isinstance(start, str):
