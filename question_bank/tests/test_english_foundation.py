@@ -3279,7 +3279,9 @@ def test_full_mocks_follow_the_reported_paper_and_share_no_questions(english_roo
             "reading_comprehension",
             "reading_comprehension",
         ]
-        assert sum(len(question.parts) for question in questions) == 38
+        assert {q.difficulty for q in questions} <= {3, 4}
+        assert [len(q.parts) for q in questions] == [20, 8, 8, 12, 12]
+        assert sum(len(question.parts) for question in questions) == form.expected_scored_part_count == 60
         assert not english_quality_findings(questions, [], [form])
 
 

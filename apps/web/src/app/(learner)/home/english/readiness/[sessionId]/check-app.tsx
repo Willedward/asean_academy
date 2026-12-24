@@ -1,5 +1,6 @@
 "use client";
 
+import { CompositionPaper, useMockClock } from "@/components/english-mock-clock";
 import { ENGLISH_HOME } from "@/living-islands/api/english";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -49,7 +50,7 @@ export function EnglishCheckApp({
   );
 }
 
-/** Time since the server started the session. The server sets no deadline, so nothing runs out. */
+/** Untimed readiness checks only. */
 function useElapsed(startedAt: string | undefined): string | undefined {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -64,7 +65,12 @@ function useElapsed(startedAt: string | undefined): string | undefined {
 function Check({ sessionId }: { sessionId: string }) {
   const router = useRouter();
   const t = useEnglishForm(sessionId, DIAGNOSTIC_API);
-  const clock = useElapsed(t.current?.session.started_at);
+  const timer = useMockClock(t.current?.session, t.busy, t.reload);
+  const elapsed = useElapsed(t.current?.session.started_at);
+  if (timer.expired)
+    return <div role="status" className="p-6">Time is up. Checking your saved answers…
+      {t.error && <button onClick={() => void t.reload()}>Retry</button>}
+    </div>;
   const go = (href: string) => {
     router.push(href);
     router.refresh();
@@ -86,6 +92,7 @@ function Check({ sessionId }: { sessionId: string }) {
   if (t.finished || !t.question)
     return (
       <EnglishTestResult
+        composition={mock ? <CompositionPaper key={sessionId} session={session} /> : null}
         name={name}
         right={session.correct_parts}
         total={session.total_parts}
@@ -108,7 +115,7 @@ function Check({ sessionId }: { sessionId: string }) {
     );
   return (
     <EnglishTestLive
-      test={{ name, leave: "Leave and finish later", clock }}
+      test={{ name, leave: mock ? "Leave (timer continues)" : "Leave and finish later", clock: mock ? timer.label : elapsed }}
       question={t.question}
       place={`${t.current.position ?? session.resolved_count + 1} of ${session.question_count}`}
       answers={t.answers}

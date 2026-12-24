@@ -6,7 +6,11 @@ from uuid import uuid4
 
 from question_bank.english_checking import check_english_answer
 
-from .english_diagnostic_repository import EnglishDiagnosticRepository
+from .english_diagnostic_repository import (
+    MOCK_MINUTES,
+    EnglishDiagnosticRepository,
+    composition_times,
+)
 from .english_learning_repository import EnglishLearningError
 from .english_learning_service import EnglishLearningService
 
@@ -17,8 +21,11 @@ TASK_RECOMMENDATIONS = {
     "reading_comprehension": ("e5-lesson-01", "Reading comprehension"),
 }
 
+COMPOSITION_TOPICS = {
+    "mock_a": ("quick-decision", "weekend-homework"),
+    "mock_b": ("rain-changed-plans", "community-service"),
+}
 MOCK_FORMS = {"mock_a": "english-mock-sec3-a-v1", "mock_b": "english-mock-sec3-b-v1"}
-MOCK_MINUTES = 90
 DIAGNOSTIC_MINUTES = 60
 
 
@@ -190,6 +197,13 @@ class EnglishDiagnosticService:
                 "The protected diagnostic form contains a question from another exposure pool.",
                 409,
             )
+        if expected_pool == "full_mock" and (
+            form.expected_scored_part_count != 60
+            or any(q.difficulty not in (3, 4) for q in questions)
+        ):
+            raise EnglishLearningError(
+                "english_mock_format", "This mock does not match the 60-mark format.", 409
+            )
         actual_parts = sum(len(question.parts) for question in questions)
         if actual_parts != form.expected_scored_part_count:
             raise EnglishLearningError(
@@ -209,12 +223,30 @@ class EnglishDiagnosticService:
                 for question in questions
             ],
             expected_part_count=form.expected_scored_part_count,
+            mock_parts={q.stable_key: len(q.parts) for q in questions}
+            if expected_pool == "full_mock"
+            else None,
             idempotency_key=idempotency_key,
             development_drafts=(
                 form.status != "published"
                 or any(question.status != "published" for question in questions)
             ),
         )
+
+    def _composition_topics(self, purpose: str) -> dict[str, str] | None:
+        prompts = {
+            p.stable_key: p.prompt_text
+            for p in self.learning.report.essay_prompts
+            if self.learning._visible(p.status)
+        }
+        narrative, discursive = COMPOSITION_TOPICS[purpose]
+        try:
+            return {
+                "narrative": prompts[f"english-essay-prompt-{narrative}-v1"],
+                "discursive": prompts[f"english-essay-prompt-{discursive}-v1"],
+            }
+        except KeyError:
+            return None
 
     def _mock_form(self, purpose: str):
         return next(
@@ -239,9 +271,11 @@ class EnglishDiagnosticService:
                 "purpose": purpose,
                 "title": form.title if form else "English full mock",
                 "estimated_minutes": MOCK_MINUTES,
-                "expected_part_count": form.expected_scored_part_count if form else None,
+                "expected_part_count": session["expected_part_count"]
+                if session
+                else (form.expected_scored_part_count if form else None),
             }
-            if form is None:
+            if form is None or (session is None and not self._composition_topics(purpose)):
                 action |= {"status": "content_pending", "message": "This mock is being prepared."}
             elif session is not None and session["status"] == "active":
                 action |= {
@@ -253,7 +287,7 @@ class EnglishDiagnosticService:
                 action |= {
                     "status": "completed",
                     "result_session_id": session["session_id"],
-                    "message": "See how you did in each part of the paper.",
+                    "message": "Open your results to continue or review the timed composition.",
                 }
             elif not baseline_done:
                 action |= {"status": "locked", "message": "Complete your baseline first."}
@@ -289,7 +323,7 @@ class EnglishDiagnosticService:
         session = self.repository.session(self.learner_id, session_id)
         assignment = self.repository.next_assignment(self.learner_id, session_id)
         if assignment is None:
-            return {"status": "completed", "session": self._enrich(session)}
+            return {"status": "completed", "session": self.session(session_id)}
         question = self.learning._question(
             assignment["question_key"], assignment["question_revision"]
         )
@@ -315,6 +349,7 @@ class EnglishDiagnosticService:
             return replay
         assignment = self.repository.next_assignment(self.learner_id, session_id)
         if assignment is None:
+            self.session(session_id)
             raise EnglishLearningError(
                 "english_diagnostic_completed", "This English diagnostic is complete.", 409
             )
@@ -373,9 +408,34 @@ class EnglishDiagnosticService:
             )
         return self._enrich(session)
 
-    @staticmethod
-    def _enrich(session: dict) -> dict:
+    def save_composition(self, session_id: str, data: dict) -> dict:
+        session = self.session(session_id)
+        if not session.get("composition", {}).get("narrative"):
+            raise EnglishLearningError("composition_unavailable", "This paper is unavailable.", 409)
+        return self._enrich(self.repository.save_composition(self.learner_id, session_id, data))
+
+    def _enrich(self, session: dict) -> dict:
         session = dict(session)
+        saved = session.pop("composition_response", None) or {}
+        if (
+            session["purpose"] in COMPOSITION_TOPICS
+            and session["status"] == "completed"
+            and session["expected_part_count"] == 60
+        ):
+            start, end = composition_times(session)
+            window = {"starts_at": start, "ends_at": end, **saved}
+            # The last saved text becomes final at the deadline even without a connected client.
+            if (
+                session["server_now"] >= end
+                and saved.get("text", "").strip()
+                and not saved.get("submitted_at")
+            ):
+                window["submitted_at"] = end
+            if start <= session["server_now"] < end:
+                topics = self._composition_topics(session["purpose"])
+                if topics:
+                    window.update(topics)
+            session["composition"] = window
         task_scores = []
         for score in session.get("task_scores", []):
             lesson_key, lesson_title = TASK_RECOMMENDATIONS.get(

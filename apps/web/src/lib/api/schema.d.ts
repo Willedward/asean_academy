@@ -1681,6 +1681,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/english/diagnostic-sessions/{session_id}/composition": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save or submit a timed English mock composition */
+        put: operations["saveEnglishMockComposition"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/english/diagnostic-sessions/{session_id}/next": {
         parameters: {
             query?: never;
@@ -6029,6 +6046,54 @@ export interface components {
             /** Text */
             text: string;
         };
+        /** EnglishCompositionSave */
+        EnglishCompositionSave: {
+            /**
+             * Submit
+             * @default false
+             */
+            submit: boolean;
+            /** Text */
+            text: string;
+            /**
+             * Topic
+             * @enum {string}
+             */
+            topic: "narrative" | "discursive";
+            /** Version */
+            version: number;
+        };
+        /** EnglishCompositionWindow */
+        EnglishCompositionWindow: {
+            /** Discursive */
+            discursive?: string | null;
+            /**
+             * Ends At
+             * Format: date-time
+             */
+            ends_at: string;
+            /** Narrative */
+            narrative?: string | null;
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
+            /** Submitted At */
+            submitted_at?: string | null;
+            /**
+             * Text
+             * @default
+             */
+            text: string;
+            /** Topic */
+            topic?: ("narrative" | "discursive") | null;
+            /**
+             * Version
+             * @default 0
+             */
+            version: number;
+        };
         /** EnglishCourseMapResponse */
         EnglishCourseMapResponse: {
             /**
@@ -6119,8 +6184,11 @@ export interface components {
             band?: ("foundation" | "developing" | "secure") | null;
             /** Completed At */
             completed_at?: string | null;
+            composition?: components["schemas"]["EnglishCompositionWindow"] | null;
             /** Correct Parts */
             correct_parts: number;
+            /** Deadline At */
+            deadline_at?: string | null;
             /** Development Drafts */
             development_drafts: boolean;
             /** Exam Profile Key */
@@ -6144,6 +6212,8 @@ export interface components {
             resolved_count: number;
             /** Score */
             score?: number | null;
+            /** Server Now */
+            server_now?: string | null;
             /** Session Id */
             session_id: string;
             /**
@@ -21810,6 +21880,113 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnglishDiagnosticSessionResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    saveEnglishMockComposition: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EnglishCompositionSave"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {

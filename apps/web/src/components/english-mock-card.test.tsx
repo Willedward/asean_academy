@@ -14,7 +14,7 @@ vi.mock("@/lib/api/english", () => ({
     createEnglishMockSession(purpose),
 }));
 
-const base = { estimated_minutes: 90, expected_part_count: 38 };
+const base = { estimated_minutes: 90, expected_part_count: 60 };
 
 afterEach(() => {
   cleanup();
@@ -46,7 +46,7 @@ describe("EnglishMockCard", () => {
 
     render(<EnglishMockCard />);
 
-    expect(await screen.findByRole("link", { name: "View results" })).toHaveAttribute(
+    expect(await screen.findByRole("link", { name: "View results and composition" })).toHaveAttribute(
       "href",
       "/english/diagnostics/done-1/result",
     );
