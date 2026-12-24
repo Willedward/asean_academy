@@ -43,14 +43,14 @@ def changed(catalogue):
     return clone
 
 
-def test_all_576_english_records_are_reviewable_and_still_require_humans(catalogue):
+def test_all_596_english_records_are_reviewable_and_still_require_humans(catalogue):
     items = english(catalogue)
     assert Counter(item.kind for item in items) == {
         "english_lesson": 51,
-        "english_question": 346,
-        "english_passage": 120,
+        "english_question": 356,
+        "english_passage": 128,
         "english_checkpoint_form": 20,
-        "english_assessment_form": 5,  # mocks C and D join once their questions land
+        "english_assessment_form": 7,  # baseline, endline, reserve, mocks A–D
         "english_essay_prompt": 33,  # 25 practice + 8 mock-only
         "english_essay_rubric": 1,
     }

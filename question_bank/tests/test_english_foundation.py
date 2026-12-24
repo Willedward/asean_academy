@@ -46,8 +46,8 @@ def test_english_foundation_has_complete_curriculum_and_valid_pilot(english_root
     assert len(report.catalogue.modules) == 10
     assert sum(len(module.lessons) for module in report.catalogue.modules) == 51
     assert len(report.lessons) == 51
-    assert len(report.passages) == 120
-    assert len(report.questions) == 346
+    assert len(report.passages) == 128
+    assert len(report.questions) == 356
     assert report.exam_profile is not None
     assert report.exam_profile.profile_key == "asean-english-sec3-id-reported-v1"
     assert set(report.exam_profile.excluded_task_types) == {
@@ -1977,6 +1977,7 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-eb-b028",
         "english-eb-b029",
         "english-eb-b030",
+        "english-eb-b031",
         "english-eg-b001",
         "english-eg-b002",
         "english-eg-b003",
@@ -2037,6 +2038,7 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-eo-b028",
         "english-eo-b029",
         "english-eo-b030",
+        "english-eo-b031",
         "english-er-b001",
         "english-er-b002",
         "english-er-b003",
@@ -2062,6 +2064,7 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-er-b023",
         "english-er-b024",
         "english-er-b025",
+        "english-er-b026",
         "english-ev-b001",
         "english-ev-b002",
         "english-ev-b003",
@@ -2092,6 +2095,7 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-ev-b028",
         "english-ev-b029",
         "english-ev-b030",
+        "english-ev-b031",
         "english-ex-b001",
         "english-ex-b002",
         "english-ex-b003",
@@ -2132,7 +2136,7 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-ex-b038",
         "english-ex-b039",
     ]
-    assert len(report.questions) == 346
+    assert len(report.questions) == 356
     assert not report.duplicates
 
 
@@ -2958,7 +2962,7 @@ def test_every_banked_cloze_bank_hides_the_gap_order(english_root):
         _quality_question(english_root, path.stem)
         for path in sorted((english_root / "questions").glob("eb-*.json"))
     ]
-    assert len(questions) == 48
+    assert len(questions) == 50
     assert not [
         finding
         for finding in english_quality_findings(questions, [], [])
