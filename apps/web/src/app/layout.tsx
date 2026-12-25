@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 
 import "katex/dist/katex.min.css";
@@ -16,6 +16,10 @@ export const metadata: Metadata = {
   description:
     "Structured mathematics learning for ASEAN Scholarship preparation.",
 };
+
+// These pages have no dark colours yet, so stop browsers (Android's
+// "dark mode for sites") from darkening them on their own.
+export const viewport: Viewport = { colorScheme: "only light" };
 
 export default function RootLayout({
   children,
