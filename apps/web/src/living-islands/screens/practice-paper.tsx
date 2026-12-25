@@ -349,6 +349,9 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
                   <b>Pacing.</b> {pacing.tips.join(" ")}
                 </div>
               )}
+              {/* live: the server never counts a paper with Show me how towards Learned (progress_repository: gave_up_count == 0),
+                  so say so instead of a bare "the map shows what opens next" (glitch maths #9) */}
+              {live?.mode === "guided_practice" && gave > 0 && <p role="note"><b>Show me how was used on {gave} question{gave === 1 ? "" : "s"}, so this paper doesn&apos;t count towards Learned.</b> To reach Learned and open the next lesson, finish a paper without Show me how.</p>}
               <p>{live ? "Your progress is saved. The map shows what opens next." : mode === "again" ? null : <>Finishing the paper opens the next lesson. {level === "Solid" ? <>Your skill meter for this lesson is now at least <b>Learned</b>.</> : level === "Familiar" ? "Your skill meter moved up a step. Score 80% on a paper to reach Learned." : "Score 80% on a paper to reach Learned on the skill meter."} </>}{live ? null : "Practise again any time for fresh questions from the full bank."}</p>
               <div className={P.trow}><button className={kb()} type="button" onClick={() => {
                 /* phase 35: Focus marks "lesson done" with a quiet toast, not a show */
