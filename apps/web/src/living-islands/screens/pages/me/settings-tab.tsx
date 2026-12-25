@@ -15,6 +15,7 @@ import { leagueStore, useLeague, useLeagueAccess } from "../../league/league-sto
 import { accessLine, showsMe } from "../../league/league-rules";
 import { Avatar, NameSheet } from "../../league/league-screen";
 import { useLiveData } from "../../../api/live-data";
+import { ApiRequestError } from "@/lib/api/errors";
 
 const FLD = "flex flex-col gap-1 text-[13px] font-extrabold text-ns-ink";
 const FIELD = "rounded-[12px] border-2 border-[#e2d5b8] bg-white px-[10px] py-2 text-[15px] text-ns-ink";
@@ -53,13 +54,19 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
   const hornbill = useHornbillName();
   const [birdName, setBirdName] = useState(hornbill);
   const [saving, setSaving] = useState<"" | "saving" | "saved" | "error">("");
+  /* the server's reason when it refuses a name ("Use 1 to 24 letters and spaces only."): trying again would never work */
+  const [refused, setRefused] = useState<string | null>(null);
   const save = async (change: { hornbillName?: string; testMonth?: string }) => {
     if (!live) return;
     setSaving("saving");
-    try { await live.savePreferences(change); setSaving("saved"); } catch { setSaving("error"); }
+    setRefused(null);
+    try { await live.savePreferences(change); setSaving("saved"); } catch (e) {
+      setSaving("error");
+      if (e instanceof ApiRequestError && e.status === 422 && e.code.startsWith("hornbill_name_")) setRefused(e.message);
+    }
   };
   const setTest = (m: string) => { studentStore.setTestMonth(m); void save({ testMonth: m }); };
-  const savedLine = saving === "saving" ? "Saving..." : saving === "saved" ? "Saved." : saving === "error" ? "Could not save. Try again." : null;
+  const savedLine = saving === "saving" ? "Saving..." : saving === "saved" ? "Saved." : saving === "error" ? refused ?? "Could not save. Try again." : null;
   const [delOpen, setDelOpen] = useState(false);
   const parentState = useParentStore();
   const [delText, setDelText] = useState("");
