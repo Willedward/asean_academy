@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-n5",
   "status": "draft",
@@ -8,77 +8,437 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-14T21:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Awaiting Mathematics and editorial review."
+    "review_notes": "Revision 3: full lesson notes rewritten to the pilot standard (December 2026); grid diagram generated with nextscholar-data-chart-svg-v1. Awaiting founder approval and Mathematics and editorial review."
   },
   "stable_key": "n5-lesson-14",
   "position": 6,
   "title": "Factorising quadratic expressions",
-  "summary": "Factorise monic and non-monic quadratics by finding compatible number pairs, splitting the middle term, and checking by expansion.",
+  "summary": "Factorise quadratic expressions by finding two numbers with the right sum and product, take out common factors and spot special forms first, split the middle term when the x² term has a number, and check by expanding.",
   "outcomes": [
     "5.14"
   ],
   "prerequisite_lessons": [
     "n5-lesson-13"
   ],
-  "estimated_minutes": 55,
+  "estimated_minutes": 75,
   "objectives": [
-    "Factorise x²+bx+c by finding a pair with the required sum and product.",
-    "Factorise ax²+bx+c using the product ac and grouping.",
-    "Recognise common factors and special quadratic forms before using a general method."
+    "Factorise x² + bx + c by finding two numbers with product c and sum b, using the signs to guide the search.",
+    "Take out a common factor and use special forms first, and factorise ax² + bx + c by splitting the middle term and grouping.",
+    "Use factorised quadratics in area, number and prime-number problems, and check every answer by expanding."
   ],
   "sections": [
     {
       "stable_key": "n5-14-explanation-1",
       "position": 1,
       "type": "explanation",
-      "title": "Monic quadratics use a sum-and-product pair",
+      "title": "Key ideas: the sum and the product",
       "blocks": [
         {
           "type": "text",
-          "text": "For x²+bx+c, seek numbers p and q whose sum is b and product is c. Then the factorisation is (x+p)(x+q). The sign of c tells whether p and q have the same sign or opposite signs."
+          "text": "A quadratic expression has an "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " term and no higher power, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 7x + 12"
+        },
+        {
+          "type": "text",
+          "text": ". To factorise it means to write it as a product of two brackets."
+        },
+        {
+          "type": "text",
+          "text": "\n\nStart from expanding. When you expand "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + p)(x + q)"
+        },
+        {
+          "type": "text",
+          "text": ", you get:"
         },
         {
           "type": "display_math",
-          "latex": "x^2+(p+q)x+pq=(x+p)(x+q)"
+          "latex": "(x + p)(x + q) = x^2 + px + qx + pq = x^2 + (p + q)x + pq"
         },
         {
           "type": "text",
-          "text": "List factor pairs of |c| systematically and test their sums. If c is positive, the pair has matching signs; use the sign of b to choose both positive or both negative. If c is negative, use opposite signs: their sum must still equal b, so the number with the larger absolute value takes the sign of b. For x² − 2x − 15, the pair is −5 and +3, because −5 × 3 = −15 and −5 + 3 = −2."
+          "text": "Why this helps: the middle number is the sum "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p + q"
+        },
+        {
+          "type": "text",
+          "text": ", and the last number is the product "
+        },
+        {
+          "type": "inline_math",
+          "latex": "pq"
+        },
+        {
+          "type": "text",
+          "text": ". So to factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + bx + c"
+        },
+        {
+          "type": "text",
+          "text": ", we look for two numbers that:"
+        },
+        {
+          "type": "text",
+          "text": "\n\n• multiply to give "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " (the number term), and\n• add to give "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " (the number in front of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ")."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 7x + 12"
+        },
+        {
+          "type": "text",
+          "text": ": we need two numbers with product 12 and sum 7. They are 3 and 4, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 4 = 12"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 + 4 = 7"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 7x + 12 = (x + 3)(x + 4)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy we use the product first: there are only a few pairs of whole numbers with a given product, but there are many pairs with a given sum. So list the factor pairs of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ", then test their sums."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThis lesson uses the grouping method from the last lesson for harder quadratics, and the identities from the identities lesson for special cases."
         }
       ]
     },
     {
-      "stable_key": "n5-14-explanation-2",
+      "stable_key": "n5-14-signs",
       "position": 2,
       "type": "explanation",
-      "title": "Non-monic quadratics: split the middle term",
+      "title": "Signs: what the last number tells you",
       "blocks": [
         {
           "type": "text",
-          "text": "For ax²+bx+c with a≠1, multiply a and c. Find two numbers whose product is ac and sum is b. Split bx using those numbers, then factor the four terms by grouping."
+          "text": "Look at the sign of the number term "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
         },
         {
           "type": "text",
-          "text": "Several equivalent orders are possible, but the grouped brackets must match. This method explains the factorisation rather than guessing two brackets, and it works reliably when the leading coefficient has several factor pairs."
+          "text": " first. It tells you the signs of the two numbers."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l|l} \\text{expression} & \\text{the two numbers} & \\text{example} \\\\ \\hline x^2 + bx + c,\\ c > 0,\\ b > 0 & \\text{both positive} & x^2 + 7x + 12 = (x + 3)(x + 4) \\\\ x^2 - bx + c,\\ c > 0 & \\text{both negative} & x^2 - 7x + 12 = (x - 3)(x - 4) \\\\ c < 0 & \\text{one positive, one negative} & x^2 + x - 12 = (x + 4)(x - 3) \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Why: if the product is positive, the two numbers have the same sign (both + or both −). Then the sum has that sign too. If the product is negative, one number is positive and one is negative."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhen "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " is negative, the number with the bigger size (ignoring the sign) gets the sign of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ". For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + x - 12"
+        },
+        {
+          "type": "text",
+          "text": ", the sum is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "+1"
+        },
+        {
+          "type": "text",
+          "text": ", so the bigger number is positive: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "+4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3"
+        },
+        {
+          "type": "text",
+          "text": ". For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - x - 12"
+        },
+        {
+          "type": "text",
+          "text": ", the sum is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": ", so it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "+3"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 4)(x + 3)"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
-      "stable_key": "n5-14-explanation-3",
+      "stable_key": "n5-14-method",
       "position": 3,
       "type": "explanation",
-      "title": "Simplify first and verify last",
+      "title": "A method that works every time",
       "blocks": [
         {
           "type": "text",
-          "text": "Always check for a common factor before factorising the quadratic. Special forms such as a difference of squares can be quicker than the sum-and-product method. A complete answer has every common numerical and algebraic factor outside the brackets."
+          "text": "Use these steps for every quadratic."
         },
         {
           "type": "text",
-          "text": "Expand the proposed factors. The product of the first terms must be ax², the product of the constants must be c, and the two cross-products must add to bx. This three-part check catches nearly every incorrect factorisation."
+          "text": "\n\nStep 1. Take out any common factor first. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x^2 + 32x + 28 = 4(x^2 + 8x + 7)"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 2. Look for a special form: a difference of two squares ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 49"
+        },
+        {
+          "type": "text",
+          "text": ") or a perfect square ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 10x + 25"
+        },
+        {
+          "type": "text",
+          "text": ").\nStep 3. If the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " term is just "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": ": list the factor pairs of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ", use the signs table, and find the pair with sum "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ". Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + p)(x + q)"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 4. If the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " term is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax^2"
+        },
+        {
+          "type": "text",
+          "text": " with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a \\ne 1"
+        },
+        {
+          "type": "text",
+          "text": ": find two numbers with product "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ac"
+        },
+        {
+          "type": "text",
+          "text": " and sum "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ", split the middle term, and group (see later in this lesson).\nStep 5. Check by expanding. The first terms must give the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " term, the last terms must give "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ", and the two cross products must add up to the middle term."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy list the pairs in order (1 and 12, 2 and 6, 3 and 4): you will not miss a pair, and you can stop as soon as you find the right sum."
         }
       ]
     },
@@ -86,11 +446,23 @@
       "stable_key": "n5-14-example-1",
       "position": 4,
       "type": "worked_example",
-      "title": "Factorise a monic quadratic",
+      "title": "Example 1 (basic): positive number term",
       "prompt": [
         {
           "type": "text",
-          "text": "Factorise x²+7x+12."
+          "text": "Factorise:\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 7x + 12"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 8x + 15"
         }
       ],
       "steps": [
@@ -99,11 +471,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Find a pair with product 12 and sum 7."
+              "text": "(a) List the factor pairs of 12 and their sums. Both numbers are positive, because the product and the sum are positive."
             },
             {
               "type": "display_math",
-              "latex": "3\\times4=12,\\qquad3+4=7"
+              "latex": "\\begin{array}{c|c} \\text{pair} & \\text{sum} \\\\ \\hline 1,\\ 12 & 13 \\\\ 2,\\ 6 & 8 \\\\ 3,\\ 4 & 7 \\end{array}"
             }
           ]
         },
@@ -112,52 +484,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Write the factors."
+              "text": "The pair 3 and 4 has sum 7. Write the brackets."
             },
             {
               "type": "display_math",
-              "latex": "x^2+7x+12=(x+3)(x+4)"
-            }
-          ]
-        }
-      ],
-      "verification_note": "Expansion gives x²+4x+3x+12=x²+7x+12."
-    },
-    {
-      "stable_key": "n5-14-example-2",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Factorise a non-monic quadratic",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Factorise 6x²+x-2."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Use ac=-12 and find numbers summing to 1."
-            },
-            {
-              "type": "display_math",
-              "latex": "4\\times(-3)=-12,\\qquad4+(-3)=1"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Split the middle term and group."
-            },
-            {
-              "type": "display_math",
-              "latex": "6x^2+4x-3x-2=2x(3x+2)-1(3x+2)"
+              "latex": "x^2 + 7x + 12 = (x + 3)(x + 4)"
             }
           ]
         },
@@ -166,26 +497,102 @@
           "content": [
             {
               "type": "text",
-              "text": "Factor the repeated binomial."
+              "text": "(b) The product is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+15"
+            },
+            {
+              "type": "text",
+              "text": " and the sum is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-8"
+            },
+            {
+              "type": "text",
+              "text": ", so both numbers are negative. The pairs are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1, -15"
+            },
+            {
+              "type": "text",
+              "text": " (sum "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-16"
+            },
+            {
+              "type": "text",
+              "text": ") and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3, -5"
+            },
+            {
+              "type": "text",
+              "text": " (sum "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-8"
+            },
+            {
+              "type": "text",
+              "text": ")."
             },
             {
               "type": "display_math",
-              "latex": "(3x+2)(2x-1)"
+              "latex": "x^2 - 8x + 15 = (x - 3)(x - 5)"
+            },
+            {
+              "type": "text",
+              "text": "Why both negative: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-3) \\times (-5) = +15"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-3) + (-5) = -8"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
       ],
-      "verification_note": "The cross-products are -3x and 4x, giving the required +x; the leading and constant products are also correct."
+      "verification_note": "Expand back. (a) (x + 3)(x + 4) = x² + 4x + 3x + 12 = x² + 7x + 12. (b) (x − 3)(x − 5) = x² − 5x − 3x + 15 = x² − 8x + 15. Number check for (b) with x = 2: 4 − 16 + 15 = 3, and (−1)(−3) = 3."
     },
     {
       "stable_key": "n5-14-recall",
-      "position": 6,
+      "position": 5,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: both numbers negative",
       "prompt": [
         {
           "type": "text",
-          "text": "Factorise x²-5x+6."
+          "text": "Factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 5x + 6"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "response": {
@@ -205,26 +612,2414 @@
       "feedback": [
         {
           "type": "text",
-          "text": "The numbers -2 and -3 have product 6 and sum -5."
+          "text": "We need product "
+        },
+        {
+          "type": "inline_math",
+          "latex": "+6"
+        },
+        {
+          "type": "text",
+          "text": " and sum "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5"
+        },
+        {
+          "type": "text",
+          "text": ", so both numbers are negative: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 5x + 6 = (x - 2)(x - 3)"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 3x - 2x + 6 = x^2 - 5x + 6"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-14-negative-example",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Example 2: negative number term",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Factorise:\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 2x - 15"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 4x - 21"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The product is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-15"
+            },
+            {
+              "type": "text",
+              "text": ", so one number is positive and one is negative. The sum is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+2"
+            },
+            {
+              "type": "text",
+              "text": ", so the bigger one is positive."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\begin{array}{c|c} \\text{pair} & \\text{sum} \\\\ \\hline 15,\\ -1 & 14 \\\\ 5,\\ -3 & 2 \\end{array}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The pair 5 and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3"
+            },
+            {
+              "type": "text",
+              "text": " has sum 2."
+            },
+            {
+              "type": "display_math",
+              "latex": "x^2 + 2x - 15 = (x + 5)(x - 3)"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The product is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-21"
+            },
+            {
+              "type": "text",
+              "text": " and the sum is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4"
+            },
+            {
+              "type": "text",
+              "text": ", so the bigger number is negative. The pairs are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-21, 1"
+            },
+            {
+              "type": "text",
+              "text": " (sum "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-20"
+            },
+            {
+              "type": "text",
+              "text": ") and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-7, 3"
+            },
+            {
+              "type": "text",
+              "text": " (sum "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4"
+            },
+            {
+              "type": "text",
+              "text": ")."
+            },
+            {
+              "type": "display_math",
+              "latex": "x^2 - 4x - 21 = (x - 7)(x + 3)"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-7"
+            },
+            {
+              "type": "text",
+              "text": " and not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+7"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7 + (-3) = +4"
+            },
+            {
+              "type": "text",
+              "text": ", which has the wrong sign. Swap the signs to get "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Expand back. (a) (x + 5)(x − 3) = x² − 3x + 5x − 15 = x² + 2x − 15. (b) (x − 7)(x + 3) = x² + 3x − 7x − 21 = x² − 4x − 21. Number check for (b) with x = 2: 4 − 8 − 21 = −25, and (−5)(5) = −25."
+    },
+    {
+      "stable_key": "n5-14-recall-negative",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Quick check: a negative number term",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - x - 20"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "(x-5)*(x+4)",
+        "canonical_latex": "(x-5)(x+4)",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "factorised_completely"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "We need product "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-20"
+        },
+        {
+          "type": "text",
+          "text": " and sum "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": ". The pair is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "+4"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-5) \\times 4 = -20"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5 + 4 = -1"
+        },
+        {
+          "type": "text",
+          "text": ". So the answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 5)(x + 4)"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 5)(x - 4)"
+        },
+        {
+          "type": "text",
+          "text": ", which gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "+x"
+        },
+        {
+          "type": "text",
+          "text": " in the middle."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-14-explanation-3",
+      "position": 8,
+      "type": "explanation",
+      "title": "Common factors and special forms first",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Common factor first. If every term has a common factor, take it out before you look for the pair. The numbers become smaller and easier. For example:"
+        },
+        {
+          "type": "display_math",
+          "latex": "3x^2 - 6x - 24 = 3(x^2 - 2x - 8) = 3(x - 4)(x + 2)"
+        },
+        {
+          "type": "text",
+          "text": "Why this matters: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x - 12)(x + 2)"
+        },
+        {
+          "type": "text",
+          "text": " is equal, but it is not complete, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x - 12"
+        },
+        {
+          "type": "text",
+          "text": " still has the factor 3. Questions that say \"factorise completely\" want the 3 outside."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSpecial forms. Before you list pairs, check the identities from the identities lesson:"
+        },
+        {
+          "type": "text",
+          "text": "\n\n• Two terms with a minus between two squares: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 49 = (x + 7)(x - 7)"
+        },
+        {
+          "type": "text",
+          "text": ". This is the sum-and-product method with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 0"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7 + (-7) = 0"
+        },
+        {
+          "type": "text",
+          "text": ".\n• A perfect square: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 10x + 25 = (x - 5)^2"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5 + (-5) = -10"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-5) \\times (-5) = 25"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nNo pair. Some quadratics do not factorise with whole numbers. For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 5x + 3"
+        },
+        {
+          "type": "text",
+          "text": ", the only pair with product 3 is 1 and 3, with sum 4, not 5. In a test question that says \"factorise\", this usually means you made an earlier mistake, so check the question again."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-14-common-example",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: a common factor and special forms",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Factorise completely:\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x^2 - 6x - 24"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x^2 - 18"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 10x + 25"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Every term is a multiple of 3. Take it out."
+            },
+            {
+              "type": "display_math",
+              "latex": "3x^2 - 6x - 24 = 3(x^2 - 2x - 8)"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Inside the bracket, find product "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-8"
+            },
+            {
+              "type": "text",
+              "text": " and sum "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2"
+            },
+            {
+              "type": "text",
+              "text": ": the pair is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "3(x^2 - 2x - 8) = 3(x - 4)(x + 2)"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Take out 2, then use the difference of two squares."
+            },
+            {
+              "type": "display_math",
+              "latex": "2x^2 - 18 = 2(x^2 - 9) = 2(x + 3)(x - 3)"
+            },
+            {
+              "type": "text",
+              "text": "Why take out 2 first: 18 is not a square, but 9 is."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The end terms are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5^2"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times x \\times 5 = 10x"
+            },
+            {
+              "type": "text",
+              "text": ". So it is a perfect square."
+            },
+            {
+              "type": "display_math",
+              "latex": "x^2 - 10x + 25 = (x - 5)(x - 5) = (x - 5)^2"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Number check with x = 3. (a) 27 − 18 − 24 = −15, and 3 × (−1) × 5 = −15. (b) 18 − 18 = 0, and 2 × 6 × 0 = 0; with x = 4: 32 − 18 = 14, and 2 × 7 × 1 = 14. (c) 9 − 30 + 25 = 4, and (−2)² = 4."
+    },
+    {
+      "stable_key": "n5-14-recall-common",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: factorise completely",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Factorise completely "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x^2 + 15x + 10"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "5*(x+1)*(x+2)",
+        "canonical_latex": "5(x+1)(x+2)",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "factorised_completely"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Take out 5: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5(x^2 + 3x + 2)"
+        },
+        {
+          "type": "text",
+          "text": ". Then product 2 and sum 3 gives 1 and 2, so the answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5(x + 1)(x + 2)"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20 + 30 + 10 = 60"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 \\times 3 \\times 4 = 60"
+        },
+        {
+          "type": "text",
+          "text": ". The answer "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(5x + 5)(x + 2)"
+        },
+        {
+          "type": "text",
+          "text": " is equal but not complete."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-14-explanation-2",
+      "position": 11,
+      "type": "explanation",
+      "title": "When the x² term has a number: split the middle term",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax^2 + bx + c"
+        },
+        {
+          "type": "text",
+          "text": " with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a \\ne 1"
+        },
+        {
+          "type": "text",
+          "text": ", such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x^2 + x - 2"
+        },
+        {
+          "type": "text",
+          "text": ", use these steps:"
+        },
+        {
+          "type": "text",
+          "text": "\n\n1. Multiply "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ". Here "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ac = 6 \\times (-2) = -12"
+        },
+        {
+          "type": "text",
+          "text": ".\n2. Find two numbers with product "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ac"
+        },
+        {
+          "type": "text",
+          "text": " and sum "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ". Here product "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-12"
+        },
+        {
+          "type": "text",
+          "text": " and sum "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1"
+        },
+        {
+          "type": "text",
+          "text": ": the numbers are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3"
+        },
+        {
+          "type": "text",
+          "text": ".\n3. Split the middle term using these numbers: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x^2 + x - 2 = 6x^2 + 4x - 3x - 2"
+        },
+        {
+          "type": "text",
+          "text": ".\n4. Factorise by grouping: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x(3x + 2) - 1(3x + 2) = (3x + 2)(2x - 1)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy it works: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x - 3x"
+        },
+        {
+          "type": "text",
+          "text": " is just "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", so we have not changed the expression. We have only written it with four terms, so that grouping can find the common bracket. The product "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ac"
+        },
+        {
+          "type": "text",
+          "text": " is the number that makes both pairs give the same bracket."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe grid shows the same four terms. The two brackets go along the top and down the side, and the four boxes are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x^2"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n5-lesson-14-split-grid"
+        },
+        {
+          "type": "text",
+          "text": "In the grid, the two boxes with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " are the split middle term: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x - 3x = x"
+        },
+        {
+          "type": "text",
+          "text": ". The top-left box is the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " term and the bottom-right box is the number."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-14-example-2",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 4: a number in front of x²",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Factorise:\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x^2 + x - 2"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x^2 + 7x + 3"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ac = 6 \\times (-2) = -12"
+            },
+            {
+              "type": "text",
+              "text": ". Find numbers with product "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-12"
+            },
+            {
+              "type": "text",
+              "text": " and sum 1."
+            },
+            {
+              "type": "display_math",
+              "latex": "4 \\times (-3) = -12, \\qquad 4 + (-3) = 1"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Split the middle term and group."
+            },
+            {
+              "type": "display_math",
+              "latex": "6x^2 + 4x - 3x - 2 = 2x(3x + 2) - 1(3x + 2)"
+            },
+            {
+              "type": "text",
+              "text": "Why take out "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1"
+            },
+            {
+              "type": "text",
+              "text": ": the second pair "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3x - 2"
+            },
+            {
+              "type": "text",
+              "text": " starts with a minus. Taking out "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3x + 2)"
+            },
+            {
+              "type": "text",
+              "text": ", which matches the first bracket."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Take out the common bracket."
+            },
+            {
+              "type": "display_math",
+              "latex": "(3x + 2)(2x - 1)"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ac = 2 \\times 3 = 6"
+            },
+            {
+              "type": "text",
+              "text": ". Find numbers with product 6 and sum 7: they are 1 and 6."
+            },
+            {
+              "type": "display_math",
+              "latex": "2x^2 + x + 6x + 3 = x(2x + 1) + 3(2x + 1) = (2x + 1)(x + 3)"
+            },
+            {
+              "type": "text",
+              "text": "Why the order of the split does not matter: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x^2 + 6x + x + 3 = 2x(x + 3) + 1(x + 3)"
+            },
+            {
+              "type": "text",
+              "text": " gives the same answer, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x + 3)(2x + 1)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Use the three-part check. (a) First terms: 3x × 2x = 6x². Last terms: 2 × (−1) = −2. Cross products: −3x + 4x = x. (b) 2x × x = 2x², 1 × 3 = 3, and 6x + x = 7x. Number check for (b) with x = 2: 8 + 14 + 3 = 25, and 5 × 5 = 25."
+    },
+    {
+      "stable_key": "n5-14-recall-split",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: split the middle term",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x^2 + 10x + 8"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "(3*x+4)*(x+2)",
+        "canonical_latex": "(3x+4)(x+2)",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "factorised_completely"
+        }
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "ac = 3 \\times 8 = 24"
+        },
+        {
+          "type": "text",
+          "text": ". Numbers with product 24 and sum 10 are 6 and 4. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x^2 + 6x + 4x + 8 = 3x(x + 2) + 4(x + 2) = (x + 2)(3x + 4)"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 + 20 + 8 = 40"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 \\times 4 = 40"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-14-mistakes-pairs",
+      "position": 14,
+      "type": "explanation",
+      "title": "Common mistakes (1): finding the pair",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: using the sum for the number term.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 7x + 12 = (x + 5)(x + 7)"
+        },
+        {
+          "type": "text",
+          "text": ", because 5 + 7 = 12\".\nWhy it is wrong: the number term is the product, and the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " term is the sum. We need product 12 and sum 7: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 3)(x + 4)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: expand the first and last terms: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 \\times 7 = 35"
+        },
+        {
+          "type": "text",
+          "text": ", not 12."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: the wrong signs when the number term is negative.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 2x - 15 = (x + 5)(x - 3)"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 + (-3) = +2"
+        },
+        {
+          "type": "text",
+          "text": ", but we need "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": ". The bigger number takes the sign of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 5)(x + 3)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: add the two numbers in your brackets. The sum must be "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ", with its sign."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: both signs negative when the product is negative.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 2x - 8 = (x - 4)(x - 2)"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-4) \\times (-2) = +8"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-8"
+        },
+        {
+          "type": "text",
+          "text": ". A negative product needs one positive and one negative number: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 4)(x + 2)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: look at the last sign first. A minus means the brackets have different signs."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: using "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " instead of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ac"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a \\ne 1"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x^2 + 7x + 3"
+        },
+        {
+          "type": "text",
+          "text": ": product 3 and sum 7 has no pair, so it cannot be factorised\".\nWhy it is wrong: when the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " term has a number, use the product "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ac = 2 \\times 3 = 6"
+        },
+        {
+          "type": "text",
+          "text": ". The pair 1 and 6 works, and the answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x + 1)(x + 3)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: if the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " term is not just "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": ", always start by working out "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ac"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-14-area-example",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 5: a rectangle with a quadratic area",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A rectangle has an area of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x^2 + 11x + 28)"
+        },
+        {
+          "type": "text",
+          "text": " cm², where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x > 0"
+        },
+        {
+          "type": "text",
+          "text": ". Its length is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 7)"
+        },
+        {
+          "type": "text",
+          "text": " cm.\n(a) Find an expression for its width.\n(b) Find an expression for its perimeter, in its simplest form.\n(c) The perimeter is 50 cm. Find the area of the rectangle."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Factorise the area. Product 28 and sum 11 gives 7 and 4."
+            },
+            {
+              "type": "display_math",
+              "latex": "x^2 + 11x + 28 = (x + 7)(x + 4)"
+            },
+            {
+              "type": "text",
+              "text": "Why factorise: area = length × width, and one factor is the length "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x + 7)"
+            },
+            {
+              "type": "text",
+              "text": ". So the other factor is the width: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x + 4)"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Perimeter = 2 × (length + width)."
+            },
+            {
+              "type": "display_math",
+              "latex": "2\\big[(x + 7) + (x + 4)\\big] = 2(2x + 11) = 4x + 22"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Solve "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4x + 22 = 50"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "4x = 28 \\quad\\Rightarrow\\quad x = 7"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the length and the width, then the area."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{length} = 7 + 7 = 14\\text{ cm}, \\quad \\text{width} = 7 + 4 = 11\\text{ cm}, \\quad \\text{area} = 14 \\times 11 = 154\\text{ cm}^2"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Perimeter check: 2 × (14 + 11) = 50 cm. Area check from the question: 7² + 11 × 7 + 28 = 49 + 77 + 28 = 154 cm², the same answer."
+    },
+    {
+      "stable_key": "n5-14-scholarship-example",
+      "position": 16,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): factors and prime numbers",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n^2 - 8n + 15"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Hence, without a calculator, find the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "97^2 - 8 \\times 97 + 15"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " is a positive whole number and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n^2 - 8n + 15"
+        },
+        {
+          "type": "text",
+          "text": " is a prime number. Find all the possible values of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Product 15 and sum "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-8"
+            },
+            {
+              "type": "text",
+              "text": ": both numbers are negative, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "n^2 - 8n + 15 = (n - 3)(n - 5)"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n = 97"
+            },
+            {
+              "type": "text",
+              "text": " into the factors."
+            },
+            {
+              "type": "display_math",
+              "latex": "(97 - 3)(97 - 5) = 94 \\times 92 = (93 + 1)(93 - 1) = 93^2 - 1"
+            },
+            {
+              "type": "text",
+              "text": "Why this step: 94 and 92 are both 1 away from 93, so we can use the difference of two squares again."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Work out "
+            },
+            {
+              "type": "inline_math",
+              "latex": "93^2"
+            },
+            {
+              "type": "text",
+              "text": " with a perfect square: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "93^2 = (90 + 3)^2 = 8100 + 540 + 9 = 8649"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "94 \\times 92 = 8649 - 1 = 8648"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) A prime number has only two factors: 1 and itself. So if "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(n - 3)(n - 5)"
+            },
+            {
+              "type": "text",
+              "text": " is prime, one of the two brackets must be 1 or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\begin{array}{c|c|c|l} n & n - 3 & n - 5 & \\text{product} \\\\ \\hline 6 & 3 & 1 & 3,\\ \\text{prime} \\\\ 4 & 1 & -1 & -1,\\ \\text{not prime} \\\\ 2 & -1 & -3 & 3,\\ \\text{prime} \\end{array}"
+            },
+            {
+              "type": "text",
+              "text": "Why these three rows: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n - 5 = 1"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n = 6"
+            },
+            {
+              "type": "text",
+              "text": "; "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n - 3 = 1"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n - 5 = -1"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n = 4"
+            },
+            {
+              "type": "text",
+              "text": "; "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n - 3 = -1"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n = 2"
+            },
+            {
+              "type": "text",
+              "text": ". So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n = 2"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n = 6"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(b) Long way: 97² = 9409, and 9409 − 776 + 15 = 8648. (c) Test other values: n = 1 gives 8, n = 3 gives 0, n = 5 gives 0, n = 7 gives 8 and n = 8 gives 15. None of these is prime, and for n bigger than 6 both brackets are bigger than 1, so the product is never prime."
+    },
+    {
+      "stable_key": "n5-14-mistakes-complete",
+      "position": 17,
+      "type": "explanation",
+      "title": "Common mistakes (2): common factors and checking",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: forgetting the common factor.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x^2 + 32x + 28"
+        },
+        {
+          "type": "text",
+          "text": ": product 28 and sum 32 has no pair, so it cannot be factorised\".\nWhy it is wrong: take out 4 first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4(x^2 + 8x + 7) = 4(x + 1)(x + 7)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: before anything else, look at the numbers in all three terms. Do they share a factor?"
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: dropping the common factor at the end.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x^2 - 6x - 24 = 3(x^2 - 2x - 8) = (x - 4)(x + 2)"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the 3 is a factor of the whole expression, so it must stay: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(x - 4)(x + 2)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ". The question gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-24"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-4)(2) = -8"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: checking only the first and last terms.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x^2 + x - 2 = (6x - 1)(x + 2)"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x \\times x = 6x^2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-1) \\times 2 = -2"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the cross products are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-x"
+        },
+        {
+          "type": "text",
+          "text": ", which give "
+        },
+        {
+          "type": "inline_math",
+          "latex": "11x"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". The answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x + 2)(2x - 1)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: always check the middle term too: the two cross products must add up to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "bx"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: writing the pair without "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 7x + 12 = (3)(4)"
+        },
+        {
+          "type": "text",
+          "text": "\" or \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "= (x + 3) + (x + 4)"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the answer is a product of two brackets, each with an "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 3)(x + 4)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: expand your answer. It must give back the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " term."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-14-exam-tips",
+      "position": 18,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Factorise\" means write as a product of brackets.\n• \"Factorise completely\" means take out any common factor too.\n• \"Hence\" means use the factors you have just found, for example to work out a number or to solve a problem.\n• A question with a rectangle and an area such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x^2 + 11x + 28)"
+        },
+        {
+          "type": "text",
+          "text": " cm² usually wants you to factorise to find the sides."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. Write the pair you found (product and sum) on its own line, then the brackets. When "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a \\ne 1"
+        },
+        {
+          "type": "text",
+          "text": ", write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ac"
+        },
+        {
+          "type": "text",
+          "text": ", the pair, the split expression and the grouping on separate lines."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Expand the brackets: first terms, last terms and cross products.\n2. Substitute a number such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": " into the question and into your answer.\n3. Put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ": your answer must give the number term "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ", including any common factor."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhole-number questions. If a factorised expression must be a prime number, one bracket must be 1 or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": ". If it must be a multiple of a number, think about the factors of that number."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-14-recall-challenge",
+      "position": 19,
+      "type": "active_recall",
+      "title": "Challenge check: when is it prime?",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " is a positive whole number and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n^2 - 6n + 8"
+        },
+        {
+          "type": "text",
+          "text": " is a prime number. Find the sum of all the possible values of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Factorise: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n^2 - 6n + 8 = (n - 2)(n - 4)"
+        },
+        {
+          "type": "text",
+          "text": ". For a prime, one bracket must be 1 or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n - 4 = 1"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 5"
+        },
+        {
+          "type": "text",
+          "text": " and the value "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 1 = 3"
+        },
+        {
+          "type": "text",
+          "text": ", prime. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n - 2 = -1"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 1"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-1)(-3) = 3"
+        },
+        {
+          "type": "text",
+          "text": ", prime. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 3"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 \\times (-1) = -1"
+        },
+        {
+          "type": "text",
+          "text": ", not prime. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 1"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5"
+        },
+        {
+          "type": "text",
+          "text": ", and the sum is 6."
         }
       ]
     },
     {
       "stable_key": "n5-14-summary",
-      "position": 7,
+      "position": 20,
       "type": "summary",
-      "title": "Method checklist",
+      "title": "Summary: factorising quadratics on one screen",
       "blocks": [
         {
-          "type": "text",
-          "text": "Take out any common factor. For a monic quadratic, match sum b and product c; otherwise match sum b and product ac, then group."
+          "type": "inline_math",
+          "latex": "(x + p)(x + q) = x^2 + (p + q)x + pq"
         },
         {
           "type": "text",
-          "text": "Expand the factors and check the leading term, middle coefficient and constant term separately."
+          "text": ". To factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + bx + c"
+        },
+        {
+          "type": "text",
+          "text": ", find two numbers with product "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " and sum "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSigns: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " positive means the same signs (the sign of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": "); "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " negative means different signs, and the bigger number has the sign of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFirst take out any common factor, and look for special forms: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 49 = (x + 7)(x - 7)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 10x + 25 = (x - 5)^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax^2 + bx + c"
+        },
+        {
+          "type": "text",
+          "text": " with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a \\ne 1"
+        },
+        {
+          "type": "text",
+          "text": ": find two numbers with product "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ac"
+        },
+        {
+          "type": "text",
+          "text": " and sum "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ", split the middle term, then group. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x^2 + x - 2 = 6x^2 + 4x - 3x - 2 = (3x + 2)(2x - 1)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck: first terms, last terms and cross products, or substitute "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ". Use the factors for areas, number work and prime-number questions."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWatch out for: mixing up the sum and the product, wrong signs, forgetting or dropping the common factor, using "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " instead of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ac"
+        },
+        {
+          "type": "text",
+          "text": ", and not checking the middle term."
         }
       ]
     }
   ],
-  "assets": []
+  "assets": [
+    {
+      "asset_key": "n5-lesson-14-split-grid",
+      "kind": "table",
+      "format": "svg",
+      "path": "assets/n5-lesson-14-split-grid-r3.svg",
+      "alt_text": "A grid for (3x + 2)(2x − 1). The terms 3x and +2 are along the top, and the terms 2x and −1 are down the side. The four boxes are 6x², 4x, −3x and −2. The two x boxes add up to x, so 6x² + x − 2 = (3x + 2)(2x − 1).",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "data_table",
+        "lesson_key": "n5-lesson-14",
+        "template": "data_table",
+        "inputs": {
+          "columns": [
+            "3x",
+            "+2"
+          ],
+          "rows": [
+            "2x",
+            "−1"
+          ],
+          "cells": [
+            [
+              "6x²",
+              "4x"
+            ],
+            [
+              "−3x",
+              "−2"
+            ]
+          ],
+          "corner": "×",
+          "compact": true,
+          "title": "Grid for 6x² + x − 2 = (3x + 2)(2x − 1)",
+          "alt_text": "A grid for (3x + 2)(2x − 1). The terms 3x and +2 are along the top, and the terms 2x and −1 are down the side. The four boxes are 6x², 4x, −3x and −2. The two x boxes add up to x, so 6x² + x − 2 = (3x + 2)(2x − 1)."
+        },
+        "viewbox": [
+          720,
+          339
+        ],
+        "chart_marks": [
+          {
+            "key": "cell-0-0",
+            "kind": "table-cell",
+            "value": "6x²",
+            "tag": "text",
+            "geometry": {
+              "x": "360",
+              "y": "209.24"
+            }
+          },
+          {
+            "key": "cell-0-1",
+            "kind": "table-cell",
+            "value": "4x",
+            "tag": "text",
+            "geometry": {
+              "x": "543.333333",
+              "y": "209.24"
+            }
+          },
+          {
+            "key": "cell-1-0",
+            "kind": "table-cell",
+            "value": "−3x",
+            "tag": "text",
+            "geometry": {
+              "x": "360",
+              "y": "277.24"
+            }
+          },
+          {
+            "key": "cell-1-1",
+            "kind": "table-cell",
+            "value": "−2",
+            "tag": "text",
+            "geometry": {
+              "x": "543.333333",
+              "y": "277.24"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "38f397b1783e2ab1ec0caf5719070c8e6b9f5d4d1a22987ae32b807508adee68",
+      "width": 720,
+      "height": 339
+    }
+  ]
 }
