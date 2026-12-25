@@ -99,7 +99,7 @@ export function useCheckpoint(sessionId: string, unitKey: string, api: Checkpoin
   /* the whole paper from the server, so answers locked in before a reload are listed too (glitch maths #3) */
   const server = summary?.questions ?? [];
   const shown: CheckpointRow[] = server.length
-    ? server.map((r) => ({ position: r.position, key: r.stable_key, title: r.title, outcome: r.outcome_code, right: r.status === "correct" }))
+    ? server.map((r) => ({ position: r.position, key: r.stable_key, title: r.title, outcome: r.outcome_code, right: r.status !== "incorrect" && r.status !== "gave_up" }))
     : rows;
 
   return { practice, rows: shown, outcome, outcomeError, message, lock, retake };

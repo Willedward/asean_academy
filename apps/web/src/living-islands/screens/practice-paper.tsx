@@ -313,7 +313,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
     const whole = live ? server.length > 0 : false;
     const scores: Score[] = whole ? server.map((r) => ({
       key: r.stable_key, title: r.title, got: r.marks_awarded, max: r.marks_available, gave: r.status === "gave_up",
-      clean: r.status === "correct" && r.incorrect_attempts === 0 && r.highest_hint_stage === 0,
+      clean: r.status !== "incorrect" && r.status !== "gave_up" && r.incorrect_attempts === 0 && r.highest_hint_stage === 0,
       secs: r.seconds, pace: mathsPace(r.marks_available), guess: sitting.find((s) => s.key === r.stable_key)?.guess ?? false,
     })) : sitting;
     const total = scores.reduce((a, s) => a + s.got, 0), max = scores.reduce((a, s) => a + s.max, 0);

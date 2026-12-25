@@ -12,7 +12,8 @@ export interface LiveSessionSummary {
 /** One resolved question as the server recorded it (no answers). */
 export interface LiveQuestionResult {
   position: number; stable_key: string; title: string; outcome_code: string;
-  status: "correct" | "incorrect" | "gave_up";
+  /** The server's status for a resolved question: correct, incorrect or gave_up. */
+  status: string;
   marks_awarded: number; marks_available: number; incorrect_attempts: number; highest_hint_stage: number; seconds: number;
 }
 
