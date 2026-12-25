@@ -12,6 +12,7 @@ from learning_api.manual_payments import (
     ChildEmailPair,
     ImageUpload,
     PaymentError,
+    PaymentSubmission,
     PlanCreate,
     SettingsUpdate,
     decode_image,
@@ -137,3 +138,17 @@ def test_amount_codes_avoid_taken_codes_and_amounts():
     assert pick_amount_code(299000, taken | {500, 999}, set()) is None
     assert pick_amount_code(100_000_000 - 3, set(), set(), choose=max) == 3  # Never above the limit.
     assert pick_amount_code(299000, set(), set(), choose=min) == 1
+
+
+def test_a_name_of_only_spaces_is_refused():
+    from learning_api.parent_accounts import LinkRequest
+
+    with pytest.raises(ValidationError):
+        LinkRequest(code="NS-ABCD-EFGH", display_name="    ")
+    assert LinkRequest(code="NS-ABCD-EFGH", display_name="  Ibu   Rahma ").display_name == "Ibu Rahma"
+    with pytest.raises(ValidationError):
+        PaymentSubmission.model_validate({
+            "plan_id": "00000000-0000-0000-0000-000000000000", "child_email": "kid@example.com",
+            "child_email_confirm": "kid@example.com", "parent_name": "    ", "parent_whatsapp": "+6281234567890",
+            "parent_agreement": {"birth_month": "2012-05", "agreed_on": "2026-12-01"}, "agreed_privacy": True,
+            "agreed_tutor": True, "screenshot": {"media_type": "image/png", "data_base64": "iVBORw0KGgo="}})

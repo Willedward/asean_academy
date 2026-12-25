@@ -191,6 +191,7 @@ export function PayForm({ onSubmitted, choice, lang: initialLang = "en" }: {
     if (childEmail.toLowerCase() !== String(form.get("child_email_confirm") ?? "").trim().toLowerCase()) {
       return setError("The two email addresses do not match.");
     }
+    if (!String(form.get("parent_name") ?? "").trim()) return setError("Type your name.");
     if (!hold) return setError("Wait for the amount to pay to show, then try again.");
     if (!file?.size) return setError("Add the screenshot of your payment.");
     setBusy(true);

@@ -16,7 +16,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import Response
 from psycopg import sql
 from psycopg.rows import dict_row
-from pydantic import Field
+from pydantic import Field, field_validator
 
 from .contracts import ApiModel
 from .conventions import current_request_id
@@ -54,6 +54,14 @@ class LinkCodeResponse(ApiModel):
 class LinkRequest(ApiModel):
     code: str = Field(min_length=8, max_length=20)
     display_name: str = Field(min_length=1, max_length=80)
+
+    @field_validator("display_name")
+    @classmethod
+    def tidy_name(cls, value: str) -> str:
+        name = " ".join(value.split())
+        if not name:  # Only spaces: refuse it here, before the database check fails with a 500.
+            raise ValueError("Type your name.")
+        return name
 
 
 class ChildProgress(ApiModel):
@@ -206,7 +214,7 @@ class ParentRepository:
             connection.execute(
                 """insert into profiles (id, email, role, display_name) values (%s, %s, 'guardian', %s)
                    on conflict (id) do update set display_name = excluded.display_name, updated_at = now()""",
-                (guardian.learner_id, guardian.email.strip().casefold(), " ".join(body.display_name.split())),
+                (guardian.learner_id, guardian.email.strip().casefold(), body.display_name),
             )
             connection.execute(
                 """insert into guardian_links (guardian_id, student_id) values (%s, %s)

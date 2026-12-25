@@ -155,7 +155,10 @@ class ParentDetails(ChildEmailPair):
     @field_validator("parent_name")
     @classmethod
     def tidy_name(cls, value: str) -> str:
-        return " ".join(value.split())
+        name = " ".join(value.split())
+        if not name:  # Only spaces: refuse it here, before the database check fails with a 500.
+            raise ValueError("Type your name.")
+        return name
 
     @field_validator("parent_whatsapp")
     @classmethod

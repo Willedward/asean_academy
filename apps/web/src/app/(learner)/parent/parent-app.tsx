@@ -116,6 +116,7 @@ export function ParentApp({ lang: startLang }: { lang: Lang }) {
   function link(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
+    if (!String(form.get("name") ?? "").trim()) return setError(w.t("Type your name.", "Ketik nama Anda."));
     void run(() => call("parent/links", {
       method: "POST",
       body: JSON.stringify({ code: String(form.get("code") ?? ""), display_name: String(form.get("name") ?? "") }),

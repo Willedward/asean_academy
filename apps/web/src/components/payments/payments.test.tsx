@@ -80,6 +80,18 @@ describe("PayForm", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2); // The options and the amount; nothing was sent.
   });
 
+  it("refuses a name of only spaces before sending anything", async () => {
+    const fetchMock = respond({ "payments/options": qris, "payments/amount": hold });
+    const { container } = render(<PayForm />);
+    await screen.findByTestId("pay-amount");
+    fireEvent.change(screen.getByLabelText(/Your child's email/), { target: { value: "kid@example.com" } });
+    fireEvent.change(screen.getByLabelText(/Type your child's email again/), { target: { value: "kid@example.com" } });
+    fireEvent.change(screen.getByLabelText(/Your name/), { target: { value: "    " } });
+    fireEvent.submit(container.querySelector("form")!);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Type your name.");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
   it("reuses the hold it kept, so a reload shows the same amount", async () => {
     window.sessionStorage.setItem("ns-pay-hold:p1", "kept-hold-token-0123456789");
     const fetchMock = respond({ "payments/options": qris, "payments/amount": hold });
