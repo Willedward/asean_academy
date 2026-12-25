@@ -81,7 +81,7 @@ function SampleList({
           You have marked {mine} of {list.samples.length}. Each essay needs {list.required_markers} markers.
         </Muted>
       </div>
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b border-ns-line">
@@ -288,7 +288,7 @@ function Comparison({
       ) : (
         <Callout tone="success">All bands are within {comparison.disagreement_threshold} of each other.</Callout>
       )}
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b border-ns-line">

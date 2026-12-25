@@ -58,7 +58,7 @@ export function LiveSignInScreen({
       <div className="lg:hidden">
         <TopBar backHref="/" />
       </div>
-      <main className="flex flex-col gap-5 px-6 pt-6 pb-10 lg:w-[520px] lg:rounded-2xl lg:border lg:border-ns-line lg:bg-ns-raised lg:p-10 lg:shadow-ns-md">
+      <main className="flex flex-col gap-5 px-6 pt-6 pb-10 lg:w-[520px] lg:rounded-[24px] lg:border lg:border-ns-line lg:bg-ns-raised lg:p-10">
         <div className="animate-ns-float self-start">
           <Hornbill
             size={96}
@@ -70,8 +70,8 @@ export function LiveSignInScreen({
           />
         </div>
         <div className="flex flex-col gap-2">
-          <Eyebrow>INVITATION-ONLY BETA</Eyebrow>
-          <H1 className="text-[28px] leading-9 lg:text-[28px] lg:leading-9">
+          <Eyebrow>Invitation-only beta</Eyebrow>
+          <H1 className="[font-family:var(--font-display,Fraunces),Georgia,serif] text-[30px] leading-[1.1] font-semibold tracking-[-0.02em] lg:text-[34px] lg:leading-[1.1]">
             Sign in to NextScholar
           </H1>
           <Muted className="text-base leading-6">
@@ -134,7 +134,7 @@ export function LiveEntryUnavailable({
 }) {
   return (
     <BareShell className="flex items-center justify-center px-5 py-12">
-      <main className="flex w-full max-w-lg flex-col gap-5 rounded-2xl border border-ns-line bg-ns-raised p-6 shadow-ns-md lg:p-8">
+      <main className="flex w-full max-w-lg flex-col gap-5 rounded-[24px] border border-ns-line bg-ns-raised p-6 lg:p-8">
         <Logo height={28} />
         <Callout tone="amber" icon={AlertCircle}>
           <strong>{title}</strong>
@@ -166,7 +166,7 @@ export function LiveOnboardingShell({ children }: { children: ReactNode }) {
             </div>
             {/* The form's "Activate student access" is the page h1, so this
                 hidden-on-mobile welcome is styled text, not a second h1. */}
-            <p className="m-0 text-[40px] leading-[46px] font-bold tracking-[-0.015em]">
+            <p className="m-0 [font-family:var(--font-display,Fraunces),Georgia,serif] text-[40px] leading-[46px] font-semibold tracking-[-0.02em]">
               Welcome to the beta.
             </p>
             <p className="m-0 text-lg leading-7 text-ns-on-brand/85">
@@ -236,8 +236,8 @@ export function LiveOnboardingFormView({
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <Eyebrow>ONE FINAL STEP</Eyebrow>
-        <H1 className="text-[28px] leading-9 lg:text-[32px] lg:leading-10">
+        <Eyebrow>One final step</Eyebrow>
+        <H1 className="[font-family:var(--font-display,Fraunces),Georgia,serif] text-[30px] leading-[1.1] font-semibold tracking-[-0.02em] lg:text-[34px] lg:leading-[1.1]">
           Activate student access
         </H1>
         <Muted className="text-base leading-6">

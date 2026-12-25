@@ -49,7 +49,7 @@ export function AdminWaitlistPanel({
         when someone is invited, removed, or 12 months after joining.
       </p>
       {error ? <p className="m-0 text-rose-700" role="alert">{error}</p> : null}
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="w-full min-w-[640px] border-collapse text-left text-sm">
           <thead>
             <tr>

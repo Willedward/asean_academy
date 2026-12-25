@@ -7,6 +7,7 @@ import { useState } from "react";
 import { createEnglishEssayDraft, type EnglishEssayPromptResponse } from "@/lib/api/english";
 
 import { ENGLISH_HOME } from "../../api/english";
+import { RS } from "../../components/route-shell-styles";
 
 export function EnglishEssayEntryLive({ prompt }: { prompt: EnglishEssayPromptResponse | null }) {
   const router = useRouter();
@@ -27,17 +28,19 @@ export function EnglishEssayEntryLive({ prompt }: { prompt: EnglishEssayPromptRe
   return (
     <div className="absolute inset-0 overflow-y-auto bg-[#fffaf0] px-5 py-6 text-[#0f3d40] sm:px-10">
       <div className="mx-auto flex max-w-[920px] flex-col gap-5">
-        <Link href={ENGLISH_HOME} className="w-fit rounded-lg border border-[#0f3d40] px-4 py-2 font-bold">‹ Back to harbour</Link>
-        <p className="mb-0 text-sm font-black uppercase tracking-wider text-[#17796f]">English · Extended writing</p>
-        <h1 className="m-0 text-3xl font-black sm:text-4xl">Essay practice</h1>
-        {!prompt ? <p>There is no essay prompt available yet.</p> : (
-          <section className="rounded-2xl border-2 border-[#0f3d40] bg-white p-5">
-            <h2 className="m-0 text-2xl font-black">{prompt.title}</h2>
-            <p className="whitespace-pre-wrap">{prompt.prompt_text}</p>
-            <p className="text-sm font-bold text-[#4e6667]">{prompt.time_limit_minutes} minutes suggested{prompt.word_count_guidance ? ` · About ${prompt.word_count_guidance} words` : ""}</p>
-            <p>Your draft saves as you write. When it is ready, hand it in and review it yourself.</p>
-            <button type="button" disabled={busy} onClick={() => void open()} className="min-h-11 rounded-xl bg-[#007f77] px-5 py-2 font-black text-white disabled:opacity-50">{busy ? "Opening…" : "Write or resume"}</button>
-            {error && <p role="alert" className="font-bold text-[#b5462d]">{error}</p>}
+        <Link href={ENGLISH_HOME} className={RS.back}>‹ Back to harbour</Link>
+        <div className="flex flex-col gap-1">
+          <p className={`${RS.small} font-bold`}>English · Extended writing</p>
+          <h1 className={RS.title}>Essay practice</h1>
+        </div>
+        {!prompt ? <section className={RS.card}><p className={RS.text}>There is no essay prompt available yet.</p></section> : (
+          <section className={RS.card}>
+            <h2 className={RS.h2}>{prompt.title}</h2>
+            <p className={`${RS.text} whitespace-pre-wrap`}>{prompt.prompt_text}</p>
+            <p className={RS.small}>{prompt.time_limit_minutes} minutes suggested{prompt.word_count_guidance ? ` · about ${prompt.word_count_guidance} words` : ""}</p>
+            <p className={RS.text}>Your draft saves as you write. When it is ready, hand it in and review it yourself.</p>
+            <button type="button" disabled={busy} onClick={() => void open()} className={`${RS.primary} mt-1 disabled:opacity-50`}>{busy ? "Opening…" : "Write or resume"}</button>
+            {error && <p role="alert" className="m-0 font-bold text-[#b5462d]">{error}</p>}
           </section>
         )}
       </div>

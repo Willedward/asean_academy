@@ -186,8 +186,8 @@ export function GatScreen(props: GatScreenProps) {
   else body = <QuestionScreen key={`${st.mode}-${st.n}`} st={st} act={act} />;
 
   return (
-    /* phase 35: lessons, drills, the daily set, mocks and results are study screens; the atoll home stays world */
-    <section className={LAYER} aria-label="GAT practice" data-li-learn={compact || undefined} data-ui={st.view === "home" ? undefined : "study"}>
+    /* phase 35: lessons, drills, the daily set, mocks and results are study screens; the atoll home too (calm, 25 Dec 2026) */
+    <section className={LAYER} aria-label="GAT practice" data-li-learn={compact || undefined} data-ui="study" data-calm={st.view === "home" ? true : undefined}>
       <Bar st={st} stage={stage} xp={xpShown} act={act} />
       <div className={BODY}>{body}</div>
     </section>
