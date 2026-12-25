@@ -14,6 +14,7 @@ Usage: check_published_unchanged.py BASE_SHA [HEAD_DIR]
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -29,6 +30,37 @@ def fingerprints(root: Path) -> dict[str, tuple[str, str]]:
         f"{item.kind}:{item.stable_key}": (item.fingerprint, item.source_status)
         for item in catalogue_review_items(catalogue)
     }
+
+
+_BASE_SNIPPET = """
+import json, sys
+from pathlib import Path
+from learning_api.content_review import catalogue_review_items
+from learning_api.course_catalogue import CourseCatalogue
+catalogue = CourseCatalogue(Path(sys.argv[1]), allow_drafts=True)
+print(json.dumps({
+    f"{item.kind}:{item.stable_key}": [item.fingerprint, item.source_status]
+    for item in catalogue_review_items(catalogue)
+}))
+"""
+
+
+def base_fingerprints(base_root: Path) -> dict[str, tuple[str, str]]:
+    """Load the base with the base's own code, so a content-model change on the
+    head branch cannot make the old content unreadable."""
+    env = dict(os.environ)
+    env["PYTHONPATH"] = os.pathsep.join(
+        [str(base_root / "services/learning_api/src"), str(base_root / "question_bank/src")]
+    )
+    out = subprocess.run(
+        [sys.executable, "-c", _BASE_SNIPPET, str(base_root)],
+        check=True,
+        capture_output=True,
+        text=True,
+        env=env,
+        cwd=base_root,
+    ).stdout
+    return {key: tuple(value) for key, value in json.loads(out).items()}
 
 
 def changed_published(base: dict, head: dict) -> list[str]:
@@ -108,7 +140,7 @@ def main(argv: list[str]) -> int:
             check=True,
         )
         try:
-            base = fingerprints(base_root)
+            base = base_fingerprints(base_root)
         finally:
             subprocess.run(
                 [
