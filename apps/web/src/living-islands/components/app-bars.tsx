@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { standingHornbillMarkup, type Stage } from "../art/hornbill-art";
 import type { Player } from "../types";
-import { HELP_HREF, liveTabs, type LiveNav, type RailActive, type RailKey } from "./rail";
+import { HELP_HREF, liveTabs, streakAria, type LiveNav, type RailActive, type RailKey } from "./rail";
 import { MusicIcon } from "./icons";
 import { NsMark } from "./ns-logo";
 
@@ -47,7 +47,7 @@ export function TopBar({ player, stage, onChip, onMe, streakLabel, streakDim, mu
   return (
     <header className="flex flex-none items-center gap-2 border-b border-[#e4e1d8] bg-white px-3 py-1.5" aria-label="Your day">
       <NsMark size={34} className={wide ? "" : "hidden"} />
-      <button type="button" aria-label={`${streakLabel ?? `${player.streakDays} days`} streak`} onClick={() => onChip?.("streak")} className={`${chip} ${streakDim ? "border-[#e4e1d8] bg-[#f1efe8] text-ns-muted" : "border-[#e0b65c] bg-[#fdf0d5] text-[#6b4a10]"}`}>
+      <button type="button" aria-label={streakAria(streakLabel ?? `${player.streakDays} days`)} onClick={() => onChip?.("streak")} className={`${chip} ${streakDim ? "border-[#e4e1d8] bg-[#f1efe8] text-ns-muted" : "border-[#e0b65c] bg-[#fdf0d5] text-[#6b4a10]"}`}>
         {streakLabel ?? `${player.streakDays} days`}
       </button>
       <span className="flex-1" />
