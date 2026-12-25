@@ -174,3 +174,24 @@ Branch `content/essay-island`, worktree `/private/tmp/ns-essayisland`. No module
 4. Build the write-then-reveal screen for the beta, or ship with the model visible in the text.
 5. Timed compositions: build the timed practice for the beta, or use paper first; approve the rotating final pairs.
 6. Check the pilot's reworded exit-ticket options.
+
+---
+
+## 8. Conversion done (25 December 2026, branch `content/essay-island`)
+
+William approved decisions 1–5 above. What landed:
+
+- **Layout:** E6 is now "Essay Writing" with eight lessons. CH1–CH5 rewrite e6-lesson-01…05 in place (revision 2, outcomes EW6.1–6.5); CH6–CH8 are new lessons e6-lesson-06…08 (EW6.6–6.8). E7 and E9 left the catalogue, their lessons and checkpoint forms were removed, and E8 kept position 8. The catalogue rule now expects modules E0–E6 and E8 (44 lessons); the timed-writing anchor is E6.8.
+- **Routes:** Core takes E6.1, E6.3, E6.4, E6.5, E6.6, E6.7 and E6.8 (32 lessons, the maximum); Sprint takes E6.1, E6.4, E6.6 and E6.8 (16). Each Sprint lesson has one parallel retry (ex-l1-105, ex-l4-105, ex-l5-605, ex-l5-805).
+- **Questions:** 28 new single-part exit tickets (ex-lN-101…104 for CH1–CH5, ex-l5-601…604, 701…704, 801…804 for CH6–CH8; question keys only allow l1–l5, so the hundreds digit names the chapter), 4 retries and 4 checkpoint items (ex-l4-106/107, ex-l5-606/607), all draft, batches b041–b049. The E6 checkpoint pair (revision 3) covers E6.1, E6.4 and E6.6.
+- **Retired:** 27 old E6, E7 and E9 exit-ticket, retry and checkpoint questions have `status: "retired"` (files kept so old sessions resolve). The EW7/EW9 ones point at the nearest EW6 outcome with a revision bump. Retired questions no longer need review before a publish.
+- **Progress reset:** migration `202612250096_essay_writing_progress_reset.sql` deletes `english_lesson_progress` rows for e6-lesson-01…05 still at revision 1 and resolves their queued retries. Known gap: a student with an *active* revision 1 practice session on one of those lessons gets that session back, and its retired questions are no longer served. Before merging, run on staging: `select lesson_key, lesson_revision, count(*) from english_practice_sessions where status = 'active' and lesson_key like 'e6-lesson-0%' group by 1, 2;` (expected: none or test accounts only).
+- **Exit-ticket wording:** where an approved question quoted a topic or a lesson sentence word for word, the prompt or the correct option was reworded so the lesson does not give away the answer (the quality rule allows at most 7 words in a row). Answer keys are unchanged.
+- **Chapter 8 timed compositions (decision 5):** not built in this PR. The in-app screen needs its own service, storage and screen work (see section 5), which does not fit cleanly here. The content is ready: ten draft essay-practice prompts hold the pairs (Composition 1, 45 min: nearly-lost-on-a-trip + school-trips-for-and-against; Composition 2, 35 min: classroom-before-the-holidays + after-school-club-week; final, 30 min: helping-a-friend-or-your-plan + students-cleaning-classrooms, with spare final pairs left-in-charge + four-day-school-week and school-hall-before-an-event + learning-a-second-language). Essay practice still serves only its one fixed prompt, so these do not appear there. CH8 section 5 lists the three compositions and the self-review checklist as text.
+
+### TODO (screen work, not started)
+
+1. **Timed compositions (CH8):** reuse the English mock's 30-minute typed composition flow (`english_diagnostic_service.composition_times`, autosave and server deadline) with the minutes taken from the prompt; add a `TIMED_PRACTICE` table of the pairs above; pick the first pair the student has not submitted; show the Composition 1 guiding questions from the prompt `instructions`; show the CH8 self-review checklist after submit; unlock C1 after E6.8's exit ticket, then C2, then C3. Keep the final pairs out of any general essay-practice picker.
+2. **Write-then-reveal (section 5 of every chapter):** the `self_check` design in section 4. Until then the model and checklist stay visible text after the task.
+3. **Harbour map art:** the English map now has eight stops; `ENGLISH_STOP_ART` still has ten slots (positions 7 and 9 are unused).
+4. **Static web copy:** `apps/web/src/living-islands/content/english-course.json` was patched (catalogue, E6 lessons, their questions and the E6 forms), not rebuilt; `preview/scripts/make-course-summary.mjs` needs esbuild, which is not installed, so `english-index.json` was written to the same shape by hand.
