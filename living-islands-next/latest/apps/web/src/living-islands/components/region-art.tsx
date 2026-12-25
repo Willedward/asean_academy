@@ -10,6 +10,8 @@ import {
   MATHS_BACKGROUND_ART as MATHS_BACKGROUND, MATHS_HOME_ART as MATHS_HOME, MATHS_ISLAND_BODY,
 } from "../art/world-look";
 import type { MapPlace, PlaceState, Subject } from "../types";
+/* night map (25 Dec 2026): moon, reflected stars and a glow round where you are, dark mode only */
+import { NightGlow, NightSky } from "./night-lights";
 
 /* ------------------------------------------------------------------------------------------------
  * The region pictures, drawn from progress (phase 3). The fixed parts (sea, shore, island shapes, landmarks) are the
@@ -47,7 +49,7 @@ const mini = (s: PlaceState): MiniState => (s === "done" ? "done" : s === "curre
 /** A small padlock (cream body, dark outline) for a locked badge. */
 function MiniLock({ x, y }: { x: number; y: number }) {
   return (
-    <g transform={`translate(${x} ${y})`} aria-hidden="true">
+    <g className="li-keep" transform={`translate(${x} ${y})`} aria-hidden="true">
       <path d="M-3.5 -1 v-3 a3.5 3.5 0 0 1 7 0 v3" fill="none" stroke={D} strokeWidth={2} />
       <rect x={-5.5} y={-1.5} width={11} height={9} rx={2} fill={C.cream} stroke={D} strokeWidth={2} />
     </g>
@@ -102,6 +104,8 @@ const MathsArt = memo(function MathsArt({ places, dusk }: { places: MapPlace[]; 
   return (
     <svg className="scene" viewBox="0 0 2560 800" width={2560} height={800} role="img" aria-label="World map">
       <g dangerouslySetInnerHTML={html(MATHS_BACKGROUND)} />
+      <NightSky id="nmath" w={2560} stars={80} moon={[660, 100]} />
+      {cur >= 0 && <NightGlow id="nmathg" x={MATHS_ISLAND_ART[cur]!.cx} y={MATHS_ISLAND_ART[cur]!.cy} r={130} />}
       <path className="li-route-ahead" d={MATHS_ROUTE.d} fill="none" stroke="#ffffff" strokeWidth={5} strokeDasharray="1 13" strokeLinecap="round" opacity={0.95} />
       <path d={MATHS_ROUTE.d} fill="none" stroke={C.gold} strokeWidth={6} strokeLinecap="round" strokeDasharray={`${r1(doneLen)} 99999`} className="li-route" />
       <g dangerouslySetInnerHTML={html(MATHS_HOME)} />
@@ -115,7 +119,7 @@ const MathsArt = memo(function MathsArt({ places, dusk }: { places: MapPlace[]; 
       <circle className="li-lip" cx={S.x} cy={sgBy + 4} r={15} fill={finished ? C.tealD : C.lockD} stroke={D} strokeWidth={3} />
       <circle className="li-badge" cx={S.x} cy={sgBy} r={15} fill={finished ? C.teal : C.lock} stroke={D} strokeWidth={3} />
       {/* V-20: the star is a path, not a font glyph */}
-      <path transform={`translate(${S.x} ${sgBy}) scale(0.62) translate(-12 -12)`} d="M12 2.8 L14.7 8.6 L21 9.3 L16.3 13.6 L17.6 19.9 L12 16.7 L6.4 19.9 L7.7 13.6 L3 9.3 L9.3 8.6Z" fill={finished ? "#fff" : C.muted} />
+      <path className="li-keep" transform={`translate(${S.x} ${sgBy}) scale(0.62) translate(-12 -12)`} d="M12 2.8 L14.7 8.6 L21 9.3 L16.3 13.6 L17.6 19.9 L12 16.7 L6.4 19.9 L7.7 13.6 L3 9.3 L9.3 8.6Z" fill={finished ? "#fff" : C.muted} />
       {!finished && <MiniLock x={S.x + 12} y={sgBy + 8} />}
       <g className="li-label" transform={`translate(${S.x - 10} ${S.y + 48})`}>
         <rect x={-44} y={-12} width={88} height={23} rx={7} fill={C.cream} stroke={D} strokeWidth={2.5} />
@@ -131,6 +135,8 @@ const EnglishArt = memo(function EnglishArt({ places }: { places: MapPlace[] }) 
   return (
     <svg className="scene" viewBox="0 0 1280 800" width={1280} height={800} role="img" aria-label="Harbour town of words">
       <g dangerouslySetInnerHTML={html(ENGLISH_BACKGROUND)} />
+      <NightSky id="neng" h={640} stars={36} moon={[600, 170]} />
+      {places.map((p, k) => (p.kind === "module" && p.module.state === "current" ? <NightGlow key="glow" id="nengg" x={ENGLISH_STOP_ART[places.filter((q, j) => q.kind === "module" && j < k).length]!.p[0]} y={ENGLISH_STOP_ART[places.filter((q, j) => q.kind === "module" && j < k).length]!.p[1]} r={120} /> : null))}
       {places.map((p, k) => {
         if (p.kind === "module") {
           const i = places.filter((q, j) => q.kind === "module" && j < k).length, m = p.module, [x, y] = ENGLISH_STOP_ART[i]!.p;
@@ -140,7 +146,7 @@ const EnglishArt = memo(function EnglishArt({ places }: { places: MapPlace[] }) 
               <g className={`li-isle${m.soon ? " is-lock" : ""}`} dangerouslySetInnerHTML={html(ENGLISH_STOP_BODY[i]!)} />
               <Tag x={x} y={y + 28} text={`${m.code} · ${m.title}`} sub={sub} cur={m.state === "current"} />
               {m.state === "done" && (
-                <g transform={`translate(${x + 50} ${y - 30})`}>
+                <g className="li-keep" transform={`translate(${x + 50} ${y - 30})`}>
                   <circle r={11} fill="#2fb5a5" stroke={D} strokeWidth={2.5} />
                   <path d="M-5 0 L-1 4 L6 -4" stroke="#fffaf0" strokeWidth={3} fill="none" strokeLinecap="round" />
                 </g>
@@ -169,13 +175,13 @@ const GatArt = memo(function GatArt({ places }: { places: MapPlace[] }) {
         return (
           <g key={p.rule.id}>
             <g className="li-isle" dangerouslySetInnerHTML={html(GAT_ISLET_BODY[p.n - 1]!)} />
-            <g transform={`translate(${x - 54} ${y - 40})`}>
+            <g className="li-keep" transform={`translate(${x - 54} ${y - 40})`}>
               <circle r={12} fill={ok ? "#2fb5a5" : "#fffaf0"} stroke={D} strokeWidth={2.5} />
               <text y={4.5} textAnchor="middle" fontFamily="Fredoka, sans-serif" fontWeight={600} fontSize={12} fill={ok ? "#fffaf0" : "#0f3d40"}>{p.n}</text>
             </g>
             <Tag x={x} y={y + 30} text={p.rule.name} sub={ok ? "Learned" : undefined} />
             {p.rule.tag === "Hard" && (
-              <g transform={`translate(${x + 46} ${y - 36})`}>
+              <g className="li-keep" transform={`translate(${x + 46} ${y - 36})`}>
                 <rect x={-18} y={-9} width={36} height={16} rx={6} fill="#ff9f7a" stroke={D} strokeWidth={2} />
                 <text y={3.5} textAnchor="middle" fontFamily="Fredoka, sans-serif" fontWeight={600} fontSize={10} fill="#4a1b08">Hard</text>
               </g>

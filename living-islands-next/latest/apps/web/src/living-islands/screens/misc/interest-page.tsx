@@ -35,6 +35,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import type { WaitlistGrade, WaitlistRequest, WaitlistResult } from "../../api-types";
 
 import { useStill } from "../../lib/viewport";
+import { NsLogo } from "../../components/ns-logo";
 import { ThanksScene } from "./interest/hero-scene";
 import { Hero, PH } from "./interest/sections";
 import { BelowHero, FooterV4 } from "./interest/sections-v4";
@@ -101,12 +102,7 @@ function PageMain({ className, children }: { className: string; children: ReactN
 }
 
 function Logo() {
-  return (
-    <span className="mr-auto inline-flex shrink-0 items-center gap-[5px] text-[17px] text-[#0f3d40] in-[.in-desk]:gap-[6px] in-[.in-desk]:text-[18px] [&_b]:font-extrabold">
-      <svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><path d="M12 44 L44 12" stroke="#0F3D40" strokeWidth="10" strokeLinecap="round" /><path d="M32 52 L52 32" stroke="#C87A1E" strokeWidth="10" strokeLinecap="round" /></svg>
-      <span><b>Next</b>Scholar</span>
-    </span>
-  );
+  return <NsLogo className="mr-auto text-[17px] in-[.in-desk]:text-[18px]" />;
 }
 
 /* ---------------- Tailwind class bundles ----------------

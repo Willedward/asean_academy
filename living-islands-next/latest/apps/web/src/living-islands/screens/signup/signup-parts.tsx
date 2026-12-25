@@ -8,6 +8,7 @@ import type { ReactNode, Ref } from "react";
 import type { Lang, Words } from "../parent/parent-data";
 import { PV_BAR, PV_CLOSE, PV_PHONE, PV_SCROLL, PV_WIN, PvChrome, PvNotes, PvSeg, PvTitle, PvCompact, PvToast, PvUrl, StageLayer, pvStage, usePvCompact } from "../misc/stage-layer";
 import { FOCUS, btn } from "../../components/brand-ui";
+import { NsLogo } from "../../components/ns-logo";
 import { DISPLAY } from "../../components/calm/calm";
 import { CONSENTS, type Choices, type ConsentKey, type ConsentRecord } from "./signup-rules";
 
@@ -43,12 +44,7 @@ export const B = {
 };
 
 export function Logo() {
-  return (
-    <span className="inline-flex items-center gap-[6px] font-[Figtree,sans-serif] text-[18px] font-medium tracking-[-0.01em] text-[#0f3d40] in-[.pv-phone]:text-[16px] [&_b]:font-bold">
-      <svg viewBox="0 0 64 64" width="25" height="25" aria-hidden="true"><path d="M12 44 L44 12" stroke="#0F3D40" strokeWidth="10" strokeLinecap="round" /><path d="M32 52 L52 32" stroke="#C87A1E" strokeWidth="10" strokeLinecap="round" /></svg>
-      <span><b>Next</b>Scholar</span>
-    </span>
-  );
+  return <NsLogo className="text-[18px] in-[.pv-phone]:text-[16px]" />;
 }
 
 const LANG_BTN = `cursor-pointer rounded-full border-0 bg-transparent in-[[data-compact]]:min-w-11 in-[[data-compact]]:min-h-9 px-[10px] py-[5px] font-[Figtree,sans-serif] text-[13px] font-semibold text-[#4e6667] hover:text-[#0f3d40] aria-pressed:bg-[#0f3d40] aria-pressed:text-white ${FOCUS}`;

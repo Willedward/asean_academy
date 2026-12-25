@@ -10,6 +10,7 @@
 import type { ReactNode } from "react";
 
 import { FOCUS, btn } from "../../components/brand-ui";
+import { NsLogo } from "../../components/ns-logo";
 import { DISPLAY } from "../../components/calm/calm";
 import type { Lang, Words } from "./parent-data";
 
@@ -50,15 +51,7 @@ export const BP = {
 
 /** The logo. `small`: the email and the chat link preview. */
 export function BrandLogo({ small }: { small?: boolean }) {
-  return (
-    <span className={`inline-flex items-center gap-[6px] font-[Figtree,sans-serif] font-medium tracking-[-0.01em] text-[#0f3d40] [&_b]:font-extrabold ${small ? "text-[15px]" : "text-[18px] in-[.pv-phone]:text-[16px]"}`}>
-      <svg viewBox="0 0 64 64" width={small ? 18 : 22} height={small ? 18 : 22} aria-hidden="true">
-        <path d="M12 44 L44 12" stroke="#0F3D40" strokeWidth="10" strokeLinecap="round" />
-        <path d="M32 52 L52 32" stroke="#C87A1E" strokeWidth="10" strokeLinecap="round" />
-      </svg>
-      <span><b>Next</b>Scholar</span>
-    </span>
-  );
+  return <NsLogo className={small ? "text-[15px]" : "text-[18px] in-[.pv-phone]:text-[16px]"} />;
 }
 
 const LANG_BTN = `min-h-8 cursor-pointer rounded-full px-[10px] text-[13px] font-semibold text-[#4e6667] in-[[data-compact]]:min-h-11 in-[[data-compact]]:min-w-11 aria-pressed:bg-[#0f3d40] aria-pressed:text-white ${FOCUS}`;

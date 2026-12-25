@@ -24,9 +24,9 @@ describe("index.css", () => {
   it("only imports files that exist", () => {
     expect(list.filter((p) => { try { return !statSync(join(here, p)).isFile(); } catch { return true; } })).toEqual([]);
   });
-  it("keeps living-islands.css first, then look.css and look-world.css, then the two dark files last", () => {
+  it("keeps living-islands.css first, then look.css and look-world.css, then the dark files and the night map last", () => {
     expect(list[0]).toBe("living-islands.css");
-    expect(list.slice(-4)).toEqual(["look.css", "look-world.css", "look-dark.css", "dark-extra.css"]);
+    expect(list.slice(-5)).toEqual(["look.css", "look-world.css", "look-dark.css", "dark-extra.css", "night-map.css"]);
   });
   it("is what the preview loads (and the preview loads no Living Islands file on its own)", () => {
     const pv = imports(resolve(PREVIEW_DIR, "preview.css"));

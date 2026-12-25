@@ -1,6 +1,7 @@
 import { CalendarCheck, Map as MapIcon, Target, User, Users } from "lucide-react";
 
 import { standingHornbillMarkup, type Stage } from "../art/hornbill-art";
+import { NsMark } from "./ns-logo";
 import type { Player } from "../types";
 import type { RailKey } from "./rail";
 import { MusicIcon } from "./icons";
@@ -42,10 +43,7 @@ export function TopBar({ player, stage, onChip, onMe, streakLabel, streakDim, mu
   const chip = "inline-flex min-h-[44px] flex-none items-center whitespace-nowrap rounded-full border px-3 text-[14px] font-extrabold tabular-nums hover:brightness-95 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ns-ink";
   return (
     <header className="flex flex-none items-center gap-2 border-b border-[#e4e1d8] bg-white px-3 py-1.5" aria-label="Your day">
-      <svg viewBox="0 0 40 40" width={30} height={30} aria-label="NextScholar" className={`flex-none ${wide ? "" : "hidden"}`}>
-        <path d="M8 30 L30 8" stroke="#0f3d40" strokeWidth={6} strokeLinecap="round" />
-        <path d="M16 34 L34 16" stroke="#c87a1e" strokeWidth={6} strokeLinecap="round" />
-      </svg>
+      <NsMark size={34} className={wide ? "" : "hidden"} />
       <button type="button" aria-label={`${streakLabel ?? `${player.streakDays} days`} streak`} onClick={() => onChip?.("streak")} className={`${chip} ${streakDim ? "border-[#e4e1d8] bg-[#f1efe8] text-ns-muted" : "border-[#e0b65c] bg-[#fdf0d5] text-[#6b4a10]"}`}>
         {streakLabel ?? `${player.streakDays} days`}
       </button>

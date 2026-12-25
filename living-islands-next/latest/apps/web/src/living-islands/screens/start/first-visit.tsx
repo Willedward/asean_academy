@@ -6,6 +6,7 @@ import { SAMPLE_FIRST_NAME } from "../../sample-player";
 
 import type { Stage } from "../../art/hornbill-art";
 import { useStill } from "../../lib/viewport";
+import { NsLogo } from "../../components/ns-logo";
 import { DEFAULT_TEST_MONTH, TEST_MONTHS } from "../../lib/dates";
 import { DAY_COUNTS, DEFAULT_DAYS, planPace, type DayCount } from "../pages/plan/plan-rules";
 import { HatchScene, type HatchPhase } from "./hatch-scene";
@@ -153,10 +154,7 @@ export function FirstVisit({ stage, onDone, onAction, prefillName, track = "sec1
     bubble = "Psst. Something is waiting for you inside.";
     card = (
       <>
-        <span className="flex items-center gap-2 li-title font-ns text-[22px] font-bold text-ns-ink [&_b]:font-bold">
-          <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden><path d="M12 44 L44 12" stroke="#0F3D40" strokeWidth="10" strokeLinecap="round" /><path d="M32 52 L52 32" stroke="#C87A1E" strokeWidth="10" strokeLinecap="round" /></svg>
-          <span><b>Next</b>Scholar</span>
-        </span>
+        <NsLogo className="text-[22px]" />
         <Title>Practise for the ASEAN Scholarship with the scholars who went first</Title>
         <p className={tw.small}>NextScholar is invite-only during the beta. Sign in with the Google account your invite was sent to.</p>
         <button className={tw.kbBig} type="button" onClick={() => to(1)}>Sign in with Google</button>

@@ -93,6 +93,11 @@ const walk = (d) => readdirSync(d).forEach((n) => {
 if (!LANDING) walk("../apps/web/public");
 const assetScript = LANDING ? "" : `<script>window.__LI_ASSETS=${JSON.stringify(assets)};</script>`;
 
+/* The browser tab icon (25 Dec 2026): William's brand mark, brand/exports/svg/symbol-small-16px.svg (stroke 11 for small
+   sizes). In a dark browser it switches to the brand's reversed colours (symbol-reversed.svg), so it stays visible. */
+const FAVICON_SVG = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><style>.a{stroke:#0F3D40}.b{stroke:#C87A1E}@media (prefers-color-scheme:dark){.a{stroke:#FBFAF7}.b{stroke:#E3A44B}}</style><path class='a' d='M12 44 L44 12' stroke-width='11' stroke-linecap='round'/><path class='b' d='M32 52 L52 32' stroke-width='11' stroke-linecap='round'/></svg>`;
+const FAVICON = `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,${encodeURIComponent(FAVICON_SVG)}">`;
+
 /* F-003: a real document (no quirks mode; phones lay it out at device width; screen readers know the language) */
 const head = (title, desc, extra = "") => `<!doctype html>
 <html lang="en"${LANDING ? ' data-page="landing"' : ""}>
@@ -111,7 +116,7 @@ const appScript = `<script>${jsText.replace(/<\/script/g, "<\\/script")}</script
 let html;
 if (LANDING) {
   const TITLE = process.env.LI_TITLE || "NextScholar: get your child ready for the ASEAN Scholarship";
-  html = `${head(TITLE, "Maths, English, GAT and interview practice made by former ASEAN scholars, as a game your child wants to open. Join the list for the early version.", `<meta name="theme-color" content="#fffaf0"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 44 L44 12' stroke='%230F3D40' stroke-width='10' stroke-linecap='round'/%3E%3Cpath d='M32 52 L52 32' stroke='%23C87A1E' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E">${fontLinks}`)}
+  html = `${head(TITLE, "Maths, English, GAT and interview practice made by former ASEAN scholars, as a game your child wants to open. Join the list for the early version.", `<meta name="theme-color" content="#fffaf0">${FAVICON}${fontLinks}`)}
 ${themeBoot}
 <style>${css}
 html,body{margin:0;height:100%;background:#fffaf0}
@@ -129,7 +134,7 @@ ${appScript}
      Font clean-up (2 Dec 2026): only Fredoka 500/600 is requested now (map drawing and celebrations); the old rounded
      body font is no longer used anywhere. Self-hosting Fredoka is still to do. */
   const gf = "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap";
-  html = `${head(TITLE, "Living Islands rebuilt in the NextScholar app's own stack (React, TypeScript, Tailwind).", `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  html = `${head(TITLE, "Living Islands rebuilt in the NextScholar app's own stack (React, TypeScript, Tailwind).", `${FAVICON}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${gf}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="${gf}"></noscript>`)}
 ${themeBoot}
 <style>${css}

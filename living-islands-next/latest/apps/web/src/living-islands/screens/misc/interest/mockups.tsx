@@ -14,6 +14,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { HornbillPortrait } from "../../../components/hornbills";
 import { MAP_CROP } from "./map-crop";
+import { NsLogo } from "../../../components/ns-logo";
 
 /* ---------- map look (the Explorer map's game layer) ---------- */
 const APP = "font-ns font-bold text-[#0f3d40]";
@@ -357,7 +358,7 @@ export function ReportScreen({ lang }: { lang: "en" | "id" }) {
   return (
     <div className="absolute inset-0 flex flex-col gap-[16px] bg-[#fbfaf7] px-[18px] pt-[56px] pb-[30px] font-[Figtree,sans-serif] text-[#0f3d40] antialiased">
       <div className="flex items-center justify-between text-[15px]">
-        <span className="font-extrabold text-[#176f77]">NextScholar</span>
+        <NsLogo tone="light" />
         <span className="rounded-full bg-[#f9ddd2] px-[10px] py-[3px] text-[13px] font-bold text-[#8f3420]">{t("Sample", "Contoh")}</span>
       </div>
       <div className="flex flex-col gap-[2px]">

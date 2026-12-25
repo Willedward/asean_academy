@@ -20,6 +20,8 @@ import { lessonOpen } from "../billing/plan-rules";
 import { usePlanKind } from "../billing/plan-store";
 import { LockBadge, LockIcon, LockLine, LockedCard } from "../components/plan-lock";
 import { mathsIslandTitle, mathsLessonTitle } from "../lib/child-titles";
+/* night map (25 Dec 2026): moon, lanterns and the glow on the next lesson, dark mode only */
+import { NightIslandLights } from "../components/night-lights";
 
 /* ------------------------------------------------------------------------------------------------
  * One maths island, zoomed in (prototype v25.28: renderIsland, hornbillAndStops, stopG, checkpoint, openPop).
@@ -47,7 +49,7 @@ export function islandProgress(isl: MathsIsland) {
 /** Phase 21: the padlock on a stop the free plan doesn't include (Lesson 2 onwards). */
 function PlanPadlock({ x, y }: { x: number; y: number }) {
   return (
-    <g transform={`translate(${x + 22} ${y - 24})`} aria-hidden="true">
+    <g className="li-keep" transform={`translate(${x + 22} ${y - 24})`} aria-hidden="true">
       <circle r={13} fill="#fdebc8" stroke={D} strokeWidth={2.5} />
       <rect x={-6} y={-2} width={12} height={9} rx={2} fill={D} />
       <path d="M-3.5 -2 v-3 a3.5 3.5 0 0 1 7 0 v3" fill="none" stroke={D} strokeWidth={2} />
@@ -251,6 +253,7 @@ export const IslandView = forwardRef<HTMLDivElement, IslandViewProps>(function I
       <div className="li-scene" style={{ width: 1280 }}>
         <svg className="scene" viewBox="0 0 1280 800" width={1280} height={800} role="img" aria-label={`Island ${island.n}: ${islandName}`}>
           <g className="li-island-art" dangerouslySetInnerHTML={html(ISLAND_ART[index]!)} />
+          <NightIslandLights route={scene.route} stops={scene.stops} cur={allDone ? -1 : done} ferry={scene.ferry} cp={scene.cp} />
           <path d={scene.route} fill="none" stroke="#ffd98a" strokeWidth={22} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${trailTo} 99999`} opacity={0.95} className="li-trail li-trail-glow" />
           <path d={scene.route} fill="none" stroke={C.gold} strokeWidth={5} strokeDasharray={`${trailTo} 99999`} strokeLinecap="round" className="li-trail" />
           {scene.stops.map(([x, y], i) => <StopMarker key={i} x={x} y={y} n={i + 1} state={stopState(i)} />)}
@@ -396,6 +399,7 @@ export function PhoneIslandView({ island, index, stage, onBack, onAction, checkp
           <div className="li-scene overflow-hidden rounded-[20px] border-[3px] border-ns-dark" style={{ position: "relative", height: "auto", width: "100%", aspectRatio: `${box.w} / ${box.h}` }}>
             <svg viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`} preserveAspectRatio="xMidYMid slice" style={{ display: "block", width: "100%", height: "100%" }} role="img" aria-label={`Island ${island.n}: ${islandName}, ${allDone ? n : done} of ${n} lessons done`}>
               <g className="li-island-art" dangerouslySetInnerHTML={html(ISLAND_ART[index]!)} />
+              <NightIslandLights id="nisp" route={scene.route} stops={scene.stops} cur={allDone ? -1 : done} ferry={scene.ferry} cp={scene.cp} />
               <path className="li-trail-glow" d={scene.route} fill="none" stroke="#ffd98a" strokeWidth={22} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${trailTo} 99999`} opacity={0.95} />
               <path d={scene.route} fill="none" stroke={C.gold} strokeWidth={5} strokeDasharray={`${trailTo} 99999`} strokeLinecap="round" />
               {scene.stops.map(([x, y], i) => <StopMarker key={i} x={x} y={y} n={i + 1} state={stopState(i)} />)}

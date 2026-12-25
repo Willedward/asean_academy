@@ -21,6 +21,7 @@ import { LANDING_CSS } from "./landing-css";
 import { MOTION_CSS, useLandingMotion } from "./landing-motion";
 import { PH, stepItems, type Lang, type T } from "./sections";
 import { ThemeSwitch } from "./theme-switch";
+import { NsLogo } from "../../../components/ns-logo";
 
 const MOE_URL = "https://www.moe.gov.sg/financial-matters/awards-scholarships/asean-scholarship/indonesia";
 
@@ -366,7 +367,7 @@ export function FooterV4({ t, onPrivacy, onSignIn, onCheck, onCanApply }: { t: T
     <div className="nx" ref={box}>
       <footer>
         <div className="w">
-          <div><span className="logo"><b>Next</b>Scholar</span><p style={{ fontSize: 15, maxWidth: "40ch" }}>{t("Practice for the ASEAN Scholarship, made by ASEAN scholars at NUS, for families in Indonesia.", "Latihan Beasiswa ASEAN, dibuat oleh penerima beasiswa ASEAN di NUS, untuk keluarga di Indonesia.")}</p><ThemeSwitch t={t} /></div>
+          <div><span className="logo"><NsLogo tone="reversed" /></span><p style={{ fontSize: 15, maxWidth: "40ch" }}>{t("Practice for the ASEAN Scholarship, made by ASEAN scholars at NUS, for families in Indonesia.", "Latihan Beasiswa ASEAN, dibuat oleh penerima beasiswa ASEAN di NUS, untuk keluarga di Indonesia.")}</p><ThemeSwitch t={t} /></div>
           <nav aria-label={t("Footer", "Kaki halaman")}><h4>NextScholar</h4><ul>{links.map(([l, go]) => <li key={l}><button type="button" className="flink" onClick={go}>{l}</button></li>)}</ul></nav>
           <div><h4>{t("Contact", "Kontak")}</h4><ul><li>WhatsApp <Val v={PH.wa} /></li><li>Email <Val v={PH.email} /></li><li>Instagram <Val v={PH.handle} /></li></ul></div>
           <div className="legal"><span>© 2026 NextScholar</span><span>{t("Not part of, or endorsed by, Singapore's Ministry of Education or the ASEAN Scholarship.", "Tidak berafiliasi dengan dan tidak didukung oleh Kementerian Pendidikan Singapura atau Beasiswa ASEAN.")}</span></div>
