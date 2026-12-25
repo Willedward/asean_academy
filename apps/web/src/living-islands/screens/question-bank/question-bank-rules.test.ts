@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { QuestionBankItem } from "@/lib/api/question-bank";
 
 import {
+  parseStoredFilter,
   EMPTY_FILTER,
   activeFilterCount,
   emptyState,
@@ -87,5 +88,15 @@ describe("question bank rules", () => {
     expect(emptyState({ ...EMPTY_FILTER, tab: "missed" }).title).toBe("Nothing missed yet");
     expect(emptyState({ ...EMPTY_FILTER, q: "zz" }).title).toContain("zz");
     expect(emptyState({ ...EMPTY_FILTER, q: "zz", unitKey: "u" }).body).toContain("fewer filters");
+  });
+});
+
+describe("stored filter", () => {
+  it("reads back a stored filter and drops what does not fit", () => {
+    expect(parseStoredFilter(null)).toEqual(EMPTY_FILTER);
+    expect(parseStoredFilter("not json")).toEqual(EMPTY_FILTER);
+    const f = parseStoredFilter(JSON.stringify({ unitKey: "g3-sec1-n3", difficulty: ["medium", "silly"], calculator: "nope", tab: "saved", q: "ratio" }));
+    expect(f).toEqual({ ...EMPTY_FILTER, unitKey: "g3-sec1-n3", difficulty: ["medium"], tab: "saved", q: "ratio" });
+    expect(parseStoredFilter(JSON.stringify({ tab: "secret" })).tab).toBe("all");
   });
 });

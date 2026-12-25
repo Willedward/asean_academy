@@ -114,7 +114,7 @@ export function emptyState(f: BankFilter): { title: string; body: string } {
   if (f.q.trim()) return { title: `No questions match “${f.q.trim()}”`, body: "Try a topic name, such as ratio or angles, or check the spelling." };
   switch (f.tab) {
     case "saved":
-      return { title: "No saved questions yet", body: "Tap the star on any question to keep it here for later." };
+      return { title: "No saved questions yet", body: "Star any question to keep it here for later." };
     case "missed":
       return isNarrowed(f)
         ? { title: "Nothing missed with these filters", body: "Questions you get wrong, or see the answer to, show up here." }
@@ -128,3 +128,36 @@ export function emptyState(f: BankFilter): { title: string; body: string } {
 
 /** Button words for "Practise these". */
 export const practiseLabel = (n: number) => (n === 1 ? "Practise this question" : `Practise these ${n}`);
+
+/* The filter is kept for the browser tab, so coming back from a practice set shows the same list. */
+const FILTER_KEY = "question-bank:filter";
+const BANDS = new Set(DIFFICULTIES.map((d) => d.key));
+const TAB_KEYS = new Set(TABS.map((t) => t.key));
+
+/** Reads a stored filter back; anything that does not fit is dropped. */
+export function parseStoredFilter(raw: string | null): BankFilter {
+  if (!raw) return EMPTY_FILTER;
+  try {
+    const v = JSON.parse(raw) as Partial<Record<keyof BankFilter, unknown>>;
+    const text = (x: unknown, max = 80) => (typeof x === "string" && x.length <= max ? x : null);
+    return {
+      courseKey: text(v.courseKey),
+      unitKey: text(v.unitKey),
+      lessonKey: text(v.lessonKey),
+      difficulty: Array.isArray(v.difficulty) ? v.difficulty.filter((d): d is DifficultyBand => BANDS.has(d as DifficultyBand)) : [],
+      calculator: v.calculator === "allowed" || v.calculator === "not_allowed" ? v.calculator : null,
+      tab: TAB_KEYS.has(v.tab as BankTab) ? (v.tab as BankTab) : "all",
+      q: text(v.q) ?? "",
+    };
+  } catch {
+    return EMPTY_FILTER;
+  }
+}
+
+export function loadFilter(): BankFilter {
+  try { return parseStoredFilter(window.sessionStorage.getItem(FILTER_KEY)); } catch { return EMPTY_FILTER; }
+}
+
+export function storeFilter(f: BankFilter): void {
+  try { window.sessionStorage.setItem(FILTER_KEY, JSON.stringify(f)); } catch { /* private mode: nothing kept */ }
+}

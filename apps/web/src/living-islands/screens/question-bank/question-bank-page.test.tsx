@@ -91,6 +91,20 @@ describe("QuestionBankPage", () => {
     expect(screen.getByRole("button", { name: /^Question 2\./ })).toBeTruthy();
   });
 
+  it("moves between tabs with the arrow keys", async () => {
+    const { api, browse } = fakeApi([item(1)]);
+    render(<Harness api={api} />);
+    await screen.findByRole("button", { name: /^Question 1\./ });
+    const all = screen.getByRole("tab", { name: /^All/ });
+    expect(all.getAttribute("tabindex")).toBe("0");
+    fireEvent.keyDown(all, { key: "ArrowLeft" });
+    const saved = screen.getByRole("tab", { name: /Saved/ });
+    expect(saved.getAttribute("aria-selected")).toBe("true");
+    expect(document.activeElement).toBe(saved);
+    expect(saved.getAttribute("aria-controls")).toBe(screen.getByRole("tabpanel").id);
+    await waitFor(() => expect(browse).toHaveBeenLastCalledWith(expect.objectContaining({ tab: "saved" })));
+  });
+
   it("shows the empty state for Saved", async () => {
     const { api } = fakeApi([item(1)]);
     render(<Harness api={api} />);
@@ -143,7 +157,7 @@ describe("QuestionBankPage", () => {
     const { api, browse } = fakeApi([item(1)]);
     browse.mockRejectedValueOnce(new Error("offline"));
     render(<Harness api={api} />);
-    expect((await screen.findByRole("alert")).textContent).toContain("could not be loaded");
+    expect((await screen.findByRole("alert")).textContent).toContain("could not load the question bank");
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(await screen.findByRole("button", { name: /^Question 1\./ })).toBeTruthy();
   });

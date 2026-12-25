@@ -88,7 +88,7 @@ export function useQuestionBank(initial: BankFilter = EMPTY_FILTER, api: Questio
       },
       () => {
         if (id !== request.current) return;
-        setError("The question bank could not be loaded. Check your connection and try again.");
+        setError("We could not load the question bank. Check your connection, then try again.");
         setLoading(false);
       },
     );
@@ -105,7 +105,7 @@ export function useQuestionBank(initial: BankFilter = EMPTY_FILTER, api: Questio
         setData(response);
         setItems((old) => [...old, ...response.items.filter((n) => !old.some((o) => o.question_key === n.question_key))]);
       },
-      () => { if (id === request.current) setNotice("More questions could not be loaded. Try again."); },
+      () => { if (id === request.current) setNotice("We could not load more questions. Try again."); },
     ).finally(() => setLoadingMore(false));
   }, [api, data, loadingMore, query]);
 
@@ -121,7 +121,7 @@ export function useQuestionBank(initial: BankFilter = EMPTY_FILTER, api: Questio
     setNotice(null);
     api.setSaved(key, saved).catch(() => {
       flip(!saved);
-      setNotice(saved ? "That question could not be saved. Try again." : "That question could not be removed from Saved. Try again.");
+      setNotice(saved ? "We could not save that question. Try again." : "We could not remove that question from Saved. Try again.");
     });
   }, [api, items]);
 
@@ -133,7 +133,7 @@ export function useQuestionBank(initial: BankFilter = EMPTY_FILTER, api: Questio
       const session = await api.start(keys);
       return session.session_id;
     } catch (e) {
-      if (!lockFromApiError(e)) setNotice("Practice could not start. Try again in a moment.");
+      if (!lockFromApiError(e)) setNotice("We could not start the practice set. Try again in a moment.");
       return null;
     } finally {
       setStarting(false);

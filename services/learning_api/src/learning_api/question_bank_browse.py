@@ -17,6 +17,7 @@ in a normal practice session and the free plan's weekly worked-solution limit ap
 
 from __future__ import annotations
 
+import re
 import sqlite3
 from collections.abc import Iterable
 from dataclasses import dataclass
@@ -54,18 +55,32 @@ def difficulty_band(level: int) -> DifficultyBand:
     return next(band for band, levels in DIFFICULTY_BANDS.items() if level in levels)
 
 
-def progress_from(state: str | None, attempts: int, incorrect: int) -> QuestionProgress:
-    """One question's state for the bank.
+def progress_from(
+    state: str | None,
+    attempts: int,
+    incorrect: int,
+    correct: int = 0,
+    last_resolution: str | None = None,
+) -> QuestionProgress:
+    """One question's state for the bank, from question_progress.
 
-    missed: got it wrong at least once, or saw the answer, and not answered right since.
-    correct: the last result was right (also after a clean review).
+    missed: the latest result was wrong or the answer was shown, and it is not answered right since.
+    correct: the latest result was right, with or without help.
+    PostgreSQL keeps last_resolution (a give-up is queued for retry there); the local SQLite engine does
+    not, but it marks a give-up as gave_up.
     """
     if state is None or (state == "unseen" and attempts == 0):
         return "not_tried"
     if state == "correct":
         return "correct"
-    if state == "gave_up" or incorrect > 0:
+    if state == "gave_up" or last_resolution in {"gave_up", "checkpoint_incorrect", "incorrect"}:
         return "missed"
+    if last_resolution in {"clean_correct", "assisted_correct"}:
+        return "correct"
+    if state == "attempting":
+        return "missed" if incorrect > 0 else "tried"
+    if state == "queued_for_retry":
+        return "correct" if correct > 0 else "missed"
     return "tried"
 
 
@@ -96,7 +111,9 @@ class BankEntry:
 
 
 class QuestionBankRepository(Protocol):
-    def progress(self, learner_id: str, question_keys: Iterable[str]) -> dict[str, QuestionProgress]: ...
+    def progress(
+        self, learner_id: str, question_keys: Iterable[str]
+    ) -> dict[str, QuestionProgress]: ...
 
     def saved(self, learner_id: str) -> set[str]: ...
 
@@ -183,8 +200,16 @@ def _build_entries(reports: list, servable_keys: set[str]) -> list[BankEntry]:
     return entries
 
 
+_WORD = re.compile(r"[^\W_]+")
+
+
 def _matches_search(entry: BankEntry, query: str) -> bool:
-    return all(word in entry.search_text for word in query.casefold().split())
+    """Every typed word must start a word of the title, topic or lesson: "ratio" finds "Ratio and
+    proportion" but not "operations", and "frac" finds "fractions"."""
+    words = _WORD.findall(entry.search_text)
+    return all(
+        any(word.startswith(term) for word in words) for term in _WORD.findall(query.casefold())
+    )
 
 
 def _cursor_offset(cursor: str | None) -> int:
@@ -238,7 +263,9 @@ class QuestionBankService:
         progress = self.repository.progress(self.learner_id, self.by_key)
         saved = self.repository.saved(self.learner_id) & set(self.by_key)
         state = lambda e: progress.get(e.question_key, "not_tried")  # noqa: E731
-        levels = set().union(*(DIFFICULTY_BANDS[band] for band in difficulty)) if difficulty else None
+        levels = (
+            set().union(*(DIFFICULTY_BANDS[band] for band in difficulty)) if difficulty else None
+        )
 
         filtered = [
             e
@@ -382,12 +409,15 @@ class PostgresQuestionBankRepository:
             self.database_url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row
         )
 
-    def progress(self, learner_id: str, question_keys: Iterable[str]) -> dict[str, QuestionProgress]:
+    def progress(
+        self, learner_id: str, question_keys: Iterable[str]
+    ) -> dict[str, QuestionProgress]:
         with self._connect() as connection:
             rows = connection.execute(
                 """
                 select questions.stable_key, progress.state::text as state,
-                       progress.attempts_total, progress.incorrect_total
+                       progress.attempts_total, progress.incorrect_total, progress.correct_total,
+                       progress.last_resolution::text as last_resolution
                 from question_progress progress
                 join math_questions questions on questions.id = progress.question_id
                 where progress.student_id = %s and questions.stable_key = any(%s)
@@ -396,7 +426,11 @@ class PostgresQuestionBankRepository:
             ).fetchall()
         return {
             row["stable_key"]: progress_from(
-                row["state"], row["attempts_total"], row["incorrect_total"]
+                row["state"],
+                row["attempts_total"],
+                row["incorrect_total"],
+                row["correct_total"],
+                row["last_resolution"],
             )
             for row in rows
         }
@@ -436,7 +470,9 @@ class LocalQuestionBankRepository:
         self._saved: dict[str, set[str]] = {}
         self._lock = Lock()
 
-    def progress(self, learner_id: str, question_keys: Iterable[str]) -> dict[str, QuestionProgress]:
+    def progress(
+        self, learner_id: str, question_keys: Iterable[str]
+    ) -> dict[str, QuestionProgress]:
         if not self.practice_database.exists():
             return {}
         wanted = set(question_keys)
@@ -448,13 +484,14 @@ class LocalQuestionBankRepository:
             if exists is None:
                 return {}
             rows = connection.execute(
-                "select question_key, state, attempts_total, incorrect_total from question_progress"
+                "select question_key, state, attempts_total, incorrect_total, correct_total"
+                " from question_progress"
             ).fetchall()
         finally:
             connection.close()
         return {
-            key: progress_from(state, attempts, incorrect)
-            for key, state, attempts, incorrect in rows
+            key: progress_from(state, attempts, incorrect, correct)
+            for key, state, attempts, incorrect, correct in rows
             if key in wanted
         }
 

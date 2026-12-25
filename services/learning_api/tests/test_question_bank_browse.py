@@ -28,7 +28,15 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 CATALOGUE = CourseCatalogue(REPOSITORY_ROOT, allow_drafts=True)
 ALL_KEYS = {question.stable_key for question in CATALOGUE.all_questions}
 # Content fields that must never appear in a list response.
-PRIVATE_FIELDS = {"stem", "parts", "solution", "steps", "hints", "canonical_answer", "canonical_latex"}
+PRIVATE_FIELDS = {
+    "stem",
+    "parts",
+    "solution",
+    "steps",
+    "hints",
+    "canonical_answer",
+    "canonical_latex",
+}
 
 
 def application(tmp_path: Path):
@@ -55,7 +63,12 @@ def request(app, method: str, path: str, **kwargs):
 
 
 def service(repository=None, **overrides) -> QuestionBankService:
-    options = {"servable_keys": ALL_KEYS, "active_course_keys": [], "all_lessons": True, **overrides}
+    options = {
+        "servable_keys": ALL_KEYS,
+        "active_course_keys": [],
+        "all_lessons": True,
+        **overrides,
+    }
     return QuestionBankService(
         CATALOGUE,
         repository or LocalQuestionBankRepository(Path("/nonexistent.sqlite3")),
@@ -75,24 +88,34 @@ def _keys(obj) -> set[str]:
 def test_difficulty_bands_cover_every_level_once():
     levels = sorted(level for band in DIFFICULTY_BANDS.values() for level in band)
     assert levels == [1, 2, 3, 4, 5]
-    assert [difficulty_band(n) for n in (1, 2, 3, 4, 5)] == ["easy", "easy", "medium", "hard", "hard"]
+    assert [difficulty_band(n) for n in (1, 2, 3, 4, 5)] == [
+        "easy",
+        "easy",
+        "medium",
+        "hard",
+        "hard",
+    ]
 
 
 @pytest.mark.parametrize(
-    ("state", "attempts", "incorrect", "expected"),
+    ("state", "attempts", "incorrect", "correct", "resolution", "expected"),
     [
-        (None, 0, 0, "not_tried"),
-        ("unseen", 0, 0, "not_tried"),
-        ("correct", 1, 0, "correct"),
-        ("correct", 3, 2, "correct"),
-        ("gave_up", 2, 2, "missed"),
-        ("queued_for_retry", 2, 1, "missed"),
-        ("attempting", 1, 1, "missed"),
-        ("queued_for_retry", 1, 0, "tried"),
+        (None, 0, 0, 0, None, "not_tried"),
+        ("unseen", 0, 0, 0, None, "not_tried"),
+        ("correct", 1, 0, 1, "clean_correct", "correct"),
+        ("correct", 3, 2, 1, None, "correct"),
+        # SQLite: a give-up is gave_up; right after a miss is queued with a correct answer
+        ("gave_up", 2, 2, 0, None, "missed"),
+        ("queued_for_retry", 2, 1, 1, None, "correct"),
+        ("attempting", 1, 1, 0, None, "missed"),
+        # PostgreSQL: a give-up is queued for retry with last_resolution gave_up
+        ("queued_for_retry", 2, 2, 0, "gave_up", "missed"),
+        ("queued_for_retry", 2, 1, 1, "assisted_correct", "correct"),
+        ("attempting", 3, 2, 1, "incorrect", "missed"),
     ],
 )
-def test_progress_words(state, attempts, incorrect, expected):
-    assert progress_from(state, attempts, incorrect) == expected
+def test_progress_words(state, attempts, incorrect, correct, resolution, expected):
+    assert progress_from(state, attempts, incorrect, correct, resolution) == expected
 
 
 def test_bank_leaves_out_checkpoints_mixed_and_unservable_questions():
@@ -171,7 +194,11 @@ def test_enrolled_courses_only():
 def test_free_plan_locks_lessons_beyond_the_first():
     bank = service(all_lessons=False)
     result = bank.browse(limit=50)
-    locked = [item for item in bank.browse(limit=50, unit_key=result["topics"][0]["unit_key"])["items"] if item["locked"]]
+    locked = [
+        item
+        for item in bank.browse(limit=50, unit_key=result["topics"][0]["unit_key"])["items"]
+        if item["locked"]
+    ]
     for item in locked:
         assert not CATALOGUE.lesson_is_free(item["lesson_key"])
     assert result["locked_count"] > 0
@@ -209,16 +236,29 @@ def test_list_endpoint_never_sends_question_content(tmp_path):
     assert [subject["key"] for subject in body["subjects"]] == ["maths", "english", "gat"]
     assert [subject["available"] for subject in body["subjects"]] == [True, False, False]
     text = json.dumps(body)
-    question = next(q for q in CATALOGUE.all_questions if q.stable_key == body["items"][0]["question_key"])
+    question = next(
+        q for q in CATALOGUE.all_questions if q.stable_key == body["items"][0]["question_key"]
+    )
     for part in solution_for(question)["parts"]:
         assert f'"{part["canonical_latex"]}"' not in text or not part["canonical_latex"]
 
 
 def test_endpoints_validate_input(tmp_path):
     app = application(tmp_path)
-    assert request(app, "GET", "/api/v1/question-bank/questions", params={"tab": "nope"}).status_code == 422
-    assert request(app, "GET", "/api/v1/question-bank/questions", params={"difficulty": "extreme"}).status_code == 422
-    assert request(app, "GET", "/api/v1/question-bank/questions", params={"q": "x" * 81}).status_code == 422
+    assert (
+        request(app, "GET", "/api/v1/question-bank/questions", params={"tab": "nope"}).status_code
+        == 422
+    )
+    assert (
+        request(
+            app, "GET", "/api/v1/question-bank/questions", params={"difficulty": "extreme"}
+        ).status_code
+        == 422
+    )
+    assert (
+        request(app, "GET", "/api/v1/question-bank/questions", params={"q": "x" * 81}).status_code
+        == 422
+    )
     assert request(app, "PUT", "/api/v1/question-bank/saved/not-a-key").status_code == 422
     assert request(app, "PUT", "/api/v1/question-bank/saved/n1-l1-9999").status_code == 404
     too_many = request(
@@ -229,7 +269,9 @@ def test_endpoints_validate_input(tmp_path):
         json={"question_keys": [f"n1-l1-{n:02d}" for n in range(1, 12)]},
     )
     assert too_many.status_code == 422
-    no_key = request(app, "POST", "/api/v1/question-bank/practice-sets", json={"question_keys": ["n1-l1-01"]})
+    no_key = request(
+        app, "POST", "/api/v1/question-bank/practice-sets", json={"question_keys": ["n1-l1-01"]}
+    )
     assert no_key.status_code == 422
 
 
@@ -326,3 +368,17 @@ def test_free_plan_set_with_a_locked_question_is_refused(tmp_path, monkeypatch):
         json={"question_keys": [free["question_key"]]},
     )
     assert allowed.status_code == 201
+
+
+def test_search_matches_the_start_of_words_only():
+    from types import SimpleNamespace
+
+    from learning_api.question_bank_browse import _matches_search
+
+    entry = SimpleNamespace(search_text="prime factors of 1260 numbers and their operations")
+    assert _matches_search(entry, "prime")
+    assert _matches_search(entry, "Fact 1260")
+    assert not _matches_search(entry, "ratio")  # inside "operations"
+    assert not _matches_search(entry, "prime ratio")
+    ratio = SimpleNamespace(search_text="share in a ratio ratio and proportion")
+    assert _matches_search(ratio, "ratio")

@@ -10,7 +10,7 @@
  * A row opens that one question in the normal practice paper; the star saves it (RevisionDojo's bookmark).
  * Locked rows (free plan) open the plan sheet. No question content is shown here: only titles and labels.
  * ---------------------------------------------------------------------------------------------- */
-import { useId, useRef, useState, type ReactNode } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
 import type { QuestionBankItem, QuestionBankResponse, QuestionBankTopic } from "@/lib/api/question-bank";
 
@@ -88,9 +88,9 @@ function LockIcon() {
   );
 }
 
-function Chevron({ open }: { open?: boolean }) {
+function Chevron({ open, back }: { open?: boolean; back?: boolean }) {
   return (
-    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" className={`flex-none ${open ? "rotate-90" : ""}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" className={`flex-none ${open ? "rotate-90" : back ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M6 3.5 10.5 8 6 12.5" />
     </svg>
   );
@@ -111,24 +111,17 @@ function ProgressMark({ progress }: { progress: QuestionBankItem["progress"] }) 
 
 /* ---------------- the question row ---------------- */
 
-function QuestionRow({ item, compact, onOpen, onToggleSave, onLocked, busy }: {
-  item: QuestionBankItem; compact: boolean; busy: boolean;
+function QuestionRow({ item, compact, showTopic, onOpen, onToggleSave, onLocked, busy }: {
+  item: QuestionBankItem; compact: boolean; showTopic: boolean; busy: boolean;
   onOpen: (key: string) => void; onToggleSave: (key: string) => void; onLocked: () => void;
 }) {
   const d = difficultyOf(item.difficulty_band);
   const marks = plural(item.total_marks, "mark");
-  const meta = (
-    <span className={`flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] ${MUTED}`}>
-      <span className="inline-flex items-center gap-1.5"><DifficultyBars bars={d.bars} className="text-[var(--qb-teal)]" />{d.label}</span>
-      <span>{marks}</span>
-      {item.calculator_allowed ? <span className="inline-flex items-center gap-1"><CalculatorIcon />Calculator</span> : <span>No calculator</span>}
-      {item.locked && <span className="inline-flex items-center gap-1 rounded-full bg-[var(--qb-gold-soft)] px-2 py-[1px] text-[13px] font-semibold text-[var(--qb-ink)]"><LockIcon />Full plan</span>}
-    </span>
-  );
+  const dot = <span aria-hidden="true" className="text-[var(--qb-line-strong)]">·</span>;
   const open = () => (item.locked ? onLocked() : onOpen(item.question_key));
   return (
-    <li className="qb-row group relative flex items-start gap-3 border-b border-[var(--qb-line)] px-4 py-3.5 last:border-b-0 hover:bg-[var(--qb-sea)]/60">
-      <span className="mt-0.5"><ProgressMark progress={item.progress} /></span>
+    <li className={`qb-row group relative flex items-start gap-3 border-b border-[var(--qb-line)] px-4 last:border-b-0 hover:bg-[var(--qb-sea)]/60 ${compact ? "py-3.5" : "py-3"}`}>
+      <span className="mt-px"><ProgressMark progress={item.progress} /></span>
       <span className="flex min-w-0 flex-1 flex-col gap-1">
         {/* the title button covers the whole row (a stretched link), so the row is one big target */}
         <button type="button" disabled={busy} onClick={open}
@@ -136,15 +129,21 @@ function QuestionRow({ item, compact, onOpen, onToggleSave, onLocked, busy }: {
           aria-label={`${item.title}. ${item.lesson_title}. ${d.label}, ${marks}. ${PROGRESS_LABEL[item.progress]}.${item.locked ? " Needs the full plan." : ""}`}>
           {item.title}
         </button>
-        <span className={`text-[14px] leading-[1.3] ${MUTED} ${compact ? "" : "truncate"}`}>{item.topic_title} · {item.lesson_title}</span>
-        {meta}
+        <span className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[14px] leading-[1.35] ${MUTED}`}>
+          <span className="inline-flex items-center gap-1.5 font-medium text-[var(--qb-ink)]"><DifficultyBars bars={d.bars} className="text-[var(--qb-teal)]" />{d.label}</span>
+          {dot}<span>{marks}</span>
+          {dot}{item.calculator_allowed ? <span className="inline-flex items-center gap-1"><CalculatorIcon />Calculator</span> : <span>No calculator</span>}
+          {!compact && <>{dot}<span className="min-w-0 truncate">{showTopic ? `${item.topic_title} · ${item.lesson_title}` : item.lesson_title}</span></>}
+          {item.locked && <span className="inline-flex items-center gap-1 rounded-full bg-[var(--qb-gold-soft)] px-2 py-[1px] text-[13px] font-semibold text-[var(--qb-ink)]"><LockIcon />Full plan</span>}
+        </span>
+        {compact && <span className={`text-[14px] leading-[1.35] ${MUTED}`}>{showTopic ? `${item.topic_title} · ${item.lesson_title}` : item.lesson_title}</span>}
       </span>
       <button type="button" onClick={() => onToggleSave(item.question_key)} data-on={item.saved}
         aria-pressed={item.saved} aria-label={item.saved ? `Remove “${item.title}” from saved` : `Save “${item.title}”`}
-        className={`qb-star qb-press relative z-10 -my-1 -mr-2 flex size-11 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-[22px] hover:bg-[var(--qb-sea)] ${item.saved ? "text-[var(--qb-gold-edge)]" : MUTED}`}>
+        className={`qb-star qb-press relative z-10 -my-1.5 -mr-2 flex size-11 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-[22px] hover:bg-[var(--qb-sea)] ${item.saved ? "text-[var(--qb-gold-edge)]" : MUTED}`}>
         {item.saved ? <StarIcon /> : <StarOutlineIcon />}
       </button>
-      <span className={`mt-1.5 hidden flex-none sm:block ${MUTED}`} aria-hidden="true">{item.locked ? <LockIcon /> : <Chevron />}</span>
+      {!compact && <span className={`mt-1 flex-none ${MUTED}`} aria-hidden="true">{item.locked ? <LockIcon /> : <Chevron />}</span>}
     </li>
   );
 }
@@ -247,15 +246,25 @@ function FilterChips({ filter, onFilter }: { filter: BankFilter; onFilter: (f: B
   );
 }
 
-function Tabs({ data, filter, onFilter }: { data: QuestionBankResponse | null; filter: BankFilter; onFilter: (f: BankFilter) => void }) {
+function Tabs({ data, filter, onFilter, compact = false, panelId }: { data: QuestionBankResponse | null; filter: BankFilter; onFilter: (f: BankFilter) => void; compact?: boolean; panelId: string }) {
+  // arrow keys move between tabs and pick one (the APG tabs pattern, automatic activation)
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const i = TABS.findIndex((t) => t.key === filter.tab);
+    const next = e.key === "ArrowRight" ? (i + 1) % TABS.length : e.key === "ArrowLeft" ? (i - 1 + TABS.length) % TABS.length
+      : e.key === "Home" ? 0 : e.key === "End" ? TABS.length - 1 : -1;
+    if (next < 0) return;
+    e.preventDefault();
+    onFilter({ ...filter, tab: TABS[next]!.key });
+    (e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next])?.focus();
+  };
   return (
-    <div role="tablist" aria-label="Show" className="qb-scroll -mb-px flex gap-1 overflow-x-auto border-b border-[var(--qb-line)]">
+    <div role="tablist" aria-label="Show" onKeyDown={onKey} className={`qb-scroll -mb-px flex overflow-x-auto border-b border-[var(--qb-line)] ${compact ? "gap-0" : "gap-1"}`}>
       {TABS.map((t) => {
         const on = filter.tab === t.key;
         const n = data?.counts[t.key];
         return (
-          <button key={t.key} type="button" role="tab" aria-selected={on} onClick={() => onFilter({ ...filter, tab: t.key })}
-            className={`flex min-h-11 flex-none cursor-pointer items-center gap-2 border-0 border-b-2 bg-transparent px-3 text-[15px] ${on ? "border-[var(--qb-ink)] font-bold" : "border-transparent font-medium hover:border-[var(--qb-line-strong)]"} ${INK}`}>
+          <button key={t.key} type="button" role="tab" aria-selected={on} aria-controls={panelId} tabIndex={on ? 0 : -1} onClick={() => onFilter({ ...filter, tab: t.key })}
+            className={`flex min-h-11 cursor-pointer items-center whitespace-nowrap border-0 ${compact ? "" : "flex-none"} border-b-2 bg-transparent ${compact ? "flex-1 justify-center gap-1 px-1 text-[14px]" : "gap-2 px-3 text-[15px]"} ${on ? "border-[var(--qb-ink)] font-bold" : "border-transparent font-medium hover:border-[var(--qb-line-strong)]"} ${INK}`}>
             {t.label}
             {n !== undefined && <span className={`rounded-full px-2 py-[1px] text-[13px] font-semibold tabular-nums ${on ? "bg-[var(--qb-ink)] text-[var(--qb-page)]" : `bg-[var(--qb-sea)] ${MUTED}`}`}>{n}</span>}
           </button>
@@ -272,16 +281,26 @@ function SearchBox({ value, onChange, className = "" }: { value: string; onChang
       <label htmlFor={id} className="sr-only">Search questions and topics</label>
       <span className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 ${MUTED}`}><SearchIcon /></span>
       <input id={id} type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder="Search questions and topics" maxLength={80} autoComplete="off" enterKeyHint="search"
-        className={`box-border min-h-12 w-full rounded-full border border-[var(--qb-line)] bg-[var(--qb-card)] pl-11 pr-11 text-[16px] ${INK} placeholder:text-[var(--qb-muted)] focus-visible:border-[var(--qb-ink)] [&::-webkit-search-cancel-button]:hidden`} />
+        className={`box-border min-h-12 w-full rounded-full border border-[var(--qb-field)] bg-[var(--qb-card)] pl-11 pr-11 text-[16px] ${INK} placeholder:text-[var(--qb-muted)] focus-visible:border-[var(--qb-ink)] [&::-webkit-search-cancel-button]:hidden`} />
       {value && (
-        <button type="button" onClick={() => onChange("")} aria-label="Clear search" className={`absolute right-1 top-1/2 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-[20px] leading-none ${MUTED} hover:bg-[var(--qb-sea)]`}>×</button>
+        <button type="button" onClick={() => onChange("")} aria-label="Clear search" className={`absolute right-1 top-1/2 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent ${MUTED} hover:bg-[var(--qb-sea)]`}><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 4l8 8M12 4l-8 8" /></svg></button>
       )}
     </div>
   );
 }
 
-function Subjects({ data }: { data: QuestionBankResponse | null }) {
+function Subjects({ data, compact = false }: { data: QuestionBankResponse | null; compact?: boolean }) {
   const subjects = data?.subjects ?? [{ key: "maths", title: "Maths", available: true }];
+  if (compact) {
+    // one line on a phone: the current subject, then the ones still to come as plain text
+    const soon = subjects.filter((s) => !s.available).map((s) => s.title);
+    return (
+      <p className={`m-0 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] ${MUTED}`}>
+        <span className={`inline-flex min-h-8 items-center rounded-full border border-[var(--qb-ink)] bg-[var(--qb-sea)] px-3 text-[14px] font-semibold ${INK}`}>{subjects.find((s) => s.available)?.title ?? "Maths"}</span>
+        {soon.length > 0 && <span>{soon.join(" and ")} coming soon</span>}
+      </p>
+    );
+  }
   return (
     <div role="group" aria-label="Subject" className="flex flex-wrap items-center gap-2">
       {subjects.map((s) => s.available
@@ -296,10 +315,10 @@ function Subjects({ data }: { data: QuestionBankResponse | null }) {
 function Empty({ filter, onFilter }: { filter: BankFilter; onFilter: (f: BankFilter) => void }) {
   const e = emptyState(filter);
   return (
-    <div role="status" className="flex flex-col items-center gap-2 px-6 py-12 text-center">
+    <div className="flex flex-col items-center gap-2 px-6 py-12 text-center">
       <span className={`flex size-12 items-center justify-center rounded-full bg-[var(--qb-sea)] text-[22px] ${MUTED}`} aria-hidden="true">{filter.tab === "saved" ? <StarOutlineIcon /> : <SearchIcon />}</span>
       <h3 className={`m-0 text-[18px] font-bold ${INK}`}>{e.title}</h3>
-      <p className={`m-0 max-w-[42ch] text-[15px] leading-[1.45] ${MUTED}`}>{e.body}</p>
+      <p className={`m-0 max-w-[42ch] text-pretty text-[15px] leading-[1.45] ${MUTED}`}>{e.body}</p>
       {isNarrowed(filter) && <button type="button" className={`${PILL} mt-2`} onClick={() => onFilter({ ...EMPTY_FILTER, tab: filter.tab })}>Clear filters</button>}
     </div>
   );
@@ -332,6 +351,7 @@ export function QuestionBankPage({ bank, backHref, onPractise, onLocked }: Quest
   const compact = useCompact();
   const { data, items, filter, setFilter } = bank;
   const [topicsOpen, setTopicsOpen] = useState(false);
+  const panelId = useId();
   const topicButton = useRef<HTMLButtonElement>(null);
   const limit = data?.practice_set_limit ?? 10;
   const keys = practiseKeys(items, limit);
@@ -349,7 +369,7 @@ export function QuestionBankPage({ bank, backHref, onPractise, onLocked }: Quest
     <>
       <ul className={`m-0 list-none p-0 ${bank.loading ? "opacity-60" : ""}`} aria-busy={bank.loading}>
         {items.map((item) => (
-          <QuestionRow key={item.question_key} item={item} compact={compact} busy={bank.starting}
+          <QuestionRow key={item.question_key} item={item} compact={compact} showTopic={!filter.unitKey} busy={bank.starting}
             onOpen={(k) => onPractise([k])} onToggleSave={bank.toggleSaved} onLocked={onLocked} />
         ))}
       </ul>
@@ -363,20 +383,29 @@ export function QuestionBankPage({ bank, backHref, onPractise, onLocked }: Quest
 
   const practiseBar = (
     <div className={`flex items-center gap-3 ${compact ? "flex-col-reverse items-stretch" : "justify-between"}`}>
-      <p className={`m-0 text-[14px] ${MUTED} ${compact ? "text-center" : ""}`} aria-live="polite">
+      <p className={`m-0 text-[14px] ${MUTED} ${compact ? "text-center" : ""}`}>
         {bank.notice ?? (keys.length ? `Starts a set of the first ${plural(keys.length, "question")} in this list.` : data && data.locked_count && data.locked_count === total ? "These questions need the full plan." : resultLine(total, items.length))}
       </p>
-      <button type="button" className={GOLD} disabled={!keys.length || bank.starting || bank.loading} onClick={() => onPractise(keys)}>
-        {bank.starting ? "Starting…" : keys.length ? practiseLabel(keys.length) : "Practise these"}
-      </button>
+      {(keys.length > 0 || bank.starting) && (
+        <button type="button" className={GOLD} disabled={bank.starting || bank.loading} onClick={() => onPractise(keys)}>
+          {bank.starting ? "Starting…" : practiseLabel(keys.length)}
+        </button>
+      )}
     </div>
+  );
+
+  // one polite status for screen readers: the latest notice, else how many questions match (not every badge)
+  const status = (
+    <p role="status" aria-atomic="true" className="sr-only">
+      {bank.notice ?? (bank.loading || !data ? "" : `${resultLine(total, items.length)} in ${TABS.find((t) => t.key === filter.tab)?.label ?? "All"}.`)}
+    </p>
   );
 
   const header = (
     <div className="flex flex-col gap-1.5">
-      <a href={backHref} className={`inline-flex min-h-11 items-center gap-1 self-start text-[15px] font-semibold ${INK} underline-offset-4 hover:underline`}><span aria-hidden="true">‹</span> Practise</a>
-      <h1 className={`${PAGE_TITLE} text-[var(--qb-ink)]! ${compact ? "text-[30px]!" : "text-[36px]!"}`}>Question bank</h1>
-      <p className={`m-0 text-[16px] leading-[1.45] ${MUTED}`}>Every maths question in your course, by topic. Open one to practise it, or star it for later.</p>
+      <a href={backHref} className={`inline-flex min-h-11 items-center gap-1 self-start text-[15px] font-semibold text-[var(--qb-ink)]! underline-offset-4 hover:underline`}><Chevron back /> Practise</a>
+      <h1 className={`li-display ${PAGE_TITLE} text-[var(--qb-ink)]! ${compact ? "text-[30px]!" : "text-[36px]!"}`}>Question bank</h1>
+      <p className={`m-0 text-pretty text-[16px] leading-[1.45] ${MUTED}`}>Every maths question in your course, by topic. Open one to practise it, or star it for later.</p>
     </div>
   );
 
@@ -387,8 +416,9 @@ export function QuestionBankPage({ bank, backHref, onPractise, onLocked }: Quest
         <div className="qb-scroll min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-4 @container">
           <div className="mx-auto flex max-w-[720px] flex-col gap-4">
             {header}
+            {status}
             <SearchBox value={filter.q} onChange={(q) => setFilter({ ...filter, q })} />
-            <Subjects data={data} />
+            <Subjects data={data} compact />
             <div className="flex flex-wrap items-center gap-2">
               <button ref={topicButton} type="button" className={`${PILL} max-w-full ${filter.unitKey ? PILL_ON : ""}`} onClick={() => setTopicsOpen(true)} disabled={!data} aria-haspopup="dialog">
                 <span className="truncate">Topic: {topicName ?? "All topics"}</span><Chevron />
@@ -396,19 +426,21 @@ export function QuestionBankPage({ bank, backHref, onPractise, onLocked }: Quest
               {n > 0 && <button type="button" className={`${PILL} px-3.5`} onClick={() => setFilter({ ...EMPTY_FILTER, tab: filter.tab, q: filter.q })}>Clear {plural(n, "filter")}</button>}
             </div>
             <FilterChips filter={filter} onFilter={setFilter} />
-            <Tabs data={data} filter={filter} onFilter={setFilter} />
-            <section aria-label="Questions" className={`${CARD} overflow-hidden`}>{list}</section>
+            <Tabs data={data} filter={filter} onFilter={setFilter} compact panelId={panelId} />
+            <section id={panelId} role="tabpanel" aria-label="Questions" className={`${CARD} overflow-hidden`}>{list}</section>
           </div>
         </div>
-        <div className="border-t border-[var(--qb-line)] bg-[var(--qb-card)] px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3">
-          <div className="mx-auto max-w-[720px]">{practiseBar}</div>
-        </div>
+        {(keys.length > 0 || bank.starting || bank.notice) && (
+          <div className="border-t border-[var(--qb-line)] bg-[var(--qb-card)] px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3">
+            <div className="mx-auto max-w-[720px]">{practiseBar}</div>
+          </div>
+        )}
         {topicsOpen && data && (
           <Sheet label="Choose a topic" onClose={() => setTopicsOpen(false)}
             backdropClassName="qb absolute inset-0 z-[70] flex items-end justify-center bg-[rgba(10,42,44,.45)]"
             className="qb-scroll box-border flex max-h-[85%] w-full max-w-[720px] flex-col gap-3 overflow-y-auto rounded-t-[20px] border border-[var(--qb-line)] bg-[var(--qb-card)] p-4 font-ns">
             <div className="flex items-center justify-between gap-2">
-              <h2 className={`${PAGE_TITLE} text-[22px]! text-[var(--qb-ink)]!`}>Choose a topic</h2>
+              <h2 className={`li-display ${PAGE_TITLE} text-[22px]! text-[var(--qb-ink)]!`}>Choose a topic</h2>
               <button type="button" className={`${PILL} px-4`} onClick={() => setTopicsOpen(false)}>Done</button>
             </div>
             <LevelSwitch data={data} filter={filter} onFilter={setFilter} />
@@ -424,6 +456,7 @@ export function QuestionBankPage({ bank, backHref, onPractise, onLocked }: Quest
     <div className="qb absolute inset-0 flex flex-col bg-[var(--qb-page)] font-ns">
       <div className="flex items-end justify-between gap-8 px-10 pb-5 pt-6">
         {header}
+        {status}
         <SearchBox value={filter.q} onChange={(q) => setFilter({ ...filter, q })} className="w-[380px] flex-none" />
       </div>
       <div className="flex min-h-0 flex-1 gap-6 px-10 pb-6">
@@ -436,17 +469,17 @@ export function QuestionBankPage({ bank, backHref, onPractise, onLocked }: Quest
             {data ? <TopicList data={data} filter={filter} onFilter={setFilter} /> : <Skeleton />}
           </div>
         </aside>
-        <section aria-label="Questions" className="flex min-w-0 flex-1 flex-col gap-3">
+        <div className="flex min-w-0 flex-1 flex-col gap-3">
           <div className="flex items-center justify-between gap-4">
             <Subjects data={data} />
           </div>
           <FilterChips filter={filter} onFilter={setFilter} />
           <div className={`${CARD} flex min-h-0 flex-1 flex-col overflow-hidden`}>
-            <div className="px-3 pt-1"><Tabs data={data} filter={filter} onFilter={setFilter} /></div>
-            <div className="qb-scroll min-h-0 flex-1 overflow-y-auto">{list}</div>
-            <div className="border-t border-[var(--qb-line)] px-4 py-3">{practiseBar}</div>
+            <div className="px-3 pt-1"><Tabs data={data} filter={filter} onFilter={setFilter} panelId={panelId} /></div>
+            <div id={panelId} role="tabpanel" aria-label="Questions" className="qb-scroll min-h-0 flex-1 overflow-y-auto">{list}</div>
+            {(items.length > 0 || bank.notice) && <div className="border-t border-[var(--qb-line)] px-4 py-3">{practiseBar}</div>}
           </div>
-        </section>
+        </div>
       </div>
     </div>
   );

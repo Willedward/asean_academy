@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import "@/living-islands/screens/question-bank/question-bank.css";
@@ -11,6 +11,7 @@ import { LiveFrame } from "@/living-islands/components/live-frame";
 import { PlanLockLayer } from "@/living-islands/components/plan-lock-layer";
 import { StudentSession } from "@/living-islands/lib/student-session";
 import { QuestionBankPage } from "@/living-islands/screens/question-bank/question-bank-page";
+import { loadFilter, storeFilter } from "@/living-islands/screens/question-bank/question-bank-rules";
 
 const loading = (
   <p role="status" className="p-8 text-center">
@@ -41,8 +42,11 @@ export function QuestionBankApp({
 
 function Bank() {
   const router = useRouter();
-  const bank = useQuestionBank();
-  const { start } = bank;
+  // StudentSession draws this only in the browser, so the stored filter can be read on the first pass
+  const [initial] = useState(loadFilter);
+  const bank = useQuestionBank(initial);
+  const { start, filter } = bank;
+  useEffect(() => storeFilter(filter), [filter]);
   const practise = useCallback(
     async (keys: string[]) => {
       const sessionId = await start(keys);

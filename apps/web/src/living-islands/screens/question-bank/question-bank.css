@@ -19,6 +19,8 @@
   --qb-gold-soft: #fdf0d5;
   --qb-bar-off: #d9d4c7;
   --qb-focus: #0f3d40;
+  /* a field's edge: 3:1 on white and cream (WCAG 1.4.11), darker than the 1px card line */
+  --qb-field: #8c8778;
   color-scheme: light;
 }
 :root[data-theme="dark"] .qb {
@@ -39,6 +41,7 @@
   --qb-gold-soft: #3a3320;
   --qb-bar-off: #3a6466;
   --qb-focus: #eaf2f1;
+  --qb-field: #6a9696;
   color-scheme: dark;
 }
 /* The frame around the scaled laptop stage is white in light; match the page in dark. */
@@ -48,6 +51,13 @@
 .qb :focus-visible {
   outline: 3px solid var(--qb-focus);
   outline-offset: 2px;
+}
+.qb ::selection {
+  background: var(--qb-gold-soft);
+  color: var(--qb-ink);
+}
+.qb input {
+  caret-color: var(--qb-teal);
 }
 .qb-scroll {
   scrollbar-width: thin;
