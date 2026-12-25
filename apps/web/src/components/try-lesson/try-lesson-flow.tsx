@@ -182,7 +182,7 @@ export function TryLessonFlow({ lang, initialLevel, origin }: { lang: TryLang; i
       <header className="nst-top">
         <div className="nst-top-in">
           {step.kind === "level" || step.kind === "result" || step.kind === "save" ? (
-            <a href={withLang("/", lang)} className="nst-icon-btn" style={{ width: "auto", padding: "0 6px", fontSize: 19 }}>
+            <a href={withLang("/", lang)} className="nst-icon-btn nst-logo-link">
               <NsLogo />
             </a>
           ) : (
@@ -212,7 +212,7 @@ export function TryLessonFlow({ lang, initialLevel, origin }: { lang: TryLang; i
         {error ? (
           <div className="nst-banner" role="alert" style={{ marginBottom: 20 }}>
             {error}{" "}
-            <button type="button" className="nst-btn nst-btn-text" style={{ minHeight: 32 }} onClick={restart}>{copy.restart}</button>
+            <button type="button" className="nst-btn nst-btn-text" style={{ minHeight: 44 }} onClick={restart}>{copy.restart}</button>
           </div>
         ) : null}
 
@@ -263,7 +263,7 @@ export function TryLessonFlow({ lang, initialLevel, origin }: { lang: TryLang; i
 
       {/* The screen's main action sits in a bar at the bottom, in reach of a thumb. */}
       <footer className="nst-bottom">
-        <div className="nst-bottom-in">
+        <div className={`nst-bottom-in${step.kind === "level" || step.kind === "save" || step.kind === "result" ? " nst-narrow" : ""}`}>
           {step.kind === "level" ? (
             <button type="button" className="nst-btn nst-btn-main" disabled={!level || busy} onClick={begin}>
               {busy ? copy.starting : copy.start}
@@ -313,7 +313,8 @@ export function TryLessonFlow({ lang, initialLevel, origin }: { lang: TryLang; i
               <button type="button" className="nst-btn nst-btn-line" onClick={() => setStep({ kind: "result" })}>
                 <ArrowLeft size={18} aria-hidden /> {copy.back}
               </button>
-              <a className="nst-btn nst-btn-main" href={withLang("/plans?source=try-lesson", lang)}>
+              {/* The parent's page offers both ways in: the free waiting list and the plans. */}
+              <a className="nst-btn nst-btn-main" href={result ? withLang(`/try/saved?code=${encodeURIComponent(result.claim_code)}`, lang) : withLang("/plans?source=try-lesson", lang)}>
                 {copy.createAccount}
               </a>
             </>
@@ -429,8 +430,10 @@ function QuestionStep({
   const solution = (last?.solution ?? question.solution) as Solution | null;
   const ready = content.parts.every((part) => (answers[String(part.position)] ?? "").trim() !== "");
 
+  /* A finished question moves focus to the answer and working; a miss keeps focus in the field for the
+     second try and is read out by the live region below. */
   useEffect(() => {
-    if (last && !last.format_error) feedback.current?.focus();
+    if (last?.question_finished) feedback.current?.focus();
   }, [last]);
 
   const submit = async (event: FormEvent) => {
@@ -479,7 +482,7 @@ function QuestionStep({
 
   return (
     <form id="try-question" className="nst-enter" onSubmit={submit} noValidate>
-      <p className="nst-eyebrow">{copy.question(number, total)}</p>
+      <h1 className="nst-eyebrow">{copy.question(number, total)}</h1>
       <div className="nst-card" lang="en">
         {content.stem.length ? <div className="nst-q-prompt nst-display-scroll"><MathContent blocks={content.stem} /></div> : null}
         {content.parts.map((part) => {
@@ -536,7 +539,7 @@ function QuestionStep({
       </div>
 
       {missedOnce ? (
-        <div className="nst-feedback is-miss" ref={feedback} tabIndex={-1} role="status">
+        <div className="nst-feedback is-miss">
           <div className="nst-feedback-head"><Lightbulb size={20} aria-hidden /> {copy.notQuite}</div>
           <p>{copy.tryAgain}</p>
           {hints.map((hint, index) => (
@@ -549,19 +552,21 @@ function QuestionStep({
       ) : null}
 
       {finished ? (
-        <div className={`nst-feedback ${right ? "is-right" : "is-miss"}`} ref={feedback} tabIndex={-1} role="status">
+        <div className={`nst-feedback ${right ? "is-right" : "is-miss"}`} ref={feedback} tabIndex={-1}>
           <div className="nst-feedback-head">
             {right ? <Check size={20} aria-hidden /> : <Lightbulb size={20} aria-hidden />}
             {right ? copy.right : copy.workingTitle}
           </div>
           {right ? <p>{copy.rightLead}</p> : null}
           {solution ? (
-            right && !showWorking ? (
-              <button type="button" className="nst-btn nst-btn-text" style={{ minHeight: 40, paddingLeft: 0, marginTop: 4 }} onClick={() => setShowWorking(true)} aria-expanded={false}>
-                {copy.showWorking}
+            <>
+            {right ? (
+              <button type="button" className="nst-btn nst-btn-text" style={{ minHeight: 44, paddingLeft: 0, marginTop: 4 }} onClick={() => setShowWorking((open) => !open)} aria-expanded={showWorking} aria-controls={`try-working-${question.stable_key}`}>
+                {showWorking ? copy.hideWorking : copy.showWorking}
               </button>
-            ) : (
-              <div className={right ? "nst-working" : undefined} lang="en">
+            ) : null}
+            {!right || showWorking ? (
+              <div id={`try-working-${question.stable_key}`} className={right ? "nst-working" : undefined} lang="en">
                 {solution.parts.map((part) => (
                   <div key={part.position} style={{ marginTop: 8 }}>
                     <p style={{ margin: 0 }}>
@@ -579,10 +584,14 @@ function QuestionStep({
                   </div>
                 ))}
               </div>
-            )
+            ) : null}
+            </>
           ) : null}
         </div>
       ) : null}
+      <p className="nst-sr" aria-live="polite">
+        {last && !last.format_error ? (last.question_finished ? (last.correct ? copy.right : copy.workingTitle) : `${copy.notQuite}. ${copy.tryAgain}`) : ""}
+      </p>
     </form>
   );
 }
@@ -675,7 +684,7 @@ function SaveStep({ copy, lang, result, origin }: { copy: TryCopy; lang: TryLang
         <p className="nst-label" id="try-code-label" style={{ marginBottom: 10 }}>{copy.codeLabel}</p>
         <div className="nst-code" aria-labelledby="try-code-label">
           <span>{result.claim_code}</span>
-          <button type="button" className="nst-btn nst-btn-line" style={{ minHeight: 40, padding: "0 14px", fontSize: 14 }} onClick={copyCode}>
+          <button type="button" className="nst-btn nst-btn-line" style={{ minHeight: 44, padding: "0 16px", fontSize: 15 }} onClick={copyCode}>
             {copied ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />} {copied ? copy.copied : copy.copy}
           </button>
         </div>

@@ -28,7 +28,7 @@ type Sheet = "install-android" | "install-ios" | "reminder" | null;
 
 export const INSTALL_WORDS = {
   title: "Add NextScholar to your home screen",
-  lead: "Open your lessons in one tap, full screen, like an app. It takes no space and no app store.",
+  lead: "Open your lessons in one tap, full screen, like an app. It uses almost no storage and needs no app store.",
   add: "Add to home screen",
   notNow: "Not now",
   close: "Close",
@@ -39,10 +39,25 @@ export const INSTALL_WORDS = {
   gotIt: "Got it",
 } as const;
 
+/** Another dialog (the welcome tour, a lesson sheet) is open: ours waits until it closes. */
+const otherDialogOpen = () => document.querySelector('[role="dialog"][aria-modal="true"]') !== null;
+
 export function AppNudges({ install, reminders }: { install: boolean; reminders: boolean }) {
-  const [sheet, setSheet] = useState<Sheet>(null);
+  const [wanted, setSheet] = useState<Sheet>(null);
+  const [blocked, setBlocked] = useState(true);
   const deferred = useRef<InstallPromptEvent | null>(null);
-  const panel = useRef<HTMLDivElement>(null);
+  const sheet = blocked ? null : wanted;
+
+  useEffect(() => {
+    if (!wanted) return;
+    const check = () => setBlocked(otherDialogOpen());
+    const timer = window.setInterval(check, 1500);
+    const first = window.setTimeout(check, 0);
+    return () => {
+      window.clearInterval(timer);
+      window.clearTimeout(first);
+    };
+  }, [wanted]);
 
   const maybeReminder = useCallback(async () => {
     if (!reminders || !pushSupported() || snoozed(REMINDER_DISMISSED_KEY)) return;
@@ -80,21 +95,12 @@ export function AppNudges({ install, reminders }: { install: boolean; reminders:
     };
   }, [install, maybeReminder]);
 
+  /* The sheet doesn't block the map, so it doesn't take focus when it appears; Escape closes it from inside. */
   const close = useCallback(() => {
-    if (sheet === "reminder") snooze(REMINDER_DISMISSED_KEY);
-    else if (sheet) snooze(INSTALL_DISMISSED_KEY);
+    if (wanted === "reminder") snooze(REMINDER_DISMISSED_KEY);
+    else if (wanted) snooze(INSTALL_DISMISSED_KEY);
     setSheet(null);
-  }, [sheet]);
-
-  useEffect(() => {
-    if (!sheet) return;
-    panel.current?.focus();
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") close();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [sheet, close]);
+  }, [wanted]);
 
   const installNow = async () => {
     const event = deferred.current;
@@ -113,13 +119,14 @@ export function AppNudges({ install, reminders }: { install: boolean; reminders:
     <div className="nst">
       <div className="nst-sheet-wrap">
         <div
-          ref={panel}
           className="nst-sheet"
           role="dialog"
           aria-modal="false"
           aria-label={sheet === "reminder" ? "Daily reminder" : undefined}
           aria-labelledby={sheet === "reminder" ? undefined : "nst-sheet-title"}
-          tabIndex={-1}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") close();
+          }}
           style={{ position: "relative" }}
         >
           <button type="button" className="nst-icon-btn" aria-label={words.close} onClick={close} style={{ position: "absolute", right: 8, top: 8 }}>

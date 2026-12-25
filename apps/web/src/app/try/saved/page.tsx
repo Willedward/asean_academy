@@ -52,7 +52,7 @@ export default async function TrySavedPage({ searchParams }: PageProps<"/try/sav
     <div className="nst nst-auto nst-page" lang={lang}>
       <header className="nst-top">
         <div className="nst-top-in">
-          <a href={withLang("/", lang)} className="nst-icon-btn" style={{ width: "auto", padding: "0 6px", fontSize: 19 }}>
+          <a href={withLang("/", lang)} className="nst-icon-btn nst-logo-link">
             <NsLogo />
           </a>
         </div>

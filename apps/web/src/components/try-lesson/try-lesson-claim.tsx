@@ -28,7 +28,7 @@ const WORDS = {
     expired: "This code has expired. Codes last 7 days.",
     signIn: "Sign in first, then open this link again.",
     notReady: "Your account isn't ready for lessons yet. Ask your parent to finish signing up.",
-    error: "Something went wrong. Check your connection and try again.",
+    error: "We couldn't reach NextScholar. Check your connection and try again.",
     banner: (title: string) => `Your free lesson "${title}" is saved to your progress.`,
     dismiss: "Close",
   },
@@ -47,7 +47,7 @@ const WORDS = {
     expired: "Kode ini sudah kedaluwarsa. Kode berlaku 7 hari.",
     signIn: "Masuk dulu, lalu buka tautan ini lagi.",
     notReady: "Akunmu belum siap untuk pelajaran. Minta orang tua menyelesaikan pendaftaran.",
-    error: "Ada yang tidak beres. Periksa koneksi lalu coba lagi.",
+    error: "Tidak bisa terhubung ke NextScholar. Periksa koneksi lalu coba lagi.",
     banner: (title: string) => `Pelajaran gratismu "${title}" sudah tersimpan di progresmu.`,
     dismiss: "Tutup",
   },
@@ -116,7 +116,7 @@ export function TryLessonClaim({ lang, code }: { lang: TryLang; code: string | n
     <div className="nst nst-auto nst-page" lang={lang}>
       <header className="nst-top">
         <div className="nst-top-in">
-          <a href="/home" className="nst-icon-btn" style={{ width: "auto", padding: "0 6px", fontSize: 19 }}>
+          <a href="/home" className="nst-icon-btn nst-logo-link">
             <NsLogo />
           </a>
         </div>
@@ -203,7 +203,7 @@ export function TryLessonAutoClaim({ lang = "en" }: { lang?: TryLang }) {
     <div className="nst">
       <div className="nst-toast" role="status">
         <Check size={18} aria-hidden /> {words.banner(title)}
-        <button type="button" className="nst-icon-btn" style={{ width: 32, height: 32 }} aria-label={words.dismiss} onClick={() => setTitle(null)}>
+        <button type="button" className="nst-icon-btn" style={{ width: 44, height: 44, margin: "-6px -10px -6px 0" }} aria-label={words.dismiss} onClick={() => setTitle(null)}>
           <X size={16} aria-hidden />
         </button>
       </div>

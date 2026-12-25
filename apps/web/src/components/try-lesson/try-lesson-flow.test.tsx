@@ -102,7 +102,7 @@ describe("TryLessonFlow", () => {
 
     fireEvent.change(input, { target: { value: "2^2×3^3×7" } });
     fireEvent.click(screen.getByRole("button", { name: "Check" }));
-    expect(await screen.findByText("Right")).toBeInTheDocument();
+    expect((await screen.findAllByText("Right")).length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole("button", { name: "See the working" }));
     expect(screen.getByText("Divide by 2 twice.")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));

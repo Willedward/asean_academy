@@ -1,27 +1,28 @@
-/* The free lesson, the install sheet and the reminder card: the Focus look (cream page, white cards with a
+/* Light colours are the app's ns- tokens (beta-kit/theme.css), so the two stay in step.
+ * The free lesson, the install sheet and the reminder card: the Focus look (cream page, white cards with a
  * 1px line, Fraunces titles, Figtree body, one gold main button, white outline pills, sentence case).
  * Dark colours follow the device setting on the free-lesson pages (.nst-auto); the sheets inside the
  * learner app stay light like the rest of it until that app has dark colours. */
 
 .nst {
-  --nst-page: #fbfaf7;
-  --nst-card: #ffffff;
-  --nst-sunken: #f2f0e9;
-  --nst-line: #e4e1d8;
-  --nst-line-strong: #7f9292;
-  --nst-ink: #0f3d40;
-  --nst-muted: #4e6667;
-  --nst-gold: #e3a44b;
+  --nst-page: var(--color-ns-surface, #fbfaf7);
+  --nst-card: var(--color-ns-raised, #ffffff);
+  --nst-sunken: var(--color-ns-sunken, #f2f0e9);
+  --nst-line: var(--color-ns-line, #e4e1d8);
+  --nst-line-strong: var(--color-ns-line-strong, #7f9292);
+  --nst-ink: var(--color-ns-ink, #0f3d40);
+  --nst-muted: var(--color-ns-muted, #4e6667);
+  --nst-gold: var(--color-ns-gold, #e3a44b);
   --nst-gold-hover: #d8963a;
   --nst-on-gold: #0f3d40;
   --nst-teal: #1b7f88;
-  --nst-right: #17796f;
+  --nst-right: var(--color-ns-mint-strong, #17796f);
   --nst-right-soft: #e3f2ef;
   --nst-right-line: #a9d6cd;
-  --nst-warn: #94560f;
-  --nst-warn-soft: #f8ecd8;
-  --nst-warn-line: #e9c99a;
-  --nst-focus: #1f6f8b;
+  --nst-warn: var(--color-ns-amber-text, #94560f);
+  --nst-warn-soft: var(--color-ns-amber-soft, #f8ecd8);
+  --nst-warn-line: var(--color-ns-amber-line, #e9c99a);
+  --nst-focus: var(--color-ns-success, #1f6f8b);
   --nst-track: #e9e5da;
   color: var(--nst-ink);
   background: var(--nst-page);
@@ -120,6 +121,7 @@
   transition: background-color 150ms ease;
 }
 .nst-icon-btn:hover { background: var(--nst-sunken); }
+.nst-logo-link { width: auto; padding: 0 6px; font-size: 19px; }
 .nst-track {
   flex: 1;
   height: 8px;
@@ -149,6 +151,9 @@
   padding: 28px 20px 140px;
 }
 .nst-main:focus { outline: none; }
+/* A field brought into view never hides under the bottom bar. */
+html:has(.nst-bottom) { scroll-padding-bottom: 96px; }
+html:has(.nst-top) { scroll-padding-top: 72px; }
 .nst-main.nst-narrow { max-width: 560px; }
 
 .nst-eyebrow {
@@ -254,7 +259,10 @@
   transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease, opacity 150ms ease;
 }
 .nst-btn:active { transform: scale(0.97); }
-.nst-btn[disabled], .nst-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; }
+.nst-btn[disabled], .nst-btn[aria-disabled="true"] { cursor: not-allowed; transform: none; }
+/* A main button that can't be pressed yet looks plainly inactive, in light and dark. */
+.nst-btn-main[disabled] { background: var(--nst-sunken); border-color: var(--nst-line); color: var(--nst-muted); }
+.nst-btn-line[disabled] { opacity: 0.55; }
 .nst-btn-main { background: var(--nst-gold); color: var(--nst-on-gold); border-color: var(--nst-gold); }
 .nst-btn-main:hover:not([disabled]) { background: var(--nst-gold-hover); border-color: var(--nst-gold-hover); }
 .nst-btn-line { background: var(--nst-card); color: var(--nst-ink); border-color: var(--nst-line-strong); }
@@ -292,8 +300,14 @@
   justify-content: flex-end;
   align-items: center;
 }
+.nst-bottom-in.nst-narrow { max-width: 560px; }
 @media (max-width: 559px) {
   .nst-bottom-in .nst-btn { flex: 1; }
+}
+/* On a laptop the actions sit right under the content instead of at the far bottom of a tall screen. */
+@media (min-width: 1024px) and (pointer: fine) {
+  .nst-main { flex: none; padding-bottom: 8px; }
+  .nst-bottom { position: static; border-top: 0; background: transparent; padding: 16px 20px 72px; }
 }
 
 /* Lesson sections, from the lesson's own content. */
@@ -314,8 +328,9 @@
   font-weight: 600;
   line-height: 1.7;
 }
-.nst-steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 14px; }
-.nst-steps li { display: flex; gap: 12px; }
+.nst-steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+/* min-width 0 keeps a long line of working inside the card: it scrolls sideways on its own. */
+.nst-steps li { display: flex; gap: 12px; min-width: 0; }
 .nst-step-n {
   flex: none;
   display: inline-flex;
@@ -330,7 +345,8 @@
   font-variant-numeric: tabular-nums;
 }
 .nst-steps .body { min-width: 0; flex: 1; line-height: 1.75; white-space: pre-line; padding-top: 1px; }
-.nst-display-scroll { overflow-x: auto; max-width: 100%; }
+.nst-display-scroll { overflow-x: auto; max-width: 100%; min-width: 0; }
+.nst-card { min-width: 0; }
 
 /* Questions. */
 .nst-q-prompt { font-size: 18px; line-height: 1.7; }
@@ -348,7 +364,7 @@
   font-size: 19px;
   font-variant-numeric: tabular-nums;
 }
-.nst-input::placeholder { color: var(--nst-muted); opacity: 0.85; font-size: 16px; }
+.nst-input::placeholder { color: var(--nst-muted); opacity: 1; font-size: 16px; }
 .nst-input:focus-visible { outline: 3px solid var(--nst-focus); outline-offset: 1px; border-color: var(--nst-focus); }
 .nst-input[aria-invalid="true"] { border-color: var(--nst-warn); }
 .nst-input:disabled { background: var(--nst-sunken); }
@@ -356,8 +372,8 @@
 .nst-key {
   min-width: 48px;
   min-height: 44px;
-  border-radius: 10px;
-  border: 1px solid var(--nst-line);
+  border-radius: 12px;
+  border: 1px solid var(--nst-line-strong);
   background: var(--nst-card);
   color: var(--nst-ink);
   font: inherit;
@@ -415,10 +431,11 @@
   border: 1px dashed var(--nst-line-strong);
   background: var(--nst-sunken);
   padding: 12px 12px 12px 18px;
-  font-size: 22px;
+  font-size: clamp(18px, 5.2vw, 22px);
   font-weight: 700;
   letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .nst-numbered { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: s; }
 .nst-numbered li { display: flex; gap: 12px; line-height: 1.6; }
@@ -478,13 +495,13 @@
   display: flex;
   gap: 10px;
   align-items: flex-start;
-  border-radius: 14px;
+  border-radius: 12px;
   border: 1px solid var(--nst-line);
   background: var(--nst-sunken);
   padding: 10px 12px;
   margin-top: 14px;
 }
-.nst-notif img { width: 32px; height: 32px; border-radius: 8px; flex: none; }
+.nst-notif img { width: 32px; height: 32px; border-radius: 8px; flex: none; outline: 1px solid rgb(0 0 0 / 0.08); outline-offset: -1px; }
 .nst-notif b { display: block; font-size: 14px; }
 .nst-notif span { display: block; font-size: 13px; color: var(--nst-muted); line-height: 1.4; }
 .nst-select {
@@ -533,7 +550,11 @@
   from { opacity: 0; transform: translate(-50%, -8px); }
   to { opacity: 1; transform: translate(-50%, 0); }
 }
-.nst-enter { animation: nst-rise 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.nst-enter > * { animation: nst-rise 280ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+/* Each new step arrives in two or three beats: title, then content, then the rest. */
+.nst-enter > :nth-child(2) { animation-delay: 60ms; }
+.nst-enter > :nth-child(3) { animation-delay: 120ms; }
+.nst-enter > :nth-child(n + 4) { animation-delay: 170ms; }
 
 @media (prefers-reduced-motion: reduce) {
   .nst *, .nst *::before, .nst *::after { animation: none !important; transition: none !important; }

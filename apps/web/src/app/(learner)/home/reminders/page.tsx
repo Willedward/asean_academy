@@ -20,7 +20,7 @@ export default async function RemindersPage() {
     <div className="nst nst-page">
       <header className="nst-top">
         <div className="nst-top-in">
-          <a href="/home" className="nst-icon-btn" style={{ width: "auto", padding: "0 6px", fontSize: 19 }}>
+          <a href="/home" className="nst-icon-btn nst-logo-link">
             <NsLogo tone="light" />
           </a>
         </div>

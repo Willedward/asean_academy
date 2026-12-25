@@ -62,6 +62,26 @@ describe("AppNudges", () => {
     expect(fetcher).not.toHaveBeenCalled();
   });
 
+  it("waits while another dialog, like the welcome tour, is open", async () => {
+    vi.useFakeTimers();
+    window.matchMedia = vi.fn((query: string) => ({ matches: query.includes("coarse") || query.includes("max-width") })) as never;
+    const tour = document.createElement("div");
+    tour.setAttribute("role", "dialog");
+    tour.setAttribute("aria-modal", "true");
+    document.body.append(tour);
+    render(<AppNudges install reminders={false} />);
+    await act(async () => {
+      window.dispatchEvent(Object.assign(new Event("beforeinstallprompt"), { prompt: vi.fn(), userChoice: Promise.resolve({ outcome: "accepted" }) }));
+      vi.advanceTimersByTime(2000);
+    });
+    expect(screen.queryByRole("dialog", { name: "Add NextScholar to your home screen" })).not.toBeInTheDocument();
+    tour.remove();
+    await act(async () => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(screen.getByRole("dialog", { name: "Add NextScholar to your home screen" })).toBeInTheDocument();
+  });
+
   it("offers Android's install prompt on a phone and remembers Not now", async () => {
     vi.useFakeTimers();
     window.matchMedia = vi.fn((query: string) => ({ matches: query.includes("coarse") || query.includes("max-width") })) as never;
@@ -72,6 +92,9 @@ describe("AppNudges", () => {
     });
     await act(async () => {
       window.dispatchEvent(prompt);
+    });
+    await act(async () => {
+      vi.advanceTimersByTime(10);
     });
     expect(screen.getByRole("dialog", { name: "Add NextScholar to your home screen" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Not now" }));
