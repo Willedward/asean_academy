@@ -1,5 +1,5 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useEnglishForm, type EnglishFormApi } from "./use-english-form";
 
@@ -17,6 +17,24 @@ async function open(api: EnglishFormApi<Session>) {
 const fill = (r: { current: ReturnType<typeof useEnglishForm<Session>> }) => act(() => { r.current.answer(1, "a"); r.current.answer(2, "b"); });
 
 describe("useEnglishForm", () => {
+  beforeEach(() => { window.localStorage.clear(); });
+  it("keeps parts picked in an unsent question after a refresh, and forgets them once it is sent", async () => {
+    const first = await open(fake(vi.fn(async () => turn("q1"))));
+    act(() => first.current.answer(1, "a"));
+    /* a refresh: the server sends the same question again */
+    const again = await open(fake(vi.fn(async () => turn("q1"))));
+    expect(again.current.answers).toEqual({ "1": "a" });
+    act(() => again.current.answer(2, "b"));
+    const api = fake(vi.fn().mockResolvedValueOnce(turn("q1")).mockResolvedValue(turn("q2")));
+    const r = await open(api);
+    expect(r.current.ready).toBe(true);
+    await act(() => r.current.submit());
+    expect(r.current.answers).toEqual({});
+    expect(window.localStorage.getItem("nextscholar:english-test-draft:s1")).toBeNull();
+    /* a different question (or a new revision of it) never gets another question's picks */
+    const other = await open(fake(vi.fn(async () => ({ ...turn("q1"), question: { ...turn("q1").question!, revision: 5 } }))));
+    expect(other.current.answers).toEqual({});
+  });
   it("needs every part, sends the revision, then shows the server's next question", async () => {
     const api = fake(vi.fn().mockResolvedValueOnce(turn("q1")).mockResolvedValue(turn("q2"))), r = await open(api);
     act(() => r.current.answer(1, "a"));
