@@ -27,6 +27,7 @@ def _app(tmp_path, **overrides):
     values = {
         "rate_limits_enabled": False,
         "try_lesson_enabled": True,
+        "try_lesson_levels": ("sec1", "sec3"),
         "allow_draft_content": True,
         "practice_database": tmp_path / "practice.sqlite3",
         **overrides,
@@ -71,6 +72,13 @@ def test_closed_by_default(tmp_path):
     app = _app(tmp_path, try_lesson_enabled=False)
     response = request(app, "POST", "/api/v1/try-lesson/start", json={"level": "sec1"})
     assert response.status_code == 404 and response.json()["error"]["code"] == "try_lesson_closed"
+
+
+def test_sec1_is_coming_later_by_default(tmp_path):
+    app = _app(tmp_path, try_lesson_levels=Settings.__dataclass_fields__["try_lesson_levels"].default)
+    response = request(app, "POST", "/api/v1/try-lesson/start", json={"level": "sec1"})
+    assert response.status_code == 422 and response.json()["error"]["code"] == "try_lesson_level_coming_later"
+    assert _start(app, "sec3").status_code in (200, 201)
 
 
 def test_start_sends_no_answers_solutions_or_hints(tmp_path):

@@ -217,6 +217,10 @@ html:has(.nst-top) { scroll-padding-top: 72px; }
   transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
 }
 .nst-option:hover { border-color: var(--nst-line-strong); }
+.nst-option[aria-disabled="true"] { cursor: default; border-style: dashed; background: transparent; }
+.nst-option[aria-disabled="true"]:hover { border-color: var(--nst-line); }
+.nst-option[aria-disabled="true"]:active { transform: none; }
+.nst-option[aria-disabled="true"] b, .nst-option[aria-disabled="true"] .nst-option-badge { opacity: 0.6; }
 .nst-option:active { transform: scale(0.99); }
 .nst-option[aria-checked="true"] {
   border-color: var(--nst-teal);

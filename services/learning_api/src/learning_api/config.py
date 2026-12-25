@@ -97,6 +97,9 @@ class Settings:
     league_enabled: bool = False
     # "Try a free lesson" on the landing page: one short lesson with no account. Off until approved.
     try_lesson_enabled: bool = False
+    # Entry levels the free lesson offers. OPEN DECISION (25 Dec 2026): Sec 3 only until Sec 1 practice is
+    # ready, to match the landing page ("Secondary 1 · coming later"). Add sec1 with ASEAN_ACADEMY_TRY_LESSON_LEVELS=sec1,sec3.
+    try_lesson_levels: tuple[str, ...] = ("sec3",)
     # Daily study reminders by Web Push. Off until the VAPID keys are set and the founders approve.
     web_push_enabled: bool = False
     vapid_public_key: str | None = None
@@ -303,6 +306,7 @@ class Settings:
             waitlist_early_capacity=_positive_integer("ASEAN_ACADEMY_WAITLIST_EARLY_CAPACITY", 30),
             league_enabled=_boolean("ASEAN_ACADEMY_LEAGUE_ENABLED", False),
             try_lesson_enabled=_boolean("ASEAN_ACADEMY_TRY_LESSON_ENABLED", False),
+            try_lesson_levels=_csv("ASEAN_ACADEMY_TRY_LESSON_LEVELS", "sec3"),
             web_push_enabled=_boolean("ASEAN_ACADEMY_WEB_PUSH_ENABLED", False),
             vapid_public_key=_optional_text("ASEAN_ACADEMY_VAPID_PUBLIC_KEY"),
             vapid_private_key=_optional_text("ASEAN_ACADEMY_VAPID_PRIVATE_KEY"),

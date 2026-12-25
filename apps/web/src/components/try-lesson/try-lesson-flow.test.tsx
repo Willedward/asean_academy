@@ -76,6 +76,16 @@ describe("TryLessonFlow", () => {
     expect(JSON.parse(window.localStorage.getItem("ns-try-lesson")!).token).toBe("test-token");
   });
 
+  it("shows Sec 1 as coming later when only Sec 3 is open, and keeps Sec 3 picked", () => {
+    render(<TryLessonFlow lang="en" initialLevel="sec3" openLevels={["sec3"]} origin="https://example.test" />);
+    const sec1 = screen.getByRole("radio", { name: /Sec 1 entry/ });
+    expect(sec1).toHaveAttribute("aria-disabled", "true");
+    expect(sec1).toHaveTextContent("Coming later");
+    fireEvent.click(sec1);
+    expect(screen.getByRole("radio", { name: /Sec 3 entry/ })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("button", { name: "Start the lesson" })).toBeEnabled();
+  });
+
   it("walks through the lesson, marks on the server, and ends with a save code and a WhatsApp link", async () => {
     render(<TryLessonFlow lang="en" initialLevel="sec1" origin="https://example.test" />);
     fireEvent.click(screen.getByRole("button", { name: "Start the lesson" }));

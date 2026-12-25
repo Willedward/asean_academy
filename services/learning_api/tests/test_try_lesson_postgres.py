@@ -43,7 +43,8 @@ def _student(url, course_key="g3-sec1-math"):
 
 def _app(url):
     settings = Settings(environment="test", cors_origins=(), log_level="INFO", database_url=url,
-                        rate_limits_enabled=False, try_lesson_enabled=True, allow_draft_content=True)
+                        rate_limits_enabled=False, try_lesson_enabled=True, try_lesson_levels=("sec1", "sec3"),
+                        allow_draft_content=True)
     return create_app(settings)
 
 

@@ -465,8 +465,11 @@ class TryLessonService:
     repository: TryLessonRepository
     secret: str
     clock: Any = field(default=lambda: datetime.now(UTC))
+    open_levels: tuple[str, ...] = ("sec1", "sec3")
 
     def start(self, level: str, lang: str, ip_sha256: str | None) -> dict:
+        if level in TRY_PLANS and level not in self.open_levels:
+            raise TryLessonError("try_lesson_level_coming_later", "This entry level is coming later.", 422)
         served = served_plan(self.catalogue, level)
         self.repository.erase_expired()
         token = secrets.token_urlsafe(32)
@@ -660,7 +663,12 @@ def _service(request: Request) -> TryLessonService:
     settings = request.app.state.settings
     if not settings.try_lesson_enabled:
         raise HTTPException(404, detail={"code": "try_lesson_closed", "message": "The free lesson is not open."})
-    return TryLessonService(request.app.state.course_catalogue, try_lesson_repository(request), settings.abuse_hash_secret)
+    return TryLessonService(
+        request.app.state.course_catalogue,
+        try_lesson_repository(request),
+        settings.abuse_hash_secret,
+        open_levels=settings.try_lesson_levels,
+    )
 
 
 def _limit(request: Request, policy_key: str, raw: str) -> None:

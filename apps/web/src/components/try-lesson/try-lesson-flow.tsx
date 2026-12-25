@@ -75,7 +75,7 @@ function errorText(copy: TryCopy, error: unknown): string {
   return copy.error;
 }
 
-export function TryLessonFlow({ lang, initialLevel, origin }: { lang: TryLang; initialLevel?: TryLevel; origin: string }) {
+export function TryLessonFlow({ lang, initialLevel, openLevels = ["sec1", "sec3"], origin }: { lang: TryLang; initialLevel?: TryLevel; openLevels?: TryLevel[]; origin: string }) {
   const copy = tryCopy(lang);
   const [step, setStep] = useState<Step>({ kind: "level" });
   const [level, setLevel] = useState<TryLevel | null>(initialLevel ?? null);
@@ -217,7 +217,7 @@ export function TryLessonFlow({ lang, initialLevel, origin }: { lang: TryLang; i
         ) : null}
 
         {step.kind === "level" ? (
-          <LevelStep copy={copy} level={level} onPick={setLevel} />
+          <LevelStep copy={copy} level={level} open={openLevels} onPick={setLevel} />
         ) : null}
 
         {step.kind === "section" && lesson ? (
@@ -325,17 +325,20 @@ export function TryLessonFlow({ lang, initialLevel, origin }: { lang: TryLang; i
   );
 }
 
-function LevelStep({ copy, level, onPick }: { copy: TryCopy; level: TryLevel | null; onPick: (level: TryLevel) => void }) {
-  const options: { key: TryLevel; badge: string; title: string; sub: string }[] = [
-    { key: "sec1", badge: "1", title: copy.sec1, sub: copy.sec1Sub },
-    { key: "sec3", badge: "3", title: copy.sec3, sub: copy.sec3Sub },
+function LevelStep({ copy, level, open, onPick }: { copy: TryCopy; level: TryLevel | null; open: TryLevel[]; onPick: (level: TryLevel) => void }) {
+  const options: { key: TryLevel; badge: string; title: string; sub: string; ready: boolean }[] = [
+    { key: "sec1", badge: "1", title: copy.sec1, sub: copy.sec1Sub, ready: open.includes("sec1") },
+    { key: "sec3", badge: "3", title: copy.sec3, sub: copy.sec3Sub, ready: open.includes("sec3") },
   ];
+  const ready = options.filter((option) => option.ready);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
-  const move = (from: number, by: number) => {
-    const next = (from + by + options.length) % options.length;
-    onPick(options[next]!.key);
-    refs.current[next]?.focus();
+  const move = (from: TryLevel, by: number) => {
+    const at = ready.findIndex((option) => option.key === from);
+    const next = ready[(at + by + ready.length) % ready.length]!;
+    onPick(next.key);
+    refs.current[options.indexOf(next)]?.focus();
   };
+  const first = ready[0]?.key;
   return (
     <div className="nst-enter">
       <h1 className="nst-title" id="try-level-title">{copy.levelTitle}</h1>
@@ -352,18 +355,19 @@ function LevelStep({ copy, level, onPick }: { copy: TryCopy; level: TryLevel | n
               type="button"
               role="radio"
               aria-checked={checked}
-              tabIndex={checked || (!level && index === 0) ? 0 : -1}
+              aria-disabled={option.ready ? undefined : true}
+              tabIndex={option.ready && (checked || (!level && option.key === first)) ? 0 : -1}
               className="nst-option"
-              onClick={() => onPick(option.key)}
+              onClick={() => option.ready && onPick(option.key)}
               onKeyDown={(event) => {
-                if (event.key === "ArrowDown" || event.key === "ArrowRight") { event.preventDefault(); move(index, 1); }
-                if (event.key === "ArrowUp" || event.key === "ArrowLeft") { event.preventDefault(); move(index, -1); }
+                if (event.key === "ArrowDown" || event.key === "ArrowRight") { event.preventDefault(); move(option.key, 1); }
+                if (event.key === "ArrowUp" || event.key === "ArrowLeft") { event.preventDefault(); move(option.key, -1); }
               }}
             >
               <span className="nst-option-badge" aria-hidden>{option.badge}</span>
               <span>
                 <b>{option.title}</b>
-                <span className="sub">{option.sub}</span>
+                <span className="sub">{option.ready ? option.sub : copy.comingLater}</span>
               </span>
             </button>
           );
