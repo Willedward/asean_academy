@@ -724,7 +724,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Express 600 as a product of prime factors in index notation. Type powers with ^ and multiply with *, for example 2^3*3."
+          "text": "Express 600 as a product of prime factors in index notation. Type powers with ^ and multiply with *, for example 2^3*3. Use a power for every prime that appears more than once. Do not use a dot (.) for multiplication."
         }
       ],
       "response": {
@@ -737,7 +737,8 @@
         "accepted_equivalents": [],
         "checker_config": {
           "require_prime_bases": true,
-          "allow_factor_reordering": true
+          "allow_factor_reordering": true,
+          "require_index_notation": true
         }
       },
       "feedback": [
@@ -775,7 +776,15 @@
         },
         {
           "type": "text",
-          "text": ", which forgets the 2 in 6."
+          "text": ", which forgets the 2 in 6. The answer "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 2 \\times 2 \\times 3 \\times 5 \\times 5"
+        },
+        {
+          "type": "text",
+          "text": " has the right value, but it is not in index notation, so it is marked wrong."
         }
       ]
     },
@@ -1089,7 +1098,7 @@
         },
         {
           "type": "text",
-          "text": ". A perfect cube is a whole number used three times, such as "
+          "text": ". A perfect cube is a whole number multiplied by itself three times, such as "
         },
         {
           "type": "inline_math",
@@ -1679,7 +1688,7 @@
         },
         {
           "type": "text",
-          "text": ".\n2. Check that every base is prime.\n3. Use a divisibility test to check a factor. For example, if 11 is in your answer, the test for 11 should work on the number.\n\nTyping answers. Type powers with ^ and multiplication with *, for example 2^3*3^2*5. You may also use × or x. The order of the factors does not matter."
+          "text": ".\n2. Check that every base is prime.\n3. Use a divisibility test to check a factor. For example, if 11 is in your answer, the test for 11 should work on the number.\n\nTyping answers. Type powers with ^ and multiplication with *, for example 2^3*3^2*5. You may also use × or x, but not a dot (.). The order of the factors does not matter. When the question says index notation, a repeated prime such as 5*5 is marked wrong: write 5^2."
         }
       ]
     },
@@ -1711,11 +1720,11 @@
         },
         {
           "type": "text",
-          "text": ". The numbers are close together, so each is near the cube root. "
+          "text": ". The three numbers are close together, so their product is close to a number times itself three times. "
         },
         {
           "type": "inline_math",
-          "latex": "13^3 = 2197"
+          "latex": "13 \\times 13 \\times 13 = 2197"
         },
         {
           "type": "text",
@@ -1723,11 +1732,11 @@
         },
         {
           "type": "inline_math",
-          "latex": "14^3 = 2744"
+          "latex": "14 \\times 14 \\times 14 = 2744"
         },
         {
           "type": "text",
-          "text": ", so try numbers around 13 and 14. 13 is a factor, and "
+          "text": ", so the three numbers are close to 13 and 14. 13 is a factor, and "
         },
         {
           "type": "inline_math",
