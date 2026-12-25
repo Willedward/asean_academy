@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-n6",
   "status": "draft",
@@ -8,75 +8,295 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-15T10:15:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026); the table and graph regenerated with nextscholar-data-chart-svg-v1. Awaiting founder approval and Mathematics and editorial review."
   },
   "stable_key": "n6-lesson-06",
   "position": 1,
   "title": "Quadratic functions y = ax² + bx + c",
-  "summary": "Interpret a quadratic rule, calculate function values accurately, build a value table and connect algebraic features to points on its graph.",
+  "summary": "Read the coefficients of a quadratic function, find its values with negative inputs and function notation, build and check tables, draw the parabola, and use symmetry to find unknown coefficients, turning points, greatest heights and least values by hand.",
   "outcomes": [
     "6.6"
   ],
   "prerequisite_lessons": [],
-  "estimated_minutes": 55,
+  "estimated_minutes": 70,
   "objectives": [
-    "Identify the coefficients a, b and c in a quadratic function with a non-zero.",
-    "Evaluate a quadratic function for positive, zero and negative inputs using correct order of operations.",
-    "Construct and check a table of values, then plot the corresponding quadratic graph."
+    "Identify a, b and c in a quadratic function in any order, and explain why a cannot be 0.",
+    "Evaluate a quadratic function, including f(x) notation and negative inputs, and build and check a table of values for its graph.",
+    "Use a point on the graph to find an unknown coefficient, and use symmetry to find the turning point and the greatest or least value."
   ],
   "sections": [
     {
       "stable_key": "n6-06-explanation-1",
       "position": 1,
       "type": "explanation",
-      "title": "Recognise a quadratic function",
+      "title": "Key ideas: what a quadratic function is",
       "blocks": [
         {
           "type": "text",
-          "text": "A quadratic function assigns exactly one output y to each permitted input x and has highest power x². In the standard form "
+          "text": "A function is a rule that gives exactly one output for each input. In Sec 1 you met linear functions such as "
         },
         {
           "type": "inline_math",
-          "latex": "y=ax^2+bx+c"
+          "latex": "y = 2x + 1"
         },
         {
           "type": "text",
-          "text": ", the leading coefficient a must be non-zero; otherwise the x² term disappears and the rule is linear. Coefficients may be positive, negative, fractional or zero, but the exponent on x remains 2."
+          "text": ", whose graphs are straight lines. A quadratic function has an "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " term, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " is the highest power of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
         },
         {
           "type": "display_math",
-          "latex": "y=ax^2+bx+c,\\qquad a\\ne 0"
+          "latex": "y = ax^2 + bx + c, \\qquad a \\ne 0"
         },
         {
           "type": "text",
-          "text": "Read missing terms as zero coefficients. For "
+          "text": "Here "
         },
         {
           "type": "inline_math",
-          "latex": "y=3x^2-5"
+          "latex": "a"
         },
         {
           "type": "text",
-          "text": ", the coefficients are "
+          "text": ", "
         },
         {
           "type": "inline_math",
-          "latex": "a=3,\\ b=0\\text{ and }c=-5"
+          "latex": "b"
         },
         {
           "type": "text",
-          "text": ". For "
+          "text": " and "
         },
         {
           "type": "inline_math",
-          "latex": "y=x^2-4x+1"
+          "latex": "c"
         },
         {
           "type": "text",
-          "text": ", the unwritten coefficient of x² is 1. Keeping this standard order makes comparison and substitution easier."
+          "text": " are numbers. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " is the coefficient of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " is the coefficient of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " is the number term. \"Quadratic\" comes from the Latin word for a square, because of the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a \\ne 0"
+        },
+        {
+          "type": "text",
+          "text": ": if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 0"
+        },
+        {
+          "type": "text",
+          "text": ", the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " term is gone and the rule is linear, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = bx + c"
+        },
+        {
+          "type": "text",
+          "text": ". But "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " can be 0."
+        },
+        {
+          "type": "text",
+          "text": "\n\nReading the coefficients. Always take the sign in front of each term."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|r|r|r} \\text{rule} & a & b & c \\\\ \\hline y = 2x^2 - 3x + 5 & 2 & -3 & 5 \\\\ y = x^2 - 4 & 1 & 0 & -4 \\\\ y = 3x^2 - x & 3 & -1 & 0 \\\\ y = 4 + 3x - 6x^2 & -6 & 3 & 4 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "In the last row the terms are in a different order. The coefficient of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " is still "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = -6"
+        },
+        {
+          "type": "text",
+          "text": ". If no number is written, the coefficient is 1 (or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": " for a minus sign)."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFunction notation. We often write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(x)"
+        },
+        {
+          "type": "text",
+          "text": " instead of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(3)"
+        },
+        {
+          "type": "text",
+          "text": " means \"the output when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": "\". For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(x) = x^2 + 1"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(3) = 9 + 1 = 10"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
@@ -84,47 +304,215 @@
       "stable_key": "n6-06-explanation-2",
       "position": 2,
       "type": "explanation",
-      "title": "Evaluate outputs without losing signs",
+      "title": "Substituting: brackets and the order of operations",
       "blocks": [
         {
           "type": "text",
-          "text": "To find a function value, replace every x with the stated input and use brackets around a negative input. Square the input before multiplying by a, then calculate the linear and constant terms. The distinction between (-3)²=9 and -3²=-9 is a common source of errors."
+          "text": "To find a value, replace every "
         },
         {
-          "type": "display_math",
-          "latex": "f(-3)=a(-3)^2+b(-3)+c=9a-3b+c"
+          "type": "inline_math",
+          "latex": "x"
         },
         {
           "type": "text",
-          "text": "A table of values is a collection of ordered pairs (x,y). Inputs chosen on both sides of zero often reveal the curve clearly. Recalculate any output that breaks an expected symmetric pattern before plotting it."
+          "text": " by the number. Put a negative number in brackets. Then work in this order: the square first, then multiply, then add and subtract."
+        },
+        {
+          "type": "display_math",
+          "latex": "f(x) = 2x^2 - 3x - 2 \\quad\\Rightarrow\\quad f(-3) = 2(-3)^2 - 3(-3) - 2 = 2 \\times 9 + 9 - 2 = 25"
+        },
+        {
+          "type": "text",
+          "text": "Why brackets matter. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-3)^2 = (-3) \\times (-3) = 9"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3^2"
+        },
+        {
+          "type": "text",
+          "text": " means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-(3^2) = -9"
+        },
+        {
+          "type": "text",
+          "text": ". With brackets, you square the whole number, sign and all."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy square before multiplying: in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x^2"
+        },
+        {
+          "type": "text",
+          "text": ", only the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is squared. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(-3)^2 = 2 \\times 9 = 18"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2 \\times -3)^2 = 36"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nA negative "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ": in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2x^2"
+        },
+        {
+          "type": "text",
+          "text": ", the square is always positive or 0, and then the minus sign makes it negative. For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2(-2)^2 = -2 \\times 4 = -8"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l} \\text{value} & \\text{result} \\\\ \\hline (-3)^2 & 9 \\\\ -3^2 & -9 \\\\ 2(-3)^2 & 18 \\\\ -2(-2)^2 & -8 \\\\ -3(-1) & 3 \\end{array}"
         }
       ]
     },
     {
-      "stable_key": "n6-06-explanation-3",
+      "stable_key": "n6-06-method",
       "position": 3,
       "type": "explanation",
-      "title": "Connect the rule, table and graph",
+      "title": "A method that works every time",
       "blocks": [
         {
           "type": "text",
-          "text": "Each column in a value table gives one point on the graph. For y = x² − 4, the table below lists seven inputs from −3 to 3 and their outputs."
+          "text": "To find "
         },
         {
-          "type": "asset_ref",
-          "asset_key": "n6-lesson-06-table"
-        },
-        {
-          "type": "text",
-          "text": "Plot x horizontally and y vertically, use a consistent scale, and draw a smooth curve through the calculated points. A quadratic graph is a parabola rather than a chain of straight line segments."
-        },
-        {
-          "type": "asset_ref",
-          "asset_key": "n6-lesson-06-graph"
+          "type": "inline_math",
+          "latex": "f(k)"
         },
         {
           "type": "text",
-          "text": "For y = x² − 4, the point (0, −4) is the y-intercept because x = 0. The points (−2, 0) and (2, 0) are x-intercepts because y = 0. Substituting each coordinate into the original rule verifies that it lies on the graph. The lowest point, (0, −4), is the turning point, also called the vertex."
+          "text": " for a number "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ":"
+        },
+        {
+          "type": "text",
+          "text": "\n\nStep 1. Write the rule again with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(k)"
+        },
+        {
+          "type": "text",
+          "text": " in brackets in place of every "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 2. Work out the square first.\nStep 3. Multiply each term by its coefficient, keeping the signs.\nStep 4. Add and subtract from left to right."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTo make a table of values and a graph:"
+        },
+        {
+          "type": "text",
+          "text": "\n\nStep 1. Choose whole-number "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-values on both sides of 0, or use the ones given.\nStep 2. Work out "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " for each one, using the steps above.\nStep 3. Look at the pattern. The "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-values of a quadratic go down and then up (or up and then down), and equal values come in pairs. A value that breaks the pattern is often a mistake: work it out again.\nStep 4. Plot each pair "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x, y)"
+        },
+        {
+          "type": "text",
+          "text": " and join the points with one smooth curve."
         }
       ]
     },
@@ -132,23 +520,71 @@
       "stable_key": "n6-06-example-1",
       "position": 4,
       "type": "worked_example",
-      "title": "Build a table of values",
+      "title": "Example 1 (basic): coefficients and values",
       "prompt": [
         {
           "type": "text",
-          "text": "For "
+          "text": "(a) For "
         },
         {
           "type": "inline_math",
-          "latex": "y=2x^2-3x-2"
+          "latex": "y = 5 - 2x + 3x^2"
         },
         {
           "type": "text",
-          "text": ", find y when "
+          "text": ", write down "
         },
         {
           "type": "inline_math",
-          "latex": "x=-1,\\ 0,\\ 1\\text{ and }2"
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(x) = 2x^2 - 3x - 2"
+        },
+        {
+          "type": "text",
+          "text": ", find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(3)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(-1)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(0)"
         },
         {
           "type": "text",
@@ -161,19 +597,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Substitute "
+              "text": "(a) Rewrite the rule in the usual order: "
             },
             {
               "type": "inline_math",
-              "latex": "x=-1"
+              "latex": "y = 3x^2 - 2x + 5"
             },
             {
               "type": "text",
-              "text": " with brackets."
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "y=2(-1)^2-3(-1)-2=2+3-2=3"
+              "latex": "a = 3, \\qquad b = -2, \\qquad c = 5"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = -2"
+            },
+            {
+              "type": "text",
+              "text": ": the sign in front of the term belongs to the coefficient."
             }
           ]
         },
@@ -182,11 +630,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Evaluate the remaining inputs in the same order."
+              "text": "(b) Put 3 in place of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ". Square first, then multiply."
             },
             {
               "type": "display_math",
-              "latex": "\\begin{array}{c|rrrr}x&-1&0&1&2\\\\\\hline y&3&-2&-3&0\\end{array}"
+              "latex": "f(3) = 2(3)^2 - 3(3) - 2 = 18 - 9 - 2 = 7"
             }
           ]
         },
@@ -195,101 +651,92 @@
           "content": [
             {
               "type": "text",
-              "text": "The four graph points are (-1,3), (0,-2), (1,-3) and (2,0)."
-            }
-          ]
-        }
-      ],
-      "verification_note": "Substituting x=2 into the original rule gives 8-6-2=0, matching the last table entry."
-    },
-    {
-      "stable_key": "n6-06-example-2",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Find a missing coefficient from a point",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "The graph of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "y=x^2+bx+6"
-        },
-        {
-          "type": "text",
-          "text": " passes through "
-        },
-        {
-          "type": "inline_math",
-          "latex": "(2,4)"
-        },
-        {
-          "type": "text",
-          "text": ". Find b."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Because "
+              "text": "Put "
             },
             {
               "type": "inline_math",
-              "latex": "(2,4)"
+              "latex": "-1"
             },
             {
               "type": "text",
-              "text": " lies on the graph, substitute "
+              "text": " in brackets."
             },
             {
-              "type": "inline_math",
-              "latex": "x=2"
+              "type": "display_math",
+              "latex": "f(-1) = 2(-1)^2 - 3(-1) - 2 = 2 + 3 - 2 = 3"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": "Why "
             },
             {
               "type": "inline_math",
-              "latex": "y=4"
+              "latex": "+3"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3 \\times (-1) = +3"
             },
             {
               "type": "text",
               "text": "."
-            },
-            {
-              "type": "display_math",
-              "latex": "4=2^2+2b+6"
             }
           ]
         },
         {
-          "position": 2,
+          "position": 4,
           "content": [
             {
               "type": "text",
-              "text": "Simplify and solve the resulting linear equation."
-            },
-            {
-              "type": "display_math",
-              "latex": "4=10+2b\\quad\\Rightarrow\\quad 2b=-6\\quad\\Rightarrow\\quad b=-3"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "The function is therefore "
+              "text": "Put 0 in place of "
             },
             {
               "type": "inline_math",
-              "latex": "y=x^2-3x+6"
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ". Every term with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " becomes 0."
+            },
+            {
+              "type": "display_math",
+              "latex": "f(0) = 0 - 0 - 2 = -2"
+            },
+            {
+              "type": "text",
+              "text": "Notice: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "f(0) = c"
+            },
+            {
+              "type": "text",
+              "text": " for every quadratic. So the graph always crosses the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-axis at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, c)"
             },
             {
               "type": "text",
@@ -298,13 +745,13 @@
           ]
         }
       ],
-      "verification_note": "Check the point: when x=2, y=4-6+6=4, so (2,4) satisfies the completed rule."
+      "verification_note": "(a) Put x = 1 into both forms: 5 − 2 + 3 = 6 and 3 − 2 + 5 = 6. (b) Work f(3) another way: 2x² − 3x − 2 = (2x + 1)(x − 2), and (7)(1) = 7. Also f(−1) = (−1)(−3) = 3 and f(0) = (1)(−2) = −2."
     },
     {
       "stable_key": "n6-06-recall",
-      "position": 6,
+      "position": 5,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: a negative input",
       "prompt": [
         {
           "type": "text",
@@ -312,7 +759,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "f(x)=-2x^2+5x+1"
+          "latex": "f(x) = -2x^2 + 5x + 1"
         },
         {
           "type": "text",
@@ -324,7 +771,7 @@
         },
         {
           "type": "text",
-          "text": "."
+          "text": ". Enter the number only."
         }
       ],
       "response": {
@@ -344,7 +791,23 @@
         },
         {
           "type": "inline_math",
-          "latex": "f(-2)=-2(-2)^2+5(-2)+1=-8-10+1=-17"
+          "latex": "f(-2) = -2(-2)^2 + 5(-2) + 1 = -2 \\times 4 - 10 + 1 = -8 - 10 + 1 = -17"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 15, which works out "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2(-2)^2"
+        },
+        {
+          "type": "text",
+          "text": " as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "+8"
         },
         {
           "type": "text",
@@ -353,18 +816,2611 @@
       ]
     },
     {
-      "stable_key": "n6-06-summary",
-      "position": 7,
-      "type": "summary",
-      "title": "Lesson checklist",
+      "stable_key": "n6-06-explanation-3",
+      "position": 6,
+      "type": "explanation",
+      "title": "From the rule to a table and a graph",
       "blocks": [
         {
           "type": "text",
-          "text": "Confirm that the highest power is 2 and identify a, b and c in standard order, remembering that a cannot be zero."
+          "text": "Each column of a table of values gives one point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x, y)"
         },
         {
           "type": "text",
-          "text": "Bracket negative inputs, calculate powers before multiplication, plot each table row as an ordered pair, and verify suspicious points in the original rule."
+          "text": " on the graph. For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x^2 - 4"
+        },
+        {
+          "type": "text",
+          "text": ", here is the table for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3"
+        },
+        {
+          "type": "text",
+          "text": " to 3."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n6-lesson-06-table"
+        },
+        {
+          "type": "text",
+          "text": "Look at the pattern: 5, 0, −3, −4, −3, 0, 5. The values go down to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4"
+        },
+        {
+          "type": "text",
+          "text": " and then go up again in the same steps. Equal values come in pairs, the same distance from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ". This is because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-2)^2 = 2^2"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-3)^2 = 3^2"
+        },
+        {
+          "type": "text",
+          "text": ", and so on."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n6-lesson-06-graph"
+        },
+        {
+          "type": "text",
+          "text": "The graph of a quadratic is a smooth curve called a parabola. Join the points with one smooth curve, not with straight lines. The bottom of the curve is round, not pointed."
+        },
+        {
+          "type": "text",
+          "text": "\n\nPoints to know on this graph:"
+        },
+        {
+          "type": "text",
+          "text": "\n\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, -4)"
+        },
+        {
+          "type": "text",
+          "text": " is where the graph crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " there.\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-2, 0)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 0)"
+        },
+        {
+          "type": "text",
+          "text": " are where it crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": " there.\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, -4)"
+        },
+        {
+          "type": "text",
+          "text": " is also the lowest point. It is called the turning point (or vertex), because the curve stops going down and turns to go up."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy the curve is a U shape here: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 1"
+        },
+        {
+          "type": "text",
+          "text": " is positive, so for large "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " (positive or negative) the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " term is large and positive. When "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " is negative, the curve is upside down, like a hill. The next lesson looks at this in detail."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-06-table-example",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 2: a table of values and its pattern",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Copy and complete the table of values for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x^2 - 2x - 3"
+        },
+        {
+          "type": "text",
+          "text": ", for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -2, -1, 0, 1, 2, 3, 4"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Use the table to write down where the graph crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis, and its lowest point."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Work out each value with brackets. For example:"
+            },
+            {
+              "type": "display_math",
+              "latex": "y(-2) = (-2)^2 - 2(-2) - 3 = 4 + 4 - 3 = 5, \\qquad y(1) = 1 - 2 - 3 = -4"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The full table:"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\begin{array}{c|rrrrrrr} x & -2 & -1 & 0 & 1 & 2 & 3 & 4 \\\\ \\hline y & 5 & 0 & -3 & -4 & -3 & 0 & 5 \\end{array}"
+            },
+            {
+              "type": "text",
+              "text": "Check the pattern: the values go down to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4"
+            },
+            {
+              "type": "text",
+              "text": " and back up in the same steps, and the pairs are equal around "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 1"
+            },
+            {
+              "type": "text",
+              "text": ". The pattern is right, so no value needs to be worked again."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The graph crosses the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-axis where "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 0"
+            },
+            {
+              "type": "text",
+              "text": ": at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-1, 0)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3, 0)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\nThe lowest point is in the middle of the pattern, at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(1, -4)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy the middle: equal "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-values are the same distance from the lowest point. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = -1"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 3"
+            },
+            {
+              "type": "text",
+              "text": " give the same value, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1"
+            },
+            {
+              "type": "text",
+              "text": " is halfway between them: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{-1 + 3}{2} = 1"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check two values with the factorised form y = (x + 1)(x − 3). At x = 4: 5 × 1 = 5. At x = 1: 2 × (−2) = −4. Both agree with the table."
+    },
+    {
+      "stable_key": "n6-06-recall-table",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: the difference of two values",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(x) = x^2 - 3x + 5"
+        },
+        {
+          "type": "text",
+          "text": ", find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(4) - f(-2)"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "-6",
+        "canonical_latex": "-6",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "f(4) = 16 - 12 + 5 = 9"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(-2) = 4 + 6 + 5 = 15"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(4) - f(-2) = 9 - 15 = -6"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer comes from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(-2) = 4 - 6 + 5 = 3"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3 \\times (-2) = +6"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-06-example-2",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: finding an unknown coefficient",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) The graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x^2 + bx + 6"
+        },
+        {
+          "type": "text",
+          "text": " passes through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 4)"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(x) = 3x^2 + px - 4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(-2) = 6"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) The graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = ax^2 + 5"
+        },
+        {
+          "type": "text",
+          "text": " passes through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-2, -7)"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The point "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(2, 4)"
+            },
+            {
+              "type": "text",
+              "text": " is on the graph, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 4"
+            },
+            {
+              "type": "text",
+              "text": " when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 2"
+            },
+            {
+              "type": "text",
+              "text": ". Substitute both numbers."
+            },
+            {
+              "type": "display_math",
+              "latex": "4 = 2^2 + 2b + 6 \\quad\\Rightarrow\\quad 4 = 10 + 2b \\quad\\Rightarrow\\quad 2b = -6 \\quad\\Rightarrow\\quad b = -3"
+            },
+            {
+              "type": "text",
+              "text": "Why this works: a point is on a graph exactly when its numbers make the rule true. This gives a linear equation, which you can solve as in Sec 1."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "f(-2) = 6"
+            },
+            {
+              "type": "text",
+              "text": " means: put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = -2"
+            },
+            {
+              "type": "text",
+              "text": ", and the answer is 6."
+            },
+            {
+              "type": "display_math",
+              "latex": "3(-2)^2 + p(-2) - 4 = 6 \\quad\\Rightarrow\\quad 12 - 2p - 4 = 6 \\quad\\Rightarrow\\quad 8 - 2p = 6 \\quad\\Rightarrow\\quad p = 1"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = -2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = -7"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "-7 = a(-2)^2 + 5 \\quad\\Rightarrow\\quad -7 = 4a + 5 \\quad\\Rightarrow\\quad 4a = -12 \\quad\\Rightarrow\\quad a = -3"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " is negative, and this graph is upside down."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Put each answer back. (a) y = x² − 3x + 6 at x = 2: 4 − 6 + 6 = 4. (b) f(x) = 3x² + x − 4: f(−2) = 12 − 2 − 4 = 6. (c) y = −3x² + 5 at x = −2: −12 + 5 = −7."
+    },
+    {
+      "stable_key": "n6-06-recall-unknown",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: find the unknown",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "f(x) = 2x^2 + kx - 3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(3) = 9"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "-2",
+        "canonical_latex": "-2",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Substitute "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(9) + 3k - 3 = 9"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 + 3k = 9"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3k = -6"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = -2"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(3) = 18 - 6 - 3 = 9"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-06-symmetry",
+      "position": 11,
+      "type": "explanation",
+      "title": "Using symmetry: equal values and the turning point",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The table in Example 2 showed a useful fact. If two "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-values give the same "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-value, the turning point is halfway between them."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{turning point at } x = \\frac{x_1 + x_2}{2} \\quad \\text{when } y(x_1) = y(x_2)"
+        },
+        {
+          "type": "text",
+          "text": "Why: the graph of a quadratic is symmetrical. If you fold it along the vertical line through the turning point, the two halves fit on top of each other. So two points at the same height are the same distance from that line."
+        },
+        {
+          "type": "text",
+          "text": "\n\nA quick way to find two equal values. For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = ax^2 + bx + c"
+        },
+        {
+          "type": "text",
+          "text": ", you always know "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y(0) = c"
+        },
+        {
+          "type": "text",
+          "text": ". If you can factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax^2 + bx"
+        },
+        {
+          "type": "text",
+          "text": ", you can find a second "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " where it is 0, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = c"
+        },
+        {
+          "type": "text",
+          "text": " again. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3x^2 - 12x + 11 = 3x(x - 4) + 11"
+        },
+        {
+          "type": "text",
+          "text": ". At "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " and at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4"
+        },
+        {
+          "type": "text",
+          "text": ", the part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x(x - 4)"
+        },
+        {
+          "type": "text",
+          "text": " is 0, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 11"
+        },
+        {
+          "type": "text",
+          "text": " at both. So the turning point is at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe turning point gives the least value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " (if the curve is a U) or the greatest value (if the curve is upside down). To find that value, substitute the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-value of the turning point."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-06-ball-example",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 4 (word problem): a ball thrown upwards",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A ball is thrown straight up. Its height, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " m, after "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t"
+        },
+        {
+          "type": "text",
+          "text": " seconds is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 30t - 5t^2"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Find the height after 1 second.\n(b) The ball is at this height at one other time. Find it.\n(c) Find the greatest height of the ball.\n(d) After how many seconds does it land?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t = 1"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "h = 30(1) - 5(1)^2 = 30 - 5 = 25\\text{ m}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Make a table for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t = 0"
+            },
+            {
+              "type": "text",
+              "text": " to 6 to see the pattern."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\begin{array}{c|rrrrrrr} t & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\\\ \\hline h & 0 & 25 & 40 & 45 & 40 & 25 & 0 \\end{array}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The height 25 m appears at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t = 1"
+            },
+            {
+              "type": "text",
+              "text": " and again at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t = 5"
+            },
+            {
+              "type": "text",
+              "text": ". So the other time is 5 seconds: once on the way up and once on the way down."
+            },
+            {
+              "type": "text",
+              "text": "\n\n(c) The pattern is symmetrical about "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t = 3"
+            },
+            {
+              "type": "text",
+              "text": ", so the greatest height is at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t = 3"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h = 90 - 45 = 45"
+            },
+            {
+              "type": "text",
+              "text": " m."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) The ball lands when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h = 0"
+            },
+            {
+              "type": "text",
+              "text": ". The table shows "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h = 0"
+            },
+            {
+              "type": "text",
+              "text": " at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t = 0"
+            },
+            {
+              "type": "text",
+              "text": " (the start) and at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t = 6"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "h = 5t(6 - t), \\quad\\text{which is 0 when } t = 0 \\text{ or } t = 6"
+            },
+            {
+              "type": "text",
+              "text": "So it lands after 6 seconds. Why the factorised form helps: a product is 0 when one of its factors is 0, so you can see the two times at once."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Symmetry check: t = 1 and t = 5 are both 2 seconds from t = 3, so they must give the same height, and they do (25 m). Landing check: 30 × 6 − 5 × 36 = 180 − 180 = 0."
+    },
+    {
+      "stable_key": "n6-06-recall-ball",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: the greatest height",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A stone is thrown upwards. Its height, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " m, after "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t"
+        },
+        {
+          "type": "text",
+          "text": " seconds is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 40t - 5t^2"
+        },
+        {
+          "type": "text",
+          "text": ". Find the greatest height of the stone, in m. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "80",
+        "canonical_latex": "80",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "h = 5t(8 - t)"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 0"
+        },
+        {
+          "type": "text",
+          "text": " at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t = 0"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t = 8"
+        },
+        {
+          "type": "text",
+          "text": ". The greatest height is halfway, at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t = 4"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 160 - 80 = 80"
+        },
+        {
+          "type": "text",
+          "text": " m. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t = 3"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "120 - 45 = 75"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t = 5"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "200 - 125 = 75"
+        },
+        {
+          "type": "text",
+          "text": ", both less than 80."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-06-minimum-example",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 5: an unknown number term and the least value",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3x^2 - 12x + k"
+        },
+        {
+          "type": "text",
+          "text": " passes through the point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(1, 2)"
+        },
+        {
+          "type": "text",
+          "text": ". Answer both parts.\n(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Find the least value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 1"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "2 = 3 - 12 + k \\quad\\Rightarrow\\quad 2 = k - 9 \\quad\\Rightarrow\\quad k = 11"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Find two "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-values with the same "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": ". Factorise the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " terms."
+            },
+            {
+              "type": "display_math",
+              "latex": "y = 3x^2 - 12x + 11 = 3x(x - 4) + 11"
+            },
+            {
+              "type": "text",
+              "text": "At "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": " and at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 4"
+            },
+            {
+              "type": "text",
+              "text": ", the part "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x(x - 4)"
+            },
+            {
+              "type": "text",
+              "text": " is 0, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 11"
+            },
+            {
+              "type": "text",
+              "text": " at both."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "The turning point is halfway: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = \\frac{0 + 4}{2} = 2"
+            },
+            {
+              "type": "text",
+              "text": ". Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "y = 3(2)^2 - 12(2) + 11 = 12 - 24 + 11 = -1"
+            },
+            {
+              "type": "text",
+              "text": "The curve is a U, because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 3"
+            },
+            {
+              "type": "text",
+              "text": " is positive. So this is the least value: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = -1"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Table check: x = 0, 1, 2, 3, 4 gives y = 11, 2, −1, 2, 11. The values go down to −1 and back up in pairs, so −1 is the least value. And (1, 2) is in the table, as the question says."
+    },
+    {
+      "stable_key": "n6-06-mistakes-1",
+      "position": 15,
+      "type": "explanation",
+      "title": "Common mistakes (1): substituting and reading coefficients",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: squaring a negative number without brackets.\nWrong working: \"For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x^2 + 1"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y(-3) = -3^2 + 1 = -8"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the whole input is squared: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-3)^2 = 9"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y(-3) = 10"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the square of any number is never negative. If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " gives a negative value, look for missing brackets."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: multiplying before squaring.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x^2"
+        },
+        {
+          "type": "text",
+          "text": " at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -3"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2 \\times -3)^2 = 36"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: only "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is squared. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(-3)^2 = 2 \\times 9 = 18"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: say the order out loud: \"square first, then multiply\"."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: taking the first coefficient as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \"For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 4 + 3x - 6x^2"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 4"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " is the coefficient of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": ", wherever that term is. Here "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = -6"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c = 4"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: rewrite the rule in the order "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": ", then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", then the number, before you read "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: losing the sign of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \"For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x^2 - 4x"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c = -4"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the term is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4x"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = -4"
+        },
+        {
+          "type": "text",
+          "text": ". There is no number term, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c = 0"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: cover each term with your finger together with the sign in front of it."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-06-scholarship-example",
+      "position": 16,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): the greatest area and two swapped points",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) A farmer has 40 m of fence. She makes a rectangular pen against a long wall, so the fence is used for only three sides. The two sides at right angles to the wall are each "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " m long. Show that the area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = x(40 - 2x)"
+        },
+        {
+          "type": "text",
+          "text": " m², and find the greatest possible area.\n(b) Two different points "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(p, q)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q(q, p)"
+        },
+        {
+          "type": "text",
+          "text": " both lie on the graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x^2 + 5x"
+        },
+        {
+          "type": "text",
+          "text": ". Find the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p + q"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The fence makes two sides of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " m and one side along the wall. So the side along the wall is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40 - 2x"
+            },
+            {
+              "type": "text",
+              "text": " m, and the area is length × width."
+            },
+            {
+              "type": "display_math",
+              "latex": "A = x(40 - 2x)"
+            },
+            {
+              "type": "inline_math",
+              "latex": "A = 0"
+            },
+            {
+              "type": "text",
+              "text": " when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": " and when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40 - 2x = 0"
+            },
+            {
+              "type": "text",
+              "text": ", that is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 20"
+            },
+            {
+              "type": "text",
+              "text": ". The greatest area is halfway, at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 10"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 10"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "A = 10 \\times (40 - 20) = 10 \\times 20 = 200\\text{ m}^2"
+            },
+            {
+              "type": "text",
+              "text": "Why halfway: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " is a quadratic in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = -2"
+            },
+            {
+              "type": "text",
+              "text": ", so its graph is upside down and symmetrical. Its highest point is halfway between the two values of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " where "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A = 0"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Both points are on the graph, so each one makes the rule true."
+            },
+            {
+              "type": "display_math",
+              "latex": "q = p^2 + 5p \\qquad\\text{and}\\qquad p = q^2 + 5q"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract the second line from the first. Then use the difference of two squares, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p^2 - q^2 = (p - q)(p + q)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "q - p = p^2 - q^2 + 5p - 5q = (p - q)(p + q) + 5(p - q) = (p - q)(p + q + 5)"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "The left side is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q - p = -(p - q)"
+            },
+            {
+              "type": "text",
+              "text": ". The points are different, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p \\ne q"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p - q \\ne 0"
+            },
+            {
+              "type": "text",
+              "text": ". Divide both sides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(p - q)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "-1 = p + q + 5 \\quad\\Rightarrow\\quad p + q = -6"
+            },
+            {
+              "type": "text",
+              "text": "Why this is a good method: we never need "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q"
+            },
+            {
+              "type": "text",
+              "text": " themselves (they are not whole numbers). Subtracting the two lines removes the hard parts and leaves "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p + q"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Table check: x = 5, 10, 15 give A = 150, 200, 150, and x = 9 and 11 both give 198, less than 200. (b) Check the algebra by expanding: (p − q)(p + q + 5) = p² + pq + 5p − pq − q² − 5q = p² − q² + 5p − 5q, which matches the line above it."
+    },
+    {
+      "stable_key": "n6-06-mistakes-2",
+      "position": 17,
+      "type": "explanation",
+      "title": "Common mistakes (2): tables and graphs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: joining the points with straight lines.\nWrong working: a graph drawn with a ruler from point to point, with a sharp corner at the bottom.\nWhy it is wrong: a quadratic changes smoothly. Between two table values, the curve keeps bending.\nHow to spot it: draw one smooth curve with a round bottom (or top). Turn the paper so your hand is inside the curve."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: thinking the turning point is always in the table.\nWrong working: \"For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2x^2 - 3x - 2"
+        },
+        {
+          "type": "text",
+          "text": ", the table for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -1, 0, 1, 2"
+        },
+        {
+          "type": "text",
+          "text": " is 3, −2, −3, 0, so the least value is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the values are not symmetrical about any table value, so the turning point is between two of them. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y(0) = -2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y(1.5) = -2"
+        },
+        {
+          "type": "text",
+          "text": ", so the turning point is at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0.75"
+        },
+        {
+          "type": "text",
+          "text": ", where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -3.125"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: look for two equal "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-values. If they are not in the table, find them another way, as in Example 5."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: keeping a value that breaks the pattern.\nWrong working: a table for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x^2 - 2x - 3"
+        },
+        {
+          "type": "text",
+          "text": " with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5, 0, -3, -4, -3, 2, 5"
+        },
+        {
+          "type": "text",
+          "text": ".\nWhy it is wrong: the values should come in equal pairs around "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 1"
+        },
+        {
+          "type": "text",
+          "text": ", so the value at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": " must equal the value at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -1"
+        },
+        {
+          "type": "text",
+          "text": ", which is 0. The 2 is a mistake: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 - 6 - 3 = 0"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: before you plot, read the table from both ends. The pairs should match."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: a sign error when one value is negative.\nWrong working: \"For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(x) = x^2 - 9"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(2) - f(1) = -5 - 8 = -13"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(1) = -8"
+        },
+        {
+          "type": "text",
+          "text": ", and subtracting a negative number adds it: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(2) - f(1) = -5 - (-8) = -5 + 8 = 3"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(2) - f(1) = (\\ldots) - (\\ldots)"
+        },
+        {
+          "type": "text",
+          "text": " with brackets first, then fill them in."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-06-exam-tips",
+      "position": 18,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(3)"
+        },
+        {
+          "type": "text",
+          "text": "\" and \"find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": "\" mean the same thing.\n• \"The graph passes through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 4)"
+        },
+        {
+          "type": "text",
+          "text": "\" means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 4"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"The coefficient of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": "\" is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ", with its sign.\n• \"Greatest height\", \"maximum\", \"least value\" and \"minimum\" all ask for the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-value at the turning point, not the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-value."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. In a table question, write one line of working for any value with a negative input. Then fill in the table and read it from both ends to check the pattern."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Use the pattern: equal values come in pairs around the turning point.\n2. Check "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(0) = c"
+        },
+        {
+          "type": "text",
+          "text": ".\n3. Put an unknown back into the rule and check that the point fits.\n4. If the rule factorises, work out one value again with the factorised form."
+        },
+        {
+          "type": "text",
+          "text": "\n\nAnswers can be negative. When you type a negative answer, type the minus sign first, for example "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-17"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-06-recall-challenge",
+      "position": 19,
+      "type": "active_recall",
+      "title": "Challenge check: find the least value",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2x^2 - 8x + k"
+        },
+        {
+          "type": "text",
+          "text": " passes through the point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(1, 5)"
+        },
+        {
+          "type": "text",
+          "text": ". Find the least value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "First "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 = 2 - 8 + k"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 11"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2x(x - 4) + 11"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 11"
+        },
+        {
+          "type": "text",
+          "text": " at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " and at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4"
+        },
+        {
+          "type": "text",
+          "text": ". The turning point is halfway, at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 8 - 16 + 11 = 3"
+        },
+        {
+          "type": "text",
+          "text": ". The curve is a U ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 2 > 0"
+        },
+        {
+          "type": "text",
+          "text": "), so 3 is the least value. A common wrong answer is 2, which gives the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-value instead of the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-value."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-06-summary",
+      "position": 20,
+      "type": "summary",
+      "title": "Summary: quadratic functions on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A quadratic function is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = ax^2 + bx + c"
+        },
+        {
+          "type": "text",
+          "text": " with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a \\ne 0"
+        },
+        {
+          "type": "text",
+          "text": ". Read "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " with their signs, from the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " term, the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " term and the number term, in any order."
+        },
+        {
+          "type": "text",
+          "text": "\n\n"
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(3)"
+        },
+        {
+          "type": "text",
+          "text": " means the value when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ". Put negative inputs in brackets, square first, then multiply: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-3)^2 = 9"
+        },
+        {
+          "type": "text",
+          "text": " but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3^2 = -9"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\n"
+        },
+        {
+          "type": "inline_math",
+          "latex": "f(0) = c"
+        },
+        {
+          "type": "text",
+          "text": ", so the graph crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, c)"
+        },
+        {
+          "type": "text",
+          "text": ". A point is on the graph when its numbers make the rule true; use this to find an unknown."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTables: the values go down and up (or up and down), and equal values come in pairs. The graph is a smooth curve called a parabola. Its turning point is halfway between any two points with the same "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-value."
+        },
+        {
+          "type": "text",
+          "text": "\n\nGreatest or least value: find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " of the turning point, then substitute it to get "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWatch out for: missing brackets, multiplying before squaring, reading "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " from the wrong term, straight lines between points, and giving the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-value instead of the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-value."
         }
       ]
     }
@@ -374,7 +3430,7 @@
       "asset_key": "n6-lesson-06-graph",
       "kind": "chart",
       "format": "svg",
-      "path": "assets/n6-lesson-06-quadratic-function-r3.svg",
+      "path": "assets/n6-lesson-06-graph-r4.svg",
       "alt_text": "Graph of y = x² − 4 for x from −3.5 to 3.5 with numbered axes. The seven points from the table, (−3, 5), (−2, 0), (−1, −3), (0, −4), (1, −3), (2, 0) and (3, 5), lie on a smooth U-shaped curve. The points (−2, 0), (2, 0) and (0, −4) are labelled.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
@@ -669,7 +3725,7 @@
       "asset_key": "n6-lesson-06-table",
       "kind": "chart",
       "format": "svg",
-      "path": "assets/n6-lesson-06-table-r3.svg",
+      "path": "assets/n6-lesson-06-table-r4.svg",
       "alt_text": "Table of values for y = x² − 4. For x = −3, −2, −1, 0, 1, 2 and 3, y = 5, 0, −3, −4, −3, 0 and 5.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
