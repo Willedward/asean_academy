@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s1-l4-766 — Adding late entries
+## s1-l4-766 — Grouping the data twice
 
 [Open this question in the HTML preview](index.html#s1-l4-766)
 
@@ -45,29 +45,29 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#s1-l5-768)
 
 - Outcome: `1.5`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s1-l5-769 — Redrawing a misleading chart
+## s1-l5-769 — Two pie charts
 
 [Open this question in the HTML preview](index.html#s1-l5-769)
 
 - Outcome: `1.7`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s1-l5-770 — Digits the wrong way round
+## s1-l5-770 — A mean with a fraction
 
 [Open this question in the HTML preview](index.html#s1-l5-770)
 
 - Outcome: `1.8`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -78,13 +78,13 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#s1-l5-771)
 
 - Outcome: `1.8`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s1-l4-772 — The owner's pay
+## s1-l4-772 — Judges' scores
 
 [Open this question in the HTML preview](index.html#s1-l4-772)
 

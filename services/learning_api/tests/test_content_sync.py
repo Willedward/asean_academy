@@ -149,4 +149,4 @@ def test_release_gate_dict_row_connections_use_values_not_column_names():
     for attribute in ("rows", "english_questions", "english_passages"):
         setattr(stored, attribute, [dict(enumerate(row)) for row in getattr(stored, attribute)])
     stored.current = stored.rows
-    assert check_content(stored, catalogue)["english_questions"] == 346
+    assert check_content(stored, catalogue)["english_questions"] == 450

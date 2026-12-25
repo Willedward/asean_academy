@@ -326,14 +326,14 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s1-l5-752",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "S1",
     "primary_outcome": "1.10",
-    "title": "Working back from an estimated mean",
+    "title": "Two rough estimates",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -341,63 +341,31 @@
     "stem": [
       {
         "type": "text",
-        "text": "The times, "
+        "text": "Some values are grouped into the classes "
       },
       {
         "type": "inline_math",
-        "latex": "t"
+        "latex": "0<v\\le10"
       },
       {
         "type": "text",
-        "text": " minutes, that 50 students spent on homework one evening are grouped as follows: "
+        "text": ", "
       },
       {
         "type": "inline_math",
-        "latex": "0<t\\le30"
+        "latex": "10<v\\le30"
       },
       {
         "type": "text",
-        "text": ": 8 students; "
+        "text": " and "
       },
       {
         "type": "inline_math",
-        "latex": "30<t\\le60"
+        "latex": "30<v\\le60"
       },
       {
         "type": "text",
-        "text": ": 17 students; "
-      },
-      {
-        "type": "inline_math",
-        "latex": "60<t\\le90"
-      },
-      {
-        "type": "text",
-        "text": ": "
-      },
-      {
-        "type": "inline_math",
-        "latex": "x"
-      },
-      {
-        "type": "text",
-        "text": " students; "
-      },
-      {
-        "type": "inline_math",
-        "latex": "90<t\\le120"
-      },
-      {
-        "type": "text",
-        "text": ": "
-      },
-      {
-        "type": "inline_math",
-        "latex": "y"
-      },
-      {
-        "type": "text",
-        "text": " students. The estimated mean time is 62.4 minutes."
+        "text": ". Ali estimates the mean by pretending that every value is equal to the lower boundary of its class (0, 10 or 30), and gets 13.5. Ben estimates the mean by pretending that every value is equal to the upper boundary of its class (10, 30 or 60), and gets 34."
       }
     ],
     "parts": [
@@ -407,11 +375,86 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the value of "
+            "text": "Find the estimated mean using the mid-values of the classes."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "1.10",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "23.75",
+          "canonical_latex": "23.75",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "How is each class's mid-value related to its two boundaries?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Each mid-value is the mean of the lower and upper boundaries, so the same is true of the totals."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Each mid-value is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{\\text{lower}+\\text{upper}}{2}"
+              },
+              {
+                "type": "text",
+                "text": ", so the mid-value estimate is the mean of Ali's and Ben's estimates."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\frac{13.5+34}{2}=23.75"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "There are 40 values. Find the number of values in the class "
           },
           {
             "type": "inline_math",
-            "latex": "y"
+            "latex": "30<v\\le60"
           },
           {
             "type": "text",
@@ -437,15 +480,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "First, "
+                "text": "Let the class frequencies be "
               },
               {
                 "type": "inline_math",
-                "latex": "x+y=50-8-17=25"
+                "latex": "a"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c"
+              },
+              {
+                "type": "text",
+                "text": ". Write the totals for Ali's and Ben's estimates."
               }
             ]
           },
@@ -453,12 +512,32 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "10b+30c=540"
+              },
+              {
                 "type": "text",
-                "text": "Use the mid-values 15, 45, 75 and 105: "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "8(15)+17(45)+75x+105y=50\\times62.4"
+                "latex": "10a+30b+60c=1360"
+              },
+              {
+                "type": "text",
+                "text": ". Use "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a+b+c=40"
+              },
+              {
+                "type": "text",
+                "text": " to remove "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a"
               },
               {
                 "type": "text",
@@ -472,8 +551,24 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x+y=25"
+                "type": "text",
+                "text": "Ali: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "10b+30c=40\\times13.5=540"
+              },
+              {
+                "type": "text",
+                "text": ". Ben: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "10a+30b+60c=40\\times34=1360"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -483,8 +578,40 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "120+765+75x+105y=3120,\\quad 75x+105y=2235"
+                "type": "text",
+                "text": "Using "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=40-b-c"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "400+20b+50c=1360"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2b+5c=96"
+              },
+              {
+                "type": "text",
+                "text": ". From Ali: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b+3c=54"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -494,20 +621,8 @@
             "position": 3,
             "content": [
               {
-                "type": "text",
-                "text": "Using "
-              },
-              {
                 "type": "inline_math",
-                "latex": "75x+75y=1875"
-              },
-              {
-                "type": "text",
-                "text": ", subtraction gives "
-              },
-              {
-                "type": "inline_math",
-                "latex": "30y=360"
+                "latex": "2b+6c=108"
               },
               {
                 "type": "text",
@@ -515,7 +630,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "y=12"
+                "latex": "c=12"
               },
               {
                 "type": "text",
@@ -528,104 +643,16 @@
         ]
       },
       {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "1.10",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "13",
-          "canonical_latex": "13",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Use "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x+y=25"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Subtract your value of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x=25-12=13"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
         "position": 3,
         "label": "c",
         "prompt": [
           {
             "type": "text",
-            "text": "The modal class is "
+            "text": "Find the number of values in the class "
           },
           {
             "type": "inline_math",
-            "latex": "p<t\\le q"
-          },
-          {
-            "type": "text",
-            "text": ". Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "q"
+            "latex": "0<v\\le10"
           },
           {
             "type": "text",
@@ -638,8 +665,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "60",
-          "canonical_latex": "60",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -651,7 +678,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The modal class has the largest frequency."
+                "text": "Find "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": " first."
               }
             ]
           },
@@ -659,8 +694,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Compare 8, 17, 13 and 12."
+                "type": "inline_math",
+                "latex": "b=54-3c"
               }
             ]
           }
@@ -670,12 +705,8 @@
             "position": 1,
             "content": [
               {
-                "type": "text",
-                "text": "The modal class is "
-              },
-              {
                 "type": "inline_math",
-                "latex": "30<t\\le60"
+                "latex": "b=54-36=18"
               },
               {
                 "type": "text",
@@ -683,14 +714,14 @@
               },
               {
                 "type": "inline_math",
-                "latex": "q=60"
+                "latex": "a=40-18-12=10"
               },
               {
                 "type": "text",
                 "text": "."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -701,27 +732,37 @@
         "prompt": [
           {
             "type": "text",
-            "text": "What percentage of the students spent more than 60 minutes on homework?"
+            "text": "The median lies in the class "
+          },
+          {
+            "type": "inline_math",
+            "latex": "p<v\\le q"
+          },
+          {
+            "type": "text",
+            "text": ". Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "p"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
-        "marks": 2,
+        "marks": 1,
         "primary_outcome": "1.10",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "50",
-          "canonical_latex": "50",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "%",
-            "accepted": [
-              "%"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -729,7 +770,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Add the frequencies of the last two classes."
+                "text": "The median is the mean of the 20th and 21st values."
               }
             ]
           },
@@ -738,7 +779,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Compare with 50 students."
+                "text": "Add up the frequencies from the first class."
               }
             ]
           }
@@ -749,26 +790,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "More than 60 minutes: "
+                "text": "10 values are at most 10 and 28 are at most 30, so the 20th and 21st values are in "
               },
               {
                 "type": "inline_math",
-                "latex": "13+12=25"
+                "latex": "10<v\\le30"
               },
               {
                 "type": "text",
-                "text": " students."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
+                "text": ": "
+              },
               {
-                "type": "display_math",
-                "latex": "\\frac{25}{50}\\times100\\%=50\\%"
+                "type": "inline_math",
+                "latex": "p=10"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -789,7 +827,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -1314,7 +1352,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s1-l5-754",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1365,7 +1403,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the column with the most dots."
+                "text": "Which column has the most dots?"
               }
             ]
           },
@@ -1374,7 +1412,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Read its number of books."
+                "text": "Count the dots above each number."
               }
             ]
           }
@@ -1388,7 +1426,7 @@
                 "text": "2 books has the most dots (5)."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -1421,7 +1459,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "With 20 values, the median is halfway between the 10th and 11th."
+                "text": "The median is the mean of the 10th and 11th values."
               }
             ]
           },
@@ -1430,7 +1468,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Count the dots from the left."
+                "text": "Count from the left: 2, then 6, then 11."
               }
             ]
           }
@@ -1441,10 +1479,10 @@
             "content": [
               {
                 "type": "text",
-                "text": "The 7th to 11th values are all 2, so the median is 2."
+                "text": "6 students read 0 or 1 books and 11 read 2 or fewer, so the 10th and 11th values are both 2."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -1458,7 +1496,7 @@
             "text": "Find the mean."
           }
         ],
-        "marks": 2,
+        "marks": 1,
         "primary_outcome": "1.8",
         "secondary_outcomes": [],
         "response": {
@@ -1477,7 +1515,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Multiply each number of books by its number of dots, then add."
+                "text": "Find the total number of books."
               }
             ]
           },
@@ -1485,8 +1523,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Divide by 20."
+                "type": "inline_math",
+                "latex": "0\\times2+1\\times4+2\\times5+3\\times4+4\\times3+5\\times2"
               }
             ]
           }
@@ -1497,18 +1535,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "0(2)+1(4)+2(5)+3(4)+4(3)+5(2)=48"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "48\\div20=2.4"
+                "latex": "\\frac{48}{20}=2.4"
               }
             ],
             "mark_type": "A",
@@ -1522,7 +1549,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Some more students join. Each of them read 5 books, and the mean for everyone becomes 3. How many students join?"
+            "text": "Some of the 20 students are boys and the rest are girls. The mean number of books read by the boys is 2, and the mean for the girls is 3. How many of the students are girls?"
           }
         ],
         "marks": 2,
@@ -1531,8 +1558,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "6",
-          "canonical_latex": "6",
+          "canonical_answer": "8",
+          "canonical_latex": "8",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1544,15 +1571,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let "
+                "text": "Let there be "
               },
               {
                 "type": "inline_math",
-                "latex": "n"
+                "latex": "g"
               },
               {
                 "type": "text",
-                "text": " students join. Write the new total and the new number of students."
+                "text": " girls. Write the total number of books in terms of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "g"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -1560,16 +1595,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
                 "type": "inline_math",
-                "latex": "\\frac{48+5n}{20+n}=3"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "latex": "2(20-g)+3g=48"
               }
             ]
           }
@@ -1580,7 +1607,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "48+5n=60+3n"
+                "latex": "2(20-g)+3g=48"
               }
             ],
             "mark_type": "M",
@@ -1591,7 +1618,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "n=6"
+                "latex": "g=8"
               }
             ],
             "mark_type": "A",
@@ -1605,10 +1632,10 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the median number of books for everyone after they join."
+            "text": "Every student who read 0 or 1 books is a boy. What is the greatest possible number of boys who read exactly 2 books?"
           }
         ],
-        "marks": 1,
+        "marks": 2,
         "primary_outcome": "1.8",
         "secondary_outcomes": [],
         "response": {
@@ -1627,7 +1654,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "There are now 26 values."
+                "text": "There are 12 boys with 24 books altogether. The 6 boys who read 0 or 1 books read only 4 books. What about the other 6 boys?"
               }
             ]
           },
@@ -1636,7 +1663,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the 13th and 14th values."
+                "text": "The other 6 boys read 20 books, each reading 2 or more. If many of them read 2, the rest must read a lot: the most anyone read is 5."
               }
             ]
           }
@@ -1647,10 +1674,73 @@
             "content": [
               {
                 "type": "text",
-                "text": "Values up to 2 books fill the first 11 places; the 12th to 15th are 3. So the median is 3."
+                "text": "The other 6 boys read "
+              },
+              {
+                "type": "inline_math",
+                "latex": "24-4=20"
+              },
+              {
+                "type": "text",
+                "text": " books. If "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t"
+              },
+              {
+                "type": "text",
+                "text": " of them read 2, the other "
+              },
+              {
+                "type": "inline_math",
+                "latex": "6-t"
+              },
+              {
+                "type": "text",
+                "text": " read "
+              },
+              {
+                "type": "inline_math",
+                "latex": "20-2t"
+              },
+              {
+                "type": "text",
+                "text": " books, at most 5 each: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "20-2t\\le5(6-t)"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t\\le3\\frac{1}{3}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "t=3"
+              },
+              {
+                "type": "text",
+                "text": " works (2, 2, 2, 4, 5, 5 for these boys). The greatest number is 3."
+              }
+            ],
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -1662,7 +1752,7 @@
         "asset_key": "s1-l5-754-diagram",
         "kind": "chart",
         "format": "svg",
-        "path": "assets/s1-l5-754-diagram.svg",
+        "path": "assets/s1-l5-754-diagram-r2.svg",
         "alt_text": "Dot diagram of 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5, 5.",
         "generation_spec": {
           "renderer": "nextscholar-data-chart-svg-v1",
@@ -1982,7 +2072,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   },
   {

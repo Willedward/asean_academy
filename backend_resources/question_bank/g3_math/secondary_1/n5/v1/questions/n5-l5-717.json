@@ -1,37 +1,53 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n5-l5-717",
   "bank_key": "g3-sec1-n5-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N5",
   "primary_outcome": "5.4",
-  "title": "Fencing square pens",
-  "difficulty": 5,
+  "title": "The hands of a clock",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A farmer builds square pens, each of side "
+      "text": "An ordinary clock has an hour hand and a minute hand that both move smoothly. The minute hand turns "
     },
     {
       "type": "inline_math",
-      "latex": "x"
+      "latex": "360^\\circ"
     },
     {
       "type": "text",
-      "text": " m, from straight pieces of fencing "
+      "text": " every 60 minutes and the hour hand turns "
     },
     {
       "type": "inline_math",
-      "latex": "x"
+      "latex": "360^\\circ"
     },
     {
       "type": "text",
-      "text": " m long. Neighbouring pens share a side. A row of 1 pen needs 4 pieces, and a row of 2 pens needs 7 pieces."
+      "text": " every 12 hours. Angles are measured clockwise from the 12 o'clock direction. Consider the time "
+    },
+    {
+      "type": "inline_math",
+      "latex": "m"
+    },
+    {
+      "type": "text",
+      "text": " minutes after 3 o'clock, where "
+    },
+    {
+      "type": "inline_math",
+      "latex": "0\\le m<60"
+    },
+    {
+      "type": "text",
+      "text": "."
     }
   ],
   "parts": [
@@ -45,27 +61,11 @@
         },
         {
           "type": "inline_math",
-          "latex": "n"
+          "latex": "m"
         },
         {
           "type": "text",
-          "text": " and "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": ", for the length of fencing, in m, for one row of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "n"
-        },
-        {
-          "type": "text",
-          "text": " pens."
+          "text": ", for the angle of the hour hand, in degrees."
         }
       ],
       "marks": 2,
@@ -74,11 +74,10 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "(3*n+1)*x",
-        "canonical_latex": "(3n+1)x",
+        "canonical_expression": "90+m/2",
+        "canonical_latex": "90+\\frac{m}{2}",
         "variables": [
-          "n",
-          "x"
+          "m"
         ],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -92,7 +91,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Each extra pen in the row needs 3 more pieces."
+              "text": "Where is the hour hand at exactly 3 o'clock?"
             }
           ]
         },
@@ -101,23 +100,7 @@
           "content": [
             {
               "type": "text",
-              "text": "There are "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3n+1"
-            },
-            {
-              "type": "text",
-              "text": " pieces, each "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x"
-            },
-            {
-              "type": "text",
-              "text": " m long."
+              "text": "How many degrees does the hour hand turn in one minute?"
             }
           ]
         }
@@ -129,12 +112,24 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "At 3 o'clock the hour hand is at "
+            },
+            {
               "type": "inline_math",
-              "latex": "3n+1"
+              "latex": "90^\\circ"
             },
             {
               "type": "text",
-              "text": " pieces."
+              "text": "; it turns "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{360}{12\\times60}=\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": " degree a minute."
             }
           ]
         },
@@ -144,8 +139,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(3n+1)x"
+              "type": "inline_math",
+              "latex": "90+\\frac{m}{2}"
             }
           ]
         }
@@ -157,15 +152,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Instead he builds two rows of "
+          "text": "Find an expression, in terms of "
         },
         {
           "type": "inline_math",
-          "latex": "n"
+          "latex": "m"
         },
         {
           "type": "text",
-          "text": " pens, one row right behind the other, so the rows share their long side. Find an expression for the length of fencing, in m."
+          "text": ", for the angle of the minute hand minus the angle of the hour hand. Simplify your answer."
         }
       ],
       "marks": 2,
@@ -174,11 +169,10 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "(5*n+2)*x",
-        "canonical_latex": "(5n+2)x",
+        "canonical_expression": "11*m/2-90",
+        "canonical_latex": "\\frac{11m}{2}-90",
         "variables": [
-          "n",
-          "x"
+          "m"
         ],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -192,15 +186,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Count the pieces that run along the rows: there are 3 lines of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n"
-            },
-            {
-              "type": "text",
-              "text": " pieces."
+              "text": "The minute hand turns 6 degrees a minute."
             }
           ]
         },
@@ -209,15 +195,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Then count the pieces that run across: 2 in each of "
+              "text": "Subtract your answer to part (a) from "
             },
             {
               "type": "inline_math",
-              "latex": "n+1"
+              "latex": "6m"
             },
             {
               "type": "text",
-              "text": " lines."
+              "text": "."
             }
           ]
         }
@@ -230,11 +216,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "3n+2(n+1)=5n+2"
-            },
-            {
-              "type": "text",
-              "text": " pieces."
+              "latex": "6m-\\left(90+\\frac{m}{2}\\right)"
             }
           ]
         },
@@ -244,8 +226,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(5n+2)x"
+              "type": "inline_math",
+              "latex": "=\\frac{11m}{2}-90"
             }
           ]
         }
@@ -257,29 +239,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "He has 208 m of fencing and "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x=4"
-        },
-        {
-          "type": "text",
-          "text": ". He uses all of it to build one row of pens. How many pens does he build?"
+          "text": "Find the number of minutes after 3 o'clock at which the two hands first point in exactly the same direction. Give your answer as a fraction."
         }
       ],
       "marks": 2,
       "primary_outcome": "5.4",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "17",
-        "canonical_latex": "17",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "180/11",
+        "canonical_latex": "\\frac{180}{11}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
+        }
       },
       "hints": [
         {
@@ -287,15 +263,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(3n+1)\\times4=208"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Use part (b)."
             }
           ]
         },
@@ -303,12 +271,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "3n+1=52"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "The hands point the same way when the difference is 0."
             }
           ]
         }
@@ -320,8 +284,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3n+1=52"
+              "type": "inline_math",
+              "latex": "\\frac{11m}{2}-90=0"
             }
           ]
         },
@@ -331,8 +295,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n=17"
+              "type": "inline_math",
+              "latex": "m=\\frac{180}{11}"
+            },
+            {
+              "type": "text",
+              "text": " (about 16.4 minutes)."
             }
           ]
         }
@@ -344,15 +312,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "With the same 208 m of fencing and "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x=4"
-        },
-        {
-          "type": "text",
-          "text": ", he uses all of it to build two rows of pens instead. How many more pens does he get than in part (c)?"
+          "text": "How many times from 12 noon to 12 midnight do the two hands point in exactly opposite directions?"
         }
       ],
       "marks": 2,
@@ -361,8 +321,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "3",
-        "canonical_latex": "3",
+        "canonical_answer": "11",
+        "canonical_latex": "11",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -374,15 +334,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(5n+2)\\times4=208"
-            },
-            {
-              "type": "text",
-              "text": " for the number of pens in each row."
+              "text": "The minute hand gains a fixed number of degrees on the hour hand every minute. How many degrees does it gain in 12 hours?"
             }
           ]
         },
@@ -391,15 +343,47 @@
           "content": [
             {
               "type": "text",
-              "text": "Two rows hold "
+              "text": "It gains "
             },
             {
               "type": "inline_math",
-              "latex": "2n"
+              "latex": "5.5^\\circ"
             },
             {
               "type": "text",
-              "text": " pens. Compare with 17."
+              "text": " a minute, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5.5\\times720=3960^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " in 12 hours, starting from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " at noon. The hands are opposite when the gain is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "180^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "540^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", …"
             }
           ]
         }
@@ -411,8 +395,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "5n+2=52\\;\\Rightarrow\\;n=10"
+              "type": "text",
+              "text": "The minute hand gains "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6-\\frac{1}{2}=5.5^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " a minute: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3960^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " from noon to midnight. They are opposite when the gain is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "180+360k"
+            },
+            {
+              "type": "text",
+              "text": " degrees."
             }
           ]
         },
@@ -423,19 +431,19 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "2\\times10=20"
+              "latex": "180+360k<3960"
             },
             {
               "type": "text",
-              "text": " pens, which is "
+              "text": " for "
             },
             {
               "type": "inline_math",
-              "latex": "20-17=3"
+              "latex": "k=0"
             },
             {
               "type": "text",
-              "text": " more."
+              "text": " to 10: 11 times."
             }
           ]
         }
@@ -454,6 +462,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }

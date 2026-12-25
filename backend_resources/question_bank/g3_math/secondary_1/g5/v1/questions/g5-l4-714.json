@@ -1,21 +1,129 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "g5-l4-714",
   "bank_key": "g3-sec1-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "G5",
   "primary_outcome": "5.1",
-  "title": "Same area, different shapes",
-  "difficulty": 4,
+  "title": "Three parts of a trapezium",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
+      "type": "inline_math",
+      "latex": "ABCD"
+    },
+    {
       "type": "text",
-      "text": "A trapezium has a height of 6 cm and an area of 54 cm². One of its parallel sides is twice as long as the other."
+      "text": " is a trapezium with "
+    },
+    {
+      "type": "inline_math",
+      "latex": "AB"
+    },
+    {
+      "type": "text",
+      "text": " parallel to "
+    },
+    {
+      "type": "inline_math",
+      "latex": "DC"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "AB=4"
+    },
+    {
+      "type": "text",
+      "text": " cm and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "DC=14"
+    },
+    {
+      "type": "text",
+      "text": " cm. Its height is not given. Points "
+    },
+    {
+      "type": "inline_math",
+      "latex": "E"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "F"
+    },
+    {
+      "type": "text",
+      "text": " lie on "
+    },
+    {
+      "type": "inline_math",
+      "latex": "DC"
+    },
+    {
+      "type": "text",
+      "text": ", in the order "
+    },
+    {
+      "type": "inline_math",
+      "latex": "D,E,F,C"
+    },
+    {
+      "type": "text",
+      "text": ", and the lines "
+    },
+    {
+      "type": "inline_math",
+      "latex": "AE"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "BF"
+    },
+    {
+      "type": "text",
+      "text": " cut the trapezium into triangle "
+    },
+    {
+      "type": "inline_math",
+      "latex": "ADE"
+    },
+    {
+      "type": "text",
+      "text": ", quadrilateral "
+    },
+    {
+      "type": "inline_math",
+      "latex": "ABFE"
+    },
+    {
+      "type": "text",
+      "text": " and triangle "
+    },
+    {
+      "type": "inline_math",
+      "latex": "BCF"
+    },
+    {
+      "type": "text",
+      "text": "."
     }
   ],
   "parts": [
@@ -25,7 +133,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the length of the longer parallel side, in cm."
+          "text": "The three parts have equal areas. Find the length of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "EF"
+        },
+        {
+          "type": "text",
+          "text": ", in cm."
         }
       ],
       "marks": 3,
@@ -34,8 +150,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "12",
-        "canonical_latex": "12",
+        "canonical_answer": "2",
+        "canonical_latex": "2",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -53,23 +169,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the shorter side be "
+              "text": "Call the height "
             },
             {
               "type": "inline_math",
-              "latex": "a"
+              "latex": "h"
             },
             {
               "type": "text",
-              "text": " cm, so the longer is "
+              "text": ". Write the area of the trapezium and of triangle "
             },
             {
               "type": "inline_math",
-              "latex": "2a"
+              "latex": "ADE"
             },
             {
               "type": "text",
-              "text": " cm."
+              "text": " in terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -78,15 +202,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "The height cancels when you set triangle "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{1}{2}(3a)\\times6=54"
+              "latex": "ADE"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " equal to one third of the trapezium."
             }
           ]
         }
@@ -98,8 +222,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{1}{2}(a+2a)\\times6=54"
+              "type": "text",
+              "text": "Trapezium area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac12(4+14)h=9h"
+            },
+            {
+              "type": "text",
+              "text": ", so each part is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3h"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -109,8 +249,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "9a=54\\;\\Rightarrow\\;a=6"
+              "type": "inline_math",
+              "latex": "\\frac12\\times DE\\times h=3h"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DE=6"
+            },
+            {
+              "type": "text",
+              "text": " cm; likewise "
+            },
+            {
+              "type": "inline_math",
+              "latex": "CF=6"
+            },
+            {
+              "type": "text",
+              "text": " cm."
             }
           ]
         },
@@ -120,8 +280,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2a=12"
+              "type": "inline_math",
+              "latex": "EF=14-6-6=2"
+            },
+            {
+              "type": "text",
+              "text": " cm"
             }
           ]
         }
@@ -133,7 +297,47 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A parallelogram has the same area, and its base is equal to the longer parallel side of the trapezium. Find its height, in cm."
+          "text": "Instead, the areas of triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ADE"
+        },
+        {
+          "type": "text",
+          "text": ", quadrilateral "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABFE"
+        },
+        {
+          "type": "text",
+          "text": " and triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BCF"
+        },
+        {
+          "type": "text",
+          "text": " are in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:2:1"
+        },
+        {
+          "type": "text",
+          "text": ". Find the length of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "EF"
+        },
+        {
+          "type": "text",
+          "text": ", in cm."
         }
       ],
       "marks": 2,
@@ -142,8 +346,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "4.5",
-        "canonical_latex": "4.5",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -161,15 +365,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Area of a parallelogram = base "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\times"
-            },
-            {
-              "type": "text",
-              "text": " height."
+              "text": "Each triangle is now a quarter of the trapezium."
             }
           ]
         },
@@ -177,12 +373,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Solve "
-            },
-            {
               "type": "inline_math",
-              "latex": "12h=54"
+              "latex": "\\frac12\\times DE\\times h=\\frac14\\times9h"
             },
             {
               "type": "text",
@@ -198,8 +390,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "12h=54"
+              "type": "inline_math",
+              "latex": "\\frac12\\times DE\\times h=\\frac94h"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DE=CF=4.5"
+            },
+            {
+              "type": "text",
+              "text": " cm."
             }
           ]
         },
@@ -209,8 +413,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "h=4.5"
+              "type": "inline_math",
+              "latex": "EF=14-9=5"
+            },
+            {
+              "type": "text",
+              "text": " cm"
             }
           ]
         }
@@ -229,6 +437,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

@@ -1,45 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n7-l5-709",
   "bank_key": "g3-sec1-n7-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N7",
   "primary_outcome": "7.3",
-  "title": "Spending in three steps",
-  "difficulty": 5,
+  "title": "Two discounts in dispute",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Ravi spent "
-    },
-    {
-      "type": "inline_math",
-      "latex": "\\frac{2}{5}"
-    },
-    {
-      "type": "text",
-      "text": " of his money on a book. He then spent "
-    },
-    {
-      "type": "inline_math",
-      "latex": "\\frac{1}{3}"
-    },
-    {
-      "type": "text",
-      "text": " of the money he had left on a meal, and then $12 on a cinema ticket. He was left with "
-    },
-    {
-      "type": "inline_math",
-      "latex": "\\frac{1}{4}"
-    },
-    {
-      "type": "text",
-      "text": " of the money he started with."
+      "text": "A voucher takes 6 dollars off an item. Applying a one-third discount to the price after using the voucher saves the same total amount as taking one fifth off the original price and then using a 6-dollar voucher plus an extra 2-dollar credit."
     }
   ],
   "parts": [
@@ -49,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How much money did Ravi start with?"
+          "text": "What is the original price in dollars?"
         }
       ],
       "marks": 4,
@@ -58,18 +34,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "80",
-        "canonical_latex": "80",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -77,31 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let him start with "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x"
-            },
-            {
-              "type": "text",
-              "text": " dollars. After the book he has "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{3}{5}x"
-            },
-            {
-              "type": "text",
-              "text": "; after the meal he keeps "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{2}{3}"
-            },
-            {
-              "type": "text",
-              "text": " of that."
+              "text": "Compare the savings beyond the common voucher."
             }
           ]
         },
@@ -110,15 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{2}{3}\\times\\frac{3}{5}x-12=\\frac{1}{4}x"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Only one percentage uses the reduced price."
             }
           ]
         }
@@ -127,52 +65,38 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 3,
           "content": [
             {
               "type": "text",
-              "text": "After the book and meal: "
+              "text": "The equation is "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{2}{3}\\times\\frac{3}{5}x=\\frac{2}{5}x"
+              "latex": "\\frac{p - 6}{3}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " = "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{p}{5}"
+            },
+            {
+              "type": "text",
+              "text": " + 2. Hence 5p − 30 = 3p + 30."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{2}{5}x-12=\\frac{1}{4}x"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{3}{20}x=12"
-            }
-          ]
-        },
-        {
-          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=80"
+              "type": "text",
+              "text": "The price is 30 dollars."
             }
           ]
         }
@@ -184,7 +108,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How much did the meal cost?"
+          "text": "How many dollars are paid under the first offer?"
         }
       ],
       "marks": 1,
@@ -198,13 +122,7 @@
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -212,15 +130,7 @@
           "content": [
             {
               "type": "text",
-              "text": "After the book he had "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{3}{5}\\times80"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Deduct the voucher first."
             }
           ]
         },
@@ -229,15 +139,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The meal was "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{3}"
-            },
-            {
-              "type": "text",
-              "text": " of that."
+              "text": "Keep two thirds."
             }
           ]
         }
@@ -245,12 +147,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "\\frac{1}{3}\\times48=16"
+              "type": "text",
+              "text": "The balance is 24 dollars. Two thirds is 16 dollars."
             }
           ]
         }
@@ -262,23 +164,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "His sister started with $20 more than Ravi. She spent the same fractions on a book and a meal, and then $12 on a ticket. What fraction of her starting money did she have left? Give your answer in its simplest form."
+          "text": "If the price rises by 15 dollars, how much more in dollars does the second offer cost than the first?"
         }
       ],
       "marks": 2,
       "primary_outcome": "7.3",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "7/25",
-        "canonical_latex": "\\frac{7}{25}",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "simplest_fraction"
-        }
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "2",
+        "canonical_latex": "2",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
       },
       "hints": [
         {
@@ -286,15 +186,7 @@
           "content": [
             {
               "type": "text",
-              "text": "She starts with $100 and keeps "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{2}{5}"
-            },
-            {
-              "type": "text",
-              "text": " of it after the book and meal."
+              "text": "They start equal."
             }
           ]
         },
@@ -303,7 +195,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Subtract $12, then compare with $100."
+              "text": "Compare how much of the rise each passes on."
             }
           ]
         }
@@ -315,8 +207,24 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "The extra amounts are 15 × "
+            },
+            {
               "type": "inline_math",
-              "latex": "\\frac{2}{5}\\times100-12=28"
+              "latex": "\\frac{4}{5}"
+            },
+            {
+              "type": "text",
+              "text": " and 15 × "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{3}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -326,8 +234,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{28}{100}=\\frac{7}{25}"
+              "type": "text",
+              "text": "The difference is 12 − 10 = 2 dollars."
             }
           ]
         }
@@ -346,6 +254,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

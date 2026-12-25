@@ -397,46 +397,22 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n6-l4-758",
     "bank_key": "g3-sec2-n6-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "N6",
     "primary_outcome": "6.6",
-    "title": "A ball in the air",
-    "difficulty": 4,
+    "title": "A lorry in a tunnel",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A ball is thrown upwards. Its height, "
-      },
-      {
-        "type": "inline_math",
-        "latex": "h"
-      },
-      {
-        "type": "text",
-        "text": " m, after "
-      },
-      {
-        "type": "inline_math",
-        "latex": "t"
-      },
-      {
-        "type": "text",
-        "text": " seconds is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "h=1.5+30t-5t^2"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": "The entrance to a tunnel is in the shape of a parabola standing on level ground. It is 12 m wide at ground level, and its highest point is 9 m above the ground."
       }
     ],
     "parts": [
@@ -446,25 +422,343 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the two times at which the ball is "
-          },
-          {
-            "type": "inline_math",
-            "latex": "26.5"
-          },
-          {
-            "type": "text",
-            "text": " m above the ground, in seconds."
+            "text": "Find the height of the entrance at a point 3 m from one end, measured along the ground, in m."
           }
         ],
         "marks": 3,
         "primary_outcome": "6.6",
         "secondary_outcomes": [],
         "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "6.75",
+          "canonical_latex": "6.75",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "m",
+            "accepted": [
+              "m"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Take one end of the entrance as the origin. The parabola meets the ground at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=0"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=12"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=kx(12-x)"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The highest point is halfway across, at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=6"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "y=kx(12-x)"
+              },
+              {
+                "type": "text",
+                "text": ", and the highest point is at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=6"
+              },
+              {
+                "type": "text",
+                "text": ", by symmetry."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "k\\times6\\times6=9"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=\\frac{1}{4}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "y=\\frac{1}{4}\\times3\\times9=6.75"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A lorry has a rectangular cross-section and is 5 m tall. It drives through the middle of the entrance. Find the greatest possible width of the lorry, in m."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "6.7",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "8",
+          "canonical_latex": "8",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "m",
+            "accepted": [
+              "m"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The top corners of the lorry touch the arch when the height of the arch is 5 m."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Solve "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{4}x(12-x)=5"
+              },
+              {
+                "type": "text",
+                "text": ". The two answers are the same distance from the middle."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{4}x(12-x)=5"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x^2-12x+20=0"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(x-2)(x-10)=0"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The corners can be at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=2"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=10"
+              },
+              {
+                "type": "text",
+                "text": ": the width is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "8"
+              },
+              {
+                "type": "text",
+                "text": " m."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n6-l4-759",
+    "bank_key": "g3-sec2-n6-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "N6",
+    "primary_outcome": "6.6",
+    "title": "Whole-number points in a region",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "The graph of "
+      },
+      {
+        "type": "inline_math",
+        "latex": "y=6x-x^2"
+      },
+      {
+        "type": "text",
+        "text": " and the line "
+      },
+      {
+        "type": "inline_math",
+        "latex": "y=x"
+      },
+      {
+        "type": "text",
+        "text": " enclose a region."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": "-coordinates of the points where the line meets the graph. Give them in increasing order."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "6.6",
+        "secondary_outcomes": [],
+        "response": {
           "type": "algebraic_expression",
           "comparison_mode": "ordered_numeric_list",
-          "canonical_expression": "[1,5]",
-          "canonical_latex": "1,\\;5",
+          "canonical_expression": "[0,5]",
+          "canonical_latex": "0,\\;5",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -479,15 +773,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Set "
+                "text": "Solve "
               },
               {
                 "type": "inline_math",
-                "latex": "1.5+30t-5t^2=26.5"
+                "latex": "6x-x^2=x"
               },
               {
                 "type": "text",
-                "text": " and rearrange."
+                "text": "."
               }
             ]
           },
@@ -496,103 +790,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Divide by 5 to get "
+                "text": "Factorise "
               },
               {
                 "type": "inline_math",
-                "latex": "t^2-6t+5=0"
-              },
-              {
-                "type": "text",
-                "text": ", then factorise."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "5t^2-30t+25=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "t^2-6t+5=(t-1)(t-5)=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "t=1\\text{ or }t=5"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the greatest height of the ball, in m."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "6.7",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "46.5",
-          "canonical_latex": "46.5",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "m",
-            "accepted": [
-              "m"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The greatest height is on the line of symmetry, halfway between the two times in part (a)."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Substitute "
-              },
-              {
-                "type": "inline_math",
-                "latex": "t=3"
+                "latex": "5x-x^2"
               },
               {
                 "type": "text",
@@ -607,7 +809,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "t=\\frac{1+5}{2}=3"
+                "latex": "6x-x^2=x\\;\\Rightarrow\\;x(5-x)=0"
               }
             ],
             "mark_type": "M",
@@ -618,149 +820,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "1.5+90-45=46.5"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 5,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "n6-l4-759",
-    "bank_key": "g3-sec2-n6-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_2",
-    "topic_code": "N6",
-    "primary_outcome": "6.6",
-    "title": "A path round a garden",
-    "difficulty": 4,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "A rectangular garden is 20 m long and 12 m wide. A path of width "
-      },
-      {
-        "type": "inline_math",
-        "latex": "x"
-      },
-      {
-        "type": "text",
-        "text": " m is laid all the way round the outside of the garden."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the area of the path when "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x=2"
-          },
-          {
-            "type": "text",
-            "text": ", in m²."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "6.6",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "144",
-          "canonical_latex": "144",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "m²",
-            "accepted": [
-              "m²"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The garden and path together form a rectangle "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(20+2x)"
-              },
-              {
-                "type": "text",
-                "text": " m by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(12+2x)"
-              },
-              {
-                "type": "text",
-                "text": " m."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Subtract the area of the garden."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "24\\times16=384"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "384-240=144"
+                "latex": "x=0\\text{ or }x=5"
               }
             ],
             "mark_type": "A",
@@ -774,15 +834,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The area of the path is 68 m². Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "How many points with whole-number coordinates lie strictly inside the region (not on the line or the graph)?"
           }
         ],
         "marks": 3,
@@ -791,18 +843,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "1",
-          "canonical_latex": "1",
+          "canonical_answer": "16",
+          "canonical_latex": "16",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "m",
-            "accepted": [
-              "m"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -810,11 +856,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "The area of the path is "
+                "text": "For each whole number "
               },
               {
                 "type": "inline_math",
-                "latex": "(20+2x)(12+2x)-240=4x^2+64x"
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " between 0 and 5, the points inside have "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x<y<6x-x^2"
               },
               {
                 "type": "text",
@@ -827,15 +881,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Count the whole numbers "
               },
               {
                 "type": "inline_math",
-                "latex": "4x^2+64x=68"
+                "latex": "y"
               },
               {
                 "type": "text",
-                "text": ". Divide by 4 and factorise."
+                "text": " for "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=1,2,3,4"
+              },
+              {
+                "type": "text",
+                "text": ". The graph and the line are both needed."
               }
             ]
           }
@@ -845,8 +907,24 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "4x^2+64x=68"
+                "type": "text",
+                "text": "Inside the region, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0<x<5"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x<y<6x-x^2"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -856,8 +934,68 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x^2+16x-17=(x+17)(x-1)=0"
+                "type": "inline_math",
+                "latex": "x=1"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1<y<5"
+              },
+              {
+                "type": "text",
+                "text": ", 3 values; "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=2"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2<y<8"
+              },
+              {
+                "type": "text",
+                "text": ", 5 values; "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=3"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3<y<9"
+              },
+              {
+                "type": "text",
+                "text": ", 5 values; "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=4"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4<y<8"
+              },
+              {
+                "type": "text",
+                "text": ", 3 values."
               }
             ],
             "mark_type": "M",
@@ -867,20 +1005,8 @@
             "position": 3,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "x>0"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=1"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "type": "display_math",
+                "latex": "3+5+5+3=16"
               }
             ],
             "mark_type": "A",
@@ -901,51 +1027,35 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n6-l5-760",
     "bank_key": "g3-sec2-n6-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "N6",
     "primary_outcome": "6.6",
-    "title": "A rectangle with a fixed perimeter",
-    "difficulty": 5,
+    "title": "Two squares from one wire",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A rectangle has length "
+        "text": "A piece of wire 40 cm long is cut into two pieces. One piece, "
       },
       {
         "type": "inline_math",
-        "latex": "(x+3)"
+        "latex": "x"
       },
       {
         "type": "text",
-        "text": " cm and width "
-      },
-      {
-        "type": "inline_math",
-        "latex": "(10-x)"
-      },
-      {
-        "type": "text",
-        "text": " cm, where "
-      },
-      {
-        "type": "inline_math",
-        "latex": "0<x<10"
-      },
-      {
-        "type": "text",
-        "text": ". Its area is "
+        "text": " cm long, is bent to make a square, and the other piece is bent to make another square. The total area of the two squares is "
       },
       {
         "type": "inline_math",
@@ -963,11 +1073,19 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the greatest possible value of "
+            "text": "Find "
           },
           {
             "type": "inline_math",
             "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " when "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x=8"
           },
           {
             "type": "text",
@@ -980,18 +1098,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "42.25",
-          "canonical_latex": "42.25",
+          "canonical_answer": "68",
+          "canonical_latex": "68",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "cm²",
-            "accepted": [
-              "cm²"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -999,15 +1111,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Expand: "
+                "text": "A square made from "
               },
               {
                 "type": "inline_math",
-                "latex": "A=(x+3)(10-x)=-x^2+7x+30"
+                "latex": "x"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " cm of wire has sides of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{x}{4}"
+              },
+              {
+                "type": "text",
+                "text": " cm."
               }
             ]
           },
@@ -1016,23 +1136,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The greatest value is on the line of symmetry, "
+                "text": "The other piece is "
               },
               {
                 "type": "inline_math",
-                "latex": "x=3.5"
+                "latex": "40-x"
               },
               {
                 "type": "text",
-                "text": ", halfway between the roots "
-              },
-              {
-                "type": "inline_math",
-                "latex": "-3"
-              },
-              {
-                "type": "text",
-                "text": " and 10."
+                "text": " cm long."
               }
             ]
           }
@@ -1043,7 +1155,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "A=-x^2+7x+30"
+                "latex": "A=\\left(\\frac{x}{4}\\right)^2+\\left(\\frac{40-x}{4}\\right)^2"
               }
             ],
             "mark_type": "M",
@@ -1054,15 +1166,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Line of symmetry: "
+                "text": "With "
               },
               {
                 "type": "inline_math",
-                "latex": "x=\\frac{-3+10}{2}=3.5"
+                "latex": "x=8"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ": the squares have sides 2 cm and 8 cm."
               }
             ],
             "mark_type": "M",
@@ -1073,7 +1185,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "A=6.5\\times6.5=42.25"
+                "latex": "A=4+64=68"
               }
             ],
             "mark_type": "A",
@@ -1095,7 +1207,15 @@
           },
           {
             "type": "text",
-            "text": " for which the area is 40 cm²."
+            "text": " for which "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A=58"
+          },
+          {
+            "type": "text",
+            "text": ". Give them in increasing order."
           }
         ],
         "marks": 3,
@@ -1104,8 +1224,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "ordered_numeric_list",
-          "canonical_expression": "[2,5]",
-          "canonical_latex": "2,\\;5",
+          "canonical_expression": "[12,28]",
+          "canonical_latex": "12,\\;28",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -1120,15 +1240,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Set "
+                "text": "Multiply "
               },
               {
                 "type": "inline_math",
-                "latex": "-x^2+7x+30=40"
+                "latex": "A=58"
               },
               {
                 "type": "text",
-                "text": " and rearrange."
+                "text": " by 16 first."
               }
             ]
           },
@@ -1136,16 +1256,12 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Factorise "
-              },
-              {
                 "type": "inline_math",
-                "latex": "x^2-7x+10"
+                "latex": "x^2+(40-x)^2=928"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ". Expand, then factorise."
               }
             ]
           }
@@ -1156,7 +1272,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "x^2-7x+10=0"
+                "latex": "x^2+(40-x)^2=928\\;\\Rightarrow\\;2x^2-80x+672=0"
               }
             ],
             "mark_type": "M",
@@ -1167,7 +1283,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "(x-2)(x-5)=0"
+                "latex": "x^2-40x+336=0\\;\\Rightarrow\\;(x-12)(x-28)=0"
               }
             ],
             "mark_type": "M",
@@ -1178,7 +1294,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "x=2\\text{ or }x=5"
+                "latex": "x=12\\text{ or }x=28"
               }
             ],
             "mark_type": "A",
@@ -1192,7 +1308,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "When the area is greatest, the rectangle is a square. Find the length of its side, in cm."
+            "text": "Find the least possible value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
         "marks": 1,
@@ -1201,18 +1325,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "6.5",
-          "canonical_latex": "6.5",
+          "canonical_answer": "50",
+          "canonical_latex": "50",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1220,7 +1338,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use the value of "
+                "text": "Swapping the two pieces does not change "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": ", so "
               },
               {
                 "type": "inline_math",
@@ -1228,7 +1354,15 @@
               },
               {
                 "type": "text",
-                "text": " from part (a)."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "40-x"
+              },
+              {
+                "type": "text",
+                "text": " give the same value."
               }
             ]
           },
@@ -1237,11 +1371,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Work out "
+                "text": "The graph of "
               },
               {
                 "type": "inline_math",
-                "latex": "x+3"
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " is symmetrical about "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=20"
               },
               {
                 "type": "text",
@@ -1255,11 +1397,47 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "3.5+3=6.5"
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " has the same value at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "40-x"
+              },
+              {
+                "type": "text",
+                "text": ", so the least value is at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=20"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "25+25=50"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -1277,27 +1455,27 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n6-l5-761",
     "bank_key": "g3-sec2-n6-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "N6",
     "primary_outcome": "6.6",
-    "title": "Above five metres",
-    "difficulty": 5,
+    "title": "Two balls passing",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A ball is kicked upwards. Its height, "
+        "text": "A ball is thrown straight up from the ground. Its height, "
       },
       {
         "type": "inline_math",
@@ -1305,7 +1483,7 @@
       },
       {
         "type": "text",
-        "text": " m, after "
+        "text": " m, "
       },
       {
         "type": "inline_math",
@@ -1313,31 +1491,31 @@
       },
       {
         "type": "text",
-        "text": " seconds is "
+        "text": " seconds after it is thrown is "
       },
       {
         "type": "inline_math",
-        "latex": "h=-5t^2+ut+2"
+        "latex": "h=20t-5t^2"
       },
       {
         "type": "text",
-        "text": ", where "
+        "text": ". Exactly one second later, a second ball is thrown straight up from the same place in exactly the same way, so for "
       },
       {
         "type": "inline_math",
-        "latex": "u"
+        "latex": "t\\ge1"
       },
       {
         "type": "text",
-        "text": " is a constant. The ball reaches its greatest height when "
+        "text": " its height is "
       },
       {
         "type": "inline_math",
-        "latex": "t=1.6"
+        "latex": "20(t-1)-5(t-1)^2"
       },
       {
         "type": "text",
-        "text": "."
+        "text": " m until it lands."
       }
     ],
     "parts": [
@@ -1347,15 +1525,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "u"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "Find the greatest height of the first ball, in m."
           }
         ],
         "marks": 2,
@@ -1364,107 +1534,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "16",
-          "canonical_latex": "16",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The greatest height is on the line of symmetry "
-              },
-              {
-                "type": "inline_math",
-                "latex": "t=-\\frac{b}{2a}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Here "
-              },
-              {
-                "type": "inline_math",
-                "latex": "a=-5"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b=u"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{u}{10}=1.6"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{u}{10}=1.6"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "u=16"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the greatest height of the ball, in m."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "6.6",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "74/5",
-          "canonical_latex": "74/5",
+          "canonical_answer": "20",
+          "canonical_latex": "20",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1482,19 +1553,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Substitute "
+                "text": "The first ball is at ground level when "
               },
               {
                 "type": "inline_math",
-                "latex": "t=1.6"
+                "latex": "t=0"
               },
               {
                 "type": "text",
-                "text": " into "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "h=-5t^2+16t+2"
+                "latex": "t=4"
               },
               {
                 "type": "text",
@@ -1506,12 +1577,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "1.6^2=2.56"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "The greatest height is halfway between."
               }
             ]
           }
@@ -1521,8 +1588,36 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "-5(2.56)+16(1.6)+2"
+                "type": "inline_math",
+                "latex": "h=5t(4-t)"
+              },
+              {
+                "type": "text",
+                "text": " is zero at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=0"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=4"
+              },
+              {
+                "type": "text",
+                "text": ", so the greatest height is at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=2"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1533,7 +1628,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "-12.8+25.6+2=14.8"
+                "latex": "h=40-20=20"
               }
             ],
             "mark_type": "A",
@@ -1542,22 +1637,22 @@
         ]
       },
       {
-        "position": 3,
-        "label": "c",
+        "position": 2,
+        "label": "b",
         "prompt": [
           {
             "type": "text",
-            "text": "For how many seconds is the ball more than 5 m above the ground?"
+            "text": "For how many seconds is the first ball more than 15 m above the ground?"
           }
         ],
-        "marks": 3,
+        "marks": 2,
         "primary_outcome": "6.6",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "14/5",
-          "canonical_latex": "14/5",
+          "canonical_answer": "2",
+          "canonical_latex": "2",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1579,15 +1674,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "-5t^2+16t+2=5"
-              },
-              {
-                "type": "text",
-                "text": ", which is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "5t^2-16t+3=0"
+                "latex": "20t-5t^2=15"
               },
               {
                 "type": "text",
@@ -1599,16 +1686,12 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Factorise: "
-              },
-              {
                 "type": "inline_math",
-                "latex": "(5t-1)(t-3)=0"
+                "latex": "t^2-4t+3=0"
               },
               {
                 "type": "text",
-                "text": ". The ball is above 5 m between the two times."
+                "text": "."
               }
             ]
           }
@@ -1618,181 +1701,32 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "5t^2-16t+3=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "(5t-1)(t-3)=0,\\quad t=0.2\\text{ or }3"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "3-0.2=2.8"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 7,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "n6-l5-762",
-    "bank_key": "g3-sec2-n6-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_2",
-    "topic_code": "N6",
-    "primary_outcome": "6.6",
-    "title": "A pen with a divider",
-    "difficulty": 5,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "A farmer has 60 m of fencing to make a rectangular pen. The pen is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "x"
-      },
-      {
-        "type": "text",
-        "text": " m wide. It is split into two parts by one more fence of length "
-      },
-      {
-        "type": "inline_math",
-        "latex": "x"
-      },
-      {
-        "type": "text",
-        "text": " m, parallel to the two sides of length "
-      },
-      {
-        "type": "inline_math",
-        "latex": "x"
-      },
-      {
-        "type": "text",
-        "text": " m. All 60 m of fencing are used."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the greatest possible area of the pen, in m²."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "6.6",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "150",
-          "canonical_latex": "150",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "m²",
-            "accepted": [
-              "m²"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
+                "type": "inline_math",
+                "latex": "20t-5t^2=15"
+              },
               {
                 "type": "text",
-                "text": "There are three fences of length "
+                "text": " gives "
               },
               {
                 "type": "inline_math",
-                "latex": "x"
+                "latex": "(t-1)(t-3)=0"
               },
               {
                 "type": "text",
-                "text": " m, so the length of the pen is "
+                "text": ", so the ball is at 15 m when "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{60-3x}{2}=30-1.5x"
+                "latex": "t=1"
               },
               {
                 "type": "text",
-                "text": " m."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Area "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "=x(30-1.5x)"
-              },
-              {
-                "type": "text",
-                "text": ". Its greatest value is halfway between its roots, 0 and 20."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Area "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=x(30-1.5x)"
+                "latex": "t=3"
               },
               {
                 "type": "text",
@@ -1807,135 +1741,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Greatest at "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=10"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "10\\times15=150"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the two values of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": " for which the area of the pen is 144 m²."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "6.6",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "ordered_numeric_list",
-          "canonical_expression": "[8,12]",
-          "canonical_latex": "8,\\;12",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "order": "ascending",
-            "allow_equivalent_fractions": true
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x(30-1.5x)=144"
-              },
-              {
-                "type": "text",
-                "text": ". Multiply through by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{2}{3}"
-              },
-              {
-                "type": "text",
-                "text": " to tidy the equation."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "x^2-20x+96=0"
-              },
-              {
-                "type": "text",
-                "text": ". Find two numbers that multiply to 96 and add to 20."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "1.5x^2-30x+144=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x^2-20x+96=(x-8)(x-12)=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x=8\\text{ or }x=12"
+                "text": "It is above 15 m between these times: 2 seconds."
               }
             ],
             "mark_type": "A",
@@ -1949,29 +1755,27 @@
         "prompt": [
           {
             "type": "text",
-            "text": "For one of the values in part (b), the pen is a square. Which value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": " is it?"
+            "text": "The two balls pass each other in the air. Find their height when they pass, in m."
           }
         ],
-        "marks": 1,
+        "marks": 3,
         "primary_outcome": "6.6",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "12",
-          "canonical_latex": "12",
+          "canonical_answer": "18.75",
+          "canonical_latex": "18.75",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "m",
+            "accepted": [
+              "m"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -1979,15 +1783,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Work out the length "
+                "text": "The second ball's height at time "
               },
               {
                 "type": "inline_math",
-                "latex": "30-1.5x"
+                "latex": "t"
               },
               {
                 "type": "text",
-                "text": " for each value."
+                "text": " equals the first ball's height at time "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t-1"
+              },
+              {
+                "type": "text",
+                "text": ". When does the first ball have the same height at two times that are 1 second apart?"
               }
             ]
           },
@@ -1996,11 +1808,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "The pen is a square when the length equals "
+                "text": "Equal heights happen at times placed symmetrically about "
               },
               {
                 "type": "inline_math",
-                "latex": "x"
+                "latex": "t=2"
               },
               {
                 "type": "text",
@@ -2014,23 +1826,73 @@
             "position": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "x=12"
-              },
-              {
                 "type": "text",
-                "text": " gives length "
+                "text": "They pass when the first ball's height at time "
               },
               {
                 "type": "inline_math",
-                "latex": "30-18=12"
+                "latex": "t"
               },
               {
                 "type": "text",
-                "text": ", so the pen is a 12 m square."
+                "text": " equals its own height at time "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t-1"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Equal heights occur at times symmetrical about "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=2"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{t+(t-1)}{2}=2"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=2.5"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "h=20\\times2.5-5\\times2.5^2=50-31.25=18.75"
+              }
+            ],
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -2048,7 +1910,414 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n6-l5-762",
+    "bank_key": "g3-sec2-n6-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "N6",
+    "primary_outcome": "6.6",
+    "title": "Catching up",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Ali and Ben run in the same direction along a straight track. At the start, Ben is 15 m ahead of Ali. Ben runs at a steady 12 m/s. Ali starts from rest at the same moment and speeds up, so that "
+      },
+      {
+        "type": "inline_math",
+        "latex": "t"
+      },
+      {
+        "type": "text",
+        "text": " seconds after the start he has run "
+      },
+      {
+        "type": "inline_math",
+        "latex": "3t^2"
+      },
+      {
+        "type": "text",
+        "text": " m."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the time, in seconds, at which Ali catches up with Ben."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "6.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "s",
+            "accepted": [
+              "s"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "After "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t"
+              },
+              {
+                "type": "text",
+                "text": " seconds, Ben is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "15+12t"
+              },
+              {
+                "type": "text",
+                "text": " m from Ali's starting point."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Solve "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3t^2=15+12t"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "3t^2=15+12t"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "t^2-4t-5=0\\;\\Rightarrow\\;(t-5)(t+1)=0"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "t>0"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=5"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the greatest distance by which Ben is ahead of Ali, in m."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "6.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "27",
+          "canonical_latex": "27",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "m",
+            "accepted": [
+              "m"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Ben's lead is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "15+12t-3t^2"
+              },
+              {
+                "type": "text",
+                "text": " m. Use part (a) to factorise it."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The lead is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-3(t-5)(t+1)"
+              },
+              {
+                "type": "text",
+                "text": ". Its graph is symmetrical about the line halfway between "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=-1"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=5"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Lead "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=15+12t-3t^2=-3(t-5)(t+1)"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "It is zero at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=-1"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=5"
+              },
+              {
+                "type": "text",
+                "text": ", so it is greatest at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=2"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "15+24-12=27"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Ben is 15 m ahead at the start. At what other time, in seconds, is he exactly 15 m ahead?"
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "6.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "4",
+          "canonical_latex": "4",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "s",
+            "accepted": [
+              "s"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the symmetry of the graph of the lead."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "t=0"
+              },
+              {
+                "type": "text",
+                "text": " and the answer are the same distance from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=2"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "By symmetry about "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=2"
+              },
+              {
+                "type": "text",
+                "text": ", the lead is 15 m again at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=4"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 7,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -2339,14 +2608,14 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n6-l4-764",
     "bank_key": "g3-sec2-n6-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "N6",
     "primary_outcome": "6.7",
-    "title": "A turning point on a line",
+    "title": "A triangle under a parabola",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -2358,19 +2627,51 @@
       },
       {
         "type": "inline_math",
-        "latex": "y=x^2-8x+c"
+        "latex": "y=ax^2+bx+c"
       },
       {
         "type": "text",
-        "text": " has its turning point on the line "
+        "text": ", where "
       },
       {
         "type": "inline_math",
-        "latex": "y=2x"
+        "latex": "a\\neq0"
       },
       {
         "type": "text",
-        "text": "."
+        "text": ", passes through the points "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A(1,\\,6)"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B(5,\\,6)"
+      },
+      {
+        "type": "text",
+        "text": ". Its turning point is "
+      },
+      {
+        "type": "inline_math",
+        "latex": "V"
+      },
+      {
+        "type": "text",
+        "text": ", and the area of triangle "
+      },
+      {
+        "type": "inline_math",
+        "latex": "ABV"
+      },
+      {
+        "type": "text",
+        "text": " is 8 units²."
       }
     ],
     "parts": [
@@ -2380,7 +2681,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
+            "text": "Find the two possible values of "
           },
           {
             "type": "inline_math",
@@ -2388,33 +2689,56 @@
           },
           {
             "type": "text",
-            "text": "."
+            "text": ". Give them in increasing order."
           }
         ],
         "marks": 4,
         "primary_outcome": "6.7",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "24",
-          "canonical_latex": "24",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "ordered_numeric_list",
+          "canonical_expression": "[1,11]",
+          "canonical_latex": "1,\\;11",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "order": "ascending",
+            "allow_equivalent_fractions": true
+          }
         },
         "hints": [
           {
             "stage": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "y-6"
+              },
+              {
                 "type": "text",
-                "text": "Complete the square: "
+                "text": " is zero at "
               },
               {
                 "type": "inline_math",
-                "latex": "x^2-8x+c=(x-4)^2+c-16"
+                "latex": "x=1"
+              },
+              {
+                "type": "text",
+                "text": " and at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=5"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y-6=a(x-1)(x-5)"
               },
               {
                 "type": "text",
@@ -2426,20 +2750,40 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "The turning point is "
-              },
-              {
                 "type": "inline_math",
-                "latex": "(4,\\;c-16)"
+                "latex": "V"
               },
               {
                 "type": "text",
-                "text": ". It lies on "
+                "text": " is on the line of symmetry, "
               },
               {
                 "type": "inline_math",
-                "latex": "y=2x"
+                "latex": "x=3"
+              },
+              {
+                "type": "text",
+                "text": ". The triangle has base "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB=4"
+              },
+              {
+                "type": "text",
+                "text": "; its height is the vertical distance from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "V"
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
               },
               {
                 "type": "text",
@@ -2453,8 +2797,20 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "y=(x-4)^2+c-16"
+                "type": "inline_math",
+                "latex": "y=a(x-1)(x-5)+6"
+              },
+              {
+                "type": "text",
+                "text": ", and the line of symmetry is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=3"
+              },
+              {
+                "type": "text",
+                "text": ", halfway between 1 and 5."
               }
             ],
             "mark_type": "M",
@@ -2465,11 +2821,43 @@
             "content": [
               {
                 "type": "text",
-                "text": "Turning point "
+                "text": "At "
               },
               {
                 "type": "inline_math",
-                "latex": "(4,\\;c-16)"
+                "latex": "x=3"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=-4a+6"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "V"
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4|a|"
+              },
+              {
+                "type": "text",
+                "text": " units from the line "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
               },
               {
                 "type": "text",
@@ -2483,8 +2871,32 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "c-16=2(4)"
+                "type": "text",
+                "text": "Area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\frac{1}{2}\\times4\\times4|a|=8|a|=8"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=1"
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=-1"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2494,8 +2906,28 @@
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "c=24"
+                "type": "inline_math",
+                "latex": "c=5a+6"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c=1"
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c=11"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -2509,15 +2941,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The point with "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x=1"
-          },
-          {
-            "type": "text",
-            "text": " on the graph has the same "
+            "text": "For the graph that has a maximum point, find the maximum value of "
           },
           {
             "type": "inline_math",
@@ -2525,15 +2949,7 @@
           },
           {
             "type": "text",
-            "text": "-value as one other point on the graph. Find the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "-coordinate of that other point."
+            "text": "."
           }
         ],
         "marks": 1,
@@ -2542,8 +2958,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "7",
-          "canonical_latex": "7",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2555,15 +2971,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Points with equal "
+                "text": "The graph has a maximum point when "
               },
               {
                 "type": "inline_math",
-                "latex": "y"
+                "latex": "a<0"
               },
               {
                 "type": "text",
-                "text": "-values are reflections of each other in the line of symmetry."
+                "text": "."
               }
             ]
           },
@@ -2572,11 +2988,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "The line of symmetry is "
+                "text": "Use "
               },
               {
                 "type": "inline_math",
-                "latex": "x=4"
+                "latex": "a=-1"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=3"
               },
               {
                 "type": "text",
@@ -2591,22 +3015,18 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "1"
+                "latex": "a=-1"
               },
               {
                 "type": "text",
-                "text": " is 3 to the left of 4, so the other point is at "
+                "text": ": "
               },
               {
                 "type": "inline_math",
-                "latex": "4+3=7"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "latex": "y=-4(-1)+6=10"
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -2624,7 +3044,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   }
 ]

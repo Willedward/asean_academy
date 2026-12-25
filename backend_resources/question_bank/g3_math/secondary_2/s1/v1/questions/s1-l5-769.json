@@ -1,37 +1,77 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s1-l5-769",
   "bank_key": "g3-sec2-s1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "S1",
   "primary_outcome": "1.7",
-  "title": "Redrawing a misleading chart",
-  "difficulty": 5,
+  "title": "Two pie charts",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A bar chart shows a club's members in three years. The vertical axis starts at "
+      "text": "Two pie charts show how the students of school "
     },
     {
       "type": "inline_math",
-      "latex": "s"
+      "latex": "A"
     },
     {
       "type": "text",
-      "text": " members, and each 1 cm of height stands for "
+      "text": " and school "
     },
     {
       "type": "inline_math",
-      "latex": "u"
+      "latex": "B"
     },
     {
       "type": "text",
-      "text": " members. The bars for 2022, 2023 and 2024 are 2 cm, 4 cm and 8 cm tall. There were 400 members in 2023, and the number of members in 2024 was 25% more than in 2023."
+      "text": " travel to school. The sector for walking is "
+    },
+    {
+      "type": "inline_math",
+      "latex": "120^\\circ"
+    },
+    {
+      "type": "text",
+      "text": " in school "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A"
+    },
+    {
+      "type": "text",
+      "text": "'s chart and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "80^\\circ"
+    },
+    {
+      "type": "text",
+      "text": " in school "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": "'s chart. When the students of both schools are shown together in one pie chart, the sector for walking is "
+    },
+    {
+      "type": "inline_math",
+      "latex": "96^\\circ"
+    },
+    {
+      "type": "text",
+      "text": "."
     }
   ],
   "parts": [
@@ -41,29 +81,42 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "Find the ratio of the number of students in school "
         },
         {
           "type": "inline_math",
-          "latex": "s"
+          "latex": "A"
         },
         {
           "type": "text",
-          "text": "."
+          "text": " to the number of students in school "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": ". Give your answer in its simplest form."
         }
       ],
       "marks": 4,
       "primary_outcome": "1.7",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "300",
-        "canonical_latex": "300",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_ratio",
+        "canonical_expression": "2:3",
+        "canonical_latex": "2:3",
+        "variables": [],
+        "domain_constraints": [
+          "positive ratio terms"
+        ],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "terms": 2,
+          "require_simplest_integer_terms": true
+        }
       },
       "hints": [
         {
@@ -71,19 +124,11 @@
           "content": [
             {
               "type": "text",
-              "text": "There were "
+              "text": "Let the schools have "
             },
             {
               "type": "inline_math",
-              "latex": "1.25\\times400=500"
-            },
-            {
-              "type": "text",
-              "text": " members in 2024. Write "
-            },
-            {
-              "type": "inline_math",
-              "latex": "s+4u=400"
+              "latex": "a"
             },
             {
               "type": "text",
@@ -91,11 +136,11 @@
             },
             {
               "type": "inline_math",
-              "latex": "s+8u=500"
+              "latex": "b"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " students. How many students walk in each school?"
             }
           ]
         },
@@ -103,16 +148,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Subtract the equations to find "
-            },
-            {
               "type": "inline_math",
-              "latex": "u"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "latex": "\\frac{120}{360}a+\\frac{80}{360}b=\\frac{96}{360}(a+b)"
             }
           ]
         }
@@ -125,15 +162,39 @@
           "content": [
             {
               "type": "text",
-              "text": "2024: "
+              "text": "Walkers: "
             },
             {
               "type": "inline_math",
-              "latex": "1.25\\times400=500"
+              "latex": "\\frac{1}{3}a"
             },
             {
               "type": "text",
-              "text": " members."
+              "text": " in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{9}b"
+            },
+            {
+              "type": "text",
+              "text": " in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -144,7 +205,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "s+4u=400,\\quad s+8u=500"
+              "latex": "\\frac{120a+80b}{360}=\\frac{96(a+b)}{360}"
             }
           ]
         },
@@ -155,7 +216,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "4u=100,\\quad u=25"
+              "latex": "24a=16b"
             }
           ]
         },
@@ -166,7 +227,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "s=300"
+              "latex": "a:b=2:3"
             }
           ]
         }
@@ -178,7 +239,39 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The chart is redrawn with the axis starting at 0, and each 1 cm standing for 50 members. Find the height of the 2024 bar, in cm."
+          "text": "School "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " has 300 more students than school "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": ". Find the difference between the numbers of students who walk to school in School "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " and School "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 2,
@@ -187,18 +280,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
+        "canonical_answer": "0",
+        "canonical_latex": "0",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -206,7 +293,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The 2024 bar stands for 500 members."
+              "text": "Use the ratio from part (a) to find the number of students in each school."
             }
           ]
         },
@@ -214,8 +301,20 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "a=600"
+            },
+            {
               "type": "text",
-              "text": "Divide by 50."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=900"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -227,8 +326,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "500\\div50"
+              "type": "inline_math",
+              "latex": "a=600"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=900"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -238,8 +349,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "10"
+              "type": "text",
+              "text": "Walkers: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{3}\\times600=200"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{9}\\times900=200"
+            },
+            {
+              "type": "text",
+              "text": ". The difference is 0, even though the sectors look very different."
             }
           ]
         }
@@ -251,23 +378,53 @@
       "prompt": [
         {
           "type": "text",
-          "text": "In the redrawn chart, how many times as tall as the 2022 bar is the 2024 bar? Give your answer as a fraction in its simplest form."
+          "text": "In school "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": "'s chart, the sector for travelling by bus is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". The same number of students travel by bus in school "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": ". Find the angle of the bus sector in school "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": "'s chart, in degrees."
         }
       ],
       "marks": 2,
       "primary_outcome": "1.7",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "10/7",
-        "canonical_latex": "\\frac{10}{7}",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "simplest_fraction"
-        }
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "100",
+        "canonical_latex": "100",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
       },
       "hints": [
         {
@@ -275,15 +432,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the number of members in 2022 from the original chart: "
+              "text": "How many students travel by bus in school "
             },
             {
               "type": "inline_math",
-              "latex": "s+2u"
+              "latex": "A"
             },
             {
               "type": "text",
-              "text": "."
+              "text": "?"
             }
           ]
         },
@@ -291,8 +448,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "In the redrawn chart, heights are in the same ratio as the numbers of members."
+              "type": "inline_math",
+              "latex": "\\frac{150}{360}\\times600=250"
             }
           ]
         }
@@ -305,15 +462,23 @@
           "content": [
             {
               "type": "text",
-              "text": "2022: "
+              "text": "Bus in "
             },
             {
               "type": "inline_math",
-              "latex": "300+2(25)=350"
+              "latex": "A"
             },
             {
               "type": "text",
-              "text": " members."
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{150}{360}\\times600=250"
+            },
+            {
+              "type": "text",
+              "text": " students."
             }
           ]
         },
@@ -324,7 +489,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{500}{350}=\\frac{10}{7}"
+              "latex": "\\frac{250}{900}\\times360^\\circ=100^\\circ"
             }
           ]
         }
@@ -343,6 +508,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

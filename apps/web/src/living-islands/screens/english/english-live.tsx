@@ -287,11 +287,11 @@ export function EnglishPaperLive<C extends string>(props: EnglishPaperLiveProps<
   };
   return (
     <Page label={test?.name ?? "English practice"}>
-      <div className="flex flex-wrap items-center gap-3">
+      <div className={`flex flex-wrap items-center gap-3 ${test?.clock ? "sticky top-0 z-10 bg-white py-2" : ""}`}>
         <button type="button" className={GAME_BACK} onClick={props.onBack}>‹ {test?.leave ?? "Leave practice"}</button>
         {test && <span className={E.pill()}>{test.name}</span>}
         <span className={E.pill(false)}>Question {props.place}</span>
-        {test?.clock && <span className={E.pill(false)}>{test.clock}</span>}
+        {test?.clock && <span role="timer" className={E.pill(false)}>{test.clock}</span>}
       </div>
       <h1 ref={heading} tabIndex={-1} className={`${E.qtitle} outline-none`}>{q.title}</h1>
       <p className={`${E.instr} whitespace-pre-line`}>{q.instructions}</p>
@@ -437,12 +437,13 @@ export function EnglishCheckIntro({ title, message, facts, canStart, busy, error
 
 export interface EnglishSkillScore { name: string; right: number; total: number; pct: number; lessonKey: string; lessonTitle: string }
 
-export function EnglishTestResult({ name, right, total, pct, band, skills, homeLabel = "Back to harbour", onLesson, onHarbour }: {
+export function EnglishTestResult({ composition, name, right, total, pct, band, skills, homeLabel = "Back to harbour", onLesson, onHarbour }: {
   name: string;
   right: number;
   total: number;
   pct: number | null;
   band: string | null;
+  composition?: ReactNode;
   skills: EnglishSkillScore[];
   homeLabel?: string;
   onLesson: (lessonKey: string) => void;
@@ -451,6 +452,7 @@ export function EnglishTestResult({ name, right, total, pct, band, skills, homeL
   const compact = useCompact();
   return (
     <Page label={`${name} result`}>
+      {composition}
       <div className={`${CARD} items-center px-6 py-6 text-center`}>
         <span className={E.eye}>{name} finished</span>
         <h1 className={`m-0 ${TITLE_FONT} text-[28px]`}>{right} of {total} parts right</h1>

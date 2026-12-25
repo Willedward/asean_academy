@@ -29,12 +29,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s2-l4-779 — Spinners A and B
+## s2-l4-779 — A divisibility game
 
 [Open this question in the HTML preview](index.html#s2-l4-779)
 
 - Outcome: `2.2`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -51,7 +51,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s2-l4-781 — A painted cube
+## s2-l4-781 — A cube with its corners removed
 
 [Open this question in the HTML preview](index.html#s2-l4-781)
 
@@ -62,40 +62,40 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s2-l5-782 — Cycling to school
+## s2-l5-782 — Cyclists in two year groups
 
 [Open this question in the HTML preview](index.html#s2-l5-782)
 
 - Outcome: `2.2`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s2-l5-783 — Moving balls between bags
+## s2-l5-783 — An unseen transfer
 
 [Open this question in the HTML preview](index.html#s2-l5-783)
 
 - Outcome: `2.2`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `9`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s2-l5-784 — Coins and a spinner
+## s2-l5-784 — A spinner and two coins
 
 [Open this question in the HTML preview](index.html#s2-l5-784)
 
 - Outcome: `2.2`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s2-l5-785 — Four friends in a row
+## s2-l5-785 — Four seats in a row
 
 [Open this question in the HTML preview](index.html#s2-l5-785)
 

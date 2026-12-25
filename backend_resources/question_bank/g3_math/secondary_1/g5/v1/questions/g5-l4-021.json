@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "g5-l4-021",
   "bank_key": "g3-sec1-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "G5",
   "primary_outcome": "5.3",
-  "title": "A cuboid from its surface area",
+  "title": "One cut, three ways",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -20,7 +20,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A closed cuboid has a base 8 cm by 5 cm. Its total surface area is 236 cm². Find its volume, in cm³."
+          "text": "A solid cuboid can be cut into two smaller cuboids by one straight cut parallel to a pair of its faces. Three identical cuboids are each cut once, each parallel to a different pair of faces. The cuts increase the total surface area by 24 cm², 40 cm² and 30 cm² respectively. Find the volume of the cuboid, in cm³."
         }
       ],
       "marks": 5,
@@ -29,8 +29,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "240",
-        "canonical_latex": "240",
+        "canonical_answer": "60",
+        "canonical_latex": "60",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -48,39 +48,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the height be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "h"
-            },
-            {
-              "type": "text",
-              "text": " cm. The six faces come in three pairs: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "8\\times5"
-            },
-            {
-              "type": "text",
-              "text": ", "
-            },
-            {
-              "type": "inline_math",
-              "latex": "8\\times h"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5\\times h"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Cutting a solid in two makes two new faces. How big is each new face?"
             }
           ]
         },
@@ -89,15 +57,55 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "If the edges are "
             },
             {
               "type": "inline_math",
-              "latex": "2(40+8h+5h)=236"
+              "latex": "a"
             },
             {
               "type": "text",
-              "text": ", then find the volume."
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": ", you know "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ab"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "bc"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ca"
+            },
+            {
+              "type": "text",
+              "text": ". Multiply them together."
             }
           ]
         }
@@ -109,8 +117,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2(40+8h+5h)=236"
+              "type": "text",
+              "text": "A cut makes two new faces, each the same size as the faces it is parallel to."
             }
           ]
         },
@@ -120,8 +128,56 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "80+26h=236"
+              "type": "text",
+              "text": "With edges "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": " cm: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ab=12"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "bc=20"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ca=15"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -131,8 +187,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "h=6"
+              "type": "inline_math",
+              "latex": "(abc)^2=ab\\times bc\\times ca=12\\times20\\times15=3600"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -142,8 +202,36 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "V=8\\times5\\times6"
+              "type": "inline_math",
+              "latex": "abc=60"
+            },
+            {
+              "type": "text",
+              "text": " (the edges are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5"
+            },
+            {
+              "type": "text",
+              "text": " cm)."
             }
           ]
         },
@@ -153,8 +241,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "240"
+              "type": "text",
+              "text": "Volume "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=60"
+            },
+            {
+              "type": "text",
+              "text": " cm³"
             }
           ]
         }
@@ -173,6 +269,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

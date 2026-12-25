@@ -1,29 +1,73 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "g5-l4-709",
   "bank_key": "g3-sec1-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "G5",
   "primary_outcome": "5.2",
-  "title": "A running track",
-  "difficulty": 4,
+  "title": "A leaf in a square",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
+      "type": "inline_math",
+      "latex": "ABCD"
+    },
+    {
       "type": "text",
-      "text": "A running track is made of two straight sides of length "
+      "text": " is a square of side 14 cm. Two quarter circles of radius 14 cm are drawn inside the square: one with centre "
     },
     {
       "type": "inline_math",
-      "latex": "L"
+      "latex": "A"
     },
     {
       "type": "text",
-      "text": " m and two semicircular ends, each with a diameter of 70 m. The inner edge of the track measures 420 m. Take "
+      "text": ", joining "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": " to "
+    },
+    {
+      "type": "inline_math",
+      "latex": "D"
+    },
+    {
+      "type": "text",
+      "text": ", and one with centre "
+    },
+    {
+      "type": "inline_math",
+      "latex": "C"
+    },
+    {
+      "type": "text",
+      "text": ", also joining "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": " to "
+    },
+    {
+      "type": "inline_math",
+      "latex": "D"
+    },
+    {
+      "type": "text",
+      "text": ". The leaf-shaped region between the two arcs is shaded. Take "
     },
     {
       "type": "inline_math",
@@ -49,15 +93,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "L"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "Find the area of the leaf, in cm²."
         }
       ],
       "marks": 3,
@@ -66,15 +102,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "100",
-        "canonical_latex": "100",
+        "canonical_answer": "112",
+        "canonical_latex": "112",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "m",
+          "canonical": "cm²",
           "accepted": [
-            "m"
+            "cm²"
           ],
           "required": false
         }
@@ -85,7 +121,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The two semicircles make one whole circle of diameter 70 m."
+              "text": "The diagonal "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BD"
+            },
+            {
+              "type": "text",
+              "text": " cuts the leaf into two equal halves."
             }
           ]
         },
@@ -94,15 +138,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2L+\\pi\\times70=420"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Each half is a quarter circle with a triangle taken away."
             }
           ]
         }
@@ -114,16 +150,28 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "BD"
+            },
+            {
               "type": "text",
-              "text": "Two semicircles: "
+              "text": " cuts the leaf into two equal parts. One part is quarter circle "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{22}{7}\\times70=220"
+              "latex": "ABD"
             },
             {
               "type": "text",
-              "text": " m."
+              "text": " minus triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABD"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -133,8 +181,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2L+220=420"
+              "type": "text",
+              "text": "Quarter circle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac14\\times\\frac{22}{7}\\times14^2=154"
+            },
+            {
+              "type": "text",
+              "text": " cm²; triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac12\\times14\\times14=98"
+            },
+            {
+              "type": "text",
+              "text": " cm²."
             }
           ]
         },
@@ -144,8 +208,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "L=100"
+              "type": "text",
+              "text": "Leaf "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=2\\times(154-98)=112"
+            },
+            {
+              "type": "text",
+              "text": " cm²"
             }
           ]
         }
@@ -157,7 +229,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the area enclosed by the inner edge, in m²."
+          "text": "Find the perimeter of the leaf, in cm."
         }
       ],
       "marks": 2,
@@ -166,15 +238,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10850",
-        "canonical_latex": "10850",
+        "canonical_answer": "44",
+        "canonical_latex": "44",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "m²",
+          "canonical": "cm",
           "accepted": [
-            "m²"
+            "cm"
           ],
           "required": false
         }
@@ -185,7 +257,7 @@
           "content": [
             {
               "type": "text",
-              "text": "It is a 100 m by 70 m rectangle plus a circle of radius 35 m."
+              "text": "The boundary of the leaf is made of two arcs."
             }
           ]
         },
@@ -193,12 +265,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "\\frac{22}{7}\\times35^2=3850"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Each is a quarter of a circle of radius 14 cm."
             }
           ]
         }
@@ -210,8 +278,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "7000+\\frac{22}{7}\\times35\\times35"
+              "type": "text",
+              "text": "Each arc "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac14\\times2\\times\\frac{22}{7}\\times14=22"
+            },
+            {
+              "type": "text",
+              "text": " cm."
             }
           ]
         },
@@ -221,8 +297,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "7000+3850=10\\,850"
+              "type": "text",
+              "text": "Perimeter "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=44"
+            },
+            {
+              "type": "text",
+              "text": " cm"
             }
           ]
         }
@@ -241,6 +325,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

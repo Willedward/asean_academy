@@ -1,45 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s2-l4-762",
   "bank_key": "g3-sec2-s2-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "S2",
   "primary_outcome": "2.2",
-  "title": "A lost card",
-  "difficulty": 4,
+  "title": "The absent tile",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Twenty cards are numbered 1 to 20. One card is lost, and a card is then picked at random from the 19 that are left. The probability that it is even is "
-    },
-    {
-      "type": "inline_math",
-      "latex": "\\frac{9}{19}"
-    },
-    {
-      "type": "text",
-      "text": ", the probability that it is a multiple of 3 is "
-    },
-    {
-      "type": "inline_math",
-      "latex": "\\frac{5}{19}"
-    },
-    {
-      "type": "text",
-      "text": " and the probability that it is greater than 15 is "
-    },
-    {
-      "type": "inline_math",
-      "latex": "\\frac{4}{19}"
-    },
-    {
-      "type": "text",
-      "text": "."
+      "text": "Twelve tiles numbered 1 to 12 are shuffled. One is lost. The sum of the remaining labels is 70. A tile is drawn uniformly from those left."
     }
   ],
   "parts": [
@@ -49,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the number on the lost card."
+          "text": "Which number was lost?"
         }
       ],
       "marks": 3,
@@ -58,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "18",
-        "canonical_latex": "18",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -71,7 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Of the 20 cards, 10 are even, 6 are multiples of 3 and 5 are greater than 15."
+              "text": "Compare the two sums."
             }
           ]
         },
@@ -80,7 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Each count has dropped by one, so the lost card is in all three groups."
+              "text": "Pair the first number with the last."
             }
           ]
         }
@@ -89,33 +65,22 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
               "type": "text",
-              "text": "The lost card is even and a multiple of 3, so it is a multiple of 6: 6, 12 or 18."
+              "text": "Six pairs of 13 total 78."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "It is also greater than 15."
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "18"
+              "type": "text",
+              "text": "The lost tile is 78 − 70 = 8."
             }
           ]
         }
@@ -127,7 +92,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the probability that the card picked is a prime number. Give your answer as a fraction."
+          "text": "What is the probability that the drawn number divides the lost number or is a multiple of it? Give a fraction in lowest terms."
         }
       ],
       "marks": 1,
@@ -136,8 +101,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "8/19",
-        "canonical_latex": "\\frac{8}{19}",
+        "canonical_expression": "3/11",
+        "canonical_latex": "\\frac{3}{11}",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -151,7 +116,7 @@
           "content": [
             {
               "type": "text",
-              "text": "List the primes up to 20."
+              "text": "List the possible labels."
             }
           ]
         },
@@ -160,7 +125,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The lost card is not prime."
+              "text": "Remove the absent label."
             }
           ]
         }
@@ -168,16 +133,16 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "text",
-              "text": "2, 3, 5, 7, 11, 13, 17 and 19 are all left: "
+              "text": "Only 1, 2 and 4 qualify. The chance is "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{8}{19}"
+              "latex": "\\frac{3}{11}"
             },
             {
               "type": "text",
@@ -193,7 +158,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the probability that the card picked is a multiple of 4. Give your answer as a fraction."
+          "text": "What is the probability that the drawn number is exactly half the missing number? Give a fraction in lowest terms."
         }
       ],
       "marks": 1,
@@ -202,8 +167,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "5/19",
-        "canonical_latex": "\\frac{5}{19}",
+        "canonical_expression": "1/11",
+        "canonical_latex": "\\frac{1}{11}",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -217,7 +182,7 @@
           "content": [
             {
               "type": "text",
-              "text": "List the multiples of 4 up to 20."
+              "text": "How many tiles remain?"
             }
           ]
         },
@@ -226,7 +191,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Check whether the lost card is one of them."
+              "text": "Only one has the required value."
             }
           ]
         }
@@ -234,16 +199,16 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "text",
-              "text": "4, 8, 12, 16 and 20 are all left: "
+              "text": "The required tile is 4. One out of eleven gives "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{5}{19}"
+              "latex": "\\frac{1}{11}"
             },
             {
               "type": "text",
@@ -266,6 +231,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

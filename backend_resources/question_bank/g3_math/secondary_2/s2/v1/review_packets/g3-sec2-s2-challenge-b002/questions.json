@@ -490,14 +490,14 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s2-l5-508",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "S2",
     "primary_outcome": "2.1",
-    "title": "Red, blue and green sectors",
+    "title": "Twelve sectors",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -505,15 +505,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A spinner has red, blue and green sectors. The angle of the blue sector is twice the angle of the red sector, and the angle of the green sector is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "60^\\circ"
-      },
-      {
-        "type": "text",
-        "text": " more than the angle of the blue sector."
+        "text": "A spinner has 12 equal sectors, each red, green or blue. Red is less likely than green, green less likely than blue, but red and green together are more likely than blue. All colours occur."
       }
     ],
     "parts": [
@@ -523,7 +515,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the angle of the red sector, in degrees."
+            "text": "How many sectors are blue?"
           }
         ],
         "marks": 2,
@@ -532,8 +524,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "60",
-          "canonical_latex": "60",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -545,23 +537,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let the red angle be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "r^\\circ"
-              },
-              {
-                "type": "text",
-                "text": " and write the other two angles in terms of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "r"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Compare the largest count with the average."
               }
             ]
           },
@@ -570,15 +546,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The three angles add up to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "360^\\circ"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The largest count is less than half the total."
               }
             ]
           }
@@ -588,8 +556,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "r+2r+(2r+60)=360"
+                "type": "text",
+                "text": "It must exceed 4 because the counts differ, and be below 6."
               }
             ],
             "mark_type": "M",
@@ -599,8 +567,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "r=60"
+                "type": "text",
+                "text": "Only 5 works."
               }
             ],
             "mark_type": "A",
@@ -614,21 +582,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The spinner is spun 150 times. Find the expected number of times it lands on blue."
+            "text": "What is the probability of red? Give a fraction in lowest terms."
           }
         ],
         "marks": 2,
         "primary_outcome": "2.1",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "50",
-          "canonical_latex": "50",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "1/4",
+          "canonical_latex": "\\frac{1}{4}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
         },
         "hints": [
           {
@@ -636,7 +606,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the angle of the blue sector first."
+                "text": "Split the remaining seven."
               }
             ]
           },
@@ -644,20 +614,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "P(\\text{blue})"
-              },
-              {
                 "type": "text",
-                "text": " is the blue angle divided by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "360^\\circ"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Both counts must be below five and unequal."
               }
             ]
           }
@@ -668,23 +626,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Blue is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "120^\\circ"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "P(\\text{blue})=\\frac{120}{360}=\\frac{1}{3}"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Only 3 and 4 are possible, with red smaller."
               }
             ],
             "mark_type": "M",
@@ -694,8 +636,20 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{1}{3}\\times150=50"
+                "type": "inline_math",
+                "latex": "\\frac{3}{12}"
+              },
+              {
+                "type": "text",
+                "text": " = "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{4}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -709,7 +663,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Part of the green sector is repainted yellow, so that the probability of green becomes equal to the probability of red plus the probability of yellow. Find the angle of the yellow sector, in degrees."
+            "text": "What is the least number of blue sectors to repaint red so that red becomes strictly more likely than either other colour?"
           }
         ],
         "marks": 2,
@@ -718,8 +672,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "60",
-          "canonical_latex": "60",
+          "canonical_answer": "2",
+          "canonical_latex": "2",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -731,23 +685,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Green is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "180^\\circ"
-              },
-              {
-                "type": "text",
-                "text": " before the change. Let the yellow angle be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y^\\circ"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Compare all three colours."
               }
             ]
           },
@@ -756,23 +694,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Green becomes "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(180-y)^\\circ"
-              },
-              {
-                "type": "text",
-                "text": ". Set it equal to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(60+y)^\\circ"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "One repaint makes a three-way tie."
               }
             ]
           }
@@ -782,8 +704,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "180-y=60+y"
+                "type": "text",
+                "text": "After two changes the counts are 5, 4 and 3."
               }
             ],
             "mark_type": "M",
@@ -793,8 +715,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "y=60"
+                "type": "text",
+                "text": "Two are needed."
               }
             ],
             "mark_type": "A",
@@ -815,27 +737,43 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s2-l5-509",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "S2",
     "primary_outcome": "2.1",
-    "title": "Estimating the white balls",
-    "difficulty": 4,
+    "title": "A claim about a bag",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A bag holds 5 red balls and some white balls. Ravi takes a ball at random, notes its colour and puts it back. He does this 200 times and gets red 40 times."
+        "text": "A bag contains black and white beads. Its owner says the chance of white on a uniform draw is strictly between "
+      },
+      {
+        "type": "inline_math",
+        "latex": "\\frac{1}{3}"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "\\frac{3}{8}"
+      },
+      {
+        "type": "text",
+        "text": ". Both colours are present."
       }
     ],
     "parts": [
@@ -845,7 +783,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Use his results to estimate the number of white balls in the bag."
+            "text": "What is the smallest possible number of beads?"
           }
         ],
         "marks": 2,
@@ -854,8 +792,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "20",
-          "canonical_latex": "20",
+          "canonical_answer": "11",
+          "canonical_latex": "11",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -867,15 +805,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The relative frequency of red estimates "
-              },
-              {
-                "type": "inline_math",
-                "latex": "P(\\text{red})"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Try small white counts before small totals."
               }
             ]
           },
@@ -884,23 +814,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let there be "
+                "text": "For w whites, the total must be above "
               },
               {
                 "type": "inline_math",
-                "latex": "w"
+                "latex": "\\frac{8w}{3}"
               },
               {
                 "type": "text",
-                "text": " white balls. Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{5}{5+w}=\\frac{40}{200}"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " but below 3w."
               }
             ]
           }
@@ -910,8 +832,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{5}{5+w}=\\frac{1}{5}"
+                "type": "text",
+                "text": "For 1, 2 or 3 whites no whole total lies strictly between the bounds. Four whites allow 11."
               }
             ],
             "mark_type": "M",
@@ -921,8 +843,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "w=20"
+                "type": "text",
+                "text": "The least total is 11."
               }
             ],
             "mark_type": "A",
@@ -936,15 +858,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Using your estimate, Ravi adds the same number of red balls and white balls, so that the probability of taking a red ball becomes "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{1}{3}"
-          },
-          {
-            "type": "text",
-            "text": ". How many balls of each colour does he add?"
+            "text": "For that smallest bag, how many are white?"
           }
         ],
         "marks": 2,
@@ -953,8 +867,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "10",
-          "canonical_latex": "10",
+          "canonical_answer": "4",
+          "canonical_latex": "4",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -966,31 +880,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let him add "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k"
-              },
-              {
-                "type": "text",
-                "text": " of each colour, so there are "
-              },
-              {
-                "type": "inline_math",
-                "latex": "5+k"
-              },
-              {
-                "type": "text",
-                "text": " red out of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "25+2k"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Use the strict bounds."
               }
             ]
           },
@@ -999,15 +889,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{5+k}{25+2k}=\\frac{1}{3}"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Compare a third of 11 and three eighths of 11."
               }
             ]
           }
@@ -1017,8 +899,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "15+3k=25+2k"
+                "type": "text",
+                "text": "Only four lies between them."
               }
             ],
             "mark_type": "M",
@@ -1028,8 +910,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "k=10"
+                "type": "text",
+                "text": "Four beads are white."
               }
             ],
             "mark_type": "A",
@@ -1043,7 +925,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "He then removes some white balls, so that red and white are equally likely. How many white balls does he remove?"
+            "text": "Find the next larger possible total."
           }
         ],
         "marks": 2,
@@ -1052,8 +934,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "15",
-          "canonical_latex": "15",
+          "canonical_answer": "14",
+          "canonical_latex": "14",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1065,7 +947,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "After part (b) the bag holds 15 red and 30 white balls."
+                "text": "Consider five whites next."
               }
             ]
           },
@@ -1074,7 +956,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Equally likely means the same number of each colour."
+                "text": "Apply the same strict bounds."
               }
             ]
           }
@@ -1085,23 +967,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "There are "
-              },
-              {
-                "type": "inline_math",
-                "latex": "5+10=15"
-              },
-              {
-                "type": "text",
-                "text": " red and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "20+10=30"
-              },
-              {
-                "type": "text",
-                "text": " white balls."
+                "text": "Five whites give 13 and a third < n < 15, so 14 works. Six or more need over 16."
               }
             ],
             "mark_type": "M",
@@ -1111,8 +977,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "30-15=15"
+                "type": "text",
+                "text": "The next total is 14."
               }
             ],
             "mark_type": "A",
@@ -1133,7 +999,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
@@ -1400,46 +1266,30 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s2-l5-510",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "S2",
     "primary_outcome": "2.2",
-    "title": "Cupcakes on the edge",
-    "difficulty": 5,
+    "title": "A tray with a missing label",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "Cupcakes are arranged in a square tray of "
+        "text": "A rectangular tray has one cake in every cell, with at least three rows and at least three columns. The 30 cakes on the outer border include the four corners. A cake selected uniformly has probability "
       },
       {
         "type": "inline_math",
-        "latex": "n"
+        "latex": "\\frac{1}{2}"
       },
       {
         "type": "text",
-        "text": " rows and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "n"
-      },
-      {
-        "type": "text",
-        "text": " columns. Every cupcake along the edge of the tray has pink icing, and the rest have white icing. A cupcake is taken at random. The probability that it has pink icing is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\frac{7}{16}"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": " of being on the border."
       }
     ],
     "parts": [
@@ -1449,15 +1299,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "n"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "How many cakes lie along a longer side, including its corners?"
           }
         ],
         "marks": 4,
@@ -1466,8 +1308,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "8",
-          "canonical_latex": "8",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1479,15 +1321,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Count the edge cupcakes in terms of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n"
-              },
-              {
-                "type": "text",
-                "text": ". Take care not to count the corners twice."
+                "text": "Recover both the area and the sum of the side lengths."
               }
             ]
           },
@@ -1496,23 +1330,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "There are "
-              },
-              {
-                "type": "inline_math",
-                "latex": "4n-4"
-              },
-              {
-                "type": "text",
-                "text": " edge cupcakes out of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n^2"
-              },
-              {
-                "type": "text",
-                "text": ". Form a quadratic equation and factorise it."
+                "text": "Corner cakes would be counted twice in four complete sides."
               }
             ]
           }
@@ -1522,53 +1340,19 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{4n-4}{n^2}=\\frac{7}{16}"
+                "type": "text",
+                "text": "There are 30 × 2 = 60 cakes. For sides a and b, 2(a + b) − 4 = 30 so a + b = 17. Of the factor pairs of 60 only 5 and 12 sum to 17."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 3
           },
           {
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "7n^2-64n+64=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "(7n-8)(n-8)=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "n"
-              },
-              {
                 "type": "text",
-                "text": " is a whole number, so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n=8"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The longer side has 12 cakes."
               }
             ],
             "mark_type": "A",
@@ -1582,7 +1366,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The cupcakes in the next ring inwards are also given pink icing. Find the probability that a cupcake taken at random now has pink icing. Give your answer as a fraction in its simplest form."
+            "text": "What is the probability of picking a non-corner cake on either of the two longer sides? Give a fraction in lowest terms."
           }
         ],
         "marks": 2,
@@ -1591,8 +1375,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "3/4",
-          "canonical_latex": "\\frac{3}{4}",
+          "canonical_expression": "1/3",
+          "canonical_latex": "\\frac{1}{3}",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -1606,7 +1390,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Only the middle square of cupcakes stays white."
+                "text": "Remove two ends per long side."
               }
             ]
           },
@@ -1615,23 +1399,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The white cupcakes now form a "
-              },
-              {
-                "type": "inline_math",
-                "latex": "4"
-              },
-              {
-                "type": "text",
-                "text": " by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "4"
-              },
-              {
-                "type": "text",
-                "text": " square."
+                "text": "Use the whole tray as the sample space."
               }
             ]
           }
@@ -1642,23 +1410,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "White: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "4\\times4=16"
-              },
-              {
-                "type": "text",
-                "text": ", so pink: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "64-16=48"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "There are 2 × 10 = 20 such cakes."
               }
             ],
             "mark_type": "M",
@@ -1668,8 +1420,20 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{48}{64}=\\frac{3}{4}"
+                "type": "inline_math",
+                "latex": "\\frac{20}{60}"
+              },
+              {
+                "type": "text",
+                "text": " = "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{3}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -1690,7 +1454,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   }
 ]

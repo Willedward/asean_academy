@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n7-l4-711",
   "bank_key": "g3-sec1-n7-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N7",
   "primary_outcome": "7.4",
-  "title": "Rows of chairs",
-  "difficulty": 4,
+  "title": "A rehearsal room",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A teacher arranges the students of a year group on rows of chairs in a hall. When she puts 12 students in each row, 9 students have no seat. When she puts 14 students in each row, every row is used and the last row has 3 empty chairs. (Each row can hold 14 chairs.)"
+      "text": "Four pupils per bench leave six standing. If two benches are removed, six pupils per remaining bench leave two places empty."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many rows are there?"
+          "text": "How many pupils are there?"
         }
       ],
       "marks": 3,
@@ -34,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "6",
-        "canonical_latex": "6",
+        "canonical_answer": "46",
+        "canonical_latex": "46",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -47,15 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let there be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "r"
-            },
-            {
-              "type": "text",
-              "text": " rows. Count the students in two ways."
+              "text": "Count pupils in two ways."
             }
           ]
         },
@@ -63,20 +55,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "12r+9"
-            },
-            {
               "type": "text",
-              "text": " students, and also "
-            },
-            {
-              "type": "inline_math",
-              "latex": "14r-3"
-            },
-            {
-              "type": "text",
-              "text": " students."
+              "text": "Empty places are subtracted from capacity."
             }
           ]
         }
@@ -85,33 +65,22 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
-              "type": "display_math",
-              "latex": "12r+9=14r-3"
+              "type": "text",
+              "text": "For b benches, 4b + 6 = 6(b − 2) − 2, so b = 10."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "2r=12"
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "r=6"
+              "type": "text",
+              "text": "There are 46 pupils."
             }
           ]
         }
@@ -123,7 +92,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many students are there?"
+          "text": "If each bench seats five, what is the fewest benches needed for all the pupils?"
         }
       ],
       "marks": 2,
@@ -132,8 +101,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "81",
-        "canonical_latex": "81",
+        "canonical_answer": "10",
+        "canonical_latex": "10",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -145,7 +114,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use either expression from part (a)."
+              "text": "A partly filled bench counts."
             }
           ]
         },
@@ -154,7 +123,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Check that the other expression gives the same number."
+              "text": "Test the smaller whole number."
             }
           ]
         }
@@ -166,8 +135,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "12(6)+9"
+              "type": "text",
+              "text": "Nine benches seat only 45."
             }
           ]
         },
@@ -177,20 +146,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "81"
-            },
-            {
               "type": "text",
-              "text": " (and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "14(6)-3=81"
-            },
-            {
-              "type": "text",
-              "text": " as well)."
+              "text": "Ten are needed."
             }
           ]
         }
@@ -209,6 +166,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

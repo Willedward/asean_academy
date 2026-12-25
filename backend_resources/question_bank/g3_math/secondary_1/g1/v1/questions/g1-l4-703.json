@@ -1,25 +1,29 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "g1-l4-703",
   "bank_key": "g3-sec1-g1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "G1",
   "primary_outcome": "1.4",
-  "title": "An isosceles triangle and its exterior angle",
+  "title": "The points of a star",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
+      "type": "inline_math",
+      "latex": "ABCDE"
+    },
+    {
       "type": "text",
-      "text": "In triangle "
+      "text": " is a convex pentagon, not necessarily regular. The five diagonals "
     },
     {
       "type": "inline_math",
-      "latex": "ABC"
+      "latex": "AC"
     },
     {
       "type": "text",
@@ -27,47 +31,71 @@
     },
     {
       "type": "inline_math",
-      "latex": "AB=AC"
+      "latex": "CE"
     },
     {
       "type": "text",
-      "text": ". The side "
+      "text": ", "
     },
     {
       "type": "inline_math",
-      "latex": "BC"
+      "latex": "EB"
     },
     {
       "type": "text",
-      "text": " is extended beyond "
+      "text": ", "
     },
     {
       "type": "inline_math",
-      "latex": "C"
+      "latex": "BD"
     },
     {
       "type": "text",
-      "text": " to the point "
+      "text": " and "
     },
     {
       "type": "inline_math",
-      "latex": "D"
+      "latex": "DA"
     },
     {
       "type": "text",
-      "text": ". The exterior angle "
+      "text": " are drawn, making a five-pointed star. Its tip angles are "
     },
     {
       "type": "inline_math",
-      "latex": "ACD"
+      "latex": "\\angle CAD"
     },
     {
       "type": "text",
-      "text": " is three times "
+      "text": ", "
     },
     {
       "type": "inline_math",
-      "latex": "\\angle BAC"
+      "latex": "\\angle DBE"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\angle ECA"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\angle ADB"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\angle BEC"
     },
     {
       "type": "text",
@@ -81,15 +109,47 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "The five tip angles are "
         },
         {
           "type": "inline_math",
-          "latex": "\\angle BAC"
+          "latex": "x^\\circ"
         },
         {
           "type": "text",
-          "text": "."
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x+6)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x+12)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x+18)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x+24)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", in some order. Find the largest tip angle."
         }
       ],
       "marks": 3,
@@ -98,12 +158,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "36",
-        "canonical_latex": "36",
+        "canonical_answer": "48",
+        "canonical_latex": "48",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -111,15 +177,55 @@
           "content": [
             {
               "type": "text",
-              "text": "Let "
+              "text": "First find the sum of the five tip angles. Let "
             },
             {
               "type": "inline_math",
-              "latex": "\\angle BAC=a^\\circ"
+              "latex": "CE"
             },
             {
               "type": "text",
-              "text": ". An exterior angle of a triangle equals the sum of the two interior opposite angles."
+              "text": " meet "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BD"
+            },
+            {
+              "type": "text",
+              "text": " at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Y"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD"
+            },
+            {
+              "type": "text",
+              "text": " at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "X"
+            },
+            {
+              "type": "text",
+              "text": ", and look at triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DXY"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -127,28 +233,32 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Since "
-            },
-            {
               "type": "inline_math",
-              "latex": "AB=AC"
+              "latex": "\\angle DXY"
             },
             {
               "type": "text",
-              "text": ", "
+              "text": " is an exterior angle of triangle "
             },
             {
               "type": "inline_math",
-              "latex": "\\angle ABC=\\angle ACB"
+              "latex": "ACX"
             },
             {
               "type": "text",
-              "text": ". Write both base angles in terms of "
+              "text": ", and "
             },
             {
               "type": "inline_math",
-              "latex": "a"
+              "latex": "\\angle DYX"
+            },
+            {
+              "type": "text",
+              "text": " is an exterior angle of triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BEY"
             },
             {
               "type": "text",
@@ -164,28 +274,80 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "\\angle ACD=\\angle BAC+\\angle ABC"
-            },
-            {
               "type": "text",
-              "text": ", so "
+              "text": "Let "
             },
             {
               "type": "inline_math",
-              "latex": "3a=a+\\angle ABC"
+              "latex": "CE"
             },
             {
               "type": "text",
-              "text": ", giving "
+              "text": " meet "
             },
             {
               "type": "inline_math",
-              "latex": "\\angle ABC=2a"
+              "latex": "BD"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Y"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD"
+            },
+            {
+              "type": "text",
+              "text": " at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "X"
+            },
+            {
+              "type": "text",
+              "text": ". Exterior angles: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle DXY=\\angle A+\\angle C"
+            },
+            {
+              "type": "text",
+              "text": " (triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ACX"
+            },
+            {
+              "type": "text",
+              "text": ") and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle DYX=\\angle B+\\angle E"
+            },
+            {
+              "type": "text",
+              "text": " (triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BEY"
+            },
+            {
+              "type": "text",
+              "text": "), using the tip angles."
             }
           ]
         },
@@ -195,16 +357,28 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "Triangle "
+            },
+            {
               "type": "inline_math",
-              "latex": "\\angle ACB=\\angle ABC=2a"
+              "latex": "DXY"
             },
             {
               "type": "text",
-              "text": ", so "
+              "text": ": "
             },
             {
               "type": "inline_math",
-              "latex": "a+2a+2a=180"
+              "latex": "\\angle D+(\\angle A+\\angle C)+(\\angle B+\\angle E)=180^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", so the five tips add up to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "180^\\circ"
             },
             {
               "type": "text",
@@ -218,8 +392,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "a=36"
+              "type": "inline_math",
+              "latex": "5x+60=180"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=24"
+            },
+            {
+              "type": "text",
+              "text": "; the largest tip is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "48^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -231,39 +425,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The bisector of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\angle ABC"
-        },
-        {
-          "type": "text",
-          "text": " meets "
-        },
-        {
-          "type": "inline_math",
-          "latex": "AC"
-        },
-        {
-          "type": "text",
-          "text": " at "
-        },
-        {
-          "type": "inline_math",
-          "latex": "E"
-        },
-        {
-          "type": "text",
-          "text": ". Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\angle BEC"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "At each vertex of the pentagon, the two diagonals split the interior angle into three parts; the middle part is the tip angle. Find the total of the other ten parts."
         }
       ],
       "marks": 2,
@@ -272,12 +434,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "72",
-        "canonical_latex": "72",
+        "canonical_answer": "360",
+        "canonical_latex": "360",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -285,23 +453,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\angle EBC"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\angle ECB"
-            },
-            {
-              "type": "text",
-              "text": " first."
+              "text": "What do the five interior angles of the pentagon add up to?"
             }
           ]
         },
@@ -310,15 +462,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Then use the angle sum of triangle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "BEC"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Take away the five middle parts."
             }
           ]
         }
@@ -330,24 +474,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "\\angle ABC=72^\\circ"
-            },
-            {
               "type": "text",
-              "text": ", so "
+              "text": "The interior angles add up to "
             },
             {
               "type": "inline_math",
-              "latex": "\\angle EBC=36^\\circ"
-            },
-            {
-              "type": "text",
-              "text": ", and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\angle ECB=72^\\circ"
+              "latex": "3\\times180^\\circ=540^\\circ"
             },
             {
               "type": "text",
@@ -361,8 +493,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\angle BEC=180^\\circ-36^\\circ-72^\\circ=72^\\circ"
+              "type": "text",
+              "text": "The other ten parts total "
+            },
+            {
+              "type": "inline_math",
+              "latex": "540^\\circ-180^\\circ=360^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -381,6 +521,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

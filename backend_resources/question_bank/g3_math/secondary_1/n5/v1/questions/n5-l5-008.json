@@ -1,61 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n5-l5-008",
   "bank_key": "g3-sec1-n5-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N5",
   "primary_outcome": "5.8",
-  "title": "Four consecutive odd numbers",
-  "difficulty": 5,
+  "title": "Sums of consecutive numbers",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "For a whole number "
-    },
-    {
-      "type": "inline_math",
-      "latex": "n"
-    },
-    {
-      "type": "text",
-      "text": ", the numbers "
-    },
-    {
-      "type": "inline_math",
-      "latex": "2n+1"
-    },
-    {
-      "type": "text",
-      "text": ", "
-    },
-    {
-      "type": "inline_math",
-      "latex": "2n+3"
-    },
-    {
-      "type": "text",
-      "text": ", "
-    },
-    {
-      "type": "inline_math",
-      "latex": "2n+5"
-    },
-    {
-      "type": "text",
-      "text": " and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "2n+7"
-    },
-    {
-      "type": "text",
-      "text": " are four consecutive odd numbers."
+      "text": "In this question, consecutive numbers are positive whole numbers that follow one another, such as 6, 7, 8."
     }
   ],
   "parts": [
@@ -65,7 +25,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find their sum and write it in fully factorised form."
+          "text": "Find, in fully factorised form, the sum of the four consecutive numbers that start with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 2,
@@ -74,8 +42,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "8*(n+2)",
-        "canonical_latex": "8(n+2)",
+        "canonical_expression": "2*(2*n+3)",
+        "canonical_latex": "2(2n+3)",
         "variables": [
           "n"
         ],
@@ -91,15 +59,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Collect the "
+              "text": "The numbers are "
             },
             {
               "type": "inline_math",
-              "latex": "n"
+              "latex": "n,\\ n+1,\\ n+2,\\ n+3"
             },
             {
               "type": "text",
-              "text": " terms and the number terms."
+              "text": "."
             }
           ]
         },
@@ -108,15 +76,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Take out the highest common factor of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "8n"
-            },
-            {
-              "type": "text",
-              "text": " and 16."
+              "text": "Add them, then take out the common factor."
             }
           ]
         }
@@ -128,8 +88,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "8n+16"
+              "type": "inline_math",
+              "latex": "n+(n+1)+(n+2)+(n+3)=4n+6"
             }
           ]
         },
@@ -139,8 +99,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "8(n+2)"
+              "type": "inline_math",
+              "latex": "=2(2n+3)"
             }
           ]
         }
@@ -152,7 +112,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the largest whole number that divides the sum of every four consecutive odd numbers."
+          "text": "Find the smallest number greater than 100 that is the sum of three consecutive numbers and is also the sum of four consecutive numbers."
         }
       ],
       "marks": 1,
@@ -161,8 +121,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "8",
-        "canonical_latex": "8",
+        "canonical_answer": "102",
+        "canonical_latex": "102",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -174,7 +134,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Look at your factorised form. Is there a factor that is always there?"
+              "text": "Write the sum of three consecutive numbers in factorised form too."
             }
           ]
         },
@@ -183,23 +143,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Try "
+              "text": "A sum of four is "
             },
             {
               "type": "inline_math",
-              "latex": "n=0"
+              "latex": "2\\times"
             },
             {
               "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n=1"
-            },
-            {
-              "type": "text",
-              "text": ": the sums are 16 and 24."
+              "text": "(an odd number). A sum of three is a multiple of 3."
             }
           ]
         }
@@ -207,28 +159,28 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "text",
-              "text": "Every sum is "
+              "text": "Three: "
             },
             {
               "type": "inline_math",
-              "latex": "8(n+2)"
+              "latex": "3(n+1)"
             },
             {
               "type": "text",
-              "text": ", and "
+              "text": ", a multiple of 3. Four: twice an odd number, so even but not a multiple of 4. The first number above 100 that is a multiple of 6 but not of 4 is 102 "
             },
             {
               "type": "inline_math",
-              "latex": "\\text{HCF}(16,24)=8"
+              "latex": "(33+34+35=24+25+26+27)"
             },
             {
               "type": "text",
-              "text": ", so the answer is 8."
+              "text": "."
             }
           ]
         }
@@ -240,7 +192,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The sum of four consecutive odd numbers is 168. Find the largest of the four numbers."
+          "text": "How many numbers less than 1000 are the sum of three consecutive numbers, and also the sum of four consecutive numbers, and also the sum of five consecutive numbers?"
         }
       ],
       "marks": 2,
@@ -249,8 +201,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "45",
-        "canonical_latex": "45",
+        "canonical_answer": "17",
+        "canonical_latex": "17",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -262,15 +214,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "A sum of five consecutive numbers is "
             },
             {
               "type": "inline_math",
-              "latex": "8(n+2)=168"
+              "latex": "5(n+2)"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". Combine this with what you found in part (b)."
             }
           ]
         },
@@ -279,15 +231,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The largest number is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2n+7"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The number must be a multiple of 30 but not a multiple of 4. Which multiples of 30 are not multiples of 4?"
             }
           ]
         }
@@ -299,8 +243,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n+2=21\\;\\Rightarrow\\;n=19"
+              "type": "text",
+              "text": "It must be a multiple of 3, 2 and 5, so a multiple of 30, and not a multiple of 4. These are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30,90,150,\\ldots"
+            },
+            {
+              "type": "text",
+              "text": ": every second multiple of 30, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "60k+30"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -310,8 +270,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2(19)+7=45"
+              "type": "inline_math",
+              "latex": "60k+30<1000"
+            },
+            {
+              "type": "text",
+              "text": " for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=0"
+            },
+            {
+              "type": "text",
+              "text": " to 16: 17 numbers (30 is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9+10+11=6+7+8+9=4+5+6+7+8"
+            },
+            {
+              "type": "text",
+              "text": ")."
             }
           ]
         }
@@ -330,6 +310,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }

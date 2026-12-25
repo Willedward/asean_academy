@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g1-l5-702 — A point between parallel lines
+## g1-l5-702 — A hexagon with parallel opposite sides
 
 [Open this question in the HTML preview](index.html#g1-l5-702)
 
@@ -29,7 +29,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g1-l4-703 — An isosceles triangle and its exterior angle
+## g1-l4-703 — The points of a star
 
 [Open this question in the HTML preview](index.html#g1-l4-703)
 
@@ -40,12 +40,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g1-l5-704 — A chain of isosceles triangles
+## g1-l5-704 — Equal steps between two rays
 
 [Open this question in the HTML preview](index.html#g1-l5-704)
 
 - Outcome: `1.4`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -62,12 +62,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g1-l5-706 — A pentagon and a hexagon on one side
+## g1-l5-706 — A triangle inside a pentagon
 
 [Open this question in the HTML preview](index.html#g1-l5-706)
 
 - Outcome: `1.6`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

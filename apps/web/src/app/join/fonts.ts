@@ -19,12 +19,4 @@ export const fraunces = localFont({
   variable: "--font-display",
 });
 
-/** Handwriting for the founders' letter signatures only (Caveat, SIL Open Font Licence). */
-export const caveat = localFont({
-  src: [{ path: "../../living-islands/fonts/caveat-latin.woff2", weight: "400 700", style: "normal" }],
-  display: "swap",
-  fallback: ["cursive"],
-  variable: "--font-hand",
-});
-
-export const landingFontClasses = `${fraunces.variable} ${caveat.variable}`;
+export const landingFontClasses = fraunces.variable;

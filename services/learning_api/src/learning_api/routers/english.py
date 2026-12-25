@@ -32,6 +32,7 @@ from ..english_contracts import (
     EnglishCheckpointAttemptResponse,
     EnglishCheckpointNextQuestionResponse,
     EnglishCheckpointSessionResponse,
+    EnglishCompositionSave,
     EnglishCourseMapResponse,
     EnglishDiagnosticAttemptResponse,
     EnglishDiagnosticNextQuestionResponse,
@@ -478,6 +479,21 @@ async def submit_diagnostic_attempt(
             idempotency_key=idempotency_key,
         )
     )
+
+
+@router.put(
+    "/diagnostic-sessions/{session_id}/composition",
+    operation_id="saveEnglishMockComposition",
+    dependencies=[plan_feature("mocks")],
+    response_model=EnglishDiagnosticSessionResponse,
+    summary="Save or submit a timed English mock composition",
+)
+async def save_mock_composition(
+    session_id: UUID,
+    body: EnglishCompositionSave,
+    service: EnglishDiagnosticServiceDependency,
+) -> EnglishDiagnosticSessionResponse:
+    return _safe(lambda: service.save_composition(str(session_id), body.model_dump()))
 
 
 @router.get(

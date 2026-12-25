@@ -1,5 +1,7 @@
 "use client";
 
+import { LandingTheme } from "../screens/misc/interest/theme-switch";
+
 /* ------------------------------------------------------------------------------------------------
  * Preview only (not part of the app): the interest page in the reviewer frame (audit F-067, 2 Dec 2026).
  * The dark bar on top (Screen, Device, Language, Close), the phone or computer frame with a fake address bar, and the
@@ -49,17 +51,17 @@ export function InterestPreview({ state = "page", lang: lang0 = "en", onClose, o
     const langSeg = <PvSeg<Lang> cur={p.lang} label="Language" opts={[["en", "EN"], ["id", "ID"]]} onPick={p.changeLang} />;
     if (compact) return (
       <StageLayer layer="intL" label="Interest page" z={72} lang={p.lang}>
-        <div className="contents" onKeyDown={p.onKey}>
+        <LandingTheme onKeyDown={p.onKey}>
           <PvCompact title="Interest page" scroller={p.scrollRef} notes={notes} url={url(false)} sheet={p.sheet} toast={<PvToast text={p.toast} />}
             close={close} controls={<>{screenSeg}{langSeg}</>}>
             <div className={`in-phone min-h-full ${PAGE_SKIN}`}>{p.content}</div>
           </PvCompact>
-        </div>
+        </LandingTheme>
       </StageLayer>
     );
     return (
       <StageLayer layer="intL" label="Interest page" z={72} lang={p.lang}>
-        <div className="contents" onKeyDown={p.onKey}>
+        <LandingTheme onKeyDown={p.onKey}>
           <div className={PV_BAR}>
             <PvTitle title="Interest page" sub="The public sign-up page, before the beta. Brand look." />
             {screenSeg}
@@ -78,7 +80,7 @@ export function InterestPreview({ state = "page", lang: lang0 = "en", onClose, o
             )}
             <PvToast text={p.toast} />
           </div>
-        </div>
+        </LandingTheme>
       </StageLayer>
     );
   };

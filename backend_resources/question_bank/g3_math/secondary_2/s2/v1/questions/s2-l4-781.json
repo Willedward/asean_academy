@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s2-l4-781",
   "bank_key": "g3-sec2-s2-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "S2",
   "primary_outcome": "2.2",
-  "title": "A painted cube",
+  "title": "A cube with its corners removed",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A solid wooden cube is painted on all six faces and then cut into 27 identical small cubes. One small cube is picked at random. Give each answer as a fraction in its simplest form."
+      "text": "A solid cube of side 4 cm is painted on the outside and cut into unit cubes. The eight corner cubes are discarded. One remaining cube is chosen uniformly."
     }
   ],
   "parts": [
@@ -25,23 +25,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the probability that the small cube has exactly two painted faces."
+          "text": "How many remaining cubes have exactly two painted faces?"
         }
       ],
       "marks": 2,
       "primary_outcome": "2.2",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "4/9",
-        "canonical_latex": "\\frac{4}{9}",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "simplest_fraction"
-        }
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "24",
+        "canonical_latex": "24",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
       },
       "hints": [
         {
@@ -49,7 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Small cubes with two painted faces lie along an edge of the big cube, but not at a corner."
+              "text": "Locate cubes on edges."
             }
           ]
         },
@@ -58,7 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "A cube has 12 edges."
+              "text": "Exclude the two ends of each edge."
             }
           ]
         }
@@ -71,7 +69,7 @@
           "content": [
             {
               "type": "text",
-              "text": "One such cube on each of the 12 edges: 12 cubes."
+              "text": "Each of 12 edges has two non-corner cubes."
             }
           ]
         },
@@ -81,8 +79,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{12}{27}=\\frac{4}{9}"
+              "type": "text",
+              "text": "That gives 24."
             }
           ]
         }
@@ -94,7 +92,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the probability that the small cube has exactly one painted face."
+          "text": "Find the probability of exactly one painted face. Give a fraction in lowest terms."
         }
       ],
       "marks": 2,
@@ -103,8 +101,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "2/9",
-        "canonical_latex": "\\frac{2}{9}",
+        "canonical_expression": "3/7",
+        "canonical_latex": "\\frac{3}{7}",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -118,7 +116,7 @@
           "content": [
             {
               "type": "text",
-              "text": "These cubes are at the centre of a face of the big cube."
+              "text": "Look at the centre of each face."
             }
           ]
         },
@@ -127,7 +125,7 @@
           "content": [
             {
               "type": "text",
-              "text": "A cube has 6 faces."
+              "text": "Count only the remaining cubes in the denominator."
             }
           ]
         }
@@ -140,7 +138,7 @@
           "content": [
             {
               "type": "text",
-              "text": "One on each of the 6 faces: 6 cubes."
+              "text": "Each face has four interior squares. There are 24 such cubes among 56."
             }
           ]
         },
@@ -150,8 +148,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{6}{27}=\\frac{2}{9}"
+              "type": "text",
+              "text": "This gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{7}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -163,7 +169,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the probability that the small cube has at least two painted faces."
+          "text": "Find the probability of no painted faces. Give a fraction in lowest terms."
         }
       ],
       "marks": 1,
@@ -172,8 +178,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "20/27",
-        "canonical_latex": "\\frac{20}{27}",
+        "canonical_expression": "1/7",
+        "canonical_latex": "\\frac{1}{7}",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -187,7 +193,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The 8 corner cubes have three painted faces."
+              "text": "Look inside the original cube."
             }
           ]
         },
@@ -196,7 +202,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Add the corner cubes to the cubes from part (a)."
+              "text": "The inner side is two."
             }
           ]
         }
@@ -204,12 +210,20 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{12+8}{27}=\\frac{20}{27}"
+              "type": "text",
+              "text": "Eight of 56 are unpainted. The chance is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{7}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -228,6 +242,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "g1-l5-008",
   "bank_key": "g3-sec1-g1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "G1",
   "primary_outcome": "1.6",
-  "title": "Two regular polygons",
-  "difficulty": 5,
+  "title": "Three acute angles",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -20,15 +20,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "One regular polygon has 3 more sides than another. Each exterior angle of the polygon with fewer sides is "
+          "text": "A convex polygon has exactly three acute interior angles. Every one of its other interior angles is "
         },
         {
           "type": "inline_math",
-          "latex": "10^\\circ"
+          "latex": "170^\\circ"
         },
         {
           "type": "text",
-          "text": " larger than each exterior angle of the other polygon. Find the size of each interior angle of the polygon with more sides, in degrees."
+          "text": ". Find the greatest number of sides the polygon can have."
         }
       ],
       "marks": 5,
@@ -37,18 +37,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "150",
-        "canonical_latex": "150",
+        "canonical_answer": "11",
+        "canonical_latex": "11",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "°",
-          "accepted": [
-            "°"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -56,31 +50,7 @@
           "content": [
             {
               "type": "text",
-              "text": "A regular "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n"
-            },
-            {
-              "type": "text",
-              "text": "-sided polygon has exterior angles of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{360}{n}"
-            },
-            {
-              "type": "text",
-              "text": " degrees. Write "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{360}{n}-\\frac{360}{n+3}=10"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Use exterior angles. At a vertex with an acute interior angle, how big is the exterior angle?"
             }
           ]
         },
@@ -89,19 +59,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Clear the fractions to get "
+              "text": "The exterior angles add up to "
             },
             {
               "type": "inline_math",
-              "latex": "n(n+3)=108"
+              "latex": "360^\\circ"
             },
             {
               "type": "text",
-              "text": ". Try whole numbers for "
+              "text": ". The three at the acute vertices are each more than "
             },
             {
               "type": "inline_math",
-              "latex": "n"
+              "latex": "90^\\circ"
             },
             {
               "type": "text",
@@ -117,8 +87,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{360}{n}-\\frac{360}{n+3}=10"
+              "type": "text",
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " sides there are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n-3"
+            },
+            {
+              "type": "text",
+              "text": " angles of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "170^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", each with exterior angle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -128,8 +130,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "360(n+3)-360n=10n(n+3)\\;\\Rightarrow\\;n(n+3)=108"
+              "type": "text",
+              "text": "The three acute vertices have exterior angles that add up to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360-10(n-3)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -139,20 +149,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "n=9"
-            },
-            {
               "type": "text",
-              "text": ", since "
+              "text": "Each acute interior angle has an exterior angle greater than "
             },
             {
               "type": "inline_math",
-              "latex": "9\\times12=108"
+              "latex": "90^\\circ"
             },
             {
               "type": "text",
-              "text": ". The polygons have 9 and 12 sides."
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360-10(n-3)>270"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -162,12 +176,16 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "10(n-3)<90"
+            },
+            {
               "type": "text",
-              "text": "Each exterior angle of the 12-sided polygon is "
+              "text": ", so "
             },
             {
               "type": "inline_math",
-              "latex": "360\\div12=30^\\circ"
+              "latex": "n-3\\le8"
             },
             {
               "type": "text",
@@ -181,8 +199,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "180-30=150"
+              "type": "inline_math",
+              "latex": "n=11"
+            },
+            {
+              "type": "text",
+              "text": " works, e.g. acute angles "
+            },
+            {
+              "type": "inline_math",
+              "latex": "86^\\circ,87^\\circ,87^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " (exterior angles "
+            },
+            {
+              "type": "inline_math",
+              "latex": "94+93+93=280"
+            },
+            {
+              "type": "text",
+              "text": "). Greatest number: 11."
             }
           ]
         }
@@ -201,6 +239,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

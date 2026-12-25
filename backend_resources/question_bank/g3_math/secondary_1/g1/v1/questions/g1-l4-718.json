@@ -1,25 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "g1-l4-718",
   "bank_key": "g3-sec1-g1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "G1",
   "primary_outcome": "1.4",
-  "title": "Angles in a rhombus",
-  "difficulty": 4,
+  "title": "Diagonals of a regular polygon",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
-      "type": "text",
-      "text": "In rhombus "
-    },
-    {
       "type": "inline_math",
-      "latex": "ABCD"
+      "latex": "A"
     },
     {
       "type": "text",
@@ -27,7 +23,15 @@
     },
     {
       "type": "inline_math",
-      "latex": "\\angle ABC=(2x+10)^\\circ"
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "C"
     },
     {
       "type": "text",
@@ -35,7 +39,15 @@
     },
     {
       "type": "inline_math",
-      "latex": "\\angle BCD=(3x-5)^\\circ"
+      "latex": "D"
+    },
+    {
+      "type": "text",
+      "text": " are four consecutive vertices of a regular polygon, and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\angle BAC=12^\\circ"
     },
     {
       "type": "text",
@@ -49,15 +61,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\angle ABC"
-        },
-        {
-          "type": "text",
-          "text": ", in degrees."
+          "text": "How many sides does the polygon have?"
         }
       ],
       "marks": 3,
@@ -66,200 +70,16 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "80",
-        "canonical_latex": "80",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "°",
-          "accepted": [
-            "°"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
           "stage": 1,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "AB\\parallel DC"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\angle ABC"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\angle BCD"
-            },
-            {
-              "type": "text",
-              "text": " are interior angles adding up to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "180^\\circ"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5x+5=180"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "5x+5=180"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "x=35"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "2(35)+10=80"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "The diagonal "
-        },
-        {
-          "type": "inline_math",
-          "latex": "AC"
-        },
-        {
-          "type": "text",
-          "text": " is drawn. Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\angle BAC"
-        },
-        {
-          "type": "text",
-          "text": ", in degrees."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "1.4",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "50",
-        "canonical_latex": "50",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "°",
-          "accepted": [
-            "°"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "AB=BC"
-            },
-            {
-              "type": "text",
-              "text": ", so triangle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "ABC"
-            },
-            {
-              "type": "text",
-              "text": " is isosceles."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "The base angles are "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{180-80}{2}"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
           "content": [
             {
               "type": "text",
@@ -271,11 +91,229 @@
             },
             {
               "type": "text",
-              "text": " has "
+              "text": " is isosceles. Which two of its sides are equal?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use "
             },
             {
               "type": "inline_math",
+              "latex": "\\angle BAC"
+            },
+            {
+              "type": "text",
+              "text": " to find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle ABC"
+            },
+            {
+              "type": "text",
+              "text": ", the interior angle, and then the exterior angle."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
               "latex": "AB=BC"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BCA=\\angle BAC=12^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle ABC=180^\\circ-24^\\circ=156^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Each exterior angle is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "180^\\circ-156^\\circ=24^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "360\\div24=15"
+            },
+            {
+              "type": "text",
+              "text": " sides"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The diagonals "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BD"
+        },
+        {
+          "type": "text",
+          "text": " cross at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "X"
+        },
+        {
+          "type": "text",
+          "text": ". Find the acute angle between them, in degrees."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "1.4",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "24",
+        "canonical_latex": "24",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BCD"
+            },
+            {
+              "type": "text",
+              "text": " is also isosceles. What is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle CBD"
+            },
+            {
+              "type": "text",
+              "text": "?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Look at triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BXC"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "By the same reasoning "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle CBD=12^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", so in triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BXC"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BXC=180^\\circ-12^\\circ-12^\\circ=156^\\circ"
             },
             {
               "type": "text",
@@ -289,8 +327,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{180-80}{2}=50"
+              "type": "text",
+              "text": "The acute angle is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "180^\\circ-156^\\circ=24^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -309,6 +355,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

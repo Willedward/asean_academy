@@ -285,6 +285,16 @@ class EnglishEssayPrompt(EnglishModel):
     status: Literal["draft", "reviewed", "published", "retired"]
     content_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     provenance: EnglishProvenance
+    # Full-mock topics are kept out of essay practice so a mock stays unseen.
+    exposure_pool: Literal["essay_practice", "full_mock"] = "essay_practice"
+
+    @model_serializer(mode="wrap")
+    def _omit_default_exposure_pool(self, handler):
+        # Practice prompts serialise, hash and fingerprint exactly as before the field existed.
+        data = handler(self)
+        if isinstance(data, dict) and data.get("exposure_pool") == "essay_practice":
+            data.pop("exposure_pool", None)
+        return data
 
     @model_validator(mode="after")
     def prompt_is_evidence_bounded(self):
@@ -325,6 +335,7 @@ def essay_prompt_content_hash(prompt: EnglishEssayPrompt | dict) -> str:
             key: value
             for key, value in prompt.items()
             if key not in {"status", "content_sha256", "provenance"}
+            and not (key == "exposure_pool" and value == "essay_practice")
         }
     )
     canonical = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))

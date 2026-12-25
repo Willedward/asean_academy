@@ -1,35 +1,94 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g5-l4-014",
   "bank_key": "g3-sec1-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "G5",
   "primary_outcome": "5.2",
-  "title": "Area of a rectangular track",
-  "difficulty": 4,
+  "title": "Three semicircles",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
-  "status": "published",
-  "stem": [
-    {
-      "type": "text",
-      "text": "Use the schematic together with the measurements stated in the question. The diagram is not drawn to scale."
-    },
-    {
-      "type": "asset_ref",
-      "asset_key": "g5-l4-014-diagram"
-    }
-  ],
+  "status": "draft",
+  "stem": [],
   "parts": [
     {
       "position": 1,
       "label": null,
       "prompt": [
         {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
           "type": "text",
-          "text": "A rectangular track has outside dimensions (x + 4) m by (x + 2) m and inside dimensions x m by (x - 2) m. Its area is 88 m². Find x. Enter the numerical value only."
+          "text": " is a straight line 14 cm long, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " is a point on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " (you are not told where). Semicircles are drawn on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CB"
+        },
+        {
+          "type": "text",
+          "text": " as diameters, all on the same side of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": ". The region inside the large semicircle but outside the two small ones is shaded. Find the perimeter of the shaded region, in cm. Take "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": " as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{22}{7}"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 4,
@@ -38,12 +97,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
+        "canonical_answer": "44",
+        "canonical_latex": "44",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -51,7 +116,23 @@
           "content": [
             {
               "type": "text",
-              "text": "The track area is outside area minus inside area."
+              "text": "The perimeter is made of three arcs. Call "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC=x"
+            },
+            {
+              "type": "text",
+              "text": " cm, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "CB=(14-x)"
+            },
+            {
+              "type": "text",
+              "text": " cm."
             }
           ]
         },
@@ -60,15 +141,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Expand "
+              "text": "Add the lengths of the two small arcs. What happens to "
             },
             {
               "type": "inline_math",
-              "latex": "(x+4)(x+2)-x(x-2)=88"
+              "latex": "x"
             },
             {
               "type": "text",
-              "text": "."
+              "text": "?"
             }
           ]
         }
@@ -76,276 +157,85 @@
       "solution": [
         {
           "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(x+4)(x+2)-x(x-2)=88"
+              "type": "text",
+              "text": "The boundary is the large arc and the two small arcs."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 2
+          ]
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "8x+8=88"
+              "type": "text",
+              "text": "Large arc "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac12\\pi\\times14=7\\pi"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
+          ]
         },
         {
           "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=10"
+              "type": "text",
+              "text": "Small arcs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac12\\pi x+\\frac12\\pi(14-x)=7\\pi"
+            },
+            {
+              "type": "text",
+              "text": ", whatever "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " is."
             }
-          ],
+          ]
+        },
+        {
+          "position": 4,
           "mark_type": "A",
-          "mark_value": 1
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Perimeter "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=14\\pi=14\\times\\frac{22}{7}=44"
+            },
+            {
+              "type": "text",
+              "text": " cm"
+            }
+          ]
         }
       ]
     }
   ],
   "total_marks": 4,
-  "assets": [
-    {
-      "asset_key": "g5-l4-014-diagram",
-      "kind": "geometry",
-      "format": "svg",
-      "path": "assets/g5-l4-014-diagram-r4.svg",
-      "alt_text": "A rectangular track shown as a shaded band between two rectangles. The outside rectangle is (x + 4) m by (x + 2) m and the inside rectangle is x m by (x − 2) m. Not drawn to scale.",
-      "generation_spec": {
-        "renderer": "nextscholar-sec1-mensuration-svg-v1",
-        "diagram_kind": "ring",
-        "question_key": "g5-l4-014",
-        "outcome": "5.2",
-        "template": "track_algebra",
-        "inputs": {
-          "outer_width": 4,
-          "outer_height": 2,
-          "inner_height": 2,
-          "area": {
-            "value": 88,
-            "unit": "m²"
-          },
-          "unit": "m"
-        },
-        "not_to_scale": true,
-        "dimensions": {
-          "expressions": [
-            "(x + 4) m",
-            "(x + 2) m",
-            "x m",
-            "(x − 2) m"
-          ]
-        },
-        "forbidden_visible_labels": [
-          "10",
-          "14",
-          "12",
-          "8"
-        ],
-        "unknowns": [],
-        "drawn_scale": 15.84,
-        "depth_factor": 0.5,
-        "figures": [
-          {
-            "type": "ring",
-            "outer": [
-              "A",
-              "B",
-              "C",
-              "D"
-            ],
-            "inner": [
-              "E",
-              "F",
-              "G",
-              "H"
-            ],
-            "uniform": true,
-            "widths": [],
-            "segments": [
-              "AB",
-              "BC",
-              "CD",
-              "DA",
-              "EF",
-              "FG",
-              "GH",
-              "HE"
-            ]
-          }
-        ],
-        "measures": [
-          {
-            "segment": "AB",
-            "label": "(x + 4) m",
-            "factor": 1.0,
-            "variable": "x",
-            "constant": 4.0
-          },
-          {
-            "segment": "DA",
-            "label": "(x + 2) m",
-            "factor": 1.0,
-            "variable": "x",
-            "constant": 2.0
-          },
-          {
-            "segment": "EF",
-            "label": "x m",
-            "factor": 1.0,
-            "variable": "x",
-            "constant": 0.0
-          },
-          {
-            "segment": "HE",
-            "label": "(x − 2) m",
-            "factor": 1.0,
-            "variable": "x",
-            "constant": -2.0
-          }
-        ],
-        "captions": [],
-        "shades": [
-          "outer-rectangle",
-          "inner-rectangle"
-        ],
-        "neutral_lengths": [
-          {
-            "variable": "x",
-            "drawn": 13.0,
-            "avoid": 10.0
-          }
-        ],
-        "viewbox": [
-          600.0,
-          366.0
-        ],
-        "points": {
-          "A": [
-            165.36,
-            277.6
-          ],
-          "B": [
-            434.64,
-            277.6
-          ],
-          "C": [
-            434.64,
-            40.0
-          ],
-          "D": [
-            165.36,
-            40.0
-          ],
-          "E": [
-            197.04,
-            245.92
-          ],
-          "F": [
-            402.96,
-            245.92
-          ],
-          "G": [
-            402.96,
-            71.68
-          ],
-          "H": [
-            197.04,
-            71.68
-          ]
-        },
-        "segments": [
-          {
-            "key": "AB",
-            "from": "A",
-            "to": "B",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "BC",
-            "from": "B",
-            "to": "C",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "CD",
-            "from": "C",
-            "to": "D",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "DA",
-            "from": "D",
-            "to": "A",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "EF",
-            "from": "E",
-            "to": "F",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "FG",
-            "from": "F",
-            "to": "G",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "GH",
-            "from": "G",
-            "to": "H",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "HE",
-            "from": "H",
-            "to": "E",
-            "hidden": false,
-            "role": "edge"
-          }
-        ],
-        "right_angles": [],
-        "labels": [
-          {
-            "text": "(x + 4) m",
-            "target": "segment:AB"
-          },
-          {
-            "text": "(x + 2) m",
-            "target": "segment:DA"
-          },
-          {
-            "text": "x m",
-            "target": "segment:EF"
-          },
-          {
-            "text": "(x − 2) m",
-            "target": "segment:HE"
-          }
-        ],
-        "relationships": [],
-        "min_phone_font_px": 13.13
-      },
-      "sha256": "306fc5ac9a516c797a59ec508eaaf3691f96b3210e6cc18ecd55f70b2b9655f2",
-      "width": 600,
-      "height": 366
-    }
-  ],
+  "assets": [],
   "provenance": {
     "authoring_method": "original_generated",
     "style_references": [
@@ -357,8 +247,8 @@
     ],
     "created_at": "2026-10-13T11:30:00+08:00",
     "authored_by": "OpenAI Codex",
-    "reviewed_at": "2026-12-11T18:16:23.247936+00:00",
-    "reviewed_by": "NextScholar content review",
-    "review_notes": "Diagram regenerated from the content data with nextscholar-sec1-mensuration-svg-v1; awaiting Mathematics and editorial review."
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

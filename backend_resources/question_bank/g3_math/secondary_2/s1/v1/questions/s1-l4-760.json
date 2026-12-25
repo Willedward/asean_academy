@@ -1,53 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s1-l4-760",
   "bank_key": "g3-sec2-s1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "S1",
   "primary_outcome": "1.7",
-  "title": "A stretched bar chart",
-  "difficulty": 4,
+  "title": "Pictures of the wrong size",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A bar chart shows the sales of two phones. Its vertical axis starts at "
-    },
-    {
-      "type": "inline_math",
-      "latex": "s"
-    },
-    {
-      "type": "text",
-      "text": ", and each 1 cm of height stands for "
-    },
-    {
-      "type": "inline_math",
-      "latex": "u"
-    },
-    {
-      "type": "text",
-      "text": " phones. The bar for phone "
-    },
-    {
-      "type": "inline_math",
-      "latex": "A"
-    },
-    {
-      "type": "text",
-      "text": " is 2 cm tall and stands for 250 phones. The bar for phone "
-    },
-    {
-      "type": "inline_math",
-      "latex": "B"
-    },
-    {
-      "type": "text",
-      "text": " is 7 cm tall and stands for 350 phones."
+      "text": "A shop sold 400 phones in 2023 and 900 phones in 2024. Designers show each year's sales as a square picture."
     }
   ],
   "parts": [
@@ -57,15 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "s"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "The first designer makes the area of each square proportional to the number of phones sold. The square for 2023 has sides of 4 cm. Find the length of a side of the square for 2024, in cm."
         }
       ],
       "marks": 3,
@@ -74,12 +34,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "210",
-        "canonical_latex": "210",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -87,23 +53,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Write two equations: "
+              "text": "The areas must be in the ratio "
             },
             {
               "type": "inline_math",
-              "latex": "s+2u=250"
+              "latex": "400:900"
             },
             {
               "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "s+7u=350"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": ". What does that mean for the sides?"
             }
           ]
         },
@@ -112,15 +70,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Subtract them to find "
+              "text": "If the areas are in the ratio "
             },
             {
               "type": "inline_math",
-              "latex": "u"
+              "latex": "4:9"
             },
             {
               "type": "text",
-              "text": " first."
+              "text": ", the sides are in the ratio "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2:3"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -132,8 +98,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "5u=100,\\quad u=20"
+              "type": "text",
+              "text": "Area ratio "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{900}{400}=\\frac{9}{4}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -143,8 +117,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "s+2(20)=250"
+              "type": "text",
+              "text": "Side ratio "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{3}{2}"
+            },
+            {
+              "type": "text",
+              "text": ", because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\left(\\frac{3}{2}\\right)^2=\\frac{9}{4}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -155,7 +145,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "s=210"
+              "latex": "4\\times\\frac{3}{2}=6\\text{ cm}"
             }
           ]
         }
@@ -167,58 +157,22 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The bar for "
-        },
-        {
-          "type": "inline_math",
-          "latex": "B"
-        },
-        {
-          "type": "text",
-          "text": " looks 3.5 times as tall as the bar for "
-        },
-        {
-          "type": "inline_math",
-          "latex": "A"
-        },
-        {
-          "type": "text",
-          "text": ". By what percentage are the sales of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "B"
-        },
-        {
-          "type": "text",
-          "text": " actually greater than the sales of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "A"
-        },
-        {
-          "type": "text",
-          "text": "?"
+          "text": "The second designer makes the side of each square proportional to the number of phones sold, again with a side of 4 cm for 2023. How many times as large as the 2023 square does the 2024 square look, comparing their areas? Give your answer as a fraction."
         }
       ],
       "marks": 2,
       "primary_outcome": "1.7",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "40",
-        "canonical_latex": "40",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "%",
-          "accepted": [
-            "%"
-          ],
-          "required": false
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "81/16",
+        "canonical_latex": "\\frac{81}{16}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
         }
       },
       "hints": [
@@ -227,7 +181,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Compare the actual sales, 350 and 250."
+              "text": "Find the side of the 2024 square first."
             }
           ]
         },
@@ -236,23 +190,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Percentage increase = increase "
+              "text": "Its side is "
             },
             {
               "type": "inline_math",
-              "latex": "\\div"
+              "latex": "4\\times\\frac{9}{4}=9"
             },
             {
               "type": "text",
-              "text": " original "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\times100\\%"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " cm."
             }
           ]
         }
@@ -265,15 +211,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Increase: "
+              "text": "The 2024 side is "
             },
             {
               "type": "inline_math",
-              "latex": "350-250=100"
+              "latex": "4\\times\\frac{900}{400}=9"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " cm."
             }
           ]
         },
@@ -283,8 +229,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{100}{250}\\times100\\%=40\\%"
+              "type": "inline_math",
+              "latex": "\\frac{9^2}{4^2}=\\frac{81}{16}"
+            },
+            {
+              "type": "text",
+              "text": " (about 5 times as large, although sales only rose "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{9}{4}"
+            },
+            {
+              "type": "text",
+              "text": " times)."
             }
           ]
         }
@@ -303,6 +261,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

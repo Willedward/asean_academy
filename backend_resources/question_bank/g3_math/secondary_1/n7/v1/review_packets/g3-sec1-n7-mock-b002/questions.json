@@ -1,19 +1,40 @@
 [
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n7-l4-707",
     "bank_key": "g3-sec1-n7-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "N7",
     "primary_outcome": "7.3",
-    "title": "Two equations with the same solution",
-    "difficulty": 4,
+    "title": "Ink on the right side",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "A pupil copies "
+      },
+      {
+        "type": "inline_math",
+        "latex": "\\frac{x + 5}{3}"
+      },
+      {
+        "type": "text",
+        "text": " − "
+      },
+      {
+        "type": "inline_math",
+        "latex": "\\frac{x - 1}{4}"
+      },
+      {
+        "type": "text",
+        "text": " = 4. The original had a plus sign between the fractions and a different right side, but exactly the same solution."
+      }
+    ],
     "parts": [
       {
         "position": 1,
@@ -21,15 +42,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Solve "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\dfrac{3x-1}{4}-\\dfrac{x+1}{3}=\\dfrac{x-2}{6}+1"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "What was the original right side?"
           }
         ],
         "marks": 3,
@@ -38,8 +51,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "5",
-          "canonical_latex": "5",
+          "canonical_answer": "16",
+          "canonical_latex": "16",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -51,7 +64,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Multiply every term by 12, the LCM of 4, 3 and 6."
+                "text": "Work with the legible equation first."
               }
             ]
           },
@@ -59,12 +72,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "3(3x-1)-4(x+1)=2(x-2)+12"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "Clear both denominators together."
               }
             ]
           }
@@ -74,30 +83,19 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "3(3x-1)-4(x+1)=2(x-2)+12"
+                "type": "text",
+                "text": "4(x + 5) − 3(x − 1) = 48 gives x = 25."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 2
           },
           {
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "5x-7=2x+8"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x=5"
+                "type": "text",
+                "text": "The sum is 10 + 6 = 16."
               }
             ],
             "mark_type": "A",
@@ -111,27 +109,465 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The equation "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\dfrac{2x+k}{3}=x-1"
-          },
-          {
-            "type": "text",
-            "text": " has the same solution as the equation in part (a). Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "k"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "Keeping the plus sign, by how much must the right side fall if the second numerator changes from x − 1 to 1 − x and the solution stays fixed?"
           }
         ],
         "marks": 2,
         "primary_outcome": "7.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare the old term with the new term."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "A change of sign crosses zero."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The second term changes from 6 to −6."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The fall is 12."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n7-l4-708",
+    "bank_key": "g3-sec1-n7-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N7",
+    "primary_outcome": "7.3",
+    "title": "Two surfaces on a cycle track",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "A cyclist covers a 60 km route in 4 hours, riding at 12 km/h on gravel and 20 km/h on sealed road. There are no stops."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How many kilometres are gravel?"
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "7.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "30",
+          "canonical_latex": "30",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare with a journey entirely on sealed road."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Each gravel kilometre costs extra time."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "All sealed would take 3 hours. The extra hour equals x("
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{12}"
+              },
+              {
+                "type": "text",
+                "text": " − "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{20}"
+              },
+              {
+                "type": "text",
+                "text": ") = "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{x}{30}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 2
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "So x = 30 km."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "On the same route the sealed speed stays fixed. What constant gravel speed in km/h saves half an hour overall?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "7.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "15",
+          "canonical_latex": "15",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Keep the sealed time fixed."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Only gravel time falls."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The gravel now takes 3.5 − "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{30}{20}"
+              },
+              {
+                "type": "text",
+                "text": " = 2 hours."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Its speed is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{30}{2}"
+              },
+              {
+                "type": "text",
+                "text": " = 15 km/h."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n7-l5-709",
+    "bank_key": "g3-sec1-n7-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N7",
+    "primary_outcome": "7.3",
+    "title": "Two discounts in dispute",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "A voucher takes 6 dollars off an item. Applying a one-third discount to the price after using the voucher saves the same total amount as taking one fifth off the original price and then using a 6-dollar voucher plus an extra 2-dollar credit."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "What is the original price in dollars?"
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "7.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "30",
+          "canonical_latex": "30",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare the savings beyond the common voucher."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Only one percentage uses the reduced price."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The equation is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{p - 6}{3}"
+              },
+              {
+                "type": "text",
+                "text": " = "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{p}{5}"
+              },
+              {
+                "type": "text",
+                "text": " + 2. Hence 5p − 30 = 3p + 30."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 3
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The price is 30 dollars."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How many dollars are paid under the first offer?"
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "7.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "16",
+          "canonical_latex": "16",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Deduct the voucher first."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Keep two thirds."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The balance is 24 dollars. Two thirds is 16 dollars."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "If the price rises by 15 dollars, how much more in dollars does the second offer cost than the first?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "7.3",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
@@ -149,15 +585,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "A solution makes the equation true. Put your answer from part (a) in for "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "They start equal."
               }
             ]
           },
@@ -166,233 +594,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{10+k}{3}=4"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{10+k}{3}=4"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "k=2"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 5,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "n7-l4-708",
-    "bank_key": "g3-sec1-n7-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_1",
-    "topic_code": "N7",
-    "primary_outcome": "7.3",
-    "title": "There and back by bicycle",
-    "difficulty": 4,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "Siti cycles from her home to a lake at 18 km/h and back along the same road at 12 km/h. The two rides take 5 hours altogether."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "How far is the lake from her home?"
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "7.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "36",
-          "canonical_latex": "36",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "km",
-            "accepted": [
-              "km"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Let the distance be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "d"
-              },
-              {
-                "type": "text",
-                "text": " km. Time is distance divided by speed."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{d}{18}+\\frac{d}{12}=5"
-              },
-              {
-                "type": "text",
-                "text": " by multiplying by 36."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{d}{18}+\\frac{d}{12}=5"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "2d+3d=180"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "d=36"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find her average speed for the whole trip."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "7.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "14.4",
-          "canonical_latex": "14.4",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "km/h",
-            "accepted": [
-              "km/h"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Average speed is total distance divided by total time; it is not the average of 18 and 12."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "She rides "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2d"
-              },
-              {
-                "type": "text",
-                "text": " km in 5 hours."
+                "text": "Compare how much of the rise each passes on."
               }
             ]
           }
@@ -403,153 +605,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Total distance "
+                "text": "The extra amounts are 15 × "
               },
               {
                 "type": "inline_math",
-                "latex": "72"
+                "latex": "\\frac{4}{5}"
               },
               {
                 "type": "text",
-                "text": " km in "
-              },
-              {
-                "type": "inline_math",
-                "latex": "5"
-              },
-              {
-                "type": "text",
-                "text": " hours."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "14.4"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 5,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "n7-l5-709",
-    "bank_key": "g3-sec1-n7-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_1",
-    "topic_code": "N7",
-    "primary_outcome": "7.3",
-    "title": "Spending in three steps",
-    "difficulty": 5,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "Ravi spent "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\frac{2}{5}"
-      },
-      {
-        "type": "text",
-        "text": " of his money on a book. He then spent "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\frac{1}{3}"
-      },
-      {
-        "type": "text",
-        "text": " of the money he had left on a meal, and then $12 on a cinema ticket. He was left with "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\frac{1}{4}"
-      },
-      {
-        "type": "text",
-        "text": " of the money he started with."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "How much money did Ravi start with?"
-          }
-        ],
-        "marks": 4,
-        "primary_outcome": "7.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "80",
-          "canonical_latex": "80",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "$",
-            "accepted": [
-              "$"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Let him start with "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": " dollars. After the book he has "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{3}{5}x"
-              },
-              {
-                "type": "text",
-                "text": "; after the meal he keeps "
+                "text": " and 15 × "
               },
               {
                 "type": "inline_math",
@@ -557,42 +621,6 @@
               },
               {
                 "type": "text",
-                "text": " of that."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{2}{3}\\times\\frac{3}{5}x-12=\\frac{1}{4}x"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "After the book and meal: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{2}{3}\\times\\frac{3}{5}x=\\frac{2}{5}x"
-              },
-              {
-                "type": "text",
                 "text": "."
               }
             ],
@@ -603,185 +631,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{2}{5}x-12=\\frac{1}{4}x"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{3}{20}x=12"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x=80"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "How much did the meal cost?"
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "7.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "16",
-          "canonical_latex": "16",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "$",
-            "accepted": [
-              "$"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
                 "type": "text",
-                "text": "After the book he had "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{3}{5}\\times80"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "The meal was "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{3}"
-              },
-              {
-                "type": "text",
-                "text": " of that."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{3}\\times48=16"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "His sister started with $20 more than Ravi. She spent the same fractions on a book and a meal, and then $12 on a ticket. What fraction of her starting money did she have left? Give your answer in its simplest form."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "7.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "7/25",
-          "canonical_latex": "\\frac{7}{25}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "She starts with $100 and keeps "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{2}{5}"
-              },
-              {
-                "type": "text",
-                "text": " of it after the book and meal."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Subtract $12, then compare with $100."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "\\frac{2}{5}\\times100-12=28"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{28}{100}=\\frac{7}{25}"
+                "text": "The difference is 12 − 10 = 2 dollars."
               }
             ],
             "mark_type": "A",
@@ -802,370 +653,19 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n7-l5-710",
     "bank_key": "g3-sec1-n7-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "N7",
     "primary_outcome": "7.3",
-    "title": "Filling a tank with two pipes",
-    "difficulty": 5,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "Pipe A alone fills an empty tank in 6 hours. Pipe B alone fills it in 4 hours. So in one hour, A fills "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\frac{1}{6}"
-      },
-      {
-        "type": "text",
-        "text": " of the tank and B fills "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\frac{1}{4}"
-      },
-      {
-        "type": "text",
-        "text": " of it."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Starting with an empty tank, pipe A is opened. One hour later pipe B is opened too. How many hours after A was opened is the tank full?"
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "7.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "3",
-          "canonical_latex": "3",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "hours",
-            "accepted": [
-              "hours"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "After one hour, "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{6}"
-              },
-              {
-                "type": "text",
-                "text": " of the tank is full. Let both pipes then run for "
-              },
-              {
-                "type": "inline_math",
-                "latex": "t"
-              },
-              {
-                "type": "text",
-                "text": " hours."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{6}+t\\left(\\frac{1}{6}+\\frac{1}{4}\\right)=1"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{1}{6}+\\frac{5}{12}t=1"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{5}{12}t=\\frac{5}{6}\\;\\Rightarrow\\;t=2"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "text",
-                "text": "Total "
-              },
-              {
-                "type": "inline_math",
-                "latex": "1+2=3"
-              },
-              {
-                "type": "text",
-                "text": " hours."
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Another day, both pipes are opened together on an empty tank. After a while pipe B is turned off, and A carries on alone. The tank is full exactly 4 hours after the start. For how many minutes was pipe B open?"
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "7.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "80",
-          "canonical_latex": "80",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "minutes",
-            "accepted": [
-              "minutes"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Pipe A runs the whole 4 hours. Let B run for "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b"
-              },
-              {
-                "type": "text",
-                "text": " hours."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{4}{6}+\\frac{b}{4}=1"
-              },
-              {
-                "type": "text",
-                "text": ", then change hours to minutes."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{b}{4}=\\frac{1}{3}\\;\\Rightarrow\\;b=\\frac{4}{3}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "\\frac{4}{3}"
-              },
-              {
-                "type": "text",
-                "text": " hours is 80 minutes."
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "A drain empties a full tank in 12 hours. With A, B and the drain all open from the start, how many hours does the empty tank take to fill?"
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "7.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "3",
-          "canonical_latex": "3",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "hours",
-            "accepted": [
-              "hours"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "In one hour the tank gains "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{6}+\\frac{1}{4}-\\frac{1}{12}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Simplify that fraction, then solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "c\\times(\\text{that fraction})=1"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{2+3-1}{12}=\\frac{1}{3}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "c=3"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 7,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "n7-l4-711",
-    "bank_key": "g3-sec1-n7-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_1",
-    "topic_code": "N7",
-    "primary_outcome": "7.4",
-    "title": "Rows of chairs",
+    "title": "A repeating pump cycle",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1173,7 +673,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A teacher arranges the students of a year group on rows of chairs in a hall. When she puts 12 students in each row, 9 students have no seat. When she puts 14 students in each row, every row is used and the last row has 3 empty chairs. (Each row can hold 14 chairs.)"
+        "text": "Pump A fills a tank in 12 minutes, B in 18 minutes. Starting with an empty tank, they alternate, A for one minute then B for one minute, at constant rates until the tank is full."
       }
     ],
     "parts": [
@@ -1183,17 +683,17 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many rows are there?"
+            "text": "How many seconds does filling take?"
           }
         ],
         "marks": 3,
-        "primary_outcome": "7.4",
+        "primary_outcome": "7.3",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "6",
-          "canonical_latex": "6",
+          "canonical_answer": "860",
+          "canonical_latex": "860",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1205,15 +705,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let there be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "r"
-              },
-              {
-                "type": "text",
-                "text": " rows. Count the students in two ways."
+                "text": "Count full two-minute cycles first."
               }
             ]
           },
@@ -1221,20 +713,16 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "12r+9"
-              },
-              {
                 "type": "text",
-                "text": " students, and also "
+                "text": "Each cycle fills "
               },
               {
                 "type": "inline_math",
-                "latex": "14r-3"
+                "latex": "\\frac{5}{36}"
               },
               {
                 "type": "text",
-                "text": " students."
+                "text": " of the tank."
               }
             ]
           }
@@ -1244,30 +732,35 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "12r+9=14r-3"
+                "type": "text",
+                "text": "Seven cycles fill "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{35}{36}"
+              },
+              {
+                "type": "text",
+                "text": ". The last "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{36}"
+              },
+              {
+                "type": "text",
+                "text": " takes A one third of a minute."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 2
           },
           {
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2r=12"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "r=6"
+                "type": "text",
+                "text": "The total is 840 + 20 = 860 seconds."
               }
             ],
             "mark_type": "A",
@@ -1281,17 +774,17 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many students are there?"
+            "text": "How many whole minutes does B run?"
           }
         ],
         "marks": 2,
-        "primary_outcome": "7.4",
+        "primary_outcome": "7.3",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "81",
-          "canonical_latex": "81",
+          "canonical_answer": "7",
+          "canonical_latex": "7",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1303,7 +796,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use either expression from part (a)."
+                "text": "Identify the final pump."
               }
             ]
           },
@@ -1312,7 +805,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Check that the other expression gives the same number."
+                "text": "Count complete cycles."
               }
             ]
           }
@@ -1322,8 +815,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "12(6)+9"
+                "type": "text",
+                "text": "B finishes seven turns."
               }
             ],
             "mark_type": "M",
@@ -1333,20 +826,262 @@
             "position": 2,
             "content": [
               {
+                "type": "text",
+                "text": "That is 7 minutes."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "If B goes first instead, how many seconds does filling take?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "7.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "870",
+          "canonical_latex": "870",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The complete cycles do not change."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The slower pump now fills the last gap."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "B needs "
+              },
+              {
                 "type": "inline_math",
-                "latex": "81"
+                "latex": "\\frac{18}{36}"
               },
               {
                 "type": "text",
-                "text": " (and "
+                "text": " minute for the last "
               },
               {
                 "type": "inline_math",
-                "latex": "14(6)-3=81"
+                "latex": "\\frac{1}{36}"
               },
               {
                 "type": "text",
-                "text": " as well)."
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The time is 840 + 30 = 870 seconds."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 7,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n7-l4-711",
+    "bank_key": "g3-sec1-n7-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N7",
+    "primary_outcome": "7.4",
+    "title": "A rehearsal room",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Four pupils per bench leave six standing. If two benches are removed, six pupils per remaining bench leave two places empty."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How many pupils are there?"
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "7.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "46",
+          "canonical_latex": "46",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Count pupils in two ways."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Empty places are subtracted from capacity."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "For b benches, 4b + 6 = 6(b − 2) − 2, so b = 10."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 2
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "There are 46 pupils."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "If each bench seats five, what is the fewest benches needed for all the pupils?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "7.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "A partly filled bench counts."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Test the smaller whole number."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Nine benches seat only 45."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Ten are needed."
               }
             ],
             "mark_type": "A",
@@ -1367,7 +1102,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
@@ -1638,30 +1373,22 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n7-l5-713",
     "bank_key": "g3-sec1-n7-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "N7",
     "primary_outcome": "7.4",
-    "title": "Two moves between boxes",
-    "difficulty": 5,
+    "title": "A game with three purses",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "Box A holds 3 times as many marbles as box B. First, 24 marbles are moved from A to B. Next, "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\frac{1}{3}"
-      },
-      {
-        "type": "text",
-        "text": " of the marbles then in B are moved to A. Box A now holds twice as many marbles as box B."
+        "text": "Ana, Bo and Chi share 72 tokens. In that order, each takes one turn giving each of the other two as many tokens as that person currently holds. At the end all have equal numbers."
       }
     ],
     "parts": [
@@ -1671,7 +1398,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many marbles did box B hold at the start?"
+            "text": "How many tokens did Ana start with?"
           }
         ],
         "marks": 4,
@@ -1680,8 +1407,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "24",
-          "canonical_latex": "24",
+          "canonical_answer": "39",
+          "canonical_latex": "39",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1693,31 +1420,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let B start with "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b"
-              },
-              {
-                "type": "text",
-                "text": ". After the first move, A has "
-              },
-              {
-                "type": "inline_math",
-                "latex": "3b-24"
-              },
-              {
-                "type": "text",
-                "text": " and B has "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b+24"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Reverse the last turn first."
               }
             ]
           },
@@ -1726,23 +1429,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "After the second move, B keeps "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{2}{3}(b+24)"
-              },
-              {
-                "type": "text",
-                "text": " and A gains "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{3}(b+24)"
-              },
-              {
-                "type": "text",
-                "text": ". Set A equal to twice B."
+                "text": "A recipient had half their later amount."
               }
             ]
           }
@@ -1753,72 +1440,18 @@
             "content": [
               {
                 "type": "text",
-                "text": "After move 1: A "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=3b-24"
-              },
-              {
-                "type": "text",
-                "text": ", B "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=b+24"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Before Chi’s turn the counts were 12, 12, 48. Before Bo’s turn they were 6, 42, 24."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 3
           },
           {
             "position": 2,
             "content": [
               {
                 "type": "text",
-                "text": "After move 2: A "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=3b-24+\\frac{1}{3}(b+24)"
-              },
-              {
-                "type": "text",
-                "text": ", B "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=\\frac{2}{3}(b+24)"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "3b-24+\\frac{1}{3}(b+24)=\\frac{4}{3}(b+24)\\;\\Rightarrow\\;3b-24=b+24"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "b=24"
+                "text": "Ana started with 72 − 21 − 12 = 39."
               }
             ],
             "mark_type": "A",
@@ -1832,7 +1465,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many marbles were in box A after the first move?"
+            "text": "How many did Bo start with?"
           }
         ],
         "marks": 1,
@@ -1841,8 +1474,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "48",
-          "canonical_latex": "48",
+          "canonical_answer": "21",
+          "canonical_latex": "21",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1854,15 +1487,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "A started with "
-              },
-              {
-                "type": "inline_math",
-                "latex": "3\\times24"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Trace Bo’s holding backwards."
               }
             ]
           },
@@ -1871,7 +1496,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Subtract the 24 moved."
+                "text": "Only Bo’s own turn reduced it."
               }
             ]
           }
@@ -1881,11 +1506,11 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "72-24=48"
+                "type": "text",
+                "text": "Before Ana’s turn Bo had half of 42. This gives 21 tokens."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -1896,7 +1521,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Suppose instead that, after the first move, some marbles were moved from B to A so that A held 3 times as many as B. How many marbles were moved?"
+            "text": "How many did Chi start with?"
           }
         ],
         "marks": 2,
@@ -1905,8 +1530,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "24",
-          "canonical_latex": "24",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1918,15 +1543,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "After the first move, A and B each hold 48. Move "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k"
-              },
-              {
-                "type": "text",
-                "text": " from B to A."
+                "text": "Use conservation of tokens."
               }
             ]
           },
@@ -1935,15 +1552,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "48+k=3(48-k)"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Subtract the other two starting amounts."
               }
             ]
           }
@@ -1953,8 +1562,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "48+k=144-3k"
+                "type": "text",
+                "text": "The three amounts total 72."
               }
             ],
             "mark_type": "M",
@@ -1964,8 +1573,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "k=24"
+                "type": "text",
+                "text": "Chi had 72 − 39 − 21 = 12."
               }
             ],
             "mark_type": "A",
@@ -1986,27 +1595,27 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n7-l5-714",
     "bank_key": "g3-sec1-n7-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "N7",
     "primary_outcome": "7.4",
-    "title": "Three siblings' ages",
-    "difficulty": 5,
+    "title": "Two birthdays",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "The ages of three siblings add up to 43. The middle child is 4 years older than the youngest. In 3 years' time, the eldest will be twice as old as the youngest will be then."
+        "text": "Six years ago a parent was three times a child’s age. In six years the parent will be twice the child’s age. Their birthdays coincide."
       }
     ],
     "parts": [
@@ -2016,7 +1625,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How old is the youngest now?"
+            "text": "How old is the child now, in years?"
           }
         ],
         "marks": 4,
@@ -2025,18 +1634,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "9",
-          "canonical_latex": "9",
+          "canonical_answer": "18",
+          "canonical_latex": "18",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "years",
-            "accepted": [
-              "years"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -2044,31 +1647,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let the youngest be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y"
-              },
-              {
-                "type": "text",
-                "text": ". In 3 years the eldest will be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2(y+3)"
-              },
-              {
-                "type": "text",
-                "text": ", so the eldest is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2(y+3)-3"
-              },
-              {
-                "type": "text",
-                "text": " now."
+                "text": "The age gap never changes."
               }
             ]
           },
@@ -2077,7 +1656,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Add the three ages and set the total to 43."
+                "text": "Six years ago the gap was twice the child’s age then."
               }
             ]
           }
@@ -2088,48 +1667,18 @@
             "content": [
               {
                 "type": "text",
-                "text": "Eldest now: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2(y+3)-3=2y+3"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "For current age x, 2(x − 6) = x + 6."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 3
           },
           {
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "y+(y+4)+(2y+3)=43"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "4y=36"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "y=9"
+                "type": "text",
+                "text": "The child is 18."
               }
             ],
             "mark_type": "A",
@@ -2143,7 +1692,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many years ago was the eldest's age equal to the sum of the other two siblings' ages?"
+            "text": "How old is the parent now?"
           }
         ],
         "marks": 2,
@@ -2152,18 +1701,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "1",
-          "canonical_latex": "1",
+          "canonical_answer": "42",
+          "canonical_latex": "42",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "years",
-            "accepted": [
-              "years"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -2171,15 +1714,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The ages now are 9, 13 and 21. Go back "
-              },
-              {
-                "type": "inline_math",
-                "latex": "t"
-              },
-              {
-                "type": "text",
-                "text": " years."
+                "text": "Use the earlier birthday."
               }
             ]
           },
@@ -2188,15 +1723,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "21-t=(9-t)+(13-t)"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Advance both ages by six."
               }
             ]
           }
@@ -2206,8 +1733,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "21-t=22-2t"
+                "type": "text",
+                "text": "3 × 12 + 6 = 42."
               }
             ],
             "mark_type": "M",
@@ -2217,8 +1744,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "t=1"
+                "type": "text",
+                "text": "The parent is 42."
               }
             ],
             "mark_type": "A",
@@ -2232,15 +1759,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "In how many years' time will the eldest be "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{3}{2}"
-          },
-          {
-            "type": "text",
-            "text": " times as old as the middle child?"
+            "text": "In how many years will the child be two thirds of the parent’s age?"
           }
         ],
         "marks": 2,
@@ -2249,18 +1768,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "3",
-          "canonical_latex": "3",
+          "canonical_answer": "30",
+          "canonical_latex": "30",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "years",
-            "accepted": [
-              "years"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -2268,31 +1781,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "In "
-              },
-              {
-                "type": "inline_math",
-                "latex": "t"
-              },
-              {
-                "type": "text",
-                "text": " years the eldest is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "21+t"
-              },
-              {
-                "type": "text",
-                "text": " and the middle child is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "13+t"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Write both ages at the same future date."
               }
             ]
           },
@@ -2301,15 +1790,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2(21+t)=3(13+t)"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Add the same time to each."
               }
             ]
           }
@@ -2319,8 +1800,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "42+2t=39+3t"
+                "type": "text",
+                "text": "3(18 + t) = 2(42 + t)."
               }
             ],
             "mark_type": "M",
@@ -2330,8 +1811,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "t=3"
+                "type": "text",
+                "text": "So t = 30 years."
               }
             ],
             "mark_type": "A",
@@ -2352,7 +1833,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   }
 ]

@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n7-l4-715 — An equation with a letter
+## n7-l4-715 — Two readings of a smudge
 
 [Open this question in the HTML preview](index.html#n7-l4-715)
 
@@ -18,18 +18,18 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l4-716 — A shared solution and a fraction
+## n7-l4-716 — Two balances
 
 [Open this question in the HTML preview](index.html#n7-l4-716)
 
 - Outcome: `7.3`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l4-717 — Running and walking
+## n7-l4-717 — A moving walkway
 
 [Open this question in the HTML preview](index.html#n7-l4-717)
 
@@ -40,12 +40,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l5-718 — Sharing a sack of rice
+## n7-l5-718 — A travelling rice mill
 
 [Open this question in the HTML preview](index.html#n7-l5-718)
 
 - Outcome: `7.3`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -62,34 +62,34 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l4-720 — Spoiled fruit
+## n7-l4-720 — A damaged consignment
 
 [Open this question in the HTML preview](index.html#n7-l4-720)
 
 - Outcome: `7.4`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l5-721 — Reversing the digits
+## n7-l5-721 — The backwards locker number
 
 [Open this question in the HTML preview](index.html#n7-l5-721)
 
 - Outcome: `7.4`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l5-722 — Price changes in two steps
+## n7-l5-722 — The price on the label
 
 [Open this question in the HTML preview](index.html#n7-l5-722)
 
 - Outcome: `7.4`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

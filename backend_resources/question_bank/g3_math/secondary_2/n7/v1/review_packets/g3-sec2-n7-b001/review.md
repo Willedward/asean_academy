@@ -51,7 +51,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l4-501 — A two-digit number and its reversal
+## n7-l4-501 — Walking down a moving escalator
 
 [Open this question in the HTML preview](index.html#n7-l4-501)
 

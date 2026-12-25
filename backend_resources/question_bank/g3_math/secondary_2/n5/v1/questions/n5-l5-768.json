@@ -1,29 +1,53 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n5-l5-768",
   "bank_key": "g3-sec2-n5-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "N5",
   "primary_outcome": "5.12",
-  "title": "Reshaping a square plot",
-  "difficulty": 5,
+  "title": "Reversing the digits",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A square plot of land has sides of "
+      "text": "A two-digit whole number has tens digit "
     },
     {
       "type": "inline_math",
-      "latex": "x"
+      "latex": "a"
     },
     {
       "type": "text",
-      "text": " m."
+      "text": " and units digit "
+    },
+    {
+      "type": "inline_math",
+      "latex": "b"
+    },
+    {
+      "type": "text",
+      "text": ", so it is "
+    },
+    {
+      "type": "inline_math",
+      "latex": "10a+b"
+    },
+    {
+      "type": "text",
+      "text": ". Reversing its digits gives the number "
+    },
+    {
+      "type": "inline_math",
+      "latex": "10b+a"
+    },
+    {
+      "type": "text",
+      "text": "."
     }
   ],
   "parts": [
@@ -33,11 +57,11 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The plot is changed into a rectangle by making one pair of sides 3 m longer and the other pair 2 m shorter. The area does not change. Find "
+          "text": "Expand and simplify "
         },
         {
           "type": "inline_math",
-          "latex": "x"
+          "latex": "(10a+b)^2-(10b+a)^2"
         },
         {
           "type": "text",
@@ -48,14 +72,19 @@
       "primary_outcome": "5.9",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "6",
-        "canonical_latex": "6",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "99*a^2-99*b^2",
+        "canonical_latex": "99a^2-99b^2",
+        "variables": [
+          "a",
+          "b"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "expanded"
+        }
       },
       "hints": [
         {
@@ -63,23 +92,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The rectangle measures "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(x+3)"
-            },
-            {
-              "type": "text",
-              "text": " m by "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(x-2)"
-            },
-            {
-              "type": "text",
-              "text": " m."
+              "text": "Expand each square separately."
             }
           ]
         },
@@ -88,31 +101,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Expand "
+              "text": "The terms in "
             },
             {
               "type": "inline_math",
-              "latex": "(x+3)(x-2)"
+              "latex": "ab"
             },
             {
               "type": "text",
-              "text": " and set it equal to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x^2"
-            },
-            {
-              "type": "text",
-              "text": ". The "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x^2"
-            },
-            {
-              "type": "text",
-              "text": " terms cancel."
+              "text": " cancel."
             }
           ]
         }
@@ -125,7 +122,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "(x+3)(x-2)=x^2"
+              "latex": "(10a+b)^2=100a^2+20ab+b^2"
             }
           ]
         },
@@ -136,7 +133,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x^2+x-6=x^2"
+              "latex": "(10b+a)^2=100b^2+20ab+a^2"
             }
           ]
         },
@@ -147,7 +144,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x=6"
+              "latex": "99a^2-99b^2"
             }
           ]
         }
@@ -159,7 +156,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "For a different square, the same change makes the area 10 m² larger. Find the side of this square, in m."
+          "text": "The square of a two-digit number is 1188 more than the square of the number formed by reversing its digits. Find the number."
         }
       ],
       "marks": 2,
@@ -168,117 +165,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "16",
-        "canonical_latex": "16",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "m",
-          "accepted": [
-            "m"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(x+3)(x-2)=x^2+10"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "x-6=10"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "x^2+x-6=x^2+10"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "x=16"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "The square in part (a) is changed instead by making one pair of sides "
-        },
-        {
-          "type": "inline_math",
-          "latex": "a"
-        },
-        {
-          "type": "text",
-          "text": " m longer and the other pair "
-        },
-        {
-          "type": "inline_math",
-          "latex": "a"
-        },
-        {
-          "type": "text",
-          "text": " m shorter. The area decreases by 9 m². Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "a"
-        },
-        {
-          "type": "text",
-          "text": "."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "5.12",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "3",
-        "canonical_latex": "3",
+        "canonical_answer": "42",
+        "canonical_latex": "42",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -290,11 +178,11 @@
           "content": [
             {
               "type": "text",
-              "text": "The new area is "
+              "text": "Use part (a): "
             },
             {
               "type": "inline_math",
-              "latex": "(6+a)(6-a)"
+              "latex": "99(a^2-b^2)=1188"
             },
             {
               "type": "text",
@@ -306,12 +194,16 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "a^2-b^2=12"
+            },
+            {
               "type": "text",
-              "text": "Use "
+              "text": ". Factorise it as "
             },
             {
               "type": "inline_math",
-              "latex": "(6+a)(6-a)=36-a^2"
+              "latex": "(a-b)(a+b)"
             },
             {
               "type": "text",
@@ -327,8 +219,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "36-a^2=36-9"
+              "type": "inline_math",
+              "latex": "a^2-b^2=12"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(a-b)(a+b)=12"
+            },
+            {
+              "type": "text",
+              "text": "; the two brackets are both odd or both even, so they are 2 and 6."
             }
           ]
         },
@@ -338,8 +242,138 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "a=3"
+              "type": "inline_math",
+              "latex": "a=4"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=2"
+            },
+            {
+              "type": "text",
+              "text": ": the number is 42."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find all the two-digit numbers whose square is 3168 more than the square of the number formed by reversing their digits. Give them in increasing order."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.12",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "ordered_numeric_list",
+        "canonical_expression": "[62,97]",
+        "canonical_latex": "62,\\;97",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "order": "ascending",
+          "allow_equivalent_fractions": true
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "(a-b)(a+b)=32"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "a-b"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a+b"
+            },
+            {
+              "type": "text",
+              "text": " are both even. Try each such factor pair of 32."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "(a-b)(a+b)=32"
+            },
+            {
+              "type": "text",
+              "text": " with both brackets even: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\times16"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4\\times8"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "a=9,b=7"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a=6,b=2"
+            },
+            {
+              "type": "text",
+              "text": ": the numbers are 62 and 97."
             }
           ]
         }
@@ -358,6 +392,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

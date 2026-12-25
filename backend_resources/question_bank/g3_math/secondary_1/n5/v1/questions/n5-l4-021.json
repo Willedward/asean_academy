@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n5-l4-021",
   "bank_key": "g3-sec1-n5-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N5",
   "primary_outcome": "5.5",
-  "title": "Two sequences cross",
-  "difficulty": 4,
+  "title": "Numbers in both sequences",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -28,7 +28,7 @@
         },
         {
           "type": "text",
-          "text": " is 7, 12, 17, 22, … and sequence "
+          "text": " is 4, 11, 18, 25, … and sequence "
         },
         {
           "type": "inline_math",
@@ -36,47 +36,7 @@
         },
         {
           "type": "text",
-          "text": " is 100, 97, 94, 91, … Both sequences continue in the same way. Find the smallest value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "n"
-        },
-        {
-          "type": "text",
-          "text": " for which the "
-        },
-        {
-          "type": "inline_math",
-          "latex": "n"
-        },
-        {
-          "type": "text",
-          "text": "th term of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "P"
-        },
-        {
-          "type": "text",
-          "text": " is greater than the "
-        },
-        {
-          "type": "inline_math",
-          "latex": "n"
-        },
-        {
-          "type": "text",
-          "text": "th term of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "Q"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": " is 6, 11, 16, 21, … Both sequences go on in the same way for ever. The numbers that appear in both sequences, written in increasing order, form a new sequence. Find the 20th number of the new sequence."
         }
       ],
       "marks": 5,
@@ -85,8 +45,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "13",
-        "canonical_latex": "13",
+        "canonical_answer": "676",
+        "canonical_latex": "676",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -98,31 +58,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n"
-            },
-            {
-              "type": "text",
-              "text": "th term of each sequence. "
-            },
-            {
-              "type": "inline_math",
-              "latex": "Q"
-            },
-            {
-              "type": "text",
-              "text": " goes down by 3 each time, so its rule starts with "
-            },
-            {
-              "type": "inline_math",
-              "latex": "-3n"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Find the first number that is in both sequences. Then ask: how far must you go to reach the next one?"
             }
           ]
         },
@@ -131,31 +67,23 @@
           "content": [
             {
               "type": "text",
-              "text": "The rules are "
+              "text": "From one common number, "
             },
             {
               "type": "inline_math",
-              "latex": "5n+2"
+              "latex": "P"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": " moves in steps of 7 and "
             },
             {
               "type": "inline_math",
-              "latex": "103-3n"
+              "latex": "Q"
             },
             {
               "type": "text",
-              "text": ". Find where they are equal; the answer to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "8n=101"
-            },
-            {
-              "type": "text",
-              "text": " is not a whole number, so take the next whole number."
+              "text": " in steps of 5. When do both land on the same number again?"
             }
           ]
         }
@@ -168,14 +96,6 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "n"
-            },
-            {
-              "type": "text",
-              "text": "th term of "
-            },
-            {
-              "type": "inline_math",
               "latex": "P"
             },
             {
@@ -184,7 +104,23 @@
             },
             {
               "type": "inline_math",
-              "latex": "5n+2"
+              "latex": "7n-3"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5n+1"
             },
             {
               "type": "text",
@@ -198,28 +134,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "n"
-            },
-            {
               "type": "text",
-              "text": "th term of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "Q"
-            },
-            {
-              "type": "text",
-              "text": ": "
-            },
-            {
-              "type": "inline_math",
-              "latex": "103-3n"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The first number in both is 11."
             }
           ]
         },
@@ -229,8 +145,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "5n+2=103-3n\\;\\Rightarrow\\;8n=101"
+              "type": "text",
+              "text": "From a common number, the next common number is the smallest step that is a multiple of both 7 and 5, which is 35."
             }
           ]
         },
@@ -240,8 +156,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n=12.625"
+              "type": "text",
+              "text": "So the new sequence is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "11,46,81,\\ldots"
+            },
+            {
+              "type": "text",
+              "text": ", with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": "th term "
+            },
+            {
+              "type": "inline_math",
+              "latex": "35n-24"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -252,7 +192,11 @@
           "content": [
             {
               "type": "text",
-              "text": "The smallest whole number above 12.625 is 13. (The 13th terms are 67 and 64.)"
+              "text": "20th number "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=35\\times20-24=676"
             }
           ]
         }
@@ -271,6 +215,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }

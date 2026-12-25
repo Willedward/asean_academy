@@ -7,56 +7,56 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n5-l5-765 — The lens formula
+## n5-l5-765 — Average speed there and back
 
 [Open this question in the HTML preview](index.html#n5-l5-765)
 
 - Outcome: `5.10`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l5-766 — Diagonals of polygons
+## n5-l5-766 — Joining two tournaments
 
 [Open this question in the HTML preview](index.html#n5-l5-766)
 
 - Outcome: `5.11`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l5-767 — A number and its reciprocal
+## n5-l5-767 — Squares that cannot be negative
 
 [Open this question in the HTML preview](index.html#n5-l5-767)
 
 - Outcome: `5.12`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l5-768 — Reshaping a square plot
+## n5-l5-768 — Reversing the digits
 
 [Open this question in the HTML preview](index.html#n5-l5-768)
 
 - Outcome: `5.12`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l5-769 — Grouping a cubic
+## n5-l5-769 — Grouping to factorise
 
 [Open this question in the HTML preview](index.html#n5-l5-769)
 
 - Outcome: `5.13`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -73,18 +73,18 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l5-771 — A sum that collapses
+## n5-l5-771 — Three pipes
 
 [Open this question in the HTML preview](index.html#n5-l5-771)
 
 - Outcome: `5.16`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l4-772 — Squares of odd numbers
+## n5-l4-772 — Corners of a block of numbers
 
 [Open this question in the HTML preview](index.html#n5-l4-772)
 

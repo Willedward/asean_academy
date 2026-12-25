@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { standingHornbillMarkup, type Stage } from "../art/hornbill-art";
 import type { Player } from "../types";
+import { NsMark } from "./ns-logo";
 
 export type RailKey = "map" | "plan" | "practise" | "group" | "league" | "me";
 /** What can be shown as current: a tab, or the Help page (a real learner's "How to use NextScholar"). */
@@ -27,10 +28,7 @@ const ITEMS: { key: RailKey; label: string; Icon: typeof MapIcon; tbc?: boolean 
 export function Rail({ active, player, stage, due, onPick, onChip, streakLabel, streakDim, live }: { active: RailActive; player: Player; stage: Stage; due?: number; onPick?: (k: RailKey) => void; onChip?: (k: "streak" | "quests") => void; streakLabel?: string; streakDim?: boolean; live?: LiveNav }) {
   return (
     <nav aria-label="Main" className="flex w-[92px] flex-none flex-col items-center gap-1 border-r border-[#e4e1d8] bg-white py-4">
-      <svg viewBox="0 0 40 40" width={40} height={40} aria-label="NextScholar" className="mb-3">
-        <path d="M8 30 L30 8" stroke="#0f3d40" strokeWidth={6} strokeLinecap="round" />
-        <path d="M16 34 L34 16" stroke="#c87a1e" strokeWidth={6} strokeLinecap="round" />
-      </svg>
+      <NsMark size={44} className="mb-3" />
       {liveTabs(ITEMS, live).map(({ key, label, Icon, tbc }) => {
         const on = key === active;
         return (

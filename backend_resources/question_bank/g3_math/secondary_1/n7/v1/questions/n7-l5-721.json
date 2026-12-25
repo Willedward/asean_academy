@@ -1,37 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n7-l5-721",
   "bank_key": "g3-sec1-n7-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N7",
   "primary_outcome": "7.4",
-  "title": "Reversing the digits",
-  "difficulty": 5,
+  "title": "The backwards locker number",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A two-digit number has a tens digit that is 3 more than its units digit. Let the units digit be "
-    },
-    {
-      "type": "inline_math",
-      "latex": "u"
-    },
-    {
-      "type": "text",
-      "text": ", so the number is "
-    },
-    {
-      "type": "inline_math",
-      "latex": "10(u+3)+u=11u+30"
-    },
-    {
-      "type": "text",
-      "text": "."
+      "text": "A two-digit locker number is divisible by 13. Reversing its digits increases it by 36."
     }
   ],
   "parts": [
@@ -41,15 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "When the digits are reversed, the new number is "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{4}{7}"
-        },
-        {
-          "type": "text",
-          "text": " of the original number. Find the original number."
+          "text": "Find the original number."
         }
       ],
       "marks": 4,
@@ -58,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "63",
-        "canonical_latex": "63",
+        "canonical_answer": "26",
+        "canonical_latex": "26",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -71,31 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The reversed number has tens digit "
-            },
-            {
-              "type": "inline_math",
-              "latex": "u"
-            },
-            {
-              "type": "text",
-              "text": " and units digit "
-            },
-            {
-              "type": "inline_math",
-              "latex": "u+3"
-            },
-            {
-              "type": "text",
-              "text": ", so it is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "11u+3"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "How does reversing change the place values?"
             }
           ]
         },
@@ -104,15 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "7(11u+3)=4(11u+30)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The difference is nine times the digit gap."
             }
           ]
         }
@@ -121,60 +65,22 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 3,
           "content": [
             {
               "type": "text",
-              "text": "Reversed number: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "10u+(u+3)=11u+3"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The units digit is 4 greater. The candidates are 15, 26, 37, 48 and 59."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "77u+21=44u+120"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "33u=99\\;\\Rightarrow\\;u=3"
-            }
-          ]
-        },
-        {
-          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "text",
-              "text": "The number is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "63"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Only 26 is divisible by 13."
             }
           ]
         }
@@ -186,7 +92,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A different number of the same kind is 11 more than 6 times the sum of its digits. Find this number."
+          "text": "Find the sum of the original digits."
         }
       ],
       "marks": 2,
@@ -195,8 +101,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "41",
-        "canonical_latex": "41",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -208,15 +114,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The sum of the digits is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "u+(u+3)=2u+3"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Use both digits."
             }
           ]
         },
@@ -225,15 +123,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "11u+30=6(2u+3)+11"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Reversal preserves their sum."
             }
           ]
         }
@@ -245,8 +135,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "11u+30=12u+29"
+              "type": "text",
+              "text": "Add the tens and units digits."
             }
           ]
         },
@@ -256,20 +146,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "u=1"
-            },
-            {
               "type": "text",
-              "text": ", so the number is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "41"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The sum is 8."
             }
           ]
         }
@@ -281,7 +159,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "For every number of this kind, the original number minus the reversed number is always the same. Find this difference."
+          "text": "If the two digits were one apart instead, what would be the positive difference between the number and its reverse?"
         }
       ],
       "marks": 1,
@@ -290,8 +168,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "27",
-        "canonical_latex": "27",
+        "canonical_answer": "9",
+        "canonical_latex": "9",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -303,23 +181,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Subtract "
-            },
-            {
-              "type": "inline_math",
-              "latex": "11u+3"
-            },
-            {
-              "type": "text",
-              "text": " from "
-            },
-            {
-              "type": "inline_math",
-              "latex": "11u+30"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Consider one change in the tens place."
             }
           ]
         },
@@ -328,15 +190,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The "
-            },
-            {
-              "type": "inline_math",
-              "latex": "u"
-            },
-            {
-              "type": "text",
-              "text": " terms cancel."
+              "text": "The units place offsets part of it."
             }
           ]
         }
@@ -344,12 +198,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(11u+30)-(11u+3)=27"
+              "type": "text",
+              "text": "A change of 10 is offset by 1. The gap is 9."
             }
           ]
         }
@@ -368,6 +222,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s1-l4-721",
   "bank_key": "g3-sec1-s1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "S1",
   "primary_outcome": "1.4",
-  "title": "Pictures that grow too fast",
-  "difficulty": 4,
+  "title": "A forest of oversized trees",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A poster uses square pictures to show a company's sales. Year 1 sales are 400 units. For year 2, the designer draws a square whose sides are 3 times as long, to show that sales tripled."
+      "text": "In a pictogram, the second tree is drawn three times as wide and three times as tall as the first, with the same shape. Its height correctly shows the change in the number of trees planted. A reader instead uses the areas and reports an increase of 640 trees, using the correct starting number."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many times as large is the area of the year 2 square as the year 1 square?"
+          "text": "How many times as large is the second picture’s area?"
         }
       ],
       "marks": 1,
@@ -47,7 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Area depends on side length times side length."
+              "text": "Consider both dimensions."
             }
           ]
         },
@@ -55,12 +55,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "3\\times3"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Combine the two scale factors."
             }
           ]
         }
@@ -68,12 +64,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3^2=9"
+              "type": "text",
+              "text": "Area scales by 3 × 3. The factor is 9."
             }
           ]
         }
@@ -85,7 +81,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A reader judges the sales by the area of the squares. By how many units would this reader overestimate the year 2 sales?"
+          "text": "How many trees were actually planted in the first year?"
         }
       ],
       "marks": 2,
@@ -94,8 +90,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2400",
-        "canonical_latex": "2400",
+        "canonical_answer": "80",
+        "canonical_latex": "80",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -107,15 +103,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The reader thinks year 2 is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "9\\times400"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The reader reported an increase."
             }
           ]
         },
@@ -124,15 +112,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Actual year 2 sales are "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3\\times400"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Subtract the original one share from nine shares."
             }
           ]
         }
@@ -145,7 +125,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Reader: 3600; actual: 1200."
+              "text": "Eight original shares correspond to 640."
             }
           ]
         },
@@ -155,8 +135,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3600-1200=2400"
+              "type": "text",
+              "text": "The first year had 80."
             }
           ]
         }
@@ -168,7 +148,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "In year 3, sales are 4 times the year 1 sales. To show this correctly by area, how many times as long as the year 1 side should the year 3 side be?"
+          "text": "By how many trees did planting really increase?"
         }
       ],
       "marks": 2,
@@ -177,8 +157,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2",
-        "canonical_latex": "2",
+        "canonical_answer": "160",
+        "canonical_latex": "160",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -190,7 +170,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The area must be 4 times as large."
+              "text": "Return to the height key."
             }
           ]
         },
@@ -199,7 +179,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Which number squared gives 4?"
+              "text": "An increase excludes the starting value."
             }
           ]
         }
@@ -212,15 +192,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Area factor 4 = (length factor)"
-            },
-            {
-              "type": "inline_math",
-              "latex": "^2"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Height gives 3 × 80 = 240."
             }
           ]
         },
@@ -231,15 +203,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Length factor "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=2"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The increase was 240 − 80 = 160."
             }
           ]
         }
@@ -258,6 +222,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

@@ -7,51 +7,51 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## s1-l4-707 — Clubs chosen by boys and girls
+## s1-l4-707 — A double entry on the register
 
 [Open this question in the HTML preview](index.html#s1-l4-707)
 
 - Outcome: `1.1`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s1-l5-708 — Chess players in a club
+## s1-l5-708 — Entries on three registers
 
 [Open this question in the HTML preview](index.html#s1-l5-708)
 
 - Outcome: `1.1`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `9`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s1-l4-709 — Monthly sales on a line graph
+## s1-l4-709 — A cumulative line graph
 
 [Open this question in the HTML preview](index.html#s1-l4-709)
 
 - Outcome: `1.2`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s1-l4-710 — A pictogram of cars
+## s1-l4-710 — The lost pictogram key
 
 [Open this question in the HTML preview](index.html#s1-l4-710)
 
 - Outcome: `1.2`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s1-l4-711 — Favourite fruit
+## s1-l4-711 — An unlabelled sector
 
 [Open this question in the HTML preview](index.html#s1-l4-711)
 
@@ -62,23 +62,23 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s1-l5-712 — A pie chart that changes
+## s1-l5-712 — New voters in a reader poll
 
 [Open this question in the HTML preview](index.html#s1-l5-712)
 
 - Outcome: `1.2`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s1-l5-713 — Goals in a season
+## s1-l5-713 — Missing bars on a scoreboard
 
 [Open this question in the HTML preview](index.html#s1-l5-713)
 
 - Outcome: `1.2`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n5-l4-719",
   "bank_key": "g3-sec1-n5-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N5",
   "primary_outcome": "5.6",
-  "title": "Two triangles with equal perimeters",
+  "title": "A number wall",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,71 +15,31 @@
   "stem": [
     {
       "type": "text",
-      "text": "Triangle "
+      "text": "In a number wall, each brick holds the sum of the two bricks directly below it. A wall has 4 bricks in its bottom row, then 3, then 2, then 1 brick at the top. The bottom row is, from left to right, "
     },
     {
       "type": "inline_math",
-      "latex": "T"
+      "latex": "x"
     },
     {
       "type": "text",
-      "text": " has sides "
+      "text": ", "
     },
     {
       "type": "inline_math",
-      "latex": "(3x+2)"
+      "latex": "2x-1"
     },
     {
       "type": "text",
-      "text": " cm, "
+      "text": ", 5 and "
     },
     {
       "type": "inline_math",
-      "latex": "(2x-1)"
+      "latex": "x+3"
     },
     {
       "type": "text",
-      "text": " cm and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "(x+5)"
-    },
-    {
-      "type": "text",
-      "text": " cm. Triangle "
-    },
-    {
-      "type": "inline_math",
-      "latex": "U"
-    },
-    {
-      "type": "text",
-      "text": " has the same perimeter as triangle "
-    },
-    {
-      "type": "inline_math",
-      "latex": "T"
-    },
-    {
-      "type": "text",
-      "text": ". Two of its sides are "
-    },
-    {
-      "type": "inline_math",
-      "latex": "(4x-3)"
-    },
-    {
-      "type": "text",
-      "text": " cm and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "(x+1)"
-    },
-    {
-      "type": "text",
-      "text": " cm."
+      "text": "."
     }
   ],
   "parts": [
@@ -97,15 +57,7 @@
         },
         {
           "type": "text",
-          "text": ", for the third side of triangle "
-        },
-        {
-          "type": "inline_math",
-          "latex": "U"
-        },
-        {
-          "type": "text",
-          "text": ", in cm. Simplify your answer."
+          "text": ", for the number in the top brick. Simplify your answer."
         }
       ],
       "marks": 2,
@@ -114,8 +66,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "x+8",
-        "canonical_latex": "x+8",
+        "canonical_expression": "8*x+15",
+        "canonical_latex": "8x+15",
         "variables": [
           "x"
         ],
@@ -131,15 +83,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the perimeter of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "T"
-            },
-            {
-              "type": "text",
-              "text": " first."
+              "text": "Fill in the second row first."
             }
           ]
         },
@@ -148,215 +92,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Third side "
+              "text": "The second row is "
             },
             {
               "type": "inline_math",
-              "latex": "=(6x+6)-(4x-3)-(x+1)"
-            },
-            {
-              "type": "text",
-              "text": ". Take care with the signs."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Perimeter of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "T=6x+6"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "6x+6-4x+3-x-1=x+8"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "The two perimeters add up to 72 cm. Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "5.6",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "5",
-        "canonical_latex": "5",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Each perimeter is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "6x+6"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2(6x+6)=72"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "12x+12=72"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "x=5"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find the length of the longest side of triangle "
-        },
-        {
-          "type": "inline_math",
-          "latex": "U"
-        },
-        {
-          "type": "text",
-          "text": ", in cm."
-        }
-      ],
-      "marks": 1,
-      "primary_outcome": "5.6",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "17",
-        "canonical_latex": "17",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Use "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x=5"
-            },
-            {
-              "type": "text",
-              "text": " in all three sides of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "U"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "The sides are "
-            },
-            {
-              "type": "inline_math",
-              "latex": "4x-3"
+              "latex": "3x-1"
             },
             {
               "type": "text",
@@ -364,7 +104,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "x+1"
+              "latex": "2x+4"
             },
             {
               "type": "text",
@@ -384,12 +124,246 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "M",
           "mark_value": 1,
           "content": [
             {
               "type": "text",
-              "text": "The sides are 17, 6 and 13 cm, so the longest is 17 cm."
+              "text": "Rows: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x-1,\\ 2x+4,\\ x+8"
+            },
+            {
+              "type": "text",
+              "text": "; then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5x+3,\\ 3x+12"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Top: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8x+15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Now "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x=4"
+        },
+        {
+          "type": "text",
+          "text": ". The four bricks of the bottom row may be put in any order. Find the greatest possible number in the top brick."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "51",
+        "canonical_latex": "51",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "With bottom row "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p,q,r,s"
+            },
+            {
+              "type": "text",
+              "text": ", write the top brick in terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p,q,r,s"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The top is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p+3q+3r+s"
+            },
+            {
+              "type": "text",
+              "text": ". Which bricks should go in the middle?"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "With bottom row "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p,q,r,s"
+            },
+            {
+              "type": "text",
+              "text": " the top is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p+3q+3r+s"
+            },
+            {
+              "type": "text",
+              "text": ": the two middle bricks count 3 times."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The bricks are 4, 7, 5, 7. Put the two 7s in the middle: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4+21+21+5=51"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "With "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x=4"
+        },
+        {
+          "type": "text",
+          "text": ", how many different numbers can appear in the top brick when the bottom row is put in every possible order?"
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "5.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Only the choice of the two middle bricks matters."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The total of all four bricks is 23. The top is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "23+2\\times"
+            },
+            {
+              "type": "text",
+              "text": "(sum of the middle two)."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The middle pair can be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\{7,7\\},\\{4,7\\},\\{5,7\\},\\{4,5\\}"
+            },
+            {
+              "type": "text",
+              "text": ", with different sums, so 4 different numbers."
             }
           ]
         }
@@ -408,6 +382,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }

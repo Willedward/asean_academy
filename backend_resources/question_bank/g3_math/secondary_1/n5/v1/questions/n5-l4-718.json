@@ -1,21 +1,141 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n5-l4-718",
   "bank_key": "g3-sec1-n5-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N5",
   "primary_outcome": "5.5",
-  "title": "Rows of matchstick squares",
-  "difficulty": 4,
+  "title": "Numbers going back and forth",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A row of 1 square uses 4 matchsticks, a row of 2 squares uses 7 matchsticks and a row of 3 squares uses 10 matchsticks."
+      "text": "The whole numbers 1, 2, 3, … are written in order in four columns "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "C"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "D"
+    },
+    {
+      "type": "text",
+      "text": ", going back and forth: 1 is in "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A"
+    },
+    {
+      "type": "text",
+      "text": ", 2 in "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": ", 3 in "
+    },
+    {
+      "type": "inline_math",
+      "latex": "C"
+    },
+    {
+      "type": "text",
+      "text": ", 4 in "
+    },
+    {
+      "type": "inline_math",
+      "latex": "D"
+    },
+    {
+      "type": "text",
+      "text": ", then 5 in "
+    },
+    {
+      "type": "inline_math",
+      "latex": "C"
+    },
+    {
+      "type": "text",
+      "text": ", 6 in "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": ", 7 in "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A"
+    },
+    {
+      "type": "text",
+      "text": ", 8 in "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": ", 9 in "
+    },
+    {
+      "type": "inline_math",
+      "latex": "C"
+    },
+    {
+      "type": "text",
+      "text": ", 10 in "
+    },
+    {
+      "type": "inline_math",
+      "latex": "D"
+    },
+    {
+      "type": "text",
+      "text": ", 11 in "
+    },
+    {
+      "type": "inline_math",
+      "latex": "C"
+    },
+    {
+      "type": "text",
+      "text": ", and so on."
     }
   ],
   "parts": [
@@ -33,7 +153,7 @@
         },
         {
           "type": "text",
-          "text": ", for the number of matchsticks in a row of "
+          "text": ", for the "
         },
         {
           "type": "inline_math",
@@ -41,7 +161,15 @@
         },
         {
           "type": "text",
-          "text": " squares."
+          "text": "th number in column "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 2,
@@ -50,8 +178,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "3*n+1",
-        "canonical_latex": "3n+1",
+        "canonical_expression": "6*n-5",
+        "canonical_latex": "6n-5",
         "variables": [
           "n"
         ],
@@ -67,7 +195,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Each new square needs the same number of extra matchsticks."
+              "text": "Write down the first three numbers in column "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -76,15 +212,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The common difference is 3. Compare "
+              "text": "How many numbers are written between one visit to column "
             },
             {
               "type": "inline_math",
-              "latex": "3n"
+              "latex": "A"
             },
             {
               "type": "text",
-              "text": " with 4, 7, 10."
+              "text": " and the next?"
             }
           ]
         }
@@ -97,7 +233,23 @@
           "content": [
             {
               "type": "text",
-              "text": "The common difference is 3."
+              "text": "Column "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " holds 1, 7, 13, …: the pattern "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A,B,C,D,C,B"
+            },
+            {
+              "type": "text",
+              "text": " repeats every 6 numbers."
             }
           ]
         },
@@ -107,8 +259,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3n+1"
+              "type": "inline_math",
+              "latex": "6n-5"
             }
           ]
         }
@@ -120,7 +272,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Ali makes a row of squares. Ben makes a row with 5 more squares than Ali's. Together they use 119 matchsticks. How many squares are in Ali's row?"
+          "text": "How many of the numbers from 1 to 500 are written in column "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": "?"
         }
       ],
       "marks": 3,
@@ -129,8 +289,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "17",
-        "canonical_latex": "17",
+        "canonical_answer": "167",
+        "canonical_latex": "167",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -142,23 +302,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Ben's row has "
+              "text": "In each block of 6 numbers, how many go into column "
             },
             {
               "type": "inline_math",
-              "latex": "n+5"
+              "latex": "B"
             },
             {
               "type": "text",
-              "text": " squares, so it uses "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3(n+5)+1"
-            },
-            {
-              "type": "text",
-              "text": " matchsticks."
+              "text": ", and which ones?"
             }
           ]
         },
@@ -167,15 +319,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Column "
             },
             {
               "type": "inline_math",
-              "latex": "(3n+1)+(3n+16)=119"
+              "latex": "B"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " gets the numbers that leave remainder 2 or 0 when divided by 6."
             }
           ]
         }
@@ -187,8 +339,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(3n+1)+3(n+5)+1=119"
+              "type": "text",
+              "text": "In each block of 6, column "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " gets 2 numbers: those of the form "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6k+2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6k"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -198,8 +374,36 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "6n+17=119"
+              "type": "inline_math",
+              "latex": "6k+2\\le500"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2,8,\\ldots,500"
+            },
+            {
+              "type": "text",
+              "text": ", which is 84 numbers. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6k\\le500"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6,\\ldots,498"
+            },
+            {
+              "type": "text",
+              "text": ", which is 83 numbers."
             }
           ]
         },
@@ -209,8 +413,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n=17"
+              "type": "inline_math",
+              "latex": "84+83=167"
             }
           ]
         }
@@ -229,6 +433,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }

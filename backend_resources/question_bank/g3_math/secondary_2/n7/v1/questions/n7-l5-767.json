@@ -1,33 +1,25 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n7-l5-767",
   "bank_key": "g3-sec2-n7-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "N7",
   "primary_outcome": "7.6",
-  "title": "Possible triangles",
-  "difficulty": 5,
+  "title": "Which side is longest?",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A triangle has sides "
+      "text": "A triangle has sides of length 7 cm, "
     },
     {
       "type": "inline_math",
-      "latex": "x"
-    },
-    {
-      "type": "text",
-      "text": " cm, "
-    },
-    {
-      "type": "inline_math",
-      "latex": "(x+3)"
+      "latex": "(x+1)"
     },
     {
       "type": "text",
@@ -35,7 +27,7 @@
     },
     {
       "type": "inline_math",
-      "latex": "(2x-1)"
+      "latex": "(2x-4)"
     },
     {
       "type": "text",
@@ -47,7 +39,7 @@
     },
     {
       "type": "text",
-      "text": " is a whole number. Its perimeter is less than 40 cm. In any triangle, the two shorter sides together are longer than the third side."
+      "text": " is a whole number. In any triangle, the sum of the lengths of any two sides is greater than the length of the third side."
     }
   ],
   "parts": [
@@ -74,8 +66,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "9",
-        "canonical_latex": "9",
+        "canonical_answer": "11",
+        "canonical_latex": "11",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -87,15 +79,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The perimeter is "
+              "text": "Write down all three triangle inequalities. For large "
             },
             {
               "type": "inline_math",
-              "latex": "4x+2"
+              "latex": "x"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", which side is the longest?"
             }
           ]
         },
@@ -103,16 +95,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Solve "
-            },
-            {
               "type": "inline_math",
-              "latex": "4x+2<40"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "latex": "7+(x+1)>2x-4"
             }
           ]
         }
@@ -125,7 +109,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "4x+2<40,\\quad x<9.5"
+              "latex": "7+(x+1)>2x-4\\;\\Rightarrow\\;x<12"
             }
           ]
         },
@@ -135,8 +119,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=9"
+              "type": "text",
+              "text": "The largest whole number is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=11"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -165,8 +157,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "3",
-        "canonical_latex": "3",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -178,7 +170,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Check each side against the sum of the other two."
+              "text": "For small "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ", the side of 7 cm is the longest. Which inequality matters then?"
             }
           ]
         },
@@ -187,27 +187,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "x+(2x-1)>x+3"
-            },
-            {
-              "type": "text",
-              "text": " gives "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x>2"
-            },
-            {
-              "type": "text",
-              "text": ". The other two conditions always hold for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x\\ge1"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "latex": "(x+1)+(2x-4)>7"
             }
           ]
         }
@@ -219,8 +199,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x+(x+3)>2x-1\\text{ is always true.}"
+              "type": "inline_math",
+              "latex": "7+(2x-4)>x+1"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x>-2"
+            },
+            {
+              "type": "text",
+              "text": ", which always holds here."
             }
           ]
         },
@@ -231,7 +223,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x+2x-1>x+3,\\quad x>2"
+              "latex": "(x+1)+(2x-4)>7\\;\\Rightarrow\\;3x>10"
             }
           ]
         },
@@ -241,8 +233,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=3"
+              "type": "inline_math",
+              "latex": "x>3\\tfrac{1}{3}"
+            },
+            {
+              "type": "text",
+              "text": ", so the smallest whole number is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=4"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -263,8 +267,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "7",
-        "canonical_latex": "7",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -276,7 +280,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Count the whole numbers from your answer to part (b) to your answer to part (a)."
+              "text": "Count the whole numbers from part (b) to part (a)."
             }
           ]
         },
@@ -284,8 +288,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "From 3 to 9."
+              "type": "inline_math",
+              "latex": "x=4,5,\\ldots,11"
             }
           ]
         }
@@ -293,12 +297,16 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "7"
+              "type": "inline_math",
+              "latex": "x=4,5,\\ldots,11"
+            },
+            {
+              "type": "text",
+              "text": ": 8 triangles."
             }
           ]
         }
@@ -310,7 +318,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "One of these triangles is isosceles. Find its perimeter, in cm."
+          "text": "Find the sum of the perimeters of all the possible triangles that are isosceles."
         }
       ],
       "marks": 2,
@@ -319,8 +327,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "18",
-        "canonical_latex": "18",
+        "canonical_answer": "41",
+        "canonical_latex": "41",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -338,15 +346,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Two of the sides must be equal. Try "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x+3=2x-1"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "There are three ways for two sides to be equal. Check each one."
             }
           ]
         },
@@ -354,8 +354,28 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "x+1=7"
+            },
+            {
               "type": "text",
-              "text": "The other pairs give no allowed value of "
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x-4=7"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+1=2x-4"
+            },
+            {
+              "type": "text",
+              "text": ". Is each "
             },
             {
               "type": "inline_math",
@@ -363,7 +383,7 @@
             },
             {
               "type": "text",
-              "text": "."
+              "text": " a whole number from 4 to 11?"
             }
           ]
         }
@@ -375,8 +395,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x+3=2x-1,\\quad x=4"
+              "type": "text",
+              "text": "Sides 7 and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+1"
+            },
+            {
+              "type": "text",
+              "text": " equal: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=6"
+            },
+            {
+              "type": "text",
+              "text": ", giving sides 7, 7, 8. Sides 7 and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x-4"
+            },
+            {
+              "type": "text",
+              "text": " equal: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=5.5"
+            },
+            {
+              "type": "text",
+              "text": ", not a whole number."
             }
           ]
         },
@@ -387,15 +439,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Sides 4, 7 and 7: perimeter "
+              "text": "Sides "
             },
             {
               "type": "inline_math",
-              "latex": "18"
+              "latex": "x+1"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x-4"
+            },
+            {
+              "type": "text",
+              "text": " equal: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=5"
+            },
+            {
+              "type": "text",
+              "text": ", giving sides 7, 6, 6. Total "
+            },
+            {
+              "type": "inline_math",
+              "latex": "22+19=41"
+            },
+            {
+              "type": "text",
+              "text": " cm."
             }
           ]
         }
@@ -414,6 +490,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

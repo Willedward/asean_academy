@@ -1829,14 +1829,14 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 5,
+    "revision": 6,
     "stable_key": "n6-l5-504",
     "bank_key": "g3-sec2-n6-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "N6",
     "primary_outcome": "6.6",
-    "title": "Reconstruct a quadratic, then evaluate it",
+    "title": "The longest perimeter",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1849,47 +1849,31 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A quadratic "
+            "text": "A rectangle has two of its corners on the "
           },
           {
             "type": "inline_math",
-            "latex": "f(x)=ax^{2}+bx+c"
+            "latex": "x"
           },
           {
             "type": "text",
-            "text": " satisfies "
+            "text": "-axis and its other two corners on the graph of "
           },
           {
             "type": "inline_math",
-            "latex": "f(0)=0"
+            "latex": "y=16-x^2"
           },
           {
             "type": "text",
-            "text": ", "
+            "text": ", above the "
           },
           {
             "type": "inline_math",
-            "latex": "f(1)=2"
+            "latex": "x"
           },
           {
             "type": "text",
-            "text": ", and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "f(-1)=2"
-          },
-          {
-            "type": "text",
-            "text": ". Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "f(4)"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "-axis. Find the greatest possible perimeter of the rectangle."
           }
         ],
         "marks": 5,
@@ -1898,8 +1882,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "32",
-          "canonical_latex": "32",
+          "canonical_answer": "34",
+          "canonical_latex": "34",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1911,27 +1895,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use "
+                "text": "By symmetry, the top corners are "
               },
               {
                 "type": "inline_math",
-                "latex": "f(0)"
-              },
-              {
-                "type": "text",
-                "text": " to find "
-              },
-              {
-                "type": "inline_math",
-                "latex": "c"
-              },
-              {
-                "type": "text",
-                "text": ", then add and subtract the equations from "
-              },
-              {
-                "type": "inline_math",
-                "latex": "f(1)"
+                "latex": "(t,\\,16-t^2)"
               },
               {
                 "type": "text",
@@ -1939,7 +1907,15 @@
               },
               {
                 "type": "inline_math",
-                "latex": "f(-1)"
+                "latex": "(-t,\\,16-t^2)"
+              },
+              {
+                "type": "text",
+                "text": ". Write the perimeter in terms of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t"
               },
               {
                 "type": "text",
@@ -1952,15 +1928,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The sum isolates a while the difference isolates "
+                "text": "The perimeter "
               },
               {
                 "type": "inline_math",
-                "latex": "b"
+                "latex": "32+4t-2t^2"
               },
               {
                 "type": "text",
-                "text": "; reconstruct the rule before evaluating the final input."
+                "text": " does not factorise nicely. Find two values of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t"
+              },
+              {
+                "type": "text",
+                "text": " that give the same perimeter."
               }
             ]
           }
@@ -1970,87 +1954,112 @@
             "position": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "c=f(0)=0"
-              },
-              {
                 "type": "text",
-                "text": ". Adding "
+                "text": "The graph is symmetrical about the "
               },
               {
                 "type": "inline_math",
-                "latex": "f(1)"
+                "latex": "y"
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": "-axis, so the rectangle is "
               },
               {
                 "type": "inline_math",
-                "latex": "f(-1)"
+                "latex": "2t"
               },
               {
                 "type": "text",
-                "text": " gives "
+                "text": " wide and "
               },
               {
                 "type": "inline_math",
-                "latex": "2a+2c=4"
+                "latex": "16-t^2"
               },
               {
                 "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "a=2"
-              },
-              {
-                "type": "text",
-                "text": ". Subtracting gives "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2b=0"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b=0"
-              },
-              {
-                "type": "text",
-                "text": ". Hence "
-              },
-              {
-                "type": "inline_math",
-                "latex": "f(x)=2x^2"
-              },
-              {
-                "type": "text",
-                "text": ". "
-              },
-              {
-                "type": "display_math",
-                "latex": "f(4)=2(4)^2"
+                "text": " tall."
               }
             ],
             "mark_type": "M",
-            "mark_value": 4
+            "mark_value": 1
           },
           {
             "position": 2,
             "content": [
               {
                 "type": "text",
-                "text": "So "
+                "text": "Perimeter "
               },
               {
+                "type": "inline_math",
+                "latex": "=2(2t)+2(16-t^2)=32+4t-2t^2"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "32+4t-2t^2=32+2t(2-t)"
+              },
+              {
+                "type": "text",
+                "text": ", which is 32 at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=0"
+              },
+              {
+                "type": "text",
+                "text": " and at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=2"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "text",
+                "text": "So the graph of the perimeter is symmetrical about "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=1"
+              },
+              {
+                "type": "text",
+                "text": ", where it is greatest."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 5,
+            "content": [
+              {
                 "type": "display_math",
-                "latex": "f(4)=32"
+                "latex": "32+4-2=34"
               }
             ],
             "mark_type": "A",
@@ -2074,7 +2083,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Awaiting Mathematics and editorial review."
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   },
   {

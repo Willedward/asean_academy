@@ -8,6 +8,7 @@ import {
   RefreshCw,
   ShieldCheck,
 } from "lucide-react";
+import { useMockClock } from "./english-mock-clock";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -117,6 +118,7 @@ export function EnglishDiagnosticPlayer({
     };
   }, [api, router, sessionId]);
 
+  const timer = useMockClock(current?.session, busy, load);
   const question = current?.question;
   const complete = useMemo(
     () =>
@@ -206,6 +208,9 @@ export function EnglishDiagnosticPlayer({
     );
   }
 
+  if (timer.expired) return <Card>Time is up. Checking saved answers…
+    {error && <Button onClick={() => void load()}>Retry</Button>}
+  </Card>;
   const position = current.position ?? current.session.resolved_count + 1;
   const banked = question.question_type === "banked_cloze";
   const openCloze = question.question_type === "open_cloze";
@@ -276,9 +281,9 @@ export function EnglishDiagnosticPlayer({
         href="/english"
         className="inline-flex items-center gap-2 self-start text-sm font-semibold text-ns-ink"
       >
-        <ArrowLeft size={17} aria-hidden /> Leave and return later
+        <ArrowLeft size={17} aria-hidden /> {isMock ? "Leave (timer continues)" : "Leave and return later"}
       </Link>
-      <div className="flex flex-col gap-3">
+      <div className={isMock ? "sticky top-0 z-10 flex flex-col gap-3 bg-ns-raised py-2" : "flex flex-col gap-3"}>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <Eyebrow>
@@ -292,7 +297,7 @@ export function EnglishDiagnosticPlayer({
           </div>
           <div className="flex flex-wrap gap-2">
             <Tag icon={Clock}>
-              {minutesLeft > 0
+              {isMock ? timer.label : minutesLeft > 0
                 ? `About ${minutesLeft} minutes left`
                 : `The ${timeLimitMinutes} minutes are up. Finish when you can.`}
             </Tag>

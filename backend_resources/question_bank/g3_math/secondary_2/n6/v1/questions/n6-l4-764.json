@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n6-l4-764",
   "bank_key": "g3-sec2-n6-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "N6",
   "primary_outcome": "6.7",
-  "title": "A turning point on a line",
+  "title": "A triangle under a parabola",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -19,19 +19,51 @@
     },
     {
       "type": "inline_math",
-      "latex": "y=x^2-8x+c"
+      "latex": "y=ax^2+bx+c"
     },
     {
       "type": "text",
-      "text": " has its turning point on the line "
+      "text": ", where "
     },
     {
       "type": "inline_math",
-      "latex": "y=2x"
+      "latex": "a\\neq0"
     },
     {
       "type": "text",
-      "text": "."
+      "text": ", passes through the points "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A(1,\\,6)"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B(5,\\,6)"
+    },
+    {
+      "type": "text",
+      "text": ". Its turning point is "
+    },
+    {
+      "type": "inline_math",
+      "latex": "V"
+    },
+    {
+      "type": "text",
+      "text": ", and the area of triangle "
+    },
+    {
+      "type": "inline_math",
+      "latex": "ABV"
+    },
+    {
+      "type": "text",
+      "text": " is 8 units²."
     }
   ],
   "parts": [
@@ -41,7 +73,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "Find the two possible values of "
         },
         {
           "type": "inline_math",
@@ -49,33 +81,56 @@
         },
         {
           "type": "text",
-          "text": "."
+          "text": ". Give them in increasing order."
         }
       ],
       "marks": 4,
       "primary_outcome": "6.7",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "24",
-        "canonical_latex": "24",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "ordered_numeric_list",
+        "canonical_expression": "[1,11]",
+        "canonical_latex": "1,\\;11",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "order": "ascending",
+          "allow_equivalent_fractions": true
+        }
       },
       "hints": [
         {
           "stage": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "y-6"
+            },
+            {
               "type": "text",
-              "text": "Complete the square: "
+              "text": " is zero at "
             },
             {
               "type": "inline_math",
-              "latex": "x^2-8x+c=(x-4)^2+c-16"
+              "latex": "x=1"
+            },
+            {
+              "type": "text",
+              "text": " and at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=5"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y-6=a(x-1)(x-5)"
             },
             {
               "type": "text",
@@ -87,20 +142,40 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "The turning point is "
-            },
-            {
               "type": "inline_math",
-              "latex": "(4,\\;c-16)"
+              "latex": "V"
             },
             {
               "type": "text",
-              "text": ". It lies on "
+              "text": " is on the line of symmetry, "
             },
             {
               "type": "inline_math",
-              "latex": "y=2x"
+              "latex": "x=3"
+            },
+            {
+              "type": "text",
+              "text": ". The triangle has base "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB=4"
+            },
+            {
+              "type": "text",
+              "text": "; its height is the vertical distance from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "V"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
             },
             {
               "type": "text",
@@ -116,8 +191,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "y=(x-4)^2+c-16"
+              "type": "inline_math",
+              "latex": "y=a(x-1)(x-5)+6"
+            },
+            {
+              "type": "text",
+              "text": ", and the line of symmetry is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=3"
+            },
+            {
+              "type": "text",
+              "text": ", halfway between 1 and 5."
             }
           ]
         },
@@ -128,11 +215,43 @@
           "content": [
             {
               "type": "text",
-              "text": "Turning point "
+              "text": "At "
             },
             {
               "type": "inline_math",
-              "latex": "(4,\\;c-16)"
+              "latex": "x=3"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=-4a+6"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "V"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4|a|"
+            },
+            {
+              "type": "text",
+              "text": " units from the line "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
             },
             {
               "type": "text",
@@ -146,8 +265,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "c-16=2(4)"
+              "type": "text",
+              "text": "Area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{1}{2}\\times4\\times4|a|=8|a|=8"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a=1"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a=-1"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -157,8 +300,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "c=24"
+              "type": "inline_math",
+              "latex": "c=5a+6"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=1"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=11"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -170,15 +333,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The point with "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x=1"
-        },
-        {
-          "type": "text",
-          "text": " on the graph has the same "
+          "text": "For the graph that has a maximum point, find the maximum value of "
         },
         {
           "type": "inline_math",
@@ -186,15 +341,7 @@
         },
         {
           "type": "text",
-          "text": "-value as one other point on the graph. Find the "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "-coordinate of that other point."
+          "text": "."
         }
       ],
       "marks": 1,
@@ -203,8 +350,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "7",
-        "canonical_latex": "7",
+        "canonical_answer": "10",
+        "canonical_latex": "10",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -216,15 +363,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Points with equal "
+              "text": "The graph has a maximum point when "
             },
             {
               "type": "inline_math",
-              "latex": "y"
+              "latex": "a<0"
             },
             {
               "type": "text",
-              "text": "-values are reflections of each other in the line of symmetry."
+              "text": "."
             }
           ]
         },
@@ -233,11 +380,19 @@
           "content": [
             {
               "type": "text",
-              "text": "The line of symmetry is "
+              "text": "Use "
             },
             {
               "type": "inline_math",
-              "latex": "x=4"
+              "latex": "a=-1"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=3"
             },
             {
               "type": "text",
@@ -249,24 +404,20 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "inline_math",
-              "latex": "1"
+              "latex": "a=-1"
             },
             {
               "type": "text",
-              "text": " is 3 to the left of 4, so the other point is at "
+              "text": ": "
             },
             {
               "type": "inline_math",
-              "latex": "4+3=7"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "latex": "y=-4(-1)+6=10"
             }
           ]
         }
@@ -285,6 +436,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

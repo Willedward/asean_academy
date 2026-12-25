@@ -1,21 +1,37 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "g5-l4-716",
   "bank_key": "g3-sec1-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "G5",
   "primary_outcome": "5.3",
-  "title": "A triangular prism",
-  "difficulty": 4,
+  "title": "Rolling a sheet two ways",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A prism has a cross-section that is a right-angled triangle with sides 6 cm, 8 cm and 10 cm. Its total surface area is 288 cm²."
+      "text": "A rectangular sheet of card is 22 cm by 14 cm. It can be rolled into an open-ended cylinder in two ways, joining a pair of opposite edges exactly with no overlap. Take "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\pi"
+    },
+    {
+      "type": "text",
+      "text": " as "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\frac{22}{7}"
+    },
+    {
+      "type": "text",
+      "text": "."
     }
   ],
   "parts": [
@@ -25,7 +41,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the length of the prism, in cm."
+          "text": "The sheet is rolled so that the 22 cm edges go round the cylinder and the height is 14 cm. Find the volume inside the cylinder, in cm³."
         }
       ],
       "marks": 3,
@@ -34,116 +50,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The triangle has area "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{2}\\times6\\times8"
-            },
-            {
-              "type": "text",
-              "text": ", and there are two of them."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "The three rectangles together have area (perimeter of triangle) "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\times"
-            },
-            {
-              "type": "text",
-              "text": " length."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Triangles: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2\\times24=48"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "48+24l=288"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "l=10"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find the volume of the prism, in cm³."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "5.3",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "240",
-        "canonical_latex": "240",
+        "canonical_answer": "539",
+        "canonical_latex": "539",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -161,15 +69,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Volume = area of cross-section "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\times"
-            },
-            {
-              "type": "text",
-              "text": " length."
+              "text": "The 22 cm edge becomes the circumference of the circular end."
             }
           ]
         },
@@ -178,7 +78,15 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "24\\times10"
+              "latex": "2\\pi r=22"
+            },
+            {
+              "type": "text",
+              "text": ". Find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r"
             },
             {
               "type": "text",
@@ -194,8 +102,159 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "24\\times10"
+              "type": "inline_math",
+              "latex": "2\\times\\frac{22}{7}\\times r=22"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r=3.5"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "V=\\frac{22}{7}\\times3.5^2\\times14"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "V=539"
+            },
+            {
+              "type": "text",
+              "text": " cm³"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the ratio of the volume in part (a) to the volume when the sheet is rolled the other way (the 14 cm edges go round and the height is 22 cm), in its simplest form."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_ratio",
+        "canonical_expression": "11:7",
+        "canonical_latex": "11:7",
+        "variables": [],
+        "domain_constraints": [
+          "positive ratio terms"
+        ],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "terms": 2,
+          "require_simplest_integer_terms": true
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the volume using the circumference "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " and the height "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r=\\frac{C}{2\\pi}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "V=\\pi r^2h=\\frac{C^2h}{4\\pi}"
+            },
+            {
+              "type": "text",
+              "text": ". Compare "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C^2h"
+            },
+            {
+              "type": "text",
+              "text": " for the two ways."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "V=\\frac{C^2h}{4\\pi}"
+            },
+            {
+              "type": "text",
+              "text": ", so the ratio is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "22^2\\times14:14^2\\times22"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -205,8 +264,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "240"
+              "type": "inline_math",
+              "latex": "=22:14=11:7"
             }
           ]
         }
@@ -225,6 +284,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

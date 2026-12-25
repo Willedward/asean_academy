@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n7-l4-702",
   "bank_key": "g3-sec1-n7-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N7",
   "primary_outcome": "7.3",
-  "title": "Same time, faster speed",
+  "title": "One train at two speeds",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,15 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A cyclist rides 36 km at a steady speed of "
-    },
-    {
-      "type": "inline_math",
-      "latex": "v"
-    },
-    {
-      "type": "text",
-      "text": " km/h. If she rode 3 km/h faster, she would cover 45 km in the same time."
+      "text": "A train takes 20 seconds longer to clear a tunnel at 6 m/s than at 9 m/s. At 9 m/s it takes 12 seconds to pass a signal post."
     }
   ],
   "parts": [
@@ -33,15 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "v"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "How far does the front of the train travel while the whole train passes through the tunnel, in metres?"
         }
       ],
       "marks": 3,
@@ -50,18 +34,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "12",
-        "canonical_latex": "12",
+        "canonical_answer": "360",
+        "canonical_latex": "360",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "km/h",
-          "accepted": [
-            "km/h"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -69,7 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Write each time as distance divided by speed. The two times are equal."
+              "text": "Consider where the front ends up."
             }
           ]
         },
@@ -78,15 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{36}{v}=\\frac{45}{v+3}"
-            },
-            {
-              "type": "text",
-              "text": " by cross-multiplying."
+              "text": "Both speeds cover the same distance."
             }
           ]
         }
@@ -95,33 +65,38 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{36}{v}=\\frac{45}{v+3}"
+              "type": "text",
+              "text": "For distance d, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{d}{6}"
+            },
+            {
+              "type": "text",
+              "text": " − "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{d}{9}"
+            },
+            {
+              "type": "text",
+              "text": " = 20. Multiply by 18 to get 3d − 2d = 360."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "36(v+3)=45v\\ \\Rightarrow\\ 9v=108"
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "v=12"
+              "type": "text",
+              "text": "The front travels 360 m."
             }
           ]
         }
@@ -133,7 +108,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "She returns along the same 36 km at 18 km/h. Find her average speed for the whole round trip, in km/h."
+          "text": "Find the length of the tunnel in metres."
         }
       ],
       "marks": 3,
@@ -142,20 +117,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "14.4",
-        "canonical_latex": "14.4",
-        "accepted_answers": [
-          "72/5"
-        ],
+        "canonical_answer": "252",
+        "canonical_latex": "252",
+        "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "km/h",
-          "accepted": [
-            "km/h"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -163,7 +130,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Average speed is total distance divided by total time, not the mean of the two speeds."
+              "text": "What passes the fixed post?"
             }
           ]
         },
@@ -172,7 +139,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the time for each 36 km in hours, then divide the total distance by the total time."
+              "text": "The front must go beyond the exit."
             }
           ]
         }
@@ -181,49 +148,22 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
               "type": "text",
-              "text": "Time out "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=\\frac{36}{12}=3"
-            },
-            {
-              "type": "text",
-              "text": " h and time back "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=\\frac{36}{18}=2"
-            },
-            {
-              "type": "text",
-              "text": " h."
+              "text": "The train is 9 × 12 = 108 m long."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\text{average speed}=\\frac{72}{3+2}"
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "14.4"
+              "type": "text",
+              "text": "The tunnel is 360 − 108 = 252 m."
             }
           ]
         }
@@ -242,6 +182,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

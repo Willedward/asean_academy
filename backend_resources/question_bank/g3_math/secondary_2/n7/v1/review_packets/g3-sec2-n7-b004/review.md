@@ -95,7 +95,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l5-504 — Two-digit code and its reverse
+## n7-l5-504 — Buses passing a walker
 
 [Open this question in the HTML preview](index.html#n7-l5-504)
 
@@ -282,7 +282,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l5-505 — Recovering a linear expression from a graph
+## n7-l5-505 — Which end is closed?
 
 [Open this question in the HTML preview](index.html#n7-l5-505)
 

@@ -239,9 +239,7 @@ def test_owned_essay_draft_is_idempotent_refresh_safe_and_conflict_protected():
     assert saved.json()["word_count"] == 12
     assert saved.json()["edit_revision"] == 2
 
-    restored = request(
-        app, "GET", f"/api/v1/english/essay-drafts/{draft['draft_id']}"
-    )
+    restored = request(app, "GET", f"/api/v1/english/essay-drafts/{draft['draft_id']}")
     assert restored.status_code == 200, restored.text
     assert restored.json() == saved.json()
 
@@ -255,9 +253,7 @@ def test_owned_essay_draft_is_idempotent_refresh_safe_and_conflict_protected():
     assert stale.json()["error"]["code"] == "essay_draft_conflict"
     assert "body" not in json.dumps(stale.json())
 
-    after_conflict = request(
-        app, "GET", f"/api/v1/english/essay-drafts/{draft['draft_id']}"
-    )
+    after_conflict = request(app, "GET", f"/api/v1/english/essay-drafts/{draft['draft_id']}")
     assert after_conflict.json()["body"] == content
 
 
@@ -383,9 +379,7 @@ def test_essay_pre_submit_checks_and_immutable_submission_revisions():
         },
     )
     assert duplicate_revision.status_code == 409
-    assert duplicate_revision.json()["error"]["code"] == (
-        "essay_revision_already_submitted"
-    )
+    assert duplicate_revision.json()["error"]["code"] == ("essay_revision_already_submitted")
 
     revised_content = content + " The second revision adds a concrete example."
     revised = request(
@@ -409,9 +403,7 @@ def test_essay_pre_submit_checks_and_immutable_submission_revisions():
     assert second.status_code == 201, second.text
     assert second.json()["submission_revision"] == 2
     assert second.json()["body"] == revised_content
-    assert app.state.english_essay_repository.submissions[first["submission_id"]][
-        "body"
-    ] == content
+    assert app.state.english_essay_repository.submissions[first["submission_id"]]["body"] == content
 
 
 def test_essay_self_review_covers_the_pinned_rubric_without_creating_a_score():
@@ -459,9 +451,7 @@ def test_essay_self_review_covers_the_pinned_rubric_without_creating_a_score():
     assert submitted.status_code == 201, submitted.text
     submission_id = submitted.json()["submission_id"]
 
-    latest = request(
-        app, "GET", f"/api/v1/english/essay-drafts/{draft_id}/latest-submission"
-    )
+    latest = request(app, "GET", f"/api/v1/english/essay-drafts/{draft_id}/latest-submission")
     assert latest.status_code == 200, latest.text
     assert latest.json()["submission"]["submission_id"] == submission_id
 
@@ -475,9 +465,7 @@ def test_essay_self_review_covers_the_pinned_rubric_without_creating_a_score():
     assert review_workspace["rubric_revision"] == 2
     assert len(review_workspace["criteria"]) == 4
     assert review_workspace["self_review"] is None
-    assert "not an official ASEAN Scholarship score" in review_workspace[
-        "learner_disclaimer"
-    ]
+    assert "not an official ASEAN Scholarship score" in review_workspace["learner_disclaimer"]
 
     reflections = [
         {
@@ -562,9 +550,7 @@ def test_essay_self_review_covers_the_pinned_rubric_without_creating_a_score():
         },
     )
     assert duplicate.status_code == 409
-    assert duplicate.json()["error"]["code"] == (
-        "essay_self_review_already_completed"
-    )
+    assert duplicate.json()["error"]["code"] == ("essay_self_review_already_completed")
 
     restored = request(
         app,
@@ -572,9 +558,7 @@ def test_essay_self_review_covers_the_pinned_rubric_without_creating_a_score():
         f"/api/v1/english/essay-submissions/{submission_id}/self-review",
     )
     assert restored.status_code == 200
-    assert restored.json()["self_review"]["self_review_id"] == review[
-        "self_review_id"
-    ]
+    assert restored.json()["self_review"]["self_review_id"] == review["self_review_id"]
     assert restored.json()["self_review"]["overall_reflection"] == (
         "My next revision needs more precise support."
     )
@@ -648,9 +632,7 @@ def test_essay_fixture_marking_job_is_async_idempotent_and_score_free():
     app = application()
     submission_id = _completed_essay_self_review(app, "fixture-marking")
 
-    allowance_before = request(
-        app, "GET", "/api/v1/english/essay-feedback/allowance"
-    )
+    allowance_before = request(app, "GET", "/api/v1/english/essay-feedback/allowance")
     assert allowance_before.status_code == 200
     assert allowance_before.json() == {
         "live_feedback_available": False,
@@ -708,12 +690,8 @@ def test_essay_fixture_marking_job_is_async_idempotent_and_score_free():
     )
     assert repeated.status_code == 202
     assert repeated.json()["job"]["job_id"] == result["job"]["job_id"]
-    assert repeated.json()["feedback"]["feedback_id"] == result["feedback"][
-        "feedback_id"
-    ]
-    allowance_after = request(
-        app, "GET", "/api/v1/english/essay-feedback/allowance"
-    )
+    assert repeated.json()["feedback"]["feedback_id"] == result["feedback"]["feedback_id"]
+    allowance_after = request(app, "GET", "/api/v1/english/essay-feedback/allowance")
     assert allowance_after.json() == allowance_before.json()
 
 
@@ -726,9 +704,7 @@ def test_essay_fixture_marking_worker_retries_then_stops_permanently():
         "english-development-learner",
         allow_drafts=True,
     )
-    queued = service.enqueue_marking_job(
-        submission_id, idempotency_key="fixture-failure-job"
-    )
+    queued = service.enqueue_marking_job(submission_id, idempotency_key="fixture-failure-job")
     job_id = queued.job.job_id
 
     class FailingMarker:
@@ -776,9 +752,7 @@ def test_essay_history_feedback_report_and_usefulness_are_revision_pinned():
                 "criterion_key": criterion_key,
                 "criterion_title": criterion_title,
                 "preparation_level": 3,
-                "evidence_spans": [
-                    {"quote": quote, "start": 0, "end": len(quote)}
-                ],
+                "evidence_spans": [{"quote": quote, "start": 0, "end": len(quote)}],
                 "what_works": "The response uses a relevant personal example.",
                 "next_step": "Explain one consequence of the learning experience.",
             }
@@ -867,9 +841,7 @@ def test_essay_history_feedback_report_and_usefulness_are_revision_pinned():
         },
     )
     assert replacement.status_code == 409
-    assert replacement.json()["error"]["code"] == (
-        "essay_feedback_usefulness_already_recorded"
-    )
+    assert replacement.json()["error"]["code"] == ("essay_feedback_usefulness_already_recorded")
 
     history = request(
         app,
@@ -4714,7 +4686,16 @@ def test_full_mocks_unlock_in_order_and_hide_answers_until_the_end():
     app = application()
     mocks = request(app, "GET", "/api/v1/english/mocks")
     assert mocks.status_code == 200, mocks.text
-    assert [item["status"] for item in mocks.json()["mocks"]] == ["locked", "locked"]
+    # Mocks C and D now have their questions, so all four start locked.
+    pending = ["locked", "locked"]
+    assert [item["purpose"] for item in mocks.json()["mocks"]] == [
+        "mock_a",
+        "mock_b",
+        "mock_c",
+        "mock_d",
+    ]
+    assert [item["status"] for item in mocks.json()["mocks"]] == ["locked", "locked", *pending]
+    assert mocks.json()["mocks"][3]["title"] == "English full mock D"
     refused = request(
         app,
         "POST",
@@ -4734,7 +4715,8 @@ def test_full_mocks_unlock_in_order_and_hide_answers_until_the_end():
     ).json()
     complete_diagnostic(app, baseline["session_id"], "mock-baseline-answer")
     mocks = request(app, "GET", "/api/v1/english/mocks").json()["mocks"]
-    assert [item["status"] for item in mocks] == ["start", "locked"]
+    assert [item["status"] for item in mocks] == ["start", "locked", *pending]
+    assert mocks[1]["message"] == "Complete mock A first."
 
     created = request(
         app,
@@ -4746,7 +4728,7 @@ def test_full_mocks_unlock_in_order_and_hide_answers_until_the_end():
     assert created.status_code == 201, created.text
     session = created.json()
     assert session["form_key"] == "english-mock-sec3-a-v1"
-    assert session["expected_part_count"] == 38
+    assert session["expected_part_count"] == 60
 
     attempts = complete_diagnostic(app, session["session_id"], "mock-a-answer")
     assert [question["stable_key"] for question, _ in attempts] == [
@@ -4761,7 +4743,7 @@ def test_full_mocks_unlock_in_order_and_hide_answers_until_the_end():
         assert "correct_key" not in encoded
         assert "canonical_answer" not in encoded
         assert attempt["session"]["score"] is None
-    assert attempts[-1][1]["session"]["correct_parts"] == 38
+    assert attempts[-1][1]["session"]["correct_parts"] == 60
 
     resumed_after_finish = request(
         app,
@@ -4772,5 +4754,142 @@ def test_full_mocks_unlock_in_order_and_hide_answers_until_the_end():
     )
     assert resumed_after_finish.status_code == 409
     mocks = request(app, "GET", "/api/v1/english/mocks").json()["mocks"]
-    assert [item["status"] for item in mocks] == ["completed", "start"]
+    assert [item["status"] for item in mocks] == ["completed", "start", *pending]
     assert mocks[0]["result_session_id"] == session["session_id"]
+    refused = request(
+        app,
+        "POST",
+        "/api/v1/english/mock-sessions",
+        headers={"Idempotency-Key": "mock-c-pending"},
+        json={"purpose": "mock_c"},
+    )
+    assert refused.status_code == 409
+    assert refused.json()["error"]["code"] == "english_mock_not_available"
+
+
+def test_each_mock_has_its_own_mock_only_composition_topics():
+    from question_bank.english_validation import validate_english_foundation
+
+    from learning_api.english_diagnostic_service import COMPOSITION_TOPICS, MOCK_FORMS
+
+    prompts = {
+        prompt.stable_key: prompt
+        for prompt in validate_english_foundation(
+            REPOSITORY_ROOT / "backend_resources/english/v1"
+        ).essay_prompts
+    }
+    assert list(COMPOSITION_TOPICS) == list(MOCK_FORMS) == ["mock_a", "mock_b", "mock_c", "mock_d"]
+    slugs = [slug for pair in COMPOSITION_TOPICS.values() for slug in pair]
+    assert len(set(slugs)) == 8
+    for narrative, discursive in COMPOSITION_TOPICS.values():
+        for slug, family in ((narrative, "narrative"), (discursive, "opinion_discursive")):
+            prompt = prompts[f"english-essay-prompt-{slug}-v1"]
+            assert prompt.exposure_pool == "full_mock"
+            assert prompt.prompt_family == family
+            assert prompt.time_limit_minutes == 30 and prompt.word_count_guidance == 300
+        assert prompts[f"english-essay-prompt-{discursive}-v1"].prompt_text.startswith("‘")
+    practice = [p for p in prompts.values() if p.exposure_pool == "essay_practice"]
+    assert len(practice) == 25
+    assert not {p.stable_key for p in practice} & {f"english-essay-prompt-{s}-v1" for s in slugs}
+
+
+def test_mock_expiry_break_and_composition_are_server_timed(monkeypatch):
+    from datetime import UTC, datetime, timedelta
+
+    from learning_api import english_diagnostic_repository as repo
+
+    class Clock(datetime):
+        instant = datetime(2026, 12, 23, 8, tzinfo=UTC)
+
+        @classmethod
+        def now(cls, tz=None):
+            return cls.instant
+
+    monkeypatch.setattr(repo, "datetime", Clock)
+    app = application()
+    base = "/api/v1/english"
+    baseline = request(
+        app,
+        "POST",
+        base + "/diagnostic-sessions",
+        headers={"Idempotency-Key": "timed-baseline"},
+        json={"expected_purpose": "baseline"},
+    ).json()
+    assert not baseline.get("deadline_at")
+    Clock.instant += timedelta(hours=2)
+    complete_diagnostic(app, baseline["session_id"], "timed-base")
+    for purpose in ("mock_a", "mock_b"):
+        session = request(
+            app,
+            "POST",
+            base + "/mock-sessions",
+            headers={"Idempotency-Key": purpose},
+            json={"purpose": purpose},
+        ).json()
+        sid = session["session_id"]
+        path = f"{base}/diagnostic-sessions/{sid}/next"
+        start = Clock.instant
+        assert datetime.fromisoformat(session["deadline_at"]) == start + timedelta(minutes=90)
+        if purpose == "mock_a":
+            q = request(app, "GET", path).json()["question"]
+            response = request(
+                app,
+                "POST",
+                base + "/diagnostic-attempts",
+                headers={"Idempotency-Key": "timed-first"},
+                json={
+                    "session_id": sid,
+                    "question_key": q["stable_key"],
+                    "question_revision": q["revision"],
+                    "answers": diagnostic_answers(q["stable_key"]),
+                },
+            )
+            assert response.status_code == 200, response.text
+        Clock.instant += timedelta(seconds=5399)
+        turn = request(app, "GET", path).json()
+        assert turn["session"]["deadline_at"] == session["deadline_at"]
+        q = turn["question"]
+        Clock.instant += timedelta(seconds=1)
+        late = request(
+            app,
+            "POST",
+            base + "/diagnostic-attempts",
+            headers={"Idempotency-Key": f"late-{purpose}"},
+            json={
+                "session_id": sid,
+                "question_key": q["stable_key"],
+                "question_revision": q["revision"],
+                "answers": diagnostic_answers(q["stable_key"]),
+            },
+        )
+        assert late.status_code == 409, late.text
+        result = request(app, "GET", path).json()
+        assert result["status"] == "completed" and not result.get("question")
+        score = result["session"]
+        assert score["total_parts"] == 60
+        assert score["correct_parts"] == (20 if purpose == "mock_a" else 0)
+        assert sum(row["total_parts"] for row in score["task_scores"]) == 60
+        assert not score["composition"].get("narrative")
+        route = f"{base}/diagnostic-sessions/{sid}/composition"
+        data = dict(topic="discursive", text="A new idea", version=0)
+        assert request(app, "PUT", route, json=data).status_code == 409
+        Clock.instant += timedelta(minutes=10)
+        window = request(app, "GET", path).json()["session"]["composition"]
+        assert window["narrative"] and window["discursive"]
+        if purpose == "mock_a":
+            assert window["narrative"].startswith("Write a story about a character who makes a promise")
+            assert window["discursive"].startswith("‘It is more important to be kind")
+        response = request(app, "PUT", route, json=data)
+        assert response.status_code == 200, response.text
+        assert response.json()["composition"]["version"] == 1
+        assert request(app, "PUT", route, json=data).status_code == 409
+        data.update(version=1, submit=True)
+        if purpose == "mock_b":
+            assert request(app, "PUT", route, json=data).json()["composition"]["submitted_at"]
+            data.update(version=2)
+            assert request(app, "PUT", route, json=data).status_code == 409
+        Clock.instant += timedelta(minutes=30)
+        assert request(app, "PUT", route, json=data).status_code == 409
+        final = request(app, "GET", path).json()["session"]["composition"]
+        assert not final.get("discursive") and final["text"] == data["text"]
+        assert final["submitted_at"]

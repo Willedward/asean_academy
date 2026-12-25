@@ -483,14 +483,14 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n7-l5-006",
     "bank_key": "g3-sec1-n7-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "N7",
     "primary_outcome": "7.3",
-    "title": "Two taps and a drain",
+    "title": "Three taps in pairs",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -498,39 +498,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "Tap "
-      },
-      {
-        "type": "inline_math",
-        "latex": "A"
-      },
-      {
-        "type": "text",
-        "text": " alone fills an empty tank in 6 hours. Taps "
-      },
-      {
-        "type": "inline_math",
-        "latex": "A"
-      },
-      {
-        "type": "text",
-        "text": " and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "B"
-      },
-      {
-        "type": "text",
-        "text": " together fill it in 4 hours. A drain "
-      },
-      {
-        "type": "inline_math",
-        "latex": "C"
-      },
-      {
-        "type": "text",
-        "text": ", when open, lets water out at a steady rate."
+        "text": "Working at constant rates, taps A and B fill an empty tank in 12 minutes, B and C in 15 minutes, and C and A in 20 minutes."
       }
     ],
     "parts": [
@@ -540,15 +508,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many hours does tap "
-          },
-          {
-            "type": "inline_math",
-            "latex": "B"
-          },
-          {
-            "type": "text",
-            "text": " alone take to fill the empty tank?"
+            "text": "How many minutes would all three need together?"
           }
         ],
         "marks": 2,
@@ -557,18 +517,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "12",
-          "canonical_latex": "12",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "h",
-            "accepted": [
-              "h"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -576,7 +530,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Work with the fraction of the tank each tap fills in one hour."
+                "text": "Measure work in tankfuls per minute."
               }
             ]
           },
@@ -585,31 +539,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let tap "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
-                "type": "text",
-                "text": " take "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b"
-              },
-              {
-                "type": "text",
-                "text": " hours, so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{6}+\\frac{1}{b}=\\frac{1}{4}"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Count how often each tap appears."
               }
             ]
           }
@@ -619,8 +549,16 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{1}{b}=\\frac{1}{4}-\\frac{1}{6}=\\frac{1}{12}"
+                "type": "text",
+                "text": "The rates sum to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{5 + 4 + 3}{60}"
+              },
+              {
+                "type": "text",
+                "text": ", counting every tap twice."
               }
             ],
             "mark_type": "M",
@@ -630,8 +568,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "b=12"
+                "type": "text",
+                "text": "Together they fill "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{10}"
+              },
+              {
+                "type": "text",
+                "text": " per minute, taking 10 minutes."
               }
             ],
             "mark_type": "A",
@@ -645,39 +591,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "With "
-          },
-          {
-            "type": "inline_math",
-            "latex": "A"
-          },
-          {
-            "type": "text",
-            "text": ", "
-          },
-          {
-            "type": "inline_math",
-            "latex": "B"
-          },
-          {
-            "type": "text",
-            "text": " and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "C"
-          },
-          {
-            "type": "text",
-            "text": " all open, the empty tank fills in 10 hours. How long would drain "
-          },
-          {
-            "type": "inline_math",
-            "latex": "C"
-          },
-          {
-            "type": "text",
-            "text": " alone take to empty a full tank? Give your answer in minutes."
+            "text": "Find A’s time alone in minutes."
           }
         ],
         "marks": 2,
@@ -686,18 +600,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "400",
-          "canonical_latex": "400",
+          "canonical_answer": "30",
+          "canonical_latex": "30",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "min",
-            "accepted": [
-              "min"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -705,23 +613,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "If the drain empties a full tank in "
-              },
-              {
-                "type": "inline_math",
-                "latex": "t"
-              },
-              {
-                "type": "text",
-                "text": " hours, it removes "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{t}"
-              },
-              {
-                "type": "text",
-                "text": " of the tank each hour."
+                "text": "Remove the other two rates together."
               }
             ]
           },
@@ -730,23 +622,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{4}-\\frac{1}{t}=\\frac{1}{10}"
-              },
-              {
-                "type": "text",
-                "text": ", then change "
-              },
-              {
-                "type": "inline_math",
-                "latex": "t"
-              },
-              {
-                "type": "text",
-                "text": " hours to minutes."
+                "text": "Which pair excludes A?"
               }
             ]
           }
@@ -756,20 +632,32 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{1}{t}=\\frac{1}{4}-\\frac{1}{10}=\\frac{3}{20}"
-              },
-              {
                 "type": "text",
-                "text": "so "
+                "text": "A fills "
               },
               {
                 "type": "inline_math",
-                "latex": "t=\\frac{20}{3}"
+                "latex": "\\frac{1}{10}"
               },
               {
                 "type": "text",
-                "text": " hours."
+                "text": " − "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{15}"
+              },
+              {
+                "type": "text",
+                "text": " = "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{30}"
+              },
+              {
+                "type": "text",
+                "text": " per minute."
               }
             ],
             "mark_type": "M",
@@ -779,8 +667,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{20}{3}\\times60=400"
+                "type": "text",
+                "text": "It takes 30 minutes."
               }
             ],
             "mark_type": "A",
@@ -794,31 +682,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The tank holds 900 litres. It starts empty, and taps "
-          },
-          {
-            "type": "inline_math",
-            "latex": "A"
-          },
-          {
-            "type": "text",
-            "text": " and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "B"
-          },
-          {
-            "type": "text",
-            "text": " are opened together. After 2 hours, drain "
-          },
-          {
-            "type": "inline_math",
-            "latex": "C"
-          },
-          {
-            "type": "text",
-            "text": " is also opened and left open. How many hours after the taps were opened is the tank full?"
+            "text": "Find C’s time alone in minutes."
           }
         ],
         "marks": 2,
@@ -827,18 +691,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "7",
-          "canonical_latex": "7",
+          "canonical_answer": "60",
+          "canonical_latex": "60",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "h",
-            "accepted": [
-              "h"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -846,7 +704,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find how much water is in the tank after the first 2 hours."
+                "text": "Choose a different pair."
               }
             ]
           },
@@ -855,15 +713,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "With all three open, the tank gains "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{10}"
-              },
-              {
-                "type": "text",
-                "text": " of 900 litres each hour. Find the time to fill the rest."
+                "text": "Subtract the A and B rate."
               }
             ]
           }
@@ -874,31 +724,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "After 2 hours the tank holds "
+                "text": "C fills "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{2}{4}\\times900=450"
+                "latex": "\\frac{1}{10}"
               },
               {
                 "type": "text",
-                "text": " litres. With all three open it gains "
+                "text": " − "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{900}{10}=90"
+                "latex": "\\frac{1}{12}"
               },
               {
                 "type": "text",
-                "text": " litres per hour, so the other 450 litres take "
+                "text": " = "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{450}{90}=5"
+                "latex": "\\frac{1}{60}"
               },
               {
                 "type": "text",
-                "text": " hours."
+                "text": " per minute."
               }
             ],
             "mark_type": "M",
@@ -908,8 +758,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2+5=7"
+                "type": "text",
+                "text": "It takes 60 minutes."
               }
             ],
             "mark_type": "A",
@@ -930,7 +780,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {
@@ -1185,22 +1035,22 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n7-l5-007",
     "bank_key": "g3-sec1-n7-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "N7",
     "primary_outcome": "7.4",
-    "title": "A growing pattern of sticks",
-    "difficulty": 4,
+    "title": "Fences in a row",
+    "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "Figures are made from sticks. Figure 1 uses 8 sticks, Figure 2 uses 13 sticks and Figure 3 uses 18 sticks. The pattern continues in the same way."
+        "text": "A row of identical square animal pens shares sides between neighbours. Each side takes three rails. A farmer uses 207 rails in several separate straight rows, with no sides shared between rows."
       }
     ],
     "parts": [
@@ -1210,113 +1060,17 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Write an expression, in terms of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "n"
-          },
-          {
-            "type": "text",
-            "text": ", for the number of sticks in Figure "
-          },
-          {
-            "type": "inline_math",
-            "latex": "n"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "How many rails extend an existing row by one pen?"
           }
         ],
         "marks": 1,
         "primary_outcome": "7.4",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "5*n+3",
-          "canonical_latex": "5n+3",
-          "variables": [
-            "n"
-          ],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "any"
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "How many sticks are added from one figure to the next?"
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "The number goes up by 5 each time. Compare Figure 1 with "
-              },
-              {
-                "type": "inline_math",
-                "latex": "5\\times1"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Each figure uses 5 more sticks than the one before, and Figure 1 uses "
-              },
-              {
-                "type": "inline_math",
-                "latex": "5\\times1+3"
-              },
-              {
-                "type": "text",
-                "text": " sticks."
-              },
-              {
-                "type": "display_math",
-                "latex": "5n+3"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Which figure uses 128 sticks?"
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "7.4",
-        "secondary_outcomes": [],
-        "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "25",
-          "canonical_latex": "25",
+          "canonical_answer": "9",
+          "canonical_latex": "9",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1328,7 +1082,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Set your expression from (a) equal to 128."
+                "text": "One side is already built."
               }
             ]
           },
@@ -1337,15 +1091,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve the equation for "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Count the new sides."
               }
             ]
           }
@@ -1355,8 +1101,64 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "5n+3=128\\ \\Rightarrow\\ 5n=125"
+                "type": "text",
+                "text": "Three new sides are needed. That is 9 rails."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "What is the least possible number of rows?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "7.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "3",
+          "canonical_latex": "3",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Each row needs one extra end."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Express 69 sides as three per pen plus ends."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "For n pens and r rows, 3n + r = 69, so r must be a positive multiple of 3."
               }
             ],
             "mark_type": "M",
@@ -1366,8 +1168,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "n=25"
+                "type": "text",
+                "text": "Three rows work with 22 pens, for example 8, 7 and 7."
               }
             ],
             "mark_type": "A",
@@ -1381,7 +1183,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Bala uses exactly 293 sticks to make 11 figures. Each of his figures is either a Figure 4 or a Figure 6. How many copies of Figure 6 does he make?"
+            "text": "What is the largest possible number of rows?"
           }
         ],
         "marks": 3,
@@ -1390,8 +1192,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "4",
-          "canonical_latex": "4",
+          "canonical_answer": "15",
+          "canonical_latex": "15",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1403,7 +1205,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the number of sticks in Figure 4 and in Figure 6."
+                "text": "Each row needs at least one pen."
               }
             ]
           },
@@ -1412,23 +1214,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y"
-              },
-              {
-                "type": "text",
-                "text": " be the number of copies of Figure 6, so there are "
-              },
-              {
-                "type": "inline_math",
-                "latex": "11-y"
-              },
-              {
-                "type": "text",
-                "text": " copies of Figure 4. Form an equation for the total number of sticks."
+                "text": "Use the same remainder condition as before."
               }
             ]
           }
@@ -1439,45 +1225,18 @@
             "content": [
               {
                 "type": "text",
-                "text": "Figure 4 uses "
-              },
-              {
-                "type": "inline_math",
-                "latex": "5\\times4+3=23"
-              },
-              {
-                "type": "text",
-                "text": " sticks and Figure 6 uses "
-              },
-              {
-                "type": "inline_math",
-                "latex": "5\\times6+3=33"
-              },
-              {
-                "type": "text",
-                "text": " sticks."
+                "text": "Each row uses at least four sides so r is at most 17. It must be a multiple of 3."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 2
           },
           {
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "23(11-y)+33y=293\\ \\Rightarrow\\ 253+10y=293"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "y=4"
+                "type": "text",
+                "text": "Fifteen rows work with 18 pens, three doubles and twelve singles."
               }
             ],
             "mark_type": "A",
@@ -1498,7 +1257,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   }
 ]

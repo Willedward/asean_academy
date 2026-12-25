@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n7-l4-521",
   "bank_key": "g3-sec2-n7-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "N7",
   "primary_outcome": "7.9",
-  "title": "A rectangle from its diagonal",
+  "title": "Two cars passing on a road",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -20,7 +20,71 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A rectangle is 4 cm longer than it is wide, and its diagonal is 20 cm long. Find the area of the rectangle, in cm²."
+          "text": "Two cars set off at the same time, one from town "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": " towards town "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": ", and the other from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": " towards "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": ", along the same road. Each car travels at its own steady speed. After the cars pass each other, the car from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": " takes another 4 hours to reach "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": ", and the car from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": " takes another 9 hours to reach "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": ". How many hours after setting off did the cars pass each other?"
         }
       ],
       "marks": 5,
@@ -29,15 +93,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "192",
-        "canonical_latex": "192",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "cm²",
+          "canonical": "hours",
           "accepted": [
-            "cm²"
+            "hours"
           ],
           "required": false
         }
@@ -48,23 +112,47 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the width be "
+              "text": "Let the cars pass after "
             },
             {
               "type": "inline_math",
-              "latex": "w"
+              "latex": "t"
             },
             {
               "type": "text",
-              "text": " cm. Use Pythagoras' theorem: "
+              "text": " hours, with speeds "
             },
             {
               "type": "inline_math",
-              "latex": "w^2+(w+4)^2=20^2"
+              "latex": "u"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " km/h (from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": ") and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v"
+            },
+            {
+              "type": "text",
+              "text": " km/h (from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": "). After passing, each car covers the distance the other car covered before passing."
             }
           ]
         },
@@ -73,15 +161,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Simplify to "
+              "text": "This gives "
             },
             {
               "type": "inline_math",
-              "latex": "w^2+4w-192=0"
+              "latex": "4u=vt"
             },
             {
               "type": "text",
-              "text": " and factorise."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9v=ut"
+            },
+            {
+              "type": "text",
+              "text": ". Eliminate the speeds by dividing one equation by the other."
             }
           ]
         }
@@ -93,8 +189,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "w^2+(w+4)^2=400"
+              "type": "text",
+              "text": "After passing, the car from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " covers what the car from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": " covered in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": " hours: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4u=vt"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -104,8 +232,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2w^2+8w-384=0,\\quad w^2+4w-192=0"
+              "type": "text",
+              "text": "Similarly, the car from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": " covers what the car from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " covered: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9v=ut"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -115,8 +267,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(w+16)(w-12)=0"
+              "type": "text",
+              "text": "Dividing: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{u}{v}=\\frac{t}{4}"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{u}{v}=\\frac{9}{t}"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{t}{4}=\\frac{9}{t}"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t^2=36"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -126,20 +310,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "w>0"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "w=12"
-            },
-            {
-              "type": "text",
-              "text": " and the length is 16."
+              "type": "display_math",
+              "latex": "t^2-36=0\\;\\Rightarrow\\;(t-6)(t+6)=0"
             }
           ]
         },
@@ -149,8 +321,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "12\\times16=192"
+              "type": "inline_math",
+              "latex": "t>0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=6"
+            },
+            {
+              "type": "text",
+              "text": " hours."
             }
           ]
         }
@@ -169,6 +353,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

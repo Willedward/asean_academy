@@ -139,7 +139,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l5-504 — Reconstruct a quadratic, then evaluate it
+## n6-l5-504 — The longest perimeter
 
 [Open this question in the HTML preview](index.html#n6-l5-504)
 

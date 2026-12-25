@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s2-l5-783",
   "bank_key": "g3-sec2-s2-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "S2",
   "primary_outcome": "2.2",
-  "title": "Moving balls between bags",
-  "difficulty": 5,
+  "title": "An unseen transfer",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Bag A holds 1 red ball and 9 blue balls. Bag B holds 9 red balls and 6 blue balls."
+      "text": "Bag A contains two red balls and one blue. Bag B contains one red and two blue. A uniformly chosen ball from A is put in B without looking. A ball is then chosen uniformly from B."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the probability of taking a red ball from bag B. Give your answer as a fraction in its simplest form."
+          "text": "What is the chance the transferred ball is red? Give a fraction in lowest terms."
         }
       ],
       "marks": 1,
@@ -34,8 +34,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "3/5",
-        "canonical_latex": "\\frac{3}{5}",
+        "canonical_expression": "2/3",
+        "canonical_latex": "\\frac{2}{3}",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -49,7 +49,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Bag B holds 15 balls."
+              "text": "Start with A."
             }
           ]
         },
@@ -58,7 +58,7 @@
           "content": [
             {
               "type": "text",
-              "text": "9 of them are red."
+              "text": "Use its original contents."
             }
           ]
         }
@@ -66,12 +66,20 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{9}{15}=\\frac{3}{5}"
+              "type": "text",
+              "text": "There are two reds among three balls. The chance is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{3}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -82,34 +90,24 @@
       "label": "b",
       "prompt": [
         {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
           "type": "text",
-          "text": " red balls are moved from bag B to bag A. Then the probability of taking a red ball is the same for both bags. Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "What is the probability that the ball drawn from B is red? Give a fraction in lowest terms."
         }
       ],
       "marks": 4,
       "primary_outcome": "2.2",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "5",
-        "canonical_latex": "5",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "5/12",
+        "canonical_latex": "\\frac{5}{12}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
+        }
       },
       "hints": [
         {
@@ -117,39 +115,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Bag A then holds "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1+x"
-            },
-            {
-              "type": "text",
-              "text": " red balls out of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "10+x"
-            },
-            {
-              "type": "text",
-              "text": "; bag B holds "
-            },
-            {
-              "type": "inline_math",
-              "latex": "9-x"
-            },
-            {
-              "type": "text",
-              "text": " out of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "15-x"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Label balls of the same colour separately."
             }
           ]
         },
@@ -158,15 +124,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Set the two probabilities equal and cross-multiply. The "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x^2"
-            },
-            {
-              "type": "text",
-              "text": " terms cancel."
+              "text": "For each transfer, list the four possible draws."
             }
           ]
         }
@@ -175,44 +133,30 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 3,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{1+x}{10+x}=\\frac{9-x}{15-x}"
+              "type": "text",
+              "text": "The two red transfers each leave two red choices. The blue transfer leaves one. That makes five red outcomes among twelve equally likely ones."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "15+14x-x^2=90-x-x^2"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "15x=75"
-            }
-          ]
-        },
-        {
-          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=5"
+              "type": "text",
+              "text": "The chance is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{12}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -224,10 +168,76 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find this probability. Give your answer as a fraction in its simplest form."
+          "text": "What is the chance the selected ball is the very one just transferred? Give a fraction in lowest terms."
         }
       ],
       "marks": 1,
+      "primary_outcome": "2.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "1/4",
+        "canonical_latex": "\\frac{1}{4}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Focus on identity rather than colour."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "B now contains four balls."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Exactly one of four is the transferred ball. Its chance is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "label": "d",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Among the equally likely outcomes ending in red, what fraction draw the transferred ball itself? Give a fraction in lowest terms."
+        }
+      ],
+      "marks": 3,
       "primary_outcome": "2.2",
       "secondary_outcomes": [],
       "response": {
@@ -248,7 +258,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Bag A now holds 6 red and 9 blue balls."
+              "text": "Use only red-ending outcomes."
             }
           ]
         },
@@ -257,73 +267,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide the red balls by the total."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{6}{15}=\\frac{2}{5}"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 4,
-      "label": "d",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Next, some blue balls are moved from bag A to bag B, so that the probability of taking a red ball from bag A becomes "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{1}{2}"
-        },
-        {
-          "type": "text",
-          "text": ". Find the probability of taking a red ball from bag B now. Give your answer as a fraction in its simplest form."
-        }
-      ],
-      "marks": 3,
-      "primary_outcome": "2.2",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "4/13",
-        "canonical_latex": "\\frac{4}{13}",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "simplest_fraction"
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Bag A needs as many blue balls as red balls."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Bag B held 4 red and 6 blue balls before these blue balls arrived."
+              "text": "A red transfer must be selected again."
             }
           ]
         }
@@ -332,33 +276,30 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
               "type": "text",
-              "text": "Bag A has 6 red balls, so 3 of its 9 blue balls move."
+              "text": "Each of the two red transfers contributes one such outcome out of five red endings."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Bag B now holds 4 red and 9 blue balls."
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{4}{13}"
+              "type": "text",
+              "text": "That gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{5}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -377,6 +318,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

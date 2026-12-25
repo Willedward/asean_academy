@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n7-l4-708",
   "bank_key": "g3-sec1-n7-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N7",
   "primary_outcome": "7.3",
-  "title": "There and back by bicycle",
-  "difficulty": 4,
+  "title": "Two surfaces on a cycle track",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Siti cycles from her home to a lake at 18 km/h and back along the same road at 12 km/h. The two rides take 5 hours altogether."
+      "text": "A cyclist covers a 60 km route in 4 hours, riding at 12 km/h on gravel and 20 km/h on sealed road. There are no stops."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How far is the lake from her home?"
+          "text": "How many kilometres are gravel?"
         }
       ],
       "marks": 3,
@@ -34,18 +34,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "36",
-        "canonical_latex": "36",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "km",
-          "accepted": [
-            "km"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -53,15 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the distance be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "d"
-            },
-            {
-              "type": "text",
-              "text": " km. Time is distance divided by speed."
+              "text": "Compare with a journey entirely on sealed road."
             }
           ]
         },
@@ -70,15 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{d}{18}+\\frac{d}{12}=5"
-            },
-            {
-              "type": "text",
-              "text": " by multiplying by 36."
+              "text": "Each gravel kilometre costs extra time."
             }
           ]
         }
@@ -87,33 +65,46 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{d}{18}+\\frac{d}{12}=5"
+              "type": "text",
+              "text": "All sealed would take 3 hours. The extra hour equals x("
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{12}"
+            },
+            {
+              "type": "text",
+              "text": " − "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{20}"
+            },
+            {
+              "type": "text",
+              "text": ") = "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{x}{30}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "2d+3d=180"
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "d=36"
+              "type": "text",
+              "text": "So x = 30 km."
             }
           ]
         }
@@ -125,7 +116,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find her average speed for the whole trip."
+          "text": "On the same route the sealed speed stays fixed. What constant gravel speed in km/h saves half an hour overall?"
         }
       ],
       "marks": 2,
@@ -134,18 +125,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "14.4",
-        "canonical_latex": "14.4",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "km/h",
-          "accepted": [
-            "km/h"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -153,7 +138,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Average speed is total distance divided by total time; it is not the average of 18 and 12."
+              "text": "Keep the sealed time fixed."
             }
           ]
         },
@@ -162,15 +147,7 @@
           "content": [
             {
               "type": "text",
-              "text": "She rides "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2d"
-            },
-            {
-              "type": "text",
-              "text": " km in 5 hours."
+              "text": "Only gravel time falls."
             }
           ]
         }
@@ -183,23 +160,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Total distance "
+              "text": "The gravel now takes 3.5 − "
             },
             {
               "type": "inline_math",
-              "latex": "72"
+              "latex": "\\frac{30}{20}"
             },
             {
               "type": "text",
-              "text": " km in "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5"
-            },
-            {
-              "type": "text",
-              "text": " hours."
+              "text": " = 2 hours."
             }
           ]
         },
@@ -209,8 +178,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "14.4"
+              "type": "text",
+              "text": "Its speed is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{30}{2}"
+            },
+            {
+              "type": "text",
+              "text": " = 15 km/h."
             }
           ]
         }
@@ -229,6 +206,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

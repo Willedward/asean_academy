@@ -1,37 +1,77 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n6-l5-772",
   "bank_key": "g3-sec2-n6-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "N6",
   "primary_outcome": "6.7",
-  "title": "Two parabolas",
-  "difficulty": 5,
+  "title": "Two ships",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "The graphs of "
+      "text": "At noon, ship "
     },
     {
       "type": "inline_math",
-      "latex": "y=x^2-6x+8"
+      "latex": "A"
     },
     {
       "type": "text",
-      "text": " and "
+      "text": " is at a harbour "
     },
     {
       "type": "inline_math",
-      "latex": "y=-x^2+2x+8"
+      "latex": "O"
     },
     {
       "type": "text",
-      "text": " are drawn on the same axes."
+      "text": " and sails due east at 4 km/h. At the same moment, ship "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": " is 10 km due north of "
+    },
+    {
+      "type": "inline_math",
+      "latex": "O"
+    },
+    {
+      "type": "text",
+      "text": " and sails due south, towards "
+    },
+    {
+      "type": "inline_math",
+      "latex": "O"
+    },
+    {
+      "type": "text",
+      "text": ", at 3 km/h. Consider the first 3 hours after noon, "
+    },
+    {
+      "type": "inline_math",
+      "latex": "0\\le t\\le3"
+    },
+    {
+      "type": "text",
+      "text": ", where "
+    },
+    {
+      "type": "inline_math",
+      "latex": "t"
+    },
+    {
+      "type": "text",
+      "text": " is the time in hours after noon."
     }
   ],
   "parts": [
@@ -41,252 +81,33 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the "
+          "text": "Find the time "
         },
         {
           "type": "inline_math",
-          "latex": "x"
+          "latex": "t"
         },
         {
           "type": "text",
-          "text": "-coordinates of the points where the two graphs meet."
+          "text": ", other than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t=0"
+        },
+        {
+          "type": "text",
+          "text": ", at which the ships are exactly 10 km apart."
         }
       ],
       "marks": 3,
       "primary_outcome": "6.6",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "ordered_numeric_list",
-        "canonical_expression": "[0,4]",
-        "canonical_latex": "0,\\;4",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "order": "ascending",
-          "allow_equivalent_fractions": true
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Set the two expressions equal."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "2x^2-8x=0"
-            },
-            {
-              "type": "text",
-              "text": ". Factorise."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "x^2-6x+8=-x^2+2x+8"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "2x^2-8x=2x(x-4)=0"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "x=0\\text{ or }x=4"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find the distance between the turning points of the two graphs. Give your answer in the form "
-        },
-        {
-          "type": "inline_math",
-          "latex": "a\\sqrt{b}"
-        },
-        {
-          "type": "text",
-          "text": "."
-        }
-      ],
-      "marks": 3,
-      "primary_outcome": "6.7",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "exact_surd",
-        "canonical_expression": "2\\sqrt{26}",
-        "canonical_latex": "2\\sqrt{26}",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {}
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Complete the square for each: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y=(x-3)^2-1"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y=-(x-1)^2+9"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Use Pythagoras' theorem with the differences in "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Turning points "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(3,-1)"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(1,9)"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\sqrt{2^2+10^2}=\\sqrt{104}"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\sqrt{104}=2\\sqrt{26}"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "For "
-        },
-        {
-          "type": "inline_math",
-          "latex": "0\\le x\\le4"
-        },
-        {
-          "type": "text",
-          "text": ", find the greatest vertical distance between the two graphs."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "6.7",
-      "secondary_outcomes": [],
-      "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "8",
-        "canonical_latex": "8",
+        "canonical_answer": "2.4",
+        "canonical_latex": "2.4",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -298,23 +119,63 @@
           "content": [
             {
               "type": "text",
-              "text": "For "
+              "text": "After "
             },
             {
               "type": "inline_math",
-              "latex": "0\\le x\\le4"
+              "latex": "t"
             },
             {
               "type": "text",
-              "text": " the second graph is above the first. The distance is "
+              "text": " hours, "
             },
             {
               "type": "inline_math",
-              "latex": "(-x^2+2x+8)-(x^2-6x+8)=-2x^2+8x"
+              "latex": "A"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4t"
+            },
+            {
+              "type": "text",
+              "text": " km east of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "O"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(10-3t)"
+            },
+            {
+              "type": "text",
+              "text": " km north of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "O"
+            },
+            {
+              "type": "text",
+              "text": ". Use Pythagoras' theorem."
             }
           ]
         },
@@ -323,7 +184,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Its greatest value is halfway between its roots 0 and 4."
+              "text": "The square of the distance is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "16t^2+(10-3t)^2=25t^2-60t+100"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -336,19 +205,301 @@
           "content": [
             {
               "type": "text",
-              "text": "Distance "
+              "text": "The square of the distance is "
             },
             {
               "type": "inline_math",
-              "latex": "=-2x^2+8x"
+              "latex": "s=(4t)^2+(10-3t)^2=25t^2-60t+100"
             },
             {
               "type": "text",
-              "text": ", greatest at "
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "25t^2-60t+100=100\\;\\Rightarrow\\;5t(5t-12)=0"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "t=\\frac{12}{5}=2.4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the shortest distance between the ships, in km."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "6.7",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "km",
+          "accepted": [
+            "km"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The square of the distance is a quadratic function of "
             },
             {
               "type": "inline_math",
-              "latex": "x=2"
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": ". Part (a) gives two times when it has the same value."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "It is least halfway between "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=0"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=2.4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "s=100"
+            },
+            {
+              "type": "text",
+              "text": " at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=0"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=2.4"
+            },
+            {
+              "type": "text",
+              "text": ", so the graph of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s"
+            },
+            {
+              "type": "text",
+              "text": " is symmetrical about "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=1.2"
+            },
+            {
+              "type": "text",
+              "text": ", where "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s"
+            },
+            {
+              "type": "text",
+              "text": " is least."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "s=25\\times1.44-72+100=64"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The shortest distance is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\sqrt{64}=8"
+            },
+            {
+              "type": "text",
+              "text": " km."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "At what time "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t"
+        },
+        {
+          "type": "text",
+          "text": ", other than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t=0.5"
+        },
+        {
+          "type": "text",
+          "text": ", is the distance between the ships the same as at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t=0.5"
+        },
+        {
+          "type": "text",
+          "text": "?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "6.7",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "1.9",
+        "canonical_latex": "1.9",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the line of symmetry from part (b)."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The two times are the same distance from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=1.2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "t=0.5"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.7"
+            },
+            {
+              "type": "text",
+              "text": " before "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=1.2"
             },
             {
               "type": "text",
@@ -362,8 +513,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "-8+16=8"
+              "type": "text",
+              "text": "The other time is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.7"
+            },
+            {
+              "type": "text",
+              "text": " after it: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=1.9"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -382,6 +549,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "g1-l4-707",
   "bank_key": "g3-sec1-g1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "G1",
   "primary_outcome": "1.1",
-  "title": "Angles on a clock face",
+  "title": "Clock hands in a line",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,19 +15,19 @@
   "stem": [
     {
       "type": "text",
-      "text": "The hands of a clock move steadily. The hour hand turns "
-    },
-    {
-      "type": "inline_math",
-      "latex": "0.5^\\circ"
-    },
-    {
-      "type": "text",
-      "text": " every minute and the minute hand turns "
+      "text": "The hands of a clock move steadily: the minute hand turns "
     },
     {
       "type": "inline_math",
       "latex": "6^\\circ"
+    },
+    {
+      "type": "text",
+      "text": " every minute and the hour hand turns "
+    },
+    {
+      "type": "inline_math",
+      "latex": "0.5^\\circ"
     },
     {
       "type": "text",
@@ -41,26 +41,22 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the smaller angle between the hands at 3:40, in degrees."
+          "text": "How many minutes after 3:00 do the two hands first point in exactly opposite directions, forming a straight angle? Give your answer as a fraction in its simplest form."
         }
       ],
       "marks": 3,
       "primary_outcome": "1.1",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "130",
-        "canonical_latex": "130",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "°",
-          "accepted": [
-            "°"
-          ],
-          "required": false
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "540/11",
+        "canonical_latex": "\\frac{540}{11}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
         }
       },
       "hints": [
@@ -69,7 +65,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Measure both hands clockwise from 12. At 3:40 the hour hand has moved past the 3."
+              "text": "At 3:00 the minute hand is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "90^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " behind the hour hand. How many degrees per minute does it gain on the hour hand?"
             }
           ]
         },
@@ -78,23 +82,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Hour hand: "
+              "text": "To point the opposite way, the minute hand must get "
             },
             {
               "type": "inline_math",
-              "latex": "90+40\\times0.5"
+              "latex": "180^\\circ"
             },
             {
               "type": "text",
-              "text": ". Minute hand: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "40\\times6"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " ahead of the hour hand."
             }
           ]
         }
@@ -107,15 +103,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Hour hand: "
+              "text": "The minute hand gains "
             },
             {
               "type": "inline_math",
-              "latex": "90+20=110^\\circ"
+              "latex": "6-0.5=5.5^\\circ"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " per minute on the hour hand."
             }
           ]
         },
@@ -126,11 +122,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Minute hand: "
+              "text": "It must gain "
             },
             {
               "type": "inline_math",
-              "latex": "240^\\circ"
+              "latex": "90^\\circ+180^\\circ=270^\\circ"
             },
             {
               "type": "text",
@@ -144,8 +140,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "240-110=130"
+              "type": "inline_math",
+              "latex": "270\\div5.5=\\frac{540}{11}"
+            },
+            {
+              "type": "text",
+              "text": " minutes"
             }
           ]
         }
@@ -157,7 +157,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the reflex angle between the hands at 3:40, in degrees."
+          "text": "How many times between 12 noon and 12 midnight are the two hands at right angles?"
         }
       ],
       "marks": 1,
@@ -166,18 +166,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "230",
-        "canonical_latex": "230",
+        "canonical_answer": "22",
+        "canonical_latex": "22",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "°",
-          "accepted": [
-            "°"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -185,7 +179,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The reflex angle and the smaller angle make a full turn."
+              "text": "How many full turns does the minute hand gain on the hour hand in 12 hours?"
             }
           ]
         },
@@ -193,12 +187,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "360-130"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Each time it gains a full turn, how many times are the hands at right angles?"
             }
           ]
         }
@@ -206,12 +196,28 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "360-130=230"
+              "type": "text",
+              "text": "In 12 hours the minute hand gains "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5.5\\times720=3960^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", which is 11 full turns, and in each turn the hands are at right angles twice: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "22"
+            },
+            {
+              "type": "text",
+              "text": " times."
             }
           ]
         }
@@ -223,26 +229,22 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the smaller angle between the hands at 9:30, in degrees."
+          "text": "After the time in part (a), how many more minutes pass before the hands next point in exactly opposite directions? Give your answer as a fraction in its simplest form."
         }
       ],
       "marks": 1,
       "primary_outcome": "1.1",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "105",
-        "canonical_latex": "105",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "°",
-          "accepted": [
-            "°"
-          ],
-          "required": false
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "720/11",
+        "canonical_latex": "\\frac{720}{11}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
         }
       },
       "hints": [
@@ -251,23 +253,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Hour hand: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "270+15"
-            },
-            {
-              "type": "text",
-              "text": "; minute hand: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "180"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "From one straight angle to the next, how much must the minute hand gain?"
             }
           ]
         },
@@ -276,7 +262,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Subtract."
+              "text": "It gains "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5.5^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " per minute."
             }
           ]
         }
@@ -284,12 +278,28 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "285-180=105"
+              "type": "text",
+              "text": "It must gain a full "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360\\div5.5=\\frac{720}{11}"
+            },
+            {
+              "type": "text",
+              "text": " minutes."
             }
           ]
         }
@@ -308,6 +318,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

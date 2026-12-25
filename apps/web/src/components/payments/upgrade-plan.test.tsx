@@ -1,7 +1,9 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { choiceFrom, PayForm, pickPlan } from "./pay-form";
+import { choiceFrom } from "@/lib/api/payments";
+
+import { PayForm, pickPlan } from "./pay-form";
 import { UpgradePlan } from "./upgrade-plan";
 
 function respond(routes: Record<string, unknown>) {

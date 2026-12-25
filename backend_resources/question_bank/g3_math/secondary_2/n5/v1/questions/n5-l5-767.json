@@ -1,21 +1,37 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n5-l5-767",
   "bank_key": "g3-sec2-n5-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "N5",
   "primary_outcome": "5.12",
-  "title": "A number and its reciprocal",
-  "difficulty": 5,
+  "title": "Squares that cannot be negative",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A number "
+      "text": "In this question all the letters stand for numbers (not necessarily whole numbers). The square of a number is never negative. You may use the identities "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x^2-6x+13=(x-3)^2+4"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "y^2+4y+7=(y+2)^2+3"
+    },
+    {
+      "type": "text",
+      "text": ", which are true for all values of "
     },
     {
       "type": "inline_math",
@@ -23,11 +39,11 @@
     },
     {
       "type": "text",
-      "text": " satisfies "
+      "text": " and "
     },
     {
       "type": "inline_math",
-      "latex": "x+\\frac{1}{x}=5"
+      "latex": "y"
     },
     {
       "type": "text",
@@ -40,12 +56,32 @@
       "label": "a",
       "prompt": [
         {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
           "type": "text",
-          "text": "Find the value of "
+          "text": " and "
         },
         {
           "type": "inline_math",
-          "latex": "x^2+\\frac{1}{x^2}"
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " satisfy "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x^2-6x+13)(y^2+4y+7)=12"
+        },
+        {
+          "type": "text",
+          "text": ". Find the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x+y"
         },
         {
           "type": "text",
@@ -58,8 +94,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "23",
-        "canonical_latex": "23",
+        "canonical_answer": "1",
+        "canonical_latex": "1",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -71,15 +107,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Square both sides of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x+\\frac{1}{x}=5"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Use the identities to find the smallest value each bracket can take."
             }
           ]
         },
@@ -87,20 +115,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "\\left(x+\\frac{1}{x}\\right)^2=x^2+2+\\frac{1}{x^2}"
-            },
-            {
               "type": "text",
-              "text": ", because "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x\\times\\frac{1}{x}=1"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The first bracket is at least 4 and the second is at least 3. When is their product exactly 12?"
             }
           ]
         }
@@ -112,8 +128,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\left(x+\\frac{1}{x}\\right)^2=25"
+              "type": "inline_math",
+              "latex": "(x-3)^2\\ge0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2-6x+13\\ge4"
+            },
+            {
+              "type": "text",
+              "text": ", with equality only when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=3"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -123,8 +159,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x^2+2+\\frac{1}{x^2}=25"
+              "type": "text",
+              "text": "Similarly "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y^2+4y+7\\ge3"
+            },
+            {
+              "type": "text",
+              "text": ", with equality only when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=-2"
+            },
+            {
+              "type": "text",
+              "text": ". Both brackets are positive, so the product is at least "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4\\times3=12"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -134,8 +194,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x^2+\\frac{1}{x^2}=23"
+              "type": "text",
+              "text": "The product is exactly 12 only when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=3"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=-2"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y=1"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -147,11 +231,11 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the value of "
+          "text": "Find the largest possible value of "
         },
         {
           "type": "inline_math",
-          "latex": "\\left(x-\\frac{1}{x}\\right)^2"
+          "latex": "\\dfrac{60}{x^2-6x+13}"
         },
         {
           "type": "text",
@@ -164,8 +248,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "21",
-        "canonical_latex": "21",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -176,12 +260,8 @@
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "\\left(x-\\frac{1}{x}\\right)^2=x^2-2+\\frac{1}{x^2}"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "A fraction with a fixed positive numerator is largest when its denominator is smallest."
             }
           ]
         },
@@ -190,7 +270,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Use part (a)."
+              "text": "Use the identity: what is the smallest value of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2-6x+13"
+            },
+            {
+              "type": "text",
+              "text": "?"
             }
           ]
         }
@@ -202,8 +290,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x^2-2+\\frac{1}{x^2}"
+              "type": "inline_math",
+              "latex": "x^2-6x+13=(x-3)^2+4\\ge4"
+            },
+            {
+              "type": "text",
+              "text": ", with equality when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=3"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -214,7 +314,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "23-2=21"
+              "latex": "\\frac{60}{4}=15"
             }
           ]
         }
@@ -225,12 +325,40 @@
       "label": "c",
       "prompt": [
         {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
           "type": "text",
-          "text": "Find the value of "
+          "text": " and "
         },
         {
           "type": "inline_math",
-          "latex": "x^4+\\frac{1}{x^4}"
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " are numbers, with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b\\neq0"
+        },
+        {
+          "type": "text",
+          "text": ", such that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2+9b^2=6ab"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a\\div b"
         },
         {
           "type": "text",
@@ -243,8 +371,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "527",
-        "canonical_latex": "527",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -256,7 +384,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Square your answer to part (a) in the same way."
+              "text": "Move "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6ab"
+            },
+            {
+              "type": "text",
+              "text": " to the left-hand side."
             }
           ]
         },
@@ -265,11 +401,11 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "\\left(x^2+\\frac{1}{x^2}\\right)^2=x^4+2+\\frac{1}{x^4}"
+              "latex": "a^2-6ab+9b^2"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " is a perfect square."
             }
           ]
         }
@@ -282,7 +418,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "23^2=529"
+              "latex": "a^2-6ab+9b^2=(a-3b)^2=0"
             }
           ]
         },
@@ -292,8 +428,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "529-2=527"
+              "type": "inline_math",
+              "latex": "a=3b"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a\\div b=3"
             }
           ]
         }
@@ -312,6 +456,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

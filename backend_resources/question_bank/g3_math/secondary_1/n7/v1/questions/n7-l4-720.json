@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n7-l4-720",
   "bank_key": "g3-sec1-n7-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N7",
   "primary_outcome": "7.4",
-  "title": "Spoiled fruit",
-  "difficulty": 4,
+  "title": "A damaged consignment",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A stall owner buys some mangoes at $6 per kg. One fifth of them spoil and are thrown away. She sells the rest at $9 per kg and makes a profit of $78."
+      "text": "A grocer buys pears at 9 cents each. Nine are damaged and cannot be sold. Selling all the rest at 12 cents each gives an overall profit of 18 cents."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many kilograms of mangoes did she buy?"
+          "text": "How many pears were bought?"
         }
       ],
       "marks": 3,
@@ -34,18 +34,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "65",
-        "canonical_latex": "65",
+        "canonical_answer": "42",
+        "canonical_latex": "42",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "kg",
-          "accepted": [
-            "kg"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -53,23 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let her buy "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x"
-            },
-            {
-              "type": "text",
-              "text": " kg. She sells "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{4}{5}x"
-            },
-            {
-              "type": "text",
-              "text": " kg."
+              "text": "Account for the damaged pears too."
             }
           ]
         },
@@ -78,15 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Profit is takings minus cost: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "9\\times\\frac{4}{5}x-6x=78"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Compare with selling every pear."
             }
           ]
         }
@@ -95,33 +65,22 @@
         {
           "position": 1,
           "mark_type": "M",
-          "mark_value": 1,
+          "mark_value": 2,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{36}{5}x-6x=78"
+              "type": "text",
+              "text": "Without damage the profit would be 18 + 9 × 12 = 126 cents."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{6}{5}x=78"
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=65"
+              "type": "text",
+              "text": "At 3 cents each this needs 42 pears."
             }
           ]
         }
@@ -133,7 +92,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "At what price per kg would she have to sell the good mangoes to make a profit of $130?"
+          "text": "For another consignment of the same size and prices, what is the largest number that can be lost without making a loss?"
         }
       ],
       "marks": 2,
@@ -147,13 +106,7 @@
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -161,23 +114,7 @@
           "content": [
             {
               "type": "text",
-              "text": "She has "
-            },
-            {
-              "type": "inline_math",
-              "latex": "52"
-            },
-            {
-              "type": "text",
-              "text": " kg to sell and her cost is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "6\\times65"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The revenue must cover all costs."
             }
           ]
         },
@@ -186,15 +123,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "52p-390=130"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "How many sales cover 378 cents?"
             }
           ]
         }
@@ -206,8 +135,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "52p=520"
+              "type": "inline_math",
+              "latex": "\\frac{378}{12}"
+            },
+            {
+              "type": "text",
+              "text": " = 31.5 so at least 32 must sell."
             }
           ]
         },
@@ -217,8 +150,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "p=10"
+              "type": "text",
+              "text": "At most 42 − 32 = 10 can be lost."
             }
           ]
         }
@@ -237,6 +170,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

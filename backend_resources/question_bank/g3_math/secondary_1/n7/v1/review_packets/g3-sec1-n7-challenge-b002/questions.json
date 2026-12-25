@@ -231,19 +231,24 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n7-l5-008",
     "bank_key": "g3-sec1-n7-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "N7",
     "primary_outcome": "7.3",
-    "title": "A tank used twice",
+    "title": "Draining a tank",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "A full tank has a leak of constant rate. One pump running at a constant rate and working with the leak empties it in 12 hours. With two identical pumps and the same leak, it empties in 8 hours. A fresh full tank is drained by the leak alone for a while, then by the leak and three such pumps. It is empty exactly 9 hours after the start."
+      }
+    ],
     "parts": [
       {
         "position": 1,
@@ -251,31 +256,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "In the morning, "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{1}{4}"
-          },
-          {
-            "type": "text",
-            "text": " of the water in a tank was used and then 30 litres were added. In the afternoon, "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{2}{5}"
-          },
-          {
-            "type": "text",
-            "text": " of the water then in the tank was used. The tank was left with "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{3}{5}"
-          },
-          {
-            "type": "text",
-            "text": " of the amount it held at the start of the morning. How many litres did the tank hold at the start of the morning?"
+            "text": "For how many hours did the leak act alone?"
           }
         ],
         "marks": 5,
@@ -284,18 +265,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "120",
-          "canonical_latex": "120",
+          "canonical_answer": "4",
+          "canonical_latex": "4",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "litres",
-            "accepted": [
-              "litres"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -303,23 +278,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let the tank start with "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": " litres. After the morning it holds "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{3}{4}x+30"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Compare the two observed rates to isolate one pump."
               }
             ]
           },
@@ -328,23 +287,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "In the afternoon "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{3}{5}"
-              },
-              {
-                "type": "text",
-                "text": " of that amount is left, and this equals "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{3}{5}x"
-              },
-              {
-                "type": "text",
-                "text": ". What does that tell you about the amount after the morning?"
+                "text": "The leak acts throughout all nine hours."
               }
             ]
           }
@@ -355,67 +298,66 @@
             "content": [
               {
                 "type": "text",
-                "text": "After the morning: "
+                "text": "One pump drains "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{3}{4}x+30"
+                "latex": "\\frac{1}{8}"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " − "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{12}"
+              },
+              {
+                "type": "text",
+                "text": " = "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{24}"
+              },
+              {
+                "type": "text",
+                "text": " per hour. The leak also drains "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{24}"
+              },
+              {
+                "type": "text",
+                "text": ". If it acts alone for x hours, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{9}{24}"
+              },
+              {
+                "type": "text",
+                "text": " + 3"
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{9 - x}{24}"
+              },
+              {
+                "type": "text",
+                "text": " = 1."
               }
             ],
             "mark_type": "M",
-            "mark_value": 1
+            "mark_value": 4
           },
           {
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{3}{5}\\left(\\frac{3}{4}x+30\\right)=\\frac{3}{5}x"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
                 "type": "text",
-                "text": "So the amount after the morning equals the starting amount: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{3}{4}x+30=x"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{1}{4}x=30"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 5,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x=120"
+                "text": "Hence 36 − 3x = 24, giving 4 hours."
               }
             ],
             "mark_type": "A",
@@ -436,7 +378,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
     }
   },
   {

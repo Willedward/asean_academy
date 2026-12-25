@@ -142,7 +142,7 @@ test("a learner hands in and reviews an essay, then takes an English mock", asyn
   /* back on the list: A is done, B has opened */
   await page.getByRole("button", { name: "Back to the mocks" }).click();
   await page.waitForURL(/\/home\/english\/mocks$/);
-  await expect(mockA.getByRole("link", { name: "View results" })).toBeVisible();
+  await expect(mockA.getByRole("link", { name: "Results and composition" })).toBeVisible();
   await expect(mockB.getByRole("button")).toBeEnabled();
   expect(pageErrors).toEqual([]);
 });

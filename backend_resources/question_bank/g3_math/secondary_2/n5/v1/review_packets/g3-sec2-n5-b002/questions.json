@@ -3626,14 +3626,14 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 6,
+    "revision": 7,
     "stable_key": "n5-l5-502",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "N5",
     "primary_outcome": "5.14",
-    "title": "Factorise using a repeated bracket",
+    "title": "Factorising x to the power 4, plus 4",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -3646,15 +3646,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Factorise "
+            "text": "By first adding and subtracting "
           },
           {
             "type": "inline_math",
-            "latex": "2(x+1)^{2}-10(x+1)-28"
+            "latex": "4x^2"
           },
           {
             "type": "text",
-            "text": " completely."
+            "text": ", factorise "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x^4+4"
+          },
+          {
+            "type": "text",
+            "text": " into two quadratic factors."
           }
         ],
         "marks": 5,
@@ -3663,15 +3671,15 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "2*(x-6)*(x+3)",
-          "canonical_latex": "2(x-6)(x+3)",
+          "canonical_expression": "(x^2+2*x+2)*(x^2-2*x+2)",
+          "canonical_latex": "(x^2+2x+2)(x^2-2x+2)",
           "variables": [
             "x"
           ],
           "domain_constraints": [],
           "accepted_equivalents": [],
           "checker_config": {
-            "form": "factorised_completely"
+            "form": "factorised"
           }
         },
         "hints": [
@@ -3679,16 +3687,12 @@
             "stage": 1,
             "content": [
               {
-                "type": "text",
-                "text": "Take out the common factor, then treat "
-              },
-              {
                 "type": "inline_math",
-                "latex": "(x+1)"
+                "latex": "x^4+4x^2+4"
               },
               {
                 "type": "text",
-                "text": " as a single letter."
+                "text": " is a perfect square. Which one?"
               }
             ]
           },
@@ -3696,32 +3700,20 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "x^4+4=(x^2+2)^2-4x^2"
+              },
+              {
                 "type": "text",
-                "text": "With "
+                "text": ", and "
               },
               {
                 "type": "inline_math",
-                "latex": "u=x+1"
+                "latex": "4x^2=(2x)^2"
               },
               {
                 "type": "text",
-                "text": ", the bracket is a quadratic in "
-              },
-              {
-                "type": "inline_math",
-                "latex": "u"
-              },
-              {
-                "type": "text",
-                "text": ". Factorise it, then replace "
-              },
-              {
-                "type": "inline_math",
-                "latex": "u"
-              },
-              {
-                "type": "text",
-                "text": " and tidy each bracket."
+                "text": ". Use the difference of two squares."
               }
             ]
           }
@@ -3731,59 +3723,60 @@
             "position": 1,
             "content": [
               {
-                "type": "text",
-                "text": "Take out the factor "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2"
-              },
-              {
-                "type": "text",
-                "text": " and put "
-              },
-              {
-                "type": "inline_math",
-                "latex": "u=x+1"
-              },
-              {
-                "type": "text",
-                "text": ". "
-              },
-              {
                 "type": "display_math",
-                "latex": "2\\left[u^2-5u-14\\right]=2(u-7)(u+2)"
+                "latex": "x^4+4=x^4+4x^2+4-4x^2"
               }
             ],
             "mark_type": "M",
-            "mark_value": 4
+            "mark_value": 1
           },
           {
             "position": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Replace "
-              },
-              {
-                "type": "inline_math",
-                "latex": "u"
-              },
-              {
-                "type": "text",
-                "text": " with "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x+1"
-              },
-              {
-                "type": "text",
-                "text": ": "
-              },
+                "type": "display_math",
+                "latex": "x^4+4x^2+4=(x^2+2)^2"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
               {
                 "type": "display_math",
-                "latex": "2(x+1-7)(x+1+2)=2(x-6)(x+3)"
+                "latex": "x^4+4=(x^2+2)^2-(2x)^2"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "text",
+                "text": "Difference of two squares: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\big((x^2+2)+2x\\big)\\big((x^2+2)-2x\\big)"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 5,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "(x^2+2x+2)(x^2-2x+2)"
               }
             ],
             "mark_type": "A",
@@ -3797,15 +3790,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Evaluate your expression from part (a) when "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x=4"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "Hence, without a calculator, find the largest prime factor of 10 004."
           }
         ],
         "marks": 2,
@@ -3814,8 +3799,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "-28",
-          "canonical_latex": "-28",
+          "canonical_answer": "61",
+          "canonical_latex": "61",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -3826,8 +3811,20 @@
             "stage": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "10\\,004=10^4+4"
+              },
+              {
                 "type": "text",
-                "text": "Substitute the given values in your expression."
+                "text": ". Use part (a) with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=10"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -3836,7 +3833,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Evaluate each factor before multiplying."
+                "text": "The two factors are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "10^2+20+2"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "10^2-20+2"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -3846,12 +3859,12 @@
             "position": 1,
             "content": [
               {
-                "type": "text",
-                "text": "Substitute the given values in your expression."
+                "type": "inline_math",
+                "latex": "10\\,004=(100+20+2)(100-20+2)=122\\times82"
               },
               {
-                "type": "inline_math",
-                "latex": "2\\times ((4)-6)\\times ((4)+3)"
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -3862,7 +3875,11 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "-28"
+                "latex": "122\\times82=2\\times61\\times2\\times41"
+              },
+              {
+                "type": "text",
+                "text": ", so the largest prime factor is 61."
               }
             ],
             "mark_type": "A",
@@ -3886,7 +3903,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   },
   {

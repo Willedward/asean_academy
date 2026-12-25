@@ -1,15 +1,15 @@
 [
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n5-l4-519",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "N5",
     "primary_outcome": "5.11",
-    "title": "Using a formula twice",
-    "difficulty": 4,
+    "title": "Speed at the halfway point",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -21,39 +21,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The formula "
-          },
-          {
-            "type": "inline_math",
-            "latex": "v^2=u^2+2as"
-          },
-          {
-            "type": "text",
-            "text": " is used for a cart rolling down a slope. When "
-          },
-          {
-            "type": "inline_math",
-            "latex": "u=3"
-          },
-          {
-            "type": "text",
-            "text": ", "
-          },
-          {
-            "type": "inline_math",
-            "latex": "v=7"
-          },
-          {
-            "type": "text",
-            "text": " and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "s=10"
-          },
-          {
-            "type": "text",
-            "text": ". For the same value of "
+            "text": "A cart rolls down a straight track with constant acceleration "
           },
           {
             "type": "inline_math",
@@ -61,7 +29,7 @@
           },
           {
             "type": "text",
-            "text": ", find the positive value of "
+            "text": " m/s². If its speed is "
           },
           {
             "type": "inline_math",
@@ -69,23 +37,31 @@
           },
           {
             "type": "text",
-            "text": " when "
+            "text": " m/s at one point and "
           },
           {
             "type": "inline_math",
-            "latex": "v=13"
+            "latex": "v"
           },
           {
             "type": "text",
-            "text": " and "
+            "text": " m/s after it has travelled a further "
           },
           {
             "type": "inline_math",
-            "latex": "s=30"
+            "latex": "s"
           },
           {
             "type": "text",
-            "text": "."
+            "text": " m, then "
+          },
+          {
+            "type": "inline_math",
+            "latex": "v^2=u^2+2as"
+          },
+          {
+            "type": "text",
+            "text": ". On one section of the track, the cart's speed is 1 m/s at the start of the section and 7 m/s at the end. Find its speed, in m/s, when it has travelled exactly half of the length of the section."
           }
         ],
         "marks": 4,
@@ -94,12 +70,18 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "7",
-          "canonical_latex": "7",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "m/s",
+            "accepted": [
+              "m/s"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -107,15 +89,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Substitute the first set of values to find "
+                "text": "Let the section be "
               },
               {
                 "type": "inline_math",
-                "latex": "a"
+                "latex": "s"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " m long. Use the formula once for the whole section and once for the first half."
               }
             ]
           },
@@ -124,7 +106,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Then substitute "
+                "text": "You cannot find "
               },
               {
                 "type": "inline_math",
@@ -132,31 +114,23 @@
               },
               {
                 "type": "text",
-                "text": ", "
+                "text": " or "
               },
               {
                 "type": "inline_math",
-                "latex": "v=13"
+                "latex": "s"
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": " on their own, and you do not need to: look for the product "
               },
               {
                 "type": "inline_math",
-                "latex": "s=30"
+                "latex": "as"
               },
               {
                 "type": "text",
-                "text": ", and solve for "
-              },
-              {
-                "type": "inline_math",
-                "latex": "u^2"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " in both equations."
               }
             ]
           }
@@ -166,8 +140,24 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "49=9+20a,\\quad a=2"
+                "type": "text",
+                "text": "Whole section: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "7^2=1^2+2as"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "as=24"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -177,8 +167,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "169=u^2+2(2)(30)"
+                "type": "text",
+                "text": "First half: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "v^2=1^2+2a\\times\\frac{s}{2}=1+as"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -189,7 +187,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "u^2=49"
+                "latex": "v^2=1+24=25"
               }
             ],
             "mark_type": "M",
@@ -200,7 +198,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "u=7"
+                "latex": "v=5"
               }
             ],
             "mark_type": "A",
@@ -221,19 +219,19 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n5-l4-520",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "N5",
     "primary_outcome": "5.12",
-    "title": "Sum and product",
+    "title": "Squares with alternating signs",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -245,40 +243,28 @@
         "label": null,
         "prompt": [
           {
+            "type": "text",
+            "text": "The positive whole number "
+          },
+          {
             "type": "inline_math",
-            "latex": "a+b=7"
+            "latex": "n"
           },
           {
             "type": "text",
-            "text": " and "
+            "text": " is such that"
           },
           {
-            "type": "inline_math",
-            "latex": "ab=10"
-          },
-          {
-            "type": "text",
-            "text": ". Without finding "
-          },
-          {
-            "type": "inline_math",
-            "latex": "a"
+            "type": "display_math",
+            "latex": "1^2-2^2+3^2-4^2+5^2-6^2+\\cdots+(2n-1)^2-(2n)^2=-820."
           },
           {
             "type": "text",
-            "text": " and "
+            "text": "Without a calculator, find "
           },
           {
             "type": "inline_math",
-            "latex": "b"
-          },
-          {
-            "type": "text",
-            "text": ", find the value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "a^2+b^2"
+            "latex": "n"
           },
           {
             "type": "text",
@@ -291,8 +277,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "29",
-          "canonical_latex": "29",
+          "canonical_answer": "20",
+          "canonical_latex": "20",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -304,15 +290,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use the identity "
+                "text": "Group the terms in pairs: "
               },
               {
                 "type": "inline_math",
-                "latex": "(a+b)^2=a^2+2ab+b^2"
+                "latex": "1^2-2^2"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3^2-4^2"
+              },
+              {
+                "type": "text",
+                "text": ", and so on. Use the difference of two squares on each pair."
               }
             ]
           },
@@ -320,16 +314,12 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "So "
-              },
-              {
                 "type": "inline_math",
-                "latex": "a^2+b^2=(a+b)^2-2ab"
+                "latex": "(2k-1)^2-(2k)^2=\\big((2k-1)-2k\\big)\\big((2k-1)+2k\\big)"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ". What do all the pairs add up to?"
               }
             ]
           }
@@ -339,8 +329,16 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "(a+b)^2=a^2+2ab+b^2"
+                "type": "text",
+                "text": "Each pair is a difference of two squares: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(2k-1)^2-(2k)^2=-1\\times\\big((2k-1)+2k\\big)"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -350,8 +348,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "a^2+b^2=(a+b)^2-2ab"
+                "type": "text",
+                "text": "So the whole sum is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-(1+2+3+\\cdots+2n)=-\\frac{2n(2n+1)}{2}=-n(2n+1)"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -362,7 +368,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "=49-20"
+                "latex": "n(2n+1)=820=20\\times41"
               }
             ],
             "mark_type": "M",
@@ -373,7 +379,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "29"
+                "latex": "n=20"
               }
             ],
             "mark_type": "A",
@@ -394,19 +400,19 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n5-l4-521",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "N5",
     "primary_outcome": "5.14",
-    "title": "Factors two apart",
+    "title": "When is it prime?",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -419,59 +425,27 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The expression "
+            "text": "For some positive whole numbers "
           },
           {
             "type": "inline_math",
-            "latex": "x^2+kx+24"
+            "latex": "n"
           },
           {
             "type": "text",
-            "text": " can be factorised as "
+            "text": ", the value of "
           },
           {
             "type": "inline_math",
-            "latex": "(x+p)(x+q)"
+            "latex": "n^2-10n+21"
           },
           {
             "type": "text",
-            "text": ", where "
+            "text": " is a prime number. Find the sum of all such values of "
           },
           {
             "type": "inline_math",
-            "latex": "p"
-          },
-          {
-            "type": "text",
-            "text": " and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "q"
-          },
-          {
-            "type": "text",
-            "text": " are positive whole numbers and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "q"
-          },
-          {
-            "type": "text",
-            "text": " is 2 more than "
-          },
-          {
-            "type": "inline_math",
-            "latex": "p"
-          },
-          {
-            "type": "text",
-            "text": ". Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "k"
+            "latex": "n"
           },
           {
             "type": "text",
@@ -497,39 +471,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Expanding "
+                "text": "Factorise "
               },
               {
                 "type": "inline_math",
-                "latex": "(x+p)(x+q)"
+                "latex": "n^2-10n+21"
               },
               {
                 "type": "text",
-                "text": " gives "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x^2+(p+q)x+pq"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "pq=24"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k=p+q"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": ". A prime number has only one way of being written as a product of two whole numbers."
               }
             ]
           },
@@ -538,7 +488,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find two factors of 24 that differ by 2."
+                "text": "One of the two factors must be "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1"
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-1"
+              },
+              {
+                "type": "text",
+                "text": ". Do not forget that two negative factors give a positive product."
               }
             ]
           }
@@ -549,7 +515,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "pq=24,\\quad k=p+q"
+                "latex": "n^2-10n+21=(n-3)(n-7)"
               }
             ],
             "mark_type": "M",
@@ -560,39 +526,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Factor pairs of 24: "
+                "text": "For a positive prime, one factor must be 1 or "
               },
               {
                 "type": "inline_math",
-                "latex": "1\\times24"
+                "latex": "-1"
               },
               {
                 "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2\\times12"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "3\\times8"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "4\\times6"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": ", and both factors must have the same sign."
               }
             ],
             "mark_type": "M",
@@ -603,7 +545,39 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "4"
+                "latex": "n=8"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5\\times1=5"
+              },
+              {
+                "type": "text",
+                "text": "; "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=2"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(-1)\\times(-5)=5"
+              },
+              {
+                "type": "text",
+                "text": ". The values "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=4"
               },
               {
                 "type": "text",
@@ -611,11 +585,19 @@
               },
               {
                 "type": "inline_math",
-                "latex": "6"
+                "latex": "n=6"
               },
               {
                 "type": "text",
-                "text": " differ by 2."
+                "text": " give "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-3"
+              },
+              {
+                "type": "text",
+                "text": ", which is not prime."
               }
             ],
             "mark_type": "M",
@@ -626,7 +608,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "k=10"
+                "latex": "2+8=10"
               }
             ],
             "mark_type": "A",
@@ -647,20 +629,20 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n5-l5-508",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "N5",
     "primary_outcome": "5.16",
-    "title": "Splitting a fraction",
-    "difficulty": 5,
+    "title": "Three equal fractions",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -672,23 +654,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "B"
-          },
-          {
-            "type": "text",
-            "text": " such that "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{A}{x+1}+\\frac{B}{x-1}=\\frac{5x+1}{(x+1)(x-1)}"
-          },
-          {
-            "type": "text",
-            "text": " for every value of "
+            "text": "The numbers "
           },
           {
             "type": "inline_math",
@@ -696,11 +662,11 @@
           },
           {
             "type": "text",
-            "text": " other than "
+            "text": ", "
           },
           {
             "type": "inline_math",
-            "latex": "1"
+            "latex": "y"
           },
           {
             "type": "text",
@@ -708,25 +674,60 @@
           },
           {
             "type": "inline_math",
-            "latex": "-1"
+            "latex": "z"
           },
           {
             "type": "text",
-            "text": "."
+            "text": " are such that "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y+z"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "inline_math",
+            "latex": "z+x"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x+y"
+          },
+          {
+            "type": "text",
+            "text": " are all non-zero, and"
+          },
+          {
+            "type": "display_math",
+            "latex": "\\frac{x}{y+z}=\\frac{y}{z+x}=\\frac{z}{x+y}."
+          },
+          {
+            "type": "text",
+            "text": "Find all the possible values of this common value. Give them in increasing order."
           }
         ],
         "marks": 5,
         "primary_outcome": "5.16",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "3",
-          "canonical_latex": "3",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "ordered_numeric_list",
+          "canonical_expression": "[-1,0.5]",
+          "canonical_latex": "-1,\\;\\frac{1}{2}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "order": "ascending",
+            "allow_equivalent_fractions": true
+          }
         },
         "hints": [
           {
@@ -734,15 +735,39 @@
             "content": [
               {
                 "type": "text",
-                "text": "Add the two fractions on the left over the common denominator "
+                "text": "Call the common value "
               },
               {
                 "type": "inline_math",
-                "latex": "(x+1)(x-1)"
+                "latex": "k"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=k(y+z)"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=k(z+x)"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "z=k(x+y)"
+              },
+              {
+                "type": "text",
+                "text": ". Add the three equations."
               }
             ]
           },
@@ -751,23 +776,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "The numerators must match: "
+                "text": "You get "
               },
               {
                 "type": "inline_math",
-                "latex": "A(x-1)+B(x+1)=5x+1"
+                "latex": "x+y+z=2k(x+y+z)"
               },
               {
                 "type": "text",
-                "text": ". Compare the coefficients of "
+                "text": ". There are two cases: "
               },
               {
                 "type": "inline_math",
-                "latex": "x"
+                "latex": "x+y+z\\neq0"
               },
               {
                 "type": "text",
-                "text": " and the constant terms."
+                "text": ", and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x+y+z=0"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -777,8 +810,40 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{A(x-1)+B(x+1)}{(x+1)(x-1)}"
+                "type": "text",
+                "text": "Let the common value be "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=k(y+z)"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=k(z+x)"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "z=k(x+y)"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -788,8 +853,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "(A+B)x+(B-A)=5x+1"
+                "type": "text",
+                "text": "Adding: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x+y+z=2k(x+y+z)"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -799,8 +872,32 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "A+B=5,\\quad B-A=1"
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x+y+z\\neq0"
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=\\frac{1}{2}"
+              },
+              {
+                "type": "text",
+                "text": " (for example "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=y=z=1"
+              },
+              {
+                "type": "text",
+                "text": ")."
               }
             ],
             "mark_type": "M",
@@ -810,8 +907,72 @@
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2B=6"
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x+y+z=0"
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y+z=-x"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=\\frac{x}{-x}=-1"
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "inline_math",
+                "latex": "x\\neq0"
+              },
+              {
+                "type": "text",
+                "text": " because "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y+z\\neq0"
+              },
+              {
+                "type": "text",
+                "text": "); for example "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=1"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=1"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "z=-2"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -821,8 +982,16 @@
             "position": 5,
             "content": [
               {
-                "type": "display_math",
-                "latex": "B=3"
+                "type": "inline_math",
+                "latex": "k=-1"
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=\\frac{1}{2}"
               }
             ],
             "mark_type": "A",
@@ -843,7 +1012,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   }
 ]

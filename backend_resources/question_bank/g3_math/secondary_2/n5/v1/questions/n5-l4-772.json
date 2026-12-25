@@ -1,33 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n5-l4-772",
   "bank_key": "g3-sec2-n5-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "N5",
   "primary_outcome": "5.9",
-  "title": "Squares of odd numbers",
+  "title": "Corners of a block of numbers",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
-      "type": "inline_math",
-      "latex": "2k+1"
-    },
-    {
       "type": "text",
-      "text": " and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "2k+3"
-    },
-    {
-      "type": "text",
-      "text": " are two consecutive odd numbers."
+      "text": "The whole numbers from 1 to 99 are written in order in a grid with 9 numbers in each row: 1 to 9 in the first row, 10 to 18 in the second row, and so on. A square block of numbers is chosen from the grid. The number in the top-right corner is multiplied by the number in the bottom-left corner, and from this the product of the numbers in the top-left and bottom-right corners is subtracted."
     }
   ],
   "parts": [
@@ -37,100 +25,25 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Expand and simplify "
+          "text": "For a 3 by 3 block whose top-left number is "
         },
         {
           "type": "inline_math",
-          "latex": "(2k+3)^2-(2k+1)^2"
+          "latex": "n"
         },
         {
           "type": "text",
-          "text": "."
+          "text": ", expand and simplify the result of the calculation."
         }
       ],
       "marks": 2,
       "primary_outcome": "5.9",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "8*k+8",
-        "canonical_latex": "8k+8",
-        "variables": [
-          "k"
-        ],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "expanded"
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "(2k+3)^2=4k^2+12k+9"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Expand the second square and subtract."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "(4k^2+12k+9)-(4k^2+4k+1)"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "8k+8"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "The squares of two consecutive odd numbers differ by 64. Find the larger number."
-        }
-      ],
-      "marks": 3,
-      "primary_outcome": "5.9",
-      "secondary_outcomes": [],
-      "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "17",
-        "canonical_latex": "17",
+        "canonical_answer": "36",
+        "canonical_latex": "36",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -142,15 +55,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Use part (a): "
+              "text": "Write the four corner numbers in terms of "
             },
             {
               "type": "inline_math",
-              "latex": "8k+8=64"
+              "latex": "n"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". Moving down one row adds 9."
             }
           ]
         },
@@ -159,11 +72,35 @@
           "content": [
             {
               "type": "text",
-              "text": "The larger number is "
+              "text": "The corners are "
             },
             {
               "type": "inline_math",
-              "latex": "2k+3"
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n+2"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n+18"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n+20"
             },
             {
               "type": "text",
@@ -180,7 +117,210 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "8k+8=64"
+              "latex": "(n+2)(n+18)-n(n+20)=n^2+20n+36-n^2-20n"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "36"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "For a "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " block, the result of the calculation is 576. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "5.9",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "9",
+        "canonical_latex": "9",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the corners of a "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " block. Moving across the block adds "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k-1"
+            },
+            {
+              "type": "text",
+              "text": "; moving down it adds "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9(k-1)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Let "
+            },
+            {
+              "type": "inline_math",
+              "latex": "j=k-1"
+            },
+            {
+              "type": "text",
+              "text": ". The corners are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n+j"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n+9j"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n+10j"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "j=k-1"
+            },
+            {
+              "type": "text",
+              "text": ", the corners are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n+j"
+            },
+            {
+              "type": "text",
+              "text": " (top right), "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n+9j"
+            },
+            {
+              "type": "text",
+              "text": " (bottom left) and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n+10j"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -191,7 +331,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "k=7"
+              "latex": "(n+j)(n+9j)-n(n+10j)=9j^2"
             }
           ]
         },
@@ -201,8 +341,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2(7)+3=17"
+              "type": "inline_math",
+              "latex": "9j^2=576"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "j=8"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=9"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -221,6 +381,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

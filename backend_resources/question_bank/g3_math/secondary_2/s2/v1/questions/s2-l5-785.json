@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s2-l5-785",
   "bank_key": "g3-sec2-s2-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "S2",
   "primary_outcome": "2.2",
-  "title": "Four friends in a row",
+  "title": "Four seats in a row",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "Ali, Ben, Chen and Devi sit in a row of four seats in a random order, and every order is equally likely. Give each probability as a fraction in its simplest form."
+      "text": "An, Ben, Cai and Dev sit in a row. All seating orders are equally likely."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many different orders are possible?"
+          "text": "How many orders are possible?"
         }
       ],
       "marks": 1,
@@ -47,7 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Any of the 4 friends can take the first seat, then any of the other 3 the second seat, and so on."
+              "text": "Fill seats from left to right."
             }
           ]
         },
@@ -56,7 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiply the numbers of choices for each seat."
+              "text": "Choices decrease by one."
             }
           ]
         }
@@ -64,12 +64,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4\\times3\\times2\\times1=24"
+              "type": "text",
+              "text": "4 × 3 × 2 × 1 = 24. There are 24 orders."
             }
           ]
         }
@@ -81,7 +81,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the probability that Ali sits in one of the two end seats."
+          "text": "Find the chance An and Ben sit together. Give a fraction in lowest terms."
         }
       ],
       "marks": 1,
@@ -105,7 +105,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Ali is equally likely to sit in any of the 4 seats."
+              "text": "Count the possible adjacent seat pairs."
             }
           ]
         },
@@ -114,7 +114,7 @@
           "content": [
             {
               "type": "text",
-              "text": "2 of the 4 seats are end seats."
+              "text": "Allow both orders in each pair."
             }
           ]
         }
@@ -122,12 +122,28 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{2}{4}=\\frac{1}{2}"
+              "type": "text",
+              "text": "Three locations, two orders for An and Ben and two orders for the others give 12. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{12}{24}"
+            },
+            {
+              "type": "text",
+              "text": " = "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -139,7 +155,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the probability that Ali and Ben sit next to each other."
+          "text": "Find the chance An sits next to Ben and Cai sits next to Dev. Give a fraction in lowest terms."
         }
       ],
       "marks": 2,
@@ -148,8 +164,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "1/2",
-        "canonical_latex": "\\frac{1}{2}",
+        "canonical_expression": "1/3",
+        "canonical_latex": "\\frac{1}{3}",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -163,7 +179,7 @@
           "content": [
             {
               "type": "text",
-              "text": "There are 3 pairs of neighbouring seats, and Ali and Ben can sit in a pair in 2 ways."
+              "text": "Both pairs must fit."
             }
           ]
         },
@@ -172,7 +188,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Chen and Devi then fill the other two seats in 2 ways."
+              "text": "The middle two seats cannot form a pair here."
             }
           ]
         }
@@ -184,8 +200,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3\\times2\\times2=12"
+              "type": "text",
+              "text": "Choose which pair goes first and the order inside each pair. This gives 2 × 2 × 2 = 8."
             }
           ]
         },
@@ -195,8 +211,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{12}{24}=\\frac{1}{2}"
+              "type": "inline_math",
+              "latex": "\\frac{8}{24}"
+            },
+            {
+              "type": "text",
+              "text": " = "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{3}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -208,7 +236,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the probability that Ali and Ben sit in the two end seats."
+          "text": "Among orders where An and Ben sit together, what fraction have one of them in the leftmost seat? Give a fraction in lowest terms."
         }
       ],
       "marks": 2,
@@ -217,8 +245,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "1/6",
-        "canonical_latex": "\\frac{1}{6}",
+        "canonical_expression": "1/3",
+        "canonical_latex": "\\frac{1}{3}",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -232,7 +260,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Ali and Ben can take the two end seats in 2 ways."
+              "text": "Compare the three locations of their pair."
             }
           ]
         },
@@ -241,7 +269,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Chen and Devi fill the middle two seats in 2 ways."
+              "text": "Only one location includes that seat."
             }
           ]
         }
@@ -253,8 +281,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2\\times2=4"
+              "type": "text",
+              "text": "Four of the twelve orders use the first two seats for An and Ben."
             }
           ]
         },
@@ -264,8 +292,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{4}{24}=\\frac{1}{6}"
+              "type": "inline_math",
+              "latex": "\\frac{4}{12}"
+            },
+            {
+              "type": "text",
+              "text": " = "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{3}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -277,7 +317,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the probability that Chen sits in the left-end seat and Ali and Ben are not next to each other."
+          "text": "Find the chance that An is left of Ben and Cai is left of Dev, with no requirement to sit together. Give a fraction in lowest terms."
         }
       ],
       "marks": 2,
@@ -286,8 +326,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "1/12",
-        "canonical_latex": "\\frac{1}{12}",
+        "canonical_expression": "1/4",
+        "canonical_latex": "\\frac{1}{4}",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -301,7 +341,7 @@
           "content": [
             {
               "type": "text",
-              "text": "With Chen in the left-end seat, the others fill seats 2, 3 and 4."
+              "text": "First choose two seats for An and Ben."
             }
           ]
         },
@@ -310,7 +350,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Ali and Ben are not neighbours only if they take seats 2 and 4."
+              "text": "Both internal orders are fixed."
             }
           ]
         }
@@ -323,7 +363,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Ali and Ben in seats 2 and 4 (2 ways), with Devi in seat 3: 2 orders."
+              "text": "The six choices of seats for An and Ben each give exactly one order."
             }
           ]
         },
@@ -333,8 +373,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{2}{24}=\\frac{1}{12}"
+              "type": "inline_math",
+              "latex": "\\frac{6}{24}"
+            },
+            {
+              "type": "text",
+              "text": " = "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -353,6 +405,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n5-l4-707 — Coins in a purse
+## n5-l4-707 — Coins in a jar
 
 [Open this question in the HTML preview](index.html#n5-l4-707)
 
@@ -29,7 +29,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l4-709 — Celsius and Fahrenheit
+## n5-l4-709 — Pentagons and hexagons on a ball
 
 [Open this question in the HTML preview](index.html#n5-l4-709)
 
@@ -51,7 +51,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l4-711 — Two phone plans
+## n5-l4-711 — A plan with free minutes
 
 [Open this question in the HTML preview](index.html#n5-l4-711)
 
@@ -62,34 +62,34 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l5-712 — Passing money around
+## n5-l5-712 — The loser pays double
 
 [Open this question in the HTML preview](index.html#n5-l5-712)
 
 - Outcome: `5.4`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l5-713 — Hexagonal tables
+## n5-l5-713 — A sequence of fractions
 
 [Open this question in the HTML preview](index.html#n5-l5-713)
 
 - Outcome: `5.5`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l5-714 — An algebraic magic square
+## n5-l5-714 — Four numbers in a magic square
 
 [Open this question in the HTML preview](index.html#n5-l5-714)
 
 - Outcome: `5.6`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

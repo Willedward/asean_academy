@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "s1-l4-707",
   "bank_key": "g3-sec1-s1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "S1",
   "primary_outcome": "1.1",
-  "title": "Clubs chosen by boys and girls",
-  "difficulty": 4,
+  "title": "A double entry on the register",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "120 students, 70 of them boys, each choose one club: art, music or drama. Among the girls, twice as many choose music as choose art, and 14 choose drama. 6 more boys than girls choose art, and 30 boys choose music."
+      "text": "Of 30 pupils each joins art, music or both. The two club rolls contain 38 names in total, counting a pupil twice if on both rolls. Art has six more members than music."
     }
   ],
   "parts": [
@@ -25,120 +25,10 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many girls choose music?"
+          "text": "How many pupils join only one club?"
         }
       ],
       "marks": 3,
-      "primary_outcome": "1.1",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "24",
-        "canonical_latex": "24",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "There are "
-            },
-            {
-              "type": "inline_math",
-              "latex": "120-70=50"
-            },
-            {
-              "type": "text",
-              "text": " girls. Let "
-            },
-            {
-              "type": "inline_math",
-              "latex": "a"
-            },
-            {
-              "type": "text",
-              "text": " girls choose art."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "a+2a+14=50"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "a+2a+14=50"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "a=12"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Music: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2\\times12=24"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "How many boys choose drama?"
-        }
-      ],
-      "marks": 2,
       "primary_outcome": "1.1",
       "secondary_outcomes": [],
       "response": {
@@ -157,15 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Boys choosing art: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "12+6"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Count each pupil once to start."
             }
           ]
         },
@@ -174,7 +56,74 @@
           "content": [
             {
               "type": "text",
-              "text": "The boys add up to 70."
+              "text": "What accounts for every extra name?"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The 8 extra names represent 8 pupils on both rolls."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "30 − 8 = 22 join only one."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many join art only?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "1.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "14",
+        "canonical_latex": "14",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the size of the full art roll."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Remove those counted on both rolls."
             }
           ]
         }
@@ -187,7 +136,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Boys: art 18, music 30."
+              "text": "Art has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{38 + 6}{2}"
+            },
+            {
+              "type": "text",
+              "text": " = 22 members."
             }
           ]
         },
@@ -197,8 +154,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "70-18-30=22"
+              "type": "text",
+              "text": "Art only has 22 − 8 = 14."
             }
           ]
         }
@@ -217,6 +174,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

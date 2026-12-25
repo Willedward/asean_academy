@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "g1-l5-714",
   "bank_key": "g3-sec1-g1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "G1",
   "primary_outcome": "1.6",
-  "title": "A polygon with one smaller angle",
+  "title": "No two angles the same",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,23 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A convex polygon has one interior angle of "
-    },
-    {
-      "type": "inline_math",
-      "latex": "150^\\circ"
-    },
-    {
-      "type": "text",
-      "text": ". Each of its other interior angles is "
-    },
-    {
-      "type": "inline_math",
-      "latex": "165^\\circ"
-    },
-    {
-      "type": "text",
-      "text": "."
+      "text": "A convex polygon has every interior angle a whole number of degrees, and no two of its interior angles are equal."
     }
   ],
   "parts": [
@@ -41,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many sides does the polygon have?"
+          "text": "Find the greatest number of sides the polygon can have."
         }
       ],
       "marks": 4,
@@ -50,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "23",
-        "canonical_latex": "23",
+        "canonical_answer": "26",
+        "canonical_latex": "26",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -63,23 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let it have "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n"
-            },
-            {
-              "type": "text",
-              "text": " sides. The interior angles add up to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "180(n-2)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Look at the exterior angles. What can you say about them?"
             }
           ]
         },
@@ -88,31 +56,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "The exterior angles are different whole numbers of degrees, at least "
             },
             {
               "type": "inline_math",
-              "latex": "150+165(n-1)=180(n-2)"
+              "latex": "1^\\circ"
             },
             {
               "type": "text",
-              "text": ". (Or: the exterior angles are "
-            },
-            {
-              "type": "inline_math",
-              "latex": "30^\\circ"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "15^\\circ"
-            },
-            {
-              "type": "text",
-              "text": ", adding up to "
+              "text": " each, and they add up to "
             },
             {
               "type": "inline_math",
@@ -120,7 +72,7 @@
             },
             {
               "type": "text",
-              "text": ".)"
+              "text": "."
             }
           ]
         }
@@ -132,8 +84,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "150+165(n-1)=180(n-2)"
+              "type": "text",
+              "text": "The exterior angles are different positive whole numbers adding up to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -143,8 +103,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "165n-15=180n-360"
+              "type": "text",
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " sides their total is at least "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1+2+\\dots+n"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -154,8 +130,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "15n=345"
+              "type": "inline_math",
+              "latex": "1+2+\\dots+26=351\\le360"
+            },
+            {
+              "type": "text",
+              "text": " but "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1+2+\\dots+27=378>360"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -165,8 +153,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n=23"
+              "type": "text",
+              "text": "26 sides (for example exterior angles "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1,2,\\dots,25,35"
+            },
+            {
+              "type": "text",
+              "text": ")."
             }
           ]
         }
@@ -178,7 +174,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the sum of the interior angles of the polygon, in degrees."
+          "text": "The polygon has this greatest number of sides. Find the smallest possible size of one of its interior angles, in degrees."
         }
       ],
       "marks": 2,
@@ -187,8 +183,101 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "3780",
-        "canonical_latex": "3780",
+        "canonical_answer": "145",
+        "canonical_latex": "145",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "A small interior angle means a large exterior angle."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Make the other 25 exterior angles as small as possible."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The other 25 exterior angles total at least "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1+2+\\dots+25=325"
+            },
+            {
+              "type": "text",
+              "text": ", so the largest is at most "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360-325=35^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Smallest interior angle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=180^\\circ-35^\\circ=145^\\circ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the sum of its interior angles, in degrees."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "1.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "4320",
+        "canonical_latex": "4320",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -210,7 +299,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "180(n-2)"
+              "latex": "(n-2)\\times180^\\circ"
             },
             {
               "type": "text",
@@ -223,7 +312,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "180\\times21"
+              "latex": "n=26"
             },
             {
               "type": "text",
@@ -235,105 +324,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "180\\times(23-2)"
-            }
-          ]
-        },
-        {
-          "position": 2,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3780"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find the exterior angle at the "
-        },
-        {
-          "type": "inline_math",
-          "latex": "150^\\circ"
-        },
-        {
-          "type": "text",
-          "text": " vertex, in degrees."
-        }
-      ],
-      "marks": 1,
-      "primary_outcome": "1.6",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "30",
-        "canonical_latex": "30",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "°",
-          "accepted": [
-            "°"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Interior + exterior "
-            },
-            {
               "type": "inline_math",
-              "latex": "=180^\\circ"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "180-150"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "30"
+              "latex": "24\\times180^\\circ=4320^\\circ"
             }
           ]
         }
@@ -352,6 +348,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }
