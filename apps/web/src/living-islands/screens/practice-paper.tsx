@@ -311,10 +311,12 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
        (glitch maths #3); this sitting's own rows are the fallback, and keep their "maybe a guess" flag */
     const server = live?.summary?.questions ?? [];
     const whole = live ? server.length > 0 : false;
+    const here = (key: string) => sitting.find((s) => s.key === key);
     const scores: Score[] = whole ? server.map((r) => ({
       key: r.stable_key, title: r.title, got: r.marks_awarded, max: r.marks_available, gave: r.status === "gave_up",
       clean: r.status !== "incorrect" && r.status !== "gave_up" && r.incorrect_attempts === 0 && r.highest_hint_stage === 0,
-      secs: r.seconds, pace: mathsPace(r.marks_available), guess: sitting.find((s) => s.key === r.stable_key)?.guess ?? false,
+      /* the server's time runs from when the question was first shown, breaks included; this sitting's own is closer */
+      secs: here(r.stable_key)?.secs ?? r.seconds, pace: mathsPace(r.marks_available), guess: here(r.stable_key)?.guess ?? false,
     })) : sitting;
     const total = scores.reduce((a, s) => a + s.got, 0), max = scores.reduce((a, s) => a + s.max, 0);
     const first = scores.filter((s) => s.clean).length, gave = scores.filter((s) => s.gave).length;
