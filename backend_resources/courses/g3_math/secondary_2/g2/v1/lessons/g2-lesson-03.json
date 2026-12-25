@@ -1,24 +1,24 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g2-lesson-03",
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-g2",
   "position": 3,
   "status": "draft",
   "title": "Properties of similar triangles and polygons",
-  "summary": "Use equal corresponding angles and proportional corresponding sides to solve geometric problems.",
+  "summary": "Show that two triangles are similar by the AA test with reasons from Sec 1 angle facts, write similarity statements in matching order, form and solve equal ratios, including sides written in x, and solve triangle-in-a-triangle, X-shape and trapezium area problems by hand.",
   "outcomes": [
     "2.3"
   ],
   "prerequisite_lessons": [
     "g2-lesson-02"
   ],
-  "estimated_minutes": 55,
+  "estimated_minutes": 70,
   "objectives": [
-    "State a correct correspondence between vertices.",
-    "Form and solve proportions from corresponding sides.",
-    "Use angle sums and similarity properties together."
+    "Explain why two pairs of equal angles make two triangles similar, and give reasons such as shared, corresponding, alternate or vertically opposite angles.",
+    "Write a similarity statement with the vertices in matching order, and use equal ratios of corresponding sides to find unknown lengths and angles, including expressions in x.",
+    "Solve problems with a triangle inside a triangle, an X shape between parallel lines and a right angle split in two, including ratios of lengths and areas."
   ],
   "mastery_policy_key": "g2-default-v1",
   "sections": [
@@ -26,15 +26,43 @@
       "stable_key": "g2-23-method",
       "position": 1,
       "type": "explanation",
-      "title": "Core method",
+      "title": "Key ideas: similar triangles and the AA test",
       "blocks": [
         {
           "type": "text",
-          "text": "The order of vertices fixes the correspondence. If ABC is similar to PQR, then A matches P, B matches Q and C matches R. Ratios must keep that order."
+          "text": "In the last lesson you saw that similar figures have equal corresponding angles, and every length is multiplied by the same scale factor. For triangles, this gives three equal ratios. If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle ABC"
+        },
+        {
+          "type": "text",
+          "text": " is similar to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle PQR"
+        },
+        {
+          "type": "text",
+          "text": ":"
         },
         {
           "type": "display_math",
-          "latex": "\\frac{AB}{PQ}=\\frac{BC}{QR}=\\frac{AC}{PR}"
+          "latex": "\\frac{PQ}{AB} = \\frac{QR}{BC} = \\frac{RP}{CA} = k"
+        },
+        {
+          "type": "text",
+          "text": "Triangles have a special shortcut. To show that two triangles are similar, you only need two pairs of equal angles. This is the AA test (angle, angle)."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy two angles are enough. The angles of a triangle add up to 180°. If two pairs of angles are equal, the third pair must be equal too. In Sec 1 you constructed a triangle from two angles and the side between them (ASA). If you keep the two angles and make that side longer, you get a bigger copy of the same shape. So triangles with the same angles are scaled copies of each other."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy this is special to triangles. For quadrilaterals and other polygons, equal angles are not enough. A square and a long rectangle both have four 90° angles, but they are not similar. For polygons you must check the angles and every ratio of sides."
         }
       ]
     },
@@ -42,15 +70,195 @@
       "stable_key": "g2-lesson-03-visual",
       "position": 2,
       "type": "explanation",
-      "title": "Read the diagram",
+      "title": "Similarity statements and the order of the letters",
       "blocks": [
         {
           "type": "text",
-          "text": "A similarity statement such as triangle ABC similar to triangle PQR fixes A↔P, B↔Q and C↔R, so the corresponding sides are AB↔PQ, BC↔QR and AC↔PR. The diagram shows a common case: D is on AB, E is on AC and DE is parallel to BC. Because DE is parallel to BC, triangle ABC is an enlargement of triangle ADE with centre A, so the two triangles are similar, with A↔A, D↔B and E↔C."
+          "text": "We write "
         },
         {
-          "type": "asset_ref",
-          "asset_key": "g2-lesson-03-diagram"
+          "type": "inline_math",
+          "latex": "\\triangle ABC \\sim \\triangle PQR"
+        },
+        {
+          "type": "text",
+          "text": " for \"triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABC"
+        },
+        {
+          "type": "text",
+          "text": " is similar to triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQR"
+        },
+        {
+          "type": "text",
+          "text": "\". As for congruence, the order of the letters gives the matching vertices: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A \\leftrightarrow P"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B \\leftrightarrow Q"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C \\leftrightarrow R"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSo the matching sides are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QR"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CA"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "RP"
+        },
+        {
+          "type": "text",
+          "text": ". Write each ratio as a side of the second triangle over the matching side of the first. Keep this order for every ratio."
+        },
+        {
+          "type": "text",
+          "text": "\n\nIf you are not given the statement, find the matching vertices from the equal angles. The side opposite an angle matches the side opposite the equal angle in the other triangle."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy the order matters: the triangles may be turned or flipped. In "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle ABC \\sim \\triangle RPQ"
+        },
+        {
+          "type": "text",
+          "text": ", side "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " matches "
+        },
+        {
+          "type": "inline_math",
+          "latex": "RP"
+        },
+        {
+          "type": "text",
+          "text": ", even if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "RP"
+        },
+        {
+          "type": "text",
+          "text": " is drawn on the right of the page."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTo find an unknown side, write two equal ratios and solve. For example, if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x}{9} = \\frac{10}{6}"
+        },
+        {
+          "type": "text",
+          "text": ", multiply both sides by 9: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{90}{6} = 15"
+        },
+        {
+          "type": "text",
+          "text": ". If the unknown is in the bottom of a fraction, cross-multiply: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{8}{x} = \\frac{4}{5}"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x = 40"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 10"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
@@ -58,68 +266,327 @@
       "stable_key": "g2-lesson-03-reasoning",
       "position": 3,
       "type": "explanation",
-      "title": "Reasoning method",
+      "title": "Two common pictures: a triangle inside a triangle, and an X",
       "blocks": [
         {
           "type": "text",
-          "text": "Write each ratio as a side of one figure over the corresponding side of the other, in the same order every time, for example "
+          "text": "Picture 1: a triangle inside a triangle. "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{AB}{PQ}=\\frac{BC}{QR}"
+          "latex": "D"
         },
         {
           "type": "text",
-          "text": ". Cross-multiplication then solves an unknown side. Once you know, or are told, that two figures are similar, their corresponding angles are equal and every corresponding length follows the same scale factor."
+          "text": " is on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E"
+        },
+        {
+          "type": "text",
+          "text": " is on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DE"
+        },
+        {
+          "type": "text",
+          "text": " is parallel to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g2-lesson-03-diagram"
+        },
+        {
+          "type": "text",
+          "text": "Why "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle ADE \\sim \\triangle ABC"
+        },
+        {
+          "type": "text",
+          "text": ": the angle at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " is shared. Because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DE"
+        },
+        {
+          "type": "text",
+          "text": " is parallel to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle ADE = \\angle ABC"
+        },
+        {
+          "type": "text",
+          "text": ": they are corresponding angles on parallel lines, from Sec 1. Two pairs of equal angles, so the triangles are similar by AA, with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A \\leftrightarrow A"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "D \\leftrightarrow B"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E \\leftrightarrow C"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nUse whole sides. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AD"
+        },
+        {
+          "type": "text",
+          "text": " matches "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": ", the whole side of the big triangle, not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DB"
+        },
+        {
+          "type": "text",
+          "text": ". Here "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{AB}{AD} = \\frac{15}{5} = 3"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC = 3 \\times 6 = 18"
+        },
+        {
+          "type": "text",
+          "text": " cm."
+        },
+        {
+          "type": "text",
+          "text": "\n\nPicture 2: an X. Two straight lines cross at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ". The line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " joins two of their ends, and the line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CD"
+        },
+        {
+          "type": "text",
+          "text": " joins the other two ends, with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " parallel to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DC"
+        },
+        {
+          "type": "text",
+          "text": ". This happens with the diagonals of a trapezium."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle AOB \\sim \\triangle COD"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AOB = \\angle COD"
+        },
+        {
+          "type": "text",
+          "text": ", because they are vertically opposite angles. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle OAB = \\angle OCD"
+        },
+        {
+          "type": "text",
+          "text": ", because they are alternate angles on parallel lines. Two pairs of equal angles, so AA. Here the small triangle is turned upside down, so be careful with the order: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A \\leftrightarrow C"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O \\leftrightarrow O"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B \\leftrightarrow D"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
-      "stable_key": "g2-23-example",
+      "stable_key": "g2-23-method-steps",
       "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: a triangle inside a triangle",
-      "prompt": [
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
         {
           "type": "text",
-          "text": "In the diagram, DE is parallel to BC, AD = 5 cm, AB = 15 cm and DE = 6 cm. Find BC, which is marked y cm."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Triangle ADE is similar to triangle ABC, with AD↔AB and DE↔BC. Use the whole side AB, not DB."
-            },
-            {
-              "type": "display_math",
-              "latex": "k=\\frac{AB}{AD}=\\frac{15}{5}=3"
-            }
-          ]
+          "text": "Step 1. Show the triangles are similar: find two pairs of equal angles and give a reason for each (shared angle, corresponding angles, alternate angles or vertically opposite angles).\nStep 2. Write the similarity statement with the vertices in matching order, such as "
         },
         {
-          "position": 2,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "y=BC=3\\times DE=3\\times6=18"
-            }
-          ]
+          "type": "inline_math",
+          "latex": "\\triangle ADE \\sim \\triangle ABC"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 3. Write the ratios, new side over matching original side, in the same order every time.\nStep 4. Use one pair of known sides to get the scale factor, or set two ratios equal and solve.\nStep 5. Answer the question asked. If it asks for a part, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DB"
+        },
+        {
+          "type": "text",
+          "text": ", subtract at the end.\nStep 6. Check: all three ratios must give the same scale factor."
         }
-      ],
-      "verification_note": "The ratios agree: 15/5 = 18/6 = 3. Using DB = 10 cm instead of AB would give the wrong factor 2."
+      ]
     },
     {
-      "stable_key": "g2-lesson-03-example-2",
+      "stable_key": "g2-23-example-1",
       "position": 5,
       "type": "worked_example",
-      "title": "Worked example: two unknown sides",
+      "title": "Example 1 (basic): equal angles",
       "prompt": [
         {
           "type": "text",
-          "text": "Triangles ABC and PQR are similar in that order. AB = 8 cm, BC = 12 cm, PQ = 14 cm and PR = 21 cm. Find QR and AC."
+          "text": "(a) The two triangles in the diagram are similar. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g2-lesson-03-angle"
+        },
+        {
+          "type": "text",
+          "text": "(b) Two triangles are similar. Two angles of the first triangle are 52° and 73°. Find the third angle of the second triangle.\n(c) Two quadrilaterals are similar, with the vertices in matching order. Three angles of the first are 85°, 95° and 110°. Find the matching fourth angle of the second."
         }
       ],
       "steps": [
@@ -128,11 +595,27 @@
           "content": [
             {
               "type": "text",
-              "text": "The scale factor from ABC to PQR is"
+              "text": "(a) The angles marked 57° and "
             },
             {
-              "type": "display_math",
-              "latex": "\\frac{PQ}{AB}=\\frac{14}{8}=\\frac74"
+              "type": "inline_math",
+              "latex": "x^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " are corresponding angles, each with one arc. Similar figures have equal corresponding angles, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 57"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy the size does not matter: an enlargement makes the sides longer, but it does not open or close the angles."
             }
           ]
         },
@@ -140,8 +623,16 @@
           "position": 2,
           "content": [
             {
-              "type": "display_math",
-              "latex": "QR=BC\\times\\frac74=12\\times\\frac74=21\\text{ cm}"
+              "type": "text",
+              "text": "(b) The third angle of the first triangle is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "180^\\circ - 52^\\circ - 73^\\circ = 55^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". The second triangle has the same three angles, so its third angle is also 55°."
             }
           ]
         },
@@ -150,45 +641,1959 @@
           "content": [
             {
               "type": "text",
-              "text": "AC corresponds to PR, so divide by the factor."
+              "text": "(c) The angles of a quadrilateral add up to 360°."
             },
             {
               "type": "display_math",
-              "latex": "AC=PR\\div\\frac74=21\\times\\frac47=12\\text{ cm}"
+              "latex": "360^\\circ - 85^\\circ - 95^\\circ - 110^\\circ = 70^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "The matching angle of the second quadrilateral is also 70°."
             }
           ]
         }
       ],
-      "verification_note": "The three ratios PQ/AB = 14/8, QR/BC = 21/12 and PR/AC = 21/12 all equal 7/4."
+      "verification_note": "(a) An enlargement keeps every angle. (b) 52° + 73° + 55° = 180°. (c) 85° + 95° + 110° + 70° = 360°."
     },
     {
-      "stable_key": "g2-lesson-03-pitfalls",
+      "stable_key": "g2-23-example",
       "position": 6,
-      "type": "explanation",
-      "title": "Common errors and checks",
-      "blocks": [
+      "type": "worked_example",
+      "title": "Example 2: ratios from a similarity statement",
+      "prompt": [
         {
           "type": "text",
-          "text": "Do not pair sides because they occupy a similar place on the page. Use vertex order or equal-angle markings. Avoid reversing only one ratio; write a complete correspondence line before calculating."
+          "text": "(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle ABC \\sim \\triangle RPQ"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = 6"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC = 9"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CA = 12"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "RP = 8"
+        },
+        {
+          "type": "text",
+          "text": " cm. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QR"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Two similar triangles have corresponding sides of 4 cm and 6 cm. Another pair of corresponding sides, in the same order, is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 3)"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x + 1)"
+        },
+        {
+          "type": "text",
+          "text": " cm. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
-      ]
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Write the matching vertices from the order of the letters."
+            },
+            {
+              "type": "display_math",
+              "latex": "A \\leftrightarrow R, \\qquad B \\leftrightarrow P, \\qquad C \\leftrightarrow Q"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB \\leftrightarrow RP"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC \\leftrightarrow PQ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "CA \\leftrightarrow QR"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the scale factor from the known pair "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "RP"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "k = \\frac{RP}{AB} = \\frac{8}{6} = \\frac{4}{3}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiply the other sides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "PQ = 9 \\times \\frac{4}{3} = 12 \\text{ cm}, \\qquad QR = 12 \\times \\frac{4}{3} = 16 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PQ"
+            },
+            {
+              "type": "text",
+              "text": " uses 9 and not 12: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PQ"
+            },
+            {
+              "type": "text",
+              "text": " matches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC"
+            },
+            {
+              "type": "text",
+              "text": ", because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": " are in the 2nd and 3rd places, like "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The ratios are equal, in the same order."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{x + 3}{2x + 1} = \\frac{4}{6}"
+            },
+            {
+              "type": "text",
+              "text": "Cross-multiply."
+            },
+            {
+              "type": "display_math",
+              "latex": "6(x + 3) = 4(2x + 1) \\quad\\Rightarrow\\quad 6x + 18 = 8x + 4 \\quad\\Rightarrow\\quad 14 = 2x \\quad\\Rightarrow\\quad x = 7"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 12 ÷ 9 = 4/3 and 16 ÷ 12 = 4/3, the same as 8 ÷ 6. (b) x = 7 gives sides 10 cm and 15 cm, and 10 ÷ 15 = 2/3 = 4 ÷ 6."
     },
     {
       "stable_key": "g2-23-recall",
       "position": 7,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: a missing side",
       "prompt": [
         {
+          "type": "inline_math",
+          "latex": "\\triangle ABC \\sim \\triangle PQR"
+        },
+        {
           "type": "text",
-          "text": "Two corresponding sides are 4 cm and 10 cm. Find the scale factor from the first figure to the second."
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = 4"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQ = 10"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC = 7"
+        },
+        {
+          "type": "text",
+          "text": " cm. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QR"
+        },
+        {
+          "type": "text",
+          "text": ", in cm. Enter the number only. For a decimal, you can type a point or a comma, for example 2.5 or 2,5."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2.5",
-        "canonical_latex": "2.5",
+        "canonical_answer": "17.5",
+        "canonical_latex": "17.5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "QR"
+        },
+        {
+          "type": "text",
+          "text": " matches "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": ". The scale factor is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = \\frac{10}{4} = 2.5"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QR = 7 \\times 2.5 = 17.5"
+        },
+        {
+          "type": "text",
+          "text": " cm. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "17.5 \\div 7 = 2.5"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 13, which adds 6 instead of multiplying by 2.5."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-23-recall-expression",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: sides written in x",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two similar triangles have corresponding sides of 5 cm and 8 cm. Another pair of corresponding sides, in the same order, is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 1)"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 5)"
+        },
+        {
+          "type": "text",
+          "text": " cm. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "11",
+        "canonical_latex": "11",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x - 1}{x + 5} = \\frac{5}{8}"
+        },
+        {
+          "type": "text",
+          "text": ". Cross-multiply: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8(x - 1) = 5(x + 5)"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8x - 8 = 5x + 25"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x = 33"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 11"
+        },
+        {
+          "type": "text",
+          "text": ". Check: the sides are 10 cm and 16 cm, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 \\div 16 = \\frac{5}{8}"
+        },
+        {
+          "type": "text",
+          "text": ". A common mistake is to turn one ratio upside down: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x - 1}{x + 5} = \\frac{8}{5}"
+        },
+        {
+          "type": "text",
+          "text": " gives a negative "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", which cannot be right."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-lesson-03-pitfalls",
+      "position": 9,
+      "type": "explanation",
+      "title": "Common mistakes (1): matching and ratios",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: matching sides by their position on the page.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle ABC \\sim \\triangle RPQ"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " matches "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQ"
+        },
+        {
+          "type": "text",
+          "text": " because both are at the bottom\".\nWhy it is wrong: the order of the letters decides. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " uses the 1st and 2nd letters, so it matches "
+        },
+        {
+          "type": "inline_math",
+          "latex": "RP"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: write the three pairs of vertices before you write any ratio."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: turning one ratio upside down.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{PQ}{AB} = \\frac{BC}{QR}"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the first ratio has the second triangle on top, but the second ratio has the first triangle on top. The ratios must all be the same way up: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{PQ}{AB} = \\frac{QR}{BC}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: say each ratio in words: \"big over small, big over small\". Every ratio must follow the same pattern."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: adding instead of multiplying.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = 4"
+        },
+        {
+          "type": "text",
+          "text": " becomes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQ = 10"
+        },
+        {
+          "type": "text",
+          "text": ", so 6 is added, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QR = 7 + 6 = 13"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: similar triangles multiply every side by the same "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ". Here "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 2.5"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QR = 17.5"
+        },
+        {
+          "type": "text",
+          "text": " cm.\nHow to spot it: check that all your ratios give the same number. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 \\div 4 = 2.5"
+        },
+        {
+          "type": "text",
+          "text": " but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "13 \\div 7"
+        },
+        {
+          "type": "text",
+          "text": " is not 2.5."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: using equal angles alone for quadrilaterals.\nWrong working: \"Both quadrilaterals have angles 90°, 90°, 90° and 90°, so they are similar\".\nWhy it is wrong: the AA test works only for triangles. A square and a long rectangle have the same angles but different shapes.\nHow to spot it: for a polygon with four or more sides, check every ratio of sides as well."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-23-example-3",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 3: a triangle inside a triangle",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In the diagram in the third section, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DE"
+        },
+        {
+          "type": "text",
+          "text": " is parallel to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AD = 5"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = 15"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DE = 6"
+        },
+        {
+          "type": "text",
+          "text": " cm.\n(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": ", which is marked "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " cm.\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AE = 4"
+        },
+        {
+          "type": "text",
+          "text": " cm. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "EC"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle ADE \\sim \\triangle ABC"
+            },
+            {
+              "type": "text",
+              "text": " by AA (shared angle at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": ", and corresponding angles on the parallel lines). Use the whole side "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "k = \\frac{AB}{AD} = \\frac{15}{5} = 3"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "BC"
+            },
+            {
+              "type": "text",
+              "text": " matches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DE"
+            },
+            {
+              "type": "text",
+              "text": ", so multiply by 3."
+            },
+            {
+              "type": "display_math",
+              "latex": "y = BC = 3 \\times 6 = 18"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC"
+            },
+            {
+              "type": "text",
+              "text": " matches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AE"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC = 3 \\times 4 = 12"
+            },
+            {
+              "type": "text",
+              "text": " cm. Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "EC"
+            },
+            {
+              "type": "text",
+              "text": " is the part of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC"
+            },
+            {
+              "type": "text",
+              "text": " below "
+            },
+            {
+              "type": "inline_math",
+              "latex": "E"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "EC = AC - AE = 12 - 4 = 8 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "Why not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "EC = 3 \\times 4"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "EC"
+            },
+            {
+              "type": "text",
+              "text": " is not a side of either triangle. Find the whole side first, then subtract."
+            }
+          ]
+        }
+      ],
+      "verification_note": "All the ratios agree: 15 ÷ 5 = 18 ÷ 6 = 12 ÷ 4 = 3. Using DB = 10 cm instead of AB would give the wrong factor 2."
+    },
+    {
+      "stable_key": "g2-23-example-4",
+      "position": 11,
+      "type": "worked_example",
+      "title": "Example 4: sides written in x",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In the diagram, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " is on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AD"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " is on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AE"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": " is parallel to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DE"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = (x + 1)"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AD = (2x - 3)"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC = 9"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DE = 15"
+        },
+        {
+          "type": "text",
+          "text": " cm. Use the diagram to answer each part."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g2-lesson-03-shared-vertex"
+        },
+        {
+          "type": "text",
+          "text": "(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Find the length of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BD"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle ABC \\sim \\triangle ADE"
+            },
+            {
+              "type": "text",
+              "text": " by AA: the angle at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " is shared, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle ABC = \\angle ADE"
+            },
+            {
+              "type": "text",
+              "text": " (corresponding angles, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC"
+            },
+            {
+              "type": "text",
+              "text": " parallel to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DE"
+            },
+            {
+              "type": "text",
+              "text": "). So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": " matches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC"
+            },
+            {
+              "type": "text",
+              "text": " matches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DE"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{AB}{AD} = \\frac{BC}{DE} \\quad\\Rightarrow\\quad \\frac{x + 1}{2x - 3} = \\frac{9}{15} = \\frac{3}{5}"
+            },
+            {
+              "type": "text",
+              "text": "Why simplify "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{9}{15}"
+            },
+            {
+              "type": "text",
+              "text": " first: smaller numbers make the next step easier."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Cross-multiply and solve."
+            },
+            {
+              "type": "display_math",
+              "latex": "5(x + 1) = 3(2x - 3) \\quad\\Rightarrow\\quad 5x + 5 = 6x - 9 \\quad\\Rightarrow\\quad x = 14"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB = 14 + 1 = 15"
+            },
+            {
+              "type": "text",
+              "text": " cm and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD = 2 \\times 14 - 3 = 25"
+            },
+            {
+              "type": "text",
+              "text": " cm. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " is on "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BD"
+            },
+            {
+              "type": "text",
+              "text": " is the rest of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "BD = AD - AB = 25 - 15 = 10 \\text{ cm}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "x = 14 gives AB = 15 and AD = 25, and 15 ÷ 25 = 3/5 = 9 ÷ 15. BD = 10 is positive, as a length must be."
+    },
+    {
+      "stable_key": "g2-23-recall-nested",
+      "position": 12,
+      "type": "active_recall",
+      "title": "Quick check: use the whole side",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABC"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "D"
+        },
+        {
+          "type": "text",
+          "text": " is on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E"
+        },
+        {
+          "type": "text",
+          "text": " is on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC"
+        },
+        {
+          "type": "text",
+          "text": ", with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DE"
+        },
+        {
+          "type": "text",
+          "text": " parallel to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AD = 4"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DB = 8"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DE = 5"
+        },
+        {
+          "type": "text",
+          "text": " cm. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": ", in cm. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "\\triangle ADE \\sim \\triangle ABC"
+        },
+        {
+          "type": "text",
+          "text": ". The whole side is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = 4 + 8 = 12"
+        },
+        {
+          "type": "text",
+          "text": " cm, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = \\frac{12}{4} = 3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC = 3 \\times 5 = 15"
+        },
+        {
+          "type": "text",
+          "text": " cm. A common wrong answer is 10, which uses "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DB"
+        },
+        {
+          "type": "text",
+          "text": " instead of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{8}{4} = 2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 5 = 10"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-23-mistakes-2",
+      "position": 13,
+      "type": "explanation",
+      "title": "Common mistakes (2): parts, reasons and the X",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: using a part of a side instead of the whole side.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "AD = 4"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DB = 8"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = \\frac{8}{4} = 2"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DB"
+        },
+        {
+          "type": "text",
+          "text": " is not a side of either triangle. The big triangle's side is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = 12"
+        },
+        {
+          "type": "text",
+          "text": " cm.\nHow to spot it: trace each triangle with your finger. Use only sides that you traced."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: giving no reason for the equal angles.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle ADE \\sim \\triangle ABC"
+        },
+        {
+          "type": "text",
+          "text": " because they look the same\".\nWhy it is wrong: you must give a reason for two pairs of equal angles, such as \"shared angle\" and \"corresponding angles, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DE"
+        },
+        {
+          "type": "text",
+          "text": " parallel to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": "\".\nHow to spot it: each equal angle in your answer should have a reason in brackets next to it."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: getting the order wrong in an X.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " parallel to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DC"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle AOB \\sim \\triangle DOC"
+        },
+        {
+          "type": "text",
+          "text": " with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A \\leftrightarrow D"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: in an X the small triangle is turned upside down. The alternate angles give "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A \\leftrightarrow C"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B \\leftrightarrow D"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle AOB \\sim \\triangle COD"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: match the vertices by the equal angles, not by the letters that are close together."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: using the scale factor for areas.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB : DC = 3 : 5"
+        },
+        {
+          "type": "text",
+          "text": ", so the areas of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle AOB"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle COD"
+        },
+        {
+          "type": "text",
+          "text": " are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 : 5"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: areas of similar figures are in the ratio of the squares: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 : 25"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: ask whether the question is about a length or an area, as in the last lesson."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-23-example-5",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 5: angles in x, and a right angle split in two",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) The two triangles in the diagram are similar. The marked angles correspond. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and the size of the angle."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g2-lesson-03-angle-expressions"
+        },
+        {
+          "type": "text",
+          "text": "(b) Triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABC"
+        },
+        {
+          "type": "text",
+          "text": " has a right angle at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "D"
+        },
+        {
+          "type": "text",
+          "text": " is on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AD"
+        },
+        {
+          "type": "text",
+          "text": " is perpendicular to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BD = 2"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DC = 8"
+        },
+        {
+          "type": "text",
+          "text": " cm. Show that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle DBA \\sim \\triangle DAC"
+        },
+        {
+          "type": "text",
+          "text": ", and find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AD"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Corresponding angles of similar triangles are equal."
+            },
+            {
+              "type": "display_math",
+              "latex": "4x + 5 = 3x + 20 \\quad\\Rightarrow\\quad x = 15"
+            },
+            {
+              "type": "text",
+              "text": "The angle is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4 \\times 15 + 5 = 65^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". Check with the other expression: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 15 + 20 = 65^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Draw the triangle. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD"
+            },
+            {
+              "type": "text",
+              "text": " splits the big triangle into two smaller right-angled triangles, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DBA"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DAC"
+            },
+            {
+              "type": "text",
+              "text": ", each with a right angle at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\nLet "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle B = b"
+            },
+            {
+              "type": "text",
+              "text": ". In "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle ABC"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle C = 90^\\circ - b"
+            },
+            {
+              "type": "text",
+              "text": ". In "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle DBA"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle DAB = 90^\\circ - b"
+            },
+            {
+              "type": "text",
+              "text": ". So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle DAC = 90^\\circ - (90^\\circ - b) = b"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Compare "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle DBA"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle DAC"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BDA = \\angle ADC = 90^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle DBA = \\angle DAC = b"
+            },
+            {
+              "type": "text",
+              "text": ". Two pairs of equal angles, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle DBA \\sim \\triangle DAC"
+            },
+            {
+              "type": "text",
+              "text": " by AA, with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D \\leftrightarrow D"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B \\leftrightarrow A"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A \\leftrightarrow C"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the ratios in matching order."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{DA}{DB} = \\frac{DC}{DA} \\quad\\Rightarrow\\quad \\frac{AD}{2} = \\frac{8}{AD} \\quad\\Rightarrow\\quad AD^2 = 16"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD = 4"
+            },
+            {
+              "type": "text",
+              "text": " cm, because a length is positive and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4 \\times 4 = 16"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DA"
+            },
+            {
+              "type": "text",
+              "text": " appears twice: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DA"
+            },
+            {
+              "type": "text",
+              "text": " is a side of both small triangles. In "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle DBA"
+            },
+            {
+              "type": "text",
+              "text": " it matches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DC"
+            },
+            {
+              "type": "text",
+              "text": ", and in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle DAC"
+            },
+            {
+              "type": "text",
+              "text": " it matches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DB"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Both expressions give 65° when x = 15. (b) The scale factor from DBA to DAC is 4 ÷ 2 = 2, and 8 ÷ 4 = 2, so the ratios agree."
+    },
+    {
+      "stable_key": "g2-23-recall-angle",
+      "position": 15,
+      "type": "active_recall",
+      "title": "Quick check: an angle written in x",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two similar triangles have corresponding angles "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4x - 20)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x + 30)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find the size of the angle, in degrees. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "80",
+        "canonical_latex": "80",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -197,23 +2602,823 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Divide the image side by its corresponding original: 10 ÷ 4 = 2.5."
+          "text": "Corresponding angles are equal: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x - 20 = 2x + 30"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x = 50"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 25"
+        },
+        {
+          "type": "text",
+          "text": ". The angle is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 25 - 20 = 80^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 25 + 30 = 80"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 25, which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", not the angle."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-23-scholarship-example",
+      "position": 16,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): areas in a trapezium",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": " is a trapezium with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " parallel to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DC"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = 6"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DC = 10"
+        },
+        {
+          "type": "text",
+          "text": " cm. The diagonals "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BD"
+        },
+        {
+          "type": "text",
+          "text": " meet at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ". The area of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle AOB"
+        },
+        {
+          "type": "text",
+          "text": " is 9 cm². Answer each part.\n(a) Show that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle AOB \\sim \\triangle COD"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Find the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AO : OC"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) Find the area of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle COD"
+        },
+        {
+          "type": "text",
+          "text": ".\n(d) Find the area of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle AOD"
+        },
+        {
+          "type": "text",
+          "text": " and the area of the trapezium."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Draw the trapezium with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": " on top and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DC"
+            },
+            {
+              "type": "text",
+              "text": " at the bottom, and draw both diagonals. They make an X, as in the third section."
+            },
+            {
+              "type": "text",
+              "text": "\n\n(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle AOB = \\angle COD"
+            },
+            {
+              "type": "text",
+              "text": " (vertically opposite angles). "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle OAB = \\angle OCD"
+            },
+            {
+              "type": "text",
+              "text": " (alternate angles, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": " parallel to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DC"
+            },
+            {
+              "type": "text",
+              "text": "). So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle AOB \\sim \\triangle COD"
+            },
+            {
+              "type": "text",
+              "text": " by AA, with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A \\leftrightarrow C"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "O \\leftrightarrow O"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B \\leftrightarrow D"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": " matches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "CD"
+            },
+            {
+              "type": "text",
+              "text": ", so the scale factor from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle AOB"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle COD"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{10}{6} = \\frac{5}{3}"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AO"
+            },
+            {
+              "type": "text",
+              "text": " matches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "CO"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "AO : OC = 3 : 5"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Areas use the square of the scale factor."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{area of } \\triangle COD = 9 \\times \\left(\\frac{5}{3}\\right)^2 = 9 \\times \\frac{25}{9} = 25 \\text{ cm}^2"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) Compare "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle AOB"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle AOD"
+            },
+            {
+              "type": "text",
+              "text": ". Their bases "
+            },
+            {
+              "type": "inline_math",
+              "latex": "OB"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "OD"
+            },
+            {
+              "type": "text",
+              "text": " lie on the same line "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BD"
+            },
+            {
+              "type": "text",
+              "text": ", and both triangles have their top vertex at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": ". So they have the same height."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy that helps: area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= \\frac{1}{2} \\times \\text{base} \\times \\text{height}"
+            },
+            {
+              "type": "text",
+              "text": ". With the same height, the areas are in the ratio of the bases. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "OB : OD = 3 : 5"
+            },
+            {
+              "type": "text",
+              "text": ", because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "OB"
+            },
+            {
+              "type": "text",
+              "text": " matches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "OD"
+            },
+            {
+              "type": "text",
+              "text": " in the similar triangles."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{area of } \\triangle AOD = 9 \\times \\frac{5}{3} = 15 \\text{ cm}^2"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "In the same way, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle BOC"
+            },
+            {
+              "type": "text",
+              "text": " has area 15 cm² (compare it with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle AOB"
+            },
+            {
+              "type": "text",
+              "text": ", using "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AO : OC = 3 : 5"
+            },
+            {
+              "type": "text",
+              "text": "). Add the four triangles."
+            },
+            {
+              "type": "display_math",
+              "latex": "9 + 25 + 15 + 15 = 64 \\text{ cm}^2"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (c) a second way: COD and AOD share the height from D to line AC, and OC : OA = 5 : 3, so area COD = 15 × 5/3 = 25 cm², the same answer. The ratio of areas AOB : COD = 9 : 25 = 3² : 5², as it must be."
+    },
+    {
+      "stable_key": "g2-23-exam-tips",
+      "position": 17,
+      "type": "explanation",
+      "title": "Exam tips: reasons, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Show that the triangles are similar\": give two pairs of equal angles, each with a reason. Then write the statement with the vertices in matching order.\n• \"Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DB"
+        },
+        {
+          "type": "text",
+          "text": "\" or \"find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "EC"
+        },
+        {
+          "type": "text",
+          "text": "\": these are parts of sides. Find the whole side first, then subtract.\n• \"Ratio of the areas\": square the ratio of the sides."
+        },
+        {
+          "type": "text",
+          "text": "\n\nAngle reasons from Sec 1 that you will use most: shared angle; vertically opposite angles; corresponding angles and alternate angles on parallel lines; the angle sum of a triangle."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. Write the statement, for example "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle ADE \\sim \\triangle ABC"
+        },
+        {
+          "type": "text",
+          "text": ", then the matching ratios on one line, then the equation for the unknown."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Work out all three ratios of matching sides. They must give the same scale factor.\n2. A side of the bigger triangle must be longer than its partner.\n3. Put your value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " back into every expression. All lengths must be positive."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTyping answers. Type the number only, without units. For a decimal, you can type a point or a comma, such as 17.5 or 17,5."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-23-recall-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: the area of a trapezium",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": " is a trapezium with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " parallel to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DC"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = 5"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DC = 10"
+        },
+        {
+          "type": "text",
+          "text": " cm. The diagonals meet at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ", and the area of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle AOB"
+        },
+        {
+          "type": "text",
+          "text": " is 4 cm². Find the area of the trapezium, in cm². Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "36",
+        "canonical_latex": "36",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "\\triangle AOB \\sim \\triangle COD"
+        },
+        {
+          "type": "text",
+          "text": " with scale factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{10}{5} = 2"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle COD"
+        },
+        {
+          "type": "text",
+          "text": " has area "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 2^2 = 16"
+        },
+        {
+          "type": "text",
+          "text": " cm². "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle AOD"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle BOC"
+        },
+        {
+          "type": "text",
+          "text": " each have area "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 2 = 8"
+        },
+        {
+          "type": "text",
+          "text": " cm², because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OD = 2 \\times OB"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OC = 2 \\times OA"
+        },
+        {
+          "type": "text",
+          "text": ". The total is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 + 16 + 8 + 8 = 36"
+        },
+        {
+          "type": "text",
+          "text": " cm². A common wrong answer is 20, which leaves out the two side triangles. Another is 28, which uses "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 2 = 8"
+        },
+        {
+          "type": "text",
+          "text": " for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle COD"
+        },
+        {
+          "type": "text",
+          "text": " instead of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 4"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
       "stable_key": "g2-lesson-03-summary",
-      "position": 8,
+      "position": 19,
       "type": "summary",
-      "title": "Lesson checklist",
+      "title": "Summary: similar triangles and polygons on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "The order of the vertices in a similarity statement fixes which sides correspond. All pairs of corresponding sides have the same ratio."
+          "text": "Similar figures have equal corresponding angles, and corresponding sides in the same ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
         },
         {
           "type": "text",
-          "text": "Write the correspondence, find the scale factor from one known pair, then multiply or divide by it. When one triangle sits inside another, use the whole side of the large triangle."
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nAA test: two pairs of equal angles make two triangles similar. This works only for triangles; for other polygons, check the angles and every ratio of sides."
+        },
+        {
+          "type": "text",
+          "text": "\n\n"
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle ABC \\sim \\triangle PQR"
+        },
+        {
+          "type": "text",
+          "text": ": the order of the letters gives the matching vertices, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{PQ}{AB} = \\frac{QR}{BC} = \\frac{RP}{CA}"
+        },
+        {
+          "type": "text",
+          "text": ". Keep every ratio the same way up."
+        },
+        {
+          "type": "text",
+          "text": "\n\nInside a triangle with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DE"
+        },
+        {
+          "type": "text",
+          "text": " parallel to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": ": use whole sides, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DB"
+        },
+        {
+          "type": "text",
+          "text": ". In an X with parallel lines: the small triangle is upside down."
+        },
+        {
+          "type": "text",
+          "text": "\n\nReasons for equal angles: shared, vertically opposite, corresponding, alternate. Areas of similar triangles are in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": ". Triangles with the same height have areas in the ratio of their bases."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck: all three ratios give the same "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ", and every length is positive."
         }
       ]
     }
@@ -223,7 +3428,7 @@
       "asset_key": "g2-lesson-03-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g2-lesson-03-proportion-r4.svg",
+      "path": "assets/g2-lesson-03-diagram-r5.svg",
       "alt_text": "Triangle ABC with D on AB and E on AC. DE and BC are parallel, shown with arrow marks. AD is marked 5 cm, the whole of AB is marked 15 cm, DE is marked 6 cm and BC is marked y cm. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-similarity-svg-v1",
@@ -500,14 +3705,731 @@
       "sha256": "d294678fefaa5dbfd59ca4b2e9ad2eddd5f99452772d52443e38153702047b49",
       "width": 600,
       "height": 412
+    },
+    {
+      "asset_key": "g2-lesson-03-angle",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g2-lesson-03-angle-r5.svg",
+      "alt_text": "Two similar triangles in the same position, the second larger. The top angle of the first is marked 57° and the top angle of the second is marked x°, each with one arc. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-similarity-svg-v1",
+        "diagram_kind": "similar_triangles",
+        "lesson_key": "g2-lesson-03",
+        "template": "similar_angle",
+        "inputs": {
+          "given": 57
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "angles": {
+            "given": 57
+          }
+        },
+        "forbidden_visible_labels": [],
+        "forbidden_label_exemptions": [
+          {
+            "value": "57",
+            "reason": "equals a stated value shown on the diagram"
+          }
+        ],
+        "unknowns": [
+          {
+            "target": "angle:angle-x",
+            "label": "x°"
+          }
+        ],
+        "forbid_right_angle_marker": true,
+        "figures": {
+          "first": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "second": [
+            "T1",
+            "T2",
+            "T3"
+          ]
+        },
+        "viewbox": [
+          600.0,
+          397.0
+        ],
+        "points": {
+          "S1": [
+            140.66,
+            92.65
+          ],
+          "S2": [
+            35.0,
+            287.25
+          ],
+          "S3": [
+            241.03,
+            277.52
+          ],
+          "T1": [
+            439.53,
+            44.0
+          ],
+          "T2": [
+            307.46,
+            287.25
+          ],
+          "T3": [
+            565.0,
+            275.08
+          ]
+        },
+        "segments": [
+          {
+            "key": "S1S2",
+            "from": "S1",
+            "to": "S2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "S2S3",
+            "from": "S2",
+            "to": "S3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "S3S1",
+            "from": "S3",
+            "to": "S1",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T1T2",
+            "from": "T1",
+            "to": "T2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T2T3",
+            "from": "T2",
+            "to": "T3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T3T1",
+            "from": "T3",
+            "to": "T1",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "angles": [
+          {
+            "vertex": "S1",
+            "arms": [
+              "S2",
+              "S3"
+            ],
+            "marker_key": "angle-given",
+            "drawn_degrees": 57.0,
+            "degrees": 57.0
+          },
+          {
+            "vertex": "T1",
+            "arms": [
+              "T2",
+              "T3"
+            ],
+            "marker_key": "angle-x",
+            "drawn_degrees": 57.0,
+            "degrees": 57.0
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-given",
+            "center": [
+              140.66,
+              92.65
+            ],
+            "radius": 70.0,
+            "start_ray_point": [
+              35.0,
+              287.25
+            ],
+            "end_ray_point": [
+              241.03,
+              277.52
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-x",
+            "center": [
+              439.53,
+              44.0
+            ],
+            "radius": 87.5,
+            "start_ray_point": [
+              307.46,
+              287.25
+            ],
+            "end_ray_point": [
+              565.0,
+              275.08
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "57°",
+            "target": "angle:angle-given"
+          },
+          {
+            "text": "x°",
+            "target": "angle:angle-x"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "similar",
+            "figures": [
+              "first",
+              "second"
+            ],
+            "value": 1.25
+          },
+          {
+            "type": "matching_angles",
+            "angles": [
+              "angle-given",
+              "angle-x"
+            ],
+            "figures": [
+              "first",
+              "second"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "f25fe99710e9eb913d99d24e896fec0b600201237eac8ef6dddb5fec0092629b",
+      "width": 600,
+      "height": 397
+    },
+    {
+      "asset_key": "g2-lesson-03-angle-expressions",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g2-lesson-03-angle-expressions-r5.svg",
+      "alt_text": "Two similar triangles in the same position, the second larger. The top angle of the first is marked (4x + 5)° and the top angle of the second is marked (3x + 20)°, each with one arc. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-similarity-svg-v1",
+        "diagram_kind": "similar_triangles",
+        "lesson_key": "g2-lesson-03",
+        "template": "similar_angle_expressions",
+        "inputs": {
+          "first": {
+            "coefficient": 4,
+            "constant": 5
+          },
+          "second": {
+            "coefficient": 3,
+            "constant": 20
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "expressions": [
+            "(4x + 5)°",
+            "(3x + 20)°"
+          ]
+        },
+        "forbidden_visible_labels": [
+          "15",
+          "65"
+        ],
+        "unknowns": [],
+        "forbid_right_angle_marker": true,
+        "figures": {
+          "first": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "second": [
+            "T1",
+            "T2",
+            "T3"
+          ]
+        },
+        "viewbox": [
+          600.0,
+          364.0
+        ],
+        "points": {
+          "S1": [
+            142.16,
+            86.05
+          ],
+          "S2": [
+            35.0,
+            254.26
+          ],
+          "S3": [
+            243.96,
+            245.85
+          ],
+          "T1": [
+            437.75,
+            44.0
+          ],
+          "T2": [
+            303.8,
+            254.26
+          ],
+          "T3": [
+            565.0,
+            243.75
+          ]
+        },
+        "segments": [
+          {
+            "key": "S1S2",
+            "from": "S1",
+            "to": "S2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "S2S3",
+            "from": "S2",
+            "to": "S3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "S3S1",
+            "from": "S3",
+            "to": "S1",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T1T2",
+            "from": "T1",
+            "to": "T2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T2T3",
+            "from": "T2",
+            "to": "T3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T3T1",
+            "from": "T3",
+            "to": "T1",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "angles": [
+          {
+            "vertex": "S1",
+            "arms": [
+              "S2",
+              "S3"
+            ],
+            "marker_key": "angle-first",
+            "drawn_degrees": 65.0,
+            "degrees": 65.0
+          },
+          {
+            "vertex": "T1",
+            "arms": [
+              "T2",
+              "T3"
+            ],
+            "marker_key": "angle-second",
+            "drawn_degrees": 65.0,
+            "degrees": 65.0
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-first",
+            "center": [
+              142.16,
+              86.05
+            ],
+            "radius": 96.0,
+            "start_ray_point": [
+              35.0,
+              254.26
+            ],
+            "end_ray_point": [
+              243.96,
+              245.85
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-second",
+            "center": [
+              437.75,
+              44.0
+            ],
+            "radius": 120.0,
+            "start_ray_point": [
+              303.8,
+              254.26
+            ],
+            "end_ray_point": [
+              565.0,
+              243.75
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "(4x + 5)°",
+            "target": "angle:angle-first"
+          },
+          {
+            "text": "(3x + 20)°",
+            "target": "angle:angle-second"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "similar",
+            "figures": [
+              "first",
+              "second"
+            ],
+            "value": 1.25
+          },
+          {
+            "type": "matching_angles",
+            "angles": [
+              "angle-first",
+              "angle-second"
+            ],
+            "figures": [
+              "first",
+              "second"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "1d586f68d60075aaef1c9dc151cafacf2a40fbcce1fe7d7e41c5c34f29a3db6c",
+      "width": 600,
+      "height": 364
+    },
+    {
+      "asset_key": "g2-lesson-03-shared-vertex",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g2-lesson-03-shared-vertex-r5.svg",
+      "alt_text": "Triangle ABC inside triangle ADE, sharing vertex A, with B on AD and C on AE. AB is marked (x + 1) cm, the whole of AD is marked (2x − 3) cm, BC is marked 9 cm and DE is marked 15 cm. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-similarity-svg-v1",
+        "diagram_kind": "nested_triangles",
+        "lesson_key": "g2-lesson-03",
+        "template": "nested_shared_vertex",
+        "inputs": {
+          "ab": {
+            "coefficient": 1,
+            "constant": 1
+          },
+          "ad": {
+            "coefficient": 2,
+            "constant": -3
+          },
+          "bc": {
+            "value": 9,
+            "unit": "cm"
+          },
+          "de": {
+            "value": 15,
+            "unit": "cm"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "AB": "(x + 1) cm",
+          "AD": "(2x − 3) cm",
+          "BC": {
+            "value": 9,
+            "unit": "cm"
+          },
+          "DE": {
+            "value": 15,
+            "unit": "cm"
+          }
+        },
+        "forbidden_visible_labels": [
+          "14",
+          "25"
+        ],
+        "forbidden_label_exemptions": [
+          {
+            "value": "15",
+            "reason": "equals a stated value shown on the diagram"
+          }
+        ],
+        "unknowns": [],
+        "forbid_right_angle_marker": true,
+        "figures": {
+          "ABC": [
+            "A",
+            "B",
+            "C"
+          ],
+          "ADE": [
+            "A",
+            "D",
+            "E"
+          ]
+        },
+        "viewbox": [
+          600.0,
+          512.0
+        ],
+        "points": {
+          "A": [
+            379.73,
+            44.0
+          ],
+          "D": [
+            305.78,
+            422.02
+          ],
+          "E": [
+            536.89,
+            422.02
+          ],
+          "B": [
+            335.36,
+            270.81
+          ],
+          "C": [
+            474.03,
+            270.81
+          ],
+          "PadL": [
+            40.0,
+            422.02
+          ],
+          "PadR": [
+            560.0,
+            422.02
+          ],
+          "dim-AB-1": [
+            289.44,
+            26.34
+          ],
+          "dim-AB-2": [
+            245.07,
+            253.15
+          ],
+          "dim-AD-1": [
+            336.55,
+            35.55
+          ],
+          "dim-AD-2": [
+            262.6,
+            413.57
+          ]
+        },
+        "segments": [
+          {
+            "key": "AD",
+            "from": "A",
+            "to": "D",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AE",
+            "from": "A",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "DE",
+            "from": "D",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BC",
+            "from": "B",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "dim-AB",
+            "from": "dim-AB-1",
+            "to": "dim-AB-2",
+            "hidden": false,
+            "role": "dimension"
+          },
+          {
+            "key": "dim-AD",
+            "from": "dim-AD-1",
+            "to": "dim-AD-2",
+            "hidden": false,
+            "role": "dimension"
+          }
+        ],
+        "right_angles": [],
+        "dimension_lines": [
+          {
+            "segment": "dim-AB",
+            "measures": "AB"
+          },
+          {
+            "segment": "dim-AD",
+            "measures": "AD"
+          }
+        ],
+        "labels": [
+          {
+            "text": "(x + 1) cm",
+            "target": "segment:AB"
+          },
+          {
+            "text": "(2x − 3) cm",
+            "target": "segment:AD"
+          },
+          {
+            "text": "A",
+            "target": "point:A"
+          },
+          {
+            "text": "D",
+            "target": "point:D"
+          },
+          {
+            "text": "E",
+            "target": "point:E"
+          },
+          {
+            "text": "B",
+            "target": "point:B"
+          },
+          {
+            "text": "C",
+            "target": "point:C"
+          },
+          {
+            "text": "9 cm",
+            "target": "segment:BC"
+          },
+          {
+            "text": "15 cm",
+            "target": "segment:DE"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "similar",
+            "figures": [
+              "ABC",
+              "ADE"
+            ],
+            "value": 1.6667
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "A",
+              "B",
+              "D"
+            ]
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "A",
+              "C",
+              "E"
+            ]
+          },
+          {
+            "type": "parallel",
+            "segments": [
+              "BC",
+              "DE"
+            ]
+          },
+          {
+            "type": "to_scale",
+            "lengths": [
+              [
+                [
+                  "A",
+                  "B"
+                ],
+                15.0
+              ],
+              [
+                [
+                  "A",
+                  "D"
+                ],
+                25.0
+              ],
+              [
+                [
+                  "B",
+                  "C"
+                ],
+                9.0
+              ],
+              [
+                [
+                  "D",
+                  "E"
+                ],
+                15.0
+              ]
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "2fac74b59e065f7414147e09bcd3fca9c92e5aa2e96b9b433b6ebce5c102b614",
+      "width": 600,
+      "height": 512
     }
   ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-13T20:00:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-similarity-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 5: full lesson notes rewritten to the pilot standard (December 2026); four diagrams drawn with nextscholar-similarity-svg-v1. Awaiting founder approval and Mathematics and editorial review."
   }
 }
