@@ -22,7 +22,7 @@ function respond(routes: Record<string, unknown>) {
   return fetchMock;
 }
 
-const plan = { plan_id: "p1", kind: "monthly", label: "Monthly", price_idr: 299000, test_date: null };
+const plan = { plan_id: "p1", kind: "monthly", tier: "practice_tutor", label: "Monthly", price_idr: 299000, test_date: null };
 /** The server's unique amount: the code 47 on top of the price. */
 const hold = (body: { plan_id: string }) => ({
   hold_token: `hold-${body.plan_id}-0123456789abcdef`, amount_code: 47, base_amount_idr: 299000, amount_idr: 299047,
@@ -78,6 +78,26 @@ describe("PayForm", () => {
     fireEvent.submit(container.querySelector("form")!);
     expect(await screen.findByRole("alert")).toHaveTextContent("do not match");
     expect(fetchMock).toHaveBeenCalledTimes(2); // The options and the amount; nothing was sent.
+  });
+
+  it("asks about the AI tutor only for plans that include it", async () => {
+    respond({ "payments/options": { ...qris, plans: [{ ...plan, tier: "practice" }] }, "payments/amount": hold });
+    render(<PayForm />);
+    await screen.findByTestId("pay-amount");
+    expect(screen.queryByLabelText(/AI tutor/)).toBeNull();
+    expect(screen.getByLabelText(/I have read the privacy notice/)).toBeRequired();
+  });
+
+  it("refuses a name of only spaces before sending anything", async () => {
+    const fetchMock = respond({ "payments/options": qris, "payments/amount": hold });
+    const { container } = render(<PayForm />);
+    await screen.findByTestId("pay-amount");
+    fireEvent.change(screen.getByLabelText(/Your child's email/), { target: { value: "kid@example.com" } });
+    fireEvent.change(screen.getByLabelText(/Type your child's email again/), { target: { value: "kid@example.com" } });
+    fireEvent.change(screen.getByLabelText(/Your name/), { target: { value: "    " } });
+    fireEvent.submit(container.querySelector("form")!);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Type your name.");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
   it("reuses the hold it kept, so a reload shows the same amount", async () => {
@@ -210,6 +230,44 @@ describe("PayStatus", () => {
     render(<PayStatus />);
     expect(await screen.findByText("We're checking your payment")).toBeInTheDocument();
     expect(JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body))).toEqual({ token: "fragment-token-value-123456" });
+  });
+
+  it("shows the reference, plan, amount and child while the payment is checked", async () => {
+    respond({ "payments/status": { ...approved, status: "awaiting_approval", decided_at: null } });
+    render(<PayStatus initialToken={"t".repeat(43)} />);
+    const summary = await screen.findByTestId("payment-summary");
+    expect(summary).toHaveTextContent("NSP-ABC234");
+    expect(summary).toHaveTextContent("Monthly");
+    expect(summary).toHaveTextContent("Rp 299.000");
+    expect(summary).toHaveTextContent("kid@example.com");
+  });
+
+  it("picks up a status link pasted into the same tab", async () => {
+    respond({ "payments/status": { ...approved, status: "awaiting_approval", decided_at: null } });
+    render(<PayStatus />);
+    expect(screen.getByRole("alert")).toHaveTextContent("incomplete");
+    window.location.hash = "#t=fragment-token-value-123456";
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    expect(await screen.findByText("We're checking your payment")).toBeInTheDocument();
+  });
+
+  it("sends a new screenshot once, even on a double tap", async () => {
+    const fetchMock = respond({
+      "payments/status": { ...approved, status: "rejected", decided_at: null, rejection_reason: "Amount is wrong.", onboarding_code: null },
+      "payments/status/screenshot": { ...approved, status: "awaiting_approval", decided_at: null },
+    });
+    const { container } = render(<PayStatus initialToken={"t".repeat(43)} />);
+    await screen.findByText("Amount is wrong.");
+    const bytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47]);
+    const file = Object.assign(new File([bytes], "new.png", { type: "image/png" }), { arrayBuffer: async () => bytes.buffer });
+    // jsdom's FormData doesn't see files set on an input; browsers do.
+    const get = vi.spyOn(FormData.prototype, "get").mockImplementation(() => file);
+    const form = container.querySelector("form")!;
+    fireEvent.submit(form);
+    fireEvent.submit(form);
+    expect(await screen.findByText("We're checking your payment")).toBeInTheDocument();
+    expect(fetchMock.mock.calls.filter(([url]) => String(url).endsWith("payments/status/screenshot"))).toHaveLength(1);
+    get.mockRestore();
   });
 
   it("is due for renewal in the last seven days", () => {

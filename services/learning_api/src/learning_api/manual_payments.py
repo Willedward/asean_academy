@@ -155,7 +155,10 @@ class ParentDetails(ChildEmailPair):
     @field_validator("parent_name")
     @classmethod
     def tidy_name(cls, value: str) -> str:
-        return " ".join(value.split())
+        name = " ".join(value.split())
+        if not name:  # Only spaces: refuse it here, before the database check fails with a 500.
+            raise ValueError("Type your name.")
+        return name
 
     @field_validator("parent_whatsapp")
     @classmethod
@@ -164,9 +167,9 @@ class ParentDetails(ChildEmailPair):
 
 
 class PaymentSubmission(ParentDetails):
-    # The two boxes of the parent agreement (privacy notice, and the AI tutor).
+    # The boxes of the parent agreement: the privacy notice, and the AI tutor (only for plans that include it).
     agreed_privacy: Literal[True]
-    agreed_tutor: Literal[True]
+    agreed_tutor: bool = False
     # Any receipt image is accepted for either method.
     payment_method: PaymentMethod = "qris"
     # The hold for the unique amount the page showed. Pages from before unique amounts send none.
@@ -639,6 +642,8 @@ class ManualPaymentRepository:
             ).fetchone()
             if plan is None:
                 raise PaymentError("plan_unavailable", "That plan is no longer available. Reload the page.", 409)
+            if plan["tier"] == "practice_tutor" and not body.agreed_tutor:
+                raise PaymentError("tutor_agreement_required", "Tick the box about the AI tutor first.", 422)
             connection.execute("select pg_advisory_xact_lock(hashtextextended(%s, 0))",
                                (f"payment-email:{body.child_email}",))
             pending = connection.execute(
@@ -1479,6 +1484,14 @@ def _safe(call):
         raise HTTPException(exc.status, detail={"code": exc.code, "message": str(exc)}) from exc
 
 
+def _wait_words(seconds: int) -> str:
+    """How long a parent must wait, in words: "about 40 minutes", "about 3 hours"."""
+    minutes = max(1, -(-int(seconds) // 60))
+    if minutes < 90:
+        return "about 1 minute" if minutes == 1 else f"about {minutes} minutes"
+    return f"about {round(minutes / 60)} hours"
+
+
 def _limit(request: Request, policy_key: str, raw: str) -> None:
     settings = request.app.state.settings
     if not settings.rate_limits_enabled:
@@ -1489,7 +1502,8 @@ def _limit(request: Request, policy_key: str, raw: str) -> None:
         request_id=current_request_id(request), path=request.url.path,
     )
     if not decision.allowed:
-        raise HTTPException(429, detail={"code": "rate_limit_exceeded", "message": "Too many tries. Try again later."},
+        wait = _wait_words(decision.retry_after_seconds)
+        raise HTTPException(429, detail={"code": "rate_limit_exceeded", "message": f"Too many tries. Try again in {wait}."},
                             headers={"Retry-After": str(decision.retry_after_seconds)})
 
 

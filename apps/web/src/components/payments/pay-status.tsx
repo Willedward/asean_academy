@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useEffect, useState, useSyncExternalStore } from "react";
+import { type FormEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { B, Logo } from "@/living-islands/screens/signup/signup-parts";
 import { formatDate, paymentCall, type PaymentStatusView, readImage, rupiah } from "@/lib/api/payments";
@@ -19,16 +19,34 @@ export function isRenewalDue(view: PaymentStatusView, now: number): boolean {
     && new Date(view.access_ends_at).getTime() - now <= RENEWAL_DAYS * 86_400_000;
 }
 
-const noSubscription = () => () => {};
+/* The token can change in the same tab (a second status link pasted in), so listen for hash changes. */
+const onHashChange = (changed: () => void) => {
+  window.addEventListener("hashchange", changed);
+  return () => window.removeEventListener("hashchange", changed);
+};
+
+/** What the parent paid for, shown in every state so they always have the reference to quote. */
+function PaymentSummary({ view }: { view: PaymentStatusView }) {
+  return (
+    <dl className={B.dl} data-testid="payment-summary">
+      <dt>Reference</dt><dd>{view.reference}</dd>
+      <dt>Plan</dt><dd>{view.plan_label}</dd>
+      <dt>Amount paid</dt><dd>{rupiah(view.amount_idr)}</dd>
+      <dt>For</dt><dd>{view.child_email}</dd>
+    </dl>
+  );
+}
 
 /** The parent's private status page. The token comes from the link's fragment. */
 export function PayStatus({ initialToken }: { initialToken?: string }) {
-  const hashToken = useSyncExternalStore(noSubscription, () => tokenFromHash(window.location.hash), () => undefined);
+  const hashToken = useSyncExternalStore(onHashChange, () => tokenFromHash(window.location.hash), () => undefined);
   const token = initialToken ?? hashToken;
   const [view, setView] = useState<PaymentStatusView | null>(null);
   const [renewalDue, setRenewalDue] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // A double tap fires submit twice before the disabled button re-renders; this stops the second upload.
+  const sending = useRef(false);
 
   function show(next: PaymentStatusView) {
     setView(next);
@@ -49,6 +67,8 @@ export function PayStatus({ initialToken }: { initialToken?: string }) {
     event.preventDefault();
     const file = new FormData(event.currentTarget).get("screenshot");
     if (!token || !(file instanceof File) || !file.size) return setError("Add the new screenshot.");
+    if (sending.current) return;
+    sending.current = true;
     setBusy(true);
     setError(null);
     try {
@@ -58,6 +78,7 @@ export function PayStatus({ initialToken }: { initialToken?: string }) {
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : String(caught));
     } finally {
+      sending.current = false;
       setBusy(false);
     }
   }
@@ -81,6 +102,7 @@ export function PayStatus({ initialToken }: { initialToken?: string }) {
             <section className={B.card} role="status">
               <h2 className={B.h2}>We&apos;re checking your payment</h2>
               <p>We match your screenshot with our bank account by hand and open the plan within 1–2 days. Come back to this page to see the result.</p>
+              <PaymentSummary view={view} />
             </section>
           )}
 
@@ -88,6 +110,7 @@ export function PayStatus({ initialToken }: { initialToken?: string }) {
             <section className={B.card}>
               <h2 className={B.h2}>We couldn&apos;t confirm your payment</h2>
               <p className={B.err}>{view.rejection_reason}</p>
+              <PaymentSummary view={view} />
               <form className="flex flex-col gap-3" onSubmit={(event) => void reupload(event)}>
                 <label className={B.fld}>Send a new screenshot (JPEG, PNG or WebP, up to 2 MB)
                   <input accept="image/jpeg,image/png,image/webp" className={B.input} name="screenshot" required type="file" />
@@ -131,12 +154,13 @@ export function PayStatus({ initialToken }: { initialToken?: string }) {
           {view.status === "approved" && <UpgradePlan token={token} />}
 
           {view.status === "refunded" && (
-            <section className={B.card}><h2 className={B.h2}>Refunded</h2><p>We refunded this payment, and the access it gave has ended.</p></section>
+            <section className={B.card}><h2 className={B.h2}>Refunded</h2><p>We refunded this payment, and the access it gave has ended.</p><PaymentSummary view={view} /></section>
           )}
           {view.status === "expired" && (
             <section className={B.card}>
               <h2 className={B.h2}>This payment is closed</h2>
               <p>We couldn&apos;t confirm it and no new screenshot came. If you paid, write to nextscholar1@gmail.com with your reference {view.reference}.</p>
+              <PaymentSummary view={view} />
             </section>
           )}
         </>

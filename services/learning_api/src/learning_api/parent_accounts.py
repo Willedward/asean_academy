@@ -16,7 +16,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import Response
 from psycopg import sql
 from psycopg.rows import dict_row
-from pydantic import Field
+from pydantic import Field, field_validator
 
 from .contracts import ApiModel
 from .conventions import current_request_id
@@ -56,6 +56,14 @@ class LinkRequest(ApiModel):
     code: str = Field(min_length=1, max_length=40)
     display_name: str = Field(min_length=1, max_length=80)
 
+    @field_validator("display_name")
+    @classmethod
+    def tidy_name(cls, value: str) -> str:
+        name = " ".join(value.split())
+        if not name:  # Only spaces: refuse it here, before the database check fails with a 500.
+            raise ValueError("Type your name.")
+        return name
+
 
 class ChildProgress(ApiModel):
     lessons_started: int
@@ -90,6 +98,23 @@ class ChildSummary(ApiModel):
 
 class ChildrenResponse(ApiModel):
     children: list[ChildSummary]
+    # Who is signed in, so the page can say so before a child's account tries to link (a shared family phone).
+    # Filled on the page's first load; other answers leave them as they are.
+    signed_in_email: str | None = None
+    can_link: bool = True
+
+
+class LinkedParent(ApiModel):
+    display_name: str | None
+    linked_at: datetime
+
+
+class ParentLinkStatus(ApiModel):
+    """For the child: when their unused code ends (codes are kept only as hashes, so not the code itself), and
+    which parents are linked."""
+
+    code_expires_at: datetime | None
+    parents: list[LinkedParent]
 
 
 class ConsentChange(ApiModel):
@@ -175,10 +200,31 @@ class ParentRepository:
         row = connection.execute("select role::text as role from profiles where id = %s", (user_id,)).fetchone()
         return row["role"] if row else None
 
+    def account(self, learner) -> dict:
+        with self._connect() as connection:
+            role = self._role(connection, learner.learner_id)
+        return {"signed_in_email": learner.email, "can_link": role in (None, "guardian")}
+
+    def link_status(self, student_id: str) -> dict:
+        with self._connect() as connection:
+            code = connection.execute(
+                """select max(expires_at) as expires_at from guardian_link_codes
+                   where student_id = %s and used_at is null and expires_at > now()""",
+                (student_id,),
+            ).fetchone()
+            parents = connection.execute(
+                """select p.display_name, l.linked_at from guardian_links l left join profiles p on p.id = l.guardian_id
+                   where l.student_id = %s and l.unlinked_at is null order by l.linked_at""",
+                (student_id,),
+            ).fetchall()
+        return {"code_expires_at": code["expires_at"], "parents": parents}
+
     def create_code(self, student_id: str) -> dict:
         with self._connect() as connection:
             if self._role(connection, student_id) != "student":
                 raise ParentError("student_required", "Only a student account can share a parent code.", 403)
+            # One request at a time per child, so a double tap can't leave two live codes.
+            connection.execute("select pg_advisory_xact_lock(hashtextextended(%s, 0))", (f"parent-code:{student_id}",))
             connection.execute(
                 "update guardian_link_codes set expires_at = now() where student_id = %s and used_at is null "
                 "and expires_at > now()",
@@ -211,7 +257,7 @@ class ParentRepository:
             connection.execute(
                 """insert into profiles (id, email, role, display_name) values (%s, %s, 'guardian', %s)
                    on conflict (id) do update set display_name = excluded.display_name, updated_at = now()""",
-                (guardian.learner_id, guardian.email.strip().casefold(), " ".join(body.display_name.split())),
+                (guardian.learner_id, guardian.email.strip().casefold(), body.display_name),
             )
             connection.execute(
                 """insert into guardian_links (guardian_id, student_id) values (%s, %s)
@@ -383,6 +429,12 @@ def _safe(call):
         raise HTTPException(exc.status, detail={"code": exc.code, "message": str(exc)}) from exc
 
 
+@router.get("/me/parent-link", operation_id="getParentLinkStatus", response_model=ParentLinkStatus,
+            summary="When this student's unused parent code ends, and which parents are linked")
+def parent_link_status(request: Request, learner: LearnerDependency) -> ParentLinkStatus:
+    return _safe(lambda: _repository(request).link_status(learner.learner_id))
+
+
 @router.post("/me/parent-link-code", operation_id="createParentLinkCode", response_model=LinkCodeResponse,
              summary="A one-time code, valid for 24 hours, that a parent enters to link to this student")
 def create_parent_link_code(request: Request, learner: LearnerDependency) -> LinkCodeResponse:
@@ -398,7 +450,8 @@ def link_parent(body: LinkRequest, request: Request, learner: LearnerDependency)
 @router.get("/parent/children", operation_id="listParentChildren", response_model=ChildrenResponse,
             summary="The signed-in parent's linked children, with progress and consent")
 def list_children(request: Request, learner: LearnerDependency) -> ChildrenResponse:
-    return _safe(lambda: _repository(request).children(learner.learner_id))
+    repository = _repository(request)
+    return _safe(lambda: {**repository.children(learner.learner_id), **repository.account(learner)})
 
 
 @router.put("/parent/children/{student_id}/consents", operation_id="setChildConsents", response_model=ChildrenResponse,

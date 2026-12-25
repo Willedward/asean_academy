@@ -41,4 +41,16 @@ describe("hosted sign-out", () => {
     expect(response.status).toBe(303);
     expect(response.headers.get("location")).toBe("http://127.0.0.1:3100/login");
   });
+
+  it("sends the parent page's sign-out back to the parent page after signing in", async () => {
+    process.env.NEXT_PUBLIC_SITE_URL = "https://nextscholar.example";
+    const body = new FormData();
+    body.set("next", "/parent?lang=id");
+    const response = await POST({ url: "https://nextscholar.example/auth/signout", formData: async () => body } as never);
+    expect(response.headers.get("location")).toBe("https://nextscholar.example/login?next=%2Fparent%3Flang%3Did");
+
+    body.set("next", "https://evil.example/");
+    const outside = await POST({ url: "https://nextscholar.example/auth/signout", formData: async () => body } as never);
+    expect(outside.headers.get("location")).toBe("https://nextscholar.example/login?next=%2Fonboarding");
+  });
 });
