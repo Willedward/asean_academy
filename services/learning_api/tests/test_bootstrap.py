@@ -52,9 +52,9 @@ def test_bootstrap_preview_apply_and_repeat_are_safe():
             assert c.execute("select to_regclass('public.profiles')").fetchone()[0] is None
         result = bootstrap_module.bootstrap(target, apply=True)
         assert result["questions"] == 2058 + 40 + 32  # + Sec 1 (40) and Sec 2 (32) hard-extension challenges
-        assert result["english_questions"] == 454
+        assert result["english_questions"] == 490
         assert result["english_passages"] == 142
-        assert result["english"]["outcome_count"] == 51
+        assert result["english"]["outcome_count"] == 44
         assert result["status"] == "current"
         assert bootstrap_module.bootstrap(target, apply=False)["pending_migrations"] == 0
         # Unchanged content: the repeat skips the import and returns what the import stored.
@@ -82,7 +82,7 @@ def test_bootstrap_preview_apply_and_repeat_are_safe():
             assert c.execute("select count(*) from math_question_versions").fetchone()[0] == BANK_QUESTION_COUNT
             assert (
                 c.execute("select count(*) from english_objective_question_versions").fetchone()[0]
-                == 454
+                == 490
             )
             assert c.execute("select count(*) from english_passage_versions").fetchone()[0] == 142
             assert c.execute("select count(*) from course_enrolments").fetchone()[0] == 0
