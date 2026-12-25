@@ -1,0 +1,103 @@
+/* The mentor app's colours (25 Dec 2026), the Focus look: cream page, white cards, 1px lines, one gold button.
+ * Same values as the question bank page. Dark follows the agreed dark palette (design/dark-mode-plan-2026-12.md)
+ * and switches on with data-theme="dark" on the app's root, or the device setting when the mentor picks "Device". */
+.mt {
+  --mt-page: #fffaf0;
+  --mt-card: #ffffff;
+  --mt-sea: #e6f0ef;
+  --mt-line: #e4e1d8;
+  --mt-line-strong: #c9c4b6;
+  --mt-ink: #0f3d40;
+  --mt-muted: #4e6667;
+  --mt-teal: #17796f;
+  --mt-teal-soft: #e1f1ee;
+  --mt-coral: #b5462d;
+  --mt-coral-soft: #fbe4dc;
+  --mt-gold: #f2a93b;
+  --mt-gold-edge: #d98f22;
+  --mt-gold-ink: #0a2a2c;
+  --mt-gold-soft: #fdf0d5;
+  --mt-focus: #0f3d40;
+  --mt-field: #8c8778;
+  color-scheme: light;
+  background: var(--mt-page);
+  color: var(--mt-ink);
+  font-family: var(--font-figtree), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.mt[data-theme="dark"] {
+  --mt-page: #0b2b2d;
+  --mt-card: #12393b;
+  --mt-sea: #0f3437;
+  --mt-line: #1f4a4c;
+  --mt-line-strong: #3a6466;
+  --mt-ink: #eaf2f1;
+  --mt-muted: #a9c3c2;
+  --mt-teal: #7fd0c6;
+  --mt-teal-soft: #173f3a;
+  --mt-coral: #f0a58f;
+  --mt-coral-soft: #3e2b25;
+  --mt-gold: #f2a93b;
+  --mt-gold-edge: #f2a93b;
+  --mt-gold-ink: #0a2a2c;
+  --mt-gold-soft: #3a3320;
+  --mt-focus: #eaf2f1;
+  --mt-field: #6a9696;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  .mt[data-theme="device"] {
+    --mt-page: #0b2b2d;
+    --mt-card: #12393b;
+    --mt-sea: #0f3437;
+    --mt-line: #1f4a4c;
+    --mt-line-strong: #3a6466;
+    --mt-ink: #eaf2f1;
+    --mt-muted: #a9c3c2;
+    --mt-teal: #7fd0c6;
+    --mt-teal-soft: #173f3a;
+    --mt-coral: #f0a58f;
+    --mt-coral-soft: #3e2b25;
+    --mt-gold-soft: #3a3320;
+    --mt-gold-edge: #f2a93b;
+    --mt-focus: #eaf2f1;
+    --mt-field: #6a9696;
+    color-scheme: dark;
+  }
+}
+.mt-title {
+  font-family: var(--font-display), Georgia, serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+.mt :focus-visible {
+  outline: 3px solid var(--mt-focus);
+  outline-offset: 2px;
+}
+.mt ::selection {
+  background: var(--mt-gold-soft);
+  color: var(--mt-ink);
+}
+.mt input,
+.mt textarea,
+.mt select {
+  caret-color: var(--mt-teal);
+}
+.mt-num {
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mt-press {
+    transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+  }
+  .mt-press:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .mt-fade {
+    animation: mt-fade 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+@keyframes mt-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}

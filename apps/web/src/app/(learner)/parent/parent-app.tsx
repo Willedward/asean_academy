@@ -4,6 +4,7 @@ import { type FormEvent, useCallback, useEffect, useState } from "react";
 
 import type { components } from "@/lib/api/schema";
 import { words, type Lang } from "@/living-islands/screens/parent/parent-data";
+import { FamilyMentoring } from "@/mentor/family/family-mentoring";
 import { B, ConsentSwitch } from "@/living-islands/screens/signup/signup-parts";
 import { CONSENTS, type ConsentKey } from "@/living-islands/screens/signup/signup-rules";
 
@@ -84,7 +85,7 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
 /* Consents the beta offers. Recordings belong to human tutoring, which is not offered. */
 const SHOWN = CONSENTS.filter((c) => c.key !== "recordings");
 
-export function ParentApp({ lang: startLang }: { lang: Lang }) {
+export function ParentApp({ lang: startLang, mentoring = false }: { lang: Lang; mentoring?: boolean }) {
   const [lang, setLang] = useState<Lang>(startLang);
   const w = words(lang);
   const [children, setChildren] = useState<Child[] | null>(null);
@@ -202,6 +203,8 @@ export function ParentApp({ lang: startLang }: { lang: Lang }) {
           </section>
         );
       })}
+
+      {mentoring && children && children.length > 0 && <FamilyMentoring lang={lang} />}
 
       <ReadingAtHomeCard lang={lang} w={w} />
 
