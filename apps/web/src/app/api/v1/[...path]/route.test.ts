@@ -62,6 +62,23 @@ describe("learning API proxy", () => {
     await expect(response.text()).resolves.toBe("section,period_start\n");
   });
 
+  it("passes an empty 204 reply through instead of calling it a timeout", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(new Response(null, { status: 204 })),
+    );
+    const response = await GET(
+      new NextRequest("http://localhost/api/v1/admin/deletion-requests/r1"),
+      {
+        params: Promise.resolve({
+          path: ["admin", "deletion-requests", "r1"],
+        }),
+      },
+    );
+    expect(response.status).toBe(204);
+    await expect(response.text()).resolves.toBe("");
+  });
+
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();

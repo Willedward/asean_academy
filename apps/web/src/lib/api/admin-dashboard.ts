@@ -86,6 +86,8 @@ export async function adminRequest<T>(
     },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
+  // Some staff actions answer 204 with no body when they succeed.
+  if (response.status === 204) return undefined as T;
   let data: unknown;
   try {
     data = await response.json();
