@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "n7-l5-713",
   "bank_key": "g3-sec1-n7-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "Ana, Bo and Chi share 72 tokens. In that order, each takes one turn giving each of the other two as many tokens as that person currently holds. At the end all have equal numbers."
+      "text": "Ana, Bo and Chi share 48 tokens. In that order, each takes one turn giving each of the other two as many tokens as that person currently holds. At the end all have equal numbers."
     }
   ],
   "parts": [
@@ -34,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "39",
-        "canonical_latex": "39",
+        "canonical_answer": "26",
+        "canonical_latex": "26",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -69,7 +69,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Before Chi’s turn the counts were 12, 12, 48. Before Bo’s turn they were 6, 42, 24."
+              "text": "At the end each has 16. Before Chi's turn the counts were 8, 8, 32. Before Bo's turn they were 4, 28, 16. Before Ana's turn Bo had 14 and Chi 8."
             }
           ]
         },
@@ -80,7 +80,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Ana started with 72 − 21 − 12 = 39."
+              "text": "Ana started with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "48-14-8=26"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -101,8 +109,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "21",
-        "canonical_latex": "21",
+        "canonical_answer": "14",
+        "canonical_latex": "14",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -136,7 +144,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Before Ana’s turn Bo had half of 42. This gives 21 tokens."
+              "text": "Before Ana's turn Bo had half of 28. This gives 14 tokens."
             }
           ]
         }
@@ -157,8 +165,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "12",
-        "canonical_latex": "12",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -192,7 +200,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The three amounts total 72."
+              "text": "The three amounts total 48."
             }
           ]
         },
@@ -203,7 +211,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Chi had 72 − 39 − 21 = 12."
+              "text": "Chi had "
+            },
+            {
+              "type": "inline_math",
+              "latex": "48-26-14=8"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -222,6 +238,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
+    "review_notes": "Changed on 25 Dec 2026 after the second maths audit: numbers changed (48 tokens) so it no longer repeats n2-l5-712. Needs re-approval before publishing again."
   }
 }
