@@ -1,22 +1,22 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g2-lesson-01",
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-g2",
   "position": 1,
   "status": "draft",
   "title": "Congruent figures",
-  "summary": "Recognise congruent figures and use corresponding equal sides and angles.",
+  "summary": "Recognise congruent figures, match corresponding vertices, sides and angles from the order of the letters or the marks, use the SSS, SAS and ASA facts from Sec 1 constructions to show that triangles are congruent, and find unknown lengths, angles, perimeters and areas, checking every answer by hand.",
   "outcomes": [
     "2.1"
   ],
   "prerequisite_lessons": [],
-  "estimated_minutes": 55,
+  "estimated_minutes": 65,
   "objectives": [
-    "Recognise figures with identical shape and size.",
-    "Match corresponding vertices, sides and angles.",
-    "Use corresponding sides and angles of congruent figures to find unknown lengths and angles."
+    "Recognise congruent figures, including turned and mirror-image copies, and tell them apart from figures that are only similar or neither.",
+    "Match corresponding vertices, sides and angles from a congruence statement or diagram marks, and use them to find unknown lengths and angles, including expressions in x.",
+    "Show that two triangles are congruent by SSS, SAS or ASA, including a shared side, and use congruent triangles to solve perimeter, angle and area problems."
   ],
   "mastery_policy_key": "g2-default-v1",
   "sections": [
@@ -24,15 +24,63 @@
       "stable_key": "g2-21-method",
       "position": 1,
       "type": "explanation",
-      "title": "Core method",
+      "title": "Key ideas: same shape and same size",
       "blocks": [
         {
           "type": "text",
-          "text": "Congruent figures can be mapped exactly onto one another by translations, rotations or reflections. Their corresponding sides and angles are equal; orientation may differ."
+          "text": "Two figures are congruent if they have exactly the same shape and exactly the same size. If you trace one figure on thin paper, the tracing fits exactly on top of the other figure."
         },
         {
-          "type": "display_math",
-          "latex": "\\text{corresponding sides equal},\\quad\\text{corresponding angles equal}"
+          "type": "text",
+          "text": "\n\nYou may need to move the tracing to make it fit. There are three ways to move it:"
+        },
+        {
+          "type": "text",
+          "text": "\n\n• slide it (a translation);\n• turn it (a rotation);\n• flip it over (a reflection)."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy these moves keep a figure congruent: none of them stretches or squashes the figure. Every length and every angle stays the same. Only the position, or the direction the figure faces, changes. So a figure and its mirror image are congruent."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g2-lesson-01-tiles"
+        },
+        {
+          "type": "text",
+          "text": "These two tiles have sides 5 cm, 7 cm and 9 cm. The second tile is turned, but the same three lengths are there. So the tiles are congruent."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCongruent and similar. Two figures are similar if they have the same shape but maybe a different size, like a photo and its enlargement. Congruent figures are a special case: the same shape and the same size. You study similar figures in the next lesson."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWe write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle ABC \\equiv \\triangle PQR"
+        },
+        {
+          "type": "text",
+          "text": " for \"triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABC"
+        },
+        {
+          "type": "text",
+          "text": " is congruent to triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQR"
+        },
+        {
+          "type": "text",
+          "text": "\"."
         }
       ]
     },
@@ -40,15 +88,207 @@
       "stable_key": "g2-lesson-01-visual",
       "position": 2,
       "type": "explanation",
-      "title": "Read the diagram",
+      "title": "Matching the parts: the order of the letters",
       "blocks": [
         {
           "type": "text",
-          "text": "Congruent figures have identical shape and size even after a translation, rotation or reflection. In the diagram, triangle PQR is triangle ABC turned upside down. Matching tick marks show the corresponding sides: one tick on AB and PQ, two on BC and QR, three on CA and RP. Write corresponding vertices in matching order, A↔P, B↔Q and C↔R, before transferring any length or angle."
+          "text": "When two figures are congruent, each vertex of one figure matches one vertex of the other. Matching parts are called corresponding parts."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe order of the letters tells you which vertices match. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle ABC \\equiv \\triangle PQR"
+        },
+        {
+          "type": "text",
+          "text": " means:"
+        },
+        {
+          "type": "display_math",
+          "latex": "A \\leftrightarrow P, \\qquad B \\leftrightarrow Q, \\qquad C \\leftrightarrow R"
+        },
+        {
+          "type": "text",
+          "text": "So the corresponding sides are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QR"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CA"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "RP"
+        },
+        {
+          "type": "text",
+          "text": ". The corresponding angles are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle A"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle P"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle B"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle Q"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle C"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle R"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy this matters: corresponding sides are equal and corresponding angles are equal. If you match the wrong parts, you copy the wrong number."
+        },
+        {
+          "type": "text",
+          "text": "\n\nDiagrams use marks to show matching parts. Sides with the same number of small lines (ticks) are equal. Angles with the same number of arcs are equal."
         },
         {
           "type": "asset_ref",
           "asset_key": "g2-lesson-01-diagram"
+        },
+        {
+          "type": "text",
+          "text": "In this diagram, triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQR"
+        },
+        {
+          "type": "text",
+          "text": " is triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABC"
+        },
+        {
+          "type": "text",
+          "text": " turned upside down. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQ"
+        },
+        {
+          "type": "text",
+          "text": " both have one tick, so they are corresponding sides. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QR"
+        },
+        {
+          "type": "text",
+          "text": " have two ticks, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CA"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "RP"
+        },
+        {
+          "type": "text",
+          "text": " have three ticks."
         }
       ]
     },
@@ -56,60 +296,91 @@
       "stable_key": "g2-lesson-01-reasoning",
       "position": 3,
       "type": "explanation",
-      "title": "Reasoning method",
+      "title": "When are two triangles congruent?",
       "blocks": [
         {
           "type": "text",
-          "text": "Write the vertex correspondence first, for example A↔P, B↔Q and C↔R. In congruent figures every pair of corresponding sides is equal and every pair of corresponding angles is equal, so a length or angle known in one figure gives the matching one in the other. A figure and its image under a translation, rotation or reflection are always congruent."
+          "text": "In Sec 1 you constructed triangles with a ruler, a compass and a protractor. You saw that some sets of facts give only one triangle. If two triangles have the same set of facts, they must be congruent."
+        },
+        {
+          "type": "text",
+          "text": "\n\n• SSS: three sides. Three sides fix one triangle.\n• SAS: two sides and the angle between them (the included angle).\n• ASA: two angles and the side between them."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy these work: when you construct the triangle from these facts, there is only one shape you can make. A second triangle with the same facts is the same shape and size, perhaps turned or flipped."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFacts that are not enough:"
+        },
+        {
+          "type": "text",
+          "text": "\n\n• Three equal angles. A small triangle and a big triangle can have the same angles. They are similar, not congruent.\n• Two sides and an angle that is not between them. These facts can give two different triangles."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFor other polygons, such as quadrilaterals, you need every side and every angle to match. For example, a square and a rhombus with sides of 5 cm have equal sides, but their angles are different."
         }
       ]
     },
     {
-      "stable_key": "g2-21-example",
+      "stable_key": "g2-21-method-steps",
       "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: equal corresponding sides",
-      "prompt": [
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
         {
           "type": "text",
-          "text": "In the diagram, triangles ABC and PQR are congruent, with AB = (3x + 1) cm and PQ = 16 cm. Find x."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "AB and PQ both carry one tick, so they are corresponding sides, and corresponding sides of congruent figures are equal."
-            },
-            {
-              "type": "display_math",
-              "latex": "3x+1=16"
-            }
-          ]
+          "text": "Step 1. Write the correspondence, such as "
         },
         {
-          "position": 2,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "3x=15\\quad\\Rightarrow\\quad x=5"
-            }
-          ]
+          "type": "inline_math",
+          "latex": "A \\leftrightarrow P"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B \\leftrightarrow Q"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C \\leftrightarrow R"
+        },
+        {
+          "type": "text",
+          "text": ". Use the order of the letters, the tick marks or the arcs. Do not use the position on the page.\nStep 2. To find a length or an angle, find its partner in the other figure. Corresponding parts are equal.\nStep 3. If a length or an angle is an expression, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x + 1)"
+        },
+        {
+          "type": "text",
+          "text": " cm, set it equal to its partner and solve the equation.\nStep 4. Use angle facts from Sec 1 when you need them: the angles of a triangle add up to 180°, and the angles of a quadrilateral add up to 360°.\nStep 5. Check: put your value back. Partners must be equal, and the angle sum must still work."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTo show that two triangles are congruent, name the test (SSS, SAS or ASA) and list the three pairs of equal parts."
         }
-      ],
-      "verification_note": "Substituting x = 5 gives AB = 3(5) + 1 = 16 cm, which equals PQ."
+      ]
     },
     {
-      "stable_key": "g2-lesson-01-example-2",
+      "stable_key": "g2-21-example-1",
       "position": 5,
       "type": "worked_example",
-      "title": "Worked example: transfer sides and angles",
+      "title": "Example 1 (basic): congruent, similar or neither?",
       "prompt": [
         {
           "type": "text",
-          "text": "Triangles ABC and PQR are congruent, with A↔P, B↔Q and C↔R. AB = 7 cm, angle B = 64° and angle C = 48°. Find PQ and angle P."
+          "text": "Decide whether each pair is congruent, similar but not congruent, or neither.\n(a) The two tiles in the first section: sides 5 cm, 7 cm and 9 cm, and sides 9 cm, 5 cm and 7 cm.\n(b) A rectangle 6 cm by 4 cm, and a rectangle 4 cm by 6 cm.\n(c) A regular pentagon with sides of 3 cm, and a regular pentagon with sides of 5 cm.\n(d) A rectangle 6 cm by 4 cm, and a rectangle 8 cm by 3 cm."
         }
       ],
       "steps": [
@@ -118,11 +389,11 @@
           "content": [
             {
               "type": "text",
-              "text": "PQ corresponds to AB, so the two sides are equal."
+              "text": "(a) Compare the three sides, from shortest to longest: 5, 7, 9 and 5, 7, 9. They are the same."
             },
             {
-              "type": "display_math",
-              "latex": "PQ=AB=7\\text{ cm}"
+              "type": "text",
+              "text": "\n\nSo the tiles are congruent, by SSS. The order of the numbers in the question does not matter. Only the set of lengths matters."
             }
           ]
         },
@@ -131,11 +402,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Angle P corresponds to angle A. Find angle A from the angle sum of triangle ABC."
+              "text": "(b) Turn the second rectangle through 90°. It becomes 6 cm by 4 cm and fits exactly on the first. So they are congruent."
             },
             {
-              "type": "display_math",
-              "latex": "\\angle A=180^\\circ-64^\\circ-48^\\circ=68^\\circ"
+              "type": "text",
+              "text": "\n\nWhy: a turn does not change any length. All the angles of a rectangle are 90°."
             }
           ]
         },
@@ -143,42 +414,67 @@
           "position": 3,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\angle P=\\angle A=68^\\circ"
+              "type": "text",
+              "text": "(c) All regular pentagons have the same angles (108° each, from Sec 1). Their sides are in the same ratio, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 : 5"
+            },
+            {
+              "type": "text",
+              "text": ". So they have the same shape but a different size: similar but not congruent."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) The angles are all 90°, but the shapes are different. Compare the sides: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8 \\div 6"
+            },
+            {
+              "type": "text",
+              "text": " is not equal to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\div 4"
+            },
+            {
+              "type": "text",
+              "text": ". One rectangle is not a stretched copy of the other. So they are neither congruent nor similar."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy the area does not help: both areas are 24 cm², but equal areas do not mean equal shapes."
             }
           ]
         }
       ],
-      "verification_note": "The angles of triangle PQR are 68°, 64° and 48°, which total 180°, and every value was taken from the vertex it corresponds to."
-    },
-    {
-      "stable_key": "g2-lesson-01-pitfalls",
-      "position": 6,
-      "type": "explanation",
-      "title": "Common errors and checks",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Equal angles alone do not make two figures congruent: an enlargement keeps every angle but changes the lengths. Do not pair sides because they look alike on the page; use the vertex correspondence or matching tick marks. State the correspondence before transferring a side or angle from one figure to the other, and check that the angle sum still works."
-        }
-      ]
+      "verification_note": "(a) Both tiles have the lengths 5, 7 and 9, so a tracing of one fits the other after a turn. (b) 6 × 4 and 4 × 6 are the same rectangle turned. (c) 3 ≠ 5, so the pentagons are not congruent; the angles match, so they are similar. (d) 6 : 4 = 1.5 but 8 : 3 is about 2.7, so the shapes differ."
     },
     {
       "stable_key": "g2-21-recall",
-      "position": 7,
+      "position": 6,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: congruent, similar or neither?",
       "prompt": [
         {
           "type": "text",
-          "text": "A triangle is reflected. Use code 1 if the image must be congruent and code 0 otherwise."
+          "text": "A rectangle measures 9 cm by 4 cm. Another rectangle measures 6 cm by 6 cm. Both have an area of 36 cm². Decide whether they are congruent, similar but not congruent, or neither. Use code 1 for congruent, 2 for similar but not congruent, and 3 for neither. Enter the code only."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "1",
-        "canonical_latex": "1",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -187,23 +483,2372 @@
       "feedback": [
         {
           "type": "text",
-          "text": "A reflection preserves every length and angle, so the image is congruent."
+          "text": "The second rectangle is a square, and the first is not. Their shapes are different, so they are not congruent and not similar. The code is 3. A common wrong answer is 1: equal areas do not make two figures congruent. The sides must match."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-lesson-01-example-2",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 2: use the order of the letters",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "\\triangle ABC \\equiv \\triangle XYZ"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = 7"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC = 9"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CA = 6"
+        },
+        {
+          "type": "text",
+          "text": " cm. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle A = 50^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle Y = 60^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Use the order of the letters to answer each part.\n(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "XY"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "YZ"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle X"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle B"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle Z"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) Find the perimeter of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle XYZ"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the correspondence from the order of the letters."
+            },
+            {
+              "type": "display_math",
+              "latex": "A \\leftrightarrow X, \\qquad B \\leftrightarrow Y, \\qquad C \\leftrightarrow Z"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "XY"
+            },
+            {
+              "type": "text",
+              "text": " uses the first two letters, so it matches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "YZ"
+            },
+            {
+              "type": "text",
+              "text": " uses the last two letters, so it matches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "XY = AB = 7 \\text{ cm}, \\qquad YZ = BC = 9 \\text{ cm}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle X"
+            },
+            {
+              "type": "text",
+              "text": " matches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle A"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle X = 50^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle B"
+            },
+            {
+              "type": "text",
+              "text": " matches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle Y"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle B = 60^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\nFor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle Z"
+            },
+            {
+              "type": "text",
+              "text": ", use the angle sum of a triangle."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\angle Z = 180^\\circ - 50^\\circ - 60^\\circ = 70^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "Why we can use "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle XYZ"
+            },
+            {
+              "type": "text",
+              "text": " here: we now know two of its angles, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle X = 50^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle Y = 60^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The triangles are congruent, so their perimeters are equal."
+            },
+            {
+              "type": "display_math",
+              "latex": "7 + 9 + 6 = 22 \\text{ cm}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Angles of XYZ: 50° + 60° + 70° = 180°. Angles of ABC: ∠A = 50°, ∠B = 60°, ∠C = 70°, the same set. Each side of XYZ was copied from the side with the same letter positions."
+    },
+    {
+      "stable_key": "g2-21-recall-angle",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: an angle from its partner",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "\\triangle PQR \\equiv \\triangle KLM"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle P = 48^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle L = 71^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle R"
+        },
+        {
+          "type": "text",
+          "text": ", in degrees. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "61",
+        "canonical_latex": "61",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "From the order of the letters, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q \\leftrightarrow L"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle Q = 71^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle R = 180^\\circ - 48^\\circ - 71^\\circ = 61^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "48 + 71 + 61 = 180"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 71, which copies "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle L"
+        },
+        {
+          "type": "text",
+          "text": " onto "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle R"
+        },
+        {
+          "type": "text",
+          "text": ". But "
+        },
+        {
+          "type": "inline_math",
+          "latex": "R"
+        },
+        {
+          "type": "text",
+          "text": " matches "
+        },
+        {
+          "type": "inline_math",
+          "latex": "M"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "L"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-lesson-01-pitfalls",
+      "position": 9,
+      "type": "explanation",
+      "title": "Common mistakes (1): matching the parts",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: matching parts by their position on the page.\nWrong working: \"The two bottom sides look the same, so they are partners\".\nWhy it is wrong: one figure may be turned or flipped. The bottom side of one figure may match a side at the top of the other.\nHow to spot it: use the order of the letters, or the tick marks and arcs. Never use the position."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: using the wrong pair of letters.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle ABC \\equiv \\triangle XYZ"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = YZ"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " uses the 1st and 2nd letters, so its partner uses the 1st and 2nd letters too: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "XY"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: write the three pairs "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A \\leftrightarrow X"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B \\leftrightarrow Y"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C \\leftrightarrow Z"
+        },
+        {
+          "type": "text",
+          "text": " before you copy anything."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: thinking a mirror image is not congruent.\nWrong working: \"The second triangle is flipped, so it is a different triangle\".\nWhy it is wrong: a reflection keeps every length and every angle. A flipped copy fits exactly on the first triangle after you turn the tracing over.\nHow to spot it: compare the lengths and angles, not the direction the figure faces."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: thinking equal areas or equal perimeters mean congruent.\nWrong working: \"Both rectangles have area 36 cm², so they are congruent\".\nWhy it is wrong: a 9 cm by 4 cm rectangle and a 6 cm by 6 cm square have the same area, but different shapes.\nHow to spot it: congruent figures have the same area, but the same area is not enough. Check the sides and the angles."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-21-example",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 3: congruent figures with algebra",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) In the diagram, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle ABC \\equiv \\triangle PQR"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = (3x + 1)"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQ = 16"
+        },
+        {
+          "type": "text",
+          "text": " cm. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g2-lesson-01-diagram"
+        },
+        {
+          "type": "text",
+          "text": "(b) In the next diagram, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle ABC \\equiv \\triangle PQR"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle A = (2x + 5)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle P = (4x - 35)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle Q = (x + 50)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle C"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g2-lesson-01-angles"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PQ"
+            },
+            {
+              "type": "text",
+              "text": " both have one tick, so they are corresponding sides. Corresponding sides are equal."
+            },
+            {
+              "type": "display_math",
+              "latex": "3x + 1 = 16 \\quad\\Rightarrow\\quad 3x = 15 \\quad\\Rightarrow\\quad x = 5"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle A"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle P"
+            },
+            {
+              "type": "text",
+              "text": " both have one arc, so they are corresponding angles and they are equal."
+            },
+            {
+              "type": "display_math",
+              "latex": "2x + 5 = 4x - 35 \\quad\\Rightarrow\\quad 40 = 2x \\quad\\Rightarrow\\quad x = 20"
+            },
+            {
+              "type": "text",
+              "text": "Why: subtract "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x"
+            },
+            {
+              "type": "text",
+              "text": " from both sides, then add 35 to both sides."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Now find the angles. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle A = 2 \\times 20 + 5 = 45^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle Q = 20 + 50 = 70^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle B"
+            },
+            {
+              "type": "text",
+              "text": " has two arcs like "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle Q"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle B = 70^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\angle C = 180^\\circ - 45^\\circ - 70^\\circ = 65^\\circ"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) x = 5 gives AB = 3 × 5 + 1 = 16 cm, equal to PQ. (b) x = 20 gives ∠A = 45° and ∠P = 4 × 20 − 35 = 45°, equal as they should be. In triangle ABC: 45° + 70° + 65° = 180°."
+    },
+    {
+      "stable_key": "g2-21-recall-algebra",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: a side written in x",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two congruent quadrilaterals have corresponding sides of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(5x - 4)"
+        },
+        {
+          "type": "text",
+          "text": " cm and 26 cm. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Corresponding sides are equal: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x - 4 = 26"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x = 30"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 6"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 \\times 6 - 4 = 26"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 4.4, which comes from subtracting 4 instead of adding it."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-21-example-4",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 4: two unknowns and a perimeter",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "\\triangle DEF \\equiv \\triangle STU"
+        },
+        {
+          "type": "text",
+          "text": ", with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "D \\leftrightarrow S"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E \\leftrightarrow T"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "F \\leftrightarrow U"
+        },
+        {
+          "type": "text",
+          "text": ".\n"
+        },
+        {
+          "type": "inline_math",
+          "latex": "DE = (2a + 3)"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ST = (a + 8)"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "EF = 4b"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "TU = (b + 12)"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "FD = 14"
+        },
+        {
+          "type": "text",
+          "text": " cm. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle D = 58^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle T = 67^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Use this to answer each part.\n(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Find the perimeter of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle STU"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle F"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DE"
+            },
+            {
+              "type": "text",
+              "text": " matches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ST"
+            },
+            {
+              "type": "text",
+              "text": ", so they are equal."
+            },
+            {
+              "type": "display_math",
+              "latex": "2a + 3 = a + 8 \\quad\\Rightarrow\\quad a = 5"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DE = 2 \\times 5 + 3 = 13"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "EF"
+            },
+            {
+              "type": "text",
+              "text": " matches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "TU"
+            },
+            {
+              "type": "text",
+              "text": ", so they are equal."
+            },
+            {
+              "type": "display_math",
+              "latex": "4b = b + 12 \\quad\\Rightarrow\\quad 3b = 12 \\quad\\Rightarrow\\quad b = 4"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "EF = 4 \\times 4 = 16"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The triangles are congruent, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle STU"
+            },
+            {
+              "type": "text",
+              "text": " has the same three sides: 13 cm, 16 cm and 14 cm."
+            },
+            {
+              "type": "display_math",
+              "latex": "13 + 16 + 14 = 43 \\text{ cm}"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle E"
+            },
+            {
+              "type": "text",
+              "text": " matches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle T"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle E = 67^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". Use the angle sum of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle DEF"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\angle F = 180^\\circ - 58^\\circ - 67^\\circ = 55^\\circ"
+            }
+          ]
+        }
+      ],
+      "verification_note": "a = 5: DE = 13 and ST = 5 + 8 = 13. b = 4: EF = 16 and TU = 4 + 12 = 16. Angles of DEF: 58° + 67° + 55° = 180°."
+    },
+    {
+      "stable_key": "g2-21-example-5",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 5: proving two triangles are congruent",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In quadrilateral "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = AD"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC = DC"
+        },
+        {
+          "type": "text",
+          "text": ". The diagonal "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC"
+        },
+        {
+          "type": "text",
+          "text": " is drawn."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g2-lesson-01-kite"
+        },
+        {
+          "type": "text",
+          "text": "(a) Explain why "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle ABC \\equiv \\triangle ADC"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = (4x - 7)"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AD = (2x + 5)"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DC = (x + 3)"
+        },
+        {
+          "type": "text",
+          "text": " cm. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and the perimeter of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) List the three pairs of sides."
+            },
+            {
+              "type": "text",
+              "text": "\n\n• "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB = AD"
+            },
+            {
+              "type": "text",
+              "text": " (given, one tick).\n• "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC = DC"
+            },
+            {
+              "type": "text",
+              "text": " (given, two ticks).\n• "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC = AC"
+            },
+            {
+              "type": "text",
+              "text": " (the same side, shared by both triangles)."
+            },
+            {
+              "type": "text",
+              "text": "\n\nThree pairs of sides are equal, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle ABC \\equiv \\triangle ADC"
+            },
+            {
+              "type": "text",
+              "text": " by SSS, with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A \\leftrightarrow A"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B \\leftrightarrow D"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C \\leftrightarrow C"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy the shared side counts: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC"
+            },
+            {
+              "type": "text",
+              "text": " is a side of both triangles, so it has the same length in each."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD"
+            },
+            {
+              "type": "text",
+              "text": " are equal."
+            },
+            {
+              "type": "display_math",
+              "latex": "4x - 7 = 2x + 5 \\quad\\Rightarrow\\quad 2x = 12 \\quad\\Rightarrow\\quad x = 6"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB = AD = 17"
+            },
+            {
+              "type": "text",
+              "text": " cm, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DC = 6 + 3 = 9"
+            },
+            {
+              "type": "text",
+              "text": " cm. Also "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC = DC = 9"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "The perimeter goes all the way round "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABCD"
+            },
+            {
+              "type": "text",
+              "text": ". The diagonal "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC"
+            },
+            {
+              "type": "text",
+              "text": " is inside, so it is not part of the perimeter."
+            },
+            {
+              "type": "display_math",
+              "latex": "17 + 9 + 9 + 17 = 52 \\text{ cm}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "x = 6: AB = 4 × 6 − 7 = 17 and AD = 2 × 6 + 5 = 17, equal. DC = 9, so BC = 9. Perimeter: 2 × 17 + 2 × 9 = 34 + 18 = 52 cm."
+    },
+    {
+      "stable_key": "g2-21-recall-kite",
+      "position": 14,
+      "type": "active_recall",
+      "title": "Quick check: an angle in a kite",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In kite "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = AD"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CB = CD"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle ABC \\equiv \\triangle ADC"
+        },
+        {
+          "type": "text",
+          "text": " by SSS, with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B \\leftrightarrow D"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle A = 70^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle C = 130^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Here "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is a new unknown: it is the size of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle B"
+        },
+        {
+          "type": "text",
+          "text": ", in degrees."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g2-lesson-01-kite-angles"
+        },
+        {
+          "type": "text",
+          "text": "Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "80",
+        "canonical_latex": "80",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The triangles are congruent, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle B = \\angle D = x^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". The angles of a quadrilateral add up to 360°: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "70 + 130 + x + x = 360"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x = 160"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 80"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "70 + 130 + 80 + 80 = 360"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 160, which forgets that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle B"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle D"
+        },
+        {
+          "type": "text",
+          "text": " share the 160°."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-21-mistakes-2",
+      "position": 15,
+      "type": "explanation",
+      "title": "Common mistakes (2): tests and angles",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: using three equal angles as a test.\nWrong working: \"Both triangles have angles 40°, 60° and 80°, so they are congruent\".\nWhy it is wrong: a big triangle and a small triangle can have the same angles. Equal angles give the same shape, not the same size.\nHow to spot it: a congruence test always needs at least one pair of equal sides."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: using an angle that is not between the two sides.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = PQ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC = QR"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle A = \\angle P"
+        },
+        {
+          "type": "text",
+          "text": ", so SAS\".\nWhy it is wrong: for SAS the angle must be between the two sides. The angle between "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle B"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle A"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: check that the angle's vertex is the shared letter of the two sides. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": " share "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: forgetting the shared side.\nWrong working: \"Only two pairs of sides are equal, so I cannot use SSS\".\nWhy it is wrong: when two triangles share a side, that side is the third pair.\nHow to spot it: look for a side, or an angle, that belongs to both triangles."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: adding a diagonal to the perimeter.\nWrong working: \"Perimeter of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= AB + BC + CD + DA + AC"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the perimeter is the distance round the outside. A diagonal is inside the shape.\nHow to spot it: trace the outside edge with your finger and add only those sides."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-21-scholarship-example",
+      "position": 16,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): congruent triangles inside a square",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": " is a square with sides of 6 cm. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": " is on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": " is on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "R"
+        },
+        {
+          "type": "text",
+          "text": " is on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CD"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "S"
+        },
+        {
+          "type": "text",
+          "text": " is on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DA"
+        },
+        {
+          "type": "text",
+          "text": ", with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AP = BQ = CR = DS = 2"
+        },
+        {
+          "type": "text",
+          "text": " cm. Join "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "R"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "S"
+        },
+        {
+          "type": "text",
+          "text": ", then answer each part.\n(a) Explain why the four corner triangles "
+        },
+        {
+          "type": "inline_math",
+          "latex": "SAP"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PBQ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QCR"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "RDS"
+        },
+        {
+          "type": "text",
+          "text": " are congruent.\n(b) Explain why "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQRS"
+        },
+        {
+          "type": "text",
+          "text": " is a square.\n(c) Find the area of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQRS"
+        },
+        {
+          "type": "text",
+          "text": " as a fraction of the area of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Draw the square yourself, with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " at the top left and the letters going round in order. Mark the 2 cm pieces."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy draw it: a scholarship question often has no diagram. A sketch with the lengths marked shows you the triangles."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Look at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle SAP"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AP = 2"
+            },
+            {
+              "type": "text",
+              "text": " cm. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AS = AD - DS = 6 - 2 = 4"
+            },
+            {
+              "type": "text",
+              "text": " cm. The angle at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " is 90°, and it is between these two sides."
+            },
+            {
+              "type": "text",
+              "text": "\n\nIn the same way, each corner triangle has sides 2 cm and 4 cm with a 90° angle between them. For example, in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle PBQ"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BQ = 2"
+            },
+            {
+              "type": "text",
+              "text": " cm and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PB = 6 - 2 = 4"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            },
+            {
+              "type": "text",
+              "text": "\n\nSo the four corner triangles are congruent by SAS."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The sides "
+            },
+            {
+              "type": "inline_math",
+              "latex": "SP"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PQ"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "QR"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "RS"
+            },
+            {
+              "type": "text",
+              "text": " are corresponding sides of the four congruent triangles, so they are all equal."
+            },
+            {
+              "type": "text",
+              "text": "\n\nNow the angle at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": ". In "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle SAP"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle ASP + \\angle APS = 180^\\circ - 90^\\circ = 90^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". The triangles are congruent, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BPQ = \\angle ASP"
+            },
+            {
+              "type": "text",
+              "text": ". The angles at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " on the straight line "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": " add up to 180°."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\angle SPQ = 180^\\circ - (\\angle APS + \\angle BPQ) = 180^\\circ - 90^\\circ = 90^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "The same is true at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "R"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "S"
+            },
+            {
+              "type": "text",
+              "text": ". Four equal sides and four right angles make "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PQRS"
+            },
+            {
+              "type": "text",
+              "text": " a square."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Find the area without the side of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PQRS"
+            },
+            {
+              "type": "text",
+              "text": ". Take the four corner triangles away from the big square. Each corner triangle has area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2} \\times 2 \\times 4 = 4"
+            },
+            {
+              "type": "text",
+              "text": " cm²."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{area of } PQRS = 6 \\times 6 - 4 \\times 4 = 36 - 16 = 20 \\text{ cm}^2"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{20}{36} = \\frac{5}{9}"
+            },
+            {
+              "type": "text",
+              "text": "Why subtract: the big square is made of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PQRS"
+            },
+            {
+              "type": "text",
+              "text": " and the four corner triangles, with no gaps and no overlaps."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Each corner triangle has legs 2 cm and 4 cm (2 + 4 = 6, the side of the square), so the four triangles really are copies. Area check: 20 + 4 × 4 = 36 cm², the area of ABCD. The fraction 5/9 is less than 1, as it must be for a shape inside the square."
+    },
+    {
+      "stable_key": "g2-21-exam-tips",
+      "position": 17,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle ABC \\equiv \\triangle PQR"
+        },
+        {
+          "type": "text",
+          "text": "\" fixes the matching vertices by the order of the letters.\n• \"Explain why\" or \"show that\" the triangles are congruent: name the test and list three pairs of equal parts, with a reason for each, such as \"given\" or \"shared side\".\n• \"Code 1, 2 or 3\": decide congruent, similar or neither, then type the code only."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. Write the correspondence on its own line first. Then write each equation with its reason, for example \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = PQ"
+        },
+        {
+          "type": "text",
+          "text": " (corresponding sides)\"."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Put your value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " back into both expressions. The two lengths or angles must be equal.\n2. Check that the angles of each triangle add up to 180°, and of each quadrilateral to 360°.\n3. Check that every length is positive."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTyping answers. Type the number only, without units or the degree sign, such as 61. For a code, type 1, 2 or 3."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-21-recall-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: the square inside a square",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": " is a square with sides of 10 cm. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "R"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "S"
+        },
+        {
+          "type": "text",
+          "text": " are on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CD"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DA"
+        },
+        {
+          "type": "text",
+          "text": ", with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AP = BQ = CR = DS = 3"
+        },
+        {
+          "type": "text",
+          "text": " cm. Find the area of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQRS"
+        },
+        {
+          "type": "text",
+          "text": ", in cm². Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "58",
+        "canonical_latex": "58",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Each corner triangle has sides 3 cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 - 3 = 7"
+        },
+        {
+          "type": "text",
+          "text": " cm with a right angle between them, so they are congruent by SAS. Each has area "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} \\times 3 \\times 7 = 10.5"
+        },
+        {
+          "type": "text",
+          "text": " cm². The area of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQRS"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100 - 4 \\times 10.5 = 100 - 42 = 58"
+        },
+        {
+          "type": "text",
+          "text": " cm². A common wrong answer is 79, which takes away only two of the corner triangles. Another is 16, which takes away "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 21"
+        },
+        {
+          "type": "text",
+          "text": ", forgetting the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
       "stable_key": "g2-lesson-01-summary",
-      "position": 8,
+      "position": 19,
       "type": "summary",
-      "title": "Lesson checklist",
+      "title": "Summary: congruent figures on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Congruent figures have equal corresponding sides and equal corresponding angles; only their position or orientation changes."
+          "text": "Congruent figures have the same shape and the same size. A slide, a turn or a flip keeps a figure congruent. A mirror image is congruent."
         },
         {
           "type": "text",
-          "text": "Write the vertex correspondence first, then copy each length or angle from the vertex or side that matches it, and check that the angle sum still works."
+          "text": "\n\n"
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle ABC \\equiv \\triangle PQR"
+        },
+        {
+          "type": "text",
+          "text": " means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A \\leftrightarrow P"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B \\leftrightarrow Q"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C \\leftrightarrow R"
+        },
+        {
+          "type": "text",
+          "text": ". Corresponding sides are equal and corresponding angles are equal. Use the letters or the marks, never the position on the page."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTriangles are congruent by SSS, SAS (the angle between the two sides) or ASA. Three equal angles are not enough. Look for a shared side."
+        },
+        {
+          "type": "text",
+          "text": "\n\nExpressions: set partners equal and solve. Then use the angle sum (180° in a triangle, 360° in a quadrilateral)."
+        },
+        {
+          "type": "text",
+          "text": "\n\nEqual areas do not mean congruent. A perimeter goes round the outside only."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " back, check the angle sums, and check every length is positive."
         }
       ]
     }
@@ -213,7 +2858,7 @@
       "asset_key": "g2-lesson-01-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g2-lesson-01-congruent-r4.svg",
+      "path": "assets/g2-lesson-01-diagram-r5.svg",
       "alt_text": "Two triangles ABC and PQR, with PQR turned upside down. AB is marked (3x + 1) cm and PQ is marked 16 cm. AB and PQ have one tick, BC and QR have two ticks, and CA and RP have three ticks. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-similarity-svg-v1",
@@ -401,14 +3046,1112 @@
       "sha256": "146a1c687f4c4c15a891e804149f1aa75bc1e415469e63c0b0205c24596e4d0a",
       "width": 600,
       "height": 300
+    },
+    {
+      "asset_key": "g2-lesson-01-tiles",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g2-lesson-01-tiles-r5.svg",
+      "alt_text": "Two triangles. The sides of the first are marked 5 cm, 7 cm and 9 cm. The second triangle is turned, and its sides are marked 9 cm, 5 cm and 7 cm. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-similarity-svg-v1",
+        "diagram_kind": "congruent_triangles",
+        "lesson_key": "g2-lesson-01",
+        "template": "scalene_tiles",
+        "inputs": {
+          "first": [
+            {
+              "value": 5,
+              "unit": "cm"
+            },
+            {
+              "value": 7,
+              "unit": "cm"
+            },
+            {
+              "value": 9,
+              "unit": "cm"
+            }
+          ],
+          "second": [
+            {
+              "value": 9,
+              "unit": "cm"
+            },
+            {
+              "value": 5,
+              "unit": "cm"
+            },
+            {
+              "value": 7,
+              "unit": "cm"
+            }
+          ]
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "first": [
+            {
+              "value": 5,
+              "unit": "cm"
+            },
+            {
+              "value": 7,
+              "unit": "cm"
+            },
+            {
+              "value": 9,
+              "unit": "cm"
+            }
+          ],
+          "second": [
+            {
+              "value": 9,
+              "unit": "cm"
+            },
+            {
+              "value": 5,
+              "unit": "cm"
+            },
+            {
+              "value": 7,
+              "unit": "cm"
+            }
+          ]
+        },
+        "forbidden_visible_labels": [
+          "congruent",
+          "same shape",
+          "same size",
+          "similar",
+          "not congruent"
+        ],
+        "unknowns": [],
+        "answer_kind": "classification_code",
+        "forbid_right_angle_marker": true,
+        "figures": {
+          "first": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "second": [
+            "T1",
+            "T2",
+            "T3"
+          ]
+        },
+        "omitted_givens": [
+          {
+            "value": "1",
+            "reason": "A response code in the question, not a measurement of the figure."
+          },
+          {
+            "value": "2",
+            "reason": "A response code in the question, not a measurement of the figure."
+          },
+          {
+            "value": "3",
+            "reason": "A response code in the question, not a measurement of the figure."
+          }
+        ],
+        "viewbox": [
+          600.0,
+          300.0
+        ],
+        "points": {
+          "S1": [
+            100.0,
+            149.97
+          ],
+          "S2": [
+            263.96,
+            149.97
+          ],
+          "S3": [
+            157.69,
+            79.48
+          ],
+          "T1": [
+            500.0,
+            64.0
+          ],
+          "T2": [
+            345.93,
+            120.08
+          ],
+          "T3": [
+            469.9,
+            149.97
+          ]
+        },
+        "segments": [
+          {
+            "key": "S1S2",
+            "from": "S1",
+            "to": "S2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "S2S3",
+            "from": "S2",
+            "to": "S3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "S3S1",
+            "from": "S3",
+            "to": "S1",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T1T2",
+            "from": "T1",
+            "to": "T2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T2T3",
+            "from": "T2",
+            "to": "T3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T3T1",
+            "from": "T3",
+            "to": "T1",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "labels": [
+          {
+            "text": "5 cm",
+            "target": "segment:S3S1"
+          },
+          {
+            "text": "7 cm",
+            "target": "segment:S2S3"
+          },
+          {
+            "text": "9 cm",
+            "target": "segment:S1S2"
+          },
+          {
+            "text": "9 cm",
+            "target": "segment:T1T2"
+          },
+          {
+            "text": "5 cm",
+            "target": "segment:T3T1"
+          },
+          {
+            "text": "7 cm",
+            "target": "segment:T2T3"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "congruent",
+            "figures": [
+              "first",
+              "second"
+            ]
+          },
+          {
+            "type": "to_scale",
+            "lengths": [
+              [
+                [
+                  "S1",
+                  "S2"
+                ],
+                9.0
+              ],
+              [
+                [
+                  "S1",
+                  "S3"
+                ],
+                5.0
+              ],
+              [
+                [
+                  "S2",
+                  "S3"
+                ],
+                7.0
+              ],
+              [
+                [
+                  "T1",
+                  "T2"
+                ],
+                9.0
+              ],
+              [
+                [
+                  "T1",
+                  "T3"
+                ],
+                5.0
+              ],
+              [
+                [
+                  "T2",
+                  "T3"
+                ],
+                7.0
+              ]
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "dd8f74b28996f78040c336c3ca8a9814d561e12d919a9db43350b2bf302dd370",
+      "width": 600,
+      "height": 300
+    },
+    {
+      "asset_key": "g2-lesson-01-angles",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g2-lesson-01-angles-r5.svg",
+      "alt_text": "Two triangles ABC and PQR, with PQR turned upside down. Angles A and P each have one arc, and angles B and Q each have two arcs. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-similarity-svg-v1",
+        "diagram_kind": "congruent_triangles",
+        "lesson_key": "g2-lesson-01",
+        "template": "congruent_angle_expressions",
+        "inputs": {
+          "a": {
+            "coefficient": 2,
+            "constant": 5
+          },
+          "p": {
+            "coefficient": 4,
+            "constant": -35
+          },
+          "q": {
+            "coefficient": 1,
+            "constant": 50
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "A": "(2x + 5)°",
+          "P": "(4x − 35)°",
+          "Q": "(x + 50)°"
+        },
+        "forbidden_visible_labels": [
+          "20",
+          "45",
+          "70",
+          "65"
+        ],
+        "unknowns": [],
+        "forbid_right_angle_marker": true,
+        "figures": {
+          "ABC": [
+            "A",
+            "B",
+            "C"
+          ],
+          "PQR": [
+            "P",
+            "Q",
+            "R"
+          ]
+        },
+        "omitted_givens": [
+          {
+            "value": "2",
+            "reason": "An angle expression stated in the question; the arcs show which angles correspond."
+          },
+          {
+            "value": "5",
+            "reason": "An angle expression stated in the question; the arcs show which angles correspond."
+          },
+          {
+            "value": "4",
+            "reason": "An angle expression stated in the question; the arcs show which angles correspond."
+          },
+          {
+            "value": "35",
+            "reason": "An angle expression stated in the question; the arcs show which angles correspond."
+          },
+          {
+            "value": "1",
+            "reason": "An angle expression stated in the question; the arcs show which angles correspond."
+          },
+          {
+            "value": "50",
+            "reason": "An angle expression stated in the question; the arcs show which angles correspond."
+          }
+        ],
+        "viewbox": [
+          600.0,
+          308.0
+        ],
+        "points": {
+          "A": [
+            50.0,
+            197.62
+          ],
+          "B": [
+            254.08,
+            197.62
+          ],
+          "C": [
+            199.62,
+            48.0
+          ],
+          "P": [
+            550.0,
+            48.0
+          ],
+          "Q": [
+            345.92,
+            48.0
+          ],
+          "R": [
+            400.38,
+            197.62
+          ]
+        },
+        "segments": [
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BC",
+            "from": "B",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CA",
+            "from": "C",
+            "to": "A",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "PQ",
+            "from": "P",
+            "to": "Q",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "QR",
+            "from": "Q",
+            "to": "R",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "RP",
+            "from": "R",
+            "to": "P",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "angles": [
+          {
+            "vertex": "A",
+            "arms": [
+              "B",
+              "C"
+            ],
+            "marker_key": "angle-A",
+            "drawn_degrees": 45.0,
+            "degrees": 45.0
+          },
+          {
+            "vertex": "P",
+            "arms": [
+              "Q",
+              "R"
+            ],
+            "marker_key": "angle-P",
+            "drawn_degrees": 45.0,
+            "degrees": 45.0
+          },
+          {
+            "vertex": "B",
+            "arms": [
+              "C",
+              "A"
+            ],
+            "marker_key": "angle-B",
+            "drawn_degrees": 70.0,
+            "degrees": 70.0
+          },
+          {
+            "vertex": "B",
+            "arms": [
+              "C",
+              "A"
+            ],
+            "marker_key": "angle-B2",
+            "drawn_degrees": 70.0,
+            "degrees": 70.0
+          },
+          {
+            "vertex": "Q",
+            "arms": [
+              "R",
+              "P"
+            ],
+            "marker_key": "angle-Q",
+            "drawn_degrees": 70.0,
+            "degrees": 70.0
+          },
+          {
+            "vertex": "Q",
+            "arms": [
+              "R",
+              "P"
+            ],
+            "marker_key": "angle-Q2",
+            "drawn_degrees": 70.0,
+            "degrees": 70.0
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-A",
+            "center": [
+              50.0,
+              197.62
+            ],
+            "radius": 34.0,
+            "start_ray_point": [
+              254.08,
+              197.62
+            ],
+            "end_ray_point": [
+              199.62,
+              48.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-P",
+            "center": [
+              550.0,
+              48.0
+            ],
+            "radius": 34.0,
+            "start_ray_point": [
+              345.92,
+              48.0
+            ],
+            "end_ray_point": [
+              400.38,
+              197.62
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-B",
+            "center": [
+              254.08,
+              197.62
+            ],
+            "radius": 30.0,
+            "start_ray_point": [
+              199.62,
+              48.0
+            ],
+            "end_ray_point": [
+              50.0,
+              197.62
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-B2",
+            "center": [
+              254.08,
+              197.62
+            ],
+            "radius": 38.0,
+            "start_ray_point": [
+              199.62,
+              48.0
+            ],
+            "end_ray_point": [
+              50.0,
+              197.62
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-Q",
+            "center": [
+              345.92,
+              48.0
+            ],
+            "radius": 30.0,
+            "start_ray_point": [
+              400.38,
+              197.62
+            ],
+            "end_ray_point": [
+              550.0,
+              48.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-Q2",
+            "center": [
+              345.92,
+              48.0
+            ],
+            "radius": 38.0,
+            "start_ray_point": [
+              400.38,
+              197.62
+            ],
+            "end_ray_point": [
+              550.0,
+              48.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "A",
+            "target": "point:A"
+          },
+          {
+            "text": "B",
+            "target": "point:B"
+          },
+          {
+            "text": "C",
+            "target": "point:C"
+          },
+          {
+            "text": "P",
+            "target": "point:P"
+          },
+          {
+            "text": "Q",
+            "target": "point:Q"
+          },
+          {
+            "text": "R",
+            "target": "point:R"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "congruent",
+            "figures": [
+              "ABC",
+              "PQR"
+            ]
+          },
+          {
+            "type": "matching_angles",
+            "angles": [
+              "angle-A",
+              "angle-P"
+            ],
+            "figures": [
+              "ABC",
+              "PQR"
+            ]
+          },
+          {
+            "type": "matching_angles",
+            "angles": [
+              "angle-B",
+              "angle-Q"
+            ],
+            "figures": [
+              "ABC",
+              "PQR"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "c8c1cd339b9baaa0f6c5d31653049522911bae0d77877dc52a073965875563ad",
+      "width": 600,
+      "height": 308
+    },
+    {
+      "asset_key": "g2-lesson-01-kite",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g2-lesson-01-kite-r5.svg",
+      "alt_text": "Two triangles ABC and ADC, on either side of their shared side AC. AB is marked (4x − 7) cm, AD is marked (2x + 5) cm and DC is marked (x + 3) cm. AB and AD have one tick, and BC and DC have two ticks. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-similarity-svg-v1",
+        "diagram_kind": "shared_side",
+        "lesson_key": "g2-lesson-01",
+        "template": "shared_side",
+        "inputs": {
+          "ab": {
+            "coefficient": 4,
+            "constant": -7
+          },
+          "ad": {
+            "coefficient": 2,
+            "constant": 5
+          },
+          "dc": {
+            "coefficient": 1,
+            "constant": 3
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "AB": "(4x − 7) cm",
+          "AD": "(2x + 5) cm",
+          "DC": "(x + 3) cm"
+        },
+        "forbidden_visible_labels": [
+          "6",
+          "17",
+          "9",
+          "52"
+        ],
+        "unknowns": [],
+        "forbid_right_angle_marker": true,
+        "figures": {
+          "ABC": [
+            "A",
+            "B",
+            "C"
+          ],
+          "ADC": [
+            "A",
+            "D",
+            "C"
+          ]
+        },
+        "equal_marks": [
+          {
+            "segments": [
+              "AB",
+              "AD"
+            ],
+            "ticks": 1
+          },
+          {
+            "segments": [
+              "BC",
+              "DC"
+            ],
+            "ticks": 2
+          }
+        ],
+        "viewbox": [
+          600.0,
+          474.0
+        ],
+        "points": {
+          "A": [
+            300.0,
+            44.0
+          ],
+          "C": [
+            300.0,
+            364.0
+          ],
+          "B": [
+            162.33,
+            177.95
+          ],
+          "D": [
+            437.67,
+            177.95
+          ]
+        },
+        "segments": [
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AD",
+            "from": "A",
+            "to": "D",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BC",
+            "from": "B",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "DC",
+            "from": "D",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AC",
+            "from": "A",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "labels": [
+          {
+            "text": "A",
+            "target": "point:A"
+          },
+          {
+            "text": "B",
+            "target": "point:B"
+          },
+          {
+            "text": "C",
+            "target": "point:C"
+          },
+          {
+            "text": "D",
+            "target": "point:D"
+          },
+          {
+            "text": "(4x − 7) cm",
+            "target": "segment:AB"
+          },
+          {
+            "text": "(2x + 5) cm",
+            "target": "segment:AD"
+          },
+          {
+            "text": "(x + 3) cm",
+            "target": "segment:DC"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "congruent",
+            "figures": [
+              "ABC",
+              "ADC"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "c7fe054cce74fe73342a175f77a3d29d94aefdf444fc216afc9e7a539429b4a9",
+      "width": 600,
+      "height": 474
+    },
+    {
+      "asset_key": "g2-lesson-01-kite-angles",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g2-lesson-01-kite-angles-r5.svg",
+      "alt_text": "Kite ABCD with A at the top, C at the bottom and the symmetry diagonal shown dashed. AB and AD have a single tick; CB and CD have double ticks. Angle A is marked 70°, angle C is marked 130° and angle B is marked x. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-plane-geometry-svg-v1",
+        "diagram_kind": "kite",
+        "lesson_key": "g2-lesson-01",
+        "template": "kite_angles",
+        "inputs": {
+          "angle_a": 70,
+          "angle_c": 130
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "angles": {
+            "A": 70,
+            "C": 130
+          }
+        },
+        "forbidden_visible_labels": [
+          "80"
+        ],
+        "unknowns": [
+          {
+            "target": "angle:angle-x",
+            "label": "x"
+          }
+        ],
+        "forbid_right_angle_marker": true,
+        "equal_marks": [
+          {
+            "segments": [
+              "AB",
+              "AD"
+            ],
+            "ticks": 1
+          },
+          {
+            "segments": [
+              "CB",
+              "CD"
+            ],
+            "ticks": 2
+          }
+        ],
+        "viewbox": [
+          600.0,
+          425.0
+        ],
+        "points": {
+          "A": [
+            300.0,
+            48.0
+          ],
+          "B": [
+            140.0,
+            276.5
+          ],
+          "C": [
+            300.0,
+            351.11
+          ],
+          "D": [
+            460.0,
+            276.5
+          ],
+          "E": [
+            300.0,
+            132.87
+          ],
+          "F": [
+            300.0,
+            266.24
+          ]
+        },
+        "segments": [
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AD",
+            "from": "A",
+            "to": "D",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CB",
+            "from": "C",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CD",
+            "from": "C",
+            "to": "D",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "EF",
+            "from": "E",
+            "to": "F",
+            "hidden": true,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "angles": [
+          {
+            "vertex": "A",
+            "arms": [
+              "B",
+              "D"
+            ],
+            "marker_key": "angle-a",
+            "drawn_degrees": 70.0,
+            "degrees": 70.0
+          },
+          {
+            "vertex": "C",
+            "arms": [
+              "D",
+              "B"
+            ],
+            "marker_key": "angle-c",
+            "drawn_degrees": 130.0,
+            "degrees": 130.0
+          },
+          {
+            "vertex": "B",
+            "arms": [
+              "C",
+              "A"
+            ],
+            "marker_key": "angle-x",
+            "drawn_degrees": 80.0,
+            "degrees": 80.0
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-a",
+            "center": [
+              300.0,
+              48.0
+            ],
+            "radius": 44.0,
+            "start_ray_point": [
+              140.0,
+              276.5
+            ],
+            "end_ray_point": [
+              460.0,
+              276.5
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-c",
+            "center": [
+              300.0,
+              351.11
+            ],
+            "radius": 36.0,
+            "start_ray_point": [
+              460.0,
+              276.5
+            ],
+            "end_ray_point": [
+              140.0,
+              276.5
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-x",
+            "center": [
+              140.0,
+              276.5
+            ],
+            "radius": 34.0,
+            "start_ray_point": [
+              300.0,
+              351.11
+            ],
+            "end_ray_point": [
+              300.0,
+              48.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "70°",
+            "target": "angle:angle-a"
+          },
+          {
+            "text": "130°",
+            "target": "angle:angle-c"
+          },
+          {
+            "text": "x",
+            "target": "angle:angle-x"
+          },
+          {
+            "text": "A",
+            "target": "point:A"
+          },
+          {
+            "text": "B",
+            "target": "point:B"
+          },
+          {
+            "text": "C",
+            "target": "point:C"
+          },
+          {
+            "text": "D",
+            "target": "point:D"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "unequal_segments",
+            "segments": [
+              "AB",
+              "CB"
+            ]
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "A",
+              "E",
+              "F",
+              "C"
+            ]
+          },
+          {
+            "type": "angle_sum",
+            "angles": [
+              "angle-a",
+              "angle-c",
+              "angle-x",
+              "angle-x"
+            ],
+            "value": 360
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "ca66003267d2b0bb13c77c24b8d3dfba287c9499914cd6e7cb0b81082bc31361",
+      "width": 600,
+      "height": 425
     }
   ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-13T20:00:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-similarity-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 5: full lesson notes rewritten to the pilot standard (December 2026); five diagrams drawn with nextscholar-similarity-svg-v1 and nextscholar-plane-geometry-svg-v1. Awaiting founder approval and Mathematics and editorial review."
   }
 }
