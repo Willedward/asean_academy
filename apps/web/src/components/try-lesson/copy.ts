@@ -76,7 +76,7 @@ const COPY = {
     close: "Keluar dari pelajaran gratis",
     progress: (step: number, total: number) => `Langkah ${step} dari ${total}`,
     levelTitle: "Coba 1 pelajaran sungguhan",
-    levelLead: "Sekitar 5 menit. Tanpa akun dan tanpa bayar. Pilih jalur masuk yang sedang kamu siapkan.",
+    levelLead: "Sekitar 5 menit. Tanpa akun dan tanpa bayar. Pilih jalur masuk yang sedang Anda siapkan.",
     sec1: "Masuk Sec 1",
     sec1Sub: "Sekarang di SD kelas 6 atau SMP kelas 7. Pelajaran: bilangan prima dan faktor prima.",
     sec3: "Masuk Sec 3",
