@@ -1,9 +1,11 @@
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { SignedInPageGuard } from "./signed-in-page-guard";
-
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+  vi.resetModules();
+});
 
 function pageShow(persisted: boolean) {
   const event = new Event("pageshow") as PageTransitionEvent;
@@ -11,15 +13,31 @@ function pageShow(persisted: boolean) {
   window.dispatchEvent(event);
 }
 
+async function mount(navigationType: string) {
+  const reload = vi.fn();
+  vi.spyOn(window, "location", "get").mockReturnValue({ ...window.location, reload });
+  vi.spyOn(performance, "getEntriesByType").mockReturnValue([
+    { type: navigationType } as unknown as PerformanceEntry,
+  ]);
+  const { SignedInPageGuard } = await import("./signed-in-page-guard");
+  render(<SignedInPageGuard />);
+  return reload;
+}
+
 describe("SignedInPageGuard", () => {
-  it("reloads a signed-in page that Back brings out of the browser cache", () => {
-    const reload = vi.fn();
-    vi.spyOn(window, "location", "get").mockReturnValue({ ...window.location, reload });
-    render(<SignedInPageGuard />);
+  it("leaves a normal page load alone", async () => {
+    const reload = await mount("navigate");
     pageShow(false);
     expect(reload).not.toHaveBeenCalled();
+  });
+
+  it("reloads a page that Back drew from the browser cache", async () => {
+    expect(await mount("back_forward")).toHaveBeenCalledOnce();
+  });
+
+  it("reloads a page brought back whole from the back/forward cache", async () => {
+    const reload = await mount("navigate");
     pageShow(true);
     expect(reload).toHaveBeenCalledOnce();
-    vi.restoreAllMocks();
   });
 });
