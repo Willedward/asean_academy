@@ -146,20 +146,11 @@ export const ENGLISH_LESSON_TITLES: Readonly<Record<string, string>> = {
   "e5-lesson-04": "Find the proof in the text",
   "e5-lesson-05": "Read between the lines",
   "e5-lesson-07": "Timing two passages",
-  "e6-lesson-01": "Understand the question",
-  "e6-lesson-02": "Find good ideas",
-  "e6-lesson-03": "Pick and order your ideas",
-  "e6-lesson-04": "Find your main point",
-  "e7-lesson-02": "Add details and examples",
-  "e7-lesson-03": "Link ideas smoothly",
   "e8-lesson-01": "Choosing exact words",
   "e8-lesson-02": "Mix up your sentences",
   "e8-lesson-03": "Show how ideas connect",
   "e8-lesson-04": "Fix the biggest things first",
   "e8-lesson-05": "My mistakes list",
-  "e9-lesson-01": "Personal and reflective writing",
-  "e9-lesson-04": "Plan and write faster",
-  "e9-lesson-05": "Full practice paper",
 };
 
 /** English modules (harbour stops), keyed by module code. */
@@ -170,10 +161,8 @@ export const ENGLISH_MODULE_TITLES: Readonly<Record<string, string>> = {
   E3: "Fill gaps from a word bank",
   E4: "Fill gaps with your own words",
   E5: "Reading and understanding",
-  E6: "From question to plan",
-  E7: "Strong paragraphs",
+  E6: "Essay Writing",
   E8: "Clear, accurate writing",
-  E9: "Essay types and timed writing",
 };
 
 const pick = (map: Readonly<Record<string, string>>, key: string | undefined, full: string) => (key && map[key]) || full;

@@ -9,7 +9,7 @@ import { guardWrite, registerStudentStore } from "../../lib/store";
 
 export interface HandedIn {
   id: number;
-  /** "E6" to "E9" for essay practice; "checkpoint" for the essay checkpoint. */
+  /** "E6" or "E8" for essay practice; "checkpoint" for the essay checkpoint. */
   code: string;
   from: "practice" | "checkpoint";
   kind: "draft" | "final";
