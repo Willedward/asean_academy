@@ -1,107 +1,270 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "n3-lesson-01",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n3",
   "position": 1,
   "status": "draft",
   "title": "Expressing one quantity as a percentage of another",
-  "summary": "Express a part or comparison quantity as a percentage of a clearly identified reference quantity, including quantities given in different units.",
+  "summary": "Express one quantity as a percentage of another by dividing the part by the whole and multiplying by 100%, after changing to the same unit, including two-step problems, answers to 1 decimal place and fair comparisons of groups, all by hand.",
   "outcomes": [
     "3.1"
   ],
   "prerequisite_lessons": [],
-  "estimated_minutes": 35,
+  "estimated_minutes": 55,
   "objectives": [
-    "Identify the quantity that represents the whole or reference value.",
-    "Convert compared quantities to the same unit before calculating a percentage.",
-    "Use part divided by whole, multiplied by 100%, and check whether the result is reasonable."
+    "Explain what a percentage means, and change between fractions, decimals and percentages.",
+    "Express one quantity as a percentage of another, choosing the correct whole and changing the quantities into the same unit first.",
+    "Solve two-step problems, give answers to 1 decimal place when they are not exact, and use percentages to compare groups of different sizes."
   ],
   "mastery_policy_key": "n3-default-v1",
   "sections": [
     {
-      "stable_key": "percentage-reference",
+      "stable_key": "n3-01-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "A percentage compares with a reference quantity",
+      "title": "Key ideas: what a percentage means",
       "blocks": [
         {
           "type": "text",
-          "text": "A percentage answers \u2018how many hundredths of the reference quantity?\u2019 First identify the part and the whole or reference. Then use "
+          "text": "\"Per cent\" means \"out of 100\". The sign "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{\\text{part}}{\\text{reference}}\\times100\\%"
+          "latex": "\\%"
         },
         {
           "type": "text",
-          "text": ". The denominator is the quantity being compared against, so choosing it correctly matters."
+          "text": " means \"per cent\". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30\\%"
+        },
+        {
+          "type": "text",
+          "text": " means 30 out of every 100, which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{30}{100}"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nThe whole is always "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": ". A part of the whole is less than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n3-lesson-01-pocket-money"
+        },
+        {
+          "type": "text",
+          "text": "Dewi gets Rp200000 pocket money. She spends half on food, Rp60000 on transport and saves Rp40000. As percentages of her pocket money: food "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50\\%"
+        },
+        {
+          "type": "text",
+          "text": ", transport "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30\\%"
+        },
+        {
+          "type": "text",
+          "text": " and savings "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Together they make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50 + 30 + 20 = 100\\%"
+        },
+        {
+          "type": "text",
+          "text": ", the whole.\n\nA percentage is just another way to write a fraction or a decimal:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{c|c|c} \\text{fraction} & \\text{decimal} & \\text{percentage} \\\\ \\hline \\frac{1}{2} & 0.5 & 50\\% \\\\ \\frac{1}{4} & 0.25 & 25\\% \\\\ \\frac{3}{4} & 0.75 & 75\\% \\\\ \\frac{1}{5} & 0.2 & 20\\% \\\\ \\frac{1}{10} & 0.1 & 10\\% \\\\ \\frac{1}{8} & 0.125 & 12.5\\% \\\\ \\frac{1}{3} & 0.333\\ldots & 33.3\\% \\text{ (1 d.p.)} \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Why percentages are useful: they compare everything with the same whole, 100. So we can compare 18 out of 24 with 21 out of 30 easily: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "75\\%"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "70\\%"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
-      "stable_key": "percentage-units",
+      "stable_key": "n3-01-part-whole",
       "position": 2,
       "type": "explanation",
-      "title": "Make the units comparable first",
+      "title": "One quantity as a percentage of another",
       "blocks": [
         {
           "type": "text",
-          "text": "The fraction must compare like units. Convert lengths, masses, times or money to the same unit before dividing. A useful estimate should come first: a part smaller than the reference gives less than 100%, while an equal quantity gives 100%."
+          "text": "To write a part as a percentage of a whole, make a fraction and multiply by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{percentage} = \\frac{\\text{part}}{\\text{whole}} \\times 100\\%"
+        },
+        {
+          "type": "text",
+          "text": "Why "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\times 100\\%"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\% = 1"
+        },
+        {
+          "type": "text",
+          "text": " whole. So multiplying by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": " does not change the value. It only changes how we write it: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{10} = \\frac{3}{10} \\times 100\\% = 30\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWhich number is the whole? Read the words \"as a percentage of\". The number after \"of\" is the whole, and it goes at the bottom.\n• \"Express 18 as a percentage of 25\": the whole is 25, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{18}{25} \\times 100\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"What percentage of the class is absent?\": the whole is the class.\n\nA quick way when the bottom is a factor of 100. Make the bottom 100. The top is then the percentage."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{18}{25} = \\frac{18 \\times 4}{25 \\times 4} = \\frac{72}{100} = 72\\%"
+        },
+        {
+          "type": "text",
+          "text": "Otherwise, cancel the fraction first, then multiply by 100: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{33}{60} = \\frac{11}{20} = \\frac{55}{100} = 55\\%"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
-      "stable_key": "percentage-basic-example",
+      "stable_key": "n3-01-method",
       "position": 3,
-      "type": "worked_example",
-      "title": "Worked example: find a percentage",
-      "prompt": [
+      "type": "explanation",
+      "title": "A method that works every time: a percentage of a whole",
+      "blocks": [
         {
           "type": "text",
-          "text": "Express 21 as a percentage of 75."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Place the reference quantity in the denominator."
-            },
-            {
-              "type": "display_math",
-              "latex": "\\frac{21}{75}\\times100\\%"
-            }
-          ]
+          "text": "Step 1. Find the whole. It is the number after \"of\", or the group the question is about.\nStep 2. Find the part. Sometimes you must work it out first, for example the number who are left, or the number who answered.\nStep 3. Change the part and the whole into the same unit.\nStep 4. Write "
         },
         {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Simplify and calculate."
-            },
-            {
-              "type": "display_math",
-              "latex": "\\frac{7}{25}\\times100\\%=28\\%"
-            }
-          ]
+          "type": "inline_math",
+          "latex": "\\frac{\\text{part}}{\\text{whole}}"
+        },
+        {
+          "type": "text",
+          "text": " and cancel it.\nStep 5. Multiply by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": ". If the answer is not exact, divide to 2 decimal places and round to 1 decimal place.\nStep 6. Check: is the answer sensible? A part smaller than the whole must give less than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Check backwards: the percentage of the whole must give the part."
         }
-      ],
-      "verification_note": "21 is a little more than a quarter of 75 (18.75), so an answer a little above 25% is reasonable."
+      ]
     },
     {
-      "stable_key": "percentage-unit-example",
+      "stable_key": "n3-01-example-1",
       "position": 4,
       "type": "worked_example",
-      "title": "Worked example: convert units before comparing",
+      "title": "Example 1 (basic): find a percentage",
       "prompt": [
         {
           "type": "text",
-          "text": "Express 36 cm as a percentage of 1.2 m."
+          "text": "(a) Rudi answers 18 questions correctly out of 25. What percentage does he get correct?\n(b) Express 33 as a percentage of 60."
         }
       ],
       "steps": [
@@ -110,11 +273,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Convert 1.2 m to centimetres."
+              "text": "(a) The whole is 25 questions. The part is 18."
             },
             {
               "type": "display_math",
-              "latex": "1.2\\text{ m}=120\\text{ cm}"
+              "latex": "\\frac{18}{25} \\times 100\\% = \\frac{72}{100} \\times 100\\% = 72\\%"
+            },
+            {
+              "type": "text",
+              "text": "Why multiply the top and the bottom by 4: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "25 \\times 4 = 100"
+            },
+            {
+              "type": "text",
+              "text": ", so the fraction becomes \"out of 100\"."
             }
           ]
         },
@@ -123,26 +298,26 @@
           "content": [
             {
               "type": "text",
-              "text": "Compare in centimetres."
+              "text": "(b) The whole is 60. Cancel the fraction by 3, then make the bottom 100."
             },
             {
               "type": "display_math",
-              "latex": "\\frac{36}{120}\\times100\\%=30\\%"
+              "latex": "\\frac{33}{60} = \\frac{11}{20} = \\frac{55}{100} = 55\\%"
             }
           ]
         }
       ],
-      "verification_note": "Comparing 36 with 1.2 without converting would give 3000%, which cannot be right for a part smaller than the whole."
+      "verification_note": "(a) 72% is a little less than 75%, which is 3 quarters. 18 out of 25 is a little less than 3 quarters too, because 3 quarters of 25 is 18.75. (b) 10% of 60 is 6, so 55% of 60 is 5.5 × 6 = 33. That is the part."
     },
     {
       "stable_key": "percentage-reference-recall",
       "position": 5,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: a percentage",
       "prompt": [
         {
           "type": "text",
-          "text": "Express 24 as a percentage of 80."
+          "text": "Express 39 as a percentage of 130. Enter the number. You may type the % sign, for example 25 or 25%."
         }
       ],
       "response": {
@@ -165,30 +340,1283 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Calculate 24 divided by 80, then multiply by 100%. The result is 30%."
+          "text": "The whole is 130. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{39}{130} = \\frac{3}{10}"
+        },
+        {
+          "type": "text",
+          "text": " (divide the top and the bottom by 13). So the percentage is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{10} \\times 100\\% = 30\\%"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.3"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets to multiply by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Another is about "
+        },
+        {
+          "type": "inline_math",
+          "latex": "333\\%"
+        },
+        {
+          "type": "text",
+          "text": ", from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{130}{39}"
+        },
+        {
+          "type": "text",
+          "text": ", which puts the whole on top."
         }
       ]
     },
     {
-      "stable_key": "percentage-reference-summary",
+      "stable_key": "n3-01-units",
       "position": 6,
-      "type": "summary",
-      "title": "Method checklist",
+      "type": "explanation",
+      "title": "Different units: change to the same unit first",
       "blocks": [
         {
           "type": "text",
-          "text": "Name the reference quantity, put it in the denominator, make units match, multiply the resulting fraction by 100%, and compare the answer with an estimate."
+          "text": "A percentage compares two numbers of the same kind. So the part and the whole must be in the same unit."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l} \\text{bigger unit} & \\text{in the smaller unit} \\\\ \\hline 1 \\text{ m} & 100 \\text{ cm} \\\\ 1 \\text{ kg} & 1000 \\text{ g} \\\\ 1 \\text{ litre} & 1000 \\text{ ml} \\\\ 1 \\text{ hour} & 60 \\text{ minutes} \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Why: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "45"
+        },
+        {
+          "type": "text",
+          "text": " cm is part of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.5"
+        },
+        {
+          "type": "text",
+          "text": " m. If you write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{45}{1.5}"
+        },
+        {
+          "type": "text",
+          "text": ", you compare centimetres with metres, and you get "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3000\\%"
+        },
+        {
+          "type": "text",
+          "text": ". That says the part is 30 times the whole, which is impossible. In the same unit: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{45}{150} = 30\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nTime. 1.5 hours is 1 hour 30 minutes, which is 90 minutes. It is not 1 hour 50 minutes, because 1 hour has 60 minutes."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-01-example-2",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 2: different units",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Express the first quantity as a percentage of the second.\n(a) 45 cm of 1.5 m\n(b) 350 g of 2.5 kg\n(c) 48 minutes of 2 hours"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.5 \\text{ m} = 150 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{45}{150} = \\frac{3}{10} = 30\\%"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2.5 \\text{ kg} = 2500 \\text{ g}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{350}{2500} = \\frac{35}{250} = \\frac{7}{50} = \\frac{14}{100} = 14\\%"
+            },
+            {
+              "type": "text",
+              "text": "Why divide by 10 and then by 5: cancelling in small steps keeps the numbers easy. Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{7}{50} = \\frac{14}{100}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\text{ hours} = 120 \\text{ minutes}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{48}{120} = \\frac{2}{5} = \\frac{40}{100} = 40\\%"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 10% of 150 cm is 15 cm, so 30% is 45 cm. (b) 1% of 2500 g is 25 g, so 14% is 14 × 25 = 350 g. (c) 10% of 120 minutes is 12 minutes, so 40% is 48 minutes. All three answers are less than 100%, because each part is smaller than its whole."
+    },
+    {
+      "stable_key": "n3-01-check-units",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: minutes and hours",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Maya spends 54 minutes of a 1.5-hour lesson on group work. Express the time on group work as a percentage of the lesson. Enter the number. You may type the % sign, for example 25 or 25%."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "60",
+        "canonical_latex": "60\\%",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%",
+            "percent"
+          ],
+          "required": true
+        }
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "1.5"
+        },
+        {
+          "type": "text",
+          "text": " hours "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 90"
+        },
+        {
+          "type": "text",
+          "text": " minutes. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{54}{90} = \\frac{6}{10} = 60\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Check: 10% of 90 minutes is 9 minutes, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\times 9 = 54"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 36%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{54}{150}"
+        },
+        {
+          "type": "text",
+          "text": ", which reads 1.5 hours as 150 minutes. Another is 3600%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{54}{1.5}"
+        },
+        {
+          "type": "text",
+          "text": ", which mixes the units."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-01-example-3",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: find the part or the whole first",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Sinta gets Rp250000 pocket money. She spends Rp90000 on food and Rp60000 on transport. What percentage of her pocket money is left?\n(b) A survey is sent to 150 students. 30 students do not reply. Of the students who reply, 54 choose football. Express the number who choose football as a percentage of the students who reply."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Find the part first: the money that is left."
+            },
+            {
+              "type": "display_math",
+              "latex": "250000 - 90000 - 60000 = 100000"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The whole is all her pocket money, Rp250000."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{100000}{250000} = \\frac{10}{25} = \\frac{40}{100} = 40\\%"
+            },
+            {
+              "type": "text",
+              "text": "Why we can remove zeros: dividing the top and the bottom by 10000 does not change the fraction."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The whole is the students who reply, not all 150."
+            },
+            {
+              "type": "display_math",
+              "latex": "150 - 30 = 120 \\text{ students reply}"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{54}{120} = \\frac{9}{20} = \\frac{45}{100} = 45\\%"
+            },
+            {
+              "type": "text",
+              "text": "Why not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{54}{150}"
+            },
+            {
+              "type": "text",
+              "text": ": the question says \"a percentage of the students who reply\". So the whole is 120."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Food is 36% and transport is 24% (90000 and 60000 out of 250000). 36% + 24% + 40% = 100%. (b) 45% of 120 is 0.45 × 120 = 54. The part comes back."
+    },
+    {
+      "stable_key": "n3-01-check-two-step",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: two steps",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A bus has 40 seats. At the start, 28 seats are taken. At the next stop, 5 people get off and 11 people get on. Each person uses one seat. What percentage of the seats are taken now? Enter the number. You may type the % sign, for example 25 or 25%."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "85",
+        "canonical_latex": "85\\%",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%",
+            "percent"
+          ],
+          "required": true
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Seats taken now: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "28 - 5 + 11 = 34"
+        },
+        {
+          "type": "text",
+          "text": ". The whole is 40 seats. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{34}{40} = \\frac{17}{20} = \\frac{85}{100} = 85\\%"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 70%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{28}{40}"
+        },
+        {
+          "type": "text",
+          "text": ", which uses the seats at the start. Another is 55%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "28 + 5 - 11 = 22"
+        },
+        {
+          "type": "text",
+          "text": ", which mixes up getting on and getting off."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-01-not-exact",
+      "position": 11,
+      "type": "explanation",
+      "title": "When the answer is not a whole number",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some fractions do not give a whole-number percentage. Then divide by hand and round, usually to 1 decimal place (Numbers, Lesson 7).\n\nTo find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{7}{12}"
+        },
+        {
+          "type": "text",
+          "text": " as a percentage, work out "
+        },
+        {
+          "type": "inline_math",
+          "latex": "700 \\div 12"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{7}{12} \\times 100 = \\frac{700}{12}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "700 \\div 12 = 58 \\text{ remainder } 4, \\qquad 4 \\div 12 = 0.333\\ldots, \\qquad \\text{so } 58.333\\ldots\\% \\approx 58.3\\%"
+        },
+        {
+          "type": "text",
+          "text": "Why divide to 2 decimal places first: to round to 1 decimal place, you need to see the next digit. Here it is 3, so round down.\n\nSome fractions give a percentage with a decimal that stops. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{5}{8} = 0.625 = 62.5\\%"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{8} = 12.5\\%"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 \\times 12.5 = 62.5"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nDo not round in the middle of the working. Round only the final percentage."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-01-example-4",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 4: give the answer to 1 decimal place",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Express 7 as a percentage of 12. Give your answer correct to 1 decimal place.\n(b) Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{5}{8}"
+        },
+        {
+          "type": "text",
+          "text": " as a percentage."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{7}{12} \\times 100\\% = \\frac{700}{12}\\%"
+            },
+            {
+              "type": "text",
+              "text": ". Divide by hand."
+            },
+            {
+              "type": "display_math",
+              "latex": "12 \\times 58 = 696, \\qquad 700 - 696 = 4"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{700}{12} = 58\\frac{4}{12} = 58\\frac{1}{3} = 58.333\\ldots"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Round to 1 decimal place. The second decimal digit is 3, so round down."
+            },
+            {
+              "type": "display_math",
+              "latex": "58.333\\ldots\\% \\approx 58.3\\%"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Use "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{8} = 12.5\\%"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{5}{8} = 5 \\times 12.5\\% = 62.5\\%"
+            },
+            {
+              "type": "text",
+              "text": "Or divide: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5 \\div 8 = 0.625"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.625 \\times 100\\% = 62.5\\%"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 7 is a little more than half of 12 (which is 6), so the answer must be a little more than 50%. 58.3% makes sense. Also 58.3% of 12 is about 7.0. (b) 8 × 0.625 = 5, so 5/8 = 0.625 = 62.5%."
+    },
+    {
+      "stable_key": "n3-01-check-1dp",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: 1 decimal place",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Express 5 as a percentage of 7. Give your answer correct to 1 decimal place. You may type a decimal point or a comma, for example 12.5 or 12,5, with or without the % sign."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "rounded_dp",
+        "canonical_answer": "71.4",
+        "canonical_latex": "71.4\\%",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": 1,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%",
+            "percent"
+          ],
+          "required": true
+        }
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "\\frac{5}{7} \\times 100\\% = \\frac{500}{7}\\%"
+        },
+        {
+          "type": "text",
+          "text": ". By hand: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7 \\times 71 = 497"
+        },
+        {
+          "type": "text",
+          "text": ", remainder 3, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\div 7 = 0.428\\ldots"
+        },
+        {
+          "type": "text",
+          "text": " So the answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "71.428\\ldots\\% \\approx 71.4\\%"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 71%, which is not to 1 decimal place. Another is 140%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{7}{5}"
+        },
+        {
+          "type": "text",
+          "text": ", which puts the whole on top."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-01-example-5",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 5: compare two groups fairly",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In class A, 18 of the 24 students pass a test. In class B, 21 of the 30 students pass. Which class did better? Use percentages."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Class A: the whole is 24."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{18}{24} = \\frac{3}{4} = 75\\%"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Class B: the whole is 30."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{21}{30} = \\frac{7}{10} = 70\\%"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Class A did better, because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "75\\% > 70\\%"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy not compare 18 and 21: class B has more students. More students pass there, but a smaller part of the class passes. Percentages compare each class with its own whole."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check backwards: 75% of 24 = 3/4 × 24 = 18, and 70% of 30 = 0.7 × 30 = 21. Both parts come back."
+    },
+    {
+      "stable_key": "n3-01-example-6",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): parts of two groups",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A school has 240 boys and 360 girls. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{4}"
+        },
+        {
+          "type": "text",
+          "text": " of the boys and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{6}"
+        },
+        {
+          "type": "text",
+          "text": " of the girls are in the maths club.\n(a) What percentage of all the students are in the maths club?\n(b) What percentage of the maths club members are girls?\n(c) Rina says: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{4} = 25\\%"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{6} = 16.7\\%"
+        },
+        {
+          "type": "text",
+          "text": ", so the answer to (a) is the average, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{25 + 16.7}{2} \\approx 20.8\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\" Explain why she is wrong."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Find the members first."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{boys} = \\frac{1}{4} \\times 240 = 60, \\qquad \\text{girls} = \\frac{1}{6} \\times 360 = 60, \\qquad \\text{club} = 120"
+            },
+            {
+              "type": "text",
+              "text": "The whole is all the students: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "240 + 360 = 600"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{120}{600} = \\frac{1}{5} = 20\\%"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Now the whole is the club, 120 members. The part is the 60 girls."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{60}{120} = \\frac{1}{2} = 50\\%"
+            },
+            {
+              "type": "text",
+              "text": "Why the whole changes: (a) asks about all the students, but (b) asks about the club members only."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The two groups are not the same size. There are more girls (360) than boys (240). So the girls' "
+            },
+            {
+              "type": "inline_math",
+              "latex": "16.7\\%"
+            },
+            {
+              "type": "text",
+              "text": " counts for more students than the boys' "
+            },
+            {
+              "type": "inline_math",
+              "latex": "25\\%"
+            },
+            {
+              "type": "text",
+              "text": ". A simple average treats the two groups as if they were the same size.\nThe correct way is to add the real numbers first, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "60 + 60 = 120"
+            },
+            {
+              "type": "text",
+              "text": ", and then divide by the real total, 600. That gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20\\%"
+            },
+            {
+              "type": "text",
+              "text": ", not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20.8\\%"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 20% of 600 = 600 ÷ 5 = 120, the number in the club. (b) 60 boys and 60 girls, so half of the club are girls. (c) If the groups were the same size, for example 300 boys and 300 girls, then 75 + 50 = 125 out of 600 is 20.8%. With 240 and 360 it is different, so the average does not work."
+    },
+    {
+      "stable_key": "n3-01-mistakes",
+      "position": 16,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: putting the whole on top.\nWrong working: \"18 out of 25 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{25}{18} \\times 100\\% = 138.9\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the part goes on top and the whole goes at the bottom: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{18}{25} \\times 100\\% = 72\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: a part smaller than the whole must give less than 100%.\n\nMistake 2: using the wrong whole.\nWrong working: \"54 of the 120 students who reply choose football, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{54}{150} = 36\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the question asks for a percentage of the students who reply, so the whole is 120: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "45\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: read the words after \"of\" in the question. That is the whole.\n\nMistake 3: mixing units.\nWrong working: \"45 cm of 1.5 m is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{45}{1.5} \\times 100\\% = 3000\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: change 1.5 m into 150 cm first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{45}{150} = 30\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: write the unit next to each number before you divide.\n\nMistake 4: treating hours like decimals.\nWrong working: \"1.5 hours is 1 hour 50 minutes, which is 110 minutes.\"\nWhy it is wrong: 0.5 hours is half of 60 minutes, which is 30 minutes. So 1.5 hours is 90 minutes.\nHow to spot it: change hours into minutes by multiplying by 60.\n\nMistake 5: forgetting to multiply by 100%.\nWrong working: \"39 as a percentage of 130 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{39}{130} = 0.3"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: 0.3 is the decimal. As a percentage it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.3 \\times 100\\% = 30\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: a percentage of a part of a whole is usually between 1 and 100.\n\nMistake 6: writing a decimal with a % sign.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{10} = 0.3\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.3\\%"
+        },
+        {
+          "type": "text",
+          "text": " means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{0.3}{100} = 0.003"
+        },
+        {
+          "type": "text",
+          "text": ". The answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: change your answer back: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30\\% = \\frac{30}{100} = \\frac{3}{10}"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 7: rounding too early.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{7}{12} \\approx 0.58"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "58\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{7}{12} = 0.58333\\ldots"
+        },
+        {
+          "type": "text",
+          "text": ", so the percentage is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "58.333\\ldots\\% \\approx 58.3\\%"
+        },
+        {
+          "type": "text",
+          "text": " to 1 decimal place.\nHow to spot it: round only the final percentage, after dividing to 2 decimal places.\n\nMistake 8: averaging the percentages of groups of different sizes.\nWrong working: \"25% of the boys and 16.7% of the girls, so 20.8% of all students.\"\nWhy it is wrong: there are more girls than boys. Add the real numbers, then divide by the real total: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{120}{600} = 20\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: average two percentages only if the two groups are the same size."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-01-exam-tips",
+      "position": 17,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Express A as a percentage of B\" means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{A}{B} \\times 100\\%"
+        },
+        {
+          "type": "text",
+          "text": ". B is the whole.\n• \"What percentage of ... \" tells you the whole: the group after \"of\".\n• \"Of those who ...\" changes the whole to a smaller group.\n• \"Correct to 1 decimal place\" means one digit after the point, such as 58.3%.\n\nLayout. Write \"part =\" and \"whole =\" with their units. Then write the fraction, cancel it, and multiply by 100%.\n\nCheck your answer by hand:\n1. A part smaller than the whole gives less than 100%.\n2. Use 10% or 1% of the whole to check backwards. For example, 10% of 90 is 9, so 60% of 90 is 54.\n3. Compare with easy fractions: a half is 50%, a quarter is 25%, three quarters is 75%.\n4. If several parts make the whole, their percentages must add up to 100%.\n\nTyping answers. Type the number, with or without the % sign, for example 30 or 30%. For a decimal, you can type a point or a comma, for example 58.3 or 58,3."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-01-check-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: two classes together",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In class A, 12 of the 30 students walk to school. In class B, 9 of the 20 students walk to school. What percentage of all the students in the two classes walk to school? Enter the number. You may type the % sign, for example 25 or 25%."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "42",
+        "canonical_latex": "42\\%",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%",
+            "percent"
+          ],
+          "required": true
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Add the real numbers first. Walkers: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 + 9 = 21"
+        },
+        {
+          "type": "text",
+          "text": ". Students: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30 + 20 = 50"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{21}{50} = \\frac{42}{100} = 42\\%"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 42.5%, the average of 40% (class A) and 45% (class B). The classes are not the same size, so the average does not work."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-01-summary",
+      "position": 19,
+      "type": "summary",
+      "title": "Summary: one quantity as a percentage of another on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Per cent means \"out of 100\". The whole is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} = 50\\%"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{4} = 25\\%"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{5} = 20\\%"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{8} = 12.5\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nPercentage of a whole: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{\\text{part}}{\\text{whole}} \\times 100\\%"
+        },
+        {
+          "type": "text",
+          "text": ". The whole is the number after \"of\".\n\nQuick way: make the bottom 100. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{18}{25} = \\frac{72}{100} = 72\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nUnits: change both quantities into the same unit first. 1.5 hours "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 90"
+        },
+        {
+          "type": "text",
+          "text": " minutes.\n\nTwo steps: find the part or the whole first, such as the people who are left or the people who reply.\n\nNot exact: divide to 2 decimal places, then round. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{7}{12} \\approx 58.3\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nGroups of different sizes: add the real numbers, then divide by the real total. Do not average the percentages.\n\nWatch out for: the whole on top, the wrong whole, mixed units, hours as decimals, forgetting "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\times 100\\%"
+        },
+        {
+          "type": "text",
+          "text": ", and rounding too early."
         }
       ]
     }
   ],
-  "assets": [],
+  "assets": [
+    {
+      "asset_key": "n3-lesson-01-pocket-money",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/n3-lesson-01-pocket-money-r3.svg",
+      "alt_text": "Pie chart of Dewi's pocket money of Rp200000. Food is half of the circle, 50%. Transport is 30% and savings are 20%. The three parts make the whole circle, 100%.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "pie_chart",
+        "lesson_key": "n3-lesson-01",
+        "template": "pie_chart",
+        "inputs": {
+          "labels": [
+            "Food 50%",
+            "Transport 30%",
+            "Savings 20%"
+          ],
+          "values": [
+            50,
+            30,
+            20
+          ],
+          "title": "Dewi's pocket money: the whole is 100%",
+          "alt_text": "Pie chart of Dewi's pocket money of Rp200000. Food is half of the circle, 50%. Transport is 30% and savings are 20%. The three parts make the whole circle, 100%."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "sector-0",
+            "kind": "pie-sector",
+            "value": "50",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 262 L360 112 A150 150 0 0 1 360 412 Z"
+            }
+          },
+          {
+            "key": "sector-1",
+            "kind": "pie-sector",
+            "value": "30",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 262 L360 412 A150 150 0 0 1 217.341523 215.647451 Z"
+            }
+          },
+          {
+            "key": "sector-2",
+            "kind": "pie-sector",
+            "value": "20",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 262 L217.341523 215.647451 A150 150 0 0 1 360 112 Z"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "c8d3602900039777231af1867195fed6dde06c38fe8ab98704f601bdd413b5bd",
+      "width": 720,
+      "height": 480
+    }
+  ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-12T02:00:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Awaiting Mathematics and editorial review."
+    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
   }
 }
