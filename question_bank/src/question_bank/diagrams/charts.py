@@ -27,6 +27,8 @@ GRID = "#cad5df"
 ACCENT = "#e36b45"
 FILL = "#dcecf6"
 SECONDARY = "#76a5c5"
+# A darker blue for a second line whose label is drawn in the line's own colour.
+SECONDARY_DARK = "#2f6f9f"
 FONT = 25
 TITLE_FONT = 28
 PHONE_WIDTH = 358
@@ -1516,7 +1518,10 @@ def line_graph(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
         f"L{_fmt(sx(0) + 7)} {_fmt(top - 4)}",
         width=3,
     )
-    colours = (ACCENT, SECONDARY)
+    # With ``matched_label_colours`` each line label is drawn in its line's colour, and the
+    # second line uses a darker blue so that its label stays easy to read.
+    matched = bool(inputs.get("matched_label_colours"))
+    colours = (ACCENT, SECONDARY_DARK if matched else SECONDARY)
     ends_by_line = []
     for index, item in enumerate(lines):
         a, b, c = float(item["a"]), float(item["b"]), float(item["c"])
@@ -1564,7 +1569,8 @@ def line_graph(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
             spots += [(lx + shift, ly, anchor), (lx - shift, ly, anchor),
                       (lx, ly - shift, anchor), (lx, ly + shift, anchor),
                       (lx + shift, ly - shift, anchor), (lx - shift, ly + shift, anchor)]
-        room.place(builder, str(label), spots, fill=colours[index] if index == 0 else INK)
+        fill = colours[index] if index == 0 or matched else INK
+        room.place(builder, str(label), spots, fill=fill)
     room.place(builder, "x", [(right + 30, sy(0) + 9, "start")])
     room.place(builder, "y", [(sx(0), top - 26, "middle"), (sx(0) + 16, top - 18, "start")])
     room.place(builder, "O", [(sx(0) - 12, sy(0) + 30, "end"), (sx(0) + 12, sy(0) + 30, "start")])
@@ -1830,8 +1836,11 @@ def parabola_graph(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagr
     for tick in range(math.ceil(x_min), math.floor(x_max) + 1):
         if tick != 0 and tick % step == 0:
             room.place(builder, tick, _x_tick_spots(sx(tick), sy(0)), optional=True)
+    # ``skip_y_ticks`` leaves out y-axis numbers that would only fit on the wrong side of the
+    # axis (for example where the curve runs close to the axis); the grid lines still show them.
+    skip_y = {int(value) for value in inputs.get("skip_y_ticks", [])}
     for tick in range(math.ceil(y_min), math.floor(y_max) + 1):
-        if tick != 0 and tick % step == 0:
+        if tick != 0 and tick % step == 0 and tick not in skip_y:
             room.place(builder, tick, _y_tick_spots(sx(0), sy(tick)), optional=True)
     return _finish(
         builder,
