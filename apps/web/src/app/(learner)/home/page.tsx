@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { RenewalReminder } from "@/components/payments/renewal-reminder";
+import { AppNudges } from "@/components/phone-app/app-nudges";
+import { TryLessonAutoClaim } from "@/components/try-lesson/try-lesson-claim";
 import { requireEnrolledLearner } from "@/lib/auth/learner";
 import { activeCourseKeys } from "@/lib/auth/learner-state";
 import { getVerifiedSession } from "@/lib/auth/session";
 import { livingIslandsUiEnabled } from "@/lib/features/living-islands-ui";
+import { installAppEnabled, webPushEnabled } from "@/lib/features/phone-app";
+import { tryLessonEnabled } from "@/lib/features/try-lesson";
 import {
   getServerCourseMap,
   getServerEnglishCourseMap,
@@ -124,6 +128,11 @@ export default async function LivingIslandsPage({ searchParams }: PageProps<"/ho
   return (
     <>
     <RenewalReminder access={learner.access} />
+    {/* A free lesson done before sign-up on this device is saved by itself (off unless the switch is on). */}
+    {tryLessonEnabled() ? <TryLessonAutoClaim /> : null}
+    {installAppEnabled() || webPushEnabled() ? (
+      <AppNudges install={installAppEnabled()} reminders={webPushEnabled()} />
+    ) : null}
     <LivingIslandsApp
       profile={learner.profile}
       access={learner.access ?? null}

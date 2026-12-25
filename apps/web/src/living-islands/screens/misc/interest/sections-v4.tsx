@@ -28,6 +28,7 @@ import { LANDING_CSS } from "./landing-css";
 import { MOTION_CSS, useLandingMotion } from "./landing-motion";
 import { PH, stepItems, type Lang, type T } from "./sections";
 import { ThemeSwitch } from "./theme-switch";
+import { FREE_LESSON, useFreeLesson } from "./free-lesson";
 
 const MOE_URL = "https://www.moe.gov.sg/financial-matters/awards-scholarships/asean-scholarship/indonesia";
 
@@ -266,6 +267,7 @@ function Founders({ t }: { t: T }) {
 
 /* ---------------- 6. free while we're early ---------------- */
 function Early({ t, lang, onJoin, onCheck }: { t: T; lang: Lang; onJoin: () => void; onCheck: () => void }) {
+  const free = useFreeLesson();
   const items = [t("Maths, English and GAT for Secondary 3 entry", "Matematika, bahasa Inggris, dan GAT untuk masuk Secondary 3"), t("Practice papers and timed mocks", "Latihan soal dan tes simulasi dengan batas waktu"), t("Instant essay feedback", "Masukan esai instan"), t("Missed questions come back after 1, 3, 7, 16 and 35 days", "Soal yang salah diulang lagi setelah 1, 3, 7, 16, dan 35 hari")];
   return (
     <section className="cream" aria-labelledby="nx-early">
@@ -273,7 +275,7 @@ function Early({ t, lang, onJoin, onCheck }: { t: T; lang: Lang; onJoin: () => v
         <div>
           <h2 id="nx-early">{t("Free while we're early", "Gratis selama versi awal")}</h2>
           <p className="lede">{t("We'll show you the price before anything is charged. No card needed to join.", "Kami akan menunjukkan harganya sebelum ada biaya apa pun. Tidak perlu kartu untuk mendaftar.")}</p>
-          <ol className="steps">{stepItems(t, lang).map(([h, p], i) => <li key={i}><span className="k">{i + 1}</span><div><b>{h}</b><span className="nk-p">{p}</span></div></li>)}</ol>
+          <ol className="steps">{stepItems(t, lang, free).map(([h, p], i) => <li key={i}><span className="k">{i + 1}</span><div><b>{h}</b><span className="nk-p">{p}</span></div></li>)}</ol>
         </div>
         <div className="card price">
           <span className="sticker">{t("Early version", "Versi awal")}</span>
@@ -287,8 +289,8 @@ function Early({ t, lang, onJoin, onCheck }: { t: T; lang: Lang; onJoin: () => v
       <div className="w">
         <div className="card notsure">
           <Mascot size={84} />
-          <div><h3>{t("Not sure yet?", "Masih ragu?")}</h3><p>{t("Try 15 minutes of maths. 12 questions, no account, and you see how your child does.", "Coba matematika 15 menit. 12 soal, tanpa akun, dan Anda langsung melihat hasil anak Anda.")}</p></div>
-          <button type="button" className="btn" onClick={onCheck}>{t("Try the free maths check", "Coba cek matematika gratis")} <Go /></button>
+          <div><h3>{t("Not sure yet?", "Masih ragu?")}</h3><p>{free ? t(FREE_LESSON.notSure.en, FREE_LESSON.notSure.id) : t("Try 15 minutes of maths. 12 questions, no account, and you see how your child does.", "Coba matematika 15 menit. 12 soal, tanpa akun, dan Anda langsung melihat hasil anak Anda.")}</p></div>
+          <button type="button" className="btn" onClick={onCheck}>{free ? t(FREE_LESSON.button.en, FREE_LESSON.button.id) : t("Try the free maths check", "Coba cek matematika gratis")} <Go /></button>
         </div>
       </div>
     </section>
@@ -366,7 +368,8 @@ export function BelowHero({ t, lang, form, onJoin, onCheck, onPrivacy, onWhatsAp
 export function FooterV4({ t, lang = "en", onPrivacy, onSignIn, onCheck }: { t: T; lang?: Lang; onPrivacy: () => void; onSignIn: () => void; onCheck: () => void }) {
   const box = useRef<HTMLDivElement>(null);
   useLandingMotion(box);
-  const links: [string, () => void][] = [[t("Free maths check", "Cek matematika gratis"), onCheck], [t("Sign in", "Masuk"), onSignIn], [t("Privacy notice", "Pemberitahuan privasi"), onPrivacy]];
+  const free = useFreeLesson();
+  const links: [string, () => void][] = [[free ? t(FREE_LESSON.footer.en, FREE_LESSON.footer.id) : t("Free maths check", "Cek matematika gratis"), onCheck], [t("Sign in", "Masuk"), onSignIn], [t("Privacy notice", "Pemberitahuan privasi"), onPrivacy]];
   return (
     <div className="nx" ref={box}>
       <footer>

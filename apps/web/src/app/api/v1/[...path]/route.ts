@@ -13,6 +13,8 @@ const FORWARDED_REQUEST_HEADERS = [
   "content-type",
   "idempotency-key",
   "x-request-id",
+  // The free lesson's short-lived visitor token (try_lesson.py); it is not an account session.
+  "x-try-lesson-token",
 ] as const;
 const FORWARDED_RESPONSE_HEADERS = [
   "content-disposition",
@@ -35,6 +37,11 @@ const PUBLIC_PATHS = new Set([
   // The private status link carries the token these check; parents need no account.
   "payments/upgrade",
   "payments/upgrade-options",
+  // Try a free lesson before signing up; the visitor token is checked by the API. Claiming needs an account.
+  "try-lesson",
+  "try-lesson/start",
+  "try-lesson/answer",
+  "try-lesson/finish",
 ]);
 
 type Context = { params: Promise<{ path: string[] }> };

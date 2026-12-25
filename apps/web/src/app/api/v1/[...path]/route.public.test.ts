@@ -44,6 +44,39 @@ describe("learning API proxy without a signed-in session", () => {
     expect(response.status).toBe(200);
   });
 
+  it.each(["try-lesson/start", "try-lesson/answer", "try-lesson/finish"])(
+    "forwards the free-lesson path %s with its visitor token",
+    async (path) => {
+      const upstream = vi
+        .fn()
+        .mockResolvedValue(
+          new Response("{}", { headers: { "content-type": "application/json" } }),
+        );
+      vi.stubGlobal("fetch", upstream);
+      const response = await POST(
+        new NextRequest(`http://localhost/api/v1/${path}`, {
+          method: "POST",
+          body: "{}",
+          headers: { "content-type": "application/json", "x-try-lesson-token": "tok" },
+        }),
+        { params: Promise.resolve({ path: path.split("/") }) },
+      );
+      expect(response.status).toBe(200);
+      const sent = upstream.mock.calls[0]![1] as RequestInit;
+      const headers = sent.headers as Headers;
+      expect(headers.get("x-try-lesson-token")).toBe("tok");
+      expect(headers.get("authorization")).toBeNull();
+    },
+  );
+
+  it("keeps claiming a free lesson behind sign-in", async () => {
+    const upstream = vi.fn();
+    vi.stubGlobal("fetch", upstream);
+    const response = await post("try-lesson/claim");
+    expect(upstream).not.toHaveBeenCalled();
+    expect(response.status).toBe(401);
+  });
+
   it("refuses learner paths without a session", async () => {
     const upstream = vi.fn();
     vi.stubGlobal("fetch", upstream);

@@ -12,6 +12,7 @@
 import { useState } from "react";
 
 import { FOUNDERS, readyJournal, ready, shown, type Founder, type FoundersContent, type Lang } from "./founders-content";
+import { FREE_LESSON, useFreeLesson } from "./free-lesson";
 
 const LinkIcon = ({ kind }: { kind: "linkedin" | "instagram" }) => (
   <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -58,6 +59,7 @@ function FounderCard({ f, lang }: { f: Founder; lang: Lang }) {
 
 /** The whole founders block. `content` is only for tests; the page uses FOUNDERS. */
 export function FoundersSection({ lang, onCheck, content = FOUNDERS }: { lang: Lang; onCheck: () => void; content?: FoundersContent }) {
+  const free = useFreeLesson();
   const [full, setFull] = useState(false);
   const c = content, L = c.letter;
   const s = (x: Parameters<typeof shown>[0]) => shown(x, lang);
@@ -135,10 +137,10 @@ export function FoundersSection({ lang, onCheck, content = FOUNDERS }: { lang: L
       <section className="fd-band" aria-labelledby="nx-check">
         <div className="w fd-band-row">
           <div>
-            <h2 id="nx-check">{s(c.check.title)}</h2>
-            {s(c.check.line) && <p>{s(c.check.line)}</p>}
+            <h2 id="nx-check">{free ? FREE_LESSON.bandTitle[lang] : s(c.check.title)}</h2>
+            {free ? <p>{FREE_LESSON.bandLine[lang]}</p> : s(c.check.line) && <p>{s(c.check.line)}</p>}
           </div>
-          <button type="button" className="fd-cta" onClick={onCheck}>{s(c.check.button)}</button>
+          <button type="button" className="fd-cta" onClick={onCheck}>{free ? FREE_LESSON.button[lang] : s(c.check.button)}</button>
         </div>
       </section>
     </>
