@@ -52,7 +52,7 @@ export default async function LivingIslandsLessonPage({
     const locked = lockedFeature(error);
     if (locked) return <PlanLockedPage feature={locked} />;
     return (
-      <main id="main-content" className="mx-auto max-w-xl p-8 text-center">
+      <main data-request-id={error.requestId} id="main-content" className="mx-auto max-w-xl p-8 text-center">
         <h1 className="text-xl font-bold">We could not open this lesson</h1>
         <p className="mt-2">
           Your progress is safe.{" "}
@@ -60,7 +60,6 @@ export default async function LivingIslandsLessonPage({
             Back to the map
           </a>
         </p>
-        <p className="mt-2 text-sm">Reference: {error.requestId}</p>
       </main>
     );
   }

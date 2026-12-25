@@ -10,7 +10,6 @@ import {
   acceptBetaInvitation,
   type InvitationAcceptanceResponse,
 } from "@/lib/api/identity";
-import { ApiRequestError } from "@/lib/api/errors";
 
 type Props = {
   email: string | null;
@@ -47,12 +46,9 @@ export function OnboardingForm({
       router.replace(redirectTo);
       router.refresh();
     } catch (caught) {
-      const suffix =
-        caught instanceof ApiRequestError && caught.requestId
-          ? ` Request ID: ${caught.requestId}`
-          : "";
+      // The reason only: a request ID means nothing to a new learner (it stays in the logs).
       setError(
-        `${caught instanceof Error ? caught.message : "The invitation could not be accepted."}${suffix}`,
+        caught instanceof Error ? caught.message : "The invitation could not be accepted.",
       );
       setSubmitting(false);
     }
