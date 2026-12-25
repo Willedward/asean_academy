@@ -120,6 +120,14 @@ export async function setLeagueSwitch(enabled: boolean): Promise<LeagueSwitch> {
   return data;
 }
 
+export async function resetLeagueSwitch(): Promise<LeagueSwitch> {
+  const { data, error, response } = await createApiClient().DELETE(
+    "/api/v1/admin/league-switch",
+  );
+  if (error || !data) throw apiRequestError(error, response.status);
+  return data;
+}
+
 export type AiUsageReport = components["schemas"]["AiUsageReport"];
 export type AiUsageQuery = {
   grain: "day" | "week" | "month";

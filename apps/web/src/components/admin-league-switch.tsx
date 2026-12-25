@@ -4,27 +4,32 @@ import { CircleAlert, LoaderCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { getLeagueSwitch, setLeagueSwitch, type LeagueSwitch } from "@/lib/api/admin";
+import { getLeagueSwitch, resetLeagueSwitch, setLeagueSwitch, type LeagueSwitch } from "@/lib/api/admin";
 
-type Api = { get: () => Promise<LeagueSwitch>; set: (enabled: boolean) => Promise<LeagueSwitch> };
-const defaultApi: Api = { get: getLeagueSwitch, set: setLeagueSwitch };
+type Api = {
+  get: () => Promise<LeagueSwitch>;
+  set: (enabled: boolean) => Promise<LeagueSwitch>;
+  /** Stop using the staff switch, so the deploy setting decides again. */
+  reset: () => Promise<LeagueSwitch>;
+};
+const defaultApi: Api = { get: getLeagueSwitch, set: setLeagueSwitch, reset: resetLeagueSwitch };
 
 export function AdminLeagueSwitch({ api = defaultApi }: { api?: Api }) {
   const [current, setCurrent] = useState<LeagueSwitch | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
-  const [confirming, setConfirming] = useState(false);
+  const [confirming, setConfirming] = useState<"switch" | "reset" | null>(null);
 
   useEffect(() => {
     api.get().then(setCurrent, () => setError("Could not read the switch. Refresh to try again."));
   }, [api]);
 
-  async function change(enabled: boolean) {
+  async function change(enabled: boolean | null) {
     setSaving(true);
     setError(null);
     try {
-      setCurrent(await api.set(enabled));
-      setConfirming(false);
+      setCurrent(await (enabled === null ? api.reset() : api.set(enabled)));
+      setConfirming(null);
     } catch {
       setError("The change was not saved. Try again.");
     } finally {
@@ -60,15 +65,30 @@ export function AdminLeagueSwitch({ api = defaultApi }: { api?: Api }) {
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             {!confirming ? (
-              <Button disabled={saving} onClick={() => setConfirming(true)}>
-                {current.enabled ? "Close the league" : "Open the league"}
-              </Button>
+              <>
+                <Button disabled={saving} onClick={() => setConfirming("switch")}>
+                  {current.enabled ? "Close the league" : "Open the league"}
+                </Button>
+                {current.source === "staff" ? (
+                  <Button disabled={saving} variant="outline" onClick={() => setConfirming("reset")}>
+                    Follow the deploy setting again
+                  </Button>
+                ) : null}
+              </>
+            ) : confirming === "reset" ? (
+              <>
+                <p className="m-0 w-full text-sm">The deploy setting will decide again. That may open or close the league for students straight away.</p>
+                <Button disabled={saving} onClick={() => change(null)}>
+                  {saving ? "Saving…" : "Yes, follow the deploy setting"}
+                </Button>
+                <Button disabled={saving} variant="outline" onClick={() => setConfirming(null)}>Cancel</Button>
+              </>
             ) : (
               <>
                 <Button disabled={saving} onClick={() => change(!current.enabled)}>
                   {saving ? "Saving…" : current.enabled ? "Yes, close it" : "Yes, open it to students"}
                 </Button>
-                <Button disabled={saving} variant="outline" onClick={() => setConfirming(false)}>Cancel</Button>
+                <Button disabled={saving} variant="outline" onClick={() => setConfirming(null)}>Cancel</Button>
               </>
             )}
           </div>
