@@ -3865,12 +3865,28 @@
       "ChildrenResponse": {
         "additionalProperties": false,
         "properties": {
+          "can_link": {
+            "default": true,
+            "title": "Can Link",
+            "type": "boolean"
+          },
           "children": {
             "items": {
               "$ref": "#/components/schemas/ChildSummary"
             },
             "title": "Children",
             "type": "array"
+          },
+          "signed_in_email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signed In Email"
           }
         },
         "required": [
@@ -14439,6 +14455,33 @@
         "title": "LinkRequest",
         "type": "object"
       },
+      "LinkedParent": {
+        "additionalProperties": false,
+        "properties": {
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          },
+          "linked_at": {
+            "format": "date-time",
+            "title": "Linked At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "display_name",
+          "linked_at"
+        ],
+        "title": "LinkedParent",
+        "type": "object"
+      },
       "ManualPayment": {
         "additionalProperties": false,
         "properties": {
@@ -15277,6 +15320,37 @@
         "title": "ParentAgreement",
         "type": "object"
       },
+      "ParentLinkStatus": {
+        "additionalProperties": false,
+        "description": "For the child: when their unused code ends (codes are kept only as hashes, so not the code itself), and\nwhich parents are linked.",
+        "properties": {
+          "code_expires_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code Expires At"
+          },
+          "parents": {
+            "items": {
+              "$ref": "#/components/schemas/LinkedParent"
+            },
+            "title": "Parents",
+            "type": "array"
+          }
+        },
+        "required": [
+          "code_expires_at",
+          "parents"
+        ],
+        "title": "ParentLinkStatus",
+        "type": "object"
+      },
       "PaymentOptions": {
         "additionalProperties": false,
         "properties": {
@@ -15655,7 +15729,7 @@
             "type": "boolean"
           },
           "agreed_tutor": {
-            "const": true,
+            "default": false,
             "title": "Agreed Tutor",
             "type": "boolean"
           },
@@ -15744,7 +15818,6 @@
           "parent_whatsapp",
           "parent_agreement",
           "agreed_privacy",
-          "agreed_tutor",
           "screenshot"
         ],
         "title": "PaymentSubmission",
@@ -42550,6 +42623,122 @@
         "summary": "Get the authenticated learner profile, enrolments, preferences and server clock",
         "tags": [
           "identity"
+        ]
+      }
+    },
+    "/api/v1/me/parent-link": {
+      "get": {
+        "operationId": "getParentLinkStatus",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParentLinkStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "When this student's unused parent code ends, and which parents are linked",
+        "tags": [
+          "parents"
         ]
       }
     },
