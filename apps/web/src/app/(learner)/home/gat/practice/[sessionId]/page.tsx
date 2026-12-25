@@ -5,8 +5,10 @@ import { requireEnrolledLearner } from "@/lib/auth/learner";
 import { getVerifiedSession } from "@/lib/auth/session";
 import { livingIslandsUiEnabled } from "@/lib/features/living-islands-ui";
 import { learnerGatMode } from "@/lib/server/gat-preview";
+import { ServerLearningApiError } from "@/lib/server/learning-api";
 
 import { pilotDay } from "../../../pilot-day";
+import { GatUnavailable } from "../../gat-unavailable";
 import { GatPracticeApp } from "./gat-practice-app";
 import { onFreePlan, PlanLockedPage } from "@/components/payments/plan-locked";
 
@@ -29,7 +31,14 @@ export default async function GatPracticePage({
   // The free plan (paywall on only): this part of the course shows its lock, not an error.
   if (onFreePlan(learner.access)) return <PlanLockedPage feature="gat" />;
   /* practice exists only on the real routes, not in the test preview */
-  if ((await learnerGatMode(session)) !== "live") notFound();
+  let mode;
+  try {
+    mode = await learnerGatMode(session, { strict: true });
+  } catch (error) {
+    if (!(error instanceof ServerLearningApiError)) throw error;
+    return <GatUnavailable retryHref={`/home/gat/practice/${sessionId}`} />;
+  }
+  if (mode !== "live") notFound();
 
   return (
     <GatPracticeApp

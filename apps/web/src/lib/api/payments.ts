@@ -1,3 +1,4 @@
+import { fetchOrOffline } from "@/lib/api/errors";
 import type { components } from "@/lib/api/schema";
 
 export type PaymentOptions = components["schemas"]["PaymentOptions"];
@@ -71,7 +72,7 @@ function messageFrom(body: unknown, status: number): PaymentApiError {
 
 /** Calls the public payment endpoints, which need no sign-in. */
 export async function paymentCall<T>(path: string, body?: unknown): Promise<T> {
-  const response = await fetch(`/api/v1/${path}`, {
+  const response = await fetchOrOffline(`/api/v1/${path}`, {
     method: body === undefined ? "GET" : "POST",
     cache: "no-store",
     headers: { Accept: "application/json", "Content-Type": "application/json" },

@@ -1126,6 +1126,10 @@ PracticeSupportRateLimitDependency = Annotated[
     None,
     Depends(_rate_limit_dependency("practice_support")),
 ]
+LearnerPageReadRateLimitDependency = Annotated[
+    None,
+    Depends(_rate_limit_dependency("learner_page_read")),
+]
 LearnerProgressWriteRateLimitDependency = Annotated[
     None,
     Depends(_rate_limit_dependency("learner_progress_write")),

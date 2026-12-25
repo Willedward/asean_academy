@@ -11,8 +11,8 @@ from pydantic import Field
 from ..contracts import ApiModel
 from ..dependencies import (
     LearnerDependency,
+    LearnerPageReadRateLimitDependency,
     LearnerProgressWriteRateLimitDependency,
-    PracticeSupportRateLimitDependency,
 )
 from ..engagement_preview import LEAGUE_KEY, EngagementPreviewRepository
 from ..engagement_repository import EngagementError
@@ -134,7 +134,7 @@ def safe(call):
     "/progress", response_model=TestEngagementProgress, operation_id="getTestEngagementProgress"
 )
 def progress(
-    learner: LearnerDependency, repo: Repository, _limit: PracticeSupportRateLimitDependency
+    learner: LearnerDependency, repo: Repository, _limit: LearnerPageReadRateLimitDependency
 ):
     return safe(lambda: repo.summary(learner.learner_id))
 
@@ -151,6 +151,6 @@ def opt_in(
 
 @router.get("/standings", response_model=TestLeagueStandings, operation_id="getTestLeagueStandings")
 def standings(
-    learner: LearnerDependency, repo: Repository, _limit: PracticeSupportRateLimitDependency
+    learner: LearnerDependency, repo: Repository, _limit: LearnerPageReadRateLimitDependency
 ):
     return safe(lambda: repo.leaderboard(learner.learner_id, LEAGUE_KEY))

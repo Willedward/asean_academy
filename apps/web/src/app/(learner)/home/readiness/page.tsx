@@ -34,7 +34,7 @@ export default async function LivingIslandsReadinessPage() {
   } catch (error) {
     if (!(error instanceof ServerLearningApiError)) throw error;
     return (
-      <main id="main-content" className="mx-auto max-w-xl p-8 text-center">
+      <main data-request-id={error.requestId} id="main-content" className="mx-auto max-w-xl p-8 text-center">
         <h1 className="text-xl font-bold">We could not open the readiness check</h1>
         <p className="mt-2">
           Your answers are safe.{" "}
@@ -42,7 +42,6 @@ export default async function LivingIslandsReadinessPage() {
             Back to the map
           </a>
         </p>
-        <p className="mt-2 text-sm">Reference: {error.requestId}</p>
       </main>
     );
   }

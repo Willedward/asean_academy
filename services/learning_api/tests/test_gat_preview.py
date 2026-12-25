@@ -6,7 +6,7 @@ from uuid import uuid4
 import pytest
 from test_admin_analytics import request
 
-from learning_api.abuse import InMemoryRateLimiter
+from learning_api.abuse import POLICIES, InMemoryRateLimiter
 from learning_api.config import Settings
 from learning_api.identity import AuthenticatedLearner, StaticTokenVerifier
 from learning_api.local_test_database import local_test_database
@@ -106,7 +106,8 @@ def test_reads_are_rate_limited_and_private_fields_cannot_escape():
             return {"development_preview": True, "release_authorized": False, "forms": []}
 
     app.dependency_overrides[repository] = Repo
-    for _ in range(60):
+    # Page reads have their own budget, apart from hints and mistake reasons.
+    for _ in range(POLICIES["learner_page_read"].limit):
         assert request(app, "GET", BASE + "/forms", "learner").status_code == 200
     blocked = request(app, "GET", BASE + "/forms", "learner")
     assert blocked.status_code == 429 and int(blocked.headers["retry-after"]) > 0

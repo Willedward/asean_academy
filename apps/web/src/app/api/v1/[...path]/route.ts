@@ -156,7 +156,10 @@ async function forward(
   }
 
   const contentType = upstream.headers.get("content-type")?.toLowerCase() ?? "";
+  // 204 and 304 carry no body by definition (for example closing a deletion request).
+  const emptyBody = upstream.status === 204 || upstream.status === 304;
   if (
+    !emptyBody &&
     !contentType.includes("application/json") &&
     !contentType.startsWith("image/") &&
     // Staff CSV downloads (Admin > Tutor usage).
@@ -177,7 +180,7 @@ async function forward(
     const value = upstream.headers.get(name);
     if (value) responseHeaders.set(name, value);
   });
-  return new Response(upstream.body, {
+  return new Response(emptyBody ? null : upstream.body, {
     status: upstream.status,
     statusText: upstream.statusText,
     headers: responseHeaders,

@@ -1,4 +1,4 @@
-import { apiRequestError } from "./errors";
+import { apiRequestError, fetchOrOffline } from "./errors";
 import type { components } from "./schema";
 
 /* The league: the real routes (/api/v1/league) when the league is switched on, or the test-only routes
@@ -10,7 +10,7 @@ export type LeagueStandings = components["schemas"]["LeagueTable"];
 const base = (mode: LeagueMode) => (mode === "live" ? "/api/v1/league" : "/api/v1/test/engagement");
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(path, {
+  const response = await fetchOrOffline(path, {
     ...init,
     cache: "no-store",
     headers: { Accept: "application/json", "Content-Type": "application/json", ...init?.headers },

@@ -384,11 +384,8 @@ export function CoreLearningError({
         <Muted>
           Try the request again. Your progress has not been changed.
         </Muted>
-        {requestId ? (
-          <code className="rounded-lg bg-ns-sunken px-3 py-2 text-xs text-ns-muted">
-            Request ID: {requestId}
-          </code>
-        ) : null}
+        {/* For staff only (devtools and logs); kids do not need a request ID. */}
+        {requestId ? <span hidden data-request-id={requestId} /> : null}
         <Button href="/learn" variant="primary">
           Try again
         </Button>

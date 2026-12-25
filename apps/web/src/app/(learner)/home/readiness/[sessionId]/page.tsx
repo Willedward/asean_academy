@@ -56,7 +56,7 @@ export default async function LivingIslandsReadinessSessionPage({
     if (!(error instanceof ServerLearningApiError)) throw error;
     if (error.status === 404) notFound();
     return (
-      <main id="main-content" className="mx-auto max-w-xl p-8 text-center">
+      <main data-request-id={error.requestId} id="main-content" className="mx-auto max-w-xl p-8 text-center">
         <h1 className="text-xl font-bold">We could not open this check</h1>
         <p className="mt-2">
           Your answers are safe.{" "}
@@ -64,7 +64,6 @@ export default async function LivingIslandsReadinessSessionPage({
             Back to the map
           </a>
         </p>
-        <p className="mt-2 text-sm">Reference: {error.requestId}</p>
       </main>
     );
   }
