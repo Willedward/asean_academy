@@ -200,9 +200,9 @@ def test_diagnostic_is_refresh_safe_scored_immutable_and_resettable():
     assert len(session["items"]) == 2
 
     assert session["items"][0]["question"]["title"] == "Question 1"
-    with pytest.raises(DiagnosticError, match="use a point for decimals") as unreadable:
+    with pytest.raises(DiagnosticError, match="Type just the number") as unreadable:
         repository.save_response(
-            learner_id, str(session["session_id"]), 1, {"1": "3,8"}, "save-unreadable"
+            learner_id, str(session["session_id"]), 1, {"1": "3 800"}, "save-unreadable"
         )
     assert unreadable.value.code == "diagnostic_answer_format"
     assert repository.session(learner_id, str(session["session_id"]))["items"][0][
