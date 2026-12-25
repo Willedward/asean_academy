@@ -458,10 +458,13 @@ def test_wrong_units_are_still_rejected(unit, answer):
     assert result["correct"] is False, (unit, answer, result)
 
 
-def test_units_are_rejected_where_none_is_declared():
-    for answer in ["75 cm", "$75", "75 dollars"]:
-        result = check_answer(numeric("75"), answer)
-        assert result["correct"] is False and result["error"], answer
+def test_a_typed_unit_is_read_where_none_is_declared():
+    # Many prompts say "in cm" or "in dollars" without declaring the unit; the number decides.
+    for answer in ["75 cm", "$75", "75 dollars", "75 minutes", "75°", "75 kg"]:
+        assert passes(numeric("75"), answer), answer
+    assert not passes(numeric("75"), "76 cm")
+    result = check_answer(numeric("75"), "75 apples")
+    assert result["correct"] is False and result["error"]
 
 
 def test_prime_factorisation_accepts_superscripts_and_latex(bank_root):

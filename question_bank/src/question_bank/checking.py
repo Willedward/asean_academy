@@ -362,9 +362,29 @@ def _numeric_answer(text: str, units: tuple[str, ...]) -> _Number:
     return _read_number(cleaned)
 
 
+_ANY_UNIT: tuple[str, ...] = tuple(sorted({spelling for family in _UNIT_FAMILIES for spelling in family}))
+"""Every unit spelling the checker knows, for parts that declare no unit."""
+
+
+def _learner_number(spec: NumericResponse, answer: str, units: tuple[str, ...]) -> _Number:
+    """Read the learner's number, allowing a trailing unit when the part declares none.
+
+    Many prompts say "in cm" or "in dollars" without declaring a unit, so "75 cm" or "$14"
+    would otherwise be a format error. With no declared unit there is no unit to compare
+    against, so any known unit spelling is read as decoration and the number is checked.
+    """
+
+    try:
+        return _numeric_answer(answer, units)
+    except AnswerFormatError:
+        if spec.unit is not None:
+            raise
+        return _numeric_answer(answer, _ANY_UNIT)
+
+
 def _check_numeric(spec: NumericResponse, answer: str) -> bool:
     units = _unit_spellings(spec)
-    actual = _numeric_answer(answer, units)
+    actual = _learner_number(spec, answer, units)
     expected = _configured(_numeric_answer, spec.canonical_answer, units).value
     accepted = {_configured(_numeric_answer, item, units).value for item in spec.accepted_answers}
     if actual.value in accepted:
