@@ -15,7 +15,7 @@
   "passage_ref": {
     "stable_key": "english-passage-madura-fisherman-grandfather",
     "revision": 1,
-    "content_sha256": "b179ebee0b1263a2928cfd86f266ebc9ee24092963b362f814f01aa3543c996a"
+    "content_sha256": "7f0762f58cca06aef8758e883d85c3328dabfaca411f79b4ddecd113658cc26a"
   },
   "instructions": "Read the whole text first, then write exactly one word in each gap. Check that each word fits both the grammar and the meaning of the whole passage.",
   "parts": [
@@ -28,7 +28,10 @@
         "accepted_alternatives": [
           "though",
           "yet",
-          "but"
+          "but",
+          "while",
+          "whilst",
+          "whereas"
         ],
         "normalisation": {
           "unicode_form": "NFKC",
@@ -36,10 +39,10 @@
           "case_sensitive": false,
           "strip_terminal_punctuation": true
         },
-        "rationale": "The two facts are surprising together, so a contrast linker is needed; “though”, “yet” and “but” also work."
+        "rationale": "The two facts are surprising together, so a contrast linker is needed; “though”, “yet”, “but”, “while”, “whilst” and “whereas” also work."
       },
       "hint": "Is it surprising that a fisherman cannot swim?",
-      "correct_explanation": "The two facts are surprising together, so a contrast linker is needed; “though”, “yet” and “but” also work."
+      "correct_explanation": "The two facts are surprising together, so a contrast linker is needed; “though”, “yet”, “but”, “while”, “whilst” and “whereas” also work."
     },
     {
       "position": 2,
@@ -66,11 +69,45 @@
       "prompt": "Gap 3: write one word.",
       "response": {
         "type": "short_text",
-        "canonical_answer": "When",
+        "canonical_answer": "No",
+        "accepted_alternatives": [],
+        "normalisation": {
+          "unicode_form": "NFKC",
+          "collapse_whitespace": true,
+          "case_sensitive": false,
+          "strip_terminal_punctuation": true
+        },
+        "rationale": "“No matter how good” means however good; only “No” completes the phrase."
+      },
+      "hint": "Complete the phrase “___ matter how good”.",
+      "correct_explanation": "“No matter how good” means however good; only “No” completes the phrase."
+    },
+    {
+      "position": 4,
+      "prompt": "Gap 4: write one word.",
+      "response": {
+        "type": "short_text",
+        "canonical_answer": "than",
+        "accepted_alternatives": [],
+        "normalisation": {
+          "unicode_form": "NFKC",
+          "collapse_whitespace": true,
+          "case_sensitive": false,
+          "strip_terminal_punctuation": true
+        },
+        "rationale": "“would rather … than” compares two choices."
+      },
+      "hint": "Which word follows “would rather lose X ___ lose Y”?",
+      "correct_explanation": "“would rather … than” compares two choices."
+    },
+    {
+      "position": 5,
+      "prompt": "Gap 5: write one word.",
+      "response": {
+        "type": "short_text",
+        "canonical_answer": "which",
         "accepted_alternatives": [
-          "Whenever",
-          "If",
-          "Once"
+          "something"
         ],
         "normalisation": {
           "unicode_form": "NFKC",
@@ -78,46 +115,10 @@
           "case_sensitive": false,
           "strip_terminal_punctuation": true
         },
-        "rationale": "The clause gives the time or condition for turning home; “Whenever”, “If” and “Once” also work."
+        "rationale": "“which” refers back to the whole action of taking the boat out alone; “something” also works."
       },
-      "hint": "This clause tells you the moment he turned for home.",
-      "correct_explanation": "The clause gives the time or condition for turning home; “Whenever”, “If” and “Once” also work."
-    },
-    {
-      "position": 4,
-      "prompt": "Gap 4: write one word.",
-      "response": {
-        "type": "short_text",
-        "canonical_answer": "however",
-        "accepted_alternatives": [],
-        "normalisation": {
-          "unicode_form": "NFKC",
-          "collapse_whitespace": true,
-          "case_sensitive": false,
-          "strip_terminal_punctuation": true
-        },
-        "rationale": "“however good the fishing was” means no matter how good it was; no other single word fits."
-      },
-      "hint": "He turned for home even if the fishing was excellent.",
-      "correct_explanation": "“however good the fishing was” means no matter how good it was; no other single word fits."
-    },
-    {
-      "position": 5,
-      "prompt": "Gap 5: write one word.",
-      "response": {
-        "type": "short_text",
-        "canonical_answer": "of",
-        "accepted_alternatives": [],
-        "normalisation": {
-          "unicode_form": "NFKC",
-          "collapse_whitespace": true,
-          "case_sensitive": false,
-          "strip_terminal_punctuation": true
-        },
-        "rationale": "“in spite of” is a fixed phrase meaning despite."
-      },
-      "hint": "Complete the fixed phrase “in spite ___”.",
-      "correct_explanation": "“in spite of” is a fixed phrase meaning despite."
+      "hint": "The gap refers back to the whole action he had promised not to do.",
+      "correct_explanation": "“which” refers back to the whole action of taking the boat out alone; “something” also works."
     },
     {
       "position": 6,
@@ -164,20 +165,18 @@
       "prompt": "Gap 8: write one word.",
       "response": {
         "type": "short_text",
-        "canonical_answer": "who",
-        "accepted_alternatives": [
-          "that"
-        ],
+        "canonical_answer": "whose",
+        "accepted_alternatives": [],
         "normalisation": {
           "unicode_form": "NFKC",
           "collapse_whitespace": true,
           "case_sensitive": false,
           "strip_terminal_punctuation": true
         },
-        "rationale": "“who” introduces a relative clause about a person; “that” is also accepted."
+        "rationale": "“whose patience” shows possession: the patience belonged to the man."
       },
-      "hint": "The clause describes the man, a person.",
-      "correct_explanation": "“who” introduces a relative clause about a person; “that” is also accepted."
+      "hint": "The patience belonged to the man. Which relative word shows possession?",
+      "correct_explanation": "“whose patience” shows possession: the patience belonged to the man."
     }
   ],
   "provenance": {
