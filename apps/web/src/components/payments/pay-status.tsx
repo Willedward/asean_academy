@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useEffect, useState, useSyncExternalStore } from "react";
+import { type FormEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { B, Logo } from "@/living-islands/screens/signup/signup-parts";
 import { formatDate, paymentCall, type PaymentStatusView, readImage, rupiah } from "@/lib/api/payments";
@@ -45,6 +45,8 @@ export function PayStatus({ initialToken }: { initialToken?: string }) {
   const [renewalDue, setRenewalDue] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // A double tap fires submit twice before the disabled button re-renders; this stops the second upload.
+  const sending = useRef(false);
 
   function show(next: PaymentStatusView) {
     setView(next);
@@ -65,6 +67,8 @@ export function PayStatus({ initialToken }: { initialToken?: string }) {
     event.preventDefault();
     const file = new FormData(event.currentTarget).get("screenshot");
     if (!token || !(file instanceof File) || !file.size) return setError("Add the new screenshot.");
+    if (sending.current) return;
+    sending.current = true;
     setBusy(true);
     setError(null);
     try {
@@ -74,6 +78,7 @@ export function PayStatus({ initialToken }: { initialToken?: string }) {
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : String(caught));
     } finally {
+      sending.current = false;
       setBusy(false);
     }
   }

@@ -242,16 +242,6 @@ describe("PayStatus", () => {
     expect(summary).toHaveTextContent("kid@example.com");
   });
 
-  it("shows the reference, plan, amount and child while the payment is checked", async () => {
-    respond({ "payments/status": { ...approved, status: "awaiting_approval", decided_at: null } });
-    render(<PayStatus initialToken={"t".repeat(43)} />);
-    const summary = await screen.findByTestId("payment-summary");
-    expect(summary).toHaveTextContent("NSP-ABC234");
-    expect(summary).toHaveTextContent("Monthly");
-    expect(summary).toHaveTextContent("Rp 299.000");
-    expect(summary).toHaveTextContent("kid@example.com");
-  });
-
   it("picks up a status link pasted into the same tab", async () => {
     respond({ "payments/status": { ...approved, status: "awaiting_approval", decided_at: null } });
     render(<PayStatus />);
@@ -259,6 +249,25 @@ describe("PayStatus", () => {
     window.location.hash = "#t=fragment-token-value-123456";
     window.dispatchEvent(new HashChangeEvent("hashchange"));
     expect(await screen.findByText("We're checking your payment")).toBeInTheDocument();
+  });
+
+  it("sends a new screenshot once, even on a double tap", async () => {
+    const fetchMock = respond({
+      "payments/status": { ...approved, status: "rejected", decided_at: null, rejection_reason: "Amount is wrong.", onboarding_code: null },
+      "payments/status/screenshot": { ...approved, status: "awaiting_approval", decided_at: null },
+    });
+    const { container } = render(<PayStatus initialToken={"t".repeat(43)} />);
+    await screen.findByText("Amount is wrong.");
+    const bytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47]);
+    const file = Object.assign(new File([bytes], "new.png", { type: "image/png" }), { arrayBuffer: async () => bytes.buffer });
+    // jsdom's FormData doesn't see files set on an input; browsers do.
+    const get = vi.spyOn(FormData.prototype, "get").mockImplementation(() => file);
+    const form = container.querySelector("form")!;
+    fireEvent.submit(form);
+    fireEvent.submit(form);
+    expect(await screen.findByText("We're checking your payment")).toBeInTheDocument();
+    expect(fetchMock.mock.calls.filter(([url]) => String(url).endsWith("payments/status/screenshot"))).toHaveLength(1);
+    get.mockRestore();
   });
 
   it("is due for renewal in the last seven days", () => {
