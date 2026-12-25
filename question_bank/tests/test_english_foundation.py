@@ -962,7 +962,7 @@ def test_e7_cohesion_uses_reference_sequence_and_selective_transitions(english_r
 
     assert question.question_type == "composition_planning"
     assert question.outcome_code == "EW7.3"
-    assert question.difficulty == 4
+    assert question.difficulty == 1
     assert question.feedback_timing == "after_group"
     assert len(question.parts) == 6
     assert [part.response.type for part in question.parts] == [
@@ -993,7 +993,7 @@ def test_e7_introductions_and_endings_frame_and_resolve_the_response(english_roo
 
     assert question.question_type == "composition_planning"
     assert question.outcome_code == "EW7.4"
-    assert question.difficulty == 4
+    assert question.difficulty == 1
     assert question.feedback_timing == "after_group"
     assert len(question.parts) == 6
     assert [part.response.type for part in question.parts] == [
@@ -1024,7 +1024,7 @@ def test_e7_read_like_a_writer_transfers_structure_without_surface_copying(engli
 
     assert question.question_type == "composition_planning"
     assert question.outcome_code == "EW7.5"
-    assert question.difficulty == 4
+    assert question.difficulty == 2
     assert question.feedback_timing == "after_group"
     assert len(question.parts) == 6
     assert [part.response.type for part in question.parts] == [
@@ -1055,7 +1055,7 @@ def test_e8_precise_vocabulary_aligns_wording_with_meaning_and_evidence(english_
 
     assert question.question_type == "composition_planning"
     assert question.outcome_code == "EW8.1"
-    assert question.difficulty == 4
+    assert question.difficulty == 1
     assert question.feedback_timing == "after_group"
     assert len(question.parts) == 6
     assert [part.response.type for part in question.parts] == [
@@ -1086,7 +1086,7 @@ def test_e8_sentence_variety_preserves_boundaries_agreement_and_reference(englis
 
     assert question.question_type == "composition_planning"
     assert question.outcome_code == "EW8.2"
-    assert question.difficulty == 4
+    assert question.difficulty == 1
     assert question.feedback_timing == "after_group"
     assert len(question.parts) == 6
     assert [part.response.type for part in question.parts] == [
@@ -1117,7 +1117,7 @@ def test_e8_relationships_match_connectors_to_evidence_and_scope(english_root):
 
     assert question.question_type == "composition_planning"
     assert question.outcome_code == "EW8.3"
-    assert question.difficulty == 4
+    assert question.difficulty == 1
     assert question.feedback_timing == "after_group"
     assert len(question.parts) == 6
     assert [part.response.type for part in question.parts] == [
@@ -1148,7 +1148,7 @@ def test_e8_editing_priority_protects_task_before_surface_corrections(english_ro
 
     assert question.question_type == "composition_planning"
     assert question.outcome_code == "EW8.4"
-    assert question.difficulty == 4
+    assert question.difficulty == 1
     assert question.feedback_timing == "after_group"
     assert len(question.parts) == 6
     assert [part.response.type for part in question.parts] == [
@@ -1179,7 +1179,7 @@ def test_e8_personal_error_log_selects_recurring_actionable_patterns(english_roo
 
     assert question.question_type == "composition_planning"
     assert question.outcome_code == "EW8.5"
-    assert question.difficulty == 4
+    assert question.difficulty == 1
     assert question.feedback_timing == "after_group"
     assert len(question.parts) == 6
     assert [part.response.type for part in question.parts] == [
@@ -1210,7 +1210,7 @@ def test_e9_reflection_connects_experience_insight_and_transfer(english_root):
 
     assert question.question_type == "composition_planning"
     assert question.outcome_code == "EW9.1"
-    assert question.difficulty == 4
+    assert question.difficulty == 1
     assert question.feedback_timing == "after_group"
     assert len(question.parts) == 6
     assert [part.response.type for part in question.parts] == [
@@ -1241,7 +1241,7 @@ def test_e9_narrative_builds_an_earned_bounded_change(english_root):
 
     assert question.question_type == "composition_planning"
     assert question.outcome_code == "EW9.2"
-    assert question.difficulty == 4
+    assert question.difficulty == 1
     assert question.feedback_timing == "after_group"
     assert len(question.parts) == 6
     assert [part.response.type for part in question.parts] == [
@@ -1272,7 +1272,7 @@ def test_e9_opinion_builds_a_qualified_evidence_bounded_position(english_root):
 
     assert question.question_type == "composition_planning"
     assert question.outcome_code == "EW9.3"
-    assert question.difficulty == 4
+    assert question.difficulty == 2
     assert question.feedback_timing == "after_group"
     assert len(question.parts) == 6
     assert [part.response.type for part in question.parts] == [
@@ -1303,7 +1303,7 @@ def test_e9_compression_preserves_a_complete_independent_process(english_root):
 
     assert question.question_type == "composition_planning"
     assert question.outcome_code == "EW9.4"
-    assert question.difficulty == 4
+    assert question.difficulty == 2
     assert question.feedback_timing == "after_group"
     assert len(question.parts) == 6
     assert [part.response.type for part in question.parts] == [
@@ -1539,7 +1539,7 @@ def test_e4_lexical_cloze_uses_collocations_and_reviewed_equivalents(english_roo
     assert question.question_type == "open_cloze"
     assert question.feedback_timing == "after_group"
     assert question.outcome_code == "EO4.3"
-    assert question.difficulty == 4
+    assert question.difficulty == 3
     assert [part.response.canonical_answer for part in question.parts] == [
         "notice",
         "charge",
@@ -1564,7 +1564,7 @@ def test_e4_cohesion_cloze_requires_cross_sentence_links(english_root):
     assert question.question_type == "open_cloze"
     assert question.feedback_timing == "after_group"
     assert question.outcome_code == "EO4.4"
-    assert question.difficulty == 4
+    assert question.difficulty == 2
     assert [part.response.canonical_answer for part in question.parts] == [
         "Farid",
         "This",
@@ -1589,7 +1589,7 @@ def test_e4_timed_checkpoint_integrates_all_open_cloze_evidence(english_root):
     assert question.feedback_timing == "after_group"
     assert question.exposure_pool == "exit_ticket"
     assert question.outcome_code == "EO4.5"
-    assert question.difficulty == 5
+    assert question.difficulty == 3
     assert [part.response.canonical_answer for part in question.parts] == [
         "into",
         "but",
@@ -1655,7 +1655,7 @@ def test_e5_context_synonym_group_preserves_meaning_and_word_class(english_root)
     assert question.question_type == "reading_comprehension"
     assert question.feedback_timing == "after_group"
     assert question.outcome_code == "ER5.3"
-    assert question.difficulty == 4
+    assert question.difficulty == 2
     assert [part.response.type for part in question.parts] == [
         "single_choice",
         "short_text",
@@ -1679,7 +1679,7 @@ def test_e5_stated_evidence_group_locates_and_preserves_explicit_details(english
     assert question.question_type == "reading_comprehension"
     assert question.feedback_timing == "after_group"
     assert question.outcome_code == "ER5.4"
-    assert question.difficulty == 4
+    assert question.difficulty == 1
     assert [part.response.type for part in question.parts] == [
         "single_choice",
         "short_text",
@@ -1706,7 +1706,7 @@ def test_e5_bounded_inference_group_preserves_scope_and_uncertainty(english_root
     assert question.question_type == "reading_comprehension"
     assert question.feedback_timing == "after_group"
     assert question.outcome_code == "ER5.5"
-    assert question.difficulty == 4
+    assert question.difficulty == 2
     assert [part.response.type for part in question.parts] == [
         "single_choice",
         "single_choice",
@@ -1731,7 +1731,7 @@ def test_e5_purpose_tone_and_main_idea_group_marks_distinct_reading_tasks(englis
     assert question.question_type == "reading_comprehension"
     assert question.feedback_timing == "after_group"
     assert question.outcome_code == "ER5.6"
-    assert question.difficulty == 4
+    assert question.difficulty == 2
     assert [part.response.type for part in question.parts] == [
         "single_choice",
         "single_choice",
@@ -1756,7 +1756,7 @@ def test_e5_two_passage_group_integrates_reading_skills_and_exact_marking(englis
     assert question.question_type == "reading_comprehension"
     assert question.feedback_timing == "after_group"
     assert question.outcome_code == "ER5.7"
-    assert question.difficulty == 5
+    assert question.difficulty == 3
     assert len(question.parts) == 8
     assert all(part.response.type == "single_choice" for part in question.parts)
     assert [
