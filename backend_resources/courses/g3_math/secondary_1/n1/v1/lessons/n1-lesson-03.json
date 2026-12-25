@@ -1,37 +1,54 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "n1-lesson-03",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n1",
   "position": 3,
   "status": "draft",
   "title": "Number sets and operations",
-  "summary": "Classify and calculate with negative numbers, integers, rational numbers and real numbers.",
+  "summary": "Sort numbers into natural numbers, whole numbers, integers, rational and irrational numbers, and calculate by hand with negative numbers, fractions, mixed numbers and decimals in the correct order, including fraction and temperature word problems, checking every answer.",
   "outcomes": [
     "1.3"
   ],
   "prerequisite_lessons": [],
-  "estimated_minutes": 35,
+  "estimated_minutes": 70,
   "objectives": [
-    "Distinguish integers, rational numbers and real numbers.",
-    "Apply the four operations accurately to signed and rational numbers."
+    "Classify a number in the smallest suitable set: natural numbers, whole numbers, integers, rational numbers or irrational numbers.",
+    "Add, subtract, multiply and divide negative numbers, fractions, mixed numbers and decimals by hand, using the correct order of operations.",
+    "Solve word problems with fractions of a remainder and with temperatures that rise and fall, and check answers by hand."
   ],
   "mastery_policy_key": "n1-default-v1",
   "sections": [
     {
-      "stable_key": "number-set-hierarchy",
+      "stable_key": "n1-03-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Recognise the hierarchy of real numbers",
+      "title": "Key ideas: the number sets",
       "blocks": [
         {
           "type": "text",
-          "text": "Natural numbers are the counting numbers 1, 2, 3, and so on. Whole numbers also include 0. Integers include the counting numbers, zero and the negatives of the counting numbers, such as −1, −2 and −3. Rational numbers can be written as a fraction of two integers with a non-zero denominator; their decimal forms terminate or repeat. Irrational numbers, such as "
+          "text": "Numbers are sorted into sets. Each set contains the one before it."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l|l} \\text{set} & \\text{what is in it} & \\text{examples} \\\\ \\hline \\text{natural numbers} & \\text{the counting numbers} & 1,\\ 2,\\ 3,\\ \\ldots \\\\ \\text{whole numbers} & \\text{natural numbers and } 0 & 0,\\ 1,\\ 2,\\ \\ldots \\\\ \\text{integers} & \\text{whole numbers and their negatives} & \\ldots,\\ -2,\\ -1,\\ 0,\\ 1,\\ 2,\\ \\ldots \\\\ \\text{rational numbers} & \\text{a fraction } \\tfrac{a}{b} \\text{ of integers, } b \\ne 0 & -\\tfrac{3}{4},\\ 0.375,\\ 0.333\\ldots,\\ 5 \\\\ \\text{real numbers} & \\text{rational and irrational numbers} & \\text{every point on the number line} \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Irrational numbers are real numbers that cannot be written as a fraction of two integers. Examples are "
         },
         {
           "type": "inline_math",
           "latex": "\\sqrt{2}"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{3}"
         },
         {
           "type": "text",
@@ -43,194 +60,193 @@
         },
         {
           "type": "text",
-          "text": ", cannot be written as such a fraction. Rational and irrational numbers together form the real numbers. A number may belong to several nested sets, so name the smallest relevant set when classifying it."
-        }
-      ]
-    },
-    {
-      "stable_key": "signed-number-operations",
-      "position": 2,
-      "type": "explanation",
-      "title": "Calculate accurately with signed numbers",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "On a number line, adding a positive number moves right and adding a negative number moves left. Subtracting a number is equivalent to adding its opposite. For multiplication and division, equal signs give a positive result and different signs give a negative result."
-        },
-        {
-          "type": "display_math",
-          "latex": "-7-(-3)=-7+3=-4,\\qquad (-6)(-5)=30,\\qquad 24\\div(-3)=-8"
-        },
-        {
-          "type": "text",
-          "text": "Keep the sign attached to its number, especially when brackets are present."
-        }
-      ]
-    },
-    {
-      "stable_key": "rational-order-operations",
-      "position": 3,
-      "type": "explanation",
-      "title": "Use exact values and the correct operation order",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Fractions, terminating decimals and recurring decimals are rational numbers. Convert to a common form when comparing or combining them. In a multi-step calculation, evaluate brackets first, then powers and roots, then multiplication and division, and finally addition and subtraction. Operations at the same level are completed from left to right. Delay decimal rounding until the final answer unless the question instructs otherwise."
-        }
-      ]
-    },
-    {
-      "stable_key": "classify-numbers-example",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: classify several numbers",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Classify "
+          "text": ".\n\nWhy the decimal tells you: a rational number has a decimal that stops (such as "
         },
         {
           "type": "inline_math",
-          "latex": "-4,\\ 0.375,\\ \\sqrt{49},\\ \\sqrt{3}"
+          "latex": "0.375"
         },
         {
           "type": "text",
-          "text": " using the smallest suitable number set."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The number −4 is a negative integer, so its smallest listed set is the integers."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "The terminating decimal 0.375 equals "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{3}{8}"
-            },
-            {
-              "type": "text",
-              "text": ", so it is rational but not an integer."
-            },
-            {
-              "type": "display_math",
-              "latex": "0.375=\\frac{375}{1000}=\\frac38"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "The principal square root of 49 is 7, which is natural. The number √3 is irrational because it cannot be written as a fraction of integers."
-            },
-            {
-              "type": "display_math",
-              "latex": "\\sqrt{49}=7"
-            }
-          ]
-        }
-      ],
-      "verification_note": "Every value is real; the labels identify the smallest set that gives the most information."
-    },
-    {
-      "stable_key": "signed-rational-example",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Worked example: evaluate a signed rational expression",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Evaluate "
+          "text": ") or repeats for ever (such as "
         },
         {
           "type": "inline_math",
-          "latex": "-3+4\\left(2-\\frac52\\right)"
+          "latex": "0.333\\ldots"
         },
         {
           "type": "text",
-          "text": " exactly."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Complete the brackets first."
-            },
-            {
-              "type": "display_math",
-              "latex": "2-\\frac52=\\frac42-\\frac52=-\\frac12"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Multiply before adding."
-            },
-            {
-              "type": "display_math",
-              "latex": "4\\left(-\\frac12\\right)=-2"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "Finish the addition."
-            },
-            {
-              "type": "display_math",
-              "latex": "-3+(-2)=-5"
-            }
-          ]
-        }
-      ],
-      "verification_note": "Substituting -1/2 for the bracket gives -3 - 2, so the negative result is reasonable."
-    },
-    {
-      "stable_key": "number-sets-recall",
-      "position": 6,
-      "type": "active_recall",
-      "title": "Check your understanding",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Evaluate "
+          "text": "). An irrational number has a decimal that never stops and never repeats.\n\nA number can be in several sets. For example, 7 is natural, whole, an integer, rational and real. When a question asks you to classify a number, give the smallest set it is in. That gives the most information.\n\nBe careful with roots. "
         },
         {
           "type": "inline_math",
-          "latex": "-6+3(4-5)"
+          "latex": "\\sqrt{49} = 7"
+        },
+        {
+          "type": "text",
+          "text": " is a natural number, because 49 is a perfect square. But "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{3}"
+        },
+        {
+          "type": "text",
+          "text": " is irrational, because 3 is not a perfect square. Also, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{22}{7}"
+        },
+        {
+          "type": "text",
+          "text": " is rational. It is close to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": ", but it is not equal to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
         },
         {
           "type": "text",
           "text": "."
         }
+      ]
+    },
+    {
+      "stable_key": "n1-03-example-1",
+      "position": 2,
+      "type": "worked_example",
+      "title": "Example 1 (basic): classify numbers",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Give the smallest set that each number belongs to."
+        },
+        {
+          "type": "display_math",
+          "latex": "-4,\\quad 0.375,\\quad \\sqrt{49},\\quad \\sqrt{3},\\quad -2\\tfrac{1}{2},\\quad 0,\\quad \\tfrac{22}{7}"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "-4"
+            },
+            {
+              "type": "text",
+              "text": " is negative, so it is not a whole number. It is an integer."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "0.375"
+            },
+            {
+              "type": "text",
+              "text": " stops, so it is rational. Write it as a fraction to be sure."
+            },
+            {
+              "type": "display_math",
+              "latex": "0.375 = \\frac{375}{1000} = \\frac{3}{8}"
+            },
+            {
+              "type": "text",
+              "text": "It is not an integer, so the smallest set is the rational numbers."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\sqrt{49} = 7"
+            },
+            {
+              "type": "text",
+              "text": ", so it is a natural number. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\sqrt{3}"
+            },
+            {
+              "type": "text",
+              "text": " is irrational, because 3 is not a perfect square.\nWhy work out the root first: a root sign does not always mean irrational."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "-2\\frac{1}{2} = -\\frac{5}{2}"
+            },
+            {
+              "type": "text",
+              "text": ", a fraction of integers. It is rational. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0"
+            },
+            {
+              "type": "text",
+              "text": " is a whole number, but not a natural number. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{22}{7}"
+            },
+            {
+              "type": "text",
+              "text": " is rational."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Each rational answer was written as a fraction of integers: 0.375 = 3/8, −2½ = −5/2, 22/7. The integer −4 is −4/1, so it is rational too, but integer is the smaller set."
+    },
+    {
+      "stable_key": "n1-03-check-sets",
+      "position": 3,
+      "type": "active_recall",
+      "title": "Quick check: count the integers",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many of these numbers are integers?"
+        },
+        {
+          "type": "display_math",
+          "latex": "-3,\\quad 0,\\quad 2.5,\\quad \\sqrt{16},\\quad -\\tfrac{8}{2},\\quad \\tfrac{1}{3},\\quad \\sqrt{5}"
+        },
+        {
+          "type": "text",
+          "text": "Enter the number only."
+        }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "-9",
-        "canonical_latex": "-9",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -239,19 +255,2055 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Calculate the bracket first: 4 - 5 = -1. Then 3(-1) = -3 and -6 + (-3) = -9."
+          "text": "The integers are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{16} = 4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{8}{2} = -4"
+        },
+        {
+          "type": "text",
+          "text": ". That is 4 numbers. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.5"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": " are rational but not integers, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{5}"
+        },
+        {
+          "type": "text",
+          "text": " is irrational. A common wrong answer is 2, which forgets to work out "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{16}"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{8}{2}"
+        },
+        {
+          "type": "text",
+          "text": " first."
         }
       ]
     },
     {
-      "stable_key": "number-sets-summary",
-      "position": 7,
-      "type": "summary",
-      "title": "Reasoning checklist",
+      "stable_key": "n1-03-signed-add",
+      "position": 4,
+      "type": "explanation",
+      "title": "Adding and subtracting negative numbers",
       "blocks": [
         {
           "type": "text",
-          "text": "Classify a number using the smallest suitable set, remember that the number sets are nested, keep negative signs attached to their values, use the standard order of operations, and retain exact fractions until the final step whenever possible."
+          "text": "Think of a number line, or a thermometer. Right (up) is bigger. Left (down) is smaller.\n\n• Adding a positive number moves right: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5 + 3 = -2"
+        },
+        {
+          "type": "text",
+          "text": ".\n• Adding a negative number moves left: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 + (-6) = -2"
+        },
+        {
+          "type": "text",
+          "text": ".\n• Subtracting a number is the same as adding its opposite: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7 - 10 = 7 + (-10) = -3"
+        },
+        {
+          "type": "text",
+          "text": ".\n• So subtracting a negative number moves right: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-7 - (-3) = -7 + 3 = -4"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWhy subtracting a negative is adding: look at the pattern."
+        },
+        {
+          "type": "display_math",
+          "latex": "5 - 2 = 3, \\quad 5 - 1 = 4, \\quad 5 - 0 = 5, \\quad 5 - (-1) = 6, \\quad 5 - (-2) = 7"
+        },
+        {
+          "type": "text",
+          "text": "Each time we subtract one less, the answer goes up by 1. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 - (-2) = 5 + 2"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWith temperatures: if it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3"
+        },
+        {
+          "type": "text",
+          "text": " °C and the temperature falls by 2.5 °C, the new temperature is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3 - 2.5 = -5.5"
+        },
+        {
+          "type": "text",
+          "text": " °C. If it then rises by 4 °C, it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5.5 + 4 = -1.5"
+        },
+        {
+          "type": "text",
+          "text": " °C.\n\nThe difference between two temperatures is the bigger one minus the smaller one: from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6"
+        },
+        {
+          "type": "text",
+          "text": " °C to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5"
+        },
+        {
+          "type": "text",
+          "text": " °C is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 - (-6) = 11"
+        },
+        {
+          "type": "text",
+          "text": " degrees."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-03-signed-multiply",
+      "position": 5,
+      "type": "explanation",
+      "title": "Multiplying and dividing negative numbers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The sign rules for multiplying and dividing:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{c|c} \\text{signs} & \\text{answer} \\\\ \\hline + \\times + \\text{ or } - \\times - & + \\\\ + \\times - \\text{ or } - \\times + & - \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Division follows the same rules. Same signs give a positive answer. Different signs give a negative answer."
+        },
+        {
+          "type": "display_math",
+          "latex": "(-6) \\times (-5) = 30, \\qquad 24 \\div (-3) = -8, \\qquad (-18) \\div (-3) = 6"
+        },
+        {
+          "type": "text",
+          "text": "Why negative × negative is positive: look at the pattern."
+        },
+        {
+          "type": "display_math",
+          "latex": "3 \\times (-2) = -6, \\quad 2 \\times (-2) = -4, \\quad 1 \\times (-2) = -2, \\quad 0 \\times (-2) = 0, \\quad (-1) \\times (-2) = 2"
+        },
+        {
+          "type": "text",
+          "text": "Each step the answer goes up by 2. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-1) \\times (-2) = 2"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nPowers of negative numbers. Count the negative factors. An even number of them gives a positive answer. An odd number gives a negative answer."
+        },
+        {
+          "type": "display_math",
+          "latex": "(-2)^2 = 4, \\qquad (-2)^3 = -8, \\qquad \\left(-\\tfrac{1}{2}\\right)^3 = -\\tfrac{1}{8}"
+        },
+        {
+          "type": "text",
+          "text": "Brackets matter: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-2)^2 = (-2) \\times (-2) = 4"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2^2 = -(2 \\times 2) = -4"
+        },
+        {
+          "type": "text",
+          "text": ". Without brackets, the power is done before the minus sign."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-03-order",
+      "position": 6,
+      "type": "explanation",
+      "title": "The order of operations",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Do the operations in this order:\n1. Brackets.\n2. Powers and roots.\n3. Multiplication and division, from left to right.\n4. Addition and subtraction, from left to right.\n\nWhy \"from left to right\" matters: multiplication and division are at the same level, so neither one goes first."
+        },
+        {
+          "type": "display_math",
+          "latex": "12 \\div 3 \\times 2 = 4 \\times 2 = 8, \\qquad \\text{not} \\quad 12 \\div 6 = 2"
+        },
+        {
+          "type": "text",
+          "text": "In the same way, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 - 4 + 3 = 9"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 - 7 = 3"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nKeep each sign with the number after it. In "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6 + 3(4 - 5)"
+        },
+        {
+          "type": "text",
+          "text": ", the bracket is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": ", then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(-1) = -3"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6 + (-3) = -9"
+        },
+        {
+          "type": "text",
+          "text": ". A number written next to a bracket, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(4 - 5)"
+        },
+        {
+          "type": "text",
+          "text": ", means multiply.\n\nA fraction bar works like a bracket. Work out the whole top and the whole bottom first, then divide."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-03-example-2",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 2: negative numbers and the order of operations",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Evaluate:\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-7 - (-3)"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-20 \\div 4 + 3(-2)"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-2)^3 - (-3)^2"
+        },
+        {
+          "type": "text",
+          "text": "\n(d) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 \\div (-3) \\times 2"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Subtracting "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3"
+            },
+            {
+              "type": "text",
+              "text": " is adding 3."
+            },
+            {
+              "type": "display_math",
+              "latex": "-7 - (-3) = -7 + 3 = -4"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Divide and multiply first. Different signs give negative answers."
+            },
+            {
+              "type": "display_math",
+              "latex": "-20 \\div 4 = -5, \\qquad 3(-2) = -6, \\qquad -5 + (-6) = -11"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Powers first. Three negative factors give a negative; two give a positive."
+            },
+            {
+              "type": "display_math",
+              "latex": "(-2)^3 = -8, \\qquad (-3)^2 = 9, \\qquad -8 - 9 = -17"
+            },
+            {
+              "type": "text",
+              "text": "Why not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-8 + 9"
+            },
+            {
+              "type": "text",
+              "text": ": we subtract the whole value of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-3)^2"
+            },
+            {
+              "type": "text",
+              "text": ", which is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+9"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) Division and multiplication are at the same level, so go from left to right."
+            },
+            {
+              "type": "display_math",
+              "latex": "12 \\div (-3) = -4, \\qquad -4 \\times 2 = -8"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) On a number line, start at −7 and move 3 to the right: −4. (b) −5 − 6 = −11. (c) −8 is 8 below 0; 9 more below gives −17. (d) Doing 12 ÷ (−6) instead would give −2, which breaks the left-to-right rule."
+    },
+    {
+      "stable_key": "n1-03-check-signed",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: signs and order",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Evaluate "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-15 + 6 \\times (-2) \\div 3"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only. For a negative answer, type the minus sign first, for example -5."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "-19",
+        "canonical_latex": "-19",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Multiply and divide first, from left to right: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\times (-2) = -12"
+        },
+        {
+          "type": "text",
+          "text": ", then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-12 \\div 3 = -4"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-15 + (-4) = -19"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 6, from working out "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-15 + 6 = -9"
+        },
+        {
+          "type": "text",
+          "text": " first and then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-9 \\times (-2) \\div 3 = 6"
+        },
+        {
+          "type": "text",
+          "text": ". Addition must wait until the end."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-03-fractions",
+      "position": 9,
+      "type": "explanation",
+      "title": "Fractions: the four operations",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Add or subtract. Change the fractions to the same bottom (denominator) first. Use the LCM of the bottoms from Lesson 2. Then add or subtract the tops."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{5}{6} - \\frac{1}{4} = \\frac{10}{12} - \\frac{3}{12} = \\frac{7}{12}"
+        },
+        {
+          "type": "text",
+          "text": "Why the same bottom: sixths and quarters are different sizes. Twelfths are one size, so we can count them.\n\nMultiply. Multiply the tops and multiply the bottoms. Cancel first if you can."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{3}{4} \\times \\frac{8}{9} = \\frac{3 \\times 8}{4 \\times 9} = \\frac{24}{36} = \\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": "Divide. Multiply by the reciprocal (turn the second fraction upside down)."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{3}{5} \\div \\frac{9}{10} = \\frac{3}{5} \\times \\frac{10}{9} = \\frac{30}{45} = \\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": "Why turn it over: dividing asks \"how many "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{9}{10}"
+        },
+        {
+          "type": "text",
+          "text": "s are in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{5}"
+        },
+        {
+          "type": "text",
+          "text": "?\" Dividing by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{10}"
+        },
+        {
+          "type": "text",
+          "text": " is the same as multiplying by 10. Dividing by 9 is multiplying by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{9}"
+        },
+        {
+          "type": "text",
+          "text": ". Together that is multiplying by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{10}{9}"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMixed numbers. Change them into top-heavy fractions first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\frac{1}{3} = \\frac{7}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 3 + 1 = 7"
+        },
+        {
+          "type": "text",
+          "text": ". A negative mixed number is negative as a whole: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2\\frac{1}{4} = -\\frac{9}{4}"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2 + \\frac{1}{4}"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nDecimals with fractions. Change the decimal into a fraction: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.75 = \\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.5 = \\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.25 = \\frac{1}{4}"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.2 = \\frac{1}{5}"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nSigns. The sign rules are the same as for integers. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{2}{3} \\times \\frac{3}{4} = -\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{3}{4} - \\left(-\\frac{7}{12}\\right) = -\\frac{3}{4} + \\frac{7}{12}"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nAlways give the answer in its simplest form: cancel by the HCF of the top and the bottom."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-03-example-3",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 3: fractions with signs and mixed numbers",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Evaluate each one. Give each answer in its simplest form.\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4} - \\frac{5}{6} + \\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\frac{1}{2} - \\frac{3}{4} + \\frac{1}{6}"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{2}{3} \\div \\frac{4}{9}"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The LCM of 4, 6 and 3 is 12."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{9}{12} - \\frac{10}{12} + \\frac{4}{12} = \\frac{9 - 10 + 4}{12} = \\frac{3}{12} = \\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": "Why the answer is positive: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9 - 10 = -1"
+            },
+            {
+              "type": "text",
+              "text": ", and then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1 + 4 = 3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Change the mixed number: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\frac{1}{2} = \\frac{5}{2}"
+            },
+            {
+              "type": "text",
+              "text": ". The LCM of 2, 4 and 6 is 12."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{30}{12} - \\frac{9}{12} + \\frac{2}{12} = \\frac{23}{12} = 1\\frac{11}{12}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Multiply by the reciprocal of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{4}{9}"
+            },
+            {
+              "type": "text",
+              "text": ". Different signs give a negative answer."
+            },
+            {
+              "type": "display_math",
+              "latex": "-\\frac{2}{3} \\times \\frac{9}{4} = -\\frac{18}{12} = -\\frac{3}{2} = -1\\frac{1}{2}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 3/4 = 0.75, 5/6 is about 0.83 and 1/3 is about 0.33, so the answer is about 0.75 − 0.83 + 0.33 = 0.25. (b) 2.5 − 0.75 = 1.75, plus about 0.17 gives about 1.92, and 1 11/12 is about 1.92. (c) Check by multiplying back: −3/2 × 4/9 = −12/18 = −2/3."
+    },
+    {
+      "stable_key": "n1-03-check-fractions",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: signed fractions",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Evaluate "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{5}{6} + \\frac{3}{4} - \\left(-\\frac{1}{3}\\right)"
+        },
+        {
+          "type": "text",
+          "text": ". Give your answer as a fraction in its simplest form, for example 2/5."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "1/4",
+        "canonical_latex": "\\frac{1}{4}",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Subtracting "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": " is adding "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": ". With bottom 12: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{10}{12} + \\frac{9}{12} + \\frac{4}{12} = \\frac{3}{12} = \\frac{1}{4}"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{5}{12}"
+        },
+        {
+          "type": "text",
+          "text": ", which subtracts the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": " instead of adding it."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-03-example-4",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 4: a longer calculation",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Evaluate, without a calculator:\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\left(-1\\frac{1}{2} + 0.25\\right) \\div \\left(-\\frac{1}{2}\\right)^2 \\times \\left(-\\frac{2}{5}\\right)"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3 + 4\\left(2 - \\frac{5}{2}\\right)"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Brackets first. Change everything into quarters: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1\\frac{1}{2} = -\\frac{6}{4}"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.25 = \\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "-\\frac{6}{4} + \\frac{1}{4} = -\\frac{5}{4}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Then the power. Two negative factors give a positive."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\left(-\\frac{1}{2}\\right)^2 = \\frac{1}{4}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Now divide and multiply from left to right."
+            },
+            {
+              "type": "display_math",
+              "latex": "-\\frac{5}{4} \\div \\frac{1}{4} = -\\frac{5}{4} \\times 4 = -5, \\qquad -5 \\times \\left(-\\frac{2}{5}\\right) = 2"
+            },
+            {
+              "type": "text",
+              "text": "Why positive: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-5"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-\\frac{2}{5}"
+            },
+            {
+              "type": "text",
+              "text": " have the same sign."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Bracket first: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 - \\frac{5}{2} = \\frac{4}{2} - \\frac{5}{2} = -\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": ". Then multiply, then add."
+            },
+            {
+              "type": "display_math",
+              "latex": "4 \\times \\left(-\\frac{1}{2}\\right) = -2, \\qquad -3 + (-2) = -5"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Count the signs: −5/4 is negative, 1/4 is positive and −2/5 is negative, so there are two negatives and the answer is positive. Size: dividing by 1/4 multiplies by 4, giving 5, and 5 × 2/5 = 2. (b) 2 − 2.5 = −0.5, 4 × (−0.5) = −2, −3 − 2 = −5."
+    },
+    {
+      "stable_key": "n1-03-word-problems",
+      "position": 13,
+      "type": "explanation",
+      "title": "Word problems with fractions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Fractions in stories need care. Always ask: \"a fraction of what?\"\n\n• \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": " of the remainder\" is a fraction of what is left, not of the whole.\n• \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": " of the empty space\" is a fraction of the part that is empty.\n• If a tank goes from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{5}"
+        },
+        {
+          "type": "text",
+          "text": " full to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4}{5}"
+        },
+        {
+          "type": "text",
+          "text": " full, the change is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{5}"
+        },
+        {
+          "type": "text",
+          "text": " of the tank.\n\nA good method: work in fractions of the whole. Find the fraction for the amount you know. Then use it to find the whole.\n\nFor example, if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{5}"
+        },
+        {
+          "type": "text",
+          "text": " of a tank is 28 litres, the whole tank is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "28 \\times 5 = 140"
+        },
+        {
+          "type": "text",
+          "text": " litres.\n\nWhy work in fractions of the whole: then every fraction has the same \"whole\", so you can add and subtract them."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-03-example-5",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 5: fractions of a remainder and of a tank",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Ali spends "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{4}"
+        },
+        {
+          "type": "text",
+          "text": " of his money on a book. He spends "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": " of the remainder on food. He has Rp 30000 left. How much money did he have at first?\n(b) A tank is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": " full. After 35 litres of water are added, it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": " full. Find the capacity of the tank."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) After the book, the remainder is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1 - \\frac{1}{4} = \\frac{3}{4}"
+            },
+            {
+              "type": "text",
+              "text": " of his money.\nThe food costs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{3}"
+            },
+            {
+              "type": "text",
+              "text": " of this remainder."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{2}{3} \\times \\frac{3}{4} = \\frac{1}{2} \\text{ of his money}"
+            },
+            {
+              "type": "text",
+              "text": "Why multiply: \""
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{3}"
+            },
+            {
+              "type": "text",
+              "text": " of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{4}"
+            },
+            {
+              "type": "text",
+              "text": "\" means "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{3} \\times \\frac{3}{4}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The money left is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1 - \\frac{1}{4} - \\frac{1}{2} = \\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": " of his money. This is Rp 30000."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{money at first} = 30000 \\times 4 = \\text{Rp } 120000"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The 35 litres fill the gap from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{3}"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{4}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{3}{4} - \\frac{1}{3} = \\frac{9}{12} - \\frac{4}{12} = \\frac{5}{12}"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{12}"
+            },
+            {
+              "type": "text",
+              "text": " of the tank is 35 litres."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{12}"
+            },
+            {
+              "type": "text",
+              "text": " of the tank is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "35 \\div 5 = 7"
+            },
+            {
+              "type": "text",
+              "text": " litres, and the whole tank is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7 \\times 12 = 84"
+            },
+            {
+              "type": "text",
+              "text": " litres."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Start with Rp 120000. The book costs 30000, leaving 90000. The food costs 2/3 of 90000 = 60000, leaving 30000. (b) 1/3 of 84 is 28 litres, and 28 + 35 = 63, which is 3/4 of 84."
+    },
+    {
+      "stable_key": "n1-03-check-word",
+      "position": 15,
+      "type": "active_recall",
+      "title": "Quick check: pages of a book",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Siti reads "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{5}"
+        },
+        {
+          "type": "text",
+          "text": " of a book on Monday. On Tuesday she reads "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " of the remaining pages. Then 90 pages are left. How many pages does the book have? Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "300",
+        "canonical_latex": "300",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "After Monday, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{5}"
+        },
+        {
+          "type": "text",
+          "text": " of the book is left. On Tuesday she reads "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} \\times \\frac{3}{5} = \\frac{3}{10}"
+        },
+        {
+          "type": "text",
+          "text": " of the book. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{5} - \\frac{3}{10} = \\frac{3}{10}"
+        },
+        {
+          "type": "text",
+          "text": " is left, and this is 90 pages. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{10}"
+        },
+        {
+          "type": "text",
+          "text": " is 30 pages, so the book has 300 pages. Check: 120 pages on Monday, 90 on Tuesday, 90 left. A common wrong answer is 900, which treats the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " as a fraction of the whole book."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-03-example-6",
+      "position": 16,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): a cold night",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "At 8 p.m. the temperature is 1 °C. It falls by 2.5 °C every hour until 2 a.m. After 2 a.m. it rises by 2 °C every hour.\n(a) Find the lowest temperature.\n(b) For how many hours altogether, between 8 p.m. and 9 a.m. the next day, is the temperature below "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6"
+        },
+        {
+          "type": "text",
+          "text": " °C?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) From 8 p.m. to 2 a.m. is 6 hours. The temperature falls by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6 \\times 2.5 = 15"
+            },
+            {
+              "type": "text",
+              "text": " °C."
+            },
+            {
+              "type": "display_math",
+              "latex": "1 - 15 = -14 \\text{ °C}"
+            },
+            {
+              "type": "text",
+              "text": "After 2 a.m. it rises, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-14"
+            },
+            {
+              "type": "text",
+              "text": " °C is the lowest temperature."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) While it is falling: find when it reaches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-6"
+            },
+            {
+              "type": "text",
+              "text": " °C. From 1 °C to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-6"
+            },
+            {
+              "type": "text",
+              "text": " °C is a fall of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1 - (-6) = 7"
+            },
+            {
+              "type": "text",
+              "text": " °C."
+            },
+            {
+              "type": "display_math",
+              "latex": "7 \\div 2.5 = 70 \\div 25 = 2.8 \\text{ hours}"
+            },
+            {
+              "type": "text",
+              "text": "So it reaches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-6"
+            },
+            {
+              "type": "text",
+              "text": " °C 2.8 hours after 8 p.m. After that it is below "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-6"
+            },
+            {
+              "type": "text",
+              "text": " °C until 2 a.m. That is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6 - 2.8 = 3.2"
+            },
+            {
+              "type": "text",
+              "text": " hours.\nWhy "
+            },
+            {
+              "type": "inline_math",
+              "latex": "70 \\div 25"
+            },
+            {
+              "type": "text",
+              "text": ": multiplying the top and the bottom by 10 removes the decimal and keeps the answer the same."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "While it is rising: from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-14"
+            },
+            {
+              "type": "text",
+              "text": " °C back up to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-6"
+            },
+            {
+              "type": "text",
+              "text": " °C is a rise of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-6 - (-14) = 8"
+            },
+            {
+              "type": "text",
+              "text": " °C."
+            },
+            {
+              "type": "display_math",
+              "latex": "8 \\div 2 = 4 \\text{ hours}"
+            },
+            {
+              "type": "text",
+              "text": "So it is below "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-6"
+            },
+            {
+              "type": "text",
+              "text": " °C from 2 a.m. until 6 a.m. That is 4 hours. After 6 a.m. it is warmer than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-6"
+            },
+            {
+              "type": "text",
+              "text": " °C, and it is still before 9 a.m."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add the two parts."
+            },
+            {
+              "type": "display_math",
+              "latex": "3.2 + 4 = 7.2 \\text{ hours}"
+            },
+            {
+              "type": "text",
+              "text": "Why \"below\" does not count the exact moments at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-6"
+            },
+            {
+              "type": "text",
+              "text": " °C: they are single moments, so they do not change the number of hours."
+            }
+          ]
+        }
+      ],
+      "verification_note": "At 2.8 hours, 1 − 2.5 × 2.8 = 1 − 7 = −6 °C. At 6 a.m., −14 + 2 × 4 = −6 °C. 0.8 hours is 48 minutes, so the cold time is from 10:48 p.m. to 6 a.m., which is 7 hours 12 minutes = 7.2 hours."
+    },
+    {
+      "stable_key": "n1-03-mistakes",
+      "position": 17,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: subtracting a negative as if it were positive.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "-7 - (-3) = -10"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: subtracting "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3"
+        },
+        {
+          "type": "text",
+          "text": " is adding 3, so the answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: change every \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "- (-"
+        },
+        {
+          "type": "text",
+          "text": "\" into \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "+"
+        },
+        {
+          "type": "text",
+          "text": "\" before you calculate.\n\nMistake 2: getting the sign wrong in a product.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-6) \\times (-5) = -30"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: same signs give a positive answer: 30.\nHow to spot it: count the negative signs. Even: positive. Odd: negative.\n\nMistake 3: missing the brackets in a power.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3^2 = 9"
+        },
+        {
+          "type": "text",
+          "text": "\" or \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-2)^3 = 8"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3^2 = -9"
+        },
+        {
+          "type": "text",
+          "text": ", because the power goes first. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-2)^3 = -8"
+        },
+        {
+          "type": "text",
+          "text": ", because three negative factors give a negative.\nHow to spot it: write the power out as a product: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-2)(-2)(-2)"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 4: adding before multiplying.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6 + 3(4 - 5) = -3(-1) = 3"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the 3 multiplies the bracket first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(-1) = -3"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6 - 3 = -9"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: underline every multiplication and division, and do them before any + or −.\n\nMistake 5: adding the bottoms of fractions.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{4} + \\frac{1}{6} = \\frac{2}{10}"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: you can only add tops when the bottoms are the same. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{12} + \\frac{2}{12} = \\frac{5}{12}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{10}"
+        },
+        {
+          "type": "text",
+          "text": " is smaller than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{4}"
+        },
+        {
+          "type": "text",
+          "text": ", but adding should make it bigger.\n\nMistake 6: turning over the wrong fraction when dividing.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{5} \\div \\frac{9}{10} = \\frac{5}{3} \\times \\frac{9}{10}"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: only the second fraction (the one you divide by) is turned over: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{5} \\times \\frac{10}{9} = \\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: multiply back: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3} \\times \\frac{9}{10} = \\frac{3}{5}"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 7: splitting a negative mixed number.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2\\frac{1}{4} = -2 + \\frac{1}{4} = -\\frac{7}{4}"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2\\frac{1}{4}"
+        },
+        {
+          "type": "text",
+          "text": " means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\left(2 + \\frac{1}{4}\\right) = -\\frac{9}{4}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2\\frac{1}{4}"
+        },
+        {
+          "type": "text",
+          "text": " must be further left than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": " on the number line, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{7}{4}"
+        },
+        {
+          "type": "text",
+          "text": " is not.\n\nMistake 8: a fraction of the whole instead of the remainder.\nWrong working: \"Ali spends "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{4}"
+        },
+        {
+          "type": "text",
+          "text": " and then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", so he spends "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{4} + \\frac{2}{3} = \\frac{11}{12}"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": " is of the remainder, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": ". So it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " of the whole, and he spends "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: ask \"of what?\" for every fraction in the story."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-03-exam-tips",
+      "position": 18,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Exactly\" or \"in its simplest form\" means a fraction, cancelled, not a rounded decimal.\n• \"The remainder\", \"what is left\" or \"the empty space\" changes what the fraction is of.\n• \"Falls by\" means subtract. \"Rises by\" means add. \"Below "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6"
+        },
+        {
+          "type": "text",
+          "text": "\" means colder than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6"
+        },
+        {
+          "type": "text",
+          "text": ", such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-7"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nLayout. Write one operation on each line. Put brackets around negative numbers, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times (-2)"
+        },
+        {
+          "type": "text",
+          "text": ", so that you can see the signs.\n\nCheck your answer by hand:\n1. Signs: count the negative factors to check the sign of a product or quotient.\n2. Size: estimate with easy decimals, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{5}{6}"
+        },
+        {
+          "type": "text",
+          "text": " is about 0.83.\n3. Fractions: multiply back after a division.\n4. Word problems: start with your answer and follow the story forwards.\n\nTyping answers. Type a fraction with /, for example 7/12 or -3/2. A mixed number may be typed as 1 3/4. For a negative answer, type the minus sign first. For a decimal, you can type a point or a comma, for example 7.2 or 7,2. Type large numbers without spaces or commas, for example 120000."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-03-check-challenge",
+      "position": 19,
+      "type": "active_recall",
+      "title": "Challenge check: powers, fractions and decimals",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Evaluate "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-2)^3 \\div \\left(\\frac{1}{2} - \\frac{5}{6}\\right) + 0.5"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only. You may type a fraction or a decimal. For a decimal, you can type a point or a comma, for example 3.5 or 3,5."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "24.5",
+        "canonical_latex": "24.5",
+        "accepted_answers": [
+          "49/2"
+        ],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Bracket first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} - \\frac{5}{6} = \\frac{3}{6} - \\frac{5}{6} = -\\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": ". Power: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-2)^3 = -8"
+        },
+        {
+          "type": "text",
+          "text": ". Divide: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-8 \\div \\left(-\\frac{1}{3}\\right) = -8 \\times (-3) = 24"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "24 + 0.5 = 24.5"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-23.5"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets that the two negatives make a positive."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-03-summary",
+      "position": 20,
+      "type": "summary",
+      "title": "Summary: number sets and operations on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Number sets: natural (1, 2, 3, …), whole (with 0), integers (with negatives), rational (fractions of integers; decimals that stop or repeat), irrational (such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{3}"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": "). Together they are the real numbers. Give the smallest set, and work out roots first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{49} = 7"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nAdding and subtracting: subtracting a number is adding its opposite, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-7 - (-3) = -4"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMultiplying and dividing: same signs give positive, different signs give negative. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-2)^3 = -8"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-2)^2 = 4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2^2 = -4"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nOrder: brackets, powers and roots, × and ÷ from left to right, + and − from left to right.\n\nFractions: same bottom to add or subtract; multiply tops and bottoms; to divide, multiply by the reciprocal. Change mixed numbers and decimals into fractions first. Simplify the answer.\n\nWord problems: ask \"a fraction of what?\" Work in fractions of the whole, then find the whole.\n\nWatch out for: sign errors, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3^2"
+        },
+        {
+          "type": "text",
+          "text": ", adding before multiplying, adding bottoms, turning over the wrong fraction, and fractions of the remainder."
         }
       ]
     }
@@ -260,6 +2312,9 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-13T18:22:31+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex"
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Revision 5: full lesson notes rewritten to the pilot standard (December 2026). No diagram: the number sets are shown as a table, and no lesson template draws moves on a number line. Awaiting founder approval and Mathematics and editorial review."
   }
 }
