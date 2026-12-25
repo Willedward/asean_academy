@@ -10,6 +10,8 @@ vi.mock("@/lib/server/learning-api-readiness", () => ({
   ensureLearningApiReady: vi.fn().mockResolvedValue(undefined),
 }));
 
+import { getVerifiedSession } from "@/lib/auth/session";
+
 import { POST } from "./route";
 
 function post(path: string) {
@@ -50,5 +52,25 @@ describe("learning API proxy without a signed-in session", () => {
     const response = await post("practice/sessions");
     expect(upstream).not.toHaveBeenCalled();
     expect(response.status).toBe(401);
+  });
+
+  it("sends a signed-in parent's token with the amount request only", async () => {
+    vi.mocked(getVerifiedSession).mockResolvedValue({
+      accessToken: "parent-token",
+    } as Awaited<ReturnType<typeof getVerifiedSession>>);
+    const upstream = vi
+      .fn()
+      .mockResolvedValue(
+        new Response("{}", { headers: { "content-type": "application/json" } }),
+      );
+    vi.stubGlobal("fetch", upstream);
+    await post("payments/amount");
+    await post("payments");
+    const sent = upstream.mock.calls.map(
+      ([, init]) => (init as RequestInit).headers as Headers,
+    );
+    expect(sent[0]?.get("authorization")).toBe("Bearer parent-token");
+    expect(sent[1]?.get("authorization")).toBeNull();
+    vi.mocked(getVerifiedSession).mockResolvedValue(null);
   });
 });

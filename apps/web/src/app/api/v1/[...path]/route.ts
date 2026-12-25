@@ -38,6 +38,9 @@ const PUBLIC_PATHS = new Set([
   "payments/upgrade-options",
 ]);
 
+// Public, but a signed-in parent's holds are kept per account rather than per network.
+const OPTIONAL_AUTH_PATHS = new Set(["payments/amount"]);
+
 type Context = { params: Promise<{ path: string[] }> };
 
 // The API sees this server's address, so per-address limits need the learner's own.
@@ -125,6 +128,9 @@ async function forward(
     const session = await getVerifiedSession();
     if (!session) return authenticationError();
     headers.set("Authorization", `Bearer ${session.accessToken}`);
+  } else if (isAuthenticationConfigured() && OPTIONAL_AUTH_PATHS.has(relativePath)) {
+    const session = await getVerifiedSession();
+    if (session) headers.set("Authorization", `Bearer ${session.accessToken}`);
   }
 
   const hasBody = request.method !== "GET" && request.method !== "HEAD";

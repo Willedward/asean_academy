@@ -10,6 +10,7 @@ from psycopg.rows import dict_row
 from test_admin import request
 from test_manual_payments_postgres import (  # noqa: F401
     PNG,
+    SECRET,
     form,
     image,
     payment_id,
@@ -20,6 +21,13 @@ from test_manual_payments_postgres import (  # noqa: F401
 from test_plan_tiers_postgres import add_plans, approve
 
 from learning_api import manual_payments
+from learning_api.abuse import (
+    CLIENT_ADDRESS_HEADER,
+    CLIENT_ADDRESS_SIGNATURE_HEADER,
+    client_address_signature,
+    opaque_subject,
+)
+from learning_api.identity import AuthenticatedLearner
 
 pytestmark = pytest.mark.postgres
 
@@ -35,8 +43,19 @@ def options(app):
     return request(app, "GET", "/api/v1/payments/options").json()
 
 
-def hold(app, plan_id, **extra):
-    response = request(app, "POST", "/api/v1/payments/amount", json={"plan_id": plan_id, **extra})
+def from_address(address):
+    """The headers the web proxy adds for a parent at this address."""
+    return {CLIENT_ADDRESS_HEADER: address,
+            CLIENT_ADDRESS_SIGNATURE_HEADER: client_address_signature(SECRET, address)}
+
+
+def ask(app, plan_id, address=None, **extra):
+    return request(app, "POST", "/api/v1/payments/amount", json={"plan_id": plan_id, **extra},
+                   headers=from_address(address) if address else {})
+
+
+def hold(app, plan_id, address=None, **extra):
+    response = ask(app, plan_id, address, **extra)
     assert response.status_code == 200, response.text
     return response.json()
 
@@ -115,7 +134,7 @@ def test_each_payment_gets_a_unique_amount_that_is_stored_and_shown(world):  # n
     # A reload keeps the same amount.
     again = hold(app, monthly, hold_token=first["hold_token"])
     assert (again["hold_token"], again["amount_code"]) == (first["hold_token"], first["amount_code"])
-    second = hold(app, monthly)
+    second = hold(app, monthly, address="203.0.113.2")  # Another family.
     assert second["amount_code"] != first["amount_code"]
     # Another plan's hold is not reused.
     other = hold(app, world["until"], hold_token=first["hold_token"])
@@ -159,7 +178,7 @@ def test_codes_never_collide_and_run_out_safely(world, monkeypatch):  # noqa: F8
         )
     last = hold(app, monthly)
     assert last["amount_code"] == 999
-    busy = request(app, "POST", "/api/v1/payments/amount", json={"plan_id": monthly})
+    busy = ask(app, monthly, address="203.0.113.2")
     assert busy.status_code == 503 and busy.json()["error"]["code"] == "amount_codes_busy"
     # Another plan has its own codes.
     assert hold(app, world["until"])["base_amount_idr"] == 750000
@@ -205,3 +224,52 @@ def test_upgrades_get_a_code_too(world):  # noqa: F811
     options = request(app, "POST", "/api/v1/payments/upgrade-options", json={"token": token}).json()
     offers = {(o["kind"], o["tier"]): o["amount_idr"] for o in options["offers"]}
     assert offers[("until_test", "practice_tutor")] == 1_700_000 - 500_000
+
+
+def test_asking_again_reuses_the_hold_and_holders_are_capped(world):  # noqa: F811
+    app, url, monthly, until = world["app"], world["url"], world["monthly"], world["until"]
+    first = hold(app, monthly, address="203.0.113.9")
+    again = hold(app, monthly, address="203.0.113.9")  # A new tab, with no saved hold.
+    assert again["amount_code"] == first["amount_code"] and again["hold_token"] != first["hold_token"]
+    # Every address in an IPv6 /64 is one household.
+    v6 = hold(app, monthly, address="2001:db8:1:2::1")
+    assert hold(app, monthly, address="2001:db8:1:2:ffff::9")["amount_code"] == v6["amount_code"]
+    # The newest token pays; the replaced one no longer does.
+    stale = request(app, "POST", "/api/v1/payments",
+                    json=form(monthly, "a@example.test", amount_hold_token=first["hold_token"]))
+    assert stale.status_code == 409 and stale.json()["error"]["code"] == "amount_hold_invalid"
+    token = submit(app, form(monthly, "a@example.test", amount_hold_token=again["hold_token"]))
+    assert status(app, token).json()["amount_idr"] == first["amount_idr"]
+
+    holder = opaque_subject(SECRET, "payment-hold-network", "198.51.100.4")
+    with psycopg.connect(url) as connection:
+        connection.execute(
+            """insert into payment_amount_holds (hold_token_sha256, plan_id, amount_code, amount_idr, expires_at,
+                   holder_sha256)
+               select md5(g::text) || md5((g + 7000)::text), %s, g, 750000 + g, now() + interval '1 day', %s
+               from generate_series(1, 3) g""",
+            (until, holder),
+        )
+    capped = ask(app, monthly, address="198.51.100.4")
+    assert capped.status_code == 429 and capped.json()["error"]["code"] == "too_many_amount_holds"
+    assert ask(app, monthly, address="198.51.100.5").status_code == 200
+    with psycopg.connect(url) as connection:
+        stored = connection.execute("select holder_sha256 from payment_amount_holds").fetchall()
+    assert all("198.51.100" not in str(row[0]) for row in stored)
+
+
+def test_signed_in_accounts_hold_by_account_and_sign_in_can_be_required(world):  # noqa: F811
+    monthly = world["monthly"]
+    strict = world["app_with"](payment_hold_requires_sign_in=True)
+    refused = ask(strict, monthly, address="203.0.113.20")
+    assert refused.status_code == 401 and refused.json()["error"]["code"] == "authentication_required"
+    # Plans and prices stay public.
+    assert request(strict, "GET", "/api/v1/payments/options").status_code == 200
+
+    child = str(world["users"]["child"][0])
+    strict.dependency_overrides[manual_payments._optional_learner] = lambda: AuthenticatedLearner(
+        child, "student", f"{child}@example.test")
+    mine = hold(strict, monthly, address="203.0.113.20")
+    # The same account on another network reuses its hold.
+    assert hold(strict, monthly, address="203.0.113.21")["amount_code"] == mine["amount_code"]
+

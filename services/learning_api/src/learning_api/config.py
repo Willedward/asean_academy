@@ -101,6 +101,8 @@ class Settings:
     trust_proxy_headers: bool = False
     # Proxies in front of the API that append to X-Forwarded-For (Render's edge is one).
     trusted_proxy_hops: int = 1
+    # On: only signed-in accounts (or a parent's private upgrade link) can hold an amount code.
+    payment_hold_requires_sign_in: bool = False
     max_request_body_bytes: int = 65536
     tutor_enabled: bool = False
     # "staff" hides the tutor from learners. Deployments must name "everyone" to open it.
@@ -303,6 +305,7 @@ class Settings:
             ).strip(),
             trust_proxy_headers=_boolean("ASEAN_ACADEMY_TRUST_PROXY_HEADERS", False),
             trusted_proxy_hops=_positive_integer("ASEAN_ACADEMY_TRUSTED_PROXY_HOPS", 1),
+            payment_hold_requires_sign_in=_boolean("ASEAN_ACADEMY_PAYMENT_HOLD_REQUIRES_SIGN_IN", False),
             max_request_body_bytes=_positive_integer(
                 "ASEAN_ACADEMY_MAX_REQUEST_BODY_BYTES", 65536
             ),

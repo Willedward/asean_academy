@@ -19,6 +19,7 @@ import csv
 import hashlib
 import hmac
 import io
+import ipaddress
 import logging
 import re
 import secrets
@@ -28,8 +29,9 @@ from uuid import UUID, uuid4
 
 import psycopg
 import psycopg.sql
-from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request
 from fastapi.responses import Response
+from fastapi.security import HTTPAuthorizationCredentials
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from pydantic import Field, field_validator, model_validator
@@ -45,7 +47,13 @@ from .admin_repository import BetaOperationsError, PostgresBetaOperationsReposit
 from .contracts import ApiModel
 from .conventions import current_request_id
 from .db import connect
-from .dependencies import AdminLearnerDependency, AdminWriteRateLimitDependency, rate_limiter
+from .dependencies import (
+    AdminLearnerDependency,
+    AdminWriteRateLimitDependency,
+    bearer,
+    current_learner,
+    rate_limiter,
+)
 from .email_sender import OutgoingEmail, email_sender_for
 from .identity import AuthenticatedLearner
 from .paid_access import TIER_RANK, PlanTier, add_month, end_of_day
@@ -84,6 +92,8 @@ MAX_AMOUNT_IDR = 100_000_000
 # How long a parent keeps the unique amount the page showed them. A late submission still uses its code.
 HOLD_LIFETIME = timedelta(days=3)
 HOLD_RETENTION = timedelta(days=30)
+# Live holds one account (or one network, for a parent who is not signed in) may keep at once.
+MAX_HOLDS_PER_HOLDER = 3
 BANK_FIELDS = ("bank_name", "bank_account_number", "bank_account_holder")
 
 POLICIES["payment_submit_ip"] = RateLimitPolicy("payment_submit_ip", 10, 60 * 60, "ip")
@@ -692,11 +702,12 @@ class ManualPaymentRepository:
         codes = {row["amount_code"] for row in rows if row["plan_id"] == plan_id and row["amount_code"] is not None}
         return codes, {row["amount_idr"] for row in rows}
 
-    def amount_hold(self, body: AmountRequest, now: datetime | None = None) -> dict:
+    def amount_hold(self, body: AmountRequest, now: datetime | None = None, holder: str | None = None) -> dict:
         """The unique amount to pay for a plan (or an upgrade to it), held for the parent for three days.
 
         Sending the hold the page already has keeps the same amount, unless the price changed or the code went to
-        someone else after the hold ran out.
+        someone else after the hold ran out. `holder` is an opaque digest of who asked: asking again for the same
+        plan reuses their live hold, and one holder keeps at most MAX_HOLDS_PER_HOLDER live holds.
         """
         now = now or datetime.now(UTC)
         with self._connect() as connection:
@@ -736,6 +747,19 @@ class ManualPaymentRepository:
                                            (expires, hold["id"]))
                         return {"hold_token": body.hold_token, "amount_code": hold["amount_code"],
                                 "base_amount_idr": base, "amount_idr": hold["amount_idr"], "expires_at": expires}
+            if holder:
+                reused = self._reuse_holder_hold(connection, holder, plan["id"], upgrade_of, base, now, expires)
+                if reused:
+                    return reused
+                live = connection.execute(
+                    """select count(*) as n from payment_amount_holds
+                       where holder_sha256 = %s and used_at is null and expires_at > %s""",
+                    (holder, now),
+                ).fetchone()["n"]
+                if live >= MAX_HOLDS_PER_HOLDER:
+                    raise PaymentError("too_many_amount_holds",
+                                       "You already have amounts waiting to be paid. Pay one of those, or try "
+                                       "again in a few days.", 429)
             codes, amounts = self._taken(connection, plan["id"], now)
             code = pick_amount_code(base, codes, amounts)
             if code is None:
@@ -744,11 +768,33 @@ class ManualPaymentRepository:
             token = secrets.token_urlsafe(32)
             connection.execute(
                 """insert into payment_amount_holds (hold_token_sha256, plan_id, upgrade_of, amount_code, amount_idr,
-                       expires_at) values (%s, %s, %s, %s, %s, %s)""",
-                (_digest(token), plan["id"], upgrade_of, code, base + code, expires),
+                       expires_at, holder_sha256) values (%s, %s, %s, %s, %s, %s, %s)""",
+                (_digest(token), plan["id"], upgrade_of, code, base + code, expires, holder),
             )
         return {"hold_token": token, "amount_code": code, "base_amount_idr": base, "amount_idr": base + code,
                 "expires_at": expires}
+
+    def _reuse_holder_hold(self, connection, holder: str, plan_id, upgrade_of, base: int, now: datetime,
+                           expires: datetime) -> dict | None:
+        """The holder's live hold for this plan, extended and given a new token (only digests are stored, so the
+        old token cannot be returned). None when they have none whose code is still free."""
+        hold = connection.execute(
+            """select * from payment_amount_holds
+               where holder_sha256 = %s and plan_id = %s and upgrade_of is not distinct from %s
+                 and amount_idr - amount_code = %s and used_at is null and expires_at > %s
+               order by created_at desc limit 1 for update""",
+            (holder, plan_id, upgrade_of, base, now),
+        ).fetchone()
+        if hold is None:
+            return None
+        codes, amounts = self._taken(connection, plan_id, now, hold["id"])
+        if hold["amount_code"] in codes or hold["amount_idr"] in amounts:
+            return None
+        token = secrets.token_urlsafe(32)
+        connection.execute("update payment_amount_holds set hold_token_sha256 = %s, expires_at = %s where id = %s",
+                           (_digest(token), expires, hold["id"]))
+        return {"hold_token": token, "amount_code": hold["amount_code"], "base_amount_idr": base,
+                "amount_idr": hold["amount_idr"], "expires_at": expires}
 
     @staticmethod
     def _use_hold(connection, token: str | None, plan_id, upgrade_of) -> tuple[int, int] | None:
@@ -1520,11 +1566,50 @@ def qris_image(request: Request) -> Response:
     return _image(*_safe(lambda: _repository(request).qris_image()))
 
 
+def _network(address: str) -> str:
+    """The address for IPv4, its /64 for IPv6, where one household can hold many addresses."""
+    try:
+        parsed = ipaddress.ip_address(address)
+    except ValueError:
+        return address
+    if parsed.version == 6:
+        return str(ipaddress.ip_network(f"{parsed}/64", strict=False))
+    return str(parsed)
+
+
+def _optional_learner(
+    request: Request,
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
+) -> AuthenticatedLearner | None:
+    """The signed-in account when a token is sent; a token that does not verify is refused, not ignored."""
+    return current_learner(request, credentials) if credentials is not None else None
+
+
+def _hold_holder(request: Request, body: AmountRequest, learner: AuthenticatedLearner | None) -> str:
+    settings = request.app.state.settings
+    secret = settings.abuse_hash_secret
+    if learner is not None:
+        return opaque_subject(secret, "payment-hold-account", learner.learner_id)
+    if body.upgrade_token:  # The private status link proves an earlier payment.
+        return opaque_subject(secret, "payment-hold-upgrade", _digest(body.upgrade_token))
+    if settings.payment_hold_requires_sign_in:
+        raise HTTPException(401, detail={"code": "authentication_required",
+                                         "message": "Sign in to see the amount to pay."},
+                            headers={"WWW-Authenticate": "Bearer"})
+    return opaque_subject(secret, "payment-hold-network", _network(_address(request)))
+
+
 @router.post("/payments/amount", operation_id="getPaymentAmount", response_model=AmountHold,
-             summary="Public: the unique amount to pay for a plan or an upgrade, held for three days")
-def payment_amount(body: AmountRequest, request: Request) -> AmountHold:
-    _limit(request, "payment_amount_ip", _address(request))
-    return _safe(lambda: _repository(request).amount_hold(body))
+             summary="Public, sign-in optional: the unique amount to pay for a plan or an upgrade, held for "
+                     "three days; one live hold per plan, at most three per account or network")
+def payment_amount(
+    body: AmountRequest,
+    request: Request,
+    learner: Annotated[AuthenticatedLearner | None, Depends(_optional_learner)],
+) -> AmountHold:
+    _limit(request, "payment_amount_ip", _network(_address(request)))
+    holder = _hold_holder(request, body, learner)
+    return _safe(lambda: _repository(request).amount_hold(body, holder=holder))
 
 
 @router.post("/payments", operation_id="submitPayment", response_model=SubmissionResult, status_code=201,
