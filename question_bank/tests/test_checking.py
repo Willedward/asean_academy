@@ -348,31 +348,38 @@ def test_rounded_percentage_counts_decimal_places_without_the_sign():
 # ---------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize(
-    "answer", ["48400", "48 400", "48,400", "48\u2009400", "48\u00a0400", "48\u202f400"]
-)
-def test_digit_separators_do_not_change_significant_figures(authored_responses, answer):
-    assert passes(authored_responses[("n1-l1-14", 1)], answer)
+def test_digit_separators_do_not_change_significant_figures(authored_responses):
+    assert passes(authored_responses[("n1-l1-14", 1)], "48400")
 
 
-def test_digit_separators_must_group_in_threes():
+def test_numbers_are_written_without_grouping():
+    # 400 thousand is written 400000 and no other way (William, 25 Dec 2026).
     spec = numeric("1250000")
-    for answer in ["1,250,000", "1 250 000", "1250000"]:
-        assert passes(spec, answer), answer
-    for answer in ["12,50,000", "1,250 000", "1.250.000", "1,2500,00"]:
+    assert passes(spec, "1250000")
+    for answer in ["1,250,000", "1 250 000", "1.250.000", "48\u2009400"]:
         result = check_answer(spec, answer)
         assert result["correct"] is False and result["error"], (answer, result)
-    assert not passes(spec, "125,000")
+    # A single comma is a decimal point, so "400,000" reads as 400.
+    assert passes(numeric("400"), "400,000")
+    assert not passes(numeric("400000"), "400,000")
+
+
+@pytest.mark.parametrize(("answer", "value"), [("1,2", "1.2"), ("0,75", "0.75"), (",5", "0.5"), ("-2,5", "-2.5"), ("12,5%", "0.125")])
+def test_comma_and_point_are_both_decimal_points(answer, value):
+    assert passes(numeric(value), answer), answer
+    assert passes(numeric(value), answer.replace(",", ".")), answer
+
+
+def test_decimal_comma_keeps_units_and_rounding():
+    assert passes(with_unit("2.5", "cm"), "2,5 cm")
     rounded = numeric("4188.8", mode="rounded_dp", rounding_precision=1)
-    assert passes(rounded, "4,188.8")
-    decimal_comma = check_answer(numeric("1.2"), "1,2")
-    assert decimal_comma["correct"] is False and decimal_comma["error"]
+    assert passes(rounded, "4188,8")
 
 
 def test_lesson_feedback_number_format_is_accepted(authored_responses):
     spec = authored_responses[("n1-lesson-07", "approximation-recall")]
-    assert passes(spec, "78,600")
-    assert passes(spec, "78 600")
+    assert passes(spec, "78600")
+    assert check_answer(spec, "78 600")["error"]
     assert not passes(spec, "78,500")
 
 
