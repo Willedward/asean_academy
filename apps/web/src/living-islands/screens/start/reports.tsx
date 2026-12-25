@@ -8,7 +8,7 @@ import { HornbillPortrait } from "../../components/hornbills";
 import { ISLANDS } from "../../course";
 import { EggBig, ShareSheet, tw } from "./ob-parts";
 import { useCompact } from "../../components/compact";
-import { BAND, compare, islandFor, labelOf, reasonFor, statusOf, TOPIC_STATUS, tutorsRead, type CompareRow, type FinalResult, type GroupScore, type ReadinessResult } from "./readiness-data";
+import { BAND, compare, islandFor, labelOf, noWeakSpot, reasonFor, statusOf, TOPIC_STATUS, tutorsRead, type CompareRow, type FinalResult, type GroupScore, type ReadinessResult } from "./readiness-data";
 
 /* ------------------------------------------------------------------------------------------------
  * The readiness reports (prototype newmod.js dgResultHtml, egmod.js egReport and egMeTab).
@@ -60,6 +60,7 @@ function Bars({ groups, level }: { groups: GroupScore[]; level: 1 | 2 }) {
 export function FirstReport({ r, stage, egg, inMe, actions, onStart }: { r: ReadinessResult; stage: Stage; egg?: boolean; inMe?: boolean; actions: ReactNode; onStart?: (target: string) => void }) {
   const start = r.start ?? r.recs[0], size = inMe ? 110 : 140;
   const isl = start && start.isl > -1 ? ISLANDS[start.isl] : undefined;
+  const allReady = noWeakSpot(r);
   const track = useTrack();
   const cc = useCompact() && !inMe, COLS = cc ? COLS_C : COLS_D;
   return (
@@ -77,7 +78,7 @@ export function FirstReport({ r, stage, egg, inMe, actions, onStart }: { r: Read
         <div className="flex flex-col gap-0.5 rounded-[16px] border-2 border-solid border-[#f2a93b] bg-[#fdebc8] px-[18px] py-3">
           <span className={tw.eye}>Start here · {start.t.code} {start.t.title}</span>
           <b className={`${tw.title} text-[22px] font-semibold`}>{isl ? `Island ${isl.n}, lesson ${start.lk + 1}: ` : ""}{start.lesson || start.t.title}</b>
-          <span className="text-[14px] text-[#4e6667]">Your one biggest fix: {start.got} of {start.max} marks here, your lowest Level 1 topic. {startHereLine(track)}</span>
+          <span className="text-[14px] text-[#4e6667]">{allReady ? `No weak spots: ${start.got} of ${start.max} marks here, and every topic is Ready.` : `Your one biggest fix: ${start.got} of ${start.max} marks here, your lowest Level 1 topic.`} {startHereLine(track)}</span>
           {onStart && isl && <button type="button" className={`${tw.kb} mt-1 ${cc ? "min-h-12 self-stretch" : "self-start"}`} onClick={() => onStart(`lesson:${isl.key}:${start.lk}`)}>Start here</button>}
         </div>
       )}
@@ -89,8 +90,8 @@ export function FirstReport({ r, stage, egg, inMe, actions, onStart }: { r: Read
         </div>
       </div>
       <div className={COLS}>
-        <div className={BOX}><h3 className={H3}>Strengths to keep using</h3><p className={BOX_P}>{r.strengths.length ? r.strengths.map((t) => `${t.code} ${t.title}`).join(", ") : "Your practice will build these as you go."}</p></div>
-        <div className={BOX}><h3 className={H3}>What to work on next</h3><p className={BOX_P}>{r.recs.map((x) => `${x.t.code} ${x.t.title} (Level ${x.t.level})`).join(", ")}</p></div>
+        <div className={BOX}><h3 className={H3}>Strengths to keep using</h3><p className={BOX_P}>{r.strengths.length ? r.strengths.map((t) => `${t.code} ${t.title} (Level ${t.level})`).join(", ") : "Your practice will build these as you go."}</p></div>
+        <div className={BOX}><h3 className={H3}>What to work on next</h3><p className={BOX_P}>{allReady ? "Nothing is weak. Keep practising on the map so every topic stays Ready." : r.recs.map((x) => `${x.t.code} ${x.t.title} (Level ${x.t.level})`).join(", ")}</p></div>
       </div>
       {cc && <div className={ACTS_C}>{actions}</div>}
     </div>
