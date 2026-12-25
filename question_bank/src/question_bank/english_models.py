@@ -23,8 +23,13 @@ ESSAY_PROMPT_KEY_PATTERN = r"^english-essay-prompt-[a-z0-9-]+$"
 ESSAY_RUBRIC_KEY_PATTERN = r"^english-essay-rubric-[a-z0-9-]+$"
 ROUTE_TAG_ORDER = ("full", "core", "sprint")
 ROUTE_SIZE_BOUNDS = {"core": (28, 32), "sprint": (14, 16)}
-REQUIRED_ROUTE_MODULES = {f"E{index}" for index in range(10)}
-REQUIRED_ROUTE_ANCHORS = {"E0.1", "E0.2", "E9.5"}
+# E7 and E9 were folded into the eight-lesson Essay Writing island (E6) on 25 December 2026.
+# Their database rows keep positions 7 and 9, so E8 must stay at position 8 and no module may
+# reuse those positions.
+CATALOGUE_MODULES = ("E0", "E1", "E2", "E3", "E4", "E5", "E6", "E8")
+CATALOGUE_LESSON_COUNT = 44
+REQUIRED_ROUTE_MODULES = set(CATALOGUE_MODULES)
+REQUIRED_ROUTE_ANCHORS = {"E0.1", "E0.2", "E6.8"}
 
 
 class EnglishModel(BaseModel):
@@ -356,13 +361,18 @@ class EnglishCurriculumCatalogue(EnglishModel):
 
     @model_validator(mode="after")
     def catalogue_is_complete_and_unique(self):
-        if [module.position for module in self.modules] != list(range(10)):
-            raise ValueError("The v1 catalogue must contain ordered modules E0 through E9")
-        if [module.module_code for module in self.modules] != [f"E{index}" for index in range(10)]:
-            raise ValueError("The v1 catalogue must contain modules E0 through E9")
+        expected = ", ".join(CATALOGUE_MODULES)
+        if [module.module_code for module in self.modules] != list(CATALOGUE_MODULES):
+            raise ValueError(f"The v1 catalogue must contain modules {expected} in order")
+        if any(
+            module.position != int(module.module_code[1:]) for module in self.modules
+        ):
+            raise ValueError("Each v1 module position must match its module number")
         lessons = [lesson for module in self.modules for lesson in module.lessons]
-        if len(lessons) != 51:
-            raise ValueError("The v1 catalogue must contain exactly 51 curriculum lessons")
+        if len(lessons) != CATALOGUE_LESSON_COUNT:
+            raise ValueError(
+                f"The v1 catalogue must contain exactly {CATALOGUE_LESSON_COUNT} curriculum lessons"
+            )
         for attr in ("lesson_code", "stable_key", "outcome_code"):
             values = [getattr(lesson, attr) for lesson in lessons]
             if len(values) != len(set(values)):
@@ -373,7 +383,7 @@ class EnglishCurriculumCatalogue(EnglishModel):
             for route in ROUTE_TAG_ORDER
         }
         if len(route_codes["full"]) != len(lessons):
-            raise ValueError("The Full route must contain all 51 curriculum lessons")
+            raise ValueError("The Full route must contain every curriculum lesson")
         if not route_codes["sprint"] <= route_codes["core"]:
             raise ValueError("Every Sprint lesson must also belong to the Core route")
 
@@ -388,7 +398,7 @@ class EnglishCurriculumCatalogue(EnglishModel):
             if modules != REQUIRED_ROUTE_MODULES:
                 missing = sorted(REQUIRED_ROUTE_MODULES - modules)
                 raise ValueError(
-                    f"The {route.title()} route must cover modules E0 through E9; missing {missing}"
+                    f"The {route.title()} route must cover every catalogue module; missing {missing}"
                 )
             if not REQUIRED_ROUTE_ANCHORS <= route_codes[route]:
                 missing = sorted(REQUIRED_ROUTE_ANCHORS - route_codes[route])
