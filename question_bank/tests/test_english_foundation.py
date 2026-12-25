@@ -2969,7 +2969,7 @@ def test_every_banked_cloze_bank_hides_the_gap_order(english_root):
         _quality_question(english_root, path.stem)
         for path in sorted((english_root / "questions").glob("eb-*.json"))
     ]
-    assert len(questions) == 50
+    assert len(questions) == 54
     assert not [
         finding
         for finding in english_quality_findings(questions, [], [])
