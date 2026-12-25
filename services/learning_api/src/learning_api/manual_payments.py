@@ -1484,6 +1484,14 @@ def _safe(call):
         raise HTTPException(exc.status, detail={"code": exc.code, "message": str(exc)}) from exc
 
 
+def _wait_words(seconds: int) -> str:
+    """How long a parent must wait, in words: "about 40 minutes", "about 3 hours"."""
+    minutes = max(1, -(-int(seconds) // 60))
+    if minutes < 90:
+        return "about 1 minute" if minutes == 1 else f"about {minutes} minutes"
+    return f"about {round(minutes / 60)} hours"
+
+
 def _limit(request: Request, policy_key: str, raw: str) -> None:
     settings = request.app.state.settings
     if not settings.rate_limits_enabled:
@@ -1494,7 +1502,8 @@ def _limit(request: Request, policy_key: str, raw: str) -> None:
         request_id=current_request_id(request), path=request.url.path,
     )
     if not decision.allowed:
-        raise HTTPException(429, detail={"code": "rate_limit_exceeded", "message": "Too many tries. Try again later."},
+        wait = _wait_words(decision.retry_after_seconds)
+        raise HTTPException(429, detail={"code": "rate_limit_exceeded", "message": f"Too many tries. Try again in {wait}."},
                             headers={"Retry-After": str(decision.retry_after_seconds)})
 
 
