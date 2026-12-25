@@ -1,34 +1,82 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n2-lesson-01",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n2",
   "position": 1,
-  "status": "published",
+  "status": "draft",
   "title": "Ratios involving rational numbers",
-  "summary": "Interpret ordered ratios and form equivalent ratios when quantities include integers, fractions, decimals and different units.",
+  "summary": "Read a ratio in the right order, change quantities to the same unit, clear decimals, fractions and mixed numbers to write a ratio of whole numbers, and use equivalent ratios to find a missing amount or share a total, checking every answer by hand.",
   "outcomes": [
     "2.1"
   ],
   "prerequisite_lessons": [],
-  "estimated_minutes": 35,
+  "estimated_minutes": 60,
   "objectives": [
-    "Interpret the order and meaning of each term in a ratio.",
-    "Compare rational quantities by converting them to a common unit or a convenient integer ratio.",
-    "Use one scale factor to form an equivalent ratio or find a missing term."
+    "Interpret the order and meaning of each term in a ratio, change the quantities to the same unit, and say how many times as big one quantity is as another.",
+    "Write a ratio of decimals, fractions or mixed numbers as an equivalent ratio of whole numbers in its simplest form.",
+    "Use one scale factor or the value of one part to find a missing term, find an amount, share a total in a ratio of two or three terms, and combine two ratios."
   ],
   "mastery_policy_key": "n2-default-v1",
   "sections": [
     {
-      "stable_key": "ratio-meaning-and-order",
+      "stable_key": "n2-01-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "A ratio is an ordered comparison",
+      "title": "Key ideas: what a ratio means",
       "blocks": [
         {
           "type": "text",
-          "text": "A ratio compares quantities in a stated order. In the ratio "
+          "text": "A ratio compares two or more quantities. The ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3:2"
+        },
+        {
+          "type": "text",
+          "text": " (read \"3 to 2\") means: for every 3 of the first thing, there are 2 of the second thing.\n\nRule 1: the order matters. If a class has 15 boys and 10 girls, then boys : girls "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 15:10"
+        },
+        {
+          "type": "text",
+          "text": ", but girls : boys "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 10:15"
+        },
+        {
+          "type": "text",
+          "text": ". Write the terms in the order of the words in the question.\n\nRule 2: use the same unit. A ratio has no unit, but only after both quantities are in the same unit."
+        },
+        {
+          "type": "display_math",
+          "latex": "1.5 \\text{ kg} : 600 \\text{ g} = 1500 \\text{ g} : 600 \\text{ g} = 1500:600"
+        },
+        {
+          "type": "text",
+          "text": "Rule 3: multiplying or dividing every term by the same number gives an equivalent ratio. It means the same comparison."
+        },
+        {
+          "type": "display_math",
+          "latex": "15:10 = 3:2 = 6:4 = 1.5:1"
+        },
+        {
+          "type": "text",
+          "text": "Why: this is like equivalent fractions. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{15}{10} = \\frac{3}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", because we divide the top and the bottom by 5. A ratio "
         },
         {
           "type": "inline_math",
@@ -36,19 +84,111 @@
         },
         {
           "type": "text",
-          "text": ", the first term describes the first named quantity and the second term describes the second named quantity. Reversing the order changes the meaning. Ratios have no unit only after the quantities have been expressed in the same unit. For example, "
+          "text": " compares the same way as the fraction "
         },
         {
           "type": "inline_math",
-          "latex": "1.5\\text{ kg}:600\\text{ g}"
+          "latex": "\\frac{a}{b}"
         },
         {
           "type": "text",
-          "text": " must first become "
+          "text": ".\n\n\"How many times as much\": if "
         },
         {
           "type": "inline_math",
-          "latex": "1500\\text{ g}:600\\text{ g}"
+          "latex": "A:B = a:b"
+        },
+        {
+          "type": "text",
+          "text": ", then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{a}{b}"
+        },
+        {
+          "type": "text",
+          "text": " times as much as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": ". For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15:10"
+        },
+        {
+          "type": "text",
+          "text": " means the boys are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{15}{10} = 1.5"
+        },
+        {
+          "type": "text",
+          "text": " times as many as the girls."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-01-units",
+      "position": 2,
+      "type": "explanation",
+      "title": "Same units first, and \"how many times as much\"",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Change the bigger unit into the smaller unit, so the numbers are easy."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l} \\text{unit} & \\text{in the smaller unit} \\\\ \\hline 1 \\text{ kg} & 1000 \\text{ g} \\\\ 1 \\text{ m} & 100 \\text{ cm} \\\\ 1 \\text{ litre} & 1000 \\text{ ml} \\\\ 1 \\text{ hour} & 60 \\text{ minutes} \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.4 \\text{ m} : 75 \\text{ cm} = 240 \\text{ cm} : 75 \\text{ cm} = 240:75"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nHow many times as much: divide the first quantity by the second. Clear the decimals first (Lesson 4)."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{2.4}{0.8} = \\frac{24}{8} = 3, \\qquad \\frac{5}{6} \\div \\frac{1}{3} = \\frac{5}{6} \\times \\frac{3}{1} = \\frac{15}{6} = 2.5"
+        },
+        {
+          "type": "text",
+          "text": "Why dividing works: \"how many times\" asks how many 0.8s fit into 2.4. That is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.4 \\div 0.8"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nSo a basket with 2.4 kg of oranges and 0.8 kg of limes has 3 times as much orange as lime. The ratio oranges : limes is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3:1"
         },
         {
           "type": "text",
@@ -57,26 +197,138 @@
       ]
     },
     {
-      "stable_key": "rational-ratio-method",
-      "position": 2,
-      "type": "explanation",
-      "title": "Clear decimals and fractions without changing the comparison",
-      "blocks": [
+      "stable_key": "n2-01-check-times",
+      "position": 3,
+      "type": "active_recall",
+      "title": "Quick check: how many times as much?",
+      "prompt": [
         {
           "type": "text",
-          "text": "Multiplying every term by the same positive number produces an equivalent ratio. For decimals, multiply by a power of 10 that clears all decimal places. For fractions, multiply by a common multiple of the denominators. Then divide every integer term by their highest common factor. Never scale only one term."
+          "text": "A tank holds 3.6 litres of water. A bottle holds 0.45 litres. How many times as much water does the tank hold as the bottle? Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Divide: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3.6}{0.45}"
+        },
+        {
+          "type": "text",
+          "text": ". Multiply the top and the bottom by 100: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{360}{45} = 8"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.45 \\times 8 = 3.6"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 0.125, which divides the bottle by the tank. \"The tank as the bottle\" means tank ÷ bottle."
         }
       ]
     },
     {
-      "stable_key": "decimal-ratio-example",
-      "position": 3,
+      "stable_key": "n2-01-whole-numbers",
+      "position": 4,
+      "type": "explanation",
+      "title": "Writing a ratio with whole numbers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A ratio is easiest to use when its terms are whole numbers with no common factor. This is its simplest form.\n\nDecimals: multiply every term by 10, 100, … so that no decimal is left."
+        },
+        {
+          "type": "display_math",
+          "latex": "0.75:1.2 = 75:120 \\quad (\\times 100)"
+        },
+        {
+          "type": "text",
+          "text": "Fractions: multiply every term by the LCM of the bottoms (Lesson 2)."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{2}{3} : \\frac{5}{6} = 4:5 \\quad (\\times 6, \\text{ because } \\tfrac{2}{3} \\times 6 = 4 \\text{ and } \\tfrac{5}{6} \\times 6 = 5)"
+        },
+        {
+          "type": "text",
+          "text": "Mixed numbers: change them into improper fractions first, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1\\frac{1}{4} = \\frac{5}{4}"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nThen divide every term by the HCF of the terms (Lesson 2)."
+        },
+        {
+          "type": "display_math",
+          "latex": "75:120 = 5:8 \\quad (\\div 15)"
+        },
+        {
+          "type": "text",
+          "text": "Why we multiply every term: if you multiply only one term, the comparison changes. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:2"
+        },
+        {
+          "type": "text",
+          "text": " means the second is double the first. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10:2"
+        },
+        {
+          "type": "text",
+          "text": " means something very different."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-01-method",
+      "position": 5,
+      "type": "explanation",
+      "title": "A method that works every time: simplify a ratio",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Step 1. Write the terms in the order of the question.\nStep 2. Change all the quantities into the same unit.\nStep 3. Change mixed numbers into improper fractions.\nStep 4. Clear the decimals (× 10, 100, …) or the fractions (× the LCM of the bottoms). Multiply every term.\nStep 5. Divide every term by the HCF.\nStep 6. Check: the terms are whole numbers with no common factor, and the first term divided by the second gives the same value as at the start."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-01-example-1",
+      "position": 6,
       "type": "worked_example",
-      "title": "Worked example: compare decimal lengths",
+      "title": "Example 1 (basic): decimals and fractions",
       "prompt": [
         {
           "type": "text",
-          "text": "Write "
+          "text": "Write each ratio in its simplest form, with whole numbers.\n(a) "
         },
         {
           "type": "inline_math",
@@ -84,7 +336,11 @@
         },
         {
           "type": "text",
-          "text": " as a ratio in its simplest integer form."
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3}:\\frac{5}{6}"
         }
       ],
       "steps": [
@@ -93,11 +349,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiply both terms by 100 to remove the decimals."
+              "text": "(a) The most decimal places is two (in 0.75), so multiply both terms by 100."
             },
             {
               "type": "display_math",
-              "latex": "0.75:1.2=75:120"
+              "latex": "0.75:1.2 = 75:120"
             }
           ]
         },
@@ -106,50 +362,71 @@
           "content": [
             {
               "type": "text",
-              "text": "The highest common factor of 75 and 120 is 15."
+              "text": "The HCF of 75 and 120 is 15, because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "75 = 3 \\times 5^2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "120 = 2^3 \\times 3 \\times 5"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "75:120=(75\\div15):(120\\div15)=5:8"
+              "latex": "75:120 = 5:8"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The bottoms are 3 and 6. The LCM is 6, so multiply both terms by 6."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{2}{3} \\times 6 = 4, \\qquad \\frac{5}{6} \\times 6 = 5, \\qquad \\frac{2}{3}:\\frac{5}{6} = 4:5"
+            },
+            {
+              "type": "text",
+              "text": "4 and 5 have no common factor, so this is the simplest form."
             }
           ]
         }
       ],
-      "verification_note": "Both original terms are multiplied by the same factor, and 5 and 8 have no common factor greater than 1."
+      "verification_note": "(a) 0.75 ÷ 1.2 = 75 ÷ 120 = 0.625, and 5 ÷ 8 = 0.625. The value is the same. (b) (2/3) ÷ (5/6) = 2/3 × 6/5 = 12/15 = 4/5, the same as 4 ÷ 5."
     },
     {
-      "stable_key": "equivalent-ratio-example",
-      "position": 4,
+      "stable_key": "n2-01-example-2",
+      "position": 7,
       "type": "worked_example",
-      "title": "Worked example: find a missing term",
+      "title": "Example 2: mixed numbers and units",
       "prompt": [
         {
           "type": "text",
-          "text": "The ratios "
+          "text": "Write each ratio in its simplest form.\n(a) "
         },
         {
           "type": "inline_math",
-          "latex": "1.2:1.8"
+          "latex": "1\\frac{1}{4}:0.6"
         },
         {
           "type": "text",
-          "text": " and "
+          "text": "\n(b) "
         },
         {
           "type": "inline_math",
-          "latex": "x:15"
-        },
-        {
-          "type": "text",
-          "text": " are equivalent. Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "latex": "2.4 \\text{ m} : 75 \\text{ cm}"
         }
       ],
       "steps": [
@@ -158,11 +435,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Simplify the known ratio."
+              "text": "(a) Way 1: change both into fractions. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1\\frac{1}{4} = \\frac{5}{4}"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.6 = \\frac{3}{5}"
+            },
+            {
+              "type": "text",
+              "text": ". The LCM of 4 and 5 is 20."
             },
             {
               "type": "display_math",
-              "latex": "1.2:1.8=2:3"
+              "latex": "\\frac{5}{4} \\times 20 = 25, \\qquad \\frac{3}{5} \\times 20 = 12, \\qquad\\text{so}\\quad 25:12"
             }
           ]
         },
@@ -171,41 +464,94 @@
           "content": [
             {
               "type": "text",
-              "text": "The second term is scaled from 3 to 15 by multiplying by 5, so apply the same scale factor to the first term."
+              "text": "Way 2: change both into decimals. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1\\frac{1}{4} = 1.25"
+            },
+            {
+              "type": "text",
+              "text": ". Multiply by 100, then divide by the HCF, 5."
             },
             {
               "type": "display_math",
-              "latex": "x=2\\times5=10"
+              "latex": "1.25:0.6 = 125:60 = 25:12"
+            },
+            {
+              "type": "text",
+              "text": "Both ways give the same answer. 25 and 12 have no common factor."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Same unit first: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2.4 \\text{ m} = 240 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "240:75"
+            },
+            {
+              "type": "text",
+              "text": "The HCF of 240 and 75 is 15."
+            },
+            {
+              "type": "display_math",
+              "latex": "240:75 = 16:5"
+            },
+            {
+              "type": "text",
+              "text": "Why not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2.4:75"
+            },
+            {
+              "type": "text",
+              "text": ": that would compare metres with centimetres, which gives a wrong comparison."
             }
           ]
         }
       ],
-      "verification_note": "The fractions 10/15 and 2/3 are equal, so the completed ratio is equivalent."
+      "verification_note": "(a) 25 ÷ 12 = 2.0833…, and 1.25 ÷ 0.6 = 125 ÷ 60 = 2.0833… The values match. (b) 16 × 15 = 240 and 5 × 15 = 75, so 16:5 scales back to 240:75."
     },
     {
-      "stable_key": "rational-ratio-recall",
-      "position": 5,
+      "stable_key": "n2-01-check-simplest",
+      "position": 8,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: simplest form",
       "prompt": [
         {
           "type": "text",
-          "text": "Express "
+          "text": "Write "
         },
         {
           "type": "inline_math",
-          "latex": "1.5\\text{ kg}:600\\text{ g}"
+          "latex": "0.48:1.2"
         },
         {
           "type": "text",
-          "text": " as a ratio in its simplest form."
+          "text": " in its simplest form, with whole numbers. Type the ratio with a colon, for example 3:4."
         }
       ],
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "exact_ratio",
-        "canonical_expression": "5:2",
-        "canonical_latex": "5:2",
+        "canonical_expression": "2:5",
+        "canonical_latex": "2:5",
         "variables": [],
         "domain_constraints": [
           "positive ratio terms"
@@ -219,19 +565,1418 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Convert 1.5 kg to 1500 g, then divide both terms of 1500:600 by 300 to obtain 5:2."
+          "text": "Multiply both terms by 100: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "48:120"
+        },
+        {
+          "type": "text",
+          "text": ". The HCF of 48 and 120 is 24, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "48:120 = 2:5"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.48 \\div 1.2 = 0.4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\div 5 = 0.4"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4:10"
+        },
+        {
+          "type": "text",
+          "text": ", which is equal but not in its simplest form. Divide by 2 again."
         }
       ]
     },
     {
-      "stable_key": "rational-ratio-summary",
-      "position": 6,
-      "type": "summary",
-      "title": "Method checklist",
+      "stable_key": "n2-01-missing-term",
+      "position": 9,
+      "type": "explanation",
+      "title": "Finding a missing term or an amount",
       "blocks": [
         {
           "type": "text",
-          "text": "Keep the named order. Convert quantities to the same unit. Clear decimals or fractions by multiplying every term by the same positive factor. Simplify only after the quantities are comparable, and check equivalent ratios with a common scale factor."
+          "text": "Way 1: a scale factor. If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2:3 = x:15"
+        },
+        {
+          "type": "text",
+          "text": ", the second term is multiplied by 5 (from 3 to 15). So the first term is multiplied by 5 too: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2 \\times 5 = 10"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWay 2: the value of one part. If red paint : white paint "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 2:5"
+        },
+        {
+          "type": "text",
+          "text": " and there are 10 litres of white paint, then 5 parts "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 10"
+        },
+        {
+          "type": "text",
+          "text": " litres. So 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 2"
+        },
+        {
+          "type": "text",
+          "text": " litres, and red paint "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 2 \\times 2 = 4"
+        },
+        {
+          "type": "text",
+          "text": " litres.\n\nWhy we simplify first: with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.6:1.5"
+        },
+        {
+          "type": "text",
+          "text": ", it is hard to see the scale factor. After simplifying, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.6:1.5 = 6:15 = 2:5"
+        },
+        {
+          "type": "text",
+          "text": ", and the parts are whole numbers.\n\nAlways check that the answer makes sense. If white is the bigger term, there must be less red paint than white paint."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-01-example-3",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 3: a missing term and an amount",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) The ratios "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.4:3.5"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x:20"
+        },
+        {
+          "type": "text",
+          "text": " are equivalent. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Rice and flour are used in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}:\\frac{5}{8}"
+        },
+        {
+          "type": "text",
+          "text": ". Sari uses 18 kg of rice. Find the mass of flour she uses."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Simplify the known ratio. Multiply by 10, then divide by the HCF, 7."
+            },
+            {
+              "type": "display_math",
+              "latex": "1.4:3.5 = 14:35 = 2:5"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The second term goes from 5 to 20, so the scale factor is 4."
+            },
+            {
+              "type": "display_math",
+              "latex": "x = 2 \\times 4 = 8"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The LCM of 4 and 8 is 8. Multiply both terms by 8."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{3}{4} \\times 8 = 6, \\qquad \\frac{5}{8} \\times 8 = 5, \\qquad \\text{rice : flour} = 6:5"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Rice is 6 parts, and 6 parts "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 18"
+            },
+            {
+              "type": "text",
+              "text": " kg. So 1 part "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 3"
+            },
+            {
+              "type": "text",
+              "text": " kg."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{flour} = 5 \\times 3 = 15 \\text{ kg}"
+            },
+            {
+              "type": "text",
+              "text": "Why this makes sense: rice has more parts than flour, so there is less flour than rice."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 8:20 = 2:5 (divide by 4), and 1.4:3.5 = 2:5, so the ratios are equivalent. (b) 18:15 = 6:5 (divide by 3). Also 18 ÷ (3/4) = 24 and 15 ÷ (5/8) = 24: both give the same scale."
+    },
+    {
+      "stable_key": "n2-01-check-amount",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: find an amount",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Oats and nuts are mixed in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{5}:0.7"
+        },
+        {
+          "type": "text",
+          "text": ". Budi uses 16 kg of oats. Find the mass of nuts, in kg. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "28",
+        "canonical_latex": "28",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{5} = 0.4"
+        },
+        {
+          "type": "text",
+          "text": ", so the ratio is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.4:0.7 = 4:7"
+        },
+        {
+          "type": "text",
+          "text": ". Oats are 4 parts, so 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 16 \\div 4 = 4"
+        },
+        {
+          "type": "text",
+          "text": " kg. Nuts "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 7 \\times 4 = 28"
+        },
+        {
+          "type": "text",
+          "text": " kg. A common wrong answer is 9.14…, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "16 \\times 4 \\div 7"
+        },
+        {
+          "type": "text",
+          "text": ", which swaps the parts for oats and nuts."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-01-sharing",
+      "position": 12,
+      "type": "explanation",
+      "title": "Sharing a total, three terms and combining ratios",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sharing a total. To share 45 in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2:3"
+        },
+        {
+          "type": "text",
+          "text": ", add the parts: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 + 3 = 5"
+        },
+        {
+          "type": "text",
+          "text": " parts. Then 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 45 \\div 5 = 9"
+        },
+        {
+          "type": "text",
+          "text": ". The shares are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 9 = 18"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 9 = 27"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWhy add the parts: the two shares together make the whole total, so the total is all 5 parts.\n\nThree terms. A ratio can have three terms, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9:6:2"
+        },
+        {
+          "type": "text",
+          "text": ". Clear the fractions in the same way: multiply all three terms by the LCM of the bottoms."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{1}{2} : \\frac{1}{3} : \\frac{1}{9} = 9:6:2 \\quad (\\times 18)"
+        },
+        {
+          "type": "text",
+          "text": "Combining two ratios. If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A:B = 2:3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B:C = 4:3"
+        },
+        {
+          "type": "text",
+          "text": ", the B terms are different. Make them the same, using the LCM of 3 and 4, which is 12."
+        },
+        {
+          "type": "display_math",
+          "latex": "A:B = 8:12 \\;(\\times 4), \\qquad B:C = 12:9 \\;(\\times 3), \\qquad A:B:C = 8:12:9"
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-01-example-4",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 4: share a total",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a:b = 1\\frac{1}{2}:2\\frac{1}{4}"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a + b = 85"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Change the mixed numbers into improper fractions."
+            },
+            {
+              "type": "display_math",
+              "latex": "1\\frac{1}{2} = \\frac{3}{2}, \\qquad 2\\frac{1}{4} = \\frac{9}{4}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The LCM of 2 and 4 is 4. Multiply both terms by 4, then divide by the HCF, 3."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{3}{2}:\\frac{9}{4} = 6:9 = 2:3"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add the parts: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 + 3 = 5"
+            },
+            {
+              "type": "text",
+              "text": " parts "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 85"
+            },
+            {
+              "type": "text",
+              "text": ". So 1 part "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 85 \\div 5 = 17"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "a = 2 \\times 17 = 34, \\qquad b = 3 \\times 17 = 51"
+            }
+          ]
+        }
+      ],
+      "verification_note": "a + b = 34 + 51 = 85. Also 34:51 = 2:3 (divide by 17), and 1½ ÷ 2¼ = (3/2) × (4/9) = 2/3. So the shares are in the right ratio."
+    },
+    {
+      "stable_key": "n2-01-example-5",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 5: three terms and combining ratios",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Share 102 marbles in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}:\\frac{1}{3}:\\frac{1}{9}"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A:B = 0.6:0.9"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B:C = \\frac{2}{5}:0.3"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A:C"
+        },
+        {
+          "type": "text",
+          "text": " in its simplest form."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The LCM of 2, 3 and 9 is 18. Multiply all three terms by 18."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{1}{2} \\times 18 = 9, \\qquad \\frac{1}{3} \\times 18 = 6, \\qquad \\frac{1}{9} \\times 18 = 2"
+            },
+            {
+              "type": "text",
+              "text": "So the ratio is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9:6:2"
+            },
+            {
+              "type": "text",
+              "text": ". That is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9 + 6 + 2 = 17"
+            },
+            {
+              "type": "text",
+              "text": " parts."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "1 part "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 102 \\div 17 = 6"
+            },
+            {
+              "type": "text",
+              "text": ". The shares are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9 \\times 6 = 54"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6 \\times 6 = 36"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 6 = 12"
+            },
+            {
+              "type": "text",
+              "text": " marbles."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Simplify each ratio first."
+            },
+            {
+              "type": "display_math",
+              "latex": "A:B = 0.6:0.9 = 6:9 = 2:3, \\qquad B:C = 0.4:0.3 = 4:3"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Make the B terms the same. The LCM of 3 and 4 is 12."
+            },
+            {
+              "type": "display_math",
+              "latex": "A:B = 8:12, \\qquad B:C = 12:9, \\qquad A:B:C = 8:12:9"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A:C = 8:9"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy not just "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2:3"
+            },
+            {
+              "type": "text",
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4:3"
+            },
+            {
+              "type": "text",
+              "text": ": the B in the first ratio is 3 parts, but the B in the second is 4 parts. A ratio can only be joined when the shared term is the same number."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 54 + 36 + 12 = 102, and 54:36:12 = 9:6:2 (divide by 6). (b) A:B = 8:12 = 2:3 and B:C = 12:9 = 4:3, so both given ratios are still true."
+    },
+    {
+      "stable_key": "n2-01-check-share",
+      "position": 15,
+      "type": "active_recall",
+      "title": "Quick check: share a total",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x:y = 0.4:1\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x + y = 76"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "60",
+        "canonical_latex": "60",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "1\\frac{1}{2} = 1.5"
+        },
+        {
+          "type": "text",
+          "text": ", so the ratio is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.4:1.5 = 4:15"
+        },
+        {
+          "type": "text",
+          "text": ". That is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 + 15 = 19"
+        },
+        {
+          "type": "text",
+          "text": " parts, and 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 76 \\div 19 = 4"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 15 \\times 4 = 60"
+        },
+        {
+          "type": "text",
+          "text": " (and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 16"
+        },
+        {
+          "type": "text",
+          "text": "). A common wrong answer is 16, which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-01-example-6",
+      "position": 16,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): two clubs",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In club A, the ratio of boys to girls is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.8:1.2"
+        },
+        {
+          "type": "text",
+          "text": ". In club B, it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1\\frac{1}{2}:\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". Altogether the two clubs have the same number of boys as girls. There are more than 40 but fewer than 50 members altogether. How many members does club A have?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Simplify both ratios."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{A: } 0.8:1.2 = 8:12 = 2:3, \\qquad \\text{B: } \\frac{3}{2}:\\frac{1}{2} = 3:1 \\;(\\times 2)"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Club A has 2 parts of boys and 3 parts of girls, so 1 \"A part\" more girls than boys. Club B has 3 parts of boys and 1 part of girls, so 2 \"B parts\" more boys than girls.\nThe totals of boys and girls are equal, so the extra girls in A equal the extra boys in B."
+            },
+            {
+              "type": "display_math",
+              "latex": "1 \\text{ A part} = 2 \\text{ B parts}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write everything in B parts. Club A: boys "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 2 = 4"
+            },
+            {
+              "type": "text",
+              "text": ", girls "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 2 = 6"
+            },
+            {
+              "type": "text",
+              "text": ", so 10 B parts. Club B: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 + 1 = 4"
+            },
+            {
+              "type": "text",
+              "text": " B parts."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{total} = 10 + 4 = 14 \\text{ B parts}"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "The total is a multiple of 14 between 40 and 50. The multiples of 14 are 28, 42, 56, …, so the total is 42. Then 1 B part "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 42 \\div 14 = 3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{club A} = 10 \\times 3 = 30 \\text{ members}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Club A: 12 boys and 18 girls (12:18 = 2:3). Club B: 9 boys and 3 girls (9:3 = 3:1). Boys: 12 + 9 = 21. Girls: 18 + 3 = 21. Equal, and 30 + 12 = 42 is between 40 and 50."
+    },
+    {
+      "stable_key": "n2-01-mistakes",
+      "position": 17,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: writing the terms in the wrong order.\nWrong working: \"Girls : boys for 15 boys and 10 girls is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15:10"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the order of the words gives the order of the terms: girls : boys "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 10:15 = 2:3"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: write the words above the numbers, such as \"girls : boys\".\n\nMistake 2: mixing units.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.4 \\text{ m} : 75 \\text{ cm} = 2.4:75 = 8:250"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: change to the same unit first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "240:75 = 16:5"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: write the unit next to each number before you start.\n\nMistake 3: multiplying only one term.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.75:1.2 = 75:1.2"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: multiply every term by 100: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "75:120"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the value "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{a}{b}"
+        },
+        {
+          "type": "text",
+          "text": " must not change. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.75 \\div 1.2 = 0.625"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "75 \\div 1.2 = 62.5"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 4: stopping before the simplest form.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.48:1.2 = 48:120 = 4:10"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: 4 and 10 still have a common factor 2. The simplest form is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2:5"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: check that the HCF of the terms is 1.\n\nMistake 5: using the total as one term.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "a:b = 2:3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a + b = 85"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = \\frac{2}{3} \\times 85"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " is 2 out of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 + 3 = 5"
+        },
+        {
+          "type": "text",
+          "text": " parts, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = \\frac{2}{5} \\times 85 = 34"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: add your shares. They must make the total.\n\nMistake 6: dividing by the wrong number of parts.\nWrong working: \"Oats : nuts "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 4:7"
+        },
+        {
+          "type": "text",
+          "text": " with 16 kg of oats, so 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 16 \\div 7"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the 16 kg is the oats, which is 4 parts. 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 16 \\div 4 = 4"
+        },
+        {
+          "type": "text",
+          "text": " kg.\nHow to spot it: match each amount with its own term.\n\nMistake 7: using only the tops of fractions with different bottoms.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3}:\\frac{5}{6} = 2:5"
+        },
+        {
+          "type": "text",
+          "text": ", just use the tops.\"\nWhy it is wrong: the bottoms are different. Multiply by the LCM, 6: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4:5"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: you may use the tops only when the bottoms are the same.\n\nMistake 8: joining two ratios with different middle terms.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "A:B = 2:3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B:C = 4:3"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A:B:C = 2:3:3"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A:C = 2:3"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: B is 3 parts in one ratio and 4 parts in the other. Use the LCM 12: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A:B:C = 8:12:9"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the shared term must be the same number in both ratios."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-01-exam-tips",
+      "position": 18,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"A to B\" or \"A : B\" means A first. \"How many times as much is A as B\" means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A \\div B"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"In its simplest form\" means whole numbers with no common factor, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2:5"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4:10"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.4:1"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"Shared in the ratio\" means the shares add up to the total.\n• Check the units in the question. Change them before you write the ratio.\n\nLayout. Write the names above the terms, such as \"rice : flour\". Write \"1 part =\" on its own line before you find the shares.\n\nCheck your answer by hand:\n1. Divide the first term by the second, before and after simplifying. The value must be the same.\n2. Check that the HCF of the terms is 1.\n3. For shares, add them. They must make the total.\n4. Ask whether the answer makes sense: the bigger term must give the bigger amount.\n\nTyping answers. Type a ratio with a colon, for example 3:4. Type an amount as a number only, for example 28. For a decimal, you can type a point or a comma, for example 2.5 or 2,5."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-01-check-challenge",
+      "position": 19,
+      "type": "active_recall",
+      "title": "Challenge check: the coins",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Some coins are to be shared among three children. A note says that the eldest gets "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " of the coins, the middle child "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{4}"
+        },
+        {
+          "type": "text",
+          "text": " and the youngest "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{6}"
+        },
+        {
+          "type": "text",
+          "text": ". These fractions do not add up to 1, so instead all the coins are shared in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}:\\frac{1}{4}:\\frac{1}{6}"
+        },
+        {
+          "type": "text",
+          "text": ". The youngest child then gets 2 more coins than the note said. How many coins are there? Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "132",
+        "canonical_latex": "132",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Multiply by 12, the LCM of 2, 4 and 6: the ratio is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6:3:2"
+        },
+        {
+          "type": "text",
+          "text": ", which is 11 parts. The youngest gets "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{11}"
+        },
+        {
+          "type": "text",
+          "text": " of the coins, but the note said "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{6}"
+        },
+        {
+          "type": "text",
+          "text": ". The difference is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{11} - \\frac{1}{6} = \\frac{12}{66} - \\frac{11}{66} = \\frac{1}{66}"
+        },
+        {
+          "type": "text",
+          "text": " of the coins, and this is 2 coins. So there are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 66 = 132"
+        },
+        {
+          "type": "text",
+          "text": " coins. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{6}"
+        },
+        {
+          "type": "text",
+          "text": " of 132 is 22, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{11}"
+        },
+        {
+          "type": "text",
+          "text": " of 132 is 24, which is 2 more. A common wrong answer is 22, which is the youngest child's share from the note."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-01-summary",
+      "position": 20,
+      "type": "summary",
+      "title": "Summary: ratios with rational numbers on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Meaning: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a:b"
+        },
+        {
+          "type": "text",
+          "text": " means \"for every "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " of the first, there are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " of the second\". Keep the order of the words. Use the same unit for both quantities.\n\nHow many times as much: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A \\div B"
+        },
+        {
+          "type": "text",
+          "text": " times as much as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.4 \\div 0.8 = 3"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nEquivalent ratios: multiply or divide every term by the same number. Clear decimals with × 10, 100, …; clear fractions with × the LCM of the bottoms; change mixed numbers into improper fractions first. Then divide by the HCF.\n\nMissing term: use one scale factor ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "2:5 = x:20"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 8"
+        },
+        {
+          "type": "text",
+          "text": "), or find the value of 1 part.\n\nSharing: add the parts, find 1 part, then multiply. Three terms work the same way: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}:\\frac{1}{3}:\\frac{1}{9} = 9:6:2"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nCombining: make the shared term the same with the LCM: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A:B = 2:3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B:C = 4:3"
+        },
+        {
+          "type": "text",
+          "text": " give "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8:12:9"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWatch out for: the wrong order, mixed units, multiplying only one term, stopping before the simplest form, and dividing by the total instead of the number of parts."
         }
       ]
     }
@@ -240,9 +1985,9 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-10T18:45:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
-    "reviewed_at": "2026-10-11T19:45:09+08:00",
-    "reviewed_by": "William Edward Sugiharto",
-    "review_notes": "Approved for Mathematics and editorial review."
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Revision 2: full lesson notes rewritten to the pilot standard (December 2026). The lesson was published at revision 1, so it goes back to draft for new approval. No diagram: the ratio tables are KaTeX arrays. Awaiting founder approval and Mathematics and editorial review."
   }
 }
