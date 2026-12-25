@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "n5-l5-717",
   "bank_key": "g3-sec1-n5-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -246,15 +246,19 @@
       "primary_outcome": "5.4",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "180/11",
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "180/11",
         "canonical_latex": "\\frac{180}{11}",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "simplest_fraction"
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "minutes",
+          "accepted": [
+            "minutes"
+          ],
+          "required": false
         }
       },
       "hints": [
@@ -462,6 +466,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
+    "review_notes": "Changed on 25 Dec 2026 after the second maths audit: part (c) accepts a mixed number (16 4/11) as well as 180/11. Needs re-approval before publishing again."
   }
 }

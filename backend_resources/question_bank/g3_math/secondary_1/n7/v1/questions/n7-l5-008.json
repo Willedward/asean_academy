@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "n7-l5-008",
   "bank_key": "g3-sec1-n7-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -8,7 +8,7 @@
   "topic_code": "N7",
   "primary_outcome": "7.3",
   "title": "Draining a tank",
-  "difficulty": 5,
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -39,7 +39,13 @@
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "hours",
+          "accepted": [
+            "hours"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -69,7 +75,7 @@
           "content": [
             {
               "type": "text",
-              "text": "One pump drains "
+              "text": "Two pumps and the leak empty "
             },
             {
               "type": "inline_math",
@@ -77,7 +83,7 @@
             },
             {
               "type": "text",
-              "text": " − "
+              "text": " of the tank an hour, and one pump and the leak "
             },
             {
               "type": "inline_math",
@@ -85,39 +91,39 @@
             },
             {
               "type": "text",
-              "text": " = "
+              "text": ". So one pump empties "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{1}{24}"
+              "latex": "\\frac{1}{8}-\\frac{1}{12}=\\frac{1}{24}"
             },
             {
               "type": "text",
-              "text": " per hour. The leak also drains "
+              "text": " an hour, and the leak "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{1}{24}"
+              "latex": "\\frac{1}{12}-\\frac{1}{24}=\\frac{1}{24}"
             },
             {
               "type": "text",
-              "text": ". If it acts alone for x hours, "
+              "text": " an hour. If the leak acts alone for "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{9}{24}"
+              "latex": "x"
             },
             {
               "type": "text",
-              "text": " + 3"
+              "text": " hours, "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{9 - x}{24}"
+              "latex": "\\frac{9}{24}+3\\times\\frac{9-x}{24}=1"
             },
             {
               "type": "text",
-              "text": " = 1."
+              "text": "."
             }
           ]
         },
@@ -127,8 +133,20 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "9+27-3x=24"
+            },
+            {
               "type": "text",
-              "text": "Hence 36 − 3x = 24, giving 4 hours."
+              "text": ", giving "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=4"
+            },
+            {
+              "type": "text",
+              "text": " hours."
             }
           ]
         }
@@ -147,6 +165,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
+    "review_notes": "Changed on 25 Dec 2026 after the second maths audit: honest difficulty 3 after the 25 Dec audit (standard rate problem); solution now shows the leak's rate. Needs re-approval before publishing again."
   }
 }

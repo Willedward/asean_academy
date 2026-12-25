@@ -1,7 +1,7 @@
 [
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n7-l4-019",
     "bank_key": "g3-sec1-n7-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
     "topic_code": "N7",
     "primary_outcome": "7.3",
     "title": "A mother's age",
-    "difficulty": 4,
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -21,15 +21,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Ana's mother is 24 years older than Ana. In 6 years' time, Ana's age will be "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{3}{5}"
-          },
-          {
-            "type": "text",
-            "text": " of her mother's age. How old will Ana's mother be when Ana's age is "
+            "text": "Ana's mother is 24 years older than Ana. How old will Ana's mother be when Ana's age is "
           },
           {
             "type": "inline_math",
@@ -37,7 +29,7 @@
           },
           {
             "type": "text",
-            "text": " of hers?"
+            "text": " of her mother's age?"
           }
         ],
         "marks": 5,
@@ -65,23 +57,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The age gap is always 24 years. Let Ana be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "a"
-              },
-              {
-                "type": "text",
-                "text": " now: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "a+6=\\frac{3}{5}(a+30)"
-              },
-              {
-                "type": "text",
-                "text": ". (You can check this, but the last step does not need it.)"
+                "text": "The difference between their ages never changes."
               }
             ]
           },
@@ -90,7 +66,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "At the later time, let Ana be "
+                "text": "At that time, let Ana be "
               },
               {
                 "type": "inline_math",
@@ -173,20 +149,8 @@
             "position": 4,
             "content": [
               {
-                "type": "inline_math",
+                "type": "display_math",
                 "latex": "t=48"
-              },
-              {
-                "type": "text",
-                "text": " (and Ana is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "30"
-              },
-              {
-                "type": "text",
-                "text": " now, so this is 18 years from now)."
               }
             ],
             "mark_type": "M",
@@ -226,12 +190,12 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Changed on 25 Dec 2026 after the second maths audit: the unneeded 3/5 condition was removed; honest difficulty 3 (one equation). Needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n7-l5-008",
     "bank_key": "g3-sec1-n7-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -239,7 +203,7 @@
     "topic_code": "N7",
     "primary_outcome": "7.3",
     "title": "Draining a tank",
-    "difficulty": 5,
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -270,7 +234,13 @@
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "hours",
+            "accepted": [
+              "hours"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -298,7 +268,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "One pump drains "
+                "text": "Two pumps and the leak empty "
               },
               {
                 "type": "inline_math",
@@ -306,7 +276,7 @@
               },
               {
                 "type": "text",
-                "text": " − "
+                "text": " of the tank an hour, and one pump and the leak "
               },
               {
                 "type": "inline_math",
@@ -314,39 +284,39 @@
               },
               {
                 "type": "text",
-                "text": " = "
+                "text": ". So one pump empties "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{24}"
+                "latex": "\\frac{1}{8}-\\frac{1}{12}=\\frac{1}{24}"
               },
               {
                 "type": "text",
-                "text": " per hour. The leak also drains "
+                "text": " an hour, and the leak "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{24}"
+                "latex": "\\frac{1}{12}-\\frac{1}{24}=\\frac{1}{24}"
               },
               {
                 "type": "text",
-                "text": ". If it acts alone for x hours, "
+                "text": " an hour. If the leak acts alone for "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{9}{24}"
+                "latex": "x"
               },
               {
                 "type": "text",
-                "text": " + 3"
+                "text": " hours, "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{9 - x}{24}"
+                "latex": "\\frac{9}{24}+3\\times\\frac{9-x}{24}=1"
               },
               {
                 "type": "text",
-                "text": " = 1."
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -356,8 +326,20 @@
             "position": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "9+27-3x=24"
+              },
+              {
                 "type": "text",
-                "text": "Hence 36 − 3x = 24, giving 4 hours."
+                "text": ", giving "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=4"
+              },
+              {
+                "type": "text",
+                "text": " hours."
               }
             ],
             "mark_type": "A",
@@ -378,7 +360,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
+      "review_notes": "Changed on 25 Dec 2026 after the second maths audit: honest difficulty 3 after the 25 Dec audit (standard rate problem); solution now shows the leak's rate. Needs re-approval before publishing again."
     }
   },
   {
