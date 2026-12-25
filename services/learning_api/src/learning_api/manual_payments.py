@@ -1495,7 +1495,12 @@ def _limit(request: Request, policy_key: str, raw: str) -> None:
 
 def _address(request: Request) -> str:
     settings = request.app.state.settings
-    return client_ip(request, trust_proxy_headers=settings.trust_proxy_headers, proxy_secret=settings.abuse_hash_secret)
+    return client_ip(
+        request,
+        trust_proxy_headers=settings.trust_proxy_headers,
+        proxy_secret=settings.abuse_hash_secret,
+        trusted_proxy_hops=settings.trusted_proxy_hops,
+    )
 
 
 def _image(data: bytes, media_type: str) -> Response:

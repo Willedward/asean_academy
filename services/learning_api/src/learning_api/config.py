@@ -99,6 +99,8 @@ class Settings:
     paid_access_enabled: bool = False
     abuse_hash_secret: str = "development-only-abuse-hash-secret"
     trust_proxy_headers: bool = False
+    # Proxies in front of the API that append to X-Forwarded-For (Render's edge is one).
+    trusted_proxy_hops: int = 1
     max_request_body_bytes: int = 65536
     tutor_enabled: bool = False
     # "staff" hides the tutor from learners. Deployments must name "everyone" to open it.
@@ -300,6 +302,7 @@ class Settings:
                 "development-only-abuse-hash-secret",
             ).strip(),
             trust_proxy_headers=_boolean("ASEAN_ACADEMY_TRUST_PROXY_HEADERS", False),
+            trusted_proxy_hops=_positive_integer("ASEAN_ACADEMY_TRUSTED_PROXY_HOPS", 1),
             max_request_body_bytes=_positive_integer(
                 "ASEAN_ACADEMY_MAX_REQUEST_BODY_BYTES", 65536
             ),

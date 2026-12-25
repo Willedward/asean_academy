@@ -6,6 +6,7 @@ import {
   getVerifiedSession,
   isAuthenticationConfigured,
 } from "@/lib/auth/session";
+import { forwardedClientAddress } from "@/lib/server/client-address";
 import { ensureLearningApiReady } from "@/lib/server/learning-api-readiness";
 
 const FORWARDED_REQUEST_HEADERS = [
@@ -42,10 +43,10 @@ type Context = { params: Promise<{ path: string[] }> };
 // The API sees this server's address, so per-address limits need the learner's own.
 function setClientAddress(request: NextRequest, headers: Headers) {
   const secret = process.env.ASEAN_ACADEMY_ABUSE_HASH_SECRET;
-  const address = request.headers
-    .get("x-forwarded-for")
-    ?.split(",", 1)[0]
-    ?.trim();
+  const address = forwardedClientAddress(
+    request.headers.get("x-forwarded-for"),
+    Number(process.env.ASEAN_ACADEMY_TRUSTED_PROXY_HOPS ?? "1"),
+  );
   if (!secret || !address) return;
   headers.set("x-academy-client-address", address);
   headers.set(

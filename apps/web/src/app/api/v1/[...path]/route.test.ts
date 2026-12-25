@@ -10,6 +10,8 @@ vi.mock("@/lib/server/learning-api-readiness", () => ({
   ensureLearningApiReady: vi.fn().mockResolvedValue(undefined),
 }));
 
+import { forwardedClientAddress } from "@/lib/server/client-address";
+
 import { GET } from "./route";
 
 describe("learning API proxy", () => {
@@ -99,7 +101,7 @@ describe("learning API proxy", () => {
     const send = async () => {
       await GET(
         new NextRequest("http://localhost/api/v1/admin/content", {
-          headers: { "x-forwarded-for": "203.0.113.7, 10.0.0.1" },
+          headers: { "x-forwarded-for": "1.2.3.4, 203.0.113.7" },
         }),
         { params: Promise.resolve({ path: ["admin", "content"] }) },
       );
@@ -116,5 +118,16 @@ describe("learning API proxy", () => {
     expect(headers.get("x-academy-client-address-signature")).toBe(
       "2122bc91ce2ddbe6a40a41de2babfb9bb875f51ac727e452281448662dca27f5",
     );
+  });
+
+  it("ignores client-supplied leading X-Forwarded-For entries", () => {
+    expect(forwardedClientAddress("1.2.3.4, 203.0.113.7")).toBe("203.0.113.7");
+    expect(forwardedClientAddress("203.0.113.7")).toBe("203.0.113.7");
+    expect(forwardedClientAddress("1.2.3.4, 203.0.113.7, 10.0.0.2", 2)).toBe(
+      "203.0.113.7",
+    );
+    expect(forwardedClientAddress("203.0.113.7", 3)).toBe("203.0.113.7");
+    expect(forwardedClientAddress(" , ")).toBeUndefined();
+    expect(forwardedClientAddress(null)).toBeUndefined();
   });
 });
