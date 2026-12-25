@@ -9,8 +9,8 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from ..contracts import ApiModel
 from ..dependencies import (
     LearnerDependency,
+    LearnerPageReadRateLimitDependency,
     LearnerProgressWriteRateLimitDependency,
-    PracticeSupportRateLimitDependency,
 )
 from ..english_essay_repository import EnglishEssayError
 from ..essay_job_preview import EssayJobPreview
@@ -83,7 +83,7 @@ def status(
     submission_id: UUID,
     learner: LearnerDependency,
     repo: Repo,
-    _limit: PracticeSupportRateLimitDependency,
+    _limit: LearnerPageReadRateLimitDependency,
 ):
     return safe(lambda: repo.status(learner.learner_id, str(submission_id)))
 

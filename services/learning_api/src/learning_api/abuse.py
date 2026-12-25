@@ -45,7 +45,11 @@ POLICIES = {
     "onboarding_ip": RateLimitPolicy("onboarding_ip", 60, 15 * 60, "ip"),
     "practice_session_write": RateLimitPolicy("practice_session_write", 30, 10 * 60),
     "practice_attempt": RateLimitPolicy("practice_attempt", 120, 10 * 60),
+    # Hints, give-ups and mistake reasons: the actions worth protecting from abuse.
     "practice_support": RateLimitPolicy("practice_support", 60, 10 * 60),
+    # Reads that every map or page load makes (league, points, GAT lists, essay status).
+    # Their own bucket, so moving around the map never uses up the practice budget.
+    "learner_page_read": RateLimitPolicy("learner_page_read", 600, 10 * 60),
     "learner_progress_write": RateLimitPolicy("learner_progress_write", 120, 10 * 60),
     "learner_preferences_write": RateLimitPolicy("learner_preferences_write", 30, 10 * 60),
     # A 100-question test saves and re-reads each answer; pictures are not counted.
