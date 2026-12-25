@@ -403,6 +403,25 @@ def test_admin_invitation_contract_rejects_invalid_email():
     )
     assert response.status_code == 422
     assert response.json()["error"]["code"] == "validation_error"
+    # Staff see the real reason, not a generic contract message.
+    assert response.json()["error"]["message"] == "Enter a valid email address."
+
+
+def test_admin_invitation_refusal_names_the_age_rule():
+    app, _ = application()
+    response = request(
+        app,
+        "POST",
+        "/api/v1/admin/invitations",
+        "admin-token",
+        json={
+            "participant": "student",
+            "email": "young@example.com",
+            "parent_agreement": {"birth_month": "2020-01", "agreed_on": "2026-01-01"},
+        },
+    )
+    assert response.status_code == 422
+    assert response.json()["error"]["message"] == "Students must be at least 12 years old."
 
 
 def test_new_academic_operations_reject_content_admin_and_students():

@@ -52,7 +52,8 @@ class LinkCodeResponse(ApiModel):
 
 
 class LinkRequest(ApiModel):
-    code: str = Field(min_length=8, max_length=20)
+    # No minimum length: a short code gets the same "wrong or expired" answer as any other bad code.
+    code: str = Field(min_length=1, max_length=40)
     display_name: str = Field(min_length=1, max_length=80)
 
 
@@ -119,7 +120,11 @@ class DeletionRequestClose(ApiModel):
 
 
 def _digest(code: str) -> str:
-    return hashlib.sha256(code.replace("-", "").strip().upper().encode()).hexdigest()
+    # Parents type codes with spaces, without dashes, or without the "NS-" start.
+    tidy = "".join(code.replace("-", "").split()).upper()
+    if len(tidy) == 8:
+        tidy = f"NS{tidy}"
+    return hashlib.sha256(tidy.encode()).hexdigest()
 
 
 def new_code() -> str:

@@ -89,6 +89,33 @@ def _protect_review_cache(request: Request, response) -> None:
         response.headers["Cache-Control"] = "private, no-store"
 
 
+VALIDATION_FALLBACK_MESSAGE = "The request did not match the API contract."
+
+
+def validation_message(errors) -> str:
+    """A reason a person can act on. Clients show this; the full list stays in details."""
+    for error in errors:
+        # Our own validators raise ValueError with a sentence written for people.
+        if error.get("type") == "value_error":
+            return str(error.get("msg", "")).removeprefix("Value error, ") or VALIDATION_FALLBACK_MESSAGE
+    for error in errors:
+        location = [part for part in error.get("loc", ()) if isinstance(part, str) and part != "body"]
+        if not location:
+            continue
+        label = location[-1].replace("_", " ")
+        kind = error.get("type", "")
+        limit = error.get("ctx") or {}
+        if kind == "missing" or (kind == "string_too_short" and limit.get("min_length") == 1):
+            return f"Fill in the {label}."
+        if kind == "string_too_short":
+            return f"The {label} is too short."
+        if kind == "string_too_long":
+            return f"The {label} is too long."
+        if kind == "string_pattern_mismatch":
+            return f"Check the {label}: it is not in the right format."
+    return VALIDATION_FALLBACK_MESSAGE
+
+
 def _error_response(
     request: Request,
     *,
@@ -276,7 +303,7 @@ def create_app(
             request,
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             code="validation_error",
-            message="The request did not match the API contract.",
+            message=validation_message(exc.errors()),
             details={
                 "fields": [
                     {key: value for key, value in error.items() if key not in {"ctx", "url"}}
