@@ -626,6 +626,14 @@ function UserActions({
       setBusy(false);
     }
   }
+  // Parents link to a child themselves. Staff cannot give or change this role.
+  if (user.role === "guardian")
+    return (
+      <p className="text-sm text-slate-600">
+        Parent account. Parents link to their child themselves, so this role
+        can&apos;t be changed here.
+      </p>
+    );
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-2">
