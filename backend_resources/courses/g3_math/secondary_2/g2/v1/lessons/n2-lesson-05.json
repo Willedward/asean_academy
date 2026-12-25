@@ -1,24 +1,24 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "n2-lesson-05",
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-n2",
   "position": 2,
   "status": "draft",
   "title": "Direct and inverse proportion",
-  "summary": "Recognise direct and inverse proportion, determine the constant of proportionality, and solve contextual problems using equations, tables and checks.",
+  "summary": "Recognise direct and inverse proportion, including proportion to a square or a square root, find the constant of proportionality, and solve tables, word problems and percentage-change questions by hand.",
   "outcomes": [
     "2.5"
   ],
   "prerequisite_lessons": [
     "n2-lesson-04"
   ],
-  "estimated_minutes": 60,
+  "estimated_minutes": 75,
   "objectives": [
-    "Distinguish direct proportion from inverse proportion using invariant quantities.",
-    "Find and use a constant of proportionality from data or context.",
-    "Form equations and test whether answers fit the stated relationship."
+    "Recognise direct and inverse proportion from a table, a graph or a word problem.",
+    "Find the constant k, write the formula and use it to find unknown values, including proportion to a square, to the reciprocal of a square and to a square root.",
+    "Work out how one quantity changes when the other is multiplied or changed by a percentage, and check answers by hand."
   ],
   "mastery_policy_key": "n2-default-v1",
   "sections": [
@@ -26,19 +26,331 @@
       "stable_key": "n2-25-recognise",
       "position": 1,
       "type": "explanation",
-      "title": "Identify what stays constant",
+      "title": "Key ideas: what proportion really means",
       "blocks": [
         {
           "type": "text",
-          "text": "Two variables are in direct proportion when multiplying one by a factor multiplies the other by the same factor. Their quotient y/x remains constant. They are in inverse proportion when multiplying one by a factor divides the other by that factor, so their product xy remains constant."
-        },
-        {
-          "type": "display_math",
-          "latex": "\\text{direct: }\\frac{y}{x}=k\\Rightarrow y=kx,\\qquad\\text{inverse: }xy=k\\Rightarrow y=\\frac{k}{x}"
+          "text": "Two quantities are in proportion when one is always a fixed multiple of the other, or when their product always stays the same. Proportion is about multiplying, not adding."
         },
         {
           "type": "text",
-          "text": "Do not decide from one pair of values alone. Test several rows of a table or use the relationship described by the context. A quantity that increases when another increases is not automatically directly proportional: y = 3x + 5 increases with x but is not direct proportion because y/x changes and its graph does not pass through the origin."
+          "text": "\n\nDirect proportion. We say "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is directly proportional to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", and write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y \\propto x"
+        },
+        {
+          "type": "text",
+          "text": ", when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = kx"
+        },
+        {
+          "type": "text",
+          "text": " for a fixed number "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ". The number "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " is called the constant of proportionality."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy this matters: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{y}{x} = k"
+        },
+        {
+          "type": "text",
+          "text": " for every pair of values, so if you multiply "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " by any number, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is multiplied by the same number. Double "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " doubles. Divide "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " by 3 and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is divided by 3."
+        },
+        {
+          "type": "text",
+          "text": "\n\nInverse proportion. We say "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is inversely proportional to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", and write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y \\propto \\frac{1}{x}"
+        },
+        {
+          "type": "text",
+          "text": ", when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = \\frac{k}{x}"
+        },
+        {
+          "type": "text",
+          "text": ". This is the same as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy = k"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy this matters: the product "
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy"
+        },
+        {
+          "type": "text",
+          "text": " stays the same, so if you multiply "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " by a number, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is divided by that number. Double "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " halves. Multiply "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " by 3 and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " becomes one third as large."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{direct: } y = kx \\iff \\frac{y}{x} = k \\qquad\\qquad \\text{inverse: } y = \\frac{k}{x} \\iff xy = k"
+        },
+        {
+          "type": "text",
+          "text": "How to recognise each type. In a table, divide: if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{y}{x}"
+        },
+        {
+          "type": "text",
+          "text": " is the same in every column, it is direct proportion. Multiply: if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy"
+        },
+        {
+          "type": "text",
+          "text": " is the same in every column, it is inverse proportion. Test every column, not just one pair."
+        },
+        {
+          "type": "text",
+          "text": "\n\nIn a word problem, ask yourself: if I double one quantity, does the other one double (direct) or halve (inverse)? Two kilograms of rice cost twice as much as one kilogram, so cost and mass are in direct proportion. If twice as many equally fast workers share a job, it takes half the time, so workers and time are in inverse proportion."
+        },
+        {
+          "type": "text",
+          "text": "\n\nBe careful: two quantities that increase together are not always in proportion. In "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3x + 5"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " increases when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " increases. But when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 1"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 8"
+        },
+        {
+          "type": "text",
+          "text": ", and when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 11"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " doubled and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " did not double. The extra 5 is a fixed amount that does not scale."
         }
       ]
     },
@@ -46,19 +358,111 @@
       "stable_key": "n2-25-direct",
       "position": 2,
       "type": "explanation",
-      "title": "Model direct proportion with y = kx",
+      "title": "Direct proportion: the constant k and the straight-line graph",
       "blocks": [
         {
           "type": "text",
-          "text": "For direct proportion, divide a known y-value by its matching x-value to find k. The constant k is the amount of y for one unit of x, so include its meaning and unit when the variables describe real quantities. Substitute k into y = kx before using a new value."
+          "text": "To find "
         },
         {
-          "type": "display_math",
-          "latex": "k=\\frac{y}{x}"
+          "type": "inline_math",
+          "latex": "k"
         },
         {
           "type": "text",
-          "text": "A direct-proportion table has a constant y/x in every valid row, and its graph is a straight line through the origin. The point (0, 0) matters: if zero items still carry a fixed fee, the total cost is linear but is not directly proportional to the number of items."
+          "text": " for direct proportion, divide a matching pair of values:"
+        },
+        {
+          "type": "display_math",
+          "latex": "k = \\frac{y}{x}"
+        },
+        {
+          "type": "text",
+          "text": "In a real problem, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " has a meaning and a unit. It is the amount of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " for one unit of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". For example, if 5 m of cloth costs Rp 60 000, then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 60\\,000 \\div 5 = 12\\,000"
+        },
+        {
+          "type": "text",
+          "text": " rupiah per metre. That is the price of one metre."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = kx"
+        },
+        {
+          "type": "text",
+          "text": " is a straight line through the origin "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ". It must pass through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, 0)"
+        },
+        {
+          "type": "text",
+          "text": ", because when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = k \\times 0 = 0"
+        },
+        {
+          "type": "text",
+          "text": ". The bigger "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " is, the steeper the line."
         },
         {
           "type": "asset_ref",
@@ -66,77 +470,191 @@
         },
         {
           "type": "text",
-          "text": "In the first diagram, y = 2x: from (2, 4) to (4, 8), x doubles and y doubles, and the straight line passes through the origin."
+          "text": "In this graph, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2x"
+        },
+        {
+          "type": "text",
+          "text": ". From the point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 4)"
+        },
+        {
+          "type": "text",
+          "text": " to the point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4, 8)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " doubles and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " doubles. At both points "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{y}{x} = 2"
+        },
+        {
+          "type": "text",
+          "text": ", which is the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nA straight line that does not pass through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": " is not direct proportion. A taxi fare made of a fixed starting charge plus an amount per kilometre gives a straight line that starts above "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ". The fare grows steadily with distance, but it is not directly proportional to the distance."
         }
       ]
     },
     {
-      "stable_key": "n2-25-direct-example",
-      "position": 3,
-      "type": "worked_example",
-      "title": "Worked example: direct proportion",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "The mass m grams of identical metal rods is directly proportional to their total length L centimetres. A total length of 75 cm has mass 210 g. Find the mass of 130 cm of the same rod."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Write the direct-proportion model and find k."
-            },
-            {
-              "type": "display_math",
-              "latex": "m=kL,\\qquad k=\\frac{210}{75}=2.8\\text{ g/cm}"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Use the new total length."
-            },
-            {
-              "type": "display_math",
-              "latex": "m=2.8(130)=364\\text{ g}"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "State the answer with the requested unit: the mass is 364 g."
-            }
-          ]
-        }
-      ],
-      "verification_note": "The new length is 130/75 times the old length, and 364/210 = 130/75, so both quantities changed by the same factor."
-    },
-    {
       "stable_key": "n2-25-inverse",
-      "position": 4,
+      "position": 3,
       "type": "explanation",
-      "title": "Model inverse proportion with xy = k",
+      "title": "Inverse proportion: the fixed product and the curved graph",
       "blocks": [
         {
           "type": "text",
-          "text": "For inverse proportion, multiply a known pair to find k. Common contexts include a fixed job shared among equally productive workers, travel time for a fixed distance at different constant speeds, or the dimensions of a rectangle with fixed area. The assumptions must remain valid: adding workers helps only if they work at the same rate and can share the task without interference."
+          "text": "To find "
         },
         {
-          "type": "display_math",
-          "latex": "k=xy,\\qquad y=\\frac{k}{x}"
+          "type": "inline_math",
+          "latex": "k"
         },
         {
           "type": "text",
-          "text": "An inverse-proportion graph is a decreasing curve in the positive quadrant for positive quantities. It approaches the axes but never reaches them, because x = 0 would require division by zero. In a table, x doubling makes y halve; x multiplying by five makes y one fifth as large."
+          "text": " for inverse proportion, multiply a matching pair of values:"
+        },
+        {
+          "type": "display_math",
+          "latex": "k = xy, \\qquad y = \\frac{k}{x}"
+        },
+        {
+          "type": "text",
+          "text": "In a real problem, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " is usually the size of a fixed total. If 4 equally fast workers take 6 days to paint a school, the whole job is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 6 = 24"
+        },
+        {
+          "type": "text",
+          "text": " worker-days. One worker alone would need 24 days, and 8 workers would need "
+        },
+        {
+          "type": "inline_math",
+          "latex": "24 \\div 8 = 3"
+        },
+        {
+          "type": "text",
+          "text": " days."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCommon inverse situations are: workers and time for a fixed job; speed and time for a fixed distance; length and width of rectangles with a fixed area; the number of people sharing a fixed cost and each person's share. In each case a fixed amount is shared out. The model only works if the rate stays steady, for example if every worker works at the same speed."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = \\frac{k}{x}"
+        },
+        {
+          "type": "text",
+          "text": " for positive "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is a curve that goes down from left to right. It gets closer and closer to both axes but never touches them. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " can never be 0, because we cannot divide by 0, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " can never be 0, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy"
+        },
+        {
+          "type": "text",
+          "text": " must always equal "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "."
         },
         {
           "type": "asset_ref",
@@ -144,143 +662,1525 @@
         },
         {
           "type": "text",
-          "text": "In the second diagram, xy = 12: from (2, 6) to (4, 3), x doubles and y halves. Sometimes a quantity depends on two others at once. For a job, the worker-days needed are directly proportional to the size of the job, while for a fixed job the number of days is inversely proportional to the number of workers; this combination is called joint proportion."
+          "text": "In this graph, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy = 12"
+        },
+        {
+          "type": "text",
+          "text": ". From "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 6)"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4, 3)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " doubles and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " halves. At both points "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x \\times y = 12"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-25-method",
+      "position": 4,
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Use these four steps for every proportion question. They work for direct proportion, inverse proportion and the power types later in this lesson."
+        },
+        {
+          "type": "text",
+          "text": "\n\nStep 1. Write the relation with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ". Turn the words into an equation, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = kx"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = \\frac{k}{x}"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 2. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ". Substitute the pair of values you are given, then solve for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 3. Write the formula. Put the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " back into the equation, for example "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 4x"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 4. Use the formula. Substitute the new value and solve. Then check that the answer moves in the right direction."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe ratio shortcut. If you need only one new value, you can skip "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " and use the change factor. In direct proportion, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is multiplied by the same factor as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". In inverse proportion, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is multiplied by the reciprocal of that factor (the factor turned upside down)."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{direct: } \\frac{y_2}{y_1} = \\frac{x_2}{x_1} \\qquad\\qquad \\text{inverse: } \\frac{y_2}{y_1} = \\frac{x_1}{x_2}"
+        },
+        {
+          "type": "text",
+          "text": "When is each method safer? The shortcut is quick when the factor is simple, such as doubling or multiplying by 3. Use the full "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " method when the question has several parts (you find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " once and reuse it), when you must find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " instead of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ", when squares or square roots are involved, or when the factor is an awkward fraction. If you are not sure, use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ": it always works."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-25-direct-example",
+      "position": 5,
+      "type": "worked_example",
+      "title": "Example 1 (basic): direct proportion",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is directly proportional to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". When "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 6"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 15"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Find a formula for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 14"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 40"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the relation with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "y = kx"
+            },
+            {
+              "type": "text",
+              "text": "Why: directly proportional means "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " is always a fixed multiple of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " using the pair "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 6"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 15"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "15 = 6k \\quad\\Rightarrow\\quad k = \\frac{15}{6} = \\frac{5}{2} = 2.5"
+            },
+            {
+              "type": "text",
+              "text": "Why: the given pair must fit the formula, so substituting it gives an equation for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " back into the relation."
+            },
+            {
+              "type": "display_math",
+              "latex": "y = 2.5x"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 14"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "y = 2.5 \\times 14 = 35"
+            },
+            {
+              "type": "text",
+              "text": "Why: once "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " is known, the formula gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " for any value of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 40"
+            },
+            {
+              "type": "text",
+              "text": " and solve for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "40 = 2.5x \\quad\\Rightarrow\\quad x = 40 \\div 2.5 = 16"
+            },
+            {
+              "type": "text",
+              "text": "Why: this is a reverse question, so we solve the equation for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ". By hand, dividing by 2.5 is the same as multiplying by 2 and then dividing by 5: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40 \\times 2 \\div 5 = 16"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "content": [
+            {
+              "type": "text",
+              "text": "Check (b) with the ratio shortcut: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " is multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{14}{6} = \\frac{7}{3}"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " is multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{7}{3}"
+            },
+            {
+              "type": "text",
+              "text": " too."
+            },
+            {
+              "type": "display_math",
+              "latex": "15 \\times \\frac{7}{3} = 35"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Both answers give the same value of y ÷ x: 35 ÷ 14 = 2.5 and 40 ÷ 16 = 2.5, which is k. As x went up from 6 to 14, y went up too, as direct proportion needs."
+    },
+    {
+      "stable_key": "n2-25-recall-direct",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Quick check: direct proportion",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is directly proportional to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 28"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 8"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 18"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "63",
+        "canonical_latex": "63",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "k = 28 \\div 8 = 3.5"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3.5x"
+        },
+        {
+          "type": "text",
+          "text": ". When "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 18"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3.5 \\times 18 = 63"
+        },
+        {
+          "type": "text",
+          "text": ". Check with the shortcut: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{18}{8} = \\frac{9}{4}"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "28 \\times \\frac{9}{4} = 63"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
       "stable_key": "n2-25-inverse-example",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Worked example: inverse proportion",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Nine pumps with equal output can empty a reservoir in 16 hours. Assuming they work continuously at the same rate, how long would 12 pumps take?"
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "For a fixed job, the number of pumps and the time are inversely proportional."
-            },
-            {
-              "type": "display_math",
-              "latex": "pt=k"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Find the constant in pump-hours."
-            },
-            {
-              "type": "display_math",
-              "latex": "k=9\\times16=144"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "Use 12 pumps and solve for the time."
-            },
-            {
-              "type": "display_math",
-              "latex": "12t=144\\Rightarrow t=12\\text{ hours}"
-            }
-          ]
-        }
-      ],
-      "verification_note": "The number of pumps increased by a factor of 12/9 = 4/3, and the time decreased by the reciprocal factor: 16 × 3/4 = 12 hours."
-    },
-    {
-      "stable_key": "n2-25-team-change-example",
-      "position": 6,
-      "type": "worked_example",
-      "title": "Worked example: a team changes part-way through",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "A job needs 16 equally productive workers for 9 days. After 3 days, 4 workers leave. How many more days do the remaining workers need to finish the job?"
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Measure the whole job in worker-days."
-            },
-            {
-              "type": "display_math",
-              "latex": "16\\times9=144\\text{ worker-days}"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Work out how much is done in the first 3 days and how much is left."
-            },
-            {
-              "type": "display_math",
-              "latex": "16\\times3=48,\\qquad 144-48=96\\text{ worker-days}"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "Twelve workers remain, so divide the remaining work by 12."
-            },
-            {
-              "type": "display_math",
-              "latex": "96\\div12=8\\text{ more days}"
-            }
-          ]
-        }
-      ],
-      "verification_note": "Check the total: 16 × 3 + 12 × 8 = 48 + 96 = 144 worker-days, the whole job. The job takes 3 + 8 = 11 days, longer than 9, as expected when workers leave."
-    },
-    {
-      "stable_key": "n2-25-model-checks",
       "position": 7,
-      "type": "explanation",
-      "title": "Translate the context and reject false models",
-      "blocks": [
+      "type": "worked_example",
+      "title": "Example 2 (basic): inverse proportion",
+      "prompt": [
         {
-          "type": "text",
-          "text": "Name the variables, state the proportional relationship and find k from a matching pair. Keep pairs aligned when reading a table. After solving, describe how the variables should move: direct proportion keeps their change factors equal, while inverse proportion keeps the factors reciprocal."
+          "type": "inline_math",
+          "latex": "y"
         },
         {
           "type": "text",
-          "text": "Some situations only approximate a proportional model. A journey may include fixed stopping time; a group task may not divide perfectly; a price may include a delivery charge. Use direct or inverse proportion only when the question states it or when the assumptions justify a constant quotient or product. Check units and reject impossible results such as negative workers or a time longer after adding equally productive workers to the same divisible job."
+          "text": " is inversely proportional to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". When "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 6"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 8"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Find a formula for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the relation with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "y = \\frac{k}{x}"
+            },
+            {
+              "type": "text",
+              "text": "Why: inversely proportional means the product "
+            },
+            {
+              "type": "inline_math",
+              "latex": "xy"
+            },
+            {
+              "type": "text",
+              "text": " is fixed."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " using the pair "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 6"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 8"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "8 = \\frac{k}{6} \\quad\\Rightarrow\\quad k = 8 \\times 6 = 48"
+            },
+            {
+              "type": "text",
+              "text": "Why: multiplying both sides by 6 removes the fraction. It is the same as working out "
+            },
+            {
+              "type": "inline_math",
+              "latex": "xy = 6 \\times 8"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " back into the relation."
+            },
+            {
+              "type": "display_math",
+              "latex": "y = \\frac{48}{x}"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "y = \\frac{48}{4} = 12"
+            },
+            {
+              "type": "text",
+              "text": "Why it makes sense: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " got smaller (from 6 to 4), so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " must get bigger, and 12 is bigger than 8."
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 3"
+            },
+            {
+              "type": "text",
+              "text": " and solve for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "3 = \\frac{48}{x} \\quad\\Rightarrow\\quad 3x = 48 \\quad\\Rightarrow\\quad x = 16"
+            },
+            {
+              "type": "text",
+              "text": "Why: multiply both sides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " first, so that "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " is no longer in the denominator."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Every pair has the same product: 6 × 8 = 48, 4 × 12 = 48 and 16 × 3 = 48. When y fell from 8 to 3, x rose from 6 to 16, as inverse proportion needs."
+    },
+    {
+      "stable_key": "n2-25-recall-inverse",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: inverse proportion",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is inversely proportional to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 10"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 12"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "2.5",
+        "canonical_latex": "2.5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "k = 3 \\times 10 = 30"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = \\frac{30}{x}"
+        },
+        {
+          "type": "text",
+          "text": ". When "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 12"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 30 \\div 12 = 2.5"
+        },
+        {
+          "type": "text",
+          "text": ". Check with the shortcut: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " was multiplied by 4, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is divided by 4, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 \\div 4 = 2.5"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
-      "stable_key": "n2-25-recall",
-      "position": 8,
-      "type": "active_recall",
-      "title": "Check your understanding",
+      "stable_key": "n2-25-table-example",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: deciding from a table",
       "prompt": [
         {
           "type": "text",
-          "text": "A fixed job takes 12 workers 15 days. Assuming inverse proportion and equal productivity, enter the number of days needed by 20 workers."
+          "text": "For each table, decide whether "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is directly proportional to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", inversely proportional to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", or neither. For each table that shows proportion, find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 10"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{Table A:}\\quad \\begin{array}{c|ccc} x & 2 & 6 & 8 \\\\ \\hline y & 7 & 21 & 28 \\end{array}"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{Table B:}\\quad \\begin{array}{c|ccc} x & 2 & 3 & 8 \\\\ \\hline y & 36 & 24 & 9 \\end{array}"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{Table C:}\\quad \\begin{array}{c|ccc} x & 1 & 2 & 4 \\\\ \\hline y & 5 & 8 & 14 \\end{array}"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Table A: work out "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{y}{x}"
+            },
+            {
+              "type": "text",
+              "text": " for every column."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{7}{2} = 3.5, \\qquad \\frac{21}{6} = 3.5, \\qquad \\frac{28}{8} = 3.5"
+            },
+            {
+              "type": "text",
+              "text": "All three quotients are equal, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " is directly proportional to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ", with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = 3.5"
+            },
+            {
+              "type": "text",
+              "text": ". Why test all three: one equal pair is not enough; the quotient must be the same in every column."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Table A: use the formula with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 10"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "y = 3.5x = 3.5 \\times 10 = 35"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Table B: the quotients are not equal ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "36 \\div 2 = 18"
+            },
+            {
+              "type": "text",
+              "text": " but "
+            },
+            {
+              "type": "inline_math",
+              "latex": "24 \\div 3 = 8"
+            },
+            {
+              "type": "text",
+              "text": "), so test the products instead."
+            },
+            {
+              "type": "display_math",
+              "latex": "2 \\times 36 = 72, \\qquad 3 \\times 24 = 72, \\qquad 8 \\times 9 = 72"
+            },
+            {
+              "type": "text",
+              "text": "All three products are 72, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " is inversely proportional to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ", with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = 72"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Table B: use the formula with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 10"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "y = \\frac{72}{x} = \\frac{72}{10} = 7.2"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "Table C: test both the quotients and the products."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{y}{x}:\\ 5,\\ 4,\\ 3.5 \\qquad\\qquad xy:\\ 5,\\ 16,\\ 56"
+            },
+            {
+              "type": "text",
+              "text": "Neither the quotient nor the product stays the same, so Table C shows neither type of proportion. In fact "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 3x + 2"
+            },
+            {
+              "type": "text",
+              "text": ": a straight line that does not pass through the origin."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Table A: x goes from 2 to 10, so it is multiplied by 5, and 7 × 5 = 35. Table B: x is multiplied by 5 again, so y is divided by 5, and 36 ÷ 5 = 7.2. Both shortcut answers match the formula answers."
+    },
+    {
+      "stable_key": "n2-25-team-change-example",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 4 (word problem): workers and time",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A job takes 16 workers 9 days. All the workers work at the same steady rate.\n(a) How many days would 12 workers take?\n(b) The job must be finished in 7 days. Find the least number of workers needed.\n(c) Instead, the 16 workers start the job. After 3 days, 4 of the workers leave. How many more days do the remaining workers need to finish the job?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Decide the type of proportion. For a fixed job, more workers need fewer days, so the number of workers "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " and the number of days "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": " are inversely proportional."
+            },
+            {
+              "type": "display_math",
+              "latex": "nt = k"
+            },
+            {
+              "type": "text",
+              "text": "Why: if everyone works at the same rate, doubling the workers halves the time."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": ". Here "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " measures the whole job in worker-days."
+            },
+            {
+              "type": "display_math",
+              "latex": "k = 16 \\times 9 = 144 \\text{ worker-days}"
+            },
+            {
+              "type": "text",
+              "text": "Why: one worker alone would need 144 days."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Use "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n = 12"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "12t = 144 \\quad\\Rightarrow\\quad t = 12 \\text{ days}"
+            },
+            {
+              "type": "text",
+              "text": "Why it makes sense: fewer workers (12 instead of 16) need more days (12 instead of 9)."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Use "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t = 7"
+            },
+            {
+              "type": "text",
+              "text": " and solve for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "7n = 144 \\quad\\Rightarrow\\quad n = \\frac{144}{7} = 20\\tfrac{4}{7}"
+            },
+            {
+              "type": "text",
+              "text": "Why we round up: 20 workers do only "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20 \\times 7 = 140"
+            },
+            {
+              "type": "text",
+              "text": " worker-days in 7 days, which is less than 144. So 20 workers are not enough, and the least number is 21 workers. The number of workers must be a whole number, and \"least number needed\" means round up, not round to the nearest."
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Work out how much of the job is done in the first 3 days, and how much is left."
+            },
+            {
+              "type": "display_math",
+              "latex": "16 \\times 3 = 48 \\text{ worker-days done}, \\qquad 144 - 48 = 96 \\text{ worker-days left}"
+            },
+            {
+              "type": "text",
+              "text": "Why: the job is a fixed amount of worker-days, so we keep track of how much has been used."
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "content": [
+            {
+              "type": "text",
+              "text": "Now "
+            },
+            {
+              "type": "inline_math",
+              "latex": "16 - 4 = 12"
+            },
+            {
+              "type": "text",
+              "text": " workers share the 96 worker-days that are left."
+            },
+            {
+              "type": "display_math",
+              "latex": "96 \\div 12 = 8 \\text{ more days}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 12 × 12 = 144. (b) 21 × 7 = 147, which is at least 144, but 20 × 7 = 140 is not. (c) 16 × 3 + 12 × 8 = 48 + 96 = 144, the whole job. The job takes 3 + 8 = 11 days in total, longer than 9 days, as expected when workers leave."
+    },
+    {
+      "stable_key": "n2-25-recall",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: workers and time",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A fixed job takes 12 workers 15 days. All the workers work at the same rate. How many days would 20 workers take? Enter the number only."
         }
       ],
       "response": {
@@ -291,35 +2191,2541 @@
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "days",
-          "accepted": [
-            "day",
-            "days"
-          ],
-          "required": true
-        }
+        "unit": null
       },
       "feedback": [
         {
           "type": "text",
-          "text": "Worker-days stay constant: 12 × 15 = 180, then 180 ÷ 20 = 9 days. More workers give a shorter time, which fits inverse proportion."
+          "text": "The job is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 \\times 15 = 180"
+        },
+        {
+          "type": "text",
+          "text": " worker-days, so 20 workers need "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180 \\div 20 = 9"
+        },
+        {
+          "type": "text",
+          "text": " days. More workers give a shorter time, which fits inverse proportion."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-25-powers",
+      "position": 12,
+      "type": "explanation",
+      "title": "Proportion with squares and square roots",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sometimes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is proportional to a square or a square root of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", not to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " itself. The method is the same: write the relation with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ", but put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{x^2}"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{x}"
+        },
+        {
+          "type": "text",
+          "text": " where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " used to be."
+        },
+        {
+          "type": "display_math",
+          "latex": "y \\propto x^2 \\Rightarrow y = kx^2 \\qquad y \\propto \\frac{1}{x^2} \\Rightarrow y = \\frac{k}{x^2} \\qquad y \\propto \\sqrt{x} \\Rightarrow y = k\\sqrt{x}"
+        },
+        {
+          "type": "text",
+          "text": "Why the change factor is different: if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = kx^2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is doubled, the new value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k(2x)^2 = 4kx^2"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2^2 = 4"
+        },
+        {
+          "type": "text",
+          "text": ", not by 2. The rule is: find the factor for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", then apply the same power to that factor."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|ccc} \\text{If } x \\text{ is multiplied by} & 2 & 3 & 4 \\\\ \\hline y = kx & \\times 2 & \\times 3 & \\times 4 \\\\ y = kx^2 & \\times 4 & \\times 9 & \\times 16 \\\\ y = \\frac{k}{x} & \\div 2 & \\div 3 & \\div 4 \\\\ y = \\frac{k}{x^2} & \\div 4 & \\div 9 & \\div 16 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = k\\sqrt{x}"
+        },
+        {
+          "type": "text",
+          "text": ", take the square root of the factor: multiply "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " by 4 and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{4} = 2"
+        },
+        {
+          "type": "text",
+          "text": "; multiply "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " by 9 and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is multiplied by 3."
+        },
+        {
+          "type": "text",
+          "text": "\n\nReal examples: the area of a circle is proportional to the square of its radius ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = \\pi r^2"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = \\pi"
+        },
+        {
+          "type": "text",
+          "text": "); in simple models, the braking distance of a car is proportional to the square of its speed, and the brightness of a lamp is inversely proportional to the square of your distance from it."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = kx^2"
+        },
+        {
+          "type": "text",
+          "text": " for positive "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is a curve through the origin that gets steeper and steeper. It is not a straight line, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{y}{x}"
+        },
+        {
+          "type": "text",
+          "text": " is not constant. Instead, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{y}{x^2}"
+        },
+        {
+          "type": "text",
+          "text": " is constant."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n2-lesson-05-square-law"
+        },
+        {
+          "type": "text",
+          "text": "In this graph, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x^2"
+        },
+        {
+          "type": "text",
+          "text": ". From "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(1, 1)"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 4)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " doubles and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is multiplied by 4. From "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 4)"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4, 16)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " doubles again and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is multiplied by 4 again."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTo test a table for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y \\propto x^2"
+        },
+        {
+          "type": "text",
+          "text": ", check that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{y}{x^2}"
+        },
+        {
+          "type": "text",
+          "text": " is the same in every column. For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y \\propto \\frac{1}{x^2}"
+        },
+        {
+          "type": "text",
+          "text": ", check that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 y"
+        },
+        {
+          "type": "text",
+          "text": " is the same in every column."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-25-power-example",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 5: proportion with a square",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) The braking distance "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": " metres of a car is directly proportional to the square of its speed "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v"
+        },
+        {
+          "type": "text",
+          "text": " km/h. When "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = 40"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d = 12"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = 60"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) The brightness "
+        },
+        {
+          "type": "inline_math",
+          "latex": "I"
+        },
+        {
+          "type": "text",
+          "text": " of a lamp is inversely proportional to the square of the distance "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r"
+        },
+        {
+          "type": "text",
+          "text": " metres from the lamp. When "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r = 2"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "I = 45"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "I"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r = 3"
+        },
+        {
+          "type": "text",
+          "text": ", and find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "I = 5"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Write the relation with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "d = kv^2"
+            },
+            {
+              "type": "text",
+              "text": "Why: \"proportional to the square of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v"
+            },
+            {
+              "type": "text",
+              "text": "\" means "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v^2"
+            },
+            {
+              "type": "text",
+              "text": " takes the place of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " using "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v = 40"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d = 12"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "12 = k \\times 40^2 = 1600k \\quad\\Rightarrow\\quad k = \\frac{12}{1600} = \\frac{3}{400}"
+            },
+            {
+              "type": "text",
+              "text": "Why keep a fraction: it is exact. A rounded decimal for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " would make the final answer slightly wrong."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v = 60"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "d = \\frac{3}{400} \\times 60^2 = \\frac{3 \\times 3600}{400} = 3 \\times 9 = 27 \\text{ m}"
+            },
+            {
+              "type": "text",
+              "text": "Why it is easy by hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3600 \\div 400 = 9"
+            },
+            {
+              "type": "text",
+              "text": ", so the fraction cancels neatly."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Check with the shortcut: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v"
+            },
+            {
+              "type": "text",
+              "text": " is multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{60}{40} = \\frac{3}{2}"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " is multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\left(\\frac{3}{2}\\right)^2 = \\frac{9}{4}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "12 \\times \\frac{9}{4} = 27"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Write the relation with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " and find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " using "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r = 2"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "I = 45"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "I = \\frac{k}{r^2}, \\qquad 45 = \\frac{k}{2^2} = \\frac{k}{4} \\quad\\Rightarrow\\quad k = 45 \\times 4 = 180"
+            },
+            {
+              "type": "text",
+              "text": "Why: multiplying both sides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r^2 = 4"
+            },
+            {
+              "type": "text",
+              "text": " removes the fraction."
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r = 3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "I = \\frac{180}{3^2} = \\frac{180}{9} = 20"
+            },
+            {
+              "type": "text",
+              "text": "Why it makes sense: further from the lamp means less bright, and 20 is less than 45."
+            }
+          ]
+        },
+        {
+          "position": 7,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "I = 5"
+            },
+            {
+              "type": "text",
+              "text": " and solve for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "5 = \\frac{180}{r^2} \\quad\\Rightarrow\\quad r^2 = \\frac{180}{5} = 36 \\quad\\Rightarrow\\quad r = 6 \\text{ m}"
+            },
+            {
+              "type": "text",
+              "text": "Why only "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r = 6"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r^2 = 36"
+            },
+            {
+              "type": "text",
+              "text": " also has the solution "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-6"
+            },
+            {
+              "type": "text",
+              "text": ", but a distance cannot be negative."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 27 ÷ 60² = 27 ÷ 3600 = 3 ÷ 400, the same k as 12 ÷ 40². (b) Every pair gives the same value of I × r²: 45 × 4 = 180, 20 × 9 = 180 and 5 × 36 = 180."
+    },
+    {
+      "stable_key": "n2-25-recall-powers",
+      "position": 14,
+      "type": "active_recall",
+      "title": "Quick check: proportion with a square root",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is directly proportional to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{x}"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 12"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 9"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 25"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "20",
+        "canonical_latex": "20",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = k\\sqrt{x}"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 = k\\sqrt{9} = 3k"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 4"
+        },
+        {
+          "type": "text",
+          "text": ". When "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 25"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 4\\sqrt{25} = 4 \\times 5 = 20"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 \\times \\frac{25}{9}"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets the square root."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-25-percent-example",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): percentage changes",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is directly proportional to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": ". If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is increased by 20%, find the percentage increase in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is inversely proportional to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is increased by 25%, find the percentage decrease in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Turn the percentage into a multiplier. Increasing by 20% means multiplying by 1.2."
+            },
+            {
+              "type": "display_math",
+              "latex": "x_{\\text{new}} = 1.2x"
+            },
+            {
+              "type": "text",
+              "text": "Why: the new value is 100% + 20% = 120% of the old value, and 120% = 1.2."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Apply the square, because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " depends on "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "y_{\\text{new}} = k(1.2x)^2 = 1.44\\,kx^2 = 1.44\\,y"
+            },
+            {
+              "type": "text",
+              "text": "Why: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.2^2 = 1.44"
+            },
+            {
+              "type": "text",
+              "text": ". By hand, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12 \\times 12 = 144"
+            },
+            {
+              "type": "text",
+              "text": ", then place the decimal point."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Turn the multiplier back into a percentage."
+            },
+            {
+              "type": "display_math",
+              "latex": "1.44 = 144\\% \\quad\\Rightarrow\\quad \\text{increase} = 144\\% - 100\\% = 44\\%"
+            },
+            {
+              "type": "text",
+              "text": "Why we never needed "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": ": it is the same before and after, so it cancels. Questions like this need no actual values of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Increasing by 25% means multiplying by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.25 = \\frac{5}{4}"
+            },
+            {
+              "type": "text",
+              "text": ". In inverse proportion, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " is multiplied by the reciprocal of this factor."
+            },
+            {
+              "type": "display_math",
+              "latex": "y_{\\text{new}} = \\frac{k}{\\frac{5}{4}x} = \\frac{4}{5} \\times \\frac{k}{x} = 0.8\\,y"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "Turn the multiplier back into a percentage."
+            },
+            {
+              "type": "display_math",
+              "latex": "0.8 = 80\\% \\quad\\Rightarrow\\quad \\text{decrease} = 100\\% - 80\\% = 20\\%"
+            },
+            {
+              "type": "text",
+              "text": "Why it is not 25%: a 25% increase is undone by a 20% decrease. For example, 100 rises to 125 (an increase of 25 out of 100), but 125 falling back to 100 is a decrease of 25 out of 125, which is 20%."
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "content": [
+            {
+              "type": "text",
+              "text": "Check (b) with easy numbers. Take "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = \\frac{100}{x}"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 4"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 25"
+            },
+            {
+              "type": "text",
+              "text": ". A 25% increase makes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 5"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 20"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{25 - 20}{25} = \\frac{5}{25} = 20\\%"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Try y = x² with x = 10, so y = 100. A 20% increase gives x = 12 and y = 144, which is 44% more than 100. (b) With y = 100 ÷ x, x = 4 gives y = 25 and x = 5 gives y = 20, which is 20% less than 25."
+    },
+    {
+      "stable_key": "n2-25-model-checks",
+      "position": 16,
+      "type": "explanation",
+      "title": "Common mistakes (1): choosing the wrong model",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: adding instead of multiplying.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is inversely proportional to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 12"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ". When "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " goes up by 2 to 4, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " goes down by 2 to 10.\"\nWhy it is wrong: proportion is about multiplying. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " was multiplied by 2, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " must be divided by 2, giving "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 6"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: check the product. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 12 = 24"
+        },
+        {
+          "type": "text",
+          "text": " but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 10 = 40"
+        },
+        {
+          "type": "text",
+          "text": ". The products are different, so 10 cannot be right."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: using direct proportion when the situation is inverse.\nWrong working: \"8 workers take 6 days, so 12 workers take "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\times \\frac{12}{8} = 9"
+        },
+        {
+          "type": "text",
+          "text": " days.\"\nWhy it is wrong: more workers should finish sooner, not later. The job is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8 \\times 6 = 48"
+        },
+        {
+          "type": "text",
+          "text": " worker-days, so 12 workers take "
+        },
+        {
+          "type": "inline_math",
+          "latex": "48 \\div 12 = 4"
+        },
+        {
+          "type": "text",
+          "text": " days.\nHow to spot it: before you calculate, ask \"should my answer be bigger or smaller?\""
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: treating a fixed charge as proportional.\nWrong working: \"A plumber charges Rp 100 000 for a visit plus Rp 50 000 per hour. 2 hours cost Rp 200 000, so 4 hours cost Rp 400 000.\"\nWhy it is wrong: the visit charge is paid once and does not double. 4 hours cost "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\,000 + 4 \\times 50\\,000 = 300\\,000"
+        },
+        {
+          "type": "text",
+          "text": " rupiah.\nHow to spot it: if zero hours (or zero items) would still cost something, the total is not proportional. Only the per-hour part is proportional."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: mixing values from different pairs.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y \\propto x"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 20"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 5"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 8"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 20 \\div 8 = 2.5"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2.5 \\times 8 = 20"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " must come from a pair that belongs together, here "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 5"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 20"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 4 \\times 8 = 32"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " changed but the answer for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " did not. That is a warning sign."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-25-mistakes-powers",
+      "position": 17,
+      "type": "explanation",
+      "title": "Common mistakes (2): powers, percentages and rounding",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: forgetting the power.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y \\propto x^2"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is tripled, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is tripled.\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = k(3x)^2 = 9kx^2"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is multiplied by 9.\nHow to spot it: whenever the question says \"square\" or \"square root\", the factor for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " must also be squared or square-rooted."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: finding "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " the wrong way for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y \\propto \\frac{1}{x^2}"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 3 \\times 2 = 6"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the relation is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = \\frac{k}{x^2}"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = x^2 y = 4 \\times 3 = 12"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: always substitute into the full formula, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 = \\frac{k}{2^2}"
+        },
+        {
+          "type": "text",
+          "text": ", instead of trying to remember whether to multiply or divide."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: using the same percentage for an inverse change.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y \\propto \\frac{1}{x}"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " increases by 25%, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " decreases by 25%.\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4}{5}"
+        },
+        {
+          "type": "text",
+          "text": ", which is a 20% decrease (see Example 6).\nHow to spot it: change every percentage into a multiplier first, and change back to a percentage only at the end."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: rounding "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " too early.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = kx"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k \\approx 0.67"
+        },
+        {
+          "type": "text",
+          "text": ". When "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 300"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0.67 \\times 300 = 201"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the exact value is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = \\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = \\frac{2}{3} \\times 300 = 200"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: keep "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " as a fraction. Test questions are written so the numbers work out neatly by hand."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-25-recall-percent",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Quick check: changing x in an inverse square",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is inversely proportional to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": ". If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is doubled, by what percentage does "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " decrease? Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "75",
+        "canonical_latex": "75\\%",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "y = \\frac{k}{(2x)^2} = \\frac{1}{4} \\times \\frac{k}{x^2}"
+        },
+        {
+          "type": "text",
+          "text": ", so the new "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{4}"
+        },
+        {
+          "type": "text",
+          "text": " of the old "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ", which is 25% of it. The decrease is 100% − 25% = 75%. A common wrong answer is 50%, which forgets the square."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-25-exam-tips",
+      "position": 19,
+      "type": "explanation",
+      "title": "Exam tips: wording, units and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully. These phrases mean the same thing:\n• \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " varies as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "\", \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " varies directly as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "\" and \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is proportional to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "\" all mean "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = kx"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " varies inversely as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "\" and \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is inversely proportional to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "\" both mean "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = \\frac{k}{x}"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " varies as the square of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "\" means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = kx^2"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is inversely proportional to the square of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "\" means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = \\frac{k}{x^2}"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " varies as the square root of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "\" means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = k\\sqrt{x}"
+        },
+        {
+          "type": "text",
+          "text": ".\nIf the word \"inversely\" is missing, it is direct proportion: \"varies as\" on its own means direct."
+        },
+        {
+          "type": "text",
+          "text": "\n\nUnits. The constant "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " has a unit. If a cost in rupiah is proportional to a mass in kilograms, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " is in rupiah per kilogram. For workers and days, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " is in worker-days. Make every pair use the same units before you start (for example, change minutes into hours), and write the unit with your final answer."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Substitute: your answer and the given pair must give the same "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ".\n2. Direction: in direct proportion both quantities go up together; in inverse proportion one goes up while the other goes down.\n3. Factor: if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " was doubled, did "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " double, halve, become 4 times as large or become a quarter, as the type of proportion says?\n4. Whole numbers: for \"least number of workers\" or similar, round up, then check that the whole number really works."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhen "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " is not given. Some harder questions give pairs with an unknown in them. Use the fact that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " is the same for every pair, and write one equation. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is inversely proportional to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "; when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = a"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 12"
+        },
+        {
+          "type": "text",
+          "text": ", and when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = a + 2"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 8"
+        },
+        {
+          "type": "text",
+          "text": ". The product "
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy"
+        },
+        {
+          "type": "text",
+          "text": " is the same for both pairs, so:"
+        },
+        {
+          "type": "display_math",
+          "latex": "12a = 8(a + 2) \\quad\\Rightarrow\\quad 12a = 8a + 16 \\quad\\Rightarrow\\quad 4a = 16 \\quad\\Rightarrow\\quad a = 4"
+        },
+        {
+          "type": "text",
+          "text": "Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 12 = 48"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\times 8 = 48"
+        },
+        {
+          "type": "text",
+          "text": ", so both pairs give "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 48"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-25-recall-challenge",
+      "position": 20,
+      "type": "active_recall",
+      "title": "Challenge check: an unknown in the pairs",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is inversely proportional to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". When "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = a"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 15"
+        },
+        {
+          "type": "text",
+          "text": ". When "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = a + 4"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 10"
+        },
+        {
+          "type": "text",
+          "text": ". Find the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The product "
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy"
+        },
+        {
+          "type": "text",
+          "text": " is the same for both pairs, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15a = 10(a + 4) = 10a + 40"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5a = 40"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 8"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8 \\times 15 = 120"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 \\times 10 = 120"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
       "stable_key": "n2-lesson-05-summary",
-      "position": 9,
+      "position": 21,
       "type": "summary",
-      "title": "Method checklist",
+      "title": "Summary: direct and inverse proportion on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "For direct proportion, test that y/x is constant, write y = kx and expect both quantities to change by the same factor. Its graph is a straight line through the origin."
+          "text": "Direct proportion: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y \\propto x"
         },
         {
           "type": "text",
-          "text": "For inverse proportion, test that xy is constant, write y = k/x and expect reciprocal change factors. State the assumptions, use matching data pairs, preserve units and check the direction of change before accepting the answer."
+          "text": " means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = kx"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{y}{x} = k"
+        },
+        {
+          "type": "text",
+          "text": " is constant. The graph is a straight line through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ". If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is multiplied by 3, so is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nInverse proportion: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y \\propto \\frac{1}{x}"
+        },
+        {
+          "type": "text",
+          "text": " means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = \\frac{k}{x}"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy = k"
+        },
+        {
+          "type": "text",
+          "text": " is constant. The graph is a curve going down that never touches the axes. If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is multiplied by 3, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is divided by 3."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSquares and roots: for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = kx^2"
+        },
+        {
+          "type": "text",
+          "text": ", doubling "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " multiplies "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " by 4. For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = \\frac{k}{x^2}"
+        },
+        {
+          "type": "text",
+          "text": ", doubling "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " divides "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " by 4. For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = k\\sqrt{x}"
+        },
+        {
+          "type": "text",
+          "text": ", multiplying "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " by 4 multiplies "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " by 2."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMethod: (1) write the relation with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "; (2) find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " from a matching pair; (3) write the formula; (4) use it, then check the direction and the factor. The ratio shortcut is quick for simple factors; use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " for several parts, reverse questions, powers or awkward numbers."
+        },
+        {
+          "type": "text",
+          "text": "\n\nPercentages: change them into multipliers (an increase of 20% means multiplying by 1.2), apply the power or the reciprocal, then change back to a percentage."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWatch out for: fixed charges (not proportional), adding instead of multiplying, forgetting the square, rounding "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " too early, and rounding up for \"least number\" questions."
         }
       ]
     }
@@ -329,7 +4735,7 @@
       "asset_key": "n2-lesson-05-proportion-models",
       "kind": "chart",
       "format": "svg",
-      "path": "assets/n2-lesson-05-proportion-models-r2.svg",
+      "path": "assets/n2-lesson-05-proportion-models-r3.svg",
       "alt_text": "Graph of y = 2x for x from 0 to 6: a straight line through the origin O. The marked points (2, 4) and (4, 8) show that when x doubles, y doubles, and y ÷ x = 2 at both.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
@@ -486,7 +4892,7 @@
       "asset_key": "n2-lesson-05-inverse",
       "kind": "chart",
       "format": "svg",
-      "path": "assets/n2-lesson-05-inverse-r2.svg",
+      "path": "assets/n2-lesson-05-inverse-r3.svg",
       "alt_text": "Graph of y = 12 ÷ x for positive x: a decreasing curve that gets closer to both axes without meeting them. The marked points (2, 6) and (4, 3) show that when x doubles, y halves, and x × y = 12 at both.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
@@ -659,14 +5065,271 @@
       "sha256": "6cd52d52fe51154d0d67133d69ef14ac4bcb48e2b7cf5101c0d9783f284fcacf",
       "width": 720,
       "height": 480
+    },
+    {
+      "asset_key": "n2-lesson-05-square-law",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/n2-lesson-05-square-law-r3.svg",
+      "alt_text": "Graph of y = x squared for x from 0 to 4: a curve that starts at the origin O and gets steeper. The marked points (1, 1), (2, 4) and (4, 16) show that each time x doubles, y is multiplied by 4.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "parabola_graph",
+        "lesson_key": "n2-lesson-05",
+        "template": "parabola_graph",
+        "inputs": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "x_min": 0,
+          "x_max": 4,
+          "y_min": 0,
+          "y_max": 16,
+          "tick_step": 2,
+          "points": [
+            {
+              "x": 1,
+              "label": true
+            },
+            {
+              "x": 2,
+              "label": true
+            },
+            {
+              "x": 4,
+              "label": true,
+              "dx": -14,
+              "dy": 4,
+              "anchor": "end"
+            }
+          ],
+          "title": "Proportion to a square: y = x²",
+          "alt_text": "Graph of y = x squared for x from 0 to 4: a curve that starts at the origin O and gets steeper. The marked points (1, 1), (2, 4) and (4, 16) show that each time x doubles, y is multiplied by 4."
+        },
+        "viewbox": [
+          720,
+          535
+        ],
+        "chart_marks": [
+          {
+            "key": "curve",
+            "kind": "quadratic-curve",
+            "value": "1;0;0",
+            "tag": "path",
+            "geometry": {
+              "d": "M90 475 L93.5 474.985156 L97 474.940625 L100.5 474.866406 L104 474.7625 L107.5 474.628906 L111 474.465625 L114.5 474.272656 L118 474.05 L121.5 473.797656 L125 473.515625 L128.5 473.203906 L132 472.8625 L135.5 472.491406 L139 472.090625 L142.5 471.660156 L146 471.2 L149.5 470.710156 L153 470.190625 L156.5 469.641406 L160 469.0625 L163.5 468.453906 L167 467.815625 L170.5 467.147656 L174 466.45 L177.5 465.722656 L181 464.965625 L184.5 464.178906 L188 463.3625 L191.5 462.516406 L195 461.640625 L198.5 460.735156 L202 459.8 L205.5 458.835156 L209 457.840625 L212.5 456.816406 L216 455.7625 L219.5 454.678906 L223 453.565625 L226.5 452.422656 L230 451.25 L233.5 450.047656 L237 448.815625 L240.5 447.553906 L244 446.2625 L247.5 444.941406 L251 443.590625 L254.5 442.210156 L258 440.8 L261.5 439.360156 L265 437.890625 L268.5 436.391406 L272 434.8625 L275.5 433.303906 L279 431.715625 L282.5 430.097656 L286 428.45 L289.5 426.772656 L293 425.065625 L296.5 423.328906 L300 421.5625 L303.5 419.766406 L307 417.940625 L310.5 416.085156 L314 414.2 L317.5 412.285156 L321 410.340625 L324.5 408.366406 L328 406.3625 L331.5 404.328906 L335 402.265625 L338.5 400.172656 L342 398.05 L345.5 395.897656 L349 393.715625 L352.5 391.503906 L356 389.2625 L359.5 386.991406 L363 384.690625 L366.5 382.360156 L370 380 L373.5 377.610156 L377 375.190625 L380.5 372.741406 L384 370.2625 L387.5 367.753906 L391 365.215625 L394.5 362.647656 L398 360.05 L401.5 357.422656 L405 354.765625 L408.5 352.078906 L412 349.3625 L415.5 346.616406 L419 343.840625 L422.5 341.035156 L426 338.2 L429.5 335.335156 L433 332.440625 L436.5 329.516406 L440 326.5625 L443.5 323.578906 L447 320.565625 L450.5 317.522656 L454 314.45 L457.5 311.347656 L461 308.215625 L464.5 305.053906 L468 301.8625 L471.5 298.641406 L475 295.390625 L478.5 292.110156 L482 288.8 L485.5 285.460156 L489 282.090625 L492.5 278.691406 L496 275.2625 L499.5 271.803906 L503 268.315625 L506.5 264.797656 L510 261.25 L513.5 257.672656 L517 254.065625 L520.5 250.428906 L524 246.7625 L527.5 243.066406 L531 239.340625 L534.5 235.585156 L538 231.8 L541.5 227.985156 L545 224.140625 L548.5 220.266406 L552 216.3625 L555.5 212.428906 L559 208.465625 L562.5 204.472656 L566 200.45 L569.5 196.397656 L573 192.315625 L576.5 188.203906 L580 184.0625 L583.5 179.891406 L587 175.690625 L590.5 171.460156 L594 167.2 L597.5 162.910156 L601 158.590625 L604.5 154.241406 L608 149.8625 L611.5 145.453906 L615 141.015625 L618.5 136.547656 L622 132.05 L625.5 127.522656 L629 122.965625 L632.5 118.378906 L636 113.7625 L639.5 109.116406 L643 104.440625 L646.5 99.735156 L650 95"
+            }
+          },
+          {
+            "key": "point-0",
+            "kind": "point",
+            "value": "1,1",
+            "tag": "circle",
+            "geometry": {
+              "cx": "230",
+              "cy": "451.25",
+              "r": "7"
+            }
+          },
+          {
+            "key": "point-1",
+            "kind": "point",
+            "value": "2,4",
+            "tag": "circle",
+            "geometry": {
+              "cx": "370",
+              "cy": "380",
+              "r": "7"
+            }
+          },
+          {
+            "key": "point-2",
+            "kind": "point",
+            "value": "4,16",
+            "tag": "circle",
+            "geometry": {
+              "cx": "650",
+              "cy": "95",
+              "r": "7"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "x:0",
+            "axis": "x",
+            "value": "0",
+            "position": "90",
+            "label": "0"
+          },
+          {
+            "key": "x:1",
+            "axis": "x",
+            "value": "1",
+            "position": "230",
+            "label": "1"
+          },
+          {
+            "key": "x:2",
+            "axis": "x",
+            "value": "2",
+            "position": "370",
+            "label": "2"
+          },
+          {
+            "key": "x:3",
+            "axis": "x",
+            "value": "3",
+            "position": "510",
+            "label": "3"
+          },
+          {
+            "key": "x:4",
+            "axis": "x",
+            "value": "4",
+            "position": "650",
+            "label": "4"
+          },
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "475",
+            "label": "0"
+          },
+          {
+            "key": "y:1",
+            "axis": "y",
+            "value": "1",
+            "position": "451.25",
+            "label": "1"
+          },
+          {
+            "key": "y:2",
+            "axis": "y",
+            "value": "2",
+            "position": "427.5",
+            "label": "2"
+          },
+          {
+            "key": "y:3",
+            "axis": "y",
+            "value": "3",
+            "position": "403.75",
+            "label": "3"
+          },
+          {
+            "key": "y:4",
+            "axis": "y",
+            "value": "4",
+            "position": "380",
+            "label": "4"
+          },
+          {
+            "key": "y:5",
+            "axis": "y",
+            "value": "5",
+            "position": "356.25",
+            "label": "5"
+          },
+          {
+            "key": "y:6",
+            "axis": "y",
+            "value": "6",
+            "position": "332.5",
+            "label": "6"
+          },
+          {
+            "key": "y:7",
+            "axis": "y",
+            "value": "7",
+            "position": "308.75",
+            "label": "7"
+          },
+          {
+            "key": "y:8",
+            "axis": "y",
+            "value": "8",
+            "position": "285",
+            "label": "8"
+          },
+          {
+            "key": "y:9",
+            "axis": "y",
+            "value": "9",
+            "position": "261.25",
+            "label": "9"
+          },
+          {
+            "key": "y:10",
+            "axis": "y",
+            "value": "10",
+            "position": "237.5",
+            "label": "10"
+          },
+          {
+            "key": "y:11",
+            "axis": "y",
+            "value": "11",
+            "position": "213.75",
+            "label": "11"
+          },
+          {
+            "key": "y:12",
+            "axis": "y",
+            "value": "12",
+            "position": "190",
+            "label": "12"
+          },
+          {
+            "key": "y:13",
+            "axis": "y",
+            "value": "13",
+            "position": "166.25",
+            "label": "13"
+          },
+          {
+            "key": "y:14",
+            "axis": "y",
+            "value": "14",
+            "position": "142.5",
+            "label": "14"
+          },
+          {
+            "key": "y:15",
+            "axis": "y",
+            "value": "15",
+            "position": "118.75",
+            "label": "15"
+          },
+          {
+            "key": "y:16",
+            "axis": "y",
+            "value": "16",
+            "position": "95",
+            "label": "16"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "x_min": 0.0,
+          "x_max": 4.0,
+          "y_min": 0.0,
+          "y_max": 16.0
+        }
+      },
+      "sha256": "42ef337e0f244e2af28c6785b7d97fa06d67ea18683f66609ffb8be980e04294",
+      "width": 720,
+      "height": 535
     }
   ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-14T12:00:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 3: pilot rewrite of the full lesson notes (December 2026); diagrams generated with nextscholar-data-chart-svg-v1. Awaiting founder approval and Mathematics and editorial review."
   }
 }
