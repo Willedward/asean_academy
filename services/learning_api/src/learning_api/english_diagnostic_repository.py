@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Protocol
 from uuid import uuid4
 
@@ -17,6 +17,59 @@ def _now() -> str:
     return datetime.now(UTC).isoformat()
 
 
+MOCK_MINUTES = 90
+
+
+def _deadline(session: dict) -> datetime | None:
+    if session["purpose"] not in ("mock_a", "mock_b", "mock_c", "mock_d"):
+        return None
+    start = session["started_at"]
+    if isinstance(start, str):
+        start = datetime.fromisoformat(start)
+    return start + timedelta(minutes=MOCK_MINUTES)
+
+
+def _expired(session: dict) -> bool:
+    end = _deadline(session)
+    return session["status"] == "active" and end is not None and datetime.now(UTC) >= end
+
+
+def composition_times(session: dict) -> tuple[datetime, datetime]:
+    completed = session["completed_at"]
+    if isinstance(completed, str):
+        completed = datetime.fromisoformat(completed)
+    start = completed + timedelta(minutes=10)
+    return start, start + timedelta(minutes=30)
+
+
+def _composition_save(session: dict, data: dict) -> dict:
+    if (
+        session["status"] != "completed"
+        or not _deadline(session)
+        or session["expected_part_count"] != 60
+    ):
+        raise EnglishLearningError("composition_unavailable", "This paper is unavailable.", 409)
+    start, end = composition_times(session)
+    now = datetime.now(UTC)
+    saved = session.get("composition_response") or {}
+    if not start <= now < end or saved.get("submitted_at"):
+        raise EnglishLearningError("composition_closed", "This paper is closed.", 409)
+    if saved.get("version", 0) != data["version"]:
+        raise EnglishLearningError(
+            "composition_conflict", "A newer draft exists. Reload to review it.", 409
+        )
+    if data["submit"] and not data["text"].strip():
+        raise EnglishLearningError(
+            "composition_empty", "Write your composition before submitting.", 422
+        )
+    return dict(
+        topic=data["topic"],
+        text=data["text"],
+        version=data["version"] + 1,
+        submitted_at=now.isoformat() if data["submit"] else None,
+    )
+
+
 def _band(percentage: float) -> str:
     if percentage < 50:
         return "foundation"
@@ -26,6 +79,7 @@ def _band(percentage: float) -> str:
 
 
 class EnglishDiagnosticRepository(Protocol):
+    def save_composition(self, learner_id: str, session_id: str, data: dict) -> dict: ...
     def latest(self, learner_id: str, purpose: str) -> dict | None: ...
     def create_session(
         self,
@@ -37,6 +91,7 @@ class EnglishDiagnosticRepository(Protocol):
         form_revision: int,
         title: str,
         questions: list[tuple[str, int, str]],
+        mock_parts: dict[str, int] | None = None,
         expected_part_count: int,
         idempotency_key: str,
         development_drafts: bool,
@@ -79,9 +134,16 @@ class InMemoryEnglishDiagnosticRepository:
 
     def _summary(self, session: dict) -> dict:
         assigned = self.assignments[session["session_id"]]
+        deadline = _deadline(session)
+        if deadline and _expired(session):
+            session.update(status="completed", completed_at=deadline.isoformat())
         completed = session["status"] == "completed"
         raw_correct_parts = sum(item["correct_parts"] for item in assigned)
-        raw_total_parts = sum(item["total_parts"] for item in assigned)
+        raw_total_parts = (
+            session["expected_part_count"]
+            if deadline
+            else sum(item["total_parts"] for item in assigned)
+        )
         correct_parts = raw_correct_parts if completed else 0
         total_parts = raw_total_parts if completed else 0
         score = raw_correct_parts / raw_total_parts if completed else None
@@ -91,6 +153,8 @@ class InMemoryEnglishDiagnosticRepository:
                 rows = [item for item in assigned if item["task_type"] == task_type]
                 task_correct = sum(item["correct_parts"] for item in rows)
                 task_total = sum(item["total_parts"] for item in rows)
+                if not task_total:
+                    continue
                 task_scores.append(
                     {
                         "task_type": task_type,
@@ -118,6 +182,13 @@ class InMemoryEnglishDiagnosticRepository:
             "task_scores": task_scores,
             "development_drafts": session["development_drafts"],
             "started_at": session["started_at"],
+            **(
+                {"composition_response": session["composition_response"]}
+                if session.get("composition_response")
+                else {}
+            ),
+            "deadline_at": _deadline(session),
+            "server_now": datetime.now(UTC) if _deadline(session) else None,
             "completed_at": session.get("completed_at"),
         }
 
@@ -142,6 +213,7 @@ class InMemoryEnglishDiagnosticRepository:
         form_revision: int,
         title: str,
         questions: list[tuple[str, int, str]],
+        mock_parts: dict[str, int] | None = None,
         expected_part_count: int,
         idempotency_key: str,
         development_drafts: bool,
@@ -176,18 +248,25 @@ class InMemoryEnglishDiagnosticRepository:
                 "task_type": task_type,
                 "status": "pending",
                 "correct_parts": 0,
-                "total_parts": 0,
+                "total_parts": (mock_parts or {}).get(question_key, 0),
             }
             for position, (question_key, revision, task_type) in enumerate(questions, 1)
         ]
         self.session_keys[key] = session_id
         return self._summary(session)
 
+    def save_composition(self, learner_id: str, session_id: str, data: dict) -> dict:
+        session = self._owned(learner_id, session_id)
+        session["composition_response"] = _composition_save(session, data)
+        return self._summary(session)
+
     def session(self, learner_id: str, session_id: str) -> dict:
         return self._summary(self._owned(learner_id, session_id))
 
     def next_assignment(self, learner_id: str, session_id: str) -> dict | None:
-        self._owned(learner_id, session_id)
+        session = self._owned(learner_id, session_id)
+        if _expired(session) or session["status"] == "completed":
+            return None
         return next(
             (dict(item) for item in self.assignments[session_id] if item["status"] == "pending"),
             None,
@@ -195,7 +274,12 @@ class InMemoryEnglishDiagnosticRepository:
 
     def attempt_by_idempotency(self, learner_id: str, idempotency_key: str) -> dict | None:
         attempt_id = self.attempt_keys.get((learner_id, idempotency_key))
-        return dict(self.attempts[attempt_id]) if attempt_id else None
+        if not attempt_id:
+            return None
+        replay = dict(self.attempts[attempt_id])
+        replay["session"] = self.session(learner_id, replay["session"]["session_id"])
+        replay["diagnostic_completed"] = replay["session"]["status"] == "completed"
+        return replay
 
     def record_attempt(
         self,
@@ -213,7 +297,7 @@ class InMemoryEnglishDiagnosticRepository:
         if replay := self.attempt_by_idempotency(learner_id, idempotency_key):
             return replay
         session = self._owned(learner_id, session_id)
-        if session["status"] != "active":
+        if session["status"] != "active" or _expired(session):
             raise EnglishLearningError(
                 "english_diagnostic_completed", "This English diagnostic is complete.", 409
             )
@@ -279,6 +363,35 @@ class PostgresEnglishDiagnosticRepository:
 
     @staticmethod
     def _summary(connection, session: dict) -> dict:
+        # Finalise on first access after expiry, even when the browser was closed.
+        # Serialize against the last submission before computing the score.
+        if _expired(session):
+            session = PostgresEnglishDiagnosticRepository._owned(
+                connection, session["student_id"], session["id"], lock=True
+            )
+            if _expired(session):
+                connection.execute(
+                    """
+                    update english_diagnostic_session_questions q
+                    set total_parts=jsonb_array_length(v.parts)
+                    from english_objective_question_versions v
+                    where q.diagnostic_session_id=%s and q.status='pending'
+                      and q.question_version_id=v.id
+                    """,
+                    (session["id"],),
+                )
+                session = connection.execute(
+                    """
+                    update english_diagnostic_sessions set status='completed',
+                        completed_at=%s, score=(
+                            select coalesce(sum(correct_parts),0)::numeric
+                            from english_diagnostic_session_questions
+                            where diagnostic_session_id=%s
+                        ) / expected_part_count
+                    where id=%s returning *
+                    """,
+                    (_deadline(session), session["id"], session["id"]),
+                ).fetchone()
         totals = connection.execute(
             """
             select count(*)::integer as question_count,
@@ -330,6 +443,13 @@ class PostgresEnglishDiagnosticRepository:
             "task_scores": task_scores,
             "development_drafts": session["development_drafts"],
             "started_at": session["started_at"],
+            **(
+                {"composition_response": session["composition_response"]}
+                if session.get("composition_response")
+                else {}
+            ),
+            "deadline_at": _deadline(session),
+            "server_now": datetime.now(UTC) if _deadline(session) else None,
             "completed_at": session["completed_at"],
         }
 
@@ -355,6 +475,7 @@ class PostgresEnglishDiagnosticRepository:
         form_revision: int,
         title: str,
         questions: list[tuple[str, int, str]],
+        mock_parts: dict[str, int] | None = None,
         expected_part_count: int,
         idempotency_key: str,
         development_drafts: bool,
@@ -444,6 +565,18 @@ class PostgresEnglishDiagnosticRepository:
             )
             return self._summary(connection, session)
 
+    def save_composition(self, learner_id: str, session_id: str, data: dict) -> dict:
+        with self._connect() as connection:
+            self._set_identity(connection, learner_id)
+            session = self._owned(connection, learner_id, session_id, lock=True)
+            saved = _composition_save(session, data)
+            connection.execute(
+                "update english_diagnostic_sessions set composition_response=%s where id=%s",
+                (Jsonb(saved), session_id),
+            )
+            session["composition_response"] = saved
+            return self._summary(connection, session)
+
     def session(self, learner_id: str, session_id: str) -> dict:
         with self._connect() as connection:
             self._set_identity(connection, learner_id)
@@ -453,6 +586,8 @@ class PostgresEnglishDiagnosticRepository:
         with self._connect() as connection:
             self._set_identity(connection, learner_id)
             session = self._owned(connection, learner_id, session_id)
+            if _expired(session) or session["status"] == "completed":
+                return None
             row = connection.execute(
                 """
                 select assigned.position, questions.stable_key as question_key,
@@ -515,7 +650,7 @@ class PostgresEnglishDiagnosticRepository:
             if replay:
                 return replay
             session = self._owned(connection, learner_id, session_id, lock=True)
-            if session["status"] != "active":
+            if session["status"] != "active" or _expired(session):
                 raise EnglishLearningError(
                     "english_diagnostic_completed", "This English diagnostic is complete.", 409
                 )

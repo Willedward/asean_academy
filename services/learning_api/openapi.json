@@ -5381,7 +5381,9 @@
                   "baseline",
                   "endline",
                   "mock_a",
-                  "mock_b"
+                  "mock_b",
+                  "mock_c",
+                  "mock_d"
                 ],
                 "type": "string"
               },
@@ -5527,7 +5529,9 @@
           "purpose": {
             "enum": [
               "mock_a",
-              "mock_b"
+              "mock_b",
+              "mock_c",
+              "mock_d"
             ],
             "title": "Purpose",
             "type": "string"
@@ -7378,6 +7382,121 @@
         "title": "EnglishChoiceOptionResponse",
         "type": "object"
       },
+      "EnglishCompositionSave": {
+        "additionalProperties": false,
+        "properties": {
+          "submit": {
+            "default": false,
+            "title": "Submit",
+            "type": "boolean"
+          },
+          "text": {
+            "maxLength": 12000,
+            "title": "Text",
+            "type": "string"
+          },
+          "topic": {
+            "enum": [
+              "narrative",
+              "discursive"
+            ],
+            "title": "Topic",
+            "type": "string"
+          },
+          "version": {
+            "minimum": 0.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "topic",
+          "text",
+          "version"
+        ],
+        "title": "EnglishCompositionSave",
+        "type": "object"
+      },
+      "EnglishCompositionWindow": {
+        "additionalProperties": false,
+        "properties": {
+          "discursive": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Discursive"
+          },
+          "ends_at": {
+            "format": "date-time",
+            "title": "Ends At",
+            "type": "string"
+          },
+          "narrative": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Narrative"
+          },
+          "starts_at": {
+            "format": "date-time",
+            "title": "Starts At",
+            "type": "string"
+          },
+          "submitted_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Submitted At"
+          },
+          "text": {
+            "default": "",
+            "title": "Text",
+            "type": "string"
+          },
+          "topic": {
+            "anyOf": [
+              {
+                "enum": [
+                  "narrative",
+                  "discursive"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic"
+          },
+          "version": {
+            "default": 0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "starts_at",
+          "ends_at"
+        ],
+        "title": "EnglishCompositionWindow",
+        "type": "object"
+      },
       "EnglishCourseMapResponse": {
         "additionalProperties": false,
         "properties": {
@@ -7550,7 +7669,9 @@
                   "baseline",
                   "endline",
                   "mock_a",
-                  "mock_b"
+                  "mock_b",
+                  "mock_c",
+                  "mock_d"
                 ],
                 "type": "string"
               },
@@ -7648,10 +7769,32 @@
             ],
             "title": "Completed At"
           },
+          "composition": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EnglishCompositionWindow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "correct_parts": {
             "minimum": 0.0,
             "title": "Correct Parts",
             "type": "integer"
+          },
+          "deadline_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deadline At"
           },
           "development_drafts": {
             "title": "Development Drafts",
@@ -7692,7 +7835,9 @@
               "baseline",
               "endline",
               "mock_a",
-              "mock_b"
+              "mock_b",
+              "mock_c",
+              "mock_d"
             ],
             "title": "Purpose",
             "type": "string"
@@ -7719,6 +7864,18 @@
               }
             ],
             "title": "Score"
+          },
+          "server_now": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Server Now"
           },
           "session_id": {
             "title": "Session Id",
@@ -9948,7 +10105,9 @@
           "purpose": {
             "enum": [
               "mock_a",
-              "mock_b"
+              "mock_b",
+              "mock_c",
+              "mock_d"
             ],
             "title": "Purpose",
             "type": "string"
@@ -35392,6 +35551,144 @@
           }
         ],
         "summary": "Resume an owned protected English diagnostic",
+        "tags": [
+          "english"
+        ]
+      }
+    },
+    "/api/v1/english/diagnostic-sessions/{session_id}/composition": {
+      "put": {
+        "operationId": "saveEnglishMockComposition",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnglishCompositionSave"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnglishDiagnosticSessionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Save or submit a timed English mock composition",
         "tags": [
           "english"
         ]
