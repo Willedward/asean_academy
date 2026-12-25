@@ -4,7 +4,7 @@
  * server's: nothing here decides what the tutor may say. Mount it keyed by question. */
 import { useEffect } from "react";
 
-import { modeLabel, resetLabel } from "@/beta-kit/tutor/format";
+import { modeLabel, resetLabel, waitAgainText } from "@/beta-kit/tutor/format";
 import type { TutorNotice } from "@/beta-kit/tutor/types";
 import { useTutor, type TutorIdentity, type TutorState } from "@/beta-kit/tutor/use-tutor";
 import { TUTOR_MESSAGE_MAX_LENGTH } from "@/lib/api/tutor";
@@ -18,7 +18,7 @@ export function tutorNoticeText(notice: TutorNotice, now: Date = new Date()): Li
   switch (notice.kind) {
     case "quota_low": return n(`${notice.remaining} message${notice.remaining === 1 ? "" : "s"} left`, `You get more at ${resetLabel(notice.resetsAt, now)}.`);
     case "out_for_today": return n("That's all the tutor help for today", `It's back at ${resetLabel(notice.resetsAt, now)}. ${HELP}`, { blocksSending: true });
-    case "rate_limited": return n("That was quick! Wait a moment", "Send again in a few seconds.", { retry: true });
+    case "rate_limited": return n("That was quick! Wait a moment", waitAgainText(notice.retryAfterSeconds), { retry: true });
     case "session_expired": return n("This chat timed out", "Send your message again to start a new chat on this question.", { retry: true });
     case "closed": return n("This chat has ended", "Send a message to start a new chat on this question.");
     case "unavailable_question": return n("The tutor can't help with this question yet", HELP, { blocksSending: true });

@@ -30,7 +30,7 @@ import { cn } from "@/lib/utils";
 import { Hornbill } from "../components/hornbill";
 import { Button, Tag, focusRing } from "../components/ui";
 import type { Href } from "../types";
-import { modeLabel, resetLabel } from "./format";
+import { modeLabel, resetLabel, waitAgainText } from "./format";
 import { STARTER_QUESTIONS, type TutorChatMessage, type TutorNotice } from "./types";
 
 type Mood = "normal" | "happy" | "think" | "kind" | "sleepy" | "wow";
@@ -384,7 +384,7 @@ export function OutForToday({ resetsAt, now, timeZone }: { resetsAt: string | nu
 }
 
 /** Model or network trouble. The chat is kept and only an explicit tap retries. */
-export function OfflineCard({ requestId, onRetry, rateLimited }: { requestId?: string; onRetry?: () => void; rateLimited?: boolean }) {
+export function OfflineCard({ requestId, onRetry, rateLimited, retryAfterSeconds }: { requestId?: string; onRetry?: () => void; rateLimited?: boolean; retryAfterSeconds?: number }) {
   return (
     <div role="alert" className="flex flex-col gap-2.5 rounded-2xl border border-[#F1C2BB] bg-ns-danger-soft p-3.5">
       <div className="flex items-start gap-2.5">
@@ -397,7 +397,7 @@ export function OfflineCard({ requestId, onRetry, rateLimited }: { requestId?: s
           </b>
           <span className="text-[13px] leading-[18px] text-ns-ink">
             {rateLimited
-              ? "Send again in a few seconds."
+              ? waitAgainText(retryAfterSeconds)
               : "Your chat is saved. Try again in a moment. Hints and the solution still work."}
           </span>
         </div>
@@ -450,7 +450,7 @@ export function NoticeView({
     case "offline":
       return <OfflineCard requestId={notice.requestId} onRetry={onRetry} />;
     case "rate_limited":
-      return <OfflineCard requestId={notice.requestId} onRetry={onRetry} rateLimited />;
+      return <OfflineCard requestId={notice.requestId} onRetry={onRetry} rateLimited retryAfterSeconds={notice.retryAfterSeconds} />;
     case "error":
       return (
         <OfflineCard requestId={notice.requestId} onRetry={onRetry} />

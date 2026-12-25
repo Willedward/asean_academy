@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { TutorApiError } from "@/lib/api/tutor";
 
-import { errorAction, quotaNotice, resetLabel } from "./format";
+import { errorAction, quotaNotice, resetLabel, waitAgainText } from "./format";
 
 const quota = (remaining: number) => ({
   daily_messages_remaining: remaining,
@@ -50,5 +50,19 @@ describe("tutor error handling", () => {
       type: "notice",
       notice: { kind: "out_for_today", resetsAt: "2026-10-10T00:00:00Z" },
     });
+  });
+});
+
+describe("sending too fast", () => {
+  it("says the server's real wait, which can be minutes", () => {
+    expect(errorAction(err(429, "rate_limit_exceeded", { retry_after_seconds: 412 }))).toEqual({
+      type: "notice",
+      notice: { kind: "rate_limited", requestId: "req_1", retryAfterSeconds: 412 },
+    });
+    expect(waitAgainText(412)).toBe("Send again in about 7 minutes.");
+    expect(waitAgainText(61)).toBe("Send again in about 2 minutes.");
+    expect(waitAgainText(60)).toBe("Send again in about 1 minute.");
+    expect(waitAgainText(20)).toBe("Send again in a few seconds.");
+    expect(waitAgainText(undefined)).toBe("Send again in a few seconds.");
   });
 });
