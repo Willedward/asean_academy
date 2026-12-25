@@ -48,7 +48,7 @@ from .contracts import ApiModel
 from .conventions import current_request_id
 from .db import connect
 from .dependencies import (
-    AdminLearnerDependency,
+    AcademicAdminLearnerDependency,
     AdminWriteRateLimitDependency,
     bearer,
     current_learner,
@@ -1661,7 +1661,7 @@ def reupload_screenshot(body: Reupload, request: Request) -> PaymentStatusView:
 
 @router.get("/admin/payments", operation_id="listPayments", response_model=AdminPaymentList,
             summary="Payments, those awaiting approval first, with duplicate and pending flags")
-def list_payments(request: Request, administrator: AdminLearnerDependency,
+def list_payments(request: Request, administrator: AcademicAdminLearnerDependency,
                   status: Annotated[PaymentStatus | None, Query()] = None) -> AdminPaymentList:
     del administrator
     return _repository(request).list_payments(status)
@@ -1669,7 +1669,7 @@ def list_payments(request: Request, administrator: AdminLearnerDependency,
 
 @router.get("/admin/payments/export", operation_id="exportPayments",
             responses={200: {"content": {"text/csv": {}}}}, summary="All payments as CSV")
-def export_payments(request: Request, administrator: AdminLearnerDependency) -> Response:
+def export_payments(request: Request, administrator: AcademicAdminLearnerDependency) -> Response:
     del administrator
     return Response(
         _repository(request).export_csv(), media_type="text/csv; charset=utf-8",
@@ -1681,14 +1681,14 @@ def export_payments(request: Request, administrator: AdminLearnerDependency) -> 
 @router.get("/admin/payments/{payment_id}/screenshot", operation_id="getPaymentScreenshot",
             responses={200: {"content": {media: {} for media in IMAGE_TYPES}}},
             summary="The latest screenshot for a payment (staff only)")
-def payment_screenshot(payment_id: UUID, request: Request, administrator: AdminLearnerDependency) -> Response:
+def payment_screenshot(payment_id: UUID, request: Request, administrator: AcademicAdminLearnerDependency) -> Response:
     del administrator
     return _image(*_safe(lambda: _repository(request).screenshot(payment_id)))
 
 
 @router.post("/admin/payments/{payment_id}/approve", operation_id="approvePayment", response_model=AdminPayment,
              summary="Approve: adds access for the child's email, inviting them if they have no account")
-def approve_payment(payment_id: UUID, request: Request, administrator: AdminLearnerDependency,
+def approve_payment(payment_id: UUID, request: Request, administrator: AcademicAdminLearnerDependency,
                     _rate_limit: AdminWriteRateLimitDependency, tasks: BackgroundTasks) -> AdminPayment:
     return _email_after_commit(request, tasks, lambda notify: _repository(request).approve(
         administrator, payment_id, current_request_id(request), notify=notify), "approved")
@@ -1696,7 +1696,7 @@ def approve_payment(payment_id: UUID, request: Request, administrator: AdminLear
 
 @router.post("/admin/payments/{payment_id}/reject", operation_id="rejectPayment", response_model=AdminPayment,
              summary="Reject with a reason the parent sees; they can send a new screenshot")
-def reject_payment(payment_id: UUID, body: RejectBody, request: Request, administrator: AdminLearnerDependency,
+def reject_payment(payment_id: UUID, body: RejectBody, request: Request, administrator: AcademicAdminLearnerDependency,
                    _rate_limit: AdminWriteRateLimitDependency, tasks: BackgroundTasks) -> AdminPayment:
     return _email_after_commit(request, tasks, lambda notify: _repository(request).reject(
         administrator, payment_id, body.reason, current_request_id(request), notify=notify), "rejected")
@@ -1704,7 +1704,7 @@ def reject_payment(payment_id: UUID, body: RejectBody, request: Request, adminis
 
 @router.post("/admin/payments/{payment_id}/mark-paid", operation_id="markPaymentPaid", response_model=AdminPayment,
              summary="Approve without a screenshot, with a note")
-def mark_payment_paid(payment_id: UUID, body: NoteBody, request: Request, administrator: AdminLearnerDependency,
+def mark_payment_paid(payment_id: UUID, body: NoteBody, request: Request, administrator: AcademicAdminLearnerDependency,
                       _rate_limit: AdminWriteRateLimitDependency, tasks: BackgroundTasks) -> AdminPayment:
     return _email_after_commit(request, tasks, lambda notify: _repository(request).mark_paid(
         administrator, payment_id, body.note, current_request_id(request), notify=notify), "approved")
@@ -1712,7 +1712,7 @@ def mark_payment_paid(payment_id: UUID, body: NoteBody, request: Request, admini
 
 @router.post("/admin/payments/{payment_id}/refund", operation_id="refundPayment", response_model=AdminPayment,
              summary="Record a refund: the access from this payment ends now")
-def refund_payment(payment_id: UUID, body: OptionalNote, request: Request, administrator: AdminLearnerDependency,
+def refund_payment(payment_id: UUID, body: OptionalNote, request: Request, administrator: AcademicAdminLearnerDependency,
                    _rate_limit: AdminWriteRateLimitDependency) -> AdminPayment:
     return _safe(lambda: _repository(request).refund(administrator, payment_id, body.note,
                                                      current_request_id(request)))
@@ -1721,7 +1721,7 @@ def refund_payment(payment_id: UUID, body: OptionalNote, request: Request, admin
 @router.put("/admin/payments/{payment_id}/child-email", operation_id="correctPaymentChildEmail",
             response_model=AdminPayment, summary="Correct a mistyped child email; access and invitation follow it")
 def correct_child_email(payment_id: UUID, body: ChildEmailPair, request: Request,
-                        administrator: AdminLearnerDependency,
+                        administrator: AcademicAdminLearnerDependency,
                         _rate_limit: AdminWriteRateLimitDependency) -> AdminPayment:
     return _safe(lambda: _repository(request).correct_email(administrator, payment_id, body.child_email,
                                                             current_request_id(request)))
@@ -1729,7 +1729,7 @@ def correct_child_email(payment_id: UUID, body: ChildEmailPair, request: Request
 
 @router.post("/admin/payments/manual", operation_id="recordManualPayment", response_model=ManualPaymentResult,
              status_code=201, summary="Record and approve a payment that arrived without the payment page")
-def record_manual_payment(body: ManualPayment, request: Request, administrator: AdminLearnerDependency,
+def record_manual_payment(body: ManualPayment, request: Request, administrator: AcademicAdminLearnerDependency,
                           _rate_limit: AdminWriteRateLimitDependency, tasks: BackgroundTasks) -> ManualPaymentResult:
     return _email_after_commit(request, tasks, lambda notify: _repository(request).manual(
         administrator, body, current_request_id(request), notify=notify), "approved")
@@ -1737,21 +1737,21 @@ def record_manual_payment(body: ManualPayment, request: Request, administrator: 
 
 @router.get("/admin/payment-settings", operation_id="getPaymentSettings", response_model=PaymentSettingsView,
             summary="Plans, the beta end date, the way to pay and its QRIS image or bank details")
-def payment_settings(request: Request, administrator: AdminLearnerDependency) -> PaymentSettingsView:
+def payment_settings(request: Request, administrator: AcademicAdminLearnerDependency) -> PaymentSettingsView:
     del administrator
     return _repository(request).settings()
 
 
 @router.put("/admin/payment-settings", operation_id="updatePaymentSettings", response_model=PaymentSettingsView,
             summary="Set the beta end date, the way to pay (QRIS or bank transfer), bank details and overseas details")
-def update_payment_settings(body: SettingsUpdate, request: Request, administrator: AdminLearnerDependency,
+def update_payment_settings(body: SettingsUpdate, request: Request, administrator: AcademicAdminLearnerDependency,
                             _rate_limit: AdminWriteRateLimitDependency) -> PaymentSettingsView:
     return _safe(lambda: _repository(request).update_settings(administrator, body, current_request_id(request)))
 
 
 @router.put("/admin/payment-settings/qris-image", operation_id="uploadPaymentQrisImage",
             response_model=PaymentSettingsView, summary="Upload the static QRIS image parents pay")
-def upload_qris(body: ImageUpload, request: Request, administrator: AdminLearnerDependency,
+def upload_qris(body: ImageUpload, request: Request, administrator: AcademicAdminLearnerDependency,
                 _rate_limit: AdminWriteRateLimitDependency) -> PaymentSettingsView:
     image = _safe(lambda: decode_image(body))
     return _safe(lambda: _repository(request).set_qris(administrator, body.media_type, image,
@@ -1760,13 +1760,13 @@ def upload_qris(body: ImageUpload, request: Request, administrator: AdminLearner
 
 @router.post("/admin/payment-plans", operation_id="createPaymentPlan", response_model=PaymentSettingsView,
              status_code=201, summary="Add a monthly or until-the-test plan")
-def create_plan(body: PlanCreate, request: Request, administrator: AdminLearnerDependency,
+def create_plan(body: PlanCreate, request: Request, administrator: AcademicAdminLearnerDependency,
                 _rate_limit: AdminWriteRateLimitDependency) -> PaymentSettingsView:
     return _safe(lambda: _repository(request).create_plan(administrator, body, current_request_id(request)))
 
 
 @router.put("/admin/payment-plans/{plan_id}", operation_id="updatePaymentPlan", response_model=PaymentSettingsView,
             summary="Change a plan's label, price or test date, or deactivate it")
-def update_plan(plan_id: UUID, body: PlanUpdate, request: Request, administrator: AdminLearnerDependency,
+def update_plan(plan_id: UUID, body: PlanUpdate, request: Request, administrator: AcademicAdminLearnerDependency,
                 _rate_limit: AdminWriteRateLimitDependency) -> PaymentSettingsView:
     return _safe(lambda: _repository(request).update_plan(administrator, plan_id, body, current_request_id(request)))
