@@ -94,7 +94,7 @@
         },
         {
           "type": "text",
-          "text": ". Why: each prime power goes into either the HCF or the LCM, so together they use all the primes of both numbers. (This check works for two numbers only.)"
+          "text": ". Why: for each prime, one number's power goes into the HCF (the smaller one) and the other number's power goes into the LCM (the larger one). So together they use all the primes of both numbers. (This check works for two numbers only.)"
         }
       ]
     },
@@ -351,7 +351,31 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Ask yourself: is the answer smaller than the numbers, or bigger?\n\nHCF problems split things into equal parts. The answer is smaller than the numbers.\n• \"the greatest length of equal pieces\"\n• \"the largest square tiles that cover a floor\"\n• \"the greatest number of identical bags, with nothing left over\"\n\nLCM problems wait for things to happen together. The answer is bigger than the numbers.\n• \"buses leave together again\"\n• \"lights flash together again\"\n• \"the smallest number of sweets that can be shared equally among 4, 6 or 9 children\"\n\nAfter you find the HCF, many questions ask a second thing: how many pieces or tiles. Divide each length by the HCF, then add or multiply.\n\nFor \"how many times together\" questions, the events happen at 0, 1 LCM, 2 LCMs, and so on. Count the start time too if the question says so."
+          "text": "Ask yourself: is the answer smaller than the numbers, or bigger?\n\nHCF problems split things into equal parts. The answer is smaller than the numbers.\n• \"the greatest length of equal pieces\"\n• \"the largest square tiles that cover a floor\"\n• \"the greatest number of identical bags, with nothing left over\"\n\nLCM problems wait for things to happen together. The answer is bigger than the numbers.\n• \"buses leave together again\"\n• \"lights flash together again\"\n• \"the smallest number of sweets that can be shared equally among 4, 6 or 9 children\"\n\nAfter you find the HCF, many questions ask a second thing: how many pieces or tiles. Divide each length by the HCF. For pieces cut from ropes, add the answers. For square tiles on a floor, multiply them. For example, a floor 168 cm by 252 cm with the largest square tiles uses tiles of side 84 cm (the HCF). Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "168 \\div 84 = 2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "252 \\div 84 = 3"
+        },
+        {
+          "type": "text",
+          "text": ", so it needs "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 3 = 6"
+        },
+        {
+          "type": "text",
+          "text": " tiles.\n\nFor \"how many times together\" questions, the events happen at 0, 1 LCM, 2 LCMs, and so on. Count the start time too if the question says so."
         }
       ]
     },
@@ -455,7 +479,39 @@
             },
             {
               "type": "text",
-              "text": "So they ring together 8 times after 8:00 a.m., plus once at 8:00 a.m.: 9 times.\nWhy add 1: the times are 0, 75, 150, …, 600 minutes. From 0 to 8 there are 9 numbers."
+              "text": "So they ring together 8 times after 8:00 a.m., plus once at 8:00 a.m.: 9 times.\nWhy add 1: the times are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0 \\times 75"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1 \\times 75"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 75"
+            },
+            {
+              "type": "text",
+              "text": ", …, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8 \\times 75"
+            },
+            {
+              "type": "text",
+              "text": " minutes after 8:00 a.m. Counting 0 to 8 gives 9 times."
             }
           ]
         }
@@ -586,47 +642,7 @@
         },
         {
           "type": "text",
-          "text": ", not "
-        },
-        {
-          "type": "inline_math",
-          "latex": "-7"
-        },
-        {
-          "type": "text",
-          "text": ", even though "
-        },
-        {
-          "type": "inline_math",
-          "latex": "(-7)^2 = 49"
-        },
-        {
-          "type": "text",
-          "text": " as well.\n\nNegative numbers. A negative number has no square root that is a real number, because a square is never negative: "
-        },
-        {
-          "type": "inline_math",
-          "latex": "(-3)^2 = 9"
-        },
-        {
-          "type": "text",
-          "text": ". But a negative number has a cube root: "
-        },
-        {
-          "type": "inline_math",
-          "latex": "(-5)^3 = -125"
-        },
-        {
-          "type": "text",
-          "text": ", so "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\sqrt[3]{-125} = -5"
-        },
-        {
-          "type": "text",
-          "text": ". Why: three negative factors give a negative product.\n\nLearn these by heart. They make roots fast."
+          "text": ". Lesson 3 teaches negative numbers, and it shows the square roots and cube roots of negative numbers.\n\nLearn these by heart. They make roots fast."
         },
         {
           "type": "display_math",
@@ -722,7 +738,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "\\sqrt{196} + \\sqrt[3]{-216} - 3^2"
+          "latex": "\\sqrt{196} + \\sqrt[3]{216} - 3^2"
         },
         {
           "type": "text",
@@ -797,23 +813,15 @@
             },
             {
               "type": "display_math",
-              "latex": "\\sqrt{196} = 14, \\qquad \\sqrt[3]{-216} = -6, \\qquad 3^2 = 9"
+              "latex": "\\sqrt{196} = 14, \\qquad \\sqrt[3]{216} = 6, \\qquad 3^2 = 9"
             },
             {
               "type": "text",
-              "text": "Why "
+              "text": "Why 6: "
             },
             {
               "type": "inline_math",
-              "latex": "-6"
-            },
-            {
-              "type": "text",
-              "text": ": "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(-6)^3 = (-6) \\times (-6) \\times (-6) = 36 \\times (-6) = -216"
+              "latex": "6 \\times 6 \\times 6 = 36 \\times 6 = 216"
             },
             {
               "type": "text",
@@ -830,12 +838,12 @@
             },
             {
               "type": "display_math",
-              "latex": "14 + (-6) - 9 = 8 - 9 = -1"
+              "latex": "14 + 6 - 9 = 20 - 9 = 11"
             }
           ]
         }
       ],
-      "verification_note": "(a) 56² = 2500 + 2 × 50 × 6 + 36 = 2500 + 600 + 36 = 3136. (b) 14³ = 196 × 14 = 1960 + 784 = 2744. (c) 14 − 6 − 9 = −1."
+      "verification_note": "(a) 56 × 56 = 56 × 50 + 56 × 6 = 2800 + 336 = 3136. (b) 14³ = 196 × 14 = 1960 + 784 = 2744. (c) 14² = 196 and 6³ = 216, and 14 + 6 − 9 = 11."
     },
     {
       "stable_key": "n1-02-check-cube-root",
@@ -1616,19 +1624,11 @@
         },
         {
           "type": "text",
-          "text": ", so the bells ring together 8 times.\"\nWhy it is wrong: they also ring together at the start, 8:00 a.m. The answer is 9.\nHow to spot it: list the first few times: 0, 75, 150, …\n\nMistake 6: thinking "
+          "text": ", so the bells ring together 8 times.\"\nWhy it is wrong: they also ring together at the start, 8:00 a.m. The answer is 9.\nHow to spot it: list the first few times: 0, 75, 150, …\n\nMistake 6: multiplying by the index instead of using it as a power.\nWrong working: \""
         },
         {
           "type": "inline_math",
-          "latex": "\\sqrt{49} = \\pm 7"
-        },
-        {
-          "type": "text",
-          "text": ", or that a negative number has a square root.\nWrong working: \""
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\sqrt{49} = -7"
+          "latex": "5^3 = 15"
         },
         {
           "type": "text",
@@ -1636,31 +1636,15 @@
         },
         {
           "type": "inline_math",
-          "latex": "\\sqrt{-16} = -4"
+          "latex": "\\sqrt[3]{27} = 9"
         },
         {
           "type": "text",
-          "text": ".\"\nWhy it is wrong: the sign "
+          "text": ".\"\nWhy it is wrong: "
         },
         {
           "type": "inline_math",
-          "latex": "\\sqrt{\\ }"
-        },
-        {
-          "type": "text",
-          "text": " means the root that is not negative, so "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\sqrt{49} = 7"
-        },
-        {
-          "type": "text",
-          "text": ". And "
-        },
-        {
-          "type": "inline_math",
-          "latex": "(-4)^2 = 16"
+          "latex": "5^3 = 5 \\times 5 \\times 5 = 125"
         },
         {
           "type": "text",
@@ -1668,11 +1652,27 @@
         },
         {
           "type": "inline_math",
-          "latex": "-16"
+          "latex": "5 \\times 3"
         },
         {
           "type": "text",
-          "text": ".\nHow to spot it: square your answer. It must give the number under the root sign.\n\nMistake 7: halving the number instead of the indices.\nWrong working: \""
+          "text": ". And "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt[3]{27} = 3"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 3 \\times 3 = 27"
+        },
+        {
+          "type": "text",
+          "text": ". Dividing by 3 is not a cube root.\nHow to spot it: cube your answer. It must give the number under the root sign.\n\nMistake 7: halving the number instead of the indices.\nWrong working: \""
         },
         {
           "type": "inline_math",
@@ -1716,7 +1716,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Read the wording carefully:\n• \"Greatest\", \"largest\", \"as long as possible\" with equal pieces or groups: HCF.\n• \"Smallest\", \"least\", \"together again\", \"at the same time\": LCM.\n• \"Counting both of these times\" means count the start and the end.\n• \"Perfect square and perfect cube\" means every index is a multiple of 6.\n\nLayout. Write the prime factorisations in a table, with the same primes in the same column. Circle the smaller index for the HCF and the larger index for the LCM.\n\nCheck your answer by hand:\n1. HCF: divide each number by it. The answers should have no common factor except 1.\n2. LCM: divide it by each number. Each answer must be a whole number.\n3. Two numbers: HCF × LCM must equal the product of the numbers.\n4. Roots: square or cube your answer.\n\nTyping answers. Type whole numbers without spaces or commas, for example 2592. For a negative answer, type the minus sign first, for example -1."
+          "text": "Read the wording carefully:\n• \"Greatest\", \"largest\", \"as long as possible\" with equal pieces or groups: HCF.\n• \"Smallest\", \"least\", \"together again\", \"at the same time\": LCM.\n• \"Counting both of these times\" means count the start and the end.\n• \"Perfect square and perfect cube\" means every index is a multiple of 6.\n\nLayout. Write the prime factorisations in a table, with the same primes in the same column. Circle the smaller index for the HCF and the larger index for the LCM.\n\nCheck your answer by hand:\n1. HCF: divide each number by it. The answers should have no common factor except 1.\n2. LCM: divide it by each number. Each answer must be a whole number.\n3. Two numbers: HCF × LCM must equal the product of the numbers.\n4. Roots: square or cube your answer.\n\nTyping answers. Type whole numbers without spaces or commas, for example 2592."
         }
       ]
     },
@@ -1836,15 +1836,7 @@
         },
         {
           "type": "text",
-          "text": ". For two numbers, HCF × LCM = product.\n\nWord problems: equal pieces, tiles or groups use the HCF. Events that happen together use the LCM. Answer every part, and count the start time when asked.\n\nRoots: "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\sqrt{\\ }"
-        },
-        {
-          "type": "text",
-          "text": " is never negative. A negative number has a cube root but no square root. By prime factors, halve the indices for a square root and divide them by 3 for a cube root.\n\nPerfect powers: all indices even for a square, multiples of 3 for a cube, multiples of 6 for both. Multiply by the missing primes only.\n\nWatch out for: swapping HCF and LCM, extra primes in the HCF, multiplying instead of finding the LCM, and halving the number instead of the indices. Always check by dividing, or by squaring or cubing."
+          "text": ". For two numbers, HCF × LCM = product.\n\nWord problems: equal pieces, tiles or groups use the HCF. Events that happen together use the LCM. Answer every part, and count the start time when asked.\n\nRoots: a square root undoes squaring and a cube root undoes cubing. By prime factors, halve the indices for a square root and divide them by 3 for a cube root.\n\nPerfect powers: all indices even for a square, multiples of 3 for a cube, multiples of 6 for both. Multiply by the missing primes only.\n\nWatch out for: swapping HCF and LCM, extra primes in the HCF, multiplying instead of finding the LCM, and halving the number instead of the indices. Always check by dividing, or by squaring or cubing."
         }
       ]
     }
