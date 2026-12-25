@@ -6,6 +6,7 @@ import type { MapPlace, Rect } from "../types";
 import { KbButton } from "./region-cards";
 import { MODULE_NICKNAME } from "../lib/english-index";
 import { GatReviewNote } from "./gat-review-note";
+import { useLiveData } from "../api/live-data";
 
 /* ------------------------------------------------------------------------------------------------
  * The map's tap targets and what they open (prototype v25.28: rgPopInner, mhit, mtip, mbubble).
@@ -80,6 +81,9 @@ const small = "m-0 text-[13px] leading-[1.4] text-ns-muted";
 
 /** What a place's card says (also the phone map's bottom sheet, screens/phone-map.tsx). */
 export function PopupBody({ p, act }: { p: MapPlace; act: (target: string) => void }) {
+  /* in the app the Lighthouse opens the GAT tests the server has (shorter than the real paper for now), so it must
+     not promise a 60-minute, 100-question mock */
+  const live = useLiveData();
   switch (p.kind) {
     case "islet":
       return (
@@ -99,10 +103,12 @@ export function PopupBody({ p, act }: { p: MapPlace; act: (target: string) => vo
         <>
           <span className={eye}>Lighthouse</span>
           <h3 className={h3}>Mock tests</h3>
-          <p className={small}>Like the real paper: 100 questions in 60 minutes, 5 parts.</p>
+          <p className={small}>{live
+            ? "Timed tests with no hints, and results at the end. Recent candidates say the real paper is 100 questions in 60 minutes."
+            : "Like the real paper: 100 questions in 60 minutes, 5 parts."}</p>
           <GatReviewNote tag className="self-start" />
           <div className="flex flex-wrap gap-2">
-            <KbButton small onClick={() => act("gat-mock:2024")}>Start a mock · 60 min</KbButton>
+            <KbButton small onClick={() => act("gat-mock:2024")}>{live ? "Open the timed tests" : "Start a mock · 60 min"}</KbButton>
           </div>
         </>
       );
