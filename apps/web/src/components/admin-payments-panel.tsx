@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useCallback, useEffect, useState } from "react";
+import { type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { adminRequest } from "@/lib/api/admin-dashboard";
@@ -65,22 +65,33 @@ export function AdminPaymentsPanel() {
   }, [filter]);
   useEffect(() => void load(), [load]);
 
+  const outcome = useRef<HTMLDivElement>(null);
+  // The message sits at the top of the page. On a phone the card that was tapped is far below it.
+  useEffect(() => {
+    if (error || notice) outcome.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [error, notice]);
+
+  /** Runs one change and shows its outcome. Resolves true when the change saved. */
   async function act(work: () => Promise<unknown>, done?: string) {
     setError(undefined);
     setNotice(undefined);
     try {
       await work();
-      if (done) setNotice(done);
-      await load();
     } catch (caught) {
       setError(message(caught));
+      return false;
     }
+    if (done) setNotice(done);
+    await load();
+    return true;
   }
 
   return (
     <div className="space-y-8">
-      {error ? <p className="m-0 rounded-xl bg-rose-50 p-3 text-rose-800" role="alert">{error}</p> : null}
-      {notice ? <p className="m-0 rounded-xl bg-teal-50 p-3 text-teal-900" role="status">{notice}</p> : null}
+      <div className="space-y-2 empty:hidden" ref={outcome}>
+        {error ? <p className="m-0 rounded-xl bg-rose-50 p-3 text-rose-800" role="alert">{error}</p> : null}
+        {notice ? <p className="m-0 rounded-xl bg-teal-50 p-3 text-teal-900" role="status">{notice}</p> : null}
+      </div>
 
       <section aria-labelledby="payments-queue" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -108,12 +119,14 @@ export function AdminPaymentsPanel() {
   );
 }
 
-type Act = (work: () => Promise<unknown>, done?: string) => Promise<void>;
+type Act = (work: () => Promise<unknown>, done?: string) => Promise<boolean>;
 
 const EMAIL_STATUS = { pending: "sending", sent: "sent", failed: "failed to send" } as const;
 
 function PaymentCard({ payment, act }: { payment: AdminPayment; act: Act }) {
   const [mode, setMode] = useState<"reject" | "paid" | "refund" | "email" | null>(null);
+  const [busy, setBusy] = useState<"approve" | "save" | null>(null);
+  const running = useRef(false);
   const base = `payments/${encodeURIComponent(payment.payment_id)}`;
   const whatsapp = payment.parent_whatsapp.replace(/^\+/, "");
   const open = payment.status === "awaiting_approval" || payment.status === "rejected" || payment.status === "expired";
@@ -130,7 +143,21 @@ function PaymentCard({ payment, act }: { payment: AdminPayment; act: Act }) {
       }, "PUT"),
     };
     if (!mode) return;
-    void act(calls[mode], `${payment.reference} updated.`).then(() => setMode(null));
+    // A failed change keeps the form open with what was typed.
+    void run("save", calls[mode], `${payment.reference} updated.`).then((saved) => { if (saved) setMode(null); });
+  }
+
+  /** One change at a time per card, so a double click sends one request. */
+  async function run(kind: "approve" | "save", work: () => Promise<unknown>, done: string) {
+    if (running.current) return false;
+    running.current = true;
+    setBusy(kind);
+    try {
+      return await act(work, done);
+    } finally {
+      running.current = false;
+      setBusy(null);
+    }
   }
 
   return (
@@ -171,7 +198,8 @@ function PaymentCard({ payment, act }: { payment: AdminPayment; act: Act }) {
           <dt>Child born</dt><dd>{payment.birth_month ?? "erased"} · parent agreed {payment.parent_agreed_on}</dd>
           {payment.access_ends_at ? <><dt>Access</dt><dd>{formatDate(payment.access_starts_at)} to {formatDate(payment.access_ends_at)}{payment.access_revoked_at ? " (revoked)" : ""}</dd></> : null}
           {payment.invitation_status ? <><dt>Invitation</dt><dd>{payment.invitation_status}</dd></> : null}
-          {payment.decided_at ? <><dt>Decided</dt><dd>{new Date(payment.decided_at).toLocaleString("en-GB")} by {payment.decided_by_email ?? "the system"}</dd></> : null}
+          {payment.status === "refunded" && payment.approved_at ? <><dt>Approved</dt><dd>{new Date(payment.approved_at).toLocaleString("en-GB")} by {payment.approved_by_email ?? "the system"}</dd></> : null}
+          {payment.decided_at ? <><dt>{payment.status === "refunded" ? "Refunded" : "Decided"}</dt><dd>{new Date(payment.decided_at).toLocaleString("en-GB")} by {payment.decided_by_email ?? "the system"}</dd></> : null}
           {payment.rejection_reason ? <><dt>Reason</dt><dd>{payment.rejection_reason}</dd></> : null}
           {payment.admin_note ? <><dt>Note</dt><dd>{payment.admin_note}</dd></> : null}
         </dl>
@@ -185,8 +213,8 @@ function PaymentCard({ payment, act }: { payment: AdminPayment; act: Act }) {
             rel="noreferrer" target="_blank">Message on WhatsApp</a>
           {payment.status === "awaiting_approval" ? (
             <>
-              <Button onClick={() => void act(() => adminRequest(`${base}/approve`, {}), `${payment.reference} approved.`)} type="button">Approve</Button>
-              <Button onClick={() => setMode("reject")} type="button" variant="outline">Reject</Button>
+              <Button disabled={busy !== null} onClick={() => void run("approve", () => adminRequest(`${base}/approve`, {}), `${payment.reference} approved.`)} type="button">{busy === "approve" ? "Approving…" : "Approve"}</Button>
+              <Button disabled={busy !== null} onClick={() => setMode("reject")} type="button" variant="outline">Reject</Button>
             </>
           ) : null}
           {open ? <Button onClick={() => setMode("paid")} type="button" variant="outline">Mark as paid manually</Button> : null}
@@ -205,7 +233,7 @@ function PaymentCard({ payment, act }: { payment: AdminPayment; act: Act }) {
               </>
             ) : null}
             <div className="flex gap-2">
-              <Button type="submit">Save</Button>
+              <Button disabled={busy !== null} type="submit">{busy === "save" ? "Saving…" : "Save"}</Button>
               <Button onClick={() => setMode(null)} type="button" variant="outline">Cancel</Button>
             </div>
           </form>
