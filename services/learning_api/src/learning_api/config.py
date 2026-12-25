@@ -95,6 +95,14 @@ class Settings:
     waitlist_early_capacity: int = 30
     # The real league for enrolled learners. Off until the reward rules are approved (January).
     league_enabled: bool = False
+    # "Try a free lesson" on the landing page: one short lesson with no account. Off until approved.
+    try_lesson_enabled: bool = False
+    # Daily study reminders by Web Push. Off until the VAPID keys are set and the founders approve.
+    web_push_enabled: bool = False
+    vapid_public_key: str | None = None
+    vapid_private_key: str | None = None
+    # A mailto: or https: contact the push services can reach (RFC 8292). Needed to send.
+    vapid_subject: str | None = None
     # The paywall. Off: learner access is unchanged. On: students need paid or free-beta access.
     paid_access_enabled: bool = False
     abuse_hash_secret: str = "development-only-abuse-hash-secret"
@@ -294,6 +302,11 @@ class Settings:
             waitlist_enabled=_boolean("ASEAN_ACADEMY_WAITLIST_ENABLED", False),
             waitlist_early_capacity=_positive_integer("ASEAN_ACADEMY_WAITLIST_EARLY_CAPACITY", 30),
             league_enabled=_boolean("ASEAN_ACADEMY_LEAGUE_ENABLED", False),
+            try_lesson_enabled=_boolean("ASEAN_ACADEMY_TRY_LESSON_ENABLED", False),
+            web_push_enabled=_boolean("ASEAN_ACADEMY_WEB_PUSH_ENABLED", False),
+            vapid_public_key=_optional_text("ASEAN_ACADEMY_VAPID_PUBLIC_KEY"),
+            vapid_private_key=_optional_text("ASEAN_ACADEMY_VAPID_PRIVATE_KEY"),
+            vapid_subject=_optional_text("ASEAN_ACADEMY_VAPID_SUBJECT"),
             paid_access_enabled=_boolean("ASEAN_ACADEMY_PAID_ACCESS_ENABLED", False),
             abuse_hash_secret=os.getenv(
                 "ASEAN_ACADEMY_ABUSE_HASH_SECRET",

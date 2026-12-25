@@ -253,6 +253,9 @@ class PostgresAccountDeletionRepository:
             "guardian_links",
             "guardian_consent_events",
             "guardian_deletion_requests",
+            "guest_lesson_attempts",
+            "push_subscriptions",
+            "study_reminders",
         )
         for table in owned_tables:
             exists = connection.execute(
