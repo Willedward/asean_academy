@@ -15,6 +15,15 @@ export type UpgradeOffer = components["schemas"]["UpgradeOffer"];
 export type AmountHold = components["schemas"]["AmountHold"];
 export type BankDetails = components["schemas"]["BankDetails"];
 
+export type PlanChoice = { tier: PublicPlan["tier"]; kind: PublicPlan["kind"] };
+
+/** ?plan=practice|practice_tutor&length=monthly|until_test, from the plans page. Anything else picks nothing.
+ * Lives here, not in the client-only pay form, because the server page at /pay calls it. */
+export function choiceFrom(plan?: string, length?: string): PlanChoice | undefined {
+  if ((plan !== "practice" && plan !== "practice_tutor") || (length !== "monthly" && length !== "until_test")) return undefined;
+  return { tier: plan, kind: length };
+}
+
 export const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 export const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 
