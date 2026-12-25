@@ -232,6 +232,16 @@ describe("PayStatus", () => {
     expect(JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body))).toEqual({ token: "fragment-token-value-123456" });
   });
 
+  it("shows the reference, plan, amount and child while the payment is checked", async () => {
+    respond({ "payments/status": { ...approved, status: "awaiting_approval", decided_at: null } });
+    render(<PayStatus initialToken={"t".repeat(43)} />);
+    const summary = await screen.findByTestId("payment-summary");
+    expect(summary).toHaveTextContent("NSP-ABC234");
+    expect(summary).toHaveTextContent("Monthly");
+    expect(summary).toHaveTextContent("Rp 299.000");
+    expect(summary).toHaveTextContent("kid@example.com");
+  });
+
   it("is due for renewal in the last seven days", () => {
     const ends = Date.parse(approved.access_ends_at);
     expect(isRenewalDue(approved as never, ends - 8 * 86_400_000)).toBe(false);
