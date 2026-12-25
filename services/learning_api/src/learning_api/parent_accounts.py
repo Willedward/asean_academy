@@ -103,6 +103,19 @@ class ChildrenResponse(ApiModel):
     can_link: bool = True
 
 
+class LinkedParent(ApiModel):
+    display_name: str | None
+    linked_at: datetime
+
+
+class ParentLinkStatus(ApiModel):
+    """For the child: when their unused code ends (codes are kept only as hashes, so not the code itself), and
+    which parents are linked."""
+
+    code_expires_at: datetime | None
+    parents: list[LinkedParent]
+
+
 class ConsentChange(ApiModel):
     consents: dict[ConsentKey, bool] = Field(min_length=1)
 
@@ -187,10 +200,26 @@ class ParentRepository:
             role = self._role(connection, learner.learner_id)
         return {"signed_in_email": learner.email, "can_link": role in (None, "guardian")}
 
+    def link_status(self, student_id: str) -> dict:
+        with self._connect() as connection:
+            code = connection.execute(
+                """select max(expires_at) as expires_at from guardian_link_codes
+                   where student_id = %s and used_at is null and expires_at > now()""",
+                (student_id,),
+            ).fetchone()
+            parents = connection.execute(
+                """select p.display_name, l.linked_at from guardian_links l left join profiles p on p.id = l.guardian_id
+                   where l.student_id = %s and l.unlinked_at is null order by l.linked_at""",
+                (student_id,),
+            ).fetchall()
+        return {"code_expires_at": code["expires_at"], "parents": parents}
+
     def create_code(self, student_id: str) -> dict:
         with self._connect() as connection:
             if self._role(connection, student_id) != "student":
                 raise ParentError("student_required", "Only a student account can share a parent code.", 403)
+            # One request at a time per child, so a double tap can't leave two live codes.
+            connection.execute("select pg_advisory_xact_lock(hashtextextended(%s, 0))", (f"parent-code:{student_id}",))
             connection.execute(
                 "update guardian_link_codes set expires_at = now() where student_id = %s and used_at is null "
                 "and expires_at > now()",
@@ -393,6 +422,12 @@ def _safe(call):
         return call()
     except ParentError as exc:
         raise HTTPException(exc.status, detail={"code": exc.code, "message": str(exc)}) from exc
+
+
+@router.get("/me/parent-link", operation_id="getParentLinkStatus", response_model=ParentLinkStatus,
+            summary="When this student's unused parent code ends, and which parents are linked")
+def parent_link_status(request: Request, learner: LearnerDependency) -> ParentLinkStatus:
+    return _safe(lambda: _repository(request).link_status(learner.learner_id))
 
 
 @router.post("/me/parent-link-code", operation_id="createParentLinkCode", response_model=LinkCodeResponse,

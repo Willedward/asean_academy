@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+from datetime import datetime
 from uuid import uuid4
 
 import psycopg
@@ -138,6 +139,39 @@ def test_the_tutor_switch_applies_only_once_a_parent_has_linked(family):
 
 
 @pytest.mark.postgres
+def test_child_sees_the_live_code_and_linked_parents(family):
+    app, users, as_user, url = family
+    as_user("child")
+    assert request(app, "GET", "/api/v1/me/parent-link").json() == {"code_expires_at": None, "parents": []}
+    made = request(app, "POST", "/api/v1/me/parent-link-code").json()
+    status = request(app, "GET", "/api/v1/me/parent-link").json()
+    assert status["code_expires_at"] is not None and status["parents"] == []
+    seen, made_at = (datetime.fromisoformat(v.replace("Z", "+00:00")) for v in (status["code_expires_at"], made["expires_at"]))
+    assert abs((seen - made_at).total_seconds()) < 1  # The page matches it to the code it kept.
+    as_user("parent")
+    _link(app, made["code"], name="Ibu Rahma")
+    as_user("child")
+    status = request(app, "GET", "/api/v1/me/parent-link").json()
+    assert status["code_expires_at"] is None  # Used.
+    assert [p["display_name"] for p in status["parents"]] == ["Ibu Rahma"]
+
+
+@pytest.mark.postgres
+def test_two_codes_at_once_leave_one_live(family):
+    from concurrent.futures import ThreadPoolExecutor
+
+    app, users, as_user, url = family
+    as_user("child")
+    with ThreadPoolExecutor(4) as pool:
+        codes = list(pool.map(lambda _: request(app, "POST", "/api/v1/me/parent-link-code").status_code, range(4)))
+    assert codes == [200] * 4
+    with psycopg.connect(url) as connection:
+        live = connection.execute("""select count(*) from guardian_link_codes where student_id = %s
+                                     and used_at is null and expires_at > now()""", (users["child"],)).fetchone()[0]
+    assert live == 1
+
+
+@pytest.mark.postgres
 def test_parent_page_says_who_is_signed_in(family):
     app, users, as_user, url = family
     as_user("child")
@@ -146,3 +180,12 @@ def test_parent_page_says_who_is_signed_in(family):
     as_user("parent")
     theirs = request(app, "GET", "/api/v1/parent/children").json()
     assert theirs["can_link"] is True and theirs["children"] == []
+
+
+@pytest.mark.postgres
+def test_a_parent_name_of_spaces_is_refused(family):
+    app, users, as_user, url = family
+    as_user("child")
+    code = request(app, "POST", "/api/v1/me/parent-link-code").json()["code"]
+    as_user("parent")
+    assert _link(app, code, name="    ").status_code == 422
