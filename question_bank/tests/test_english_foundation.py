@@ -2829,7 +2829,7 @@ def test_mock_only_essay_prompts_keep_practice_hashes_stable(english_root):
     ]
     practice = [p for p in prompts if p.exposure_pool == "essay_practice"]
     mock = [p for p in prompts if p.exposure_pool == "full_mock"]
-    assert len(practice) == 25 and len(mock) == 8
+    assert len(practice) == 35 and len(mock) == 8
     assert all("exposure_pool" not in p.model_dump(mode="json") for p in practice)
     assert all(p.model_dump(mode="json")["exposure_pool"] == "full_mock" for p in mock)
     assert sorted(p.prompt_family for p in mock) == ["narrative"] * 4 + ["opinion_discursive"] * 4
