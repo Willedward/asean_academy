@@ -81,6 +81,18 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   return body as T;
 }
 
+type Account = { email: string | null; canLink: boolean };
+
+/** Sign out, then come back to the parent page (in the same language) after signing in again. */
+function SignOut({ lang, label, className }: { lang: Lang; label: string; className: string }) {
+  return (
+    <form action="/auth/signout" method="post">
+      <input type="hidden" name="next" value={`/parent${lang === "id" ? "?lang=id" : ""}`} />
+      <button className={className} type="submit">{label}</button>
+    </form>
+  );
+}
+
 /* Consents the beta offers. Recordings belong to human tutoring, which is not offered. */
 const SHOWN = CONSENTS.filter((c) => c.key !== "recordings");
 
@@ -88,6 +100,7 @@ export function ParentApp({ lang: startLang }: { lang: Lang }) {
   const [lang, setLang] = useState<Lang>(startLang);
   const w = words(lang);
   const [children, setChildren] = useState<Child[] | null>(null);
+  const [account, setAccount] = useState<Account | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [asking, setAsking] = useState<string | null>(null);
@@ -106,8 +119,12 @@ export function ParentApp({ lang: startLang }: { lang: Lang }) {
   }, []);
   useEffect(() => {
     let gone = false;
-    call<{ children: Child[] }>("parent/children").then(
-      (result) => { if (!gone) setChildren(result.children); },
+    call<{ children: Child[]; signed_in_email?: string | null; can_link?: boolean }>("parent/children").then(
+      (result) => {
+        if (gone) return;
+        setChildren(result.children);
+        setAccount({ email: result.signed_in_email ?? null, canLink: result.can_link ?? true });
+      },
       (caught: unknown) => { if (!gone) setError(caught instanceof Error ? caught.message : String(caught)); },
     );
     return () => { gone = true; };
@@ -144,9 +161,22 @@ export function ParentApp({ lang: startLang }: { lang: Lang }) {
     <main className={B.main} lang={lang}>
       <div className="flex items-center justify-between gap-3">
         <span className={B.eye}>NextScholar · {w.t("Parent", "Orang tua")}</span>
-        <button className={B.link} type="button" onClick={() => setLang(lang === "en" ? "id" : "en")}>{lang === "en" ? "Bahasa Indonesia" : "English"}</button>
+        <div className={B.row}>
+          <button className={B.link} type="button" onClick={() => setLang(lang === "en" ? "id" : "en")}>{lang === "en" ? "Bahasa Indonesia" : "English"}</button>
+          <SignOut lang={lang} className={B.link} label={w.t("Sign out", "Keluar")} />
+        </div>
       </div>
       <h1 className={B.h1}>{w.t("Your child's learning", "Belajar anak Anda")}</h1>
+      {account && !account.canLink && (
+        // A child's account on the family phone: say so before the parent types the code.
+        <section className={B.soft} role="alert" data-testid="wrong-account">
+          <p>{account.email
+            ? w.t(`You're signed in as ${account.email}, a student or staff account.`, `Anda masuk sebagai ${account.email}, akun siswa atau staf.`)
+            : w.t("You're signed in with a student or staff account.", "Anda masuk dengan akun siswa atau staf.")}
+          {" "}{w.t("To link your child, sign out and sign in with your own Google account.", "Untuk menghubungkan anak Anda, keluar lalu masuk dengan akun Google Anda sendiri.")}</p>
+          <div className={B.row}><SignOut lang={lang} className={B.btn} label={w.t("Sign out and continue as parent", "Keluar dan lanjut sebagai orang tua")} /></div>
+        </section>
+      )}
       {error && <p className={B.err} role="alert">{error}</p>}
 
       {children?.map((child) => {
@@ -206,7 +236,7 @@ export function ParentApp({ lang: startLang }: { lang: Lang }) {
 
       <ReadingAtHomeCard lang={lang} w={w} />
 
-      <section className={B.card} aria-labelledby="link-child">
+      {account?.canLink !== false && <section className={B.card} aria-labelledby="link-child">
         <h2 className={B.h2} id="link-child">{children?.length ? w.t("Link another child", "Hubungkan anak lain") : w.t("Link your child", "Hubungkan anak Anda")}</h2>
         <p>{w.t("On your child's account, open Me, then Settings, then Share a code with your parent. Codes work once, for 24 hours.", "Di akun anak Anda, buka Saya, lalu Pengaturan, lalu Bagikan kode ke orang tua. Kode hanya bisa dipakai sekali, selama 24 jam.")}</p>
         <form className="flex flex-col gap-3" onSubmit={link}>
@@ -214,7 +244,7 @@ export function ParentApp({ lang: startLang }: { lang: Lang }) {
           <label className={B.fld}>{w.t("Your child's code", "Kode anak Anda")}<input className={B.input} name="code" required maxLength={20} placeholder="NS-XXXX-XXXX" autoComplete="off" /></label>
           <button className={B.btn} type="submit" disabled={busy}>{w.t("Link", "Hubungkan")}</button>
         </form>
-      </section>
+      </section>}
       <p className={B.fine}>{w.t("Questions or problems: nextscholar1@gmail.com", "Pertanyaan atau masalah: nextscholar1@gmail.com")}</p>
     </main>
   );

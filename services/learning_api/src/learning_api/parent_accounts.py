@@ -97,6 +97,10 @@ class ChildSummary(ApiModel):
 
 class ChildrenResponse(ApiModel):
     children: list[ChildSummary]
+    # Who is signed in, so the page can say so before a child's account tries to link (a shared family phone).
+    # Filled on the page's first load; other answers leave them as they are.
+    signed_in_email: str | None = None
+    can_link: bool = True
 
 
 class ConsentChange(ApiModel):
@@ -177,6 +181,11 @@ class ParentRepository:
     def _role(self, connection, user_id: str) -> str | None:
         row = connection.execute("select role::text as role from profiles where id = %s", (user_id,)).fetchone()
         return row["role"] if row else None
+
+    def account(self, learner) -> dict:
+        with self._connect() as connection:
+            role = self._role(connection, learner.learner_id)
+        return {"signed_in_email": learner.email, "can_link": role in (None, "guardian")}
 
     def create_code(self, student_id: str) -> dict:
         with self._connect() as connection:
@@ -401,7 +410,8 @@ def link_parent(body: LinkRequest, request: Request, learner: LearnerDependency)
 @router.get("/parent/children", operation_id="listParentChildren", response_model=ChildrenResponse,
             summary="The signed-in parent's linked children, with progress and consent")
 def list_children(request: Request, learner: LearnerDependency) -> ChildrenResponse:
-    return _safe(lambda: _repository(request).children(learner.learner_id))
+    repository = _repository(request)
+    return _safe(lambda: {**repository.children(learner.learner_id), **repository.account(learner)})
 
 
 @router.put("/parent/children/{student_id}/consents", operation_id="setChildConsents", response_model=ChildrenResponse,

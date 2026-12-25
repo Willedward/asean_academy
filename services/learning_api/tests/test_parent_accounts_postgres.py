@@ -135,3 +135,14 @@ def test_the_tutor_switch_applies_only_once_a_parent_has_linked(family):
     request(app, "PUT", f"/api/v1/parent/children/{users['child']}/consents", json={"consents": {"aiTutor": True}})
     as_user("child")
     assert _tutor_code(app) != "tutor_disabled"
+
+
+@pytest.mark.postgres
+def test_parent_page_says_who_is_signed_in(family):
+    app, users, as_user, url = family
+    as_user("child")
+    mine = request(app, "GET", "/api/v1/parent/children").json()
+    assert mine["can_link"] is False and mine["signed_in_email"] == f"{users['child']}@example.test"
+    as_user("parent")
+    theirs = request(app, "GET", "/api/v1/parent/children").json()
+    assert theirs["can_link"] is True and theirs["children"] == []
