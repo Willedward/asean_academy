@@ -215,6 +215,7 @@ export function PractisePage(props: PageProps & { tab?: string }) {
 
 function PractiseLive({ props, gat }: { props: PageProps & { tab?: string }; gat: boolean }) {
   const options = [
+    { title: "Question bank", detail: "Browse every maths question by topic. Filter by difficulty, search, and save questions for later.", target: "question-bank" },
     { title: "Try again", detail: "Review questions due today, coming back later and cleared.", target: "review-list" },
     { title: "Readiness check", detail: "Take or revisit your Mathematics readiness check.", target: "readiness" },
     { title: "English check", detail: "Take or revisit your English readiness check.", target: "english-readiness" },
