@@ -28,8 +28,8 @@ def test_real_inventory_is_not_approval(report):
     # Review-only mixed questions belong to the bank inventory, not the learner pool.
     assert report["snapshots"]["maths"]["all_bank_questions"] == BANK_QUESTION_COUNT
     english = report["snapshots"]["english"]
-    assert english["questions"] == 356
-    assert english["scored_parts"] == 1519  # + 44 mock items (#834), + 120 mock C and D parts
+    assert english["questions"] == 416
+    assert english["scored_parts"] == 1579  # + 44 mock items (#834), + 120 mock C and D parts
     assert english["lessons"] == 51
     by_id = {check["id"]: check for check in report["checks"]}
     assert by_id["english.source.validation"]["status"] == "pass"

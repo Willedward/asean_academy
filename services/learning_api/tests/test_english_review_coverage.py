@@ -47,7 +47,7 @@ def test_all_596_english_records_are_reviewable_and_still_require_humans(catalog
     items = english(catalogue)
     assert Counter(item.kind for item in items) == {
         "english_lesson": 51,
-        "english_question": 356,
+        "english_question": 416,
         "english_passage": 128,
         "english_checkpoint_form": 20,
         "english_assessment_form": 7,  # baseline, endline, reserve, mocks A–D
