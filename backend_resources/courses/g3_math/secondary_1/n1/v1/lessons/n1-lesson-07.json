@@ -239,8 +239,68 @@
       ]
     },
     {
-      "stable_key": "n1-07-example-1",
+      "stable_key": "approximation-recall",
       "position": 4,
+      "type": "active_recall",
+      "title": "Quick check: a large number to 3 significant figures",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Round "
+        },
+        {
+          "type": "inline_math",
+          "latex": "78649"
+        },
+        {
+          "type": "text",
+          "text": " to 3 significant figures. Type large numbers without spaces or commas, for example 54000."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "rounded_sf",
+        "canonical_answer": "78600",
+        "canonical_latex": "78600",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": 3,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The first three significant figures are 7, 8 and 6. The next digit is 4, so round down. Then fill the places with zeros to keep the size of the number: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "78600"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "786"
+        },
+        {
+          "type": "text",
+          "text": ", which leaves out the zeros that hold the places. Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "78700"
+        },
+        {
+          "type": "text",
+          "text": ", which rounds up although the next digit is 4."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-07-example-1",
+      "position": 5,
       "type": "worked_example",
       "title": "Example 1 (basic): round in different ways",
       "prompt": [
@@ -390,7 +450,7 @@
     },
     {
       "stable_key": "n1-07-check-sig-figs",
-      "position": 5,
+      "position": 6,
       "type": "active_recall",
       "title": "Quick check: 3 significant figures",
       "prompt": [
@@ -450,7 +510,7 @@
     },
     {
       "stable_key": "n1-07-check-dp",
-      "position": 6,
+      "position": 7,
       "type": "active_recall",
       "title": "Quick check: 2 decimal places",
       "prompt": [
@@ -534,7 +594,7 @@
     },
     {
       "stable_key": "n1-07-estimate",
-      "position": 7,
+      "position": 8,
       "type": "explanation",
       "title": "Estimating a calculation",
       "blocks": [
@@ -570,7 +630,7 @@
     },
     {
       "stable_key": "n1-07-method",
-      "position": 8,
+      "position": 9,
       "type": "explanation",
       "title": "A method that works every time: estimate, then check",
       "blocks": [
@@ -590,7 +650,7 @@
     },
     {
       "stable_key": "n1-07-example-2",
-      "position": 9,
+      "position": 10,
       "type": "worked_example",
       "title": "Example 2: estimate by rounding to 1 significant figure",
       "prompt": [
@@ -692,7 +752,7 @@
     },
     {
       "stable_key": "n1-07-check-estimate",
-      "position": 10,
+      "position": 11,
       "type": "active_recall",
       "title": "Quick check: an estimate",
       "prompt": [
@@ -776,7 +836,7 @@
     },
     {
       "stable_key": "n1-07-bounds",
-      "position": 11,
+      "position": 12,
       "type": "explanation",
       "title": "Bounds: the smallest and largest possible values",
       "blocks": [
@@ -884,7 +944,7 @@
     },
     {
       "stable_key": "n1-07-example-3",
-      "position": 12,
+      "position": 13,
       "type": "worked_example",
       "title": "Example 3: write the bounds",
       "prompt": [
@@ -942,7 +1002,7 @@
     },
     {
       "stable_key": "n1-07-check-bound",
-      "position": 13,
+      "position": 14,
       "type": "active_recall",
       "title": "Quick check: an upper bound",
       "prompt": [
@@ -1002,7 +1062,7 @@
     },
     {
       "stable_key": "n1-07-example-4",
-      "position": 14,
+      "position": 15,
       "type": "worked_example",
       "title": "Example 4: bounds of an area",
       "prompt": [
@@ -1108,7 +1168,7 @@
     },
     {
       "stable_key": "n1-07-example-5",
-      "position": 15,
+      "position": 16,
       "type": "worked_example",
       "title": "Example 5: estimate first or round the answer?",
       "prompt": [
@@ -1242,7 +1302,7 @@
     },
     {
       "stable_key": "n1-07-example-6",
-      "position": 16,
+      "position": 17,
       "type": "worked_example",
       "title": "Example 6 (scholarship level): bounds of a rectangle",
       "prompt": [
@@ -1333,7 +1393,7 @@
     },
     {
       "stable_key": "n1-07-mistakes",
-      "position": 17,
+      "position": 18,
       "type": "explanation",
       "title": "Common mistakes",
       "blocks": [
@@ -1481,7 +1541,7 @@
     },
     {
       "stable_key": "n1-07-exam-tips",
-      "position": 18,
+      "position": 19,
       "type": "explanation",
       "title": "Exam tips: wording, layout and checking by hand",
       "blocks": [
@@ -1501,7 +1561,7 @@
     },
     {
       "stable_key": "n1-07-check-challenge",
-      "position": 19,
+      "position": 20,
       "type": "active_recall",
       "title": "Challenge check: the least total mass",
       "prompt": [
@@ -1601,7 +1661,7 @@
     },
     {
       "stable_key": "n1-07-summary",
-      "position": 20,
+      "position": 21,
       "type": "summary",
       "title": "Summary: approximation and estimation on one screen",
       "blocks": [
@@ -1667,6 +1727,6 @@
     "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Revision 5: full lesson notes rewritten to the pilot standard (December 2026), building on the short rounding section of Lesson 4. No diagram: the bound number lines need decimal ticks, which the number-line template does not draw. Awaiting founder approval and Mathematics and editorial review."
+    "review_notes": "Revision 5: full lesson notes rewritten to the pilot standard (December 2026), building on the short rounding section of Lesson 4. The check approximation-recall keeps its old stable key, because the checker tests read it. No diagram: the bound number lines need decimal ticks, which the number-line template does not draw. Awaiting founder approval and Mathematics and editorial review."
   }
 }
