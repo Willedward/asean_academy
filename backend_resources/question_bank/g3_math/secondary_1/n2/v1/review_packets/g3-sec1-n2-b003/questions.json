@@ -799,7 +799,7 @@
     "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -908,9 +908,9 @@
       ],
       "created_at": "2026-10-03T05:20:00Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-12T17:39:42.027661Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -926,7 +926,7 @@
     "difficulty": 3,
     "calculator_allowed": true,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -1046,9 +1046,9 @@
       ],
       "created_at": "2026-10-03T05:20:00Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-12T17:39:42.027661Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -1615,7 +1615,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -1713,9 +1713,9 @@
       ],
       "created_at": "2026-10-03T05:20:00Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-12T17:39:42.027661Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -1731,7 +1731,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -1900,9 +1900,9 @@
       ],
       "created_at": "2026-10-03T05:20:00Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-12T17:39:42.027661Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -1918,7 +1918,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -2016,9 +2016,9 @@
       ],
       "created_at": "2026-10-03T05:20:00Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-12T17:39:42.027661Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -2034,7 +2034,7 @@
     "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -2143,9 +2143,9 @@
       ],
       "created_at": "2026-10-03T05:20:00Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-12T17:39:42.027661Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -3002,7 +3002,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n2-l4-011",
     "bank_key": "g3-sec1-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3013,7 +3013,7 @@
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -3036,7 +3036,13 @@
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "$",
+            "accepted": [
+              "$"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -3053,7 +3059,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Form the equation (3k + 14)/(5k - 14) = 5/7 and solve for k."
+                "text": "Form the equation "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{3k+14}{5k-14}=\\frac{5}{7}"
+              },
+              {
+                "type": "text",
+                "text": " and solve for "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -3117,9 +3139,9 @@
       ],
       "created_at": "2026-10-03T05:20:00Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-12T17:39:42.027661Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Changed on 25 Dec 2026 after the second maths audit: units the prompt asks for are now declared, so a typed unit is accepted. Needs re-approval before publishing again."
     }
   },
   {

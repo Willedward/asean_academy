@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "g4-l4-757",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -55,7 +55,13 @@
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "hours",
+          "accepted": [
+            "hours"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -177,7 +183,13 @@
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "km",
+          "accepted": [
+            "km"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -209,16 +221,28 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "d^2=100t^2-600t+2500"
+            },
+            {
               "type": "text",
-              "text": "Complete the square: "
+              "text": " takes equal values at "
             },
             {
               "type": "inline_math",
-              "latex": "100t^2-600t+2500=100(t-3)^2+1600"
+              "latex": "t=0"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=6"
+            },
+            {
+              "type": "text",
+              "text": ", so its least value is halfway between them."
             }
           ]
         }
@@ -231,11 +255,27 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "d^2=100(t-3)^2+1600"
+              "latex": "d^2"
             },
             {
               "type": "text",
-              "text": ", which is least when "
+              "text": " is 2500 at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=0"
+            },
+            {
+              "type": "text",
+              "text": " and at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=6"
+            },
+            {
+              "type": "text",
+              "text": ", so it is least halfway, at "
             },
             {
               "type": "inline_math",
@@ -243,7 +283,39 @@
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". Then ship "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "50-18=32"
+            },
+            {
+              "type": "text",
+              "text": " km and ship "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "24"
+            },
+            {
+              "type": "text",
+              "text": " km from the port."
             }
           ]
         },
@@ -254,7 +326,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "d=\\sqrt{1600}=40"
+              "latex": "d=\\sqrt{32^2+24^2}=\\sqrt{1600}=40"
             }
           ]
         }
@@ -273,6 +345,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
+    "review_notes": "Changed on 25 Dec 2026 after the second maths audit: part (b) finds the least distance by symmetry (equal distances at t=0 and t=6), not by completing the square; units the prompt asks for are now declared, so a typed unit is accepted. Needs re-approval before publishing again."
   }
 }

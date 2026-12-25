@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 5,
+  "revision": 6,
   "stable_key": "g1-l5-003",
   "bank_key": "g3-sec1-g1-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -131,7 +131,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many diagonals does this regular polygon have in total? A diagonal joins two non-adjacent vertices."
+          "text": "How many diagonals does the polygon with more sides have in total? A diagonal joins two non-adjacent vertices."
         }
       ],
       "primary_outcome": "1.6",
@@ -174,11 +174,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Each vertex can connect to every vertex except itself and its two neighbours."
+              "text": "Each of the 15 vertices joins every vertex except itself and its two neighbours, and each diagonal is counted from both ends: "
             },
             {
               "type": "inline_math",
-              "latex": "15(15-3)/2"
+              "latex": "\\frac{15(15-3)}{2}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -211,6 +215,6 @@
     "authored_by": "Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
+    "review_notes": "Changed on 25 Dec 2026 after the second maths audit: part (b) now names the polygon with more sides; solution spacing fixed. Needs re-approval before publishing again."
   }
 }
