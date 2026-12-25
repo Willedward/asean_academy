@@ -1,95 +1,60 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "n1-lesson-02",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n1",
   "position": 2,
   "status": "draft",
   "title": "HCF, LCM, squares, cubes and roots",
-  "summary": "Use prime factorisation to find HCF, LCM, squares, cubes, square roots and cube roots.",
+  "summary": "Find the HCF and LCM of two or three numbers from their prime factors, choose HCF or LCM in word problems, work with squares, cubes, square roots and cube roots by hand, and make a number into a perfect square or cube, checking every answer by hand.",
   "outcomes": [
     "1.2"
   ],
   "prerequisite_lessons": [
     "n1-lesson-01"
   ],
-  "estimated_minutes": 35,
+  "estimated_minutes": 70,
   "objectives": [
-    "Find the HCF and LCM of positive integers using prime factors.",
-    "Recognise and calculate square, cube, square-root and cube-root relationships."
+    "Find the HCF and LCM of two or three whole numbers from their prime factorisations, and use HCF × LCM = product to check an answer.",
+    "Decide whether a word problem needs the HCF or the LCM, and solve problems about equal pieces, groups and events that happen together.",
+    "Find squares, cubes, square roots and cube roots by hand, and find the smallest number that makes a perfect square, a perfect cube or both."
   ],
   "mastery_policy_key": "n1-default-v1",
   "sections": [
     {
-      "stable_key": "hcf-lcm-prime-powers",
+      "stable_key": "n1-02-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Use prime powers to compare factors and multiples",
+      "title": "Key ideas: common factors and common multiples",
       "blocks": [
         {
           "type": "text",
-          "text": "Prime factorisation exposes the building blocks of a positive integer. To find the highest common factor (HCF), take each prime shared by all the numbers with its smallest index. To find the lowest common multiple (LCM), take every prime that appears with its largest index. This works because an HCF must divide every number, while an LCM must contain enough of every prime factor to be divisible by every number."
+          "text": "A common factor of two numbers divides both of them. The highest common factor (HCF) is the biggest one.\n\nA common multiple of two numbers is in both times tables. The lowest common multiple (LCM) is the smallest positive one.\n\nFor small numbers you can list them. Take 12 and 18."
         },
         {
           "type": "display_math",
-          "latex": "84=2^2\\times3\\times7,\\qquad126=2\\times3^2\\times7"
+          "latex": "\\begin{array}{l|l} \\text{factors of } 12 & 1,\\ 2,\\ 3,\\ 4,\\ 6,\\ 12 \\\\ \\text{factors of } 18 & 1,\\ 2,\\ 3,\\ 6,\\ 9,\\ 18 \\\\ \\hline \\text{multiples of } 12 & 12,\\ 24,\\ 36,\\ 48,\\ 60,\\ 72,\\ \\ldots \\\\ \\text{multiples of } 18 & 18,\\ 36,\\ 54,\\ 72,\\ \\ldots \\end{array}"
         },
         {
           "type": "text",
-          "text": "For these two numbers, the common prime powers with the smaller indices give the HCF; all prime powers with the larger indices give the LCM."
+          "text": "The common factors are 1, 2, 3 and 6, so the HCF is 6. The common multiples are 36, 72, …, so the LCM is 36.\n\nListing is slow for big numbers, such as 168 and 252. Prime factors give a faster method that always works.\n\nA quick size check: the HCF can never be bigger than the smallest number. The LCM can never be smaller than the biggest number."
         }
       ]
     },
     {
-      "stable_key": "squares-cubes-roots",
+      "stable_key": "n1-02-prime-method",
       "position": 2,
       "type": "explanation",
-      "title": "Squares, cubes and their inverse operations",
+      "title": "HCF and LCM from prime factors",
       "blocks": [
         {
           "type": "text",
-          "text": "Squaring multiplies a number by itself, while cubing multiplies three equal factors. A square root reverses squaring and a cube root reverses cubing. The symbol "
+          "text": "Write each number as a product of prime powers. Then:\n• HCF: take only the primes that are in every number, each with its smallest index.\n• LCM: take every prime that appears, each with its largest index.\n\nFor example, "
         },
         {
           "type": "inline_math",
-          "latex": "\\sqrt{x}"
-        },
-        {
-          "type": "text",
-          "text": " means the non-negative square root, for any x ≥ 0. A negative number has no real square root, but it can have a real cube root because three negative factors give a negative product."
-        },
-        {
-          "type": "display_math",
-          "latex": "12^2=144,\\quad \\sqrt{144}=12,\\quad (-5)^3=-125,\\quad \\sqrt[3]{-125}=-5"
-        }
-      ]
-    },
-    {
-      "stable_key": "factor-multiple-checks",
-      "position": 3,
-      "type": "explanation",
-      "title": "Choose the operation that matches the question",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Use HCF when a quantity must be split into the largest equal groups or pieces with nothing left over. Use LCM when repeating events must meet again, or when finding the smallest quantity divisible by several given numbers. A quick check prevents the common reversal: an HCF cannot exceed the smallest input, whereas an LCM cannot be smaller than the largest positive input. For roots, estimate between nearby perfect squares or cubes, or use prime factorisation to find an exact root."
-        }
-      ]
-    },
-    {
-      "stable_key": "hcf-lcm-example",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: find an HCF and an LCM",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find the HCF and LCM of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "84"
+          "latex": "84 = 2^2 \\times 3 \\times 7"
         },
         {
           "type": "text",
@@ -97,11 +62,79 @@
         },
         {
           "type": "inline_math",
-          "latex": "126"
+          "latex": "126 = 2 \\times 3^2 \\times 7"
         },
         {
           "type": "text",
           "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{c|c|c|c|c} \\text{prime} & 84 & 126 & \\text{HCF (smaller)} & \\text{LCM (larger)} \\\\ \\hline 2 & 2^2 & 2^1 & 2^1 & 2^2 \\\\ 3 & 3^1 & 3^2 & 3^1 & 3^2 \\\\ 7 & 7^1 & 7^1 & 7^1 & 7^1 \\end{array}"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{HCF} = 2 \\times 3 \\times 7 = 42, \\qquad \\text{LCM} = 2^2 \\times 3^2 \\times 7 = 252"
+        },
+        {
+          "type": "text",
+          "text": "Why the smallest index for the HCF: the HCF must divide both numbers. 126 has only one 2, so a factor of 126 cannot have two 2s.\n\nWhy the largest index for the LCM: the LCM must be a multiple of both numbers. To be a multiple of 84 it needs two 2s. To be a multiple of 126 it needs two 3s. We take no more than we need, so it is the lowest.\n\nA prime that is in only one number is left out of the HCF, but it goes into the LCM.\n\nA useful check for two numbers: HCF × LCM = the product of the two numbers. Here "
+        },
+        {
+          "type": "inline_math",
+          "latex": "42 \\times 252 = 10584"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "84 \\times 126 = 10584"
+        },
+        {
+          "type": "text",
+          "text": ". Why: each prime power goes into either the HCF or the LCM, so together they use all the primes of both numbers. (This check works for two numbers only.)"
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-02-method",
+      "position": 3,
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Step 1. Write each number as a product of prime factors in index notation.\nStep 2. Line up the same primes under each other, as in the table.\nStep 3. HCF: for each prime in every number, take the smallest index. Multiply.\nStep 4. LCM: for each prime in any number, take the largest index. Multiply.\nStep 5. Check. The HCF must divide every number. The LCM must be divided by every number. For two numbers, also check HCF × LCM = product.\n\nAnother layout you may know is the division ladder. Divide all the numbers by a common prime at the same time, until no prime divides them all. The HCF is the product of the primes on the left. It gives the same answer."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{r|rr} 2 & 60 & 90 \\\\ 3 & 30 & 45 \\\\ 5 & 10 & 15 \\\\ & 2 & 3 \\end{array} \\qquad \\text{HCF} = 2 \\times 3 \\times 5 = 30"
+        },
+        {
+          "type": "text",
+          "text": "For the LCM, multiply the primes on the left by the numbers left at the bottom: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30 \\times 2 \\times 3 = 180"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-02-example-1",
+      "position": 4,
+      "type": "worked_example",
+      "title": "Example 1 (basic): HCF and LCM of two numbers",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the HCF and the LCM of 84 and 126."
         }
       ],
       "steps": [
@@ -114,7 +147,7 @@
             },
             {
               "type": "display_math",
-              "latex": "84=2^2\\times3\\times7,\\qquad126=2\\times3^2\\times7"
+              "latex": "84 = 2^2 \\times 3 \\times 7, \\qquad 126 = 2 \\times 3^2 \\times 7"
             }
           ]
         },
@@ -123,11 +156,11 @@
           "content": [
             {
               "type": "text",
-              "text": "For the HCF, use the shared primes with the smaller indices."
+              "text": "For the HCF, all three primes are in both numbers. Take the smaller index of each."
             },
             {
               "type": "display_math",
-              "latex": "\\operatorname{HCF}=2\\times3\\times7=42"
+              "latex": "\\text{HCF} = 2 \\times 3 \\times 7 = 42"
             }
           ]
         },
@@ -136,128 +169,51 @@
           "content": [
             {
               "type": "text",
-              "text": "For the LCM, use every prime with the larger index."
+              "text": "For the LCM, take the larger index of each prime."
             },
             {
               "type": "display_math",
-              "latex": "\\operatorname{LCM}=2^2\\times3^2\\times7=252"
+              "latex": "\\text{LCM} = 2^2 \\times 3^2 \\times 7 = 4 \\times 9 \\times 7 = 252"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Size check: 42 is not bigger than 84, and 252 is not smaller than 126."
             }
           ]
         }
       ],
-      "verification_note": "Both 84 and 126 are divisible by 42, and 252 is divisible by both original numbers."
+      "verification_note": "84 ÷ 42 = 2 and 126 ÷ 42 = 3, so 42 divides both. 252 ÷ 84 = 3 and 252 ÷ 126 = 2. Also 42 × 252 = 10584 = 84 × 126."
     },
     {
-      "stable_key": "roots-example",
+      "stable_key": "n1-02-check-lcm",
       "position": 5,
-      "type": "worked_example",
-      "title": "Worked example: combine powers and roots",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Evaluate "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\sqrt{196}+\\sqrt[3]{216}-3^2"
-        },
-        {
-          "type": "text",
-          "text": "."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Evaluate each power or root before adding and subtracting."
-            },
-            {
-              "type": "display_math",
-              "latex": "\\sqrt{196}=14,\\qquad \\sqrt[3]{216}=6,\\qquad3^2=9"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Substitute these values and calculate from left to right."
-            },
-            {
-              "type": "display_math",
-              "latex": "14+6-9=11"
-            }
-          ]
-        }
-      ],
-      "verification_note": "Squaring 14 gives 196, cubing 6 gives 216, and the final arithmetic is 20 minus 9."
-    },
-    {
-      "stable_key": "roots-prime-factor-example",
-      "position": 6,
-      "type": "worked_example",
-      "title": "Worked example: a square root by prime factorisation",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\sqrt{784}"
-        },
-        {
-          "type": "text",
-          "text": " using prime factorisation."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Divide repeatedly by primes to write 784 as a product of prime powers."
-            },
-            {
-              "type": "display_math",
-              "latex": "784=2\\times392=2^2\\times196=2^3\\times98=2^4\\times49=2^4\\times7^2"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "A square root halves every index, because the prime factors can be split into two equal groups."
-            },
-            {
-              "type": "display_math",
-              "latex": "\\sqrt{2^4\\times7^2}=2^2\\times7=28"
-            }
-          ]
-        }
-      ],
-      "verification_note": "28² = 784. The method works because both indices, 4 and 2, are even; a number with an odd index in its prime factorisation is not a perfect square."
-    },
-    {
-      "stable_key": "hcf-lcm-recall",
-      "position": 7,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: an LCM",
       "prompt": [
         {
           "type": "text",
-          "text": "Find the HCF of "
-        },
+          "text": "Find the lowest common multiple of 60 and 84. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "420",
+        "canonical_latex": "420",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
         {
           "type": "inline_math",
-          "latex": "72"
+          "latex": "60 = 2^2 \\times 3 \\times 5"
         },
         {
           "type": "text",
@@ -265,18 +221,263 @@
         },
         {
           "type": "inline_math",
-          "latex": "120"
+          "latex": "84 = 2^2 \\times 3 \\times 7"
         },
         {
           "type": "text",
-          "text": "."
+          "text": ". Take every prime with its largest index: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\text{LCM} = 2^2 \\times 3 \\times 5 \\times 7 = 420"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "420 \\div 60 = 7"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "420 \\div 84 = 5"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 12, which is the HCF."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-02-example-2",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Example 2: three numbers",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the HCF and the LCM of 36, 48 and 60."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Factorise each number."
+            },
+            {
+              "type": "display_math",
+              "latex": "36 = 2^2 \\times 3^2, \\qquad 48 = 2^4 \\times 3, \\qquad 60 = 2^2 \\times 3 \\times 5"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "HCF: 2 and 3 are in all three numbers. 5 is only in 60, so it is left out."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{HCF} = 2^2 \\times 3 = 12"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "LCM: take every prime with its largest index: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2^4"
+            },
+            {
+              "type": "text",
+              "text": " from 48, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3^2"
+            },
+            {
+              "type": "text",
+              "text": " from 36, and 5 from 60."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{LCM} = 2^4 \\times 3^2 \\times 5 = 16 \\times 45 = 720"
+            },
+            {
+              "type": "text",
+              "text": "Why we cannot use HCF × LCM = product here: that check is for two numbers only. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12 \\times 720 = 8640"
+            },
+            {
+              "type": "text",
+              "text": ", but "
+            },
+            {
+              "type": "inline_math",
+              "latex": "36 \\times 48 \\times 60 = 103680"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "36 ÷ 12 = 3, 48 ÷ 12 = 4, 60 ÷ 12 = 5, and 3, 4 and 5 have no common factor bigger than 1, so 12 is the highest. 720 ÷ 36 = 20, 720 ÷ 48 = 15, 720 ÷ 60 = 12."
+    },
+    {
+      "stable_key": "n1-02-word-problems",
+      "position": 7,
+      "type": "explanation",
+      "title": "HCF or LCM? Reading word problems",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ask yourself: is the answer smaller than the numbers, or bigger?\n\nHCF problems split things into equal parts. The answer is smaller than the numbers.\n• \"the greatest length of equal pieces\"\n• \"the largest square tiles that cover a floor\"\n• \"the greatest number of identical bags, with nothing left over\"\n\nLCM problems wait for things to happen together. The answer is bigger than the numbers.\n• \"buses leave together again\"\n• \"lights flash together again\"\n• \"the smallest number of sweets that can be shared equally among 4, 6 or 9 children\"\n\nAfter you find the HCF, many questions ask a second thing: how many pieces or tiles. Divide each length by the HCF, then add or multiply.\n\nFor \"how many times together\" questions, the events happen at 0, 1 LCM, 2 LCMs, and so on. Count the start time too if the question says so."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-02-example-3",
+      "position": 8,
+      "type": "worked_example",
+      "title": "Example 3: word problems with HCF and LCM",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Three ropes are 84 cm, 126 cm and 210 cm long. They are cut into pieces that are all the same length, with nothing left over. The length is as great as possible. Find the length of each piece and the total number of pieces.\n(b) Two bells ring together at 8:00 a.m. One rings every 15 minutes and the other every 25 minutes. When do they next ring together?\n(c) How many times do they ring together from 8:00 a.m. to 6:00 p.m., counting both of these times?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Equal pieces with no waste: the length must divide all three lengths. The greatest such length is the HCF."
+            },
+            {
+              "type": "display_math",
+              "latex": "84 = 2^2 \\times 3 \\times 7, \\quad 126 = 2 \\times 3^2 \\times 7, \\quad 210 = 2 \\times 3 \\times 5 \\times 7"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{HCF} = 2 \\times 3 \\times 7 = 42 \\text{ cm}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Count the pieces: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "84 \\div 42 = 2"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "126 \\div 42 = 3"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "210 \\div 42 = 5"
+            },
+            {
+              "type": "text",
+              "text": ". Total: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 + 3 + 5 = 10"
+            },
+            {
+              "type": "text",
+              "text": " pieces."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The bells ring together at times that are multiples of both 15 and 25. The first one after the start is the LCM."
+            },
+            {
+              "type": "display_math",
+              "latex": "15 = 3 \\times 5, \\quad 25 = 5^2, \\quad \\text{LCM} = 3 \\times 5^2 = 75 \\text{ minutes}"
+            },
+            {
+              "type": "text",
+              "text": "75 minutes is 1 hour 15 minutes, so they next ring together at 9:15 a.m."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) From 8:00 a.m. to 6:00 p.m. is 10 hours, which is 600 minutes. They ring together every 75 minutes."
+            },
+            {
+              "type": "display_math",
+              "latex": "600 \\div 75 = 8"
+            },
+            {
+              "type": "text",
+              "text": "So they ring together 8 times after 8:00 a.m., plus once at 8:00 a.m.: 9 times.\nWhy add 1: the times are 0, 75, 150, …, 600 minutes. From 0 to 8 there are 9 numbers."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 10 pieces of 42 cm make 420 cm, and 84 + 126 + 210 = 420 cm. (b) 75 ÷ 15 = 5 and 75 ÷ 25 = 3. (c) The last time is 8 × 75 = 600 minutes after 8:00 a.m., which is 6:00 p.m., so it is counted."
+    },
+    {
+      "stable_key": "n1-02-check-hcf-word",
+      "position": 9,
+      "type": "active_recall",
+      "title": "Quick check: identical bags",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Rina has 60 red beads and 84 blue beads. She puts all of them into identical bags. Each bag has the same number of red beads and the same number of blue beads, and no beads are left over. What is the greatest number of bags she can make? Enter the number only."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "24",
-        "canonical_latex": "24",
+        "canonical_answer": "12",
+        "canonical_latex": "12",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -285,11 +486,11 @@
       "feedback": [
         {
           "type": "text",
-          "text": "The prime factorisations are "
+          "text": "The number of bags must divide both 60 and 84, so we need the HCF. "
         },
         {
           "type": "inline_math",
-          "latex": "72=2^3\\times3^2"
+          "latex": "60 = 2^2 \\times 3 \\times 5"
         },
         {
           "type": "text",
@@ -297,15 +498,1297 @@
         },
         {
           "type": "inline_math",
-          "latex": "120=2^3\\times3\\times5"
+          "latex": "84 = 2^2 \\times 3 \\times 7"
         },
         {
           "type": "text",
-          "text": ". The shared prime powers give the HCF "
+          "text": ", so the HCF is "
         },
         {
           "type": "inline_math",
-          "latex": "2^3\\times3=24"
+          "latex": "2^2 \\times 3 = 12"
+        },
+        {
+          "type": "text",
+          "text": ". Each bag has 5 red and 7 blue beads. A common wrong answer is 420, which is the LCM. Bags share things out, so the answer must be smaller than 60."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-02-squares-cubes",
+      "position": 10,
+      "type": "explanation",
+      "title": "Squares, cubes and their roots",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Squaring a number multiplies it by itself: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12^2 = 12 \\times 12 = 144"
+        },
+        {
+          "type": "text",
+          "text": ". Cubing uses three equal factors: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5^3 = 5 \\times 5 \\times 5 = 125"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nA square root undoes squaring. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{144} = 12"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12^2 = 144"
+        },
+        {
+          "type": "text",
+          "text": ". A cube root undoes cubing. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt[3]{125} = 5"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5^3 = 125"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nThe sign "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{\\ }"
+        },
+        {
+          "type": "text",
+          "text": " always means the square root that is not negative. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{49} = 7"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-7"
+        },
+        {
+          "type": "text",
+          "text": ", even though "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-7)^2 = 49"
+        },
+        {
+          "type": "text",
+          "text": " as well.\n\nNegative numbers. A negative number has no square root that is a real number, because a square is never negative: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-3)^2 = 9"
+        },
+        {
+          "type": "text",
+          "text": ". But a negative number has a cube root: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-5)^3 = -125"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt[3]{-125} = -5"
+        },
+        {
+          "type": "text",
+          "text": ". Why: three negative factors give a negative product.\n\nLearn these by heart. They make roots fast."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{c|cccccccccc} n & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\\\ \\hline n^2 & 121 & 144 & 169 & 196 & 225 & 256 & 289 & 324 & 361 & 400 \\end{array}"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{c|cccccccccc} n & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\\\ \\hline n^3 & 1 & 8 & 27 & 64 & 125 & 216 & 343 & 512 & 729 & 1000 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Estimating a root. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{200}"
+        },
+        {
+          "type": "text",
+          "text": " is between 14 and 15, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "14^2 = 196"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15^2 = 225"
+        },
+        {
+          "type": "text",
+          "text": ". The last digit also helps: a square that ends in 6 comes from a number that ends in 4 or 6."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-02-roots-by-primes",
+      "position": 11,
+      "type": "explanation",
+      "title": "Roots by prime factors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For a big number, use its prime factors.\n\nSquare root: halve every index. Cube root: divide every index by 3."
+        },
+        {
+          "type": "display_math",
+          "latex": "1764 = 2^2 \\times 3^2 \\times 7^2 \\quad\\Rightarrow\\quad \\sqrt{1764} = 2 \\times 3 \\times 7 = 42"
+        },
+        {
+          "type": "text",
+          "text": "Why halving works: a square root splits the primes into two equal groups. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2^2 \\times 3^2 \\times 7^2 = (2 \\times 3 \\times 7) \\times (2 \\times 3 \\times 7)"
+        },
+        {
+          "type": "text",
+          "text": ". Each group is the root.\n\nThe same idea tells you when a number is a perfect square (every index even) or a perfect cube (every index can be divided by 3). This is how you find the smallest number to multiply by, as in Lesson 1:\n• for a square, make every index even;\n• for a cube, make every index a multiple of 3;\n• for both a square and a cube, make every index a multiple of 6, because 6 is the LCM of 2 and 3."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-02-example-4",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 4: roots by prime factors",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{3136}"
+        },
+        {
+          "type": "text",
+          "text": " using prime factors.\n(b) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt[3]{2744}"
+        },
+        {
+          "type": "text",
+          "text": " using prime factors.\n(c) Evaluate "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{196} + \\sqrt[3]{-216} - 3^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Divide by 2 again and again: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3136 \\div 2 = 1568"
+            },
+            {
+              "type": "text",
+              "text": ", then 784, 392, 196, 98, 49. That is six 2s, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "49 = 7^2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "3136 = 2^6 \\times 7^2 \\quad\\Rightarrow\\quad \\sqrt{3136} = 2^3 \\times 7 = 56"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2744 \\div 2 = 1372"
+            },
+            {
+              "type": "text",
+              "text": ", then 686, 343. That is three 2s, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "343 = 7^3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "2744 = 2^3 \\times 7^3 \\quad\\Rightarrow\\quad \\sqrt[3]{2744} = 2 \\times 7 = 14"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Work out each root and power first."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\sqrt{196} = 14, \\qquad \\sqrt[3]{-216} = -6, \\qquad 3^2 = 9"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-6"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-6)^3 = (-6) \\times (-6) \\times (-6) = 36 \\times (-6) = -216"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Then add and subtract from left to right."
+            },
+            {
+              "type": "display_math",
+              "latex": "14 + (-6) - 9 = 8 - 9 = -1"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 56² = 2500 + 2 × 50 × 6 + 36 = 2500 + 600 + 36 = 3136. (b) 14³ = 196 × 14 = 1960 + 784 = 2744. (c) 14 − 6 − 9 = −1."
+    },
+    {
+      "stable_key": "n1-02-check-cube-root",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: a cube root",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt[3]{3375}"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "3375 = 27 \\times 125 = 3^3 \\times 5^3"
+        },
+        {
+          "type": "text",
+          "text": ". Divide each index by 3: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt[3]{3375} = 3 \\times 5 = 15"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15^3 = 225 \\times 15 = 3375"
+        },
+        {
+          "type": "text",
+          "text": ". Another way: 3375 ends in 5, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10^3 = 1000"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20^3 = 8000"
+        },
+        {
+          "type": "text",
+          "text": ", so the root is between 10 and 20 and ends in 5."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-02-example-5",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 5: the smallest number for a perfect square or cube",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Find the smallest positive whole number "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " such that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "252k"
+        },
+        {
+          "type": "text",
+          "text": " is a perfect square.\n(b) Find the smallest positive whole number "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m"
+        },
+        {
+          "type": "text",
+          "text": " such that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "252m"
+        },
+        {
+          "type": "text",
+          "text": " is a perfect cube.\n(c) Find the smallest positive whole number "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " such that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "18n"
+        },
+        {
+          "type": "text",
+          "text": " is both a perfect square and a perfect cube."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "252 = 2^2 \\times 3^2 \\times 7"
+            },
+            {
+              "type": "text",
+              "text": ". Only the index of 7 is odd, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = 7"
+            },
+            {
+              "type": "text",
+              "text": ". Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "252 \\times 7 = 1764 = 42^2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) For a cube, each index must be 3, 6, 9, … We need one more 2, one more 3 and two more 7s."
+            },
+            {
+              "type": "display_math",
+              "latex": "m = 2 \\times 3 \\times 7^2 = 294, \\qquad 252 \\times 294 = 2^3 \\times 3^3 \\times 7^3 = 42^3"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "18 = 2 \\times 3^2"
+            },
+            {
+              "type": "text",
+              "text": ". For both a square and a cube, every index must be a multiple of 6. The smallest is 6 for each prime."
+            },
+            {
+              "type": "display_math",
+              "latex": "18n = 2^6 \\times 3^6 \\quad\\Rightarrow\\quad n = 2^5 \\times 3^4 = 32 \\times 81 = 2592"
+            },
+            {
+              "type": "text",
+              "text": "Why 6: an index that is even and a multiple of 3 is a multiple of 6, the LCM of 2 and 3."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Check (c): "
+            },
+            {
+              "type": "inline_math",
+              "latex": "18n = 2^6 \\times 3^6"
+            },
+            {
+              "type": "text",
+              "text": ". Its square root is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2^3 \\times 3^3 = 216"
+            },
+            {
+              "type": "text",
+              "text": " and its cube root is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2^2 \\times 3^2 = 36"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 42² = 1764. (b) 42³ = 1764 × 42 = 74088 and 252 × 294 = 74088. (c) 216² = 46656, 36³ = 46656 and 18 × 2592 = 46656."
+    },
+    {
+      "stable_key": "n1-02-check-cube",
+      "position": 15,
+      "type": "active_recall",
+      "title": "Quick check: make a perfect cube",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the smallest positive whole number "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m"
+        },
+        {
+          "type": "text",
+          "text": " such that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "96m"
+        },
+        {
+          "type": "text",
+          "text": " is a perfect cube. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "18",
+        "canonical_latex": "18",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "96 = 2^5 \\times 3"
+        },
+        {
+          "type": "text",
+          "text": ". For a cube we need "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2^6"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3^3"
+        },
+        {
+          "type": "text",
+          "text": ", so one more 2 and two more 3s: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m = 2 \\times 3^2 = 18"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "96 \\times 18 = 1728 = 12^3"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 6, which gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2^6 \\times 3^2"
+        },
+        {
+          "type": "text",
+          "text": "; the index of 3 is not a multiple of 3."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-02-example-6",
+      "position": 16,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): working backwards from an LCM",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Three lights flash together at the same moment. They flash every 20 seconds, every 30 seconds and every "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " seconds, where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " is a whole number. All three next flash together exactly 300 seconds later. How many possible values of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " are there?\n(b) Find the smallest positive whole number "
+        },
+        {
+          "type": "inline_math",
+          "latex": "N"
+        },
+        {
+          "type": "text",
+          "text": " such that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{N}{3}"
+        },
+        {
+          "type": "text",
+          "text": " is a perfect square and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{N}{2}"
+        },
+        {
+          "type": "text",
+          "text": " is a perfect cube."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) 300 seconds is the first time all three flash together again, so the LCM of 20, 30 and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " is 300."
+            },
+            {
+              "type": "display_math",
+              "latex": "20 = 2^2 \\times 5, \\quad 30 = 2 \\times 3 \\times 5, \\quad \\text{LCM}(20, 30) = 2^2 \\times 3 \\times 5 = 60, \\quad 300 = 2^2 \\times 3 \\times 5^2"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "What must "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " give? The LCM of 20 and 30 has only one 5, but 300 has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5^2"
+            },
+            {
+              "type": "text",
+              "text": ". So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " must contain exactly "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5^2"
+            },
+            {
+              "type": "text",
+              "text": ".\n"
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " must also divide 300, so it has at most "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2^2"
+            },
+            {
+              "type": "text",
+              "text": " and at most "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3^1"
+            },
+            {
+              "type": "text",
+              "text": ", and no other primes.\nWhy \"at most\": if "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " had "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2^3"
+            },
+            {
+              "type": "text",
+              "text": ", the LCM would have "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2^3"
+            },
+            {
+              "type": "text",
+              "text": " too, and it would be bigger than 300."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n = 5^2 \\times 2^a \\times 3^b"
+            },
+            {
+              "type": "text",
+              "text": ", with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 0, 1"
+            },
+            {
+              "type": "text",
+              "text": " or 2 and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = 0"
+            },
+            {
+              "type": "text",
+              "text": " or 1. That is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 2 = 6"
+            },
+            {
+              "type": "text",
+              "text": " choices."
+            },
+            {
+              "type": "display_math",
+              "latex": "n = 25,\\ 50,\\ 100,\\ 75,\\ 150,\\ 300"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "N"
+            },
+            {
+              "type": "text",
+              "text": " must be divided by 2 and by 3, so write "
+            },
+            {
+              "type": "inline_math",
+              "latex": "N = 2^a \\times 3^b"
+            },
+            {
+              "type": "text",
+              "text": ". Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{N}{3} = 2^a \\times 3^{b - 1}"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{N}{2} = 2^{a - 1} \\times 3^b"
+            },
+            {
+              "type": "text",
+              "text": ".\n"
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{N}{3}"
+            },
+            {
+              "type": "text",
+              "text": " is a square: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " is even and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b - 1"
+            },
+            {
+              "type": "text",
+              "text": " is even.\n"
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{N}{2}"
+            },
+            {
+              "type": "text",
+              "text": " is a cube: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a - 1"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " are multiples of 3."
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "For "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": ": even, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a - 1"
+            },
+            {
+              "type": "text",
+              "text": " is 0, 3, 6, … So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " is 1, 4, 7, … and the smallest even one is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 4"
+            },
+            {
+              "type": "text",
+              "text": ".\nFor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " is 0, 3, 6, … and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b - 1"
+            },
+            {
+              "type": "text",
+              "text": " is even, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " is odd. The smallest is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = 3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "N = 2^4 \\times 3^3 = 16 \\times 27 = 432"
+            },
+            {
+              "type": "text",
+              "text": "Why no other primes: an extra prime would make "
+            },
+            {
+              "type": "inline_math",
+              "latex": "N"
+            },
+            {
+              "type": "text",
+              "text": " bigger and is not needed."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Example: n = 75 gives LCM(20, 30, 75) = 2² × 3 × 5² = 300. n = 15 would give LCM 60, which is too early. (b) 432 ÷ 3 = 144 = 12², and 432 ÷ 2 = 216 = 6³."
+    },
+    {
+      "stable_key": "n1-02-mistakes",
+      "position": 17,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: mixing up HCF and LCM.\nWrong working: \"HCF of 84 and 126 "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 2^2 \\times 3^2 \\times 7 = 252"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: 252 is bigger than both numbers, so it cannot be a common factor. That is the LCM.\nHow to spot it: HCF ≤ smallest number; LCM ≥ biggest number.\n\nMistake 2: putting a prime from only one number into the HCF.\nWrong working: \"HCF of 36, 48 and 60 "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 2^2 \\times 3 \\times 5 = 60"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: 5 is not a factor of 36 or 48. The HCF is 12.\nHow to spot it: check that the HCF divides every number: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "36 \\div 60"
+        },
+        {
+          "type": "text",
+          "text": " is not a whole number.\n\nMistake 3: multiplying the numbers to get the LCM.\nWrong working: \"LCM of 60 and 84 "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 60 \\times 84 = 5040"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: 5040 is a common multiple, but not the lowest. The LCM is 420.\nHow to spot it: divide your answer by the HCF. If it is still a common multiple, it was not the lowest.\n\nMistake 4: forgetting the second step of a word problem.\nWrong working: \"Ropes of 84, 126 and 210 cm: the answer is 42.\"\nWhy it is wrong: the question also asked for the number of pieces, which is 10.\nHow to spot it: read the last sentence again and underline what it asks for.\n\nMistake 5: not counting the start in \"how many times together\".\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "600 \\div 75 = 8"
+        },
+        {
+          "type": "text",
+          "text": ", so the bells ring together 8 times.\"\nWhy it is wrong: they also ring together at the start, 8:00 a.m. The answer is 9.\nHow to spot it: list the first few times: 0, 75, 150, …\n\nMistake 6: thinking "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{49} = \\pm 7"
+        },
+        {
+          "type": "text",
+          "text": ", or that a negative number has a square root.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{49} = -7"
+        },
+        {
+          "type": "text",
+          "text": "\" or \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{-16} = -4"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the sign "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{\\ }"
+        },
+        {
+          "type": "text",
+          "text": " means the root that is not negative, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{49} = 7"
+        },
+        {
+          "type": "text",
+          "text": ". And "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-4)^2 = 16"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-16"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: square your answer. It must give the number under the root sign.\n\nMistake 7: halving the number instead of the indices.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{2^4 \\times 7^2} = 2^2 \\times 7^2"
+        },
+        {
+          "type": "text",
+          "text": "\" or \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{3136} = 1568"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: halve every index: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2^2 \\times 7 = 28"
+        },
+        {
+          "type": "text",
+          "text": " for the first one. A square root is much smaller than half the number.\nHow to spot it: square your answer and compare.\n\nMistake 8: using HCF × LCM = product for three numbers.\nWrong working: \"HCF of 36, 48 and 60 is 12, so LCM "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 36 \\times 48 \\times 60 \\div 12"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the rule works for two numbers only. The LCM is 720.\nHow to spot it: use the prime-power table for three numbers."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-02-exam-tips",
+      "position": 18,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Greatest\", \"largest\", \"as long as possible\" with equal pieces or groups: HCF.\n• \"Smallest\", \"least\", \"together again\", \"at the same time\": LCM.\n• \"Counting both of these times\" means count the start and the end.\n• \"Perfect square and perfect cube\" means every index is a multiple of 6.\n\nLayout. Write the prime factorisations in a table, with the same primes in the same column. Circle the smaller index for the HCF and the larger index for the LCM.\n\nCheck your answer by hand:\n1. HCF: divide each number by it. The answers should have no common factor except 1.\n2. LCM: divide it by each number. Each answer must be a whole number.\n3. Two numbers: HCF × LCM must equal the product of the numbers.\n4. Roots: square or cube your answer.\n\nTyping answers. Type whole numbers without spaces or commas, for example 2592. For a negative answer, type the minus sign first, for example -1."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-02-check-challenge",
+      "position": 19,
+      "type": "active_recall",
+      "title": "Challenge check: find the other number",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The HCF of two numbers is 12 and their LCM is 360. One of the numbers is 72. Find the other number. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "60",
+        "canonical_latex": "60",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "For two numbers, HCF × LCM = product. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "72 \\times \\text{other} = 12 \\times 360 = 4320"
+        },
+        {
+          "type": "text",
+          "text": ", and the other number is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4320 \\div 72 = 60"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "72 = 2^3 \\times 3^2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60 = 2^2 \\times 3 \\times 5"
+        },
+        {
+          "type": "text",
+          "text": ". The HCF is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2^2 \\times 3 = 12"
+        },
+        {
+          "type": "text",
+          "text": " and the LCM is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2^3 \\times 3^2 \\times 5 = 360"
         },
         {
           "type": "text",
@@ -314,14 +1797,54 @@
       ]
     },
     {
-      "stable_key": "hcf-lcm-summary",
-      "position": 8,
+      "stable_key": "n1-02-summary",
+      "position": 20,
       "type": "summary",
-      "title": "Method checklist",
+      "title": "Summary: HCF, LCM, squares, cubes and roots on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Prime-factorise each number first. Use the smallest shared indices for the HCF and the largest available indices for the LCM. Treat square and cube roots as inverse operations, estimate before calculating, and verify an HCF by division and an LCM by checking divisibility."
+          "text": "HCF: the biggest number that divides all the numbers. From prime factors, take the primes in every number with the smallest index.\n\nLCM: the smallest number that all the numbers divide. Take every prime with the largest index.\n\nExample: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "84 = 2^2 \\times 3 \\times 7"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "126 = 2 \\times 3^2 \\times 7"
+        },
+        {
+          "type": "text",
+          "text": " give HCF "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 42"
+        },
+        {
+          "type": "text",
+          "text": " and LCM "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 252"
+        },
+        {
+          "type": "text",
+          "text": ". For two numbers, HCF × LCM = product.\n\nWord problems: equal pieces, tiles or groups use the HCF. Events that happen together use the LCM. Answer every part, and count the start time when asked.\n\nRoots: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{\\ }"
+        },
+        {
+          "type": "text",
+          "text": " is never negative. A negative number has a cube root but no square root. By prime factors, halve the indices for a square root and divide them by 3 for a cube root.\n\nPerfect powers: all indices even for a square, multiples of 3 for a cube, multiples of 6 for both. Multiply by the missing primes only.\n\nWatch out for: swapping HCF and LCM, extra primes in the HCF, multiplying instead of finding the LCM, and halving the number instead of the indices. Always check by dividing, or by squaring or cubing."
         }
       ]
     }
@@ -330,6 +1853,9 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-13T18:22:31+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex"
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Revision 5: full lesson notes rewritten to the pilot standard (December 2026). No diagram: prime-power comparisons are shown as tables. Awaiting founder approval and Mathematics and editorial review."
   }
 }
