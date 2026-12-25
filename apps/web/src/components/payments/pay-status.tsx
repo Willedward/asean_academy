@@ -19,7 +19,11 @@ export function isRenewalDue(view: PaymentStatusView, now: number): boolean {
     && new Date(view.access_ends_at).getTime() - now <= RENEWAL_DAYS * 86_400_000;
 }
 
-const noSubscription = () => () => {};
+/* The token can change in the same tab (a second status link pasted in), so listen for hash changes. */
+const onHashChange = (changed: () => void) => {
+  window.addEventListener("hashchange", changed);
+  return () => window.removeEventListener("hashchange", changed);
+};
 
 /** What the parent paid for, shown in every state so they always have the reference to quote. */
 function PaymentSummary({ view }: { view: PaymentStatusView }) {
@@ -35,7 +39,7 @@ function PaymentSummary({ view }: { view: PaymentStatusView }) {
 
 /** The parent's private status page. The token comes from the link's fragment. */
 export function PayStatus({ initialToken }: { initialToken?: string }) {
-  const hashToken = useSyncExternalStore(noSubscription, () => tokenFromHash(window.location.hash), () => undefined);
+  const hashToken = useSyncExternalStore(onHashChange, () => tokenFromHash(window.location.hash), () => undefined);
   const token = initialToken ?? hashToken;
   const [view, setView] = useState<PaymentStatusView | null>(null);
   const [renewalDue, setRenewalDue] = useState(false);

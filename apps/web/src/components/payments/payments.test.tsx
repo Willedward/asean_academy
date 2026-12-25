@@ -242,6 +242,25 @@ describe("PayStatus", () => {
     expect(summary).toHaveTextContent("kid@example.com");
   });
 
+  it("shows the reference, plan, amount and child while the payment is checked", async () => {
+    respond({ "payments/status": { ...approved, status: "awaiting_approval", decided_at: null } });
+    render(<PayStatus initialToken={"t".repeat(43)} />);
+    const summary = await screen.findByTestId("payment-summary");
+    expect(summary).toHaveTextContent("NSP-ABC234");
+    expect(summary).toHaveTextContent("Monthly");
+    expect(summary).toHaveTextContent("Rp 299.000");
+    expect(summary).toHaveTextContent("kid@example.com");
+  });
+
+  it("picks up a status link pasted into the same tab", async () => {
+    respond({ "payments/status": { ...approved, status: "awaiting_approval", decided_at: null } });
+    render(<PayStatus />);
+    expect(screen.getByRole("alert")).toHaveTextContent("incomplete");
+    window.location.hash = "#t=fragment-token-value-123456";
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    expect(await screen.findByText("We're checking your payment")).toBeInTheDocument();
+  });
+
   it("is due for renewal in the last seven days", () => {
     const ends = Date.parse(approved.access_ends_at);
     expect(isRenewalDue(approved as never, ends - 8 * 86_400_000)).toBe(false);
