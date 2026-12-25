@@ -202,24 +202,38 @@ def create_app(
             return max(settings.max_request_body_bytes, UPLOAD_BODY_LIMIT_BYTES)
         return settings.max_request_body_bytes
 
+    async def _read_body_within(request: Request, limit: int) -> bool:
+        chunks: list[bytes] = []
+        received = 0
+        async for chunk in request.stream():
+            received += len(chunk)
+            if received > limit:
+                return False
+            chunks.append(chunk)
+        # Starlette passes a body read here on to the route.
+        request._body = b"".join(chunks)
+        return True
+
     @application.middleware("http")
     async def request_context(request: Request, call_next):
         request.state.request_id = request_id_from(request.headers.get(REQUEST_ID_HEADER))
         started_at = perf_counter()
+        limit = _body_limit(request.url.path)
         content_length = request.headers.get("content-length")
-        if (
-            request.method in {"POST", "PUT", "PATCH"}
-            and request.url.path.startswith("/api/v1/")
-            and content_length
-            and content_length.isdecimal()
-            and int(content_length) > _body_limit(request.url.path)
-        ):
+        too_large = bool(
+            content_length and content_length.isdecimal() and int(content_length) > limit
+        )
+        if not too_large:
+            # Content-Length can be absent (chunked) or wrong, so count what actually arrives and stop
+            # reading past the limit. The bytes read are handed on to the route unchanged.
+            too_large = not await _read_body_within(request, limit)
+        if too_large:
             response = _error_response(
                 request,
                 status_code=status.HTTP_413_CONTENT_TOO_LARGE,
                 code="request_too_large",
                 message="The request body is too large.",
-                details={"max_bytes": _body_limit(request.url.path)},
+                details={"max_bytes": limit},
             )
         else:
             response = await call_next(request)
