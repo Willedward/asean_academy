@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-n5",
   "status": "draft",
@@ -8,97 +8,229 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-14T21:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026). Awaiting founder approval and Mathematics and editorial review."
   },
   "stable_key": "n5-lesson-10",
   "position": 2,
   "title": "Changing the subject of a formula",
-  "summary": "Rearrange a formula by applying inverse operations to both sides while preserving its meaning and restrictions.",
+  "summary": "Rearrange a formula with inverse operations in reverse order, including fractions, brackets, squares, square roots and a subject that appears twice, and check by substituting numbers.",
   "outcomes": [
     "5.10"
   ],
   "prerequisite_lessons": [
     "n5-lesson-09"
   ],
-  "estimated_minutes": 55,
+  "estimated_minutes": 70,
   "objectives": [
-    "Identify the variable that must become the subject.",
-    "Reverse operations in a safe order on both sides of an equation.",
-    "Rearrange formulae containing brackets, fractions, powers and roots."
+    "Undo the operations on the new subject in reverse order, doing the same to both sides.",
+    "Rearrange formulas with fractions, brackets, squares and square roots, choosing the positive root where the context needs it.",
+    "Collect and factorise when the subject appears twice or in a denominator, state restrictions, and check by substituting numbers."
   ],
   "sections": [
     {
       "stable_key": "n5-10-explanation-1",
       "position": 1,
       "type": "explanation",
-      "title": "The subject stands alone",
+      "title": "Key ideas: the subject and inverse operations",
       "blocks": [
         {
           "type": "text",
-          "text": "The subject of a formula is the variable isolated on one side of the equals sign. Changing the subject rewrites the same relationship in a form that directly calculates a different variable. The equality must stay balanced, so every operation performed on one side must also be performed on the other."
+          "text": "The subject of a formula is the letter on its own on one side of the equals sign. In "
         },
         {
-          "type": "display_math",
-          "latex": "y=mx+c\\quad\\Longrightarrow\\quad x=\\frac{y-c}{m}\\quad(m\\ne0)"
+          "type": "inline_math",
+          "latex": "A = lw"
         },
         {
           "type": "text",
-          "text": "First identify the operations currently acting on the target variable. Undo additions or subtractions, then multiplications or divisions, working in the reverse order from the original calculation. Keep the target visible and avoid moving symbols across the equals sign without naming the inverse operation."
+          "text": ", the subject is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": ". Changing the subject means rewriting the same formula so that a different letter is on its own."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy we do it: a formula is like a machine. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "F = \\frac{9}{5}C + 32"
+        },
+        {
+          "type": "text",
+          "text": " changes degrees Celsius into degrees Fahrenheit. If you know "
+        },
+        {
+          "type": "inline_math",
+          "latex": "F"
+        },
+        {
+          "type": "text",
+          "text": " and need "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " many times, it is quicker to rearrange once, into "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C = \\frac{5}{9}(F - 32)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe balance rule. An equals sign works like a balance. Whatever you do to one side, you must do to the other side, and the formula stays true."
+        },
+        {
+          "type": "text",
+          "text": "\n\nInverse operations undo each other:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l} \\text{operation} & \\text{undo it with} \\\\ \\hline +\\,a & -\\,a \\\\ -\\,a & +\\,a \\\\ \\times\\, a & \\div\\, a \\\\ \\div\\, a & \\times\\, a \\\\ \\text{square} & \\text{square root} \\\\ \\text{square root} & \\text{square} \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Undo in reverse order. Think about how the formula is built from the letter you want. In "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 5x - 7"
+        },
+        {
+          "type": "text",
+          "text": ", we start with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", multiply by 5, then subtract 7. To get back to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", undo the last step first: add 7, then divide by 5. It is like putting on socks and then shoes: to take them off, the shoes come off first."
+        },
+        {
+          "type": "display_math",
+          "latex": "x \\xrightarrow{\\;\\times 5\\;} 5x \\xrightarrow{\\;-7\\;} y \\qquad\\qquad y \\xrightarrow{\\;+7\\;} y + 7 \\xrightarrow{\\;\\div 5\\;} \\frac{y + 7}{5} = x"
+        },
+        {
+          "type": "text",
+          "text": "Restrictions. We can never divide by zero. If your new formula divides by a letter or by an expression, it is only true when that is not zero. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t = \\frac{v - u}{a}"
+        },
+        {
+          "type": "text",
+          "text": " needs "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a \\ne 0"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
-      "stable_key": "n5-10-explanation-2",
+      "stable_key": "n5-10-method",
       "position": 2,
       "type": "explanation",
-      "title": "Factor the target when it appears more than once",
+      "title": "A method that works every time",
       "blocks": [
         {
           "type": "text",
-          "text": "If the target variable occurs in two terms, collect those terms on one side and factor the target out. Only then divide by the remaining bracket. This is especially useful in formulae such as P=ax+bx+c, where trying to isolate each x-term separately does not finish the rearrangement."
-        },
-        {
-          "type": "display_math",
-          "latex": "P=ax+bx+c\\Longrightarrow P-c=x(a+b)\\Longrightarrow x=\\frac{P-c}{a+b}"
+          "text": "Underline the letter that must become the new subject. Then use these steps, in this order. Simple formulas need only some of them."
         },
         {
           "type": "text",
-          "text": "Brackets can also make the route shorter. If the target appears inside one bracket, isolate the entire bracket first and then undo its internal operation. Expanding too early can create extra terms and increase the chance of sign errors."
-        }
-      ]
-    },
-    {
-      "stable_key": "n5-10-explanation-3",
-      "position": 3,
-      "type": "explanation",
-      "title": "Fractions, powers and restrictions",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "To remove a denominator, multiply both sides by it, provided it is not zero. To undo a square, take a square root and consider whether the context allows both positive and negative roots. A length, time or mass normally requires the positive root, while a purely algebraic equation may require ±."
-        },
-        {
-          "type": "display_math",
-          "latex": "A=\\pi r^2\\Longrightarrow r=\\sqrt{\\frac{A}{\\pi}}\\quad(r\\ge0)"
+          "text": "\n\nStep 1. Clear fractions: multiply both sides by each denominator.\nStep 2. Deal with brackets: divide by the term in front of the bracket, or expand the bracket.\nStep 3. Collect: put every term with the new subject on one side, and every other term on the other side.\nStep 4. Factorise, if the new subject is in more than one term, so that it appears only once.\nStep 5. Divide by whatever multiplies the new subject.\nStep 6. Square or take the square root last, if the new subject was square-rooted or squared.\nStep 7. Check with numbers."
         },
         {
           "type": "text",
-          "text": "State restrictions created by division. A rearrangement containing 1/m requires m≠0. If a square root appears, its radicand must be non-negative for real-valued quantities. These restrictions are part of the meaning of the rearranged formula."
+          "text": "\n\nHow to check with numbers: choose easy values for the other letters and the new subject, and work out the old subject from the original formula. Then put the values into your new formula. It must give back the number you chose."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWrite one step on each line, and say what you did to both sides, for example \"subtract "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u"
+        },
+        {
+          "type": "text",
+          "text": " from both sides\". This makes it easy to find a mistake later."
         }
       ]
     },
     {
       "stable_key": "n5-10-example-1",
-      "position": 4,
+      "position": 3,
       "type": "worked_example",
-      "title": "Make a length the subject",
+      "title": "Example 1 (basic): one or two steps",
       "prompt": [
         {
           "type": "text",
-          "text": "The perimeter of a rectangle is P=2l+2w. Make w the subject."
+          "text": "(a) Make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t"
+        },
+        {
+          "type": "text",
+          "text": " the subject of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = u + at"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) The perimeter of a rectangle is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P = 2l + 2w"
+        },
+        {
+          "type": "text",
+          "text": ". Make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "w"
+        },
+        {
+          "type": "text",
+          "text": " the subject."
         }
       ],
       "steps": [
@@ -107,11 +239,63 @@
           "content": [
             {
               "type": "text",
-              "text": "Subtract 2l from both sides."
+              "text": "(a) In "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v = u + at"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": " is multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": ", then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "u"
+            },
+            {
+              "type": "text",
+              "text": " is added. Undo the adding first: subtract "
+            },
+            {
+              "type": "inline_math",
+              "latex": "u"
+            },
+            {
+              "type": "text",
+              "text": " from both sides."
             },
             {
               "type": "display_math",
-              "latex": "P-2l=2w"
+              "latex": "v - u = at"
+            },
+            {
+              "type": "text",
+              "text": "Why first: the last operation done to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": " must be the first one we undo."
             }
           ]
         },
@@ -120,67 +304,112 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide both sides by 2 and simplify."
+              "text": "Divide both sides by "
             },
             {
-              "type": "display_math",
-              "latex": "w=\\frac{P-2l}{2}=\\frac P2-l"
-            }
-          ]
-        }
-      ],
-      "verification_note": "Substituting w=P/2-l into 2l+2w gives 2l+P-2l=P, so the rearrangement preserves the formula."
-    },
-    {
-      "stable_key": "n5-10-example-2",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Make time the subject",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Given v=u+at, make t the subject."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
+              "type": "inline_math",
+              "latex": "a"
+            },
             {
               "type": "text",
-              "text": "Subtract u from both sides."
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "v-u=at"
+              "latex": "t = \\frac{v - u}{a}, \\qquad a \\ne 0"
             }
           ]
         },
         {
-          "position": 2,
+          "position": 3,
           "content": [
             {
               "type": "text",
-              "text": "Divide by a."
+              "text": "(b) Subtract "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2l"
+            },
+            {
+              "type": "text",
+              "text": " from both sides."
             },
             {
               "type": "display_math",
-              "latex": "t=\\frac{v-u}{a},\\quad a\\ne0"
+              "latex": "P - 2l = 2w"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide both sides by 2."
+            },
+            {
+              "type": "display_math",
+              "latex": "w = \\frac{P - 2l}{2} \\qquad\\text{or}\\qquad w = \\frac{P}{2} - l"
+            },
+            {
+              "type": "text",
+              "text": "Why both forms are correct: dividing the top by 2 divides each of its terms by 2, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{P - 2l}{2} = \\frac{P}{2} - \\frac{2l}{2} = \\frac{P}{2} - l"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
       ],
-      "verification_note": "Multiplying the final expression by a and adding u returns v, confirming the inverse steps."
+      "verification_note": "(a) Take u = 3, a = 2 and t = 5. Then v = 3 + 10 = 13, and the new formula gives t = (13 − 3) ÷ 2 = 5. (b) Take l = 6 and w = 4. Then P = 20, and the new formula gives w = (20 − 12) ÷ 2 = 4."
     },
     {
       "stable_key": "n5-10-recall",
-      "position": 6,
+      "position": 4,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: two steps",
       "prompt": [
         {
           "type": "text",
-          "text": "Make x the subject of y=5x-7."
+          "text": "Make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " the subject of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 5x - 7"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the expression for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " only, in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "response": {
@@ -198,12 +427,2407 @@
       },
       "feedback": [
         {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
           "type": "text",
-          "text": "Add 7 to both sides, then divide by 5: "
+          "text": " is multiplied by 5, then 7 is subtracted. Undo in reverse order: add 7 to both sides to get "
         },
         {
           "type": "inline_math",
-          "latex": "x=\\frac{y+7}{5}"
+          "latex": "y + 7 = 5x"
+        },
+        {
+          "type": "text",
+          "text": ", then divide by 5: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{y + 7}{5}"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3 + 7) \\div 5 = 2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-10-explanation-3",
+      "position": 5,
+      "type": "explanation",
+      "title": "Fractions, brackets, squares and square roots",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Fractions. To remove a denominator, multiply both sides by it. In "
+        },
+        {
+          "type": "inline_math",
+          "latex": "q = \\frac{3x + 5}{4}"
+        },
+        {
+          "type": "text",
+          "text": ", multiplying both sides by 4 gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4q = 3x + 5"
+        },
+        {
+          "type": "text",
+          "text": ". Why: multiplying by 4 undoes dividing by 4."
+        },
+        {
+          "type": "text",
+          "text": "\n\nA fraction in front, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", works the same way: multiply both sides by 2. In "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = \\frac{1}{2}h(a + b)"
+        },
+        {
+          "type": "text",
+          "text": ", this gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2A = h(a + b)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nBrackets. If the new subject is inside a bracket, you can divide by the term in front of the bracket first, or expand the bracket. From "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2A = h(a + b)"
+        },
+        {
+          "type": "text",
+          "text": ", dividing both sides by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2A}{h} = a + b"
+        },
+        {
+          "type": "text",
+          "text": ". This is often quicker than expanding."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSquares. If the new subject is squared, get the square on its own first, then take the square root of both sides:"
+        },
+        {
+          "type": "display_math",
+          "latex": "v^2 = \\frac{2E}{m} \\quad\\Rightarrow\\quad v = \\sqrt{\\frac{2E}{m}}"
+        },
+        {
+          "type": "text",
+          "text": "Which root? Both "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5^2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-5)^2"
+        },
+        {
+          "type": "text",
+          "text": " equal 25, so a number has a positive and a negative square root. For a length, a time, a mass or a speed, only the positive root makes sense. In a pure algebra question you may need to write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pm"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSquare roots. If the new subject is inside a square root, get the square root on its own first, then square both sides. In "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3\\sqrt{x}"
+        },
+        {
+          "type": "text",
+          "text": ", divide by 3 first to get "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{x} = \\frac{y}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", then square: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{y^2}{9}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-10-example-2",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Example 2: fractions and brackets",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " the subject of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "q = \\frac{3x + 5}{4}"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) The area of a trapezium is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = \\frac{1}{2}h(a + b)"
+        },
+        {
+          "type": "text",
+          "text": ". Make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " the subject."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Multiply both sides by 4 to clear the fraction."
+            },
+            {
+              "type": "display_math",
+              "latex": "4q = 3x + 5"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract 5 from both sides, then divide both sides by 3."
+            },
+            {
+              "type": "display_math",
+              "latex": "4q - 5 = 3x \\quad\\Rightarrow\\quad x = \\frac{4q - 5}{3}"
+            },
+            {
+              "type": "text",
+              "text": "Why this order: in the original formula, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " was multiplied by 3, then 5 was added, then the result was divided by 4. We undid these in reverse order."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Multiply both sides by 2."
+            },
+            {
+              "type": "display_math",
+              "latex": "2A = h(a + b)"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide both sides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{2A}{h} = a + b"
+            },
+            {
+              "type": "text",
+              "text": "Why divide and not expand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " is inside the bracket, so dividing by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": " leaves the whole bracket on its own in one step."
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " from both sides."
+            },
+            {
+              "type": "display_math",
+              "latex": "a = \\frac{2A}{h} - b, \\qquad h \\ne 0"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Take x = 1. Then q = (3 + 5) ÷ 4 = 2, and the new formula gives (8 − 5) ÷ 3 = 1. (b) Take h = 4, a = 3 and b = 5. Then A = ½ × 4 × 8 = 16, and the new formula gives 32 ÷ 4 − 5 = 3."
+    },
+    {
+      "stable_key": "n5-10-recall-fraction",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Quick check: a fraction in front",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The distance travelled by a car is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "s = \\frac{1}{2}(u + v)t"
+        },
+        {
+          "type": "text",
+          "text": ". Make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u"
+        },
+        {
+          "type": "text",
+          "text": " the subject. Enter the expression for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u"
+        },
+        {
+          "type": "text",
+          "text": " only, in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "s"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "2*s/t-v",
+        "canonical_latex": "\\frac{2s}{t}-v",
+        "variables": [
+          "s",
+          "t",
+          "u",
+          "v"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Multiply both sides by 2: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2s = (u + v)t"
+        },
+        {
+          "type": "text",
+          "text": ". Divide both sides by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2s}{t} = u + v"
+        },
+        {
+          "type": "text",
+          "text": ". Subtract "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u = \\frac{2s}{t} - v"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u = 1"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = 3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t = 2"
+        },
+        {
+          "type": "text",
+          "text": " give "
+        },
+        {
+          "type": "inline_math",
+          "latex": "s = 4"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8 \\div 2 - 3 = 1"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-10-root-example",
+      "position": 8,
+      "type": "worked_example",
+      "title": "Example 3: squares and square roots",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) The kinetic energy of a moving object is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E = \\frac{1}{2}mv^2"
+        },
+        {
+          "type": "text",
+          "text": ", where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v > 0"
+        },
+        {
+          "type": "text",
+          "text": ". Make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v"
+        },
+        {
+          "type": "text",
+          "text": " the subject. Then find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E = 100"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m = 8"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " the subject of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3\\sqrt{x}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Multiply both sides by 2, then divide both sides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "2E = mv^2 \\quad\\Rightarrow\\quad v^2 = \\frac{2E}{m}"
+            },
+            {
+              "type": "text",
+              "text": "Why: the square must be on its own before we take the square root."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Take the square root of both sides."
+            },
+            {
+              "type": "display_math",
+              "latex": "v = \\sqrt{\\frac{2E}{m}}"
+            },
+            {
+              "type": "text",
+              "text": "Why only the positive root: the question says "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v > 0"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "E = 100"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m = 8"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "v = \\sqrt{\\frac{2 \\times 100}{8}} = \\sqrt{\\frac{200}{8}} = \\sqrt{25} = 5"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Divide both sides by 3."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\sqrt{x} = \\frac{y}{3}"
+            },
+            {
+              "type": "text",
+              "text": "Why first: the square root must be on its own before we square. Squaring "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 3\\sqrt{x}"
+            },
+            {
+              "type": "text",
+              "text": " straight away would square the 3 as well, which is easy to forget."
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "Square both sides."
+            },
+            {
+              "type": "display_math",
+              "latex": "x = \\left(\\frac{y}{3}\\right)^2 = \\frac{y^2}{9}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) ½ × 8 × 5² = 4 × 25 = 100, which is the E in the question. (b) Take x = 4. Then y = 3 × 2 = 6, and the new formula gives 6² ÷ 9 = 36 ÷ 9 = 4."
+    },
+    {
+      "stable_key": "n5-10-recall-root",
+      "position": 9,
+      "type": "active_recall",
+      "title": "Quick check: a square root",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " the subject of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2\\sqrt{x} + 1"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the expression for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " only, in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "(y-1)^2/4",
+        "canonical_latex": "\\frac{(y-1)^2}{4}",
+        "variables": [
+          "x",
+          "y"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Subtract 1: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y - 1 = 2\\sqrt{x}"
+        },
+        {
+          "type": "text",
+          "text": ". Divide by 2: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{x} = \\frac{y - 1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". Square both sides: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{(y - 1)^2}{4}"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 9"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2 \\times 3 + 1 = 7"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(7 - 1)^2 \\div 4 = 36 \\div 4 = 9"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-10-explanation-2",
+      "position": 10,
+      "type": "explanation",
+      "title": "When the subject appears twice or in a denominator",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "If the new subject is in two terms, moving one term at a time never finishes the job. Collect both terms on the same side, then factorise to take the subject out as a common factor. Then divide by the bracket."
+        },
+        {
+          "type": "display_math",
+          "latex": "ax + b = cx + d \\;\\Rightarrow\\; ax - cx = d - b \\;\\Rightarrow\\; x(a - c) = d - b \\;\\Rightarrow\\; x = \\frac{d - b}{a - c}"
+        },
+        {
+          "type": "text",
+          "text": "Why factorise: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax - cx"
+        },
+        {
+          "type": "text",
+          "text": " has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " in it twice. Writing it as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x(a - c)"
+        },
+        {
+          "type": "text",
+          "text": " shows "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " only once, multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a - c)"
+        },
+        {
+          "type": "text",
+          "text": ", so one division finishes the job. This needs "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a \\ne c"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nIf the new subject is in a denominator, multiply both sides by that denominator first, so that the subject moves to the top. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p = \\frac{q}{r}"
+        },
+        {
+          "type": "text",
+          "text": " becomes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "pr = q"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r = \\frac{q}{p}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nIf the new subject is on the top and on the bottom of a fraction, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = \\frac{2x + 3}{x - 1}"
+        },
+        {
+          "type": "text",
+          "text": ", multiply by the bottom first, expand, then collect and factorise. Example 4 shows every step."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-10-twice-example",
+      "position": 11,
+      "type": "worked_example",
+      "title": "Example 4: the subject in a denominator and in two terms",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Make the given letter the subject of each formula.\n(a) Make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r"
+        },
+        {
+          "type": "text",
+          "text": " the subject of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p = \\frac{q}{r} + s"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " the subject of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = \\frac{2x + 3}{x - 1}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Subtract "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s"
+            },
+            {
+              "type": "text",
+              "text": " from both sides, then multiply both sides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "p - s = \\frac{q}{r} \\quad\\Rightarrow\\quad r(p - s) = q"
+            },
+            {
+              "type": "text",
+              "text": "Why: multiplying by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r"
+            },
+            {
+              "type": "text",
+              "text": " moves "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r"
+            },
+            {
+              "type": "text",
+              "text": " out of the denominator."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide both sides by the bracket "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(p - s)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "r = \\frac{q}{p - s}, \\qquad p \\ne s"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Multiply both sides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x - 1)"
+            },
+            {
+              "type": "text",
+              "text": ", then expand."
+            },
+            {
+              "type": "display_math",
+              "latex": "y(x - 1) = 2x + 3 \\quad\\Rightarrow\\quad xy - y = 2x + 3"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Collect the terms with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " on the left and the other terms on the right."
+            },
+            {
+              "type": "display_math",
+              "latex": "xy - 2x = y + 3"
+            },
+            {
+              "type": "text",
+              "text": "Why: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " is in two terms, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "xy"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x"
+            },
+            {
+              "type": "text",
+              "text": ", so they must be on the same side before we can factorise."
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "Factorise, then divide by the bracket."
+            },
+            {
+              "type": "display_math",
+              "latex": "x(y - 2) = y + 3 \\quad\\Rightarrow\\quad x = \\frac{y + 3}{y - 2}, \\qquad y \\ne 2"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Take q = 6, r = 3 and s = 1. Then p = 2 + 1 = 3, and the new formula gives 6 ÷ (3 − 1) = 3. (b) Take x = 2. Then y = 7 ÷ 1 = 7, and the new formula gives (7 + 3) ÷ (7 − 2) = 10 ÷ 5 = 2."
+    },
+    {
+      "stable_key": "n5-10-recall-twice",
+      "position": 12,
+      "type": "active_recall",
+      "title": "Quick check: the subject on the top and the bottom",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " the subject of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = \\frac{x + 5}{x - 2}"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the expression for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " only, in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "(2*y+5)/(y-1)",
+        "canonical_latex": "\\frac{2y+5}{y-1}",
+        "variables": [
+          "x",
+          "y"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Multiply by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 2)"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy - 2y = x + 5"
+        },
+        {
+          "type": "text",
+          "text": ". Collect the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " terms: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy - x = 2y + 5"
+        },
+        {
+          "type": "text",
+          "text": ". Factorise: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x(y - 1) = 2y + 5"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{2y + 5}{y - 1}"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 8 \\div 1 = 8"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(16 + 5) \\div (8 - 1) = 3"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-10-mistakes-order",
+      "position": 13,
+      "type": "explanation",
+      "title": "Common mistakes (1): signs, order and dividing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: moving a term without changing its sign.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x + 5"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = y + 5"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: to undo "
+        },
+        {
+          "type": "inline_math",
+          "latex": "+5"
+        },
+        {
+          "type": "text",
+          "text": ", subtract 5 from both sides: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = y - 5"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: check with numbers. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 1"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 6"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y + 5 = 11"
+        },
+        {
+          "type": "text",
+          "text": ", not 1."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: dividing only one term.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3x + 6"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{y}{3} + 6"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: you must subtract 6 first, then divide the whole side by 3: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{y - 6}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{y}{3} - 2"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: when you divide one side by 3, every term on the other side must be divided by 3 too."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: undoing in the wrong order.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 5x - 7"
+        },
+        {
+          "type": "text",
+          "text": ". Divide by 5: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{y}{5} = x - 7"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{y}{5} + 7"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: dividing "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x - 7"
+        },
+        {
+          "type": "text",
+          "text": " by 5 gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x - \\frac{7}{5}"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x - 7"
+        },
+        {
+          "type": "text",
+          "text": ". Undo the subtraction first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{y + 7}{5}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{5} + 7 = 7.6"
+        },
+        {
+          "type": "text",
+          "text": ", not 2."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: cancelling only part of the top.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{y + 6}{3} = y + 2"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the 3 on the bottom divides every term on the top: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{y + 6}{3} = \\frac{y}{3} + 2"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: you may only cancel a factor of the whole top. Put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3"
+        },
+        {
+          "type": "text",
+          "text": " into both: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{9}{3} = 3"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 + 2 = 5"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-10-reciprocal-example",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 5: a formula with fractions on both sides",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "For a lens, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{f} = \\frac{1}{u} + \\frac{1}{v}"
+        },
+        {
+          "type": "text",
+          "text": ", where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f"
+        },
+        {
+          "type": "text",
+          "text": " are positive and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u > f"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v"
+        },
+        {
+          "type": "text",
+          "text": " the subject of the formula.\n(b) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u = 20"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f = 12"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Subtract "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{u}"
+            },
+            {
+              "type": "text",
+              "text": " from both sides."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{1}{v} = \\frac{1}{f} - \\frac{1}{u}"
+            },
+            {
+              "type": "text",
+              "text": "Why: get the term with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v"
+            },
+            {
+              "type": "text",
+              "text": " on its own first."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the right-hand side as one fraction, using the common denominator "
+            },
+            {
+              "type": "inline_math",
+              "latex": "uf"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{1}{v} = \\frac{u}{uf} - \\frac{f}{uf} = \\frac{u - f}{uf}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Turn both sides upside down."
+            },
+            {
+              "type": "display_math",
+              "latex": "v = \\frac{uf}{u - f}"
+            },
+            {
+              "type": "text",
+              "text": "Why this is allowed: if two numbers are equal, their reciprocals are equal too. It only works when each side is one single fraction, so we combined the fractions first."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "u = 20"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "f = 12"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "v = \\frac{20 \\times 12}{20 - 12} = \\frac{240}{8} = 30"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Put the values into the original formula: 1/20 + 1/30 = 3/60 + 2/60 = 5/60 = 1/12, which is 1/f. The answer is positive, as a lens distance must be."
+    },
+    {
+      "stable_key": "n5-10-scholarship-example",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): the subject on both sides of a fraction",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " the subject of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = \\frac{b + c}{b - c}"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 3"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) Explain why "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " can never be equal to 1 when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c \\ne 0"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Multiply both sides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(b - c)"
+            },
+            {
+              "type": "text",
+              "text": ", then expand."
+            },
+            {
+              "type": "display_math",
+              "latex": "a(b - c) = b + c \\quad\\Rightarrow\\quad ab - ac = b + c"
+            },
+            {
+              "type": "text",
+              "text": "Why: this moves "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " out of the denominator."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Collect the terms with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " on the left and the other terms on the right."
+            },
+            {
+              "type": "display_math",
+              "latex": "ab - b = ac + c"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Factorise both sides."
+            },
+            {
+              "type": "display_math",
+              "latex": "b(a - 1) = c(a + 1)"
+            },
+            {
+              "type": "text",
+              "text": "Why: on the left, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " is now written once. On the right, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": " is a common factor, which gives a neater answer."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide both sides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(a - 1)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "b = \\frac{c(a + 1)}{a - 1}, \\qquad a \\ne 1"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "b = \\frac{c(3 + 1)}{3 - 1} = \\frac{4c}{2} = 2c"
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 1"
+            },
+            {
+              "type": "text",
+              "text": " into the original formula and see what happens."
+            },
+            {
+              "type": "display_math",
+              "latex": "1 = \\frac{b + c}{b - c} \\;\\Rightarrow\\; b - c = b + c \\;\\Rightarrow\\; 2c = 0 \\;\\Rightarrow\\; c = 0"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 1"
+            },
+            {
+              "type": "text",
+              "text": " is only possible when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c = 0"
+            },
+            {
+              "type": "text",
+              "text": ". When "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c \\ne 0"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " can never be 1. This matches the new formula, which divides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a - 1"
+            },
+            {
+              "type": "text",
+              "text": " and so cannot be used when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 1"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(b) With c = 1 and b = 2, the original formula gives a = (2 + 1) ÷ (2 − 1) = 3. Another check: a = 2 gives b = 3c, and with c = 1, (3 + 1) ÷ (3 − 1) = 2."
+    },
+    {
+      "stable_key": "n5-10-mistakes-roots",
+      "position": 16,
+      "type": "explanation",
+      "title": "Common mistakes (2): fractions, roots and unfinished answers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: taking the square root of each term.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 = y^2 + 9"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = y + 3"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the square root of a sum is not the sum of the square roots. The answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\sqrt{y^2 + 9}"
+        },
+        {
+          "type": "text",
+          "text": " (for positive "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ").\nHow to spot it: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 4"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 = 25"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 5"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y + 3 = 7"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: squaring before the square root is on its own.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3\\sqrt{x}"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3y^2"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: divide by 3 first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{x} = \\frac{y}{3}"
+        },
+        {
+          "type": "text",
+          "text": ". Then square: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{y^2}{9}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 6"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 6^2 = 108"
+        },
+        {
+          "type": "text",
+          "text": ", not 4."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: turning each fraction upside down separately.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{v} = \\frac{1}{f} - \\frac{1}{u}"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = f - u"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: you can only turn a side upside down when it is one single fraction. Combine first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{v} = \\frac{u - f}{uf}"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = \\frac{uf}{u - f}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u = 20"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f = 12"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f - u = -8"
+        },
+        {
+          "type": "text",
+          "text": ", a negative distance. The correct answer is 30."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: leaving the subject on both sides.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax + bx = y"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{y - bx}{a}"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the answer still has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " on the right, so it does not tell you what "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is. Factorise instead: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x(a + b) = y"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{y}{a + b}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: look at your final line. The new subject must appear once, on its own, and nowhere on the other side."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-10-exam-tips",
+      "position": 17,
+      "type": "explanation",
+      "title": "Exam tips: wording, restrictions and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully. These all mean the same thing:\n• \"Make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " the subject of the formula\".\n• \"Express "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "\".\n• \"Rearrange the formula to give "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "\".\n• \"Find a formula for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "\"."
+        },
+        {
+          "type": "text",
+          "text": "\n\nDifferent-looking answers can both be right. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{y - 2}{6}"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{y}{6} - \\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": " are the same formula. Simplify as far as you can, but you do not need the same form as the answer key."
+        },
+        {
+          "type": "text",
+          "text": "\n\nRestrictions. When your answer divides by a letter or a bracket, write that it cannot be zero, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a \\ne 0"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y \\ne 2"
+        },
+        {
+          "type": "text",
+          "text": ". For lengths, times, masses and speeds, choose the positive square root."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Choose easy numbers for every letter except the old subject, and work out the old subject from the original formula.\n2. Put the numbers into your new formula. It must give back the value you chose.\n3. Look at the last line: the new subject must be on its own, and must not appear on the other side.\n4. If the question then asks for a value, put it into your new formula, and check it in the original formula as well."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTwo-part questions. Many test questions ask you to rearrange first and then use the new formula, or to use it with special values such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = 3f"
+        },
+        {
+          "type": "text",
+          "text": ". Keep your rearranged formula on its own line so that you can use it again."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-10-recall-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: rearrange, then substitute",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "For a lens, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{f} = \\frac{1}{u} + \\frac{1}{v}"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f = 10"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = 15"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Rearrange: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{u} = \\frac{1}{f} - \\frac{1}{v} = \\frac{1}{10} - \\frac{1}{15} = \\frac{3}{30} - \\frac{2}{30} = \\frac{1}{30}"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u = 30"
+        },
+        {
+          "type": "text",
+          "text": ". Or use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u = \\frac{fv}{v - f} = \\frac{150}{5} = 30"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{30} + \\frac{1}{15} = \\frac{3}{30} = \\frac{1}{10}"
         },
         {
           "type": "text",
@@ -213,17 +2837,49 @@
     },
     {
       "stable_key": "n5-10-summary",
-      "position": 7,
+      "position": 19,
       "type": "summary",
-      "title": "Method checklist",
+      "title": "Summary: changing the subject on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Circle the required subject, list the operations acting on it, and undo them in reverse order on both sides."
+          "text": "The subject is the letter on its own. To change it, do the same to both sides, using inverse operations in reverse order: undo the last thing that was done to the new subject first."
         },
         {
           "type": "text",
-          "text": "When the target appears more than once, collect its terms and factor it. Record non-zero denominators and relevant root restrictions."
+          "text": "\n\nOrder of steps: clear fractions, deal with brackets, collect the terms with the new subject on one side, factorise if it appears twice, divide, then square or take the square root last."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSquares and roots: get the square or the square root on its own first. Choose the positive root for lengths, times, masses and speeds."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSubject in a denominator: multiply by the denominator first. Fractions such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{v} = \\frac{1}{f} - \\frac{1}{u}"
+        },
+        {
+          "type": "text",
+          "text": ": combine into one fraction before you turn both sides upside down."
+        },
+        {
+          "type": "text",
+          "text": "\n\nRestrictions: you cannot divide by zero, so write conditions such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a \\ne 0"
+        },
+        {
+          "type": "text",
+          "text": ". Check by choosing numbers and putting them into the new formula."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWatch out for: moving a term without changing its sign, dividing only one term, cancelling part of the top, taking the square root of each term, and leaving the subject on both sides."
         }
       ]
     }
