@@ -1,24 +1,24 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g2-lesson-04",
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-g2",
   "position": 4,
   "status": "draft",
   "title": "Enlargement and reduction of a plane figure",
-  "summary": "Apply enlargement and reduction to lengths, coordinates, perimeter and area.",
+  "summary": "Enlarge and reduce figures about a given centre with a scale factor, including centres that are not the origin, find the scale factor and the centre from a figure and its image, and use k and k² for lengths, perimeters and areas, checking every answer by hand.",
   "outcomes": [
     "2.4"
   ],
   "prerequisite_lessons": [
     "g2-lesson-03"
   ],
-  "estimated_minutes": 55,
+  "estimated_minutes": 65,
   "objectives": [
-    "Enlarge coordinates about a stated centre.",
-    "Distinguish linear and area scale factors.",
-    "Reverse an enlargement to recover original measurements."
+    "Explain an enlargement by its centre and scale factor, and say whether a scale factor enlarges or reduces.",
+    "Find the image of a point after an enlargement about the origin or about any other centre, and find the scale factor and the centre from a point and its image.",
+    "Use k for lengths and perimeters and k² for areas, work backwards from an image to the figure, and combine two enlargements with the same centre."
   ],
   "mastery_policy_key": "g2-default-v1",
   "sections": [
@@ -26,92 +26,147 @@
       "stable_key": "g2-24-method",
       "position": 1,
       "type": "explanation",
-      "title": "Core method",
+      "title": "Key ideas: a centre and a scale factor",
       "blocks": [
         {
           "type": "text",
-          "text": "For an enlargement with centre C and factor k, the image point lies on the line through C and the original point. Its directed displacement from C is multiplied by k."
+          "text": "An enlargement changes the size of a figure but keeps its shape. To describe an enlargement you need two things:"
+        },
+        {
+          "type": "text",
+          "text": "\n\n• the centre of enlargement, a fixed point, often called "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": ";\n• the scale factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ", the number that every length is multiplied by."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe rule for every point. Draw a straight line from the centre through the point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": ". The image "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A'"
+        },
+        {
+          "type": "text",
+          "text": " (read \"A dash\") is on this line, on the same side of the centre as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": ", and"
         },
         {
           "type": "display_math",
-          "latex": "P'=C+k(P-C)"
-        }
-      ]
-    },
-    {
-      "stable_key": "g2-lesson-04-visual",
-      "position": 2,
-      "type": "explanation",
-      "title": "Read the diagram",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "An enlargement with centre C and scale factor k maps each point A along the line CA, so that the distance from C to the image A′ is k times the distance from C to A. The diagram shows the centre C(2, −2), the point A(6, 4) and the line joining them, used in the second worked example; the image lies on this line. On a coordinate grid, A′ = C + k(A − C). Factors greater than 1 enlarge, and factors between 0 and 1 reduce."
+          "latex": "\\text{distance from centre to } A' = k \\times \\text{distance from centre to } A"
         },
         {
           "type": "asset_ref",
-          "asset_key": "g2-lesson-04-diagram"
-        }
-      ]
-    },
-    {
-      "stable_key": "g2-lesson-04-reasoning",
-      "position": 3,
-      "type": "explanation",
-      "title": "Reasoning method",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "About the origin, multiply both coordinates by k. About another centre, subtract the centre coordinates, scale the displacement, then add the centre back. Lengths are multiplied by k and areas by k². The centre, the object point and the image point must lie on one straight line."
-        }
-      ]
-    },
-    {
-      "stable_key": "g2-24-example",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: enlarge about the origin",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Point P = (2, 3) is enlarged about the origin by scale factor 4. Find P′."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "About the origin, multiply each coordinate by the scale factor."
-            },
-            {
-              "type": "display_math",
-              "latex": "P'=(4\\times2,\\ 4\\times3)"
-            }
-          ]
+          "asset_key": "g2-lesson-04-ray"
         },
         {
-          "position": 2,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "P'=(8,12)"
-            }
-          ]
-        }
-      ],
-      "verification_note": "P′ is on the ray from O through P: (8, 12) = 4 × (2, 3), and it is 4 times as far from O."
-    },
-    {
-      "stable_key": "g2-lesson-04-example-2",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Worked example: enlarge about another centre",
-      "prompt": [
+          "type": "text",
+          "text": "In this diagram "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OA = 4"
+        },
         {
           "type": "text",
-          "text": "In the diagram, point A = (6, 4) is enlarged by scale factor "
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 2.5"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OA' = 2.5 \\times 4 = 10"
+        },
+        {
+          "type": "text",
+          "text": " cm. The point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A'"
+        },
+        {
+          "type": "text",
+          "text": " is on the line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OA"
+        },
+        {
+          "type": "text",
+          "text": ", further from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhat the scale factor tells you:\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k > 1"
+        },
+        {
+          "type": "text",
+          "text": ": the image is bigger. This is an enlargement.\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0 < k < 1"
+        },
+        {
+          "type": "text",
+          "text": ", such as "
         },
         {
           "type": "inline_math",
@@ -119,7 +174,727 @@
         },
         {
           "type": "text",
-          "text": " about C = (2, −2). Find the image A′."
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": ": the image is smaller. This is a reduction. We still call it an enlargement with scale factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ".\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 1"
+        },
+        {
+          "type": "text",
+          "text": ": the image is the same figure in the same place."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy the image is similar to the figure. Every distance from the centre is multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ", so every side of the figure is multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " too. The shape does not turn or bend, so every angle stays the same. So the image and the figure are similar, as in the last two lessons. This means lengths and perimeters are multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ", and areas are multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-lesson-04-visual",
+      "position": 2,
+      "type": "explanation",
+      "title": "Enlargement on a coordinate grid",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Centre at the origin. When the centre is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O(0, 0)"
+        },
+        {
+          "type": "text",
+          "text": ", multiply both coordinates by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "(x, y) \\;\\to\\; (kx, ky)"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g2-lesson-04-origin"
+        },
+        {
+          "type": "text",
+          "text": "Here "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A(2, 3)"
+        },
+        {
+          "type": "text",
+          "text": " is enlarged about "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": " with scale factor 3. The image is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A'(6, 9)"
+        },
+        {
+          "type": "text",
+          "text": ". It is on the ray from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": " through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": ", three times as far from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy this works: to go from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " you move 2 across and 3 up. The image must be 3 times as far in the same direction, so you move "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 2 = 6"
+        },
+        {
+          "type": "text",
+          "text": " across and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 3 = 9"
+        },
+        {
+          "type": "text",
+          "text": " up. The line from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": " through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " in the diagram also passes through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(6, 9)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCentre not at the origin. Now the moves must start from the centre "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": ", not from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ". Use three steps:"
+        },
+        {
+          "type": "text",
+          "text": "\n\n1. Find the move from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": ": subtract, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A - C"
+        },
+        {
+          "type": "text",
+          "text": ", one coordinate at a time.\n2. Multiply both parts of the move by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ".\n3. Add the new move to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": ". This gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A'"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "A' = C + k(A - C)"
+        },
+        {
+          "type": "text",
+          "text": "Why you cannot just multiply the coordinates: multiplying "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": "'s coordinates gives the image for centre "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ". With a different centre the image is in a different place. Always measure the move from the centre."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-lesson-04-reasoning",
+      "position": 3,
+      "type": "explanation",
+      "title": "Going backwards: the scale factor and the centre",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Finding "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ". Divide a length of the image by the matching length of the figure."
+        },
+        {
+          "type": "display_math",
+          "latex": "k = \\frac{\\text{image length}}{\\text{figure length}}"
+        },
+        {
+          "type": "text",
+          "text": "If the image is smaller, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " is less than 1. For example, a 15 cm side that becomes 6 cm gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = \\frac{6}{15} = \\frac{2}{5}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFinding the figure from the image. Divide by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ". If a side is 12 cm after an enlargement with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = \\frac{3}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", the side was "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 \\div \\frac{3}{2} = 12 \\times \\frac{2}{3} = 8"
+        },
+        {
+          "type": "text",
+          "text": " cm. Why divide: going backwards undoes the multiplication."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFinding the centre on a grid. The centre, a point and its image are always on one straight line. Draw a line through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A'"
+        },
+        {
+          "type": "text",
+          "text": ", and another through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B'"
+        },
+        {
+          "type": "text",
+          "text": ". The centre is where the lines meet."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFinding the centre by counting. Look at the move from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A'"
+        },
+        {
+          "type": "text",
+          "text": ". The move from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A'"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " times the move from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": ". So the move from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A'"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k - 1"
+        },
+        {
+          "type": "text",
+          "text": " times the move from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "A' - A = (k - 1)(A - C)"
+        },
+        {
+          "type": "text",
+          "text": "For example, if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 3"
+        },
+        {
+          "type": "text",
+          "text": ", the move from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A'"
+        },
+        {
+          "type": "text",
+          "text": " is twice the move from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": ". Halve it, then go back from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " by that much to reach "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-24-method-steps",
+      "position": 4,
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Step 1. Write down the centre and the scale factor. If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " is a fraction, keep it as a fraction.\nStep 2. For each point, find the move from the centre: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A - C"
+        },
+        {
+          "type": "text",
+          "text": ". (If the centre is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ", the move is just the coordinates.)\nStep 3. Multiply both parts of the move by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 4. Add the new move to the centre to get the image point.\nStep 5. For lengths and perimeters, multiply by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ". For areas, multiply by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": ". To go backwards, divide.\nStep 6. Check: the centre, the point and its image are on one line, and the image is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " times as far from the centre."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-24-example",
+      "position": 5,
+      "type": "worked_example",
+      "title": "Example 1 (basic): centre at the origin",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The centre of enlargement is the origin "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": " in every part.\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(4, -1)"
+        },
+        {
+          "type": "text",
+          "text": " is enlarged with scale factor 3. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P'"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q(10, -4)"
+        },
+        {
+          "type": "text",
+          "text": " is reduced with scale factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q'"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "R(4, 6)"
+        },
+        {
+          "type": "text",
+          "text": " is mapped to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "R'(10, 15)"
+        },
+        {
+          "type": "text",
+          "text": ". Find the scale factor."
         }
       ],
       "steps": [
@@ -128,11 +903,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the displacement from C to A."
+              "text": "(a) Multiply both coordinates by 3."
             },
             {
               "type": "display_math",
-              "latex": "A-C=(6-2,\\ 4-(-2))=(4,6)"
+              "latex": "P' = (3 \\times 4,\\; 3 \\times (-1)) = (12, -3)"
             }
           ]
         },
@@ -141,11 +916,55 @@
           "content": [
             {
               "type": "text",
-              "text": "Scale the displacement."
+              "text": "(b) Multiply both coordinates by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": ", which is the same as halving them."
             },
             {
               "type": "display_math",
-              "latex": "\\tfrac12(4,6)=(2,3)"
+              "latex": "Q' = \\left(\\tfrac{1}{2} \\times 10,\\; \\tfrac{1}{2} \\times (-4)\\right) = (5, -2)"
+            },
+            {
+              "type": "text",
+              "text": "Why it is smaller: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = \\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": " is less than 1, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q'"
+            },
+            {
+              "type": "text",
+              "text": " is half as far from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "O"
+            },
+            {
+              "type": "text",
+              "text": " as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -154,53 +973,61 @@
           "content": [
             {
               "type": "text",
-              "text": "Add C back."
+              "text": "(c) Divide a coordinate of the image by the matching coordinate of the point."
             },
             {
               "type": "display_math",
-              "latex": "A'=(2,-2)+(2,3)=(4,1)"
+              "latex": "k = \\frac{10}{4} = \\frac{5}{2} = 2.5"
+            },
+            {
+              "type": "text",
+              "text": "Use the other coordinate as a check: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{15}{6} = \\frac{5}{2}"
+            },
+            {
+              "type": "text",
+              "text": ". The same number, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = 2.5"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
       ],
-      "verification_note": "A′ is halfway from C to A, so C, A′ and A lie on the line in the diagram."
-    },
-    {
-      "stable_key": "g2-lesson-04-pitfalls",
-      "position": 6,
-      "type": "explanation",
-      "title": "Common errors and checks",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Do not multiply the coordinates directly unless the centre is the origin. Scale both horizontal and vertical displacements. An area factor is the square of the linear factor, even for a reduction."
-        }
-      ]
+      "verification_note": "(a) (12, −3) = 3 × (4, −1), so P′ is on the ray from O through P and 3 times as far. (b) 2 × (5, −2) = (10, −4). (c) 2.5 × 4 = 10 and 2.5 × 6 = 15. If the two coordinates gave different numbers, R′ would not be an enlargement of R about O."
     },
     {
       "stable_key": "g2-24-recall",
-      "position": 7,
+      "position": 6,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: a reduction",
       "prompt": [
         {
           "type": "text",
-          "text": "A 15 cm side is reduced by scale factor "
+          "text": "A 20 cm side of a figure is reduced with scale factor "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{2}{5}"
+          "latex": "\\frac{3}{5}"
         },
         {
           "type": "text",
-          "text": ". Find the length of the image side, in cm."
+          "text": ". Find the length of the image side, in cm. Enter the number only."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "6",
-        "canonical_latex": "6",
+        "canonical_answer": "12",
+        "canonical_latex": "12",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -209,31 +1036,2907 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Multiply the original length by the scale factor: "
+          "text": "Multiply by the scale factor: "
         },
         {
           "type": "inline_math",
-          "latex": "15\\times\\frac{2}{5}=6"
+          "latex": "20 \\times \\frac{3}{5} = \\frac{60}{5} = 12"
         },
         {
           "type": "text",
-          "text": " cm."
+          "text": " cm. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12"
+        },
+        {
+          "type": "text",
+          "text": " is less than 20, as it must be for a reduction. A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{100}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", about 33, which divides by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{5}"
+        },
+        {
+          "type": "text",
+          "text": " instead of multiplying."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-lesson-04-example-2",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 2: a centre that is not the origin",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) In the diagram, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A(5, 4)"
+        },
+        {
+          "type": "text",
+          "text": " is reduced with scale factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": " about the centre "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C(-1, 1)"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A'"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g2-lesson-04-diagram"
+        },
+        {
+          "type": "text",
+          "text": "(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B(3, 2)"
+        },
+        {
+          "type": "text",
+          "text": " is enlarged with scale factor 3 about the centre "
+        },
+        {
+          "type": "inline_math",
+          "latex": "D(1, 1)"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B'"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Find the move from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "A - C = (5 - (-1),\\; 4 - 1) = (6, 3)"
+            },
+            {
+              "type": "text",
+              "text": "So from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " you go 6 across and 3 up to reach "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiply the move by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{3}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\tfrac{2}{3} \\times (6, 3) = (4, 2)"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add the new move to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "A' = (-1 + 4,\\; 1 + 2) = (3, 3)"
+            },
+            {
+              "type": "text",
+              "text": "Why we start from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": ": the image is measured from the centre. If you multiply "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " itself by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{3}"
+            },
+            {
+              "type": "text",
+              "text": ", you get "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\left(\\frac{10}{3}, \\frac{8}{3}\\right)"
+            },
+            {
+              "type": "text",
+              "text": ", which is the image for centre "
+            },
+            {
+              "type": "inline_math",
+              "latex": "O"
+            },
+            {
+              "type": "text",
+              "text": ", not for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The move from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3 - 1,\\; 2 - 1) = (2, 1)"
+            },
+            {
+              "type": "text",
+              "text": ". Multiply by 3 to get "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(6, 3)"
+            },
+            {
+              "type": "text",
+              "text": ". Add it to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "B' = (1 + 6,\\; 1 + 3) = (7, 4)"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) From C to A′ is (4, 2), and from C to A is (6, 3). (4, 2) = 2/3 × (6, 3), so A′ is on the line CA, two thirds of the way from C. (b) From D to B′ is (6, 3) = 3 × (2, 1), so B′ is on the ray from D through B, three times as far."
+    },
+    {
+      "stable_key": "g2-24-recall-centre",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: a centre that is not the origin",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(4, 4)"
+        },
+        {
+          "type": "text",
+          "text": " is enlarged with scale factor 2 about the centre "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C(2, 1)"
+        },
+        {
+          "type": "text",
+          "text": ". Find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate of the image "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P'"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "7",
+        "canonical_latex": "7",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The move from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4 - 2,\\; 4 - 1) = (2, 3)"
+        },
+        {
+          "type": "text",
+          "text": ". Double it: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4, 6)"
+        },
+        {
+          "type": "text",
+          "text": ". Add it to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P' = (2 + 4,\\; 1 + 6) = (6, 7)"
+        },
+        {
+          "type": "text",
+          "text": ". So the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate is 7. A common wrong answer is 8, which multiplies "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": "'s coordinates by 2 as if the centre were "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-lesson-04-pitfalls",
+      "position": 9,
+      "type": "explanation",
+      "title": "Common mistakes (1): points on a grid",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: multiplying the coordinates when the centre is not the origin.\nWrong working: \"Centre "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C(2, 1)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 2"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(4, 4)"
+        },
+        {
+          "type": "text",
+          "text": " goes to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(8, 8)"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(8, 8)"
+        },
+        {
+          "type": "text",
+          "text": " is the image for centre "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ". For centre "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": ", multiply the move from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": ", not the coordinates.\nHow to spot it: check that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": " and your "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P'"
+        },
+        {
+          "type": "text",
+          "text": " are on one line. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 1)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4, 4)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(8, 8)"
+        },
+        {
+          "type": "text",
+          "text": " are not."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: multiplying only one part of the move.\nWrong working: \"The move is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 3)"
+        },
+        {
+          "type": "text",
+          "text": ", so with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 2"
+        },
+        {
+          "type": "text",
+          "text": " the new move is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4, 3)"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the whole move is multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ", across and up.\nHow to spot it: the new move must be a multiple of the old one: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4, 3)"
+        },
+        {
+          "type": "text",
+          "text": " is not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times (2, 3)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: adding the scale factor instead of multiplying.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 3"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 5)"
+        },
+        {
+          "type": "text",
+          "text": " becomes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(5, 8)"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: an enlargement multiplies distances. Adding 3 to each coordinate slides the point; it does not enlarge.\nHow to spot it: the image of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 5)"
+        },
+        {
+          "type": "text",
+          "text": " about "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": " with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 3"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(6, 15)"
+        },
+        {
+          "type": "text",
+          "text": ", three times as far from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: forgetting to add the centre back.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "A - C = (6, 3)"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3} \\times (6, 3) = (4, 2)"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A' = (4, 2)"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4, 2)"
+        },
+        {
+          "type": "text",
+          "text": " is only the move from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": ". The image is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " plus that move: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-1 + 4, 1 + 2) = (3, 3)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: say the last step out loud: \"start at the centre, then make the move\"."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-24-example-3",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 3: lengths, perimeters and areas",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) A triangle has perimeter 24 cm and area 18 cm². It is enlarged with scale factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{5}{3}"
+        },
+        {
+          "type": "text",
+          "text": ". Find the perimeter and the area of the image.\n(b) After a reduction with scale factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": ", a side of a shape is 15 cm. Find the length of this side before the reduction.\n(c) A figure has area 12 cm². Its image after an enlargement has area 75 cm². Find the scale factor."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The perimeter is a length, so multiply by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "24 \\times \\frac{5}{3} = \\frac{120}{3} = 40 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "The area is multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k^2 = \\frac{25}{9}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "18 \\times \\frac{25}{9} = 2 \\times 25 = 50 \\text{ cm}^2"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k^2"
+            },
+            {
+              "type": "text",
+              "text": " for area: the image is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{3}"
+            },
+            {
+              "type": "text",
+              "text": " times as long in every direction, so it is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{3}"
+            },
+            {
+              "type": "text",
+              "text": " times as long and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{3}"
+            },
+            {
+              "type": "text",
+              "text": " times as wide."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Going backwards, divide by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "15 \\div \\frac{3}{4} = 15 \\times \\frac{4}{3} = 20 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "Why divide: the original side "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s"
+            },
+            {
+              "type": "text",
+              "text": " was multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{4}"
+            },
+            {
+              "type": "text",
+              "text": " to give 15, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{4} s = 15"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Areas give "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k^2"
+            },
+            {
+              "type": "text",
+              "text": " first."
+            },
+            {
+              "type": "display_math",
+              "latex": "k^2 = \\frac{75}{12} = \\frac{25}{4}"
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " is a positive number whose square is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{25}{4}"
+            },
+            {
+              "type": "text",
+              "text": ". Since "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5 \\times 5 = 25"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 2 = 4"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = \\frac{5}{2} = 2.5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) The numbers can exist: a triangle with perimeter 24 cm can have area 18 cm² (an equilateral triangle with sides of 8 cm has area about 27.7 cm²). 40 ÷ 24 = 5/3 and 50 ÷ 18 = 25/9 = (5/3)². (b) 20 × 3/4 = 15. (c) 12 × 2.5² = 12 × 6.25 = 75."
+    },
+    {
+      "stable_key": "g2-24-recall-area",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: the area after a reduction",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A shape has area 90 cm². It is reduced with scale factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": ". Find the area of the image, in cm². Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "40",
+        "canonical_latex": "40",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Area is multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2 = \\frac{4}{9}"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "90 \\times \\frac{4}{9} = 10 \\times 4 = 40"
+        },
+        {
+          "type": "text",
+          "text": " cm². A common wrong answer is 60, which multiplies by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = \\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": " instead of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-24-example-4",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 4: find the centre",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In the diagram, an enlargement with scale factor 3 maps "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A(3, 2)"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A'(7, 8)"
+        },
+        {
+          "type": "text",
+          "text": ". The centre "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " is not shown."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g2-lesson-04-centre"
+        },
+        {
+          "type": "text",
+          "text": "(a) Find the coordinates of the centre "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) The same enlargement maps "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B(4, 1)"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B'"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B'"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The move from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A'"
+            },
+            {
+              "type": "text",
+              "text": " is"
+            },
+            {
+              "type": "display_math",
+              "latex": "A' - A = (7 - 3,\\; 8 - 2) = (4, 6)"
+            },
+            {
+              "type": "text",
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = 3"
+            },
+            {
+              "type": "text",
+              "text": ", the move from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A'"
+            },
+            {
+              "type": "text",
+              "text": " is 3 times the move from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": ". So the move from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A'"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 - 1 = 2"
+            },
+            {
+              "type": "text",
+              "text": " times the move from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "So the move from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " is half of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(4, 6)"
+            },
+            {
+              "type": "text",
+              "text": ", which is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(2, 3)"
+            },
+            {
+              "type": "text",
+              "text": ". Go back from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " by this move."
+            },
+            {
+              "type": "display_math",
+              "latex": "C = (3 - 2,\\; 2 - 3) = (1, -1)"
+            },
+            {
+              "type": "text",
+              "text": "Why go back: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " is 2 across and 3 up from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " is 2 left and 3 down from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The move from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(4 - 1,\\; 1 - (-1)) = (3, 2)"
+            },
+            {
+              "type": "text",
+              "text": ". Multiply by 3 to get "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(9, 6)"
+            },
+            {
+              "type": "text",
+              "text": ". Add it to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "B' = (1 + 9,\\; -1 + 6) = (10, 5)"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): from C(1, −1), 3 × (2, 3) = (6, 9), and (1 + 6, −1 + 9) = (7, 8) = A′. The line in the diagram goes through A and A′ and crosses the y-axis below O, close to C. Check (b): AB is the move (1, −1) and A′B′ is (10 − 7, 5 − 8) = (3, −3) = 3 × (1, −1), so A′B′ = 3 × AB."
+    },
+    {
+      "stable_key": "g2-24-mistakes-2",
+      "position": 13,
+      "type": "explanation",
+      "title": "Common mistakes (2): lengths, areas and going backwards",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: using "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " for an area.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 3"
+        },
+        {
+          "type": "text",
+          "text": ", so an area of 10 cm² becomes 30 cm²\".\nWhy it is wrong: the area grows in two directions, so it is multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2 = 9"
+        },
+        {
+          "type": "text",
+          "text": ". The image has area 90 cm².\nHow to spot it: lengths use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "; areas use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": ". Ask: is this a length or an area?"
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: multiplying when you should divide.\nWrong working: \"After a reduction by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": " a side is 15 cm, so it was "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 \\times \\frac{3}{4} = 11.25"
+        },
+        {
+          "type": "text",
+          "text": " cm\".\nWhy it is wrong: the side before the reduction must be longer than the side after it. Going backwards, divide by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 \\div \\frac{3}{4} = 20"
+        },
+        {
+          "type": "text",
+          "text": " cm.\nHow to spot it: for a reduction, the figure is bigger than the image. For an enlargement, the figure is smaller."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: finding "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " from areas without the square root.\nWrong working: \"The areas are 12 cm² and 75 cm², so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = \\frac{75}{12} = 6.25"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{75}{12}"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 2.5"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.5 \\times 2.5 = 6.25"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: from areas, find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": " first, then the number that multiplies by itself to give it."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: dividing the wrong way round.\nWrong working: \"A 15 cm side becomes 6 cm, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = \\frac{15}{6} = 2.5"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " is image over figure: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{6}{15} = \\frac{2}{5}"
+        },
+        {
+          "type": "text",
+          "text": ". A reduction has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " less than 1.\nHow to spot it: if the image is smaller, your "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " must be less than 1."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-24-example-5",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 5: two enlargements, one after the other",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A rectangle has vertices "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O(0, 0)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A(3, 0)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B(3, 6)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "D(0, 6)"
+        },
+        {
+          "type": "text",
+          "text": ". It is enlarged about "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": " with scale factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4}{3}"
+        },
+        {
+          "type": "text",
+          "text": ". Then the image is enlarged about "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": " with scale factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". Answer each part.\n(a) Find the final image of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Find the single scale factor that does both enlargements at once.\n(c) Find the area of the final rectangle."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) First enlargement: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{4}{3} \\times (3, 6) = (4, 8)"
+            },
+            {
+              "type": "text",
+              "text": ". Second enlargement: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{2} \\times (4, 8) = (6, 12)"
+            },
+            {
+              "type": "text",
+              "text": ". So the final image of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(6, 12)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Every distance from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "O"
+            },
+            {
+              "type": "text",
+              "text": " is multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{4}{3}"
+            },
+            {
+              "type": "text",
+              "text": " and then by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{2}"
+            },
+            {
+              "type": "text",
+              "text": ". Multiply the two factors."
+            },
+            {
+              "type": "display_math",
+              "latex": "k = \\frac{4}{3} \\times \\frac{3}{2} = \\frac{12}{6} = 2"
+            },
+            {
+              "type": "text",
+              "text": "Check with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times (3, 6) = (6, 12)"
+            },
+            {
+              "type": "text",
+              "text": ", the same as in (a)."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy multiply and not add: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{4}{3} + \\frac{3}{2}"
+            },
+            {
+              "type": "text",
+              "text": " is about 2.8, which would give "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(8.5, 17)"
+            },
+            {
+              "type": "text",
+              "text": ", not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(6, 12)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The first rectangle is 3 by 6, with area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 6 = 18"
+            },
+            {
+              "type": "text",
+              "text": " square units. Area is multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k^2 = 4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "18 \\times 4 = 72 \\text{ square units}"
+            },
+            {
+              "type": "text",
+              "text": "Check another way: the final rectangle is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 3 = 6"
+            },
+            {
+              "type": "text",
+              "text": " by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 6 = 12"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6 \\times 12 = 72"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Both enlargements have the same centre O, so their factors multiply. The final image of B, (6, 12), is on the ray from O through B(3, 6), twice as far. The final rectangle is 6 by 12, which is similar to 3 by 6 (both have length = 2 × width)."
+    },
+    {
+      "stable_key": "g2-24-recall-find-centre",
+      "position": 15,
+      "type": "active_recall",
+      "title": "Quick check: find the centre",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "An enlargement with scale factor 3 maps "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(2, 5)"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P'(8, 11)"
+        },
+        {
+          "type": "text",
+          "text": ". Find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate of the centre of the enlargement. Enter the number only. For a negative number, type a minus sign first, for example -4."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "-1",
+        "canonical_latex": "-1",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The move from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P'"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(6, 6)"
+        },
+        {
+          "type": "text",
+          "text": ". With "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 3"
+        },
+        {
+          "type": "text",
+          "text": ", this is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 - 1 = 2"
+        },
+        {
+          "type": "text",
+          "text": " times the move from the centre "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": ". So the move from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, 3)"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C = (2 - 3,\\; 5 - 3) = (-1, 2)"
+        },
+        {
+          "type": "text",
+          "text": ". The "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": ". Check: from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-1, 2)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times (3, 3) = (9, 9)"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-1 + 9, 2 + 9) = (8, 11)"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 0, which uses the whole move "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(6, 6)"
+        },
+        {
+          "type": "text",
+          "text": " divided by 3 instead of by 2."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-24-scholarship-example",
+      "position": 16,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): a reduction used twice",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "An enlargement maps the point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(9, 7)"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q(5, 5)"
+        },
+        {
+          "type": "text",
+          "text": ". The same enlargement maps "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "R(3, 4)"
+        },
+        {
+          "type": "text",
+          "text": ". The centre and the scale factor are not given.\n(a) Find the scale factor.\n(b) Find the centre of the enlargement.\n(c) A shape has area 64 cm². The same enlargement is used on it twice. Find the area of the final image."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The enlargement maps "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "R"
+            },
+            {
+              "type": "text",
+              "text": ". So it maps the segment "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PQ"
+            },
+            {
+              "type": "text",
+              "text": " to the segment "
+            },
+            {
+              "type": "inline_math",
+              "latex": "QR"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "QR = k \\times PQ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "Q - P = (5 - 9,\\; 5 - 7) = (-4, -2), \\qquad R - Q = (3 - 5,\\; 4 - 5) = (-2, -1)"
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-2, -1)"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": " of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-4, -2)"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = \\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": ". This is a reduction."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy this works: an image segment is the original segment multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": ", in the same direction."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Use the rule "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q - P = (k - 1)(P - C)"
+            },
+            {
+              "type": "text",
+              "text": ". Here "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k - 1 = \\frac{1}{2} - 1 = -\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "(-4, -2) = -\\tfrac{1}{2}(P - C) \\quad\\Rightarrow\\quad P - C = (8, 4)"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " is 8 across and 4 up from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": ". Go back from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "C = (9 - 8,\\; 7 - 4) = (1, 3)"
+            },
+            {
+              "type": "text",
+              "text": "Why the minus sign makes sense: in a reduction, the image moves towards the centre. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " moves left and down to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": ", so the centre is further left and down."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Check the centre with both points. From "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(8, 4)"
+            },
+            {
+              "type": "text",
+              "text": ", and half of it is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(4, 2)"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C + (4, 2) = (5, 5) = Q"
+            },
+            {
+              "type": "text",
+              "text": ". From "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(4, 2)"
+            },
+            {
+              "type": "text",
+              "text": ", and half of it is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(2, 1)"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C + (2, 1) = (3, 4) = R"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Using the enlargement twice multiplies lengths by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": ". So areas are multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\left(\\frac{1}{4}\\right)^2 = \\frac{1}{16}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "64 \\times \\frac{1}{16} = 4 \\text{ cm}^2"
+            },
+            {
+              "type": "text",
+              "text": "Another way: each use multiplies the area by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "64 \\to 16 \\to 4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "C(1, 3), P(9, 7), Q(5, 5) and R(3, 4) are on one line: the moves from C are (8, 4), (4, 2) and (2, 1), all multiples of (2, 1). Each point is half as far from C as the one before, which matches k = 1/2. In (c), 4 is less than 64, as it must be after two reductions."
+    },
+    {
+      "stable_key": "g2-24-exam-tips",
+      "position": 17,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Enlarge about "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(1, 2)"
+        },
+        {
+          "type": "text",
+          "text": "\" or \"with centre "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(1, 2)"
+        },
+        {
+          "type": "text",
+          "text": "\": measure every move from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(1, 2)"
+        },
+        {
+          "type": "text",
+          "text": ", not from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"Reduced by scale factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{5}"
+        },
+        {
+          "type": "text",
+          "text": "\" means multiply by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{5}"
+        },
+        {
+          "type": "text",
+          "text": ". It does not mean subtract.\n• \"Describe the enlargement\" asks for two things: the centre and the scale factor.\n• \"Find the original\" or \"before the enlargement\": divide by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. Write one line for each step: the move from the centre, the move times "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ", then the image. Write the coordinates in brackets, across first and up second."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. The centre, the point and the image are on one straight line. The move from the centre to the image is a multiple of the move from the centre to the point.\n2. For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k > 1"
+        },
+        {
+          "type": "text",
+          "text": " the image is further from the centre; for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k < 1"
+        },
+        {
+          "type": "text",
+          "text": " it is closer.\n3. Check one length: an image side divided by the figure side gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ".\n4. Areas: image area divided by figure area gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTyping answers. Type the number only, without units. For a negative number, type a minus sign first, such as -4. For a decimal, you can type a point or a comma, such as 2.5 or 2,5."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-24-recall-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: a centre from two images",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "An enlargement maps "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A(2, 1)"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B(4, 5)"
+        },
+        {
+          "type": "text",
+          "text": ". The same enlargement maps "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "D(10, 17)"
+        },
+        {
+          "type": "text",
+          "text": ". Find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate of the centre of the enlargement. Enter the number only. For a negative number, type a minus sign first, for example -4."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "-1",
+        "canonical_latex": "-1",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "B - A = (2, 4)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "D - B = (6, 12) = 3 \\times (2, 4)"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 3"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B - A = (k - 1)(A - C) = 2(A - C)"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A - C = (1, 2)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C = (2 - 1,\\; 1 - 2) = (1, -1)"
+        },
+        {
+          "type": "text",
+          "text": ". The "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": ". Check: from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C(1, -1)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times (1, 2) = (3, 6)"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4, 5) = B"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times (3, 6) = (9, 18)"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(10, 17) = D"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 3, which goes forward from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(1, 2)"
+        },
+        {
+          "type": "text",
+          "text": " instead of back. Another is a fraction such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", which divides the move by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 3"
+        },
+        {
+          "type": "text",
+          "text": " instead of by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k - 1 = 2"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
       "stable_key": "g2-lesson-04-summary",
-      "position": 8,
+      "position": 19,
       "type": "summary",
-      "title": "Lesson checklist",
+      "title": "Summary: enlargement and reduction on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Enlargement with centre C and scale factor k: A′ = C + k(A − C), and C, A and A′ lie on one line. About the origin, multiply both coordinates by k."
+          "text": "An enlargement needs a centre and a scale factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
         },
         {
           "type": "text",
-          "text": "Lengths are multiplied by k and areas by k². Factors between 0 and 1 give reductions."
+          "text": ". Each image point is on the line from the centre through the point, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " times as far from the centre."
+        },
+        {
+          "type": "text",
+          "text": "\n\n"
+        },
+        {
+          "type": "inline_math",
+          "latex": "k > 1"
+        },
+        {
+          "type": "text",
+          "text": " enlarges; "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0 < k < 1"
+        },
+        {
+          "type": "text",
+          "text": " reduces. The image is similar to the figure: angles stay the same, lengths and perimeters are multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ", and areas by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nAbout "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x, y) \\to (kx, ky)"
+        },
+        {
+          "type": "text",
+          "text": ". About "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A' = C + k(A - C)"
+        },
+        {
+          "type": "text",
+          "text": ", so find the move from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": ", multiply it by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ", then add "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " back."
+        },
+        {
+          "type": "text",
+          "text": "\n\nBackwards: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = \\frac{\\text{image}}{\\text{figure}}"
+        },
+        {
+          "type": "text",
+          "text": "; the figure is the image divided by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "; from areas, find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": " first. The centre: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A' - A = (k - 1)(A - C)"
+        },
+        {
+          "type": "text",
+          "text": ", or draw lines through each point and its image."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTwo enlargements with the same centre: multiply the scale factors."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck: centre, point and image on one line, and the distances in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     }
@@ -243,8 +3946,8 @@
       "asset_key": "g2-lesson-04-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g2-lesson-04-enlargement-r4.svg",
-      "alt_text": "Coordinate axes x and y with a unit grid and origin O. The centre C(2, −2) and the point A(6, 4) are plotted and joined by a straight line. The image point is not plotted. A caption reads scale factor 1/2. Not drawn to scale.",
+      "path": "assets/g2-lesson-04-diagram-r5.svg",
+      "alt_text": "Coordinate axes x and y with a unit grid and origin O. The centre C(−1, 1) and the point A(5, 4) are plotted and joined by a straight line. The image point is not plotted. A caption reads scale factor 2/3. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-similarity-svg-v1",
         "diagram_kind": "coordinate_grid",
@@ -252,44 +3955,40 @@
         "template": "centre_given_ray",
         "inputs": {
           "centre": [
-            2,
-            -2
+            -1,
+            1
           ],
           "factor": [
-            1,
-            2
+            2,
+            3
           ],
           "point": [
-            6,
+            5,
             4
           ]
         },
         "not_to_scale": true,
         "dimensions": {
           "C": [
-            2,
-            -2
+            -1,
+            1
           ],
           "A": [
-            6,
+            5,
             4
           ],
           "factor": [
-            1,
-            2
+            2,
+            3
           ]
         },
         "forbidden_visible_labels": [
-          "5",
-          "(4, 1)"
+          "6",
+          "(3, 3)"
         ],
         "forbidden_label_exemptions": [
           {
-            "value": "4",
-            "reason": "equals a stated value shown on the diagram"
-          },
-          {
-            "value": "1",
+            "value": "3",
             "reason": "equals a stated value shown on the diagram"
           }
         ],
@@ -297,33 +3996,33 @@
         "forbid_right_angle_marker": true,
         "grid": {
           "origin": "O",
-          "unit": 51.02,
+          "unit": 64.1,
           "x": [
             -2,
-            4
+            2
           ],
           "y": [
-            -4,
+            -2,
             5
           ],
           "points": {
             "C": [
-              2.0,
-              -2.0
+              -1.0,
+              1.0
             ],
             "A": [
-              6.0,
+              5.0,
               4.0
             ]
           },
           "ticks": {
             "x": [
-              6,
-              2
+              5,
+              -1
             ],
             "y": [
               4,
-              -2
+              1
             ]
           }
         },
@@ -333,44 +4032,44 @@
         ],
         "points": {
           "GridA": [
-            103.57,
-            556.69
+            85.26,
+            552.77
           ],
           "GridB": [
-            409.69,
-            97.51
+            341.67,
+            104.05
           ],
           "O": [
-            205.61,
-            352.61
+            213.46,
+            424.56
           ],
           "UnitX": [
-            256.63,
-            352.61
+            277.56,
+            424.56
           ],
           "XEnd": [
-            435.2,
-            352.61
+            373.72,
+            424.56
           ],
           "XStart": [
-            88.27,
-            352.61
+            66.03,
+            424.56
           ],
           "YEnd": [
-            205.61,
+            213.46,
             72.0
           ],
           "YStart": [
-            205.61,
+            213.46,
             572.0
           ],
           "C": [
-            307.65,
-            454.65
+            149.36,
+            360.46
           ],
           "A": [
-            511.73,
-            148.53
+            533.97,
+            168.15
           ]
         },
         "segments": [
@@ -399,20 +4098,20 @@
         "right_angles": [],
         "labels": [
           {
-            "text": "6",
-            "target": "tick:x:6"
+            "text": "5",
+            "target": "tick:x:5"
           },
           {
-            "text": "2",
-            "target": "tick:x:2"
+            "text": "−1",
+            "target": "tick:x:-1"
           },
           {
             "text": "4",
             "target": "tick:y:4"
           },
           {
-            "text": "−2",
-            "target": "tick:y:-2"
+            "text": "1",
+            "target": "tick:y:1"
           },
           {
             "text": "x",
@@ -427,22 +4126,574 @@
             "target": "point:O"
           },
           {
-            "text": "C(2, −2)",
+            "text": "C(−1, 1)",
             "target": "point:C"
           },
           {
-            "text": "A(6, 4)",
+            "text": "A(5, 4)",
             "target": "point:A"
           },
           {
-            "text": "scale factor 1/2",
+            "text": "scale factor 2/3",
             "target": "caption:factor"
           }
         ],
         "relationships": [],
         "min_phone_font_px": 13.13
       },
-      "sha256": "1b3007626df6d9e101870fe35775effa21f173009aaa624b65db2f4cdc85f33f",
+      "sha256": "4cde17afdf9ff9f8fd9abc933527191d25263a83f18848c778b6571991fa81c1",
+      "width": 600,
+      "height": 628
+    },
+    {
+      "asset_key": "g2-lesson-04-ray",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g2-lesson-04-ray-r5.svg",
+      "alt_text": "A straight line from the centre O through A to its image A′. OA is marked 4 cm and the whole distance OA′ is marked d. A caption reads scale factor 2.5. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-similarity-svg-v1",
+        "diagram_kind": "enlargement_line",
+        "lesson_key": "g2-lesson-04",
+        "template": "enlargement_line",
+        "inputs": {
+          "factor": 2.5,
+          "distance": {
+            "value": 4,
+            "unit": "cm"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "OA": {
+            "value": 4,
+            "unit": "cm"
+          },
+          "factor": 2.5
+        },
+        "forbidden_visible_labels": [
+          "10"
+        ],
+        "unknowns": [
+          {
+            "target": "segment:OA′",
+            "label": "d"
+          }
+        ],
+        "forbid_right_angle_marker": true,
+        "viewbox": [
+          600.0,
+          300.0
+        ],
+        "points": {
+          "O": [
+            65.0,
+            120.0
+          ],
+          "A": [
+            253.0,
+            120.0
+          ],
+          "A′": [
+            535.0,
+            120.0
+          ],
+          "dim-OA′-1": [
+            65.0,
+            160.0
+          ],
+          "dim-OA′-2": [
+            535.0,
+            160.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "OA",
+            "from": "O",
+            "to": "A",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AA′",
+            "from": "A",
+            "to": "A′",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "dim-OA′",
+            "from": "dim-OA′-1",
+            "to": "dim-OA′-2",
+            "hidden": false,
+            "role": "dimension"
+          }
+        ],
+        "right_angles": [],
+        "dimension_lines": [
+          {
+            "segment": "dim-OA′",
+            "measures": "OA′"
+          }
+        ],
+        "labels": [
+          {
+            "text": "O",
+            "target": "point:O"
+          },
+          {
+            "text": "A",
+            "target": "point:A"
+          },
+          {
+            "text": "A′",
+            "target": "point:A′"
+          },
+          {
+            "text": "4 cm",
+            "target": "segment:OA"
+          },
+          {
+            "text": "d",
+            "target": "segment:OA′"
+          },
+          {
+            "text": "scale factor 2.5",
+            "target": "caption:factor"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "collinear",
+            "points": [
+              "O",
+              "A",
+              "A′"
+            ]
+          },
+          {
+            "type": "enlargement",
+            "centre": "O",
+            "pairs": [
+              [
+                "A",
+                "A′"
+              ]
+            ],
+            "value": 2.5
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "e9815091a4e072a62c91cdc175b847e3b3e02fd5206825ed2e05ddf9399f8e52",
+      "width": 600,
+      "height": 300
+    },
+    {
+      "asset_key": "g2-lesson-04-origin",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g2-lesson-04-origin-r5.svg",
+      "alt_text": "Coordinate axes x and y with a unit grid and origin O. Point A(2, 3) is plotted, with dashed lines to each axis. A straight ray runs from O through A and beyond. The image point is not plotted. A caption reads scale factor 3. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-similarity-svg-v1",
+        "diagram_kind": "coordinate_grid",
+        "lesson_key": "g2-lesson-04",
+        "template": "origin_point_ray",
+        "inputs": {
+          "point": [
+            2,
+            3
+          ],
+          "factor": 3
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "point": [
+            2,
+            3
+          ],
+          "factor": 3
+        },
+        "forbidden_visible_labels": [
+          "(6, 9)",
+          "6",
+          "9"
+        ],
+        "unknowns": [],
+        "forbid_right_angle_marker": true,
+        "grid": {
+          "origin": "O",
+          "unit": 39.07,
+          "x": [
+            -1,
+            9
+          ],
+          "y": [
+            -1,
+            11
+          ],
+          "points": {
+            "A": [
+              2.0,
+              3.0
+            ]
+          },
+          "ticks": {
+            "x": [
+              2
+            ],
+            "y": [
+              3
+            ]
+          }
+        },
+        "viewbox": [
+          600.0,
+          628.0
+        ],
+        "points": {
+          "GridA": [
+            100.78,
+            560.28
+          ],
+          "GridB": [
+            491.41,
+            91.53
+          ],
+          "O": [
+            139.84,
+            521.22
+          ],
+          "UnitX": [
+            178.91,
+            521.22
+          ],
+          "XEnd": [
+            510.94,
+            521.22
+          ],
+          "XStart": [
+            89.06,
+            521.22
+          ],
+          "YEnd": [
+            139.84,
+            72.0
+          ],
+          "YStart": [
+            139.84,
+            572.0
+          ],
+          "A": [
+            217.97,
+            404.03
+          ],
+          "RayEnd": [
+            426.3,
+            91.53
+          ],
+          "FootX": [
+            217.97,
+            521.22
+          ],
+          "FootY": [
+            139.84,
+            404.03
+          ]
+        },
+        "segments": [
+          {
+            "key": "XStartXEnd",
+            "from": "XStart",
+            "to": "XEnd",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "YStartYEnd",
+            "from": "YStart",
+            "to": "YEnd",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "ORayEnd",
+            "from": "O",
+            "to": "RayEnd",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AFootX",
+            "from": "A",
+            "to": "FootX",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "AFootY",
+            "from": "A",
+            "to": "FootY",
+            "hidden": true,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "labels": [
+          {
+            "text": "2",
+            "target": "tick:x:2"
+          },
+          {
+            "text": "3",
+            "target": "tick:y:3"
+          },
+          {
+            "text": "x",
+            "target": "axis:x"
+          },
+          {
+            "text": "y",
+            "target": "axis:y"
+          },
+          {
+            "text": "O",
+            "target": "point:O"
+          },
+          {
+            "text": "A(2, 3)",
+            "target": "point:A"
+          },
+          {
+            "text": "scale factor 3",
+            "target": "caption:factor"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "collinear",
+            "points": [
+              "O",
+              "A",
+              "RayEnd"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "1ac201dd97992502a29fc6d42d6046d73bc8bc7ca7dfb6c46a4651bb0da9bf6b",
+      "width": 600,
+      "height": 628
+    },
+    {
+      "asset_key": "g2-lesson-04-centre",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g2-lesson-04-centre-r5.svg",
+      "alt_text": "Coordinate axes x and y with a unit grid and origin O. Points A(3, 2) and A′(7, 8) are plotted on one straight line, which continues past A. The centre of enlargement is not plotted. A caption reads scale factor 3. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-similarity-svg-v1",
+        "diagram_kind": "coordinate_grid",
+        "lesson_key": "g2-lesson-04",
+        "template": "centre_unknown_line",
+        "inputs": {
+          "point": [
+            3,
+            2
+          ],
+          "image": [
+            7,
+            8
+          ],
+          "factor": 3
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "A": [
+            3,
+            2
+          ],
+          "A′": [
+            7,
+            8
+          ],
+          "factor": 3
+        },
+        "forbidden_visible_labels": [
+          "1",
+          "−1",
+          "0",
+          "(1, −1)"
+        ],
+        "unknowns": [],
+        "forbid_right_angle_marker": true,
+        "grid": {
+          "origin": "O",
+          "unit": 36.23,
+          "x": [
+            -3,
+            8
+          ],
+          "y": [
+            -4,
+            9
+          ],
+          "points": {
+            "A": [
+              3.0,
+              2.0
+            ],
+            "A′": [
+              7.0,
+              8.0
+            ]
+          },
+          "ticks": {
+            "x": [
+              3,
+              7
+            ],
+            "y": [
+              2,
+              8
+            ]
+          }
+        },
+        "viewbox": [
+          600.0,
+          628.0
+        ],
+        "points": {
+          "GridA": [
+            97.1,
+            561.13
+          ],
+          "GridB": [
+            495.65,
+            90.12
+          ],
+          "O": [
+            205.8,
+            416.2
+          ],
+          "UnitX": [
+            242.03,
+            416.2
+          ],
+          "XEnd": [
+            513.77,
+            416.2
+          ],
+          "XStart": [
+            86.23,
+            416.2
+          ],
+          "YEnd": [
+            205.8,
+            72.0
+          ],
+          "YStart": [
+            205.8,
+            572.0
+          ],
+          "A": [
+            314.49,
+            343.74
+          ],
+          "A′": [
+            459.42,
+            126.35
+          ],
+          "LineStart": [
+            205.8,
+            506.78
+          ],
+          "LineEnd": [
+            459.42,
+            126.35
+          ]
+        },
+        "segments": [
+          {
+            "key": "XStartXEnd",
+            "from": "XStart",
+            "to": "XEnd",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "YStartYEnd",
+            "from": "YStart",
+            "to": "YEnd",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "LineStartLineEnd",
+            "from": "LineStart",
+            "to": "LineEnd",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "labels": [
+          {
+            "text": "3",
+            "target": "tick:x:3"
+          },
+          {
+            "text": "7",
+            "target": "tick:x:7"
+          },
+          {
+            "text": "2",
+            "target": "tick:y:2"
+          },
+          {
+            "text": "8",
+            "target": "tick:y:8"
+          },
+          {
+            "text": "x",
+            "target": "axis:x"
+          },
+          {
+            "text": "y",
+            "target": "axis:y"
+          },
+          {
+            "text": "O",
+            "target": "point:O"
+          },
+          {
+            "text": "A(3, 2)",
+            "target": "point:A"
+          },
+          {
+            "text": "A′(7, 8)",
+            "target": "point:A′"
+          },
+          {
+            "text": "scale factor 3",
+            "target": "caption:factor"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "collinear",
+            "points": [
+              "LineStart",
+              "A",
+              "A′"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "a3f48d32a03070bb076d3a2c28458c1417667391e9f9f1c152409ee981606caf",
       "width": 600,
       "height": 628
     }
@@ -450,9 +4701,9 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-13T20:00:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-similarity-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 5: full lesson notes rewritten to the pilot standard (December 2026); four diagrams drawn with nextscholar-similarity-svg-v1. Awaiting founder approval and Mathematics and editorial review."
   }
 }
