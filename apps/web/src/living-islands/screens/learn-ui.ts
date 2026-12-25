@@ -142,7 +142,9 @@ export const PC: typeof P = {
   root: "@container absolute inset-0 z-[45] bg-[#fffaf0] text-[#0f3d40]",
   q3: "relative flex h-full flex-col font-ns text-[16px] font-bold leading-[1.45]",
   top: "flex flex-none flex-wrap items-center gap-x-2 gap-y-1.5 border-b border-[#e4e1d8] bg-[#fffaf0] px-2 py-1.5",
-  topEye: "m-0 min-w-0 flex-1 truncate text-[13px]",
+  /* basis-[40%]: the label keeps room on the first row, so the dots wrap to their own row instead of squeezing the
+     label to one letter (glitch maths #16) */
+  topEye: "m-0 min-w-0 flex-1 basis-[40%] truncate text-[13px]",
   dots: "order-last grid h-1.5 min-w-0 flex-1 basis-[calc(100%-72px)] gap-[2px] pl-1",
   dot: (s: "on" | "now" | "") => cx("block h-1.5 rounded-full", s === "on" ? "bg-[#17796f]" : s === "now" ? "bg-[#0f3d40]" : "bg-[#e4e1d8]"),
   count: "order-last flex-none whitespace-nowrap pr-1 text-[13px] font-bold text-[#4e6667] tabular-nums",
