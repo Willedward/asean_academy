@@ -271,9 +271,70 @@ def _displays_as_percentage(spec: NumericResponse) -> bool:
         return False
 
 
+def _unit_family(*spellings: str) -> frozenset[str]:
+    return frozenset(spellings)
+
+
+def _length(symbol: str, stem: str) -> frozenset[str]:
+    return _unit_family(symbol, f"{stem}re", f"{stem}res", f"{stem}er", f"{stem}ers")
+
+
+def _power(symbol: str, stem: str, power: int) -> frozenset[str]:
+    superscript = "²" if power == 2 else "³"
+    word = "square" if power == 2 else "cubic"
+    return _unit_family(
+        f"{symbol}{superscript}",
+        f"{symbol}^{power}",
+        f"{symbol}{power}",
+        f"{'sq' if power == 2 else 'cu'} {symbol}",
+        f"{word} {symbol}",
+        *(f"{word} {stem}{ending}" for ending in ("re", "res", "er", "ers")),
+    )
+
+
+_DOLLARS = _unit_family("$", "dollar", "dollars")
+_DEGREES = _unit_family("°", "º", "˚", "deg", "degree", "degrees")
+_UNIT_FAMILIES: tuple[frozenset[str], ...] = (
+    _length("mm", "millimet"),
+    _length("cm", "centimet"),
+    _length("m", "met"),
+    _length("km", "kilomet"),
+    _power("mm", "millimet", 2),
+    _power("cm", "centimet", 2),
+    _power("m", "met", 2),
+    _power("km", "kilomet", 2),
+    _power("cm", "centimet", 3),
+    _power("m", "met", 3),
+    _unit_family("g", "gram", "grams"),
+    _unit_family("kg", "kgs", "kilogram", "kilograms"),
+    _unit_family("s", "sec", "secs", "second", "seconds"),
+    _unit_family("min", "mins", "minute", "minutes"),
+    _unit_family("h", "hr", "hrs", "hour", "hours"),
+    _unit_family("km/h", "km/hr", "kmh", "kph", "km per hour", "kilometres per hour"),
+    _unit_family("m/s", "m/sec", "m per second", "metres per second"),
+    _unit_family("ml", "millilitre", "millilitres", "milliliter", "milliliters"),
+    _unit_family("l", "litre", "litres", "liter", "liters"),
+    _unit_family("year", "years", "yr", "yrs"),
+    _unit_family("day", "days"),
+    _unit_family("cent", "cents"),
+    _DEGREES,
+    _DOLLARS,
+)
+"""Spellings of one unit that learners type. A declared unit accepts every spelling in its
+family, so ``cm`` also accepts ``centimetres``; a spelling of a different unit is still a
+format error, so ``75 m`` never passes when the unit is ``cm``."""
+
+_LEADING_CURRENCY = re.compile(r"(?P<sign>[+-]?) ?(?:S ?\$|\$) ?(?P<number>.+)", re.IGNORECASE)
+
+
 def _unit_spellings(spec: NumericResponse) -> tuple[str, ...]:
     if spec.unit is not None:
-        return tuple(spec.unit.accepted)
+        spellings = list(spec.unit.accepted)
+        for declared in spec.unit.accepted:
+            for family in _UNIT_FAMILIES:
+                if declared.lower() in family:
+                    spellings.extend(sorted(family - set(spellings)))
+        return tuple(spellings)
     if _displays_as_percentage(spec):
         return ("%",)
     return ()
@@ -284,10 +345,13 @@ def _numeric_answer(text: str, units: tuple[str, ...]) -> _Number:
 
     When the unit is ``%``, a trailing ``%`` is the unit and ``30%`` reads as 30,
     matching an answer stored as a number of percent. A unit is optional, as it was
-    before units were read: ``unit.required`` is not enforced.
+    before units were read: ``unit.required`` is not enforced. When the unit is dollars,
+    a leading ``$`` or ``S$`` (``$14``, ``-S$5``) is read as the unit too.
     """
 
     cleaned = _normalise(text)
+    if "$" in units and (match := _LEADING_CURRENCY.fullmatch(cleaned)) is not None:
+        return _read_number(match["sign"] + match["number"], allow_percent=False)
     for unit in sorted(units, key=len, reverse=True):
         spelling = _normalise(unit)
         if not spelling:
