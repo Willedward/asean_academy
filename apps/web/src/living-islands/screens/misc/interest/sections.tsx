@@ -3,25 +3,25 @@
 /* ------------------------------------------------------------------------------------------------
  * The landing page's hero, its placeholders (PH) and the three "how it works" steps.
  * Everything below the hero is Version 4 (Alvaro's pick, 13 Dec 2026): ./sections-v4.tsx, styled by ./landing-css.ts.
- * The founders block is ./founders.tsx, and its words and photos live in ./founders-content.ts.
  * The older "Calm islands" sections (1 Dec 2026) were dropped when Version 4 came into the app (16 Dec 2026).
  * `in-[.in-desk]:` is the laptop layout; phone is the default.
  *
- * PLACEHOLDERS: everything in PH waits on the founders (A108 to A112). Each shows as a dashed gold chip.
+ * PLACEHOLDERS: Only bracketed values still await confirmation.
  * Honest: no user counts, ratings, countdowns or made-up quotes.
  * ---------------------------------------------------------------------------------------------- */
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 
 import { MapScreen, PaperScreen, ReportScreen } from "./mockups";
 import { CT, JoinButton, Label, QUIET, SeaLine, V, WRAP, accent } from "./calm-ui";
 import { GatPuzzle, HornbillFlag, ScreenCrop, Sticker } from "./stickers";
+import { HERO_CSS, useHeroMotion } from "./landing-motion";
 
 export type Lang = "en" | "id";
 export type T = (en: string, id: string) => string;
 
-/** Waiting on the founders (A108 to A112). The founders themselves are in ./founders-content.ts. */
+/** Shared launch date and contact details. */
 export const PH = {
-  month: { en: "[BETA MONTH]", id: "[BULAN BETA]" },
+  month: { en: "January 2027", id: "Januari 2027" },
   helper: "[ALUMNI NAME]",
   helperYear: "[YEAR]",
   wa: "[WHATSAPP NUMBER]",
@@ -37,27 +37,27 @@ function HeroStickers({ t, lang }: { t: T; lang: Lang }) {
     <>
       {/* laptop: five stickers around the headline */}
       <div className="pointer-events-none absolute inset-0 hidden in-[.in-desk]:block">
-        <Sticker tone="sea" tilt={-6} className="top-[34px] left-[-8px]" caption={t("Island map", "Peta pulau")}>
-          <ScreenCrop w={176} h={214} top={104}><MapScreen /></ScreenCrop>
+        <Sticker drift={0} tone="sea" tilt={-6} className="top-[34px] left-[-8px]" caption={t("Island map", "Peta pulau")}>
+          <ScreenCrop pan w={176} h={214} top={104}><MapScreen /></ScreenCrop>
         </Sticker>
-        <Sticker tone="gold" tilt={5} className="top-[352px] left-[34px]" caption={t("Marked like the exam", "Dinilai seperti ujian")}>
-          <ScreenCrop w={168} h={196} top={236}><PaperScreen /></ScreenCrop>
+        <Sticker drift={1} tone="gold" tilt={5} className="top-[352px] left-[34px]" caption={t("Marked like the exam", "Dinilai seperti ujian")}>
+          <ScreenCrop pan w={168} h={196} top={236}><PaperScreen /></ScreenCrop>
         </Sticker>
-        <Sticker tone="coral" tilt={6} className="top-[24px] right-[-4px]" caption={t("Sample parent report", "Contoh laporan orang tua")}>
-          <ScreenCrop w={176} h={206} top={44}><ReportScreen lang={lang} /></ScreenCrop>
+        <Sticker drift={2} tone="coral" tilt={6} className="top-[24px] right-[-4px]" caption={t("Sample parent report", "Contoh laporan orang tua")}>
+          <ScreenCrop pan w={176} h={206} top={44}><ReportScreen lang={lang} /></ScreenCrop>
         </Sticker>
-        <Sticker tone="cream" tilt={-4} className="top-[372px] right-[40px]">
+        <Sticker drift={3} tone="cream" tilt={-4} className="top-[336px] right-[40px]">
           <GatPuzzle w={164} />
         </Sticker>
-        <Sticker tone="white" tilt={-3} className="top-[540px] right-[262px]">
+        <Sticker drift={4} tone="white" tilt={-3} className="top-[575px] right-[calc(50%-390px)]">
           <HornbillFlag size={128} />
         </Sticker>
       </div>
       {/* phone: the other three below the button (the map and the report sit above the headline, PhoneTopStickers) */}
       <div className="pointer-events-none relative mx-auto mt-8 h-[268px] w-full max-w-[380px] in-[.in-desk]:hidden">
-        <Sticker tone="cream" tilt={-5} className="top-[14px] left-[-2px]"><GatPuzzle w={132} /></Sticker>
-        <Sticker tone="gold" tilt={5} className="top-[0px] right-[-2px]"><ScreenCrop w={132} h={150} top={392}><PaperScreen /></ScreenCrop></Sticker>
-        <Sticker tone="white" tilt={-2} className="top-[124px] left-[calc(50%-74px)] z-[1]"><HornbillFlag size={128} /></Sticker>
+        <Sticker drift={3} tone="cream" tilt={-5} className="top-[14px] left-[-2px]"><GatPuzzle w={132} /></Sticker>
+        <Sticker drift={1} tone="gold" tilt={5} className="top-[0px] right-[-2px]"><ScreenCrop w={132} h={150} top={392}><PaperScreen /></ScreenCrop></Sticker>
+        <Sticker drift={4} tone="white" tilt={-2} className="top-[124px] left-[calc(50%-74px)] z-[1]"><HornbillFlag size={128} /></Sticker>
       </div>
     </>
   );
@@ -68,24 +68,27 @@ function HeroStickers({ t, lang }: { t: T; lang: Lang }) {
 function PhoneTopStickers({ lang }: { lang: Lang }) {
   return (
     <div aria-hidden="true" className="pointer-events-none relative mx-auto h-[146px] w-full max-w-[300px] in-[.in-desk]:hidden">
-      <Sticker tone="sea" tilt={-5} className="top-[8px] left-[6px]"><ScreenCrop w={112} h={116} top={150}><MapScreen /></ScreenCrop></Sticker>
-      <Sticker tone="coral" tilt={4} className="top-[0px] right-[6px]"><ScreenCrop w={128} h={116} top={150}><ReportScreen lang={lang} /></ScreenCrop></Sticker>
+      <Sticker drift={0} tone="sea" tilt={-5} className="top-[8px] left-[6px]"><ScreenCrop pan w={112} h={116} top={150}><MapScreen /></ScreenCrop></Sticker>
+      <Sticker drift={2} tone="coral" tilt={4} className="top-[0px] right-[6px]"><ScreenCrop pan w={128} h={116} top={150}><ReportScreen lang={lang} /></ScreenCrop></Sticker>
     </div>
   );
 }
 
 export function Hero({ t, lang, full, onJoin, onCheck }: { t: T; lang: Lang; full: boolean; onJoin: () => void; onCheck: () => void }) {
+  const box = useRef<HTMLElement>(null);
+  useHeroMotion(box);
   return (
-    <section className="relative overflow-hidden bg-[#fffaf0] pt-4 text-[#0f3d40] in-[.in-desk]:pt-6" aria-labelledby="inHeroH">
-      <div className={`${WRAP} relative in-[.in-desk]:h-[720px]`}>
+    <section ref={box} className="ns-hero relative overflow-hidden bg-[#fffaf0] pt-4 text-[#0f3d40] in-[.in-desk]:pt-6" aria-labelledby="inHeroH">
+      <style>{HERO_CSS}</style>
+      <div className={`${WRAP} relative in-[.in-desk]:min-h-[740px]`}>
         <PhoneTopStickers lang={lang} />
         <div className="relative z-[1] mx-auto flex max-w-[640px] flex-col items-center gap-4 pt-3 text-center in-[.in-desk]:gap-6 in-[.in-desk]:pt-[84px]">
           <Label center>
             <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 3l2.4 5.6L20 9.2l-4.3 3.9 1.3 5.9L12 16l-5 3 1.3-5.9L4 9.2l5.6-.6z" fill="currentColor" /></svg>
-            {full ? t("Early version: the first group is full", "Versi awal: grup pertama sudah penuh") : <>{t("Early version, opening ", "Versi awal, dibuka ")}<V v={PH.month[lang]} /></>}
+            {full ? t("Early version: the first group is full", "Versi awal: grup pertama sudah penuh") : <>{t("Early version, opening in ", "Versi awal, dibuka ")}<V v={PH.month[lang]} /></>}
           </Label>
           <h1 id="inHeroH" className={`${CT.hero} max-w-[14ch]`}>{accent(t("Get your child *ready* for the ASEAN Scholarship", "Bantu anak Anda *siap* untuk Beasiswa ASEAN"))}</h1>
-          <p className={`${CT.lead} max-w-[44ch] ${MUTED}`}>{t("Maths, English and GAT practice for Secondary 3 entry, made by former ASEAN scholars, as a game your child wants to open.", "Latihan matematika, bahasa Inggris, dan GAT untuk masuk Secondary 3, buatan alumni penerima Beasiswa ASEAN, dikemas seperti game, jadi anak Anda senang membukanya.")}</p>
+          <p className={`${CT.lead} max-w-[44ch] ${MUTED}`}>{t("Maths, English and GAT practice for Secondary 3 entry, made by ASEAN scholars at NUS, as a game your child wants to open.", "Latihan matematika, bahasa Inggris, dan GAT untuk masuk Secondary 3, buatan penerima Beasiswa ASEAN di NUS, dikemas seperti game, jadi anak Anda senang membukanya.")}</p>
           <div className="flex flex-col items-center gap-2 pt-1">
             <JoinButton onClick={onJoin}>{t("Join the list", "Daftar sekarang")}</JoinButton>
             <button type="button" className={QUIET} onClick={onCheck}>{t("or try the free 15-minute maths check", "atau coba cek matematika gratis 15 menit")}</button>

@@ -4,9 +4,6 @@
  * // NEW (16 Dec 2026): the landing page below the hero, Version 4 (Alvaro's pick of 13 Dec 2026).
  * Design and screenshots: design/landing-below-hero-2026-12-13/. Styles: ./landing-css.ts (scoped under .nx).
  * The hero, the form, the thanks screen and the privacy sheet are unchanged; only the sections between them are new.
- * In the app (16 Dec 2026): v4's founders card is replaced by the founders block (./founders.tsx, words and photos in
- * ./founders-content.ts), moved up to sit right after the dates. v4's "Meet the mentors" link and the footer's
- * "Can my child apply?" link are left out: neither page exists in the app yet.
  * Order: 2027 timeline and entry picker, the founders block, "Good practice is hard to find", the parts of the test and
  * "Everything on the map", a week and "Short wins that add up", "Free while we're early" and "Not sure yet?",
  * questions, join, footer.
@@ -22,13 +19,15 @@
  * PLACEHOLDERS: PH in ./sections.tsx (A108 to A112). Each shows as a dashed chip. The prices under "Free while we're
  * early" are real (prices from 17 Dec 2026) and link to /plans; the private-tutor comparison uses William's figure of about Rp 500.000 an hour.
  * ---------------------------------------------------------------------------------------------- */
-import { useState, type KeyboardEvent, type ReactNode } from "react";
+import Image from "next/image";
+import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
-import { HornbillPortrait } from "../../../components/hornbills";
-import { FoundersSection } from "./founders";
+import { standingHornbillMarkup } from "../../../art/hornbill-art";
 import { PaperScreen, ReportScreen } from "./mockups";
 import { LANDING_CSS } from "./landing-css";
+import { MOTION_CSS, useLandingMotion } from "./landing-motion";
 import { PH, stepItems, type Lang, type T } from "./sections";
+import { ThemeSwitch } from "./theme-switch";
 
 const MOE_URL = "https://www.moe.gov.sg/financial-matters/awards-scholarships/asean-scholarship/indonesia";
 
@@ -37,7 +36,9 @@ const Chip = ({ v }: { v: string }) => <span className="chip">{v.replace(/^\[|\]
 const Val = ({ v }: { v: string }) => { const m = v.match(/^(.*?)(\[[^\]]+\])$/); return m ? <>{m[1]}<Chip v={m[2]!} /></> : <>{v}</>; };
 const Tick = ({ w = 2.2 }: { w?: number }) => <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" /></svg>;
 const Go = () => <i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></i>;
-const Mascot = ({ size, className = "" }: { size: number; className?: string }) => <div className={`mas ${className}`} aria-hidden="true"><div className="nk flex justify-center"><HornbillPortrait stage={3} size={size} mood="happy" /></div></div>;
+/* The happy hornbill, the same drawing as HornbillPortrait, with its eye in its own group so it can blink (landing-motion.ts). */
+const MASCOT_SVG = standingHornbillMarkup(3, "happy").replace(/<path d="[^"]*" stroke="#FBFAF7" stroke-width="5" stroke-linecap="round" fill="none"\/>(?!.*stroke="#FBFAF7" stroke-width="5")/, '<g class="hb-eye">$&</g>');
+const Mascot = ({ size, className = "" }: { size: number; className?: string }) => <div className={`mas ${className}`} aria-hidden="true"><div className="nk flex justify-center"><svg viewBox="0 0 200 210" width={size} height={size * 1.05} style={{ overflow: "visible" }} aria-hidden dangerouslySetInnerHTML={{ __html: MASCOT_SVG }} /></div></div>;
 
 /** Tabs with arrow keys, one panel. */
 function Tabs({ id, label, tabs, children }: { id: string; label: string; tabs: string[]; children: (i: number) => ReactNode }) {
@@ -53,7 +54,7 @@ function Tabs({ id, label, tabs, children }: { id: string; label: string; tabs: 
       <div className="tabs" role="tablist" aria-label={label} onKeyDown={key}>
         {tabs.map((x, i) => <button key={x} type="button" role="tab" id={`${id}-t${i}`} aria-controls={`${id}-p`} aria-selected={i === on} tabIndex={i === on ? 0 : -1} onClick={() => setOn(i)}>{x}</button>)}
       </div>
-      <div role="tabpanel" id={`${id}-p`} aria-labelledby={`${id}-t${on}`}>{children(on)}</div>
+      <div key={on} role="tabpanel" id={`${id}-p`} aria-labelledby={`${id}-t${on}`}>{children(on)}</div>
     </>
   );
 }
@@ -145,11 +146,11 @@ function Parts({ t }: { t: T }) {
             <div className="ph"><div className="phone" aria-hidden="true"><div className="nk origin-top-left [transform:scale(var(--s))]"><PaperScreen /></div></div></div>
           </div>
           <div className="card b-eng"><h3>{names[1]}</h3><p>{t("Reading, grammar and writing, with instant essay feedback.", "Membaca, tata bahasa, dan menulis, dengan masukan esai instan.")}</p>
-            <div className="frag" role="img" aria-label={t("Example essay feedback", "Contoh masukan esai")}>I want to study in Singapore because it is <s>very good</s>.<span className="note">Say what is good. Give one example.</span></div>
+            <div className="frag loop" role="img" aria-label={t("Example essay feedback", "Contoh masukan esai")}>I want to study in Singapore because it is <s>very good</s>.<span className="note">Say what is good. Give one example.</span></div>
           </div>
           <div className="card b-gat"><span className="sticker">{t("Timed", "Berwaktu")}</span><h3>GAT</h3><p>{t("Picture patterns against the clock, so pace becomes normal. Recent candidates told us: 100 questions in 60 minutes.", "Pola gambar dengan batas waktu, agar kecepatannya terasa biasa. Menurut peserta baru-baru ini: 100 soal dalam 60 menit.")}</p>
-            <div className="frag gatw" role="img" aria-label={t("Example pattern question", "Contoh soal pola")}>
-              <span className="gat"><i className="f" /><i className="h" /><i /><i className="h" /><i /><i className="f" /><i /><i className="f" /><i className="q">?</i></span><span>{t("Question 12 of 100", "Soal 12 dari 100")}</span>
+            <div className="frag gatw loop" role="img" aria-label={t("Example pattern question", "Contoh soal pola")}>
+              <span className="gat"><i className="f" /><i className="h" /><i /><i className="h" /><i /><i className="f" /><i /><i className="f" /><i className="q"><span className="qm">?</span><b className="ans" /><span className="ok"><svg width="9" height="9" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg></span><em className="spk" /><em className="spk" /><em className="spk" /></i></span><span>{t("Question 12 of 100", "Soal 12 dari 100")}</span>
             </div>
           </div>
           <div className="card b-int"><span className="sticker">{t("Coming later", "Menyusul")}</span><h3>{names[3]}</h3><p>{t("Interview practice with former scholars is coming later, so talking about yourself feels normal.", "Latihan wawancara dengan alumni penerima beasiswa akan menyusul, agar bercerita tentang diri sendiri terasa biasa.")}</p>
@@ -212,6 +213,57 @@ function WeekAndWins({ t, lang }: { t: T; lang: Lang }) {
   );
 }
 
+/* ---------------- 5. the founders ----------------
+ * Rebuilt 21 Dec 2026 (Alvaro: William's founders block was too long, looked unlike the other sections and read as AI).
+ * Now: one heading, two sentences, one promise line, two compact cards in the same card + sticker style as the rest.
+ * Facts only from William's founders-content.ts (commit a4976314) and the vault. The long letter and the empty photo
+ * journal are dropped; both stay in William's founders-content.ts if they come back. Old version: _archive/founders-2026-12-21-before/.
+ * Alvaro, 21 Dec: both founders are at NUS on the ASEAN Undergraduate Merit Scholarship, so the cards, hero, FAQ,
+ * footer and privacy note say "ASEAN scholars at NUS" (Alvaro came in 2022 on a school scholarship). OPEN: Alvaro's photo. */
+type FounderCard = { name: string; first: string; badge: [string, string]; role: [string, string]; path: [string, string]; photo: string; links: [string, string][] };
+const FOUNDERS: FounderCard[] = [
+  {
+    name: "William Sugiharto", first: "W", photo: "/founders/william.webp",
+    badge: ["ASEAN scholar at NUS", "Penerima beasiswa ASEAN di NUS"],
+    role: ["Co-founder, content and tech", "Pendiri, konten dan teknologi"],
+    path: ["Came to Singapore in 2022 on the ASEAN Scholarship, from SMPK Penabur Serang to Ngee Ann Secondary, then Anglo-Chinese Junior College. Now studying Computer Science and Maths at NUS on the ASEAN Undergraduate Merit Scholarship.",
+      "Ke Singapura pada 2022 dengan Beasiswa ASEAN, dari SMPK Penabur Serang ke Ngee Ann Secondary, lalu Anglo-Chinese Junior College. Sekarang kuliah Ilmu Komputer dan Matematika di NUS dengan ASEAN Undergraduate Merit Scholarship."],
+    links: [["LinkedIn", "https://www.linkedin.com/in/william-sugiharto-33079b284/"], ["Instagram", "https://www.instagram.com/willedward13/"]],
+  },
+  {
+    name: "Alvaro Wijaya", first: "A", photo: "",
+    badge: ["ASEAN scholar at NUS", "Penerima beasiswa ASEAN di NUS"],
+    role: ["Co-founder, product and design", "Pendiri, produk dan desain"],
+    path: ["Came to Singapore in 2022 on a school scholarship, from Surabaya to ACS (Independent) for the Integrated Programme and the IB Diploma. Now studying Business at NUS on the ASEAN Undergraduate Merit Scholarship.",
+      "Ke Singapura pada 2022 dengan beasiswa sekolah, dari Surabaya ke ACS (Independent) untuk Integrated Programme dan IB Diploma. Sekarang kuliah Administrasi Bisnis di NUS dengan ASEAN Undergraduate Merit Scholarship."],
+    links: [["LinkedIn", "https://www.linkedin.com/in/alvarovw/"], ["Instagram", "https://www.instagram.com/alvarovince.w/"]],
+  },
+];
+function Founders({ t }: { t: T }) {
+  return (
+    <section className="ink" aria-labelledby="nx-team">
+      <div className="w fnd">
+        <div>
+          <h2 id="nx-team">{t("We left Indonesia for school in Singapore in 2022", "Kami merantau ke Singapura untuk sekolah pada 2022")}</h2>
+          <p className="lede">{t("William grew up in Serang and Alvaro in Surabaya. A few years ago we were the ones sitting these tests and guessing what they would ask, so NextScholar is the practice we wish someone had handed us back then.", "William besar di Serang, Alvaro di Surabaya. Beberapa tahun lalu kami yang ikut tes ini sambil menebak-nebak soalnya, jadi NextScholar adalah latihan yang dulu kami harap ada.")}</p>
+          <p className="promise">{t("We can't promise a scholarship, since nobody honestly can, but we can make sure your child walks into the test prepared.", "Kami tidak bisa menjanjikan beasiswa, karena tidak ada yang bisa menjanjikannya dengan jujur, tapi kami bisa memastikan anak Anda masuk ruang tes dengan siap.")}</p>
+        </div>
+        <ul className="fcards">
+          {FOUNDERS.map((f) => (
+            <li key={f.name} className="card on-ink fcard">
+              <span className="sticker">{t(...f.badge)}</span>
+              <span className="av" aria-hidden="true">{f.photo ? <Image unoptimized src={f.photo} alt="" width={64} height={64} loading="lazy" /> : f.first}</span>
+              <div><h3>{f.name}</h3><span className="role">{t(...f.role)}</span></div>
+              <p className="path">{t(...f.path)}</p>
+              <p className="links">{f.links.map(([label, href]) => <a key={href} href={href} target="_blank" rel="noopener noreferrer">{label}<span className="vh"> {f.name}</span></a>)}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 /* ---------------- 6. free while we're early ---------------- */
 function Early({ t, lang, onJoin, onCheck }: { t: T; lang: Lang; onJoin: () => void; onCheck: () => void }) {
   const items = [t("Maths, English and GAT for Secondary 3 entry", "Matematika, bahasa Inggris, dan GAT untuk masuk Secondary 3"), t("Practice papers and timed mocks", "Latihan soal dan tes simulasi dengan batas waktu"), t("Instant essay feedback", "Masukan esai instan"), t("Missed questions come back after 1, 3, 7, 16 and 35 days", "Soal yang salah diulang lagi setelah 1, 3, 7, 16, dan 35 hari")];
@@ -252,7 +304,7 @@ function Questions({ t, onPrivacy, onWhatsApp }: { t: T; onPrivacy: () => void; 
     [t("Is it in Bahasa Indonesia?", "Apakah dalam Bahasa Indonesia?"), t("Messages and parent pages are in Bahasa Indonesia and English. Lessons are in English, like the test.", "Pesan dan halaman orang tua dalam Bahasa Indonesia dan Inggris. Pelajaran dalam bahasa Inggris, seperti tesnya.")],
     [t("What is the GAT?", "Apa itu GAT?"), t("The General Ability Test. Recent candidates describe 100 questions in 60 minutes, mostly picture grids where you work out the missing piece. It isn't taught at school, so practice helps. MOE doesn't publish the format. Our GAT questions are our own, written to match the style.", "General Ability Test. Menurut peserta baru-baru ini, ada 100 soal dalam 60 menit, sebagian besar berupa kotak pola gambar yang bagian hilangnya harus ditemukan. Tidak diajarkan di sekolah, jadi latihan sangat membantu. MOE tidak menerbitkan formatnya. Soal GAT kami buatan sendiri, mengikuti gayanya.")],
     [t("Can you promise my child gets the scholarship?", "Apakah anak saya pasti lolos?"), t("No one honestly can. We help your child practise well and show you where they stand.", "Tidak ada yang bisa menjanjikannya dengan jujur. Kami membantu anak Anda berlatih dengan baik dan menunjukkan posisinya.")],
-    [t("Are you part of MOE Singapore?", "Apakah NextScholar bagian dari MOE Singapura?"), t("No. We're former scholars running our own practice platform, not part of or endorsed by MOE or the ASEAN Scholarship.", "Bukan. Kami alumni penerima beasiswa yang menjalankan platform latihan sendiri. NextScholar tidak berafiliasi dengan dan tidak didukung oleh Kementerian Pendidikan Singapura atau Beasiswa ASEAN.")],
+    [t("Are you part of MOE Singapore?", "Apakah NextScholar bagian dari MOE Singapura?"), t("No. We're two ASEAN scholars at NUS running our own practice platform, not part of or endorsed by MOE or the ASEAN Scholarship.", "Bukan. Kami dua penerima beasiswa ASEAN di NUS yang menjalankan platform latihan sendiri. NextScholar tidak berafiliasi dengan dan tidak didukung oleh Kementerian Pendidikan Singapura atau Beasiswa ASEAN.")],
   ];
   return (
     <section className="sea" aria-labelledby="nx-faq">
@@ -294,11 +346,13 @@ function Join({ t, form }: { t: T; form: ReactNode }) {
 export function BelowHero({ t, lang, form, onJoin, onCheck, onPrivacy, onWhatsApp }: {
   t: T; lang: Lang; form: ReactNode; onJoin: () => void; onCheck: () => void; onPrivacy: () => void; onWhatsApp: () => void;
 }) {
+  const box = useRef<HTMLDivElement>(null);
+  useLandingMotion(box);
   return (
-    <div className="nx">
-      <style>{LANDING_CSS}</style>
+    <div className="nx" ref={box}>
+      <style>{LANDING_CSS + MOTION_CSS}</style>
       <Timeline t={t} />
-      <FoundersSection lang={lang} onCheck={onCheck} />
+      <Founders t={t} />
       <Why t={t} />
       <Parts t={t} />
       <WeekAndWins t={t} lang={lang} />
@@ -310,12 +364,14 @@ export function BelowHero({ t, lang, form, onJoin, onCheck, onPrivacy, onWhatsAp
 }
 
 export function FooterV4({ t, lang = "en", onPrivacy, onSignIn, onCheck }: { t: T; lang?: Lang; onPrivacy: () => void; onSignIn: () => void; onCheck: () => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  useLandingMotion(box);
   const links: [string, () => void][] = [[t("Free maths check", "Cek matematika gratis"), onCheck], [t("Sign in", "Masuk"), onSignIn], [t("Privacy notice", "Pemberitahuan privasi"), onPrivacy]];
   return (
-    <div className="nx">
+    <div className="nx" ref={box}>
       <footer>
         <div className="w">
-          <div><span className="logo"><b>Next</b>Scholar</span><p style={{ fontSize: 15, maxWidth: "40ch" }}>{t("Practice for the ASEAN Scholarship, made by former ASEAN scholars, for families in Indonesia.", "Latihan Beasiswa ASEAN, dibuat oleh alumni penerima Beasiswa ASEAN, untuk keluarga di Indonesia.")}</p></div>
+          <div><span className="logo"><b>Next</b>Scholar</span><p style={{ fontSize: 15, maxWidth: "40ch" }}>{t("Practice for the ASEAN Scholarship, made by ASEAN scholars at NUS, for families in Indonesia.", "Latihan Beasiswa ASEAN, dibuat oleh penerima beasiswa ASEAN di NUS, untuk keluarga di Indonesia.")}</p><ThemeSwitch t={t} /></div>
           <nav aria-label={t("Footer", "Kaki halaman")}><h4>NextScholar</h4><ul>{links.map(([l, go]) => <li key={l}><button type="button" className="flink" onClick={go}>{l}</button></li>)}
             <li><a className="flink" style={{ display: "inline-flex", alignItems: "center", textDecoration: "none" }} href={`/reading-at-home${lang === "id" ? "?lang=id" : ""}`}>{t("Reading at home: a guide for parents", "Membaca di rumah: panduan untuk orang tua")}</a></li></ul></nav>
           <div><h4>{t("Contact", "Kontak")}</h4><ul><li>WhatsApp <Val v={PH.wa} /></li><li>Email nextscholar1@gmail.com</li><li>Instagram <Val v={PH.handle} /></li></ul></div>

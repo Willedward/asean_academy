@@ -40,6 +40,8 @@ import { ThanksScene } from "./interest/hero-scene";
 import { Hero, PH } from "./interest/sections";
 import { BelowHero, FooterV4 } from "./interest/sections-v4";
 import { Arrow, CTA, FOCUS, SERIF, SURFACES, TickIcon, V, btn } from "./interest/calm-ui";
+import { LandingTheme } from "./interest/theme-switch";
+import { LANDING_DARK_CSS } from "./interest/landing-dark";
 import { PV_SCROLL, PvToast, StageLayer, pvStage, useInsideMain, usePvCompact } from "./stage-layer";
 
 export type InterestState = "page" | "errors" | "joined" | "already" | "full";
@@ -123,7 +125,7 @@ const MAIN_FX = "mx-auto box-border flex flex-col px-4 pt-10 pb-12 animate-[li-p
 const FIELD = `[&_:is(input,select)]:box-border [&_:is(input,select)]:h-12 [&_:is(input,select)]:w-full [&_:is(input,select)]:rounded-[12px] [&_:is(input,select)]:border [&_:is(input,select)]:border-[#7f9292] [&_:is(input,select)]:bg-white [&_:is(input,select)]:px-4 [&_:is(input,select)]:font-[Figtree,sans-serif] [&_:is(input,select)]:text-[16px] [&_:is(input,select)]:leading-[normal] [&_:is(input,select)]:text-[#0f3d40] [&_:is(input,select)]:transition-[border-color,box-shadow] [&_:is(input,select)]:scroll-mt-24 [&_:is(input,select)]:duration-150 [&_:is(input,select):hover]:border-[#4e6667] [&_:is(input,select):focus]:border-[#1b7f88] [&_:is(input,select):focus]:outline-2 [&_:is(input,select):focus]:outline-offset-2 [&_:is(input,select):focus]:outline-[#0f3d40] [&_select]:cursor-pointer [&_select]:appearance-none [&_select]:bg-[url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%234e6667' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")] [&_select]:bg-[length:20px_20px] [&_select]:bg-[position:right_14px_center] [&_select]:bg-no-repeat [&_select]:pr-11`;
 const FLD = `flex flex-col gap-1.5 [&_label]:text-[15px] [&_label]:font-semibold ${FIELD}`;
 const C = {
-  head: "sticky top-0 z-[3] border-b border-[#e4e1d8] bg-[#fffaf0] [&>div]:mx-auto [&>div]:flex [&>div]:h-16 [&>div]:w-full [&>div]:max-w-[1120px] [&>div]:items-center [&>div]:gap-1 [&>div]:px-4 in-[.in-desk]:[&>div]:gap-3 in-[.in-desk]:[&>div]:h-[72px] in-[.in-desk]:[&>div]:px-10",
+  head: "sticky top-0 z-[3] border-b border-[#e4e1d8] bg-[#fffaf0] [&>div]:mx-auto [&>div]:flex [&>div]:h-16 [&>div]:w-full [&>div]:max-w-[1120px] [&>div]:items-center [&>div]:gap-1 [&>div]:px-4 max-[350px]:[&>div]:px-2 in-[.in-desk]:[&>div]:gap-3 in-[.in-desk]:[&>div]:h-[72px] in-[.in-desk]:[&>div]:px-10",
   langTrack: "inline-flex h-12 items-center rounded-full border border-[#7f9292] bg-white p-1",
   langBtn: `h-10 min-w-10 cursor-pointer rounded-full px-1.5 in-[.in-desk]:min-w-11 in-[.in-desk]:px-2 font-[Figtree,sans-serif] text-[13px] font-bold text-[#0f3d40] transition-colors duration-150 aria-pressed:bg-[#0f3d40] aria-pressed:text-white ${FOCUS}`,
   link: `cursor-pointer bg-transparent p-0 font-semibold text-[#176f77] underline decoration-[#176f77]/40 underline-offset-4 hover:decoration-[#176f77] ${FOCUS}`,
@@ -276,7 +278,9 @@ function useInterest({ state = "page", lang: lang0 = "en", dev, compact, onJoin,
     const el = scroll.current; if (!el) return;
     el.style.scrollPaddingTop = scr === "page" ? "88px" : "";
     el.style.scrollPaddingBottom = bar ? "80px" : "";
-    el.style.paddingBottom = bar ? "72px" : "";
+    /* 20 Dec 2026: no bottom padding for the bar. A sticky element stops at the scroll box's padding edge, so the
+       old 72px padding lifted the bar 72px off the bottom with text showing under it. The bar is hidden by the end
+       of the page anyway (it hides once the form is reached). */
   }, [bar, scr, compact]);
 
   /* privacy sheet: focus moves in when it opens, Tab stays inside, focus goes back when it closes */
@@ -450,8 +454,10 @@ function useInterest({ state = "page", lang: lang0 = "en", dev, compact, onJoin,
       <FooterV4 t={t} lang={lang} onPrivacy={openSheet} onSignIn={toSignIn} onCheck={toCheck} />
       {/* phone: the slim join bar, sticky to the bottom of the page's own scroll box (zero height, so it takes no room) */}
       <div className="sticky bottom-0 z-[3] h-0 in-[.in-desk]:hidden">
-        <div className={`absolute inset-x-0 bottom-0 border-t border-[#e4e1d8] bg-[#fffaf0]/95 px-4 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] backdrop-blur transition-[translate,opacity] duration-200 ease-out motion-reduce:transition-none ${bar ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0"}`} aria-hidden={!bar}>
-          <button type="button" tabIndex={bar ? 0 : -1} className={`${CTA} w-full`} onClick={toForm}>{t("Join the list", "Daftar sekarang")}<Arrow /></button>
+        {/* 20 Dec 2026 (Alvaro: "it's not really floating, there's background around it"): no cream band any more,
+            just the button floating over the page, with a soft shadow so it still reads on the dark sections */}
+        <div className={`pointer-events-none absolute inset-x-0 bottom-0 px-4 pb-[max(16px,calc(env(safe-area-inset-bottom)+8px))] transition-[translate,opacity] duration-200 ease-out motion-reduce:transition-none ${bar ? "translate-y-0 opacity-100" : "translate-y-[calc(100%+8px)] opacity-0"}`} aria-hidden={!bar}>
+          <button type="button" tabIndex={bar ? 0 : -1} className={`${CTA} w-full shadow-[0_4px_0_#0a2a2c,0_12px_28px_rgba(10,42,44,.28)] ${bar ? "pointer-events-auto" : ""}`} onClick={toForm}>{t("Join the list", "Daftar sekarang")}<Arrow /></button>
         </div>
       </div>
     </>
@@ -498,7 +504,7 @@ function useInterest({ state = "page", lang: lang0 = "en", dev, compact, onJoin,
 
   /* placeholders go through V like every other one on the page, so they show as dashed gold chips (F-092) */
   const privRows: [string, ReactNode][] = [
-    [t("Who we are", "Siapa kami"), <>{t("NextScholar, a practice platform for the ASEAN Scholarship, run by former ASEAN scholars. Contact: ", "NextScholar, platform latihan untuk Beasiswa ASEAN, dijalankan oleh alumni penerima Beasiswa ASEAN. Kontak: ")}nextscholar1@gmail.com.</>],
+    [t("Who we are", "Siapa kami"), <>{t("NextScholar, a practice platform for the ASEAN Scholarship, run by ASEAN scholars at NUS. Contact: ", "NextScholar, platform latihan untuk Beasiswa ASEAN, dijalankan oleh penerima Beasiswa ASEAN di NUS. Kontak: ")}nextscholar1@gmail.com.</>],
     [t("What we collect", "Data yang kami kumpulkan"), t("The parent's name and WhatsApp number, the child's grade, whether a parent or student filled in the form, whether you'd like to try the early version, the date you agreed, and which link brought you (for example Instagram).", "Nama dan nomor WhatsApp orang tua, kelas anak, apakah formulir diisi orang tua atau siswa, apakah Anda ingin mencoba versi awal, tanggal Anda setuju, dan tautan yang membawa Anda (misalnya Instagram).")],
     [t("Why", "Untuk apa"), t("To send the 2027 registration alert and checklist, 3 to 5 messages about the early version and launch, and to offer you a place in the early version if you asked for one.", "Untuk mengirim pengingat pendaftaran 2027 dan daftar periksa, 3 sampai 5 pesan tentang versi awal dan peluncuran, serta menawarkan tempat di versi awal jika Anda memintanya.")],
     [t("Who sees it", "Siapa yang melihat"), <>{t("Only the NextScholar team. We never sell it or share it with schools, MOE or other companies. ", "Hanya tim NextScholar. Kami tidak pernah menjual atau membagikannya ke sekolah, MOE, atau perusahaan lain. ")}{t("Our hosting providers store it for us.", " menyimpannya untuk kami.")}</>],
@@ -527,7 +533,8 @@ function useInterest({ state = "page", lang: lang0 = "en", dev, compact, onJoin,
     /** the sample state the page is in now (the reviewer bar's Screen switch) */
     cur, view, open,
     /** the page or the thanks screen, to put in the scroll box */
-    content: scr === "thanks" ? thanks : page,
+    /* 21 Dec 2026: the dark mode rules ride along with the page and the thanks screen (they wait for data-theme="dark") */
+    content: <><style>{LANDING_DARK_CSS}</style>{scr === "thanks" ? thanks : page}</>,
     sheet, toast, onKey, scrollRef,
   };
 }
@@ -556,7 +563,8 @@ export function InterestPage({ lang = "en", onJoin, onAction, onClose }: {
   const compact = usePvCompact();
   return <InterestCore lang={lang} dev={compact ? "phone" : "desk"} compact={compact} onJoin={onJoin} onAction={onAction} onClose={onClose} frame={(p) => (
     <StageLayer layer="intPage" label="Interest page" z={72} lang={p.lang}>
-      <div className="contents" onKeyDown={p.onKey}>
+      {/* ns-land: the landing's dark mode applies inside this wrapper only (./interest/landing-dark.ts) */}
+      <LandingTheme onKeyDown={p.onKey}>
         {compact ? (
           <div className="flex min-h-0 flex-col">
             <div className="pv-phone relative flex min-h-0 flex-1 flex-col bg-[#fffaf0]">
@@ -574,7 +582,7 @@ export function InterestPage({ lang = "en", onJoin, onAction, onClose }: {
             <PvToast text={p.toast} />
           </div>
         )}
-      </div>
+      </LandingTheme>
     </StageLayer>
   )} />;
 }
