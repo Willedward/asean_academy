@@ -49,6 +49,37 @@ function backupKey(draftId: string): string {
   return `nextscholar:english-essay-draft:${draftId}`;
 }
 
+/** The server's pre-submit checks are written for staff ("will be snapshotted", "immutable snapshot"). Learners get
+ *  the same facts in plain words; a check this list doesn't know keeps the server's own message. */
+export function learnerCheckText(
+  check: EnglishEssayPreSubmitResponse["checks"][number],
+  review: Pick<EnglishEssayPreSubmitResponse, "word_count" | "paragraph_count">,
+  minutes: number,
+): string {
+  const ok = check.status === "pass" || check.status === "info";
+  const words = `${review.word_count} ${review.word_count === 1 ? "word" : "words"}`;
+  switch (check.check_key) {
+    case "revision_snapshot":
+      return "We keep a copy of this version. You can keep writing afterwards.";
+    case "content_present":
+      return ok ? "Your essay has words in it." : "Write some words first, and wait for them to save.";
+    case "content_encoding":
+      return ok ? "No hidden characters." : "Your essay has hidden characters we can't keep. Retype the part you pasted, then check again.";
+    case "word_count_integrity":
+      return ok ? `We counted ${words}.` : "The word count didn't match. Wait for your essay to save, then check again.";
+    case "response_length":
+      return ok ? `This version has ${words}.` : "This is quite short. You can still hand it in.";
+    case "paragraph_structure":
+      return ok
+        ? `It has ${review.paragraph_count} paragraphs.`
+        : "We found only one paragraph. Check how your essay is split up before you hand it in.";
+    case "timing_context":
+      return `${minutes} minutes is a guide for practice. We don't time your writing.`;
+    default:
+      return check.message;
+  }
+}
+
 export function countEssayWords(text: string): number {
   return text.match(/[A-Za-z0-9]+(?:[’'-][A-Za-z0-9]+)*/g)?.length ?? 0;
 }
@@ -198,6 +229,41 @@ export function EnglishEssayDraftEditor({
     saveState,
   ]);
 
+  /* After a dropped connection, save again by itself when the browser is back online (and every 20 seconds while
+     the save keeps failing), so Hand in does not stay locked until the learner finds the retry button. */
+  useEffect(() => {
+    if (saveState !== "offline") return;
+    const retry = () => {
+      setSaveState("local");
+      setRetryNonce((value) => value + 1);
+    };
+    window.addEventListener("online", retry);
+    const timer = window.setInterval(retry, 20_000);
+    return () => {
+      window.removeEventListener("online", retry);
+      window.clearInterval(timer);
+    };
+  }, [saveState]);
+
+  /** Two tabs: keep this tab's text over the newer saved copy (the other tab's words are replaced). */
+  async function keepThisCopy() {
+    try {
+      const latest = await getEnglishEssayDraft(initialDraft.draft_id);
+      setLastServerBody(latest.body);
+      setEditRevision(latest.edit_revision);
+      setUpdatedAt(latest.updated_at);
+      setPreSubmit(null);
+      setConfirmed(false);
+      setSubmissionError(null);
+      /* the autosave sends this text on top of the latest revision */
+      setSaveState(latest.body === bodyRef.current ? "saved" : "local");
+      if (latest.body === bodyRef.current)
+        window.localStorage.removeItem(backupKey(initialDraft.draft_id));
+    } catch {
+      setSaveState("offline");
+    }
+  }
+
   async function loadServerCopy() {
     try {
       const latest = await getEnglishEssayDraft(initialDraft.draft_id);
@@ -281,6 +347,13 @@ export function EnglishEssayDraftEditor({
   }[saveState];
   const StatusIcon = status.icon;
   const learner = useEssayLearnerView();
+  const LEARNER_STATUS: Partial<Record<SaveState, string>> = {
+    saved: "Saved",
+    local: "Saved on this device",
+    offline: "Saved on this device. We'll save it online when you're back.",
+    conflict: "You changed this essay in another tab too",
+  };
+  const statusText = learner ? (LEARNER_STATUS[saveState] ?? status.text) : status.text;
 
   return (
     <div className="flex flex-col gap-5">
@@ -294,14 +367,20 @@ export function EnglishEssayDraftEditor({
       ) : null}
       {saveState === "conflict" ? (
         <Callout role="status" tone="amber" icon={AlertTriangle}>
-          <strong>Your text has not been overwritten.</strong>
+          <strong>{learner ? "Nothing has been lost yet." : "Your text has not been overwritten."}</strong>
           <span>
-            A newer remote revision exists. Copy your current text if needed,
-            then load the latest saved copy before continuing.
+            {learner
+              ? "This essay was saved from another tab or device. Keep the words in this tab, or open the other saved version. The one you don't pick is replaced."
+              : "A newer remote revision exists. Keep this tab's text (it replaces the newer revision), or load the latest saved copy (it replaces this tab's text)."}
           </span>
-          <Button onClick={() => void loadServerCopy()}>
-            Load latest saved copy
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button onClick={() => void keepThisCopy()}>
+              {learner ? "Keep this tab's words" : "Keep this tab's text"}
+            </Button>
+            <Button onClick={() => void loadServerCopy()}>
+              {learner ? "Open the other version" : "Load latest saved copy"}
+            </Button>
+          </div>
         </Callout>
       ) : null}
       <section className="flex flex-col gap-2">
@@ -371,7 +450,7 @@ export function EnglishEssayDraftEditor({
               role="status"
               className={`ml-auto inline-flex items-center gap-1.5 text-sm font-semibold ${status.tone}`}
             >
-              <StatusIcon size={15} aria-hidden /> {learner && saveState === "saved" ? "Saved" : status.text}
+              <StatusIcon size={15} aria-hidden /> {statusText}
             </span>
           </div>
           {guidance ? (
@@ -396,12 +475,13 @@ export function EnglishEssayDraftEditor({
                 setRetryNonce((value) => value + 1);
               }}
             >
-              Retry remote save
+              {learner ? "Try saving again" : "Retry remote save"}
             </Button>
           ) : null}
           <Muted className="text-xs">
-            Remote edit revision {editRevision} · Last remote save{" "}
-            {savedLabel(updatedAt)}
+            {learner
+              ? `Last saved ${savedLabel(updatedAt)}`
+              : `Remote edit revision ${editRevision} · Last remote save ${savedLabel(updatedAt)}`}
           </Muted>
         </Card>
       </div>
@@ -494,7 +574,7 @@ export function EnglishEssayDraftEditor({
                         className="mt-0.5 shrink-0"
                         aria-hidden
                       />
-                      <span>{check.message}</span>
+                      <span>{learner ? learnerCheckText(check, preSubmit, initialDraft.prompt.time_limit_minutes) : check.message}</span>
                     </li>
                   );
                 })}
