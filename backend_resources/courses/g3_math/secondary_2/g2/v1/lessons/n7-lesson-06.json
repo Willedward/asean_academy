@@ -966,7 +966,15 @@
         },
         {
           "type": "text",
-          "text": ". Enter the number only. For a negative number, type the minus sign first, for example "
+          "text": ". Type only the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ", not the inequality. For a negative number, type the minus sign first, for example "
         },
         {
           "type": "inline_math",
@@ -1231,7 +1239,7 @@
           ]
         }
       ],
-      "verification_note": "(a) x = 3: 4 × 4 − 3 × (−1) = 16 + 3 = 19 < 20, true. x = 4: 4 × 5 − 3 × (−2) = 20 + 6 = 26 < 20, false. (b) x = −1: 0 ÷ 2 − (−3) ÷ 3 = 0 + 1 = 1 ≥ 1, true. x = −2: −1 ÷ 2 − (−4) ÷ 3 = −0.5 + 1.33… = 0.83… ≥ 1, false."
+      "verification_note": "(a) x = 3: 4 × 4 − 3 × (−1) = 16 + 3 = 19 < 20, true. x = 4: 4 × 5 − 3 × (−2) = 20 + 6 = 26 < 20, false. (b) x = −1: 0 ÷ 2 − (−3) ÷ 3 = 0 + 1 = 1 ≥ 1, true. x = −2: −1/2 − (−4/3) = −1/2 + 4/3 = 5/6, which is less than 1, so false."
     },
     {
       "stable_key": "n7-06-errors",
@@ -1601,7 +1609,7 @@
       "stable_key": "n7-06-example-4",
       "position": 12,
       "type": "worked_example",
-      "title": "Example 4: solving a double inequality",
+      "title": "Example 4: solving a double inequality and finding its constants",
       "prompt": [
         {
           "type": "text",
@@ -1621,7 +1629,63 @@
         },
         {
           "type": "text",
-          "text": ". Find the sum of the integers that satisfy it."
+          "text": ". Find the sum of the integers that satisfy it.\n(c) The number line in part (a), "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4 < x \\le 3"
+        },
+        {
+          "type": "text",
+          "text": ", is also the solution of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p < 3x - 1 \\le q"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "q"
+        },
+        {
+          "type": "text",
+          "text": ".\n(d) The same number line is the solution of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-7 < kx + 1 \\le 7"
+        },
+        {
+          "type": "text",
+          "text": ", where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " is a positive number. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "steps": [
@@ -1663,7 +1727,7 @@
             },
             {
               "type": "text",
-              "text": "That is 7 integers. Why not count "
+              "text": "That is 7 integers. You could also work out "
             },
             {
               "type": "inline_math",
@@ -1671,7 +1735,7 @@
             },
             {
               "type": "text",
-              "text": " and stop: that shortcut only works here because exactly one end is included. Listing is safer."
+              "text": ". This shortcut only works when exactly one end is included, so listing is safer."
             }
           ]
         },
@@ -1745,9 +1809,139 @@
               "text": " and 1 cancel, so only the 2 is left."
             }
           ]
+        },
+        {
+          "position": 6,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Each end of the number line comes from its own part of the double inequality. The left end, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = -4"
+            },
+            {
+              "type": "text",
+              "text": ", makes the left part equal. The right end, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 3"
+            },
+            {
+              "type": "text",
+              "text": ", makes the right part equal."
+            },
+            {
+              "type": "display_math",
+              "latex": "p = 3(-4) - 1 = -13 \\qquad q = 3(3) - 1 = 8"
+            },
+            {
+              "type": "text",
+              "text": "Why this works: at a boundary the two sides are equal, as in a single inequality. Also check the circles: the open circle at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4"
+            },
+            {
+              "type": "text",
+              "text": " matches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "<"
+            },
+            {
+              "type": "text",
+              "text": ", and the filled circle at 3 matches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\le"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 7,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) Use one end to find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": ". At "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 3"
+            },
+            {
+              "type": "text",
+              "text": " the right part is equal."
+            },
+            {
+              "type": "display_math",
+              "latex": "3k + 1 = 7 \\quad\\Rightarrow\\quad 3k = 6 \\quad\\Rightarrow\\quad k = 2"
+            },
+            {
+              "type": "text",
+              "text": "Now check the other end with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = 2"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times (-4) + 1 = -7"
+            },
+            {
+              "type": "text",
+              "text": ". It matches the left part, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = 2"
+            },
+            {
+              "type": "text",
+              "text": " is right. Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " must be positive here: if "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " were negative, dividing by it would reverse both signs, and the left end of the answer would come from the right part."
+            }
+          ]
         }
       ],
-      "verification_note": "(a) x = 3: 2 × 3 + 5 = 11, and −3 < 11 ≤ 11 is true. x = −4: 2 × (−4) + 5 = −3, and −3 < −3 is false. (b) x = 2: 7 − 6 = 1, and 1 ≤ 1 < 13 is true. x = −2: 7 + 6 = 13, and 13 < 13 is false."
+      "verification_note": "(a) x = 3: 2 × 3 + 5 = 11, and −3 < 11 ≤ 11 is true. x = −4: 2 × (−4) + 5 = −3, and −3 < −3 is false. (b) x = 2: 7 − 6 = 1, and 1 ≤ 1 < 13 is true. x = −2: 7 + 6 = 13, and 13 < 13 is false. (c) −13 < 3x − 1 ≤ 8 gives −12 < 3x ≤ 9, so −4 < x ≤ 3. (d) −7 < 2x + 1 ≤ 7 gives −8 < 2x ≤ 6, so −4 < x ≤ 3."
     },
     {
       "stable_key": "n7-06-recall-count",
@@ -1901,11 +2095,11 @@
         },
         {
           "type": "inline_math",
-          "latex": "19 - 3x > 10"
+          "latex": "17 - 2x > 9"
         },
         {
           "type": "text",
-          "text": ". She drew a filled circle at 3 and shaded to the right. What is wrong?"
+          "text": ". She drew a filled circle at 4 and shaded to the right. What is wrong?"
         }
       ],
       "steps": [
@@ -2049,11 +2243,11 @@
           "content": [
             {
               "type": "text",
-              "text": "(c) Solve it correctly. Subtract 19, then divide by "
+              "text": "(c) Solve it correctly. Subtract 17, then divide by "
             },
             {
               "type": "inline_math",
-              "latex": "-3"
+              "latex": "-2"
             },
             {
               "type": "text",
@@ -2061,7 +2255,7 @@
             },
             {
               "type": "display_math",
-              "latex": "-3x > -9 \\quad\\Rightarrow\\quad x < 3"
+              "latex": "-2x > -8 \\quad\\Rightarrow\\quad x < 4"
             }
           ]
         },
@@ -2070,7 +2264,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The correct number line has an open circle at 3 (because of "
+              "text": "The correct number line has an open circle at 4 (because of "
             },
             {
               "type": "inline_math",
@@ -2078,20 +2272,28 @@
             },
             {
               "type": "text",
-              "text": ") and is shaded to the left (because of \"less than\"). Dewi's circle is wrong and her direction is wrong. Both mistakes come from one cause: she used "
+              "text": ") and is shaded to the left (because of \"less than\"). Dewi's picture shows "
             },
             {
               "type": "inline_math",
-              "latex": "x \\ge 3"
+              "latex": "x \\ge 4"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". She made two mistakes. She forgot to reverse the sign, so her direction is wrong. She also used a filled circle for "
+            },
+            {
+              "type": "inline_math",
+              "latex": ">"
+            },
+            {
+              "type": "text",
+              "text": ", so her circle is wrong."
             }
           ]
         }
       ],
-      "verification_note": "(a) With b = 8: x = 3 gives 9 + 8 = 17 ≤ 17, true, and x = 4 gives 20 ≤ 17, false. (b) With p = 12: x = 0 gives 12 > 6, true, and x = 3 gives 6 > 6, false. (c) x = 0 is inside x < 3 and gives 19 > 10, true; x = 4 is in Dewi's region and gives 7 > 10, false."
+      "verification_note": "(a) With b = 8: x = 3 gives 9 + 8 = 17 ≤ 17, true, and x = 4 gives 20 ≤ 17, false. (b) With p = 12: x = 0 gives 12 > 6, true, and x = 3 gives 6 > 6, false. (c) x = 0 is inside x < 4 and gives 17 > 9, true; x = 5 is in Dewi's region and gives 7 > 9, false. x = 4 gives 9 > 9, false, so the circle at 4 must be open."
     },
     {
       "stable_key": "n7-06-recall-constant",
@@ -2487,11 +2689,11 @@
             },
             {
               "type": "inline_math",
-              "latex": "8.5\\ldots"
+              "latex": "\\frac{60}{7}"
             },
             {
               "type": "text",
-              "text": ", and 8 is too small. \"First time\" means the least whole number that works."
+              "text": ", which is between 8 and 9. So 8 is too small. \"First time\" means the least whole number that works."
             }
           ]
         }
@@ -2718,7 +2920,7 @@
         },
         {
           "type": "text",
-          "text": "\n\nNumber lines in questions. If a question shows a number line and asks for a constant, read off the boundary, put it into the inequality as if it were an equation, and solve. Then check that the direction matches."
+          "text": "\n\nNumber lines in questions. If a question shows a number line and asks for a constant, read off the boundary, put it into the inequality as if it were an equation, and solve. Then check that the direction matches. For a double inequality, use each end of the number line with its own part."
         },
         {
           "type": "text",

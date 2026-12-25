@@ -768,7 +768,7 @@
         },
         {
           "type": "text",
-          "text": " by factorising. Enter the larger root only."
+          "text": " by factorising. Enter the larger root only. Type one number, not both roots."
         }
       ],
       "response": {
@@ -1068,7 +1068,7 @@
         },
         {
           "type": "text",
-          "text": ". Enter the larger root only."
+          "text": ". Enter the larger root only. Type one number, not both roots."
         }
       ],
       "response": {
@@ -2043,7 +2043,7 @@
         },
         {
           "type": "text",
-          "text": ". Enter the smaller root only. For a decimal, you can type a point or a comma, for example 3.5 or 3,5."
+          "text": ". Enter the smaller root only. Type one number, not both roots. For a decimal, you can type a point or a comma, for example 3.5 or 3,5."
         }
       ],
       "response": {
@@ -2314,6 +2314,10 @@
           "position": 4,
           "content": [
             {
+              "type": "text",
+              "text": "Factorise and set each factor equal to 0."
+            },
+            {
               "type": "display_math",
               "latex": "(n + 14)(n - 12) = 0 \\quad\\Rightarrow\\quad n = -14 \\ \\text{ or } \\ n = 12"
             },
@@ -2360,6 +2364,34 @@
           "position": 6,
           "content": [
             {
+              "type": "text",
+              "text": "Factorise: the numbers with product 3 and sum "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4"
+            },
+            {
+              "type": "text",
+              "text": " are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3"
+            },
+            {
+              "type": "text",
+              "text": ". Set each factor equal to 0."
+            },
+            {
               "type": "display_math",
               "latex": "(t - 1)(t - 3) = 0 \\quad\\Rightarrow\\quad t = 1 \\ \\text{ or } \\ t = 3"
             },
@@ -2380,7 +2412,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The product of two consecutive positive integers is 132. Find the larger integer. Enter the number only."
+          "text": "The product of two consecutive positive integers is 132. Find the larger integer. Type one number, not both integers."
         }
       ],
       "response": {
@@ -2538,7 +2570,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiply every term by "
+              "text": "Subtract the fractions first, as in the algebraic fractions lesson. The common denominator is "
             },
             {
               "type": "inline_math",
@@ -2546,16 +2578,69 @@
             },
             {
               "type": "text",
-              "text": " to clear the fractions."
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "240(n + 4) - 240n = 5n(n + 4) \\quad\\Rightarrow\\quad 960 = 5n^2 + 20n"
+              "latex": "\\frac{240(n + 4) - 240n}{n(n + 4)} = 5 \\quad\\Rightarrow\\quad \\frac{960}{n(n + 4)} = 5"
+            },
+            {
+              "type": "text",
+              "text": "Why: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "240(n + 4) - 240n = 240n + 960 - 240n = 960"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
         {
           "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Now the left side is one fraction. Multiply both sides by its denominator, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n(n + 4)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "960 = 5n(n + 4) \\quad\\Rightarrow\\quad 960 = 5n^2 + 20n"
+            },
+            {
+              "type": "text",
+              "text": "Why this is allowed: it is like clearing a number denominator. Multiplying both sides by the same amount keeps the balance, as long as that amount is not 0. Here "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n + 4"
+            },
+            {
+              "type": "text",
+              "text": " are numbers of people, so they are not 0."
+            }
+          ]
+        },
+        {
+          "position": 4,
           "content": [
             {
               "type": "text",
@@ -2596,8 +2681,12 @@
           ]
         },
         {
-          "position": 4,
+          "position": 5,
           "content": [
+            {
+              "type": "text",
+              "text": "Factorise and set each factor equal to 0."
+            },
             {
               "type": "display_math",
               "latex": "(n + 16)(n - 12) = 0 \\quad\\Rightarrow\\quad n = -16 \\ \\text{ or } \\ n = 12"
@@ -2609,7 +2698,7 @@
           ]
         },
         {
-          "position": 5,
+          "position": 6,
           "content": [
             {
               "type": "text",
@@ -2638,11 +2727,11 @@
           ]
         },
         {
-          "position": 6,
+          "position": 7,
           "content": [
             {
               "type": "text",
-              "text": "Multiply every term by "
+              "text": "Subtract the fractions in the same way. The common denominator is "
             },
             {
               "type": "inline_math",
@@ -2650,16 +2739,53 @@
             },
             {
               "type": "text",
-              "text": ", then make one side 0."
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "120(v + 10) - 120v = 1200"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "120(v + 10) - 120v = v(v + 10) \\quad\\Rightarrow\\quad 1200 = v^2 + 10v \\quad\\Rightarrow\\quad v^2 + 10v - 1200 = 0"
+              "latex": "\\frac{1200}{v(v + 10)} = 1"
             }
           ]
         },
         {
-          "position": 7,
+          "position": 8,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiply both sides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v(v + 10)"
+            },
+            {
+              "type": "text",
+              "text": ", which is not 0 because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v"
+            },
+            {
+              "type": "text",
+              "text": " is a speed. Then make one side 0."
+            },
+            {
+              "type": "display_math",
+              "latex": "1200 = v(v + 10) \\quad\\Rightarrow\\quad 1200 = v^2 + 10v \\quad\\Rightarrow\\quad v^2 + 10v - 1200 = 0"
+            }
+          ]
+        },
+        {
+          "position": 9,
           "content": [
             {
               "type": "text",
@@ -2874,11 +3000,11 @@
         },
         {
           "type": "text",
-          "text": "\n\nMistake 8: clearing fractions in only some terms.\nWrong working: \""
+          "text": "\n\nMistake 8: multiplying only one side.\nWrong working: \""
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{240}{n} - \\frac{240}{n + 4} = 5"
+          "latex": "\\frac{960}{n(n + 4)} = 5"
         },
         {
           "type": "text",
@@ -2894,11 +3020,11 @@
         },
         {
           "type": "inline_math",
-          "latex": "240(n + 4) - 240n = 5"
+          "latex": "960 = 5"
         },
         {
           "type": "text",
-          "text": "\".\nWhy it is wrong: the 5 must be multiplied by "
+          "text": "\".\nWhy it is wrong: both sides must be multiplied by "
         },
         {
           "type": "inline_math",
@@ -2906,7 +3032,7 @@
         },
         {
           "type": "text",
-          "text": " too: "
+          "text": ", so the 5 becomes "
         },
         {
           "type": "inline_math",
@@ -2914,7 +3040,7 @@
         },
         {
           "type": "text",
-          "text": ".\nHow to spot it: after clearing fractions, every term should have changed, including the number on the right."
+          "text": ".\nHow to spot it: after you multiply, both sides should have changed. If one side is still a plain number, check it."
         }
       ]
     },
@@ -3062,7 +3188,7 @@
         },
         {
           "type": "text",
-          "text": " or 0.5. Type large numbers without spaces or commas, for example 240000."
+          "text": " or 0.5. Type large numbers without spaces or commas, for example 240000. When a question asks for one root, type one number only. When a question asks for two values, type them with a comma and a space, such as 2, 4. A comma between digits with no space, such as 2,4, is read as the decimal 2.4."
         }
       ]
     },
@@ -3090,7 +3216,7 @@
         },
         {
           "type": "text",
-          "text": " as one root. Find the other root. Enter the number only."
+          "text": " as one root. Find the other root. Type one number only."
         }
       ],
       "response": {
@@ -3154,11 +3280,43 @@
         },
         {
           "type": "text",
-          "text": ". The other root is 6. Quicker way: the two roots multiply to 12, the number term, so the other root is "
+          "text": ". The other root is 6. Another way, from factorising: if the other root is "
         },
         {
           "type": "inline_math",
-          "latex": "12 \\div 2 = 6"
+          "latex": "r"
+        },
+        {
+          "type": "text",
+          "text": ", the factors are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 2)(x - r)"
+        },
+        {
+          "type": "text",
+          "text": ". Their number term is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-2) \\times (-r) = 2r"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2r = 12"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r = 6"
         },
         {
           "type": "text",
@@ -3309,7 +3467,7 @@
       "kind": "chart",
       "format": "svg",
       "path": "assets/n7-lesson-09-roots-r3.svg",
-      "alt_text": "Graph of y = x² − 2x − 3 for x from −3 to 5. The curve is a U shape with its lowest point at (1, −4). It crosses the x-axis at the marked points (−1, 0) and (3, 0), which are the roots of x² − 2x − 3 = 0.",
+      "alt_text": "Graph of y = x² − 2x − 3 for x from −3 to 5. The curve is a U shape with its lowest point at (1, −4). It crosses the x-axis at the two marked points where x = −1 and x = 3, which are the roots of x² − 2x − 3 = 0. The lowest point is labelled (1, −4).",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
         "diagram_kind": "parabola_graph",
@@ -3325,17 +3483,10 @@
           "y_max": 6,
           "points": [
             {
-              "x": -1,
-              "label": 1,
-              "dx": -12,
-              "dy": -14,
-              "anchor": "end"
+              "x": -1
             },
             {
-              "x": 3,
-              "label": 1,
-              "dx": 12,
-              "dy": -14
+              "x": 3
             },
             {
               "x": 1,
@@ -3345,7 +3496,7 @@
             }
           ],
           "title": "The roots of x² − 2x − 3 = 0",
-          "alt_text": "Graph of y = x² − 2x − 3 for x from −3 to 5. The curve is a U shape with its lowest point at (1, −4). It crosses the x-axis at the marked points (−1, 0) and (3, 0), which are the roots of x² − 2x − 3 = 0."
+          "alt_text": "Graph of y = x² − 2x − 3 for x from −3 to 5. The curve is a U shape with its lowest point at (1, −4). It crosses the x-axis at the two marked points where x = −1 and x = 3, which are the roots of x² − 2x − 3 = 0. The lowest point is labelled (1, −4)."
         },
         "viewbox": [
           720,
@@ -3553,7 +3704,7 @@
           "y_max": 6.0
         }
       },
-      "sha256": "e391906301b258424109ae5718295a5f7698b08f0f34361dbb3a84a3ab616548",
+      "sha256": "2a3a6160ec6f1bd006ac513b01741ca5be4dd3409d8e22ad12b0c6c1cbc03da9",
       "width": 720,
       "height": 535
     }
