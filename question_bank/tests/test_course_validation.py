@@ -185,8 +185,11 @@ def test_integrated_secondary_2_n5_lessons_meet_the_depth_gate(repository_root):
         assert lesson.position == position
         assert lesson.outcomes == [f"5.{position + 8}"]
         assert lesson_note_depth_shortfalls(lesson) == []
-        # Only the expansion lesson has a teaching diagram: the grid method.
-        expected_assets = ["n5-lesson-09-grid"] if lesson.stable_key == "n5-lesson-09" else []
+        # Only the expansion and identities lessons have a teaching diagram: the grid method.
+        expected_assets = {
+            "n5-lesson-09": ["n5-lesson-09-grid"],
+            "n5-lesson-12": ["n5-lesson-12-square-grid"],
+        }.get(lesson.stable_key, [])
         assert [asset.asset_key for asset in lesson.assets] == expected_assets
         for asset in lesson.assets:
             asset_path = course_root / asset.path
