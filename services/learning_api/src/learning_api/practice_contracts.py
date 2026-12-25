@@ -41,6 +41,21 @@ class PracticeSessionResponse(ApiModel):
     development_drafts: bool
 
 
+class PracticeSessionQuestionResult(ApiModel):
+    """One resolved question of a session, for the result screen (no answers)."""
+
+    position: int
+    stable_key: str
+    title: str
+    outcome_code: str
+    status: Literal["correct", "incorrect", "gave_up"]
+    marks_awarded: int
+    marks_available: int
+    incorrect_attempts: int
+    highest_hint_stage: int
+    seconds: float
+
+
 class PracticeSessionSummary(ApiModel):
     session_id: str
     status: Literal["active", "completed"]
@@ -54,6 +69,10 @@ class PracticeSessionSummary(ApiModel):
     unit_key: str | None = None
     mode: PracticeMode
     development_drafts: bool
+    questions: list[PracticeSessionQuestionResult] = Field(
+        default_factory=list,
+        description="Resolved questions in paper order. Only GET /practice-sessions/{id} fills this.",
+    )
 
 
 class QuestionPartResponse(ApiModel):

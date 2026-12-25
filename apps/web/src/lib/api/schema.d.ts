@@ -9238,6 +9238,35 @@ export interface components {
             /** Unavailable Reason */
             unavailable_reason?: ("content_not_reviewed" | "questions_not_published") | null;
         };
+        /**
+         * PracticeSessionQuestionResult
+         * @description One resolved question of a session, for the result screen (no answers).
+         */
+        PracticeSessionQuestionResult: {
+            /** Highest Hint Stage */
+            highest_hint_stage: number;
+            /** Incorrect Attempts */
+            incorrect_attempts: number;
+            /** Marks Available */
+            marks_available: number;
+            /** Marks Awarded */
+            marks_awarded: number;
+            /** Outcome Code */
+            outcome_code: string;
+            /** Position */
+            position: number;
+            /** Seconds */
+            seconds: number;
+            /** Stable Key */
+            stable_key: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "correct" | "incorrect" | "gave_up";
+            /** Title */
+            title: string;
+        };
         /** PracticeSessionResponse */
         PracticeSessionResponse: {
             /** Development Drafts */
@@ -9285,6 +9314,11 @@ export interface components {
             mode: "guided_practice" | "retry_review" | "checkpoint";
             /** Question Count */
             question_count: number;
+            /**
+             * Questions
+             * @description Resolved questions in paper order. Only GET /practice-sessions/{id} fills this.
+             */
+            questions?: components["schemas"]["PracticeSessionQuestionResult"][];
             /** Resolved Count */
             resolved_count: number;
             /** Session Id */

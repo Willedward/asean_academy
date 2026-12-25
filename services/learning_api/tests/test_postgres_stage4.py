@@ -949,6 +949,17 @@ def test_authenticated_postgres_practice_is_idempotent_immutable_and_isolated():
     assert attempt.status_code == 200
     assert attempt.json() == attempt_replay.json()
 
+    # the result screen lists every resolved question, even after a reload (glitch maths #3)
+    summary = _request(
+        app, "GET", f"/api/v1/practice-sessions/{first.json()['session_id']}", "learner-a"
+    ).json()
+    assert [row["stable_key"] for row in summary["questions"]] == [question_key]
+    row = summary["questions"][0]
+    assert row["status"] == "correct"
+    assert row["marks_awarded"] == row["marks_available"] > 0
+    assert row["incorrect_attempts"] == 0 and row["highest_hint_stage"] == 0
+    assert row["title"] and row["outcome_code"] and row["seconds"] >= 0
+
     with psycopg.connect(database_url) as connection:
         count = connection.execute(
             "select count(*) from attempts where student_id = %s", (learner_a,)

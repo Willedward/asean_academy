@@ -3,7 +3,18 @@
 import type { Question } from "../content/types";
 
 /** The parts of the API's session summary the result screen shows. */
-export interface LiveSessionSummary { question_count: number; correct_count: number; gave_up_count: number; resolved_count: number }
+export interface LiveSessionSummary {
+  question_count: number; correct_count: number; gave_up_count: number; resolved_count: number;
+  /** Every resolved question of the session (GET /practice-sessions/{id}), so the result survives a reload. */
+  questions?: LiveQuestionResult[];
+}
+
+/** One resolved question as the server recorded it (no answers). */
+export interface LiveQuestionResult {
+  position: number; stable_key: string; title: string; outcome_code: string;
+  status: "correct" | "incorrect" | "gave_up";
+  marks_awarded: number; marks_available: number; incorrect_attempts: number; highest_hint_stage: number; seconds: number;
+}
 
 /** The result of the last Check, per part in the screen's order. `error` is a format problem (not counted). */
 export interface LivePartResult { right: boolean; error: string | null; marksAwarded: number; marksAvailable: number }

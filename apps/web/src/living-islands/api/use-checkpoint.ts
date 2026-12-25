@@ -22,7 +22,7 @@ export type CheckpointApi = PracticeApi & {
 
 export const defaultCheckpointApi: CheckpointApi = { ...defaultPracticeApi, getProgress, createCheckpointSession };
 
-/** One question answered in this visit. Questions answered before a reload are not known to the browser. */
+/** One answered question: from the server's record of the session once the paper is done, else from this visit. */
 export interface CheckpointRow { position: number; key: string; title: string; outcome?: string; right: boolean }
 
 export interface CheckpointOutcome {
@@ -30,6 +30,9 @@ export interface CheckpointOutcome {
   /** The score of the last finished try, as a percentage. */
   lastPct: number | null;
   passingPct: number;
+  /** This session's own result: the server's rule (sync_checkpoint: correct / questions >= the pass mark), so an
+   *  old failed try still reads "Not passed" after a later pass (glitch maths #6). */
+  sessionPassed: boolean;
 }
 
 /** Why a checkpoint cannot be started, in words for the hornbill. */
@@ -47,7 +50,8 @@ export function useCheckpoint(sessionId: string, unitKey: string, api: Checkpoin
   const [message, setMessage] = useState<string | null>(null);
 
   /* the outcome comes from the server once every question is answered */
-  const { completed } = practice;
+  const { completed, summary } = practice;
+  const count = summary?.question_count ?? 0, correct = summary?.correct_count ?? 0;
   useEffect(() => {
     if (!completed) return;
     let live = true;
@@ -56,11 +60,12 @@ export function useCheckpoint(sessionId: string, unitKey: string, api: Checkpoin
         if (!live) return;
         const cp = p.checkpoints.find((c) => c.unit_key === unitKey);
         if (!cp) { setOutcomeError("The result could not be found. Your answers are saved."); return; }
-        setOutcome({ state: cp.state, lastPct: cp.last_percentage ?? null, passingPct: cp.passing_percentage });
+        const sessionPassed = count > 0 ? (100 * correct) / count >= cp.passing_percentage : cp.state === "passed";
+        setOutcome({ state: cp.state, lastPct: cp.last_percentage ?? null, passingPct: cp.passing_percentage, sessionPassed });
       })
       .catch(() => { if (live) setOutcomeError("The result could not be loaded. Your answers are saved."); });
     return () => { live = false; };
-  }, [api, completed, unitKey]);
+  }, [api, completed, count, correct, unitKey]);
 
   /** Lock in the current answer. Resolves to true when it was recorded and the paper moved on. */
   const lock = useCallback(async (values: string[]): Promise<boolean> => {
@@ -91,7 +96,13 @@ export function useCheckpoint(sessionId: string, unitKey: string, api: Checkpoin
     }
   }, [api, unitKey]);
 
-  return { practice, rows, outcome, outcomeError, message, lock, retake };
+  /* the whole paper from the server, so answers locked in before a reload are listed too (glitch maths #3) */
+  const server = summary?.questions ?? [];
+  const shown: CheckpointRow[] = server.length
+    ? server.map((r) => ({ position: r.position, key: r.stable_key, title: r.title, outcome: r.outcome_code, right: r.status === "correct" }))
+    : rows;
+
+  return { practice, rows: shown, outcome, outcomeError, message, lock, retake };
 }
 
 export type CheckpointLive = ReturnType<typeof useCheckpoint>;
