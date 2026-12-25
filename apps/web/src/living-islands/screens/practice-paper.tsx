@@ -297,7 +297,14 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
   );
 
   if (live && !live.question && !live.completed) {
-    return <p role="status" className="p-8 text-center">{live.error ?? "Loading"}</p>;
+    if (!live.error) return <p role="status" className="p-8 text-center">Loading</p>;
+    /* a paper that could not be opened (an old or someone else's link): say so and offer a way back (glitch maths #11) */
+    return (
+      <div className="flex flex-col items-center gap-3 p-8 text-center" role="alert">
+        <p className="m-0">{live.error}</p>
+        <button className={kb()} type="button" onClick={onClose}>Back to the map</button>
+      </div>
+    );
   }
   if (showResult) {
     /* live: the server's record of every question in the session, so a reload or a later visit shows the whole paper
