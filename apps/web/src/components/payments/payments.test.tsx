@@ -22,7 +22,7 @@ function respond(routes: Record<string, unknown>) {
   return fetchMock;
 }
 
-const plan = { plan_id: "p1", kind: "monthly", label: "Monthly", price_idr: 299000, test_date: null };
+const plan = { plan_id: "p1", kind: "monthly", tier: "practice_tutor", label: "Monthly", price_idr: 299000, test_date: null };
 /** The server's unique amount: the code 47 on top of the price. */
 const hold = (body: { plan_id: string }) => ({
   hold_token: `hold-${body.plan_id}-0123456789abcdef`, amount_code: 47, base_amount_idr: 299000, amount_idr: 299047,
@@ -78,6 +78,14 @@ describe("PayForm", () => {
     fireEvent.submit(container.querySelector("form")!);
     expect(await screen.findByRole("alert")).toHaveTextContent("do not match");
     expect(fetchMock).toHaveBeenCalledTimes(2); // The options and the amount; nothing was sent.
+  });
+
+  it("asks about the AI tutor only for plans that include it", async () => {
+    respond({ "payments/options": { ...qris, plans: [{ ...plan, tier: "practice" }] }, "payments/amount": hold });
+    render(<PayForm />);
+    await screen.findByTestId("pay-amount");
+    expect(screen.queryByLabelText(/AI tutor/)).toBeNull();
+    expect(screen.getByLabelText(/I have read the privacy notice/)).toBeRequired();
   });
 
   it("refuses a name of only spaces before sending anything", async () => {

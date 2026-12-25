@@ -167,9 +167,9 @@ class ParentDetails(ChildEmailPair):
 
 
 class PaymentSubmission(ParentDetails):
-    # The two boxes of the parent agreement (privacy notice, and the AI tutor).
+    # The boxes of the parent agreement: the privacy notice, and the AI tutor (only for plans that include it).
     agreed_privacy: Literal[True]
-    agreed_tutor: Literal[True]
+    agreed_tutor: bool = False
     # Any receipt image is accepted for either method.
     payment_method: PaymentMethod = "qris"
     # The hold for the unique amount the page showed. Pages from before unique amounts send none.
@@ -642,6 +642,8 @@ class ManualPaymentRepository:
             ).fetchone()
             if plan is None:
                 raise PaymentError("plan_unavailable", "That plan is no longer available. Reload the page.", 409)
+            if plan["tier"] == "practice_tutor" and not body.agreed_tutor:
+                raise PaymentError("tutor_agreement_required", "Tick the box about the AI tutor first.", 422)
             connection.execute("select pg_advisory_xact_lock(hashtextextended(%s, 0))",
                                (f"payment-email:{body.child_email}",))
             pending = connection.execute(
