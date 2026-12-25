@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "n7-l5-772",
   "bank_key": "g3-sec2-n7-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -49,7 +49,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A right-angled triangle has perimeter 30 cm and area 30 cm². Find the length of its shortest side, in cm."
+          "text": "A right-angled triangle has perimeter 56 cm and area 84 cm². Find the length of its shortest side, in cm."
         }
       ],
       "marks": 4,
@@ -58,8 +58,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "5",
-        "canonical_latex": "5",
+        "canonical_answer": "7",
+        "canonical_latex": "7",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -81,7 +81,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "a+b=30-c"
+              "latex": "a+b=56-c"
             },
             {
               "type": "text",
@@ -89,7 +89,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "ab=60"
+              "latex": "ab=168"
             },
             {
               "type": "text",
@@ -126,7 +126,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "(a+b)^2=a^2+b^2+2ab=c^2+120"
+              "latex": "(a+b)^2=a^2+b^2+2ab=c^2+336"
             },
             {
               "type": "text",
@@ -167,7 +167,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "a+b=30-c"
+              "latex": "a+b=56-c"
             },
             {
               "type": "text",
@@ -175,7 +175,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "ab=60"
+              "latex": "ab=168"
             },
             {
               "type": "text",
@@ -197,8 +197,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(30-c)^2=c^2+2\\times60\\;\\Rightarrow\\;900-60c=120\\;\\Rightarrow\\;c=13"
+              "type": "inline_math",
+              "latex": "(56-c)^2=c^2+2\\times168\\;\\Rightarrow\\;3136-112c=336\\;\\Rightarrow\\;c=25"
             }
           ]
         },
@@ -213,7 +213,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "a+b=17"
+              "latex": "a+b=31"
             },
             {
               "type": "text",
@@ -221,7 +221,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "ab=60"
+              "latex": "ab=168"
             },
             {
               "type": "text",
@@ -229,7 +229,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "a(17-a)=60"
+              "latex": "a(31-a)=168"
             },
             {
               "type": "text",
@@ -237,7 +237,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "a^2-17a+60=0"
+              "latex": "a^2-31a+168=0"
             },
             {
               "type": "text",
@@ -245,7 +245,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "(a-5)(a-12)=0"
+              "latex": "(a-7)(a-24)=0"
             },
             {
               "type": "text",
@@ -260,7 +260,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The sides are 5, 12 and 13; the shortest side is 5 cm."
+              "text": "The sides are 7, 24 and 25; the shortest side is 7 cm."
             }
           ]
         }
@@ -438,6 +438,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
+    "review_notes": "Changed on 25 Dec 2026 after the second maths audit: part (a) numbers changed (perimeter 56, area 84) so it no longer repeats mock item g4-l5-769. Needs re-approval before publishing again."
   }
 }
