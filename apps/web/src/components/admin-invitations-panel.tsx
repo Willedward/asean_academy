@@ -76,6 +76,18 @@ const eventLabels: Record<
   english_essay_feedback_released: "Essay feedback released",
   english_essay_feedback_suspended: "Essay feedback suspended",
   english_essay_consent_recorded: "Essay processing consent recorded",
+  deletion_request_closed: "Deletion request closed",
+  league_switch_changed: "League switch changed",
+  payment_approve: "Payment approved",
+  payment_reject: "Payment rejected",
+  payment_mark_paid: "Payment marked as paid",
+  payment_manual_payment: "Payment recorded by staff",
+  payment_refund: "Payment refunded",
+  payment_email_correct: "Payment child email corrected",
+  payment_plan_create: "Payment plan added",
+  payment_plan_update: "Payment plan changed",
+  payment_settings_update: "Payment settings changed",
+  payment_qris_upload: "QRIS image changed",
 };
 
 const SEC3_ENTRY_TRACK = "sec3-entry";
