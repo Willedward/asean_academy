@@ -295,6 +295,9 @@ class AdminPayment(ApiModel):
     submitted_at: datetime | None
     decided_at: datetime | None
     decided_by_email: str | None
+    # The latest approval, from the payment's admin history. A refund becomes the decision but keeps this.
+    approved_at: datetime | None
+    approved_by_email: str | None
     rejection_reason: str | None
     admin_note: str | None
     screenshot_count: int
@@ -537,7 +540,7 @@ SETTINGS_SELECT = """
 ADMIN_SELECT = """
     select r.*, p.display_name as student_name, p.id as account_id,
            (select u.reference from payment_requests u where u.id = r.upgrade_of) as upgrade_of_reference,
-           d.email as decided_by_email,
+           d.email as decided_by_email, approval.approved_at, approval.approved_by_email,
            g.starts_at as access_starts_at, g.ends_at as access_ends_at, g.revoked_at as access_revoked_at,
            i.use_count as invitation_uses, i.revoked_at as invitation_revoked_at,
            i.expires_at as invitation_expires_at,
@@ -554,6 +557,10 @@ ADMIN_SELECT = """
     left join lateral (select id, display_name from profiles
                        where lower(btrim(email)) = r.child_email and role = 'student' limit 1) p on true
     left join profiles d on d.id = r.decided_by
+    left join lateral (select e.created_at as approved_at, a.email as approved_by_email
+                       from payment_admin_events e left join profiles a on a.id = e.actor_id
+                       where e.payment_request_id = r.id and e.action in ('approve', 'mark_paid', 'manual_payment')
+                       order by e.id desc limit 1) approval on true
     left join payment_access_grants g on g.payment_request_id = r.id
     left join beta_invitations i on i.id = r.invitation_id
 """
@@ -889,6 +896,8 @@ class ManualPaymentRepository:
             "submitted_at": row["submitted_at"],
             "decided_at": row["decided_at"],
             "decided_by_email": row["decided_by_email"],
+            "approved_at": row["approved_at"],
+            "approved_by_email": row["approved_by_email"],
             "rejection_reason": row["rejection_reason"],
             "admin_note": row["admin_note"],
             "screenshot_count": row["screenshot_count"],
