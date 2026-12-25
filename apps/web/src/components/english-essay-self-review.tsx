@@ -57,6 +57,38 @@ function emptyReflections(
   );
 }
 
+/* A half-filled review stays on this device until it is saved, so a refresh doesn't clear 4 choices and 9 notes. */
+type ReviewDraft = {
+  reflections: Record<string, ReflectionDraft>;
+  overallReflection: string;
+};
+const reviewDraftKey = (submissionId: string) =>
+  `nextscholar:english-essay-self-review:${submissionId}`;
+
+function readReviewDraft(submissionId: string): ReviewDraft | null {
+  try {
+    const draft = JSON.parse(
+      window.localStorage.getItem(reviewDraftKey(submissionId)) ?? "null",
+    ) as ReviewDraft | null;
+    return draft && typeof draft.reflections === "object" ? draft : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeReviewDraft(submissionId: string, draft: ReviewDraft | null) {
+  try {
+    if (draft)
+      window.localStorage.setItem(
+        reviewDraftKey(submissionId),
+        JSON.stringify(draft),
+      );
+    else window.localStorage.removeItem(reviewDraftKey(submissionId));
+  } catch {
+    /* private mode: the review still works, it just isn't kept */
+  }
+}
+
 function completedReview(
   review: EnglishEssaySelfReviewResponse,
   completedAt: string,
@@ -178,7 +210,21 @@ export function EnglishEssaySelfReview({
         if (!active) return;
         setWorkspace(loaded);
         setCompleted(loaded.self_review ?? null);
-        setReflections(emptyReflections(loaded));
+        const kept = loaded.self_review
+          ? null
+          : readReviewDraft(submission.submission_id);
+        const empty = emptyReflections(loaded);
+        /* only this rubric's criteria, so a changed rubric never brings back old keys */
+        setReflections(
+          Object.fromEntries(
+            Object.keys(empty).map((key) => [
+              key,
+              { ...empty[key]!, ...(kept?.reflections[key] ?? {}) },
+            ]),
+          ),
+        );
+        if (kept) setOverallReflection(kept.overallReflection ?? "");
+        if (loaded.self_review) writeReviewDraft(submission.submission_id, null);
         setBusy(false);
       },
       () => {
@@ -193,6 +239,22 @@ export function EnglishEssaySelfReview({
       active = false;
     };
   }, [submission.submission_id]);
+
+  useEffect(() => {
+    if (!workspace || completed) return;
+    const started =
+      overallReflection.trim() ||
+      Object.values(reflections).some(
+        (r) =>
+          r.selectedBandLevel !== null ||
+          r.evidenceNote.trim() ||
+          r.improvementAction.trim(),
+      );
+    writeReviewDraft(
+      submission.submission_id,
+      started ? { reflections, overallReflection } : null,
+    );
+  }, [completed, overallReflection, reflections, submission.submission_id, workspace]);
 
   if (busy) {
     return <Muted>{learner ? "Loading your review…" : "Loading the exact rubric for this submission…"}</Muted>;
@@ -238,6 +300,21 @@ export function EnglishEssaySelfReview({
       );
     }) && Boolean(overallReflection.trim() && acknowledged);
 
+  /* what still stops "Save my review", in the learner's words (a note of only spaces counts as empty) */
+  const missing = [
+    ...workspace.criteria.flatMap((criterion) => {
+      const reflection = reflections[criterion.criterion_key];
+      const parts = [
+        reflection?.selectedBandLevel ? null : "a choice",
+        reflection?.evidenceNote.trim() ? null : "evidence",
+        reflection?.improvementAction.trim() ? null : "an action",
+      ].filter(Boolean);
+      return parts.length ? [`${criterion.title} (${parts.join(", ")})`] : [];
+    }),
+    ...(overallReflection.trim() ? [] : ["the overall reflection"]),
+    ...(acknowledged ? [] : ["the tick box"]),
+  ];
+
   function updateReflection(
     criterionKey: string,
     patch: Partial<ReflectionDraft>,
@@ -275,6 +352,7 @@ export function EnglishEssaySelfReview({
         overallReflection.trim(),
       );
       setCompleted(created);
+      writeReviewDraft(submission.submission_id, null);
     } catch {
       setError(
         "The self-review could not be completed. Your essay submission is unchanged; try again.",
@@ -416,6 +494,11 @@ export function EnglishEssaySelfReview({
                   ? "Saving permanent self-review…"
                   : "Complete self-review"}
             </Button>
+            {learner && missing.length ? (
+              <Muted className="text-sm">
+                Still to fill in: {missing.join("; ")}.
+              </Muted>
+            ) : null}
             <Muted className="text-xs">
               {learner
                 ? "You can't change the review after saving it. If you hand in a newer version, you can review that one too."
