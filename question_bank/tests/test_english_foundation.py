@@ -47,7 +47,7 @@ def test_english_foundation_has_complete_curriculum_and_valid_pilot(english_root
     assert sum(len(module.lessons) for module in report.catalogue.modules) == 51
     assert len(report.lessons) == 51
     assert len(report.passages) == 134
-    assert len(report.questions) == 422
+    assert len(report.questions) == 442
     assert report.exam_profile is not None
     assert report.exam_profile.profile_key == "asean-english-sec3-id-reported-v1"
     assert set(report.exam_profile.excluded_task_types) == {
@@ -2008,6 +2008,7 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-eg-b028",
         "english-eg-b029",
         "english-eg-b030",
+        "english-eg-b031",
         "english-eo-b001",
         "english-eo-b002",
         "english-eo-b003",
@@ -2140,7 +2141,7 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-ex-b038",
         "english-ex-b039",
     ]
-    assert len(report.questions) == 422
+    assert len(report.questions) == 442
     assert not report.duplicates
 
 
