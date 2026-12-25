@@ -1,117 +1,148 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "n3-lesson-02",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n3",
   "position": 2,
   "status": "draft",
   "title": "Comparing two quantities by percentage",
-  "summary": "Calculate percentage increase or decrease between two quantities by measuring the difference against the stated reference quantity.",
+  "summary": "Compare two quantities by percentage: find how many per cent one is more or less than the other, and the percentage increase or decrease, by dividing the difference by the correct reference, including different units, two-step problems and unknown amounts, all by hand.",
   "outcomes": [
     "3.2"
   ],
   "prerequisite_lessons": [
     "n3-lesson-01"
   ],
-  "estimated_minutes": 35,
+  "estimated_minutes": 55,
   "objectives": [
-    "Find the absolute difference between two quantities.",
-    "Choose the original or stated comparison quantity as the denominator.",
-    "Explain why reversing a percentage comparison usually changes the answer."
+    "Find by what percentage one quantity is more or less than another, using the quantity after \"than\" as the reference.",
+    "Find a percentage increase or decrease from the original value, after changing to the same unit or working out the quantities first.",
+    "Explain why reversing a comparison changes the percentage, and compare unknown amounts by choosing 100 for the reference."
   ],
   "mastery_policy_key": "n3-default-v1",
   "sections": [
     {
-      "stable_key": "percentage-change-model",
+      "stable_key": "n3-02-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Compare the change with the starting quantity",
+      "title": "Key ideas: compare the difference with a reference",
       "blocks": [
         {
           "type": "text",
-          "text": "For \u2018A is what percentage more than B?\u2019, the difference is "
+          "text": "To compare two quantities by percentage, we ask: how big is the difference, compared with one of the quantities? That quantity is the reference."
         },
         {
-          "type": "inline_math",
-          "latex": "A-B"
+          "type": "display_math",
+          "latex": "\\text{percentage more or less} = \\frac{\\text{difference}}{\\text{reference}} \\times 100\\%"
         },
         {
-          "type": "text",
-          "text": " and B is the reference. Use "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{A-B}{B}\\times100\\%"
+          "type": "asset_ref",
+          "asset_key": "n3-lesson-02-club"
         },
         {
           "type": "text",
-          "text": ". For \u2018A is what percentage less than B?\u2019, B is again the stated reference."
+          "text": "A club had 40 members last year and has 52 members this year. The increase is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "52 - 40 = 12"
+        },
+        {
+          "type": "text",
+          "text": " members. We compare it with last year, the starting value."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{12}{40} \\times 100\\% = 30\\%"
+        },
+        {
+          "type": "text",
+          "text": "So membership increased by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWhich quantity is the reference?\n• \"A is what percentage more than B?\" or \"less than B?\": the reference is B, the quantity after \"than\".\n• \"Find the percentage increase\" or \"decrease\": the reference is the original value, the value before the change.\n\nWhy the reference matters: a difference of 12 is a big change for a club of 40, but a small change for a school of 1200. Dividing by the reference tells us how big the change is for that quantity."
         }
       ]
     },
     {
-      "stable_key": "percentage-comparison-direction",
+      "stable_key": "n3-02-direction",
       "position": 2,
       "type": "explanation",
-      "title": "Direction changes the denominator",
+      "title": "The direction changes the answer",
       "blocks": [
         {
           "type": "text",
-          "text": "Percentage comparisons are directional. If 50 is 25% more than 40, then 40 is 20% less than 50 because the same difference of 10 is divided by a different reference. Read the words after \u2018than\u2019 to identify the denominator."
+          "text": "\"45 is what percentage more than 36?\" and \"36 is what percentage less than 45?\" have the same difference, 9. But the references are different."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{9}{36} \\times 100\\% = 25\\% \\qquad\\text{and}\\qquad \\frac{9}{45} \\times 100\\% = 20\\%"
+        },
+        {
+          "type": "text",
+          "text": "So 45 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25\\%"
+        },
+        {
+          "type": "text",
+          "text": " more than 36, but 36 is only "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " less than 45.\n\nWhy: the same 9 is compared with a smaller number (36) in the first question and a bigger number (45) in the second. Dividing by a bigger number gives a smaller percentage.\n\nSo always find the word \"than\", or the word \"original\", before you divide."
         }
       ]
     },
     {
-      "stable_key": "percentage-more-example",
+      "stable_key": "n3-02-method",
       "position": 3,
-      "type": "worked_example",
-      "title": "Worked example: percentage more",
-      "prompt": [
+      "type": "explanation",
+      "title": "A method that works every time: percentage more or less",
+      "blocks": [
         {
           "type": "text",
-          "text": "A club has 52 members this year and had 40 members last year. By what percentage did membership increase?"
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Find the increase."
-            },
-            {
-              "type": "display_math",
-              "latex": "52-40=12"
-            }
-          ]
+          "text": "Step 1. Find the reference: the quantity after \"than\", or the original value.\nStep 2. Change both quantities into the same unit. Work out any quantity that is not given directly.\nStep 3. Find the difference: the bigger minus the smaller.\nStep 4. Write "
         },
         {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Compare the increase with last year\u2019s membership, the reference."
-            },
-            {
-              "type": "display_math",
-              "latex": "\\frac{12}{40}\\times100\\%=30\\%"
-            }
-          ]
+          "type": "inline_math",
+          "latex": "\\frac{\\text{difference}}{\\text{reference}}"
+        },
+        {
+          "type": "text",
+          "text": " and cancel it.\nStep 5. Multiply by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": ". If the answer is not exact, round it to 1 decimal place.\nStep 6. Check backwards: the percentage of the reference must give the difference."
         }
-      ],
-      "verification_note": "Check forwards: 30% of 40 is 12, and 40 + 12 = 52."
+      ]
     },
     {
-      "stable_key": "percentage-reverse-comparison",
+      "stable_key": "n3-02-example-1",
       "position": 4,
       "type": "worked_example",
-      "title": "Worked example: reverse the comparison",
+      "title": "Example 1 (basic): more than and less than",
       "prompt": [
         {
           "type": "text",
-          "text": "A is 60% more than B. By what percentage is B less than A?"
+          "text": "Joko has 45 stamps. Lina has 36 stamps.\n(a) By what percentage does Joko have more stamps than Lina?\n(b) By what percentage does Lina have fewer stamps than Joko?"
         }
       ],
       "steps": [
@@ -120,11 +151,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Choose a convenient value, such as B = 100. Then A = 160."
+              "text": "(a) \"More than Lina\", so Lina's 36 is the reference. The difference is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "45 - 36 = 9"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "A=160,\\quad B=100"
+              "latex": "\\frac{9}{36} = \\frac{1}{4} = 25\\%"
             }
           ]
         },
@@ -133,33 +172,37 @@
           "content": [
             {
               "type": "text",
-              "text": "Compare the difference with A, because B is being described relative to A."
+              "text": "(b) \"Fewer than Joko\", so Joko's 45 is the reference. The difference is still 9."
             },
             {
               "type": "display_math",
-              "latex": "\\frac{160-100}{160}\\times100\\%=37.5\\%"
+              "latex": "\\frac{9}{45} = \\frac{1}{5} = 20\\%"
+            },
+            {
+              "type": "text",
+              "text": "Why the answers are different: in (b) the same 9 is compared with 45, which is bigger than 36."
             }
           ]
         }
       ],
-      "verification_note": "The two percentages differ because their reference quantities are 100 and 160: the same difference of 60 is 60% of 100 but 37.5% of 160."
+      "verification_note": "(a) 25% of 36 = 9, and 36 + 9 = 45. (b) 20% of 45 = 9, and 45 − 9 = 36. Both checks give back the other number."
     },
     {
-      "stable_key": "percentage-comparison-recall",
+      "stable_key": "n3-02-check-more",
       "position": 5,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: percentage more",
       "prompt": [
         {
           "type": "text",
-          "text": "A price rises from S$50 to S$62. Find the percentage increase. (S$ means Singapore dollars.)"
+          "text": "Ari has 56 marbles and Bima has 35 marbles. By what percentage does Ari have more marbles than Bima? Enter the number. You may type the % sign, for example 25 or 25%."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "24",
-        "canonical_latex": "24\\%",
+        "canonical_answer": "60",
+        "canonical_latex": "60\\%",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -175,30 +218,1096 @@
       "feedback": [
         {
           "type": "text",
-          "text": "The increase is S$12. Divide 12 by the original price of 50 and multiply by 100%: 24%."
+          "text": "\"More than Bima\", so the reference is 35. The difference is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "56 - 35 = 21"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{21}{35} = \\frac{3}{5} = 60\\%"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 37.5%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{21}{56}"
+        },
+        {
+          "type": "text",
+          "text": ", which uses Ari as the reference. Another is 160%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{56}{35}"
+        },
+        {
+          "type": "text",
+          "text": ", which divides the quantities instead of the difference."
         }
       ]
     },
     {
-      "stable_key": "percentage-comparison-summary",
+      "stable_key": "n3-02-example-2",
       "position": 6,
-      "type": "summary",
-      "title": "Method checklist",
+      "type": "worked_example",
+      "title": "Example 2: increase and decrease",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) The price of a bag of rice goes up from Rp40000 to Rp46000. Find the percentage increase.\n(b) A shirt costs Rp120000. In a sale it costs Rp90000. Find the percentage decrease."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The original price is Rp40000. This is the reference. The increase is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "46000 - 40000 = 6000"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{6000}{40000} = \\frac{6}{40} = \\frac{3}{20} = \\frac{15}{100} = 15\\%"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The original price is Rp120000. The decrease is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "120000 - 90000 = 30000"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{30000}{120000} = \\frac{3}{12} = \\frac{1}{4} = 25\\%"
+            },
+            {
+              "type": "text",
+              "text": "Why not divide by Rp90000: the percentage decrease compares the change with the price before the sale."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 10% of 40000 is 4000 and 5% is 2000, so 15% is 6000. 40000 + 6000 = 46000. (b) 25% of 120000 is a quarter, 30000. 120000 − 30000 = 90000."
+    },
+    {
+      "stable_key": "n3-02-check-decrease",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Quick check: percentage decrease",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The price of a phone falls from Rp2500000 to Rp2000000. Find the percentage decrease. Enter the number. You may type the % sign, for example 25 or 25%."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "20",
+        "canonical_latex": "20\\%",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%",
+            "percent"
+          ],
+          "required": true
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The original price is the reference. The decrease is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2500000 - 2000000 = 500000"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{500000}{2500000} = \\frac{5}{25} = \\frac{1}{5} = 20\\%"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 25%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{500000}{2000000}"
+        },
+        {
+          "type": "text",
+          "text": ", which uses the new price as the reference. Another is 80%, which is the new price as a percentage of the old price."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-02-units-steps",
+      "position": 8,
+      "type": "explanation",
+      "title": "Different units and two-step problems",
       "blocks": [
         {
           "type": "text",
-          "text": "Find the difference, identify the reference named by the comparison, divide the difference by that reference, and multiply by 100%. Check the direction before choosing the denominator."
+          "text": "Same unit first. Change both quantities into the same unit before you find the difference (Lesson 1)."
+        },
+        {
+          "type": "display_math",
+          "latex": "1.2 \\text{ kg} = 1200 \\text{ g}, \\qquad 1200 - 900 = 300 \\text{ g}"
+        },
+        {
+          "type": "text",
+          "text": "Why: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.2 - 900"
+        },
+        {
+          "type": "text",
+          "text": " makes no sense. The difference is only a real amount when both quantities are in the same unit.\n\nTwo steps. Sometimes the quantities you must compare are not given directly. Work them out first. For example, if a parcel weighs 3.2 kg with 450 g of packaging, the goods inside weigh "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3200 - 450 = 2750"
+        },
+        {
+          "type": "text",
+          "text": " g. Compare the goods, not the parcels.\n\nNot exact. Round the final percentage to 1 decimal place, as in Lesson 1. Divide to 2 decimal places first."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-02-example-3",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: different units",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A bag of flour has a mass of 1.2 kg. A bag of sugar has a mass of 900 g.\n(a) By what percentage is the flour heavier than the sugar? Give your answer correct to 1 decimal place.\n(b) By what percentage is the sugar lighter than the flour?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Change to the same unit: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.2 \\text{ kg} = 1200 \\text{ g}"
+            },
+            {
+              "type": "text",
+              "text": ". The difference is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1200 - 900 = 300"
+            },
+            {
+              "type": "text",
+              "text": " g."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) \"Heavier than the sugar\", so the reference is 900 g."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{300}{900} = \\frac{1}{3} = 33.333\\ldots\\% \\approx 33.3\\%"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) \"Lighter than the flour\", so the reference is 1200 g."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{300}{1200} = \\frac{1}{4} = 25\\%"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 1/3 of 900 g is 300 g, the difference. (b) A quarter of 1200 g is 300 g, and 1200 − 300 = 900. As expected, the answer with the bigger reference (25%) is smaller."
+    },
+    {
+      "stable_key": "n3-02-check-units",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: metres and centimetres",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Rope A is 1.8 m long. Rope B is 150 cm long. By what percentage is rope B shorter than rope A? Give your answer correct to 1 decimal place. You may type a decimal point or a comma, for example 12.5 or 12,5, with or without the % sign."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "rounded_dp",
+        "canonical_answer": "16.7",
+        "canonical_latex": "16.7\\%",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": 1,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%",
+            "percent"
+          ],
+          "required": true
+        }
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "1.8 \\text{ m} = 180 \\text{ cm}"
+        },
+        {
+          "type": "text",
+          "text": ". The difference is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180 - 150 = 30"
+        },
+        {
+          "type": "text",
+          "text": " cm. \"Shorter than rope A\", so the reference is 180 cm. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{30}{180} = \\frac{1}{6} = 16.666\\ldots\\% \\approx 16.7\\%"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 20%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{30}{150}"
+        },
+        {
+          "type": "text",
+          "text": ", which uses rope B as the reference. Another is 16.6%, which cuts the digits off instead of rounding."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-02-example-4",
+      "position": 11,
+      "type": "worked_example",
+      "title": "Example 4: work out the quantities first",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Parcel P has a total mass of 3.2 kg. This includes 450 g of packaging. Parcel Q has 2.2 kg of goods and no packaging. By what percentage is the mass of the goods in parcel P greater than the mass of the goods in parcel Q?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use grams. The goods in parcel P:"
+            },
+            {
+              "type": "display_math",
+              "latex": "3.2 \\text{ kg} = 3200 \\text{ g}, \\qquad 3200 - 450 = 2750 \\text{ g}"
+            },
+            {
+              "type": "text",
+              "text": "The goods in parcel Q: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2.2 \\text{ kg} = 2200"
+            },
+            {
+              "type": "text",
+              "text": " g."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The difference is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2750 - 2200 = 550"
+            },
+            {
+              "type": "text",
+              "text": " g. \"Greater than the goods in Q\", so the reference is 2200 g."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{550}{2200} = \\frac{55}{220} = \\frac{1}{4} = 25\\%"
+            },
+            {
+              "type": "text",
+              "text": "Why remove the packaging first: the question compares the goods, not the whole parcels."
+            }
+          ]
+        }
+      ],
+      "verification_note": "25% of 2200 g is 550 g, and 2200 + 550 = 2750 g, the goods in P. If we forgot the packaging, we would compare 3200 with 2200 and get about 45.5%, which answers a different question."
+    },
+    {
+      "stable_key": "n3-02-choose-100",
+      "position": 12,
+      "type": "explanation",
+      "title": "Unknown amounts: choose 100",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sometimes the question gives percentages but no amounts. For example: \"A is 25% more than B. By what percentage is B less than A?\"\n\nChoose an easy value for the reference. 100 is the easiest, because percentages of 100 are just numbers."
+        },
+        {
+          "type": "display_math",
+          "latex": "B = 100, \\qquad A = 100 + 25 = 125"
+        },
+        {
+          "type": "text",
+          "text": "Now compare B with A. The difference is 25, and the reference is A."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{25}{125} = \\frac{1}{5} = 20\\%"
+        },
+        {
+          "type": "text",
+          "text": "Why we may choose 100: the percentage does not depend on the size of the amounts. With "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B = 40"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = 50"
+        },
+        {
+          "type": "text",
+          "text": " we get "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{10}{50} = 20\\%"
+        },
+        {
+          "type": "text",
+          "text": " again.\n\nTo find a percentage of a number, write the percentage as a fraction: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "75 = \\frac{20}{100} \\times 75 = 15"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-02-example-5",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 5: reverse a comparison",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The price of a pen is 25% more than the price of a pencil. By what percentage is the price of the pencil less than the price of the pen?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Choose 100 for the pencil, because the first sentence compares with the pencil."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{pencil} = 100, \\qquad \\text{pen} = 100 + 25\\% \\text{ of } 100 = 125"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Now the question says \"less than the pen\", so the reference is the pen, 125. The difference is 25."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{25}{125} = \\frac{1}{5} = 20\\%"
+            },
+            {
+              "type": "text",
+              "text": "Why not 25%: the 25 is now compared with 125, not with 100."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Try real prices: pencil Rp4000, pen Rp5000 (25% more, because 1000 is a quarter of 4000). Then the pencil is 1000 less than the pen, and 1000 ÷ 5000 = 20%. The same answer."
+    },
+    {
+      "stable_key": "n3-02-check-reverse",
+      "position": 14,
+      "type": "active_recall",
+      "title": "Quick check: reverse a comparison",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "P is 50% more than Q. By what percentage is Q less than P? Give your answer correct to 1 decimal place. You may type a decimal point or a comma, for example 12.5 or 12,5, with or without the % sign."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "rounded_dp",
+        "canonical_answer": "33.3",
+        "canonical_latex": "33.3\\%",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": 1,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%",
+            "percent"
+          ],
+          "required": true
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Choose "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q = 100"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P = 150"
+        },
+        {
+          "type": "text",
+          "text": ". \"Less than P\", so the reference is 150. The difference is 50. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{50}{150} = \\frac{1}{3} = 33.333\\ldots\\% \\approx 33.3\\%"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 50%, which compares with Q again. Another is 33%, which is not to 1 decimal place."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-02-example-6",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): three linked amounts",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A is 20% more than B. B is 25% less than C. The total of A, B and C is 530.\n(a) Find B.\n(b) By what percentage is A less than C?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) B is compared with C, and A is compared with B. So start with C. Choose "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C = 100"
+            },
+            {
+              "type": "text",
+              "text": " units."
+            },
+            {
+              "type": "display_math",
+              "latex": "B = 100 - 25\\% \\text{ of } 100 = 75 \\text{ units}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "A is 20% more than B. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 75 is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{20}{100} \\times 75 = 15"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "A = 75 + 15 = 90 \\text{ units}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "The total is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "90 + 75 + 100 = 265"
+            },
+            {
+              "type": "text",
+              "text": " units, and this is 530."
+            },
+            {
+              "type": "display_math",
+              "latex": "1 \\text{ unit} = 530 \\div 265 = 2, \\qquad B = 75 \\times 2 = 150"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) A is 90 units and C is 100 units. \"Less than C\", so the reference is C. The difference is 10 units."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{10}{100} = 10\\%"
+            },
+            {
+              "type": "text",
+              "text": "Why not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "25\\% - 20\\% = 5\\%"
+            },
+            {
+              "type": "text",
+              "text": ": the 25% and the 20% have different references (C and B). Percentages with different references cannot be added or subtracted like this."
+            }
+          ]
+        }
+      ],
+      "verification_note": "A = 180, B = 150 and C = 200, and 180 + 150 + 200 = 530. Check each sentence: 20% of 150 is 30, and 150 + 30 = 180. 25% of 200 is 50, and 200 − 50 = 150. For (b): 200 − 180 = 20, and 20 ÷ 200 = 10%."
+    },
+    {
+      "stable_key": "n3-02-mistakes",
+      "position": 16,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: dividing by the new value.\nWrong working: \"Membership went from 40 to 52, so the increase is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{12}{52} = 23.1\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: a percentage increase compares with the original value: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{12}{40} = 30\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the reference for an increase or a decrease is the value before the change.\n\nMistake 2: using the wrong reference for \"than\".\nWrong working: \"Lina has 36 and Joko has 45. Lina has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{9}{36} = 25\\%"
+        },
+        {
+          "type": "text",
+          "text": " fewer than Joko.\"\nWhy it is wrong: \"fewer than Joko\" means the reference is Joko's 45: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{9}{45} = 20\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: underline the word after \"than\". It goes at the bottom.\n\nMistake 3: dividing the quantities instead of the difference.\nWrong working: \"The increase from 40 to 52 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{52}{40} = 130\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: 130% means 52 is 130% of 40. The increase is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "130\\% - 100\\% = 30\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: find the difference first, and put it on top.\n\nMistake 4: mixing units.\nWrong working: \"Rope A is 1.8 m and rope B is 150 cm, so the difference is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150 - 1.8"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: change 1.8 m into 180 cm first. The difference is 30 cm.\nHow to spot it: write the unit next to each number before you subtract.\n\nMistake 5: comparing the wrong quantities.\nWrong working: \"Parcel P is 3.2 kg and Q is 2.2 kg, so P is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1000}{2200} \\approx 45.5\\%"
+        },
+        {
+          "type": "text",
+          "text": " greater.\"\nWhy it is wrong: the question compares the goods. Take away the packaging first: 2750 g and 2200 g, which gives 25%.\nHow to spot it: read exactly which quantities the question compares.\n\nMistake 6: thinking a reverse comparison gives the same percentage.\nWrong working: \"A pen is 25% more than a pencil, so the pencil is 25% less than the pen.\"\nWhy it is wrong: the reference changes. With 100 and 125, the pencil is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{25}{125} = 20\\%"
+        },
+        {
+          "type": "text",
+          "text": " less.\nHow to spot it: choose 100 and work it out.\n\nMistake 7: adding or subtracting percentages with different references.\nWrong working: \"A is 20% more than B, and B is 25% less than C, so A is 5% less than C.\"\nWhy it is wrong: the 20% is of B, and the 25% is of C. With "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C = 100"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B = 75"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = 90"
+        },
+        {
+          "type": "text",
+          "text": ", so A is 10% less than C.\nHow to spot it: change the percentages into amounts with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C = 100"
+        },
+        {
+          "type": "text",
+          "text": " before you compare.\n\nMistake 8: cutting the digits instead of rounding.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{30}{180} = 16.666\\ldots\\%"
+        },
+        {
+          "type": "text",
+          "text": ", so 16.6%.\"\nWhy it is wrong: the second decimal digit is 6, so round up: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "16.7\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: look at the digit after the one you keep. 5 or more: round up."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-02-exam-tips",
+      "position": 17,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"A is what percentage more (or less) than B\": the reference is B.\n• \"Percentage increase\" or \"percentage decrease\": the reference is the original value.\n• \"Greater\", \"heavier\", \"longer\", \"higher\" are like \"more\". \"Smaller\", \"lighter\", \"shorter\", \"lower\", \"cheaper\" are like \"less\".\n• \"By what percentage\" asks for the change, not the new value as a percentage.\n\nLayout. Write \"difference =\" and \"reference =\" with their units, then the fraction, then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\times 100\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nCheck your answer by hand:\n1. Work backwards: the percentage of the reference must give the difference.\n2. Add it on (or take it away) from the reference: you must get the other quantity.\n3. The same difference with a bigger reference gives a smaller percentage. Use this to check the direction.\n4. For unknown amounts, try real numbers, such as 100 or a price in rupiah.\n\nTyping answers. Type the number, with or without the % sign, for example 25 or 25%. For 1 decimal place, you can type a point or a comma, for example 16.7 or 16,7."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-02-check-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: three linked amounts",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "X is 10% less than Y. Y is 50% more than Z. By what percentage is X more than Z? Enter the number. You may type the % sign, for example 25 or 25%."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "35",
+        "canonical_latex": "35\\%",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%",
+            "percent"
+          ],
+          "required": true
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Start with Z, because Y is compared with Z. Choose "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Z = 100"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Y = 150"
+        },
+        {
+          "type": "text",
+          "text": ". X is 10% less than 150: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": " of 150 is 15, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "X = 135"
+        },
+        {
+          "type": "text",
+          "text": ". Compare X with Z: the difference is 35, and the reference is 100. So X is 35% more than Z. A common wrong answer is 40%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50\\% - 10\\%"
+        },
+        {
+          "type": "text",
+          "text": ". The 10% is of Y, not of Z, so the two percentages cannot be subtracted."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-02-summary",
+      "position": 19,
+      "type": "summary",
+      "title": "Summary: comparing two quantities by percentage on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Percentage more or less: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{\\text{difference}}{\\text{reference}} \\times 100\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nThe reference: the quantity after \"than\", or the original value for an increase or a decrease. 40 to 52 is an increase of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{12}{40} = 30\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nDirection matters: 45 is 25% more than 36, but 36 is 20% less than 45. The same difference with a bigger reference gives a smaller percentage.\n\nUnits first: 1.2 kg and 900 g differ by 300 g.\n\nTwo steps: work out the quantities you compare first, for example the goods without the packaging.\n\nUnknown amounts: choose 100 for the reference. \"A is 25% more than B\" gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B = 100"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = 125"
+        },
+        {
+          "type": "text",
+          "text": ", so B is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{25}{125} = 20\\%"
+        },
+        {
+          "type": "text",
+          "text": " less than A.\n\nWatch out for: dividing by the new value, the wrong reference for \"than\", dividing the quantities instead of the difference, mixed units, and adding percentages with different references."
         }
       ]
     }
   ],
-  "assets": [],
+  "assets": [
+    {
+      "asset_key": "n3-lesson-02-club",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/n3-lesson-02-club-r3.svg",
+      "alt_text": "Bar chart of club members. Last year the bar reaches 40. This year the bar reaches 52. The increase is 12 members, which is compared with last year, 40.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "bar_chart",
+        "lesson_key": "n3-lesson-02",
+        "template": "bar_chart",
+        "inputs": {
+          "categories": [
+            "Last year",
+            "This year"
+          ],
+          "values": [
+            40,
+            52
+          ],
+          "y_max": 60,
+          "tick_step": 10,
+          "y_label": "Members",
+          "title": "Club members: an increase of 12",
+          "alt_text": "Bar chart of club members. Last year the bar reaches 40. This year the bar reaches 52. The increase is 12 members, which is compared with last year, 40."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "bar-0",
+            "kind": "bar",
+            "value": "40",
+            "tag": "rect",
+            "geometry": {
+              "x": "149",
+              "y": "198.333333",
+              "width": "177",
+              "height": "186.666667"
+            }
+          },
+          {
+            "key": "bar-1",
+            "kind": "bar",
+            "value": "52",
+            "tag": "rect",
+            "geometry": {
+              "x": "444",
+              "y": "142.333333",
+              "width": "177",
+              "height": "242.666667"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "385",
+            "label": "0"
+          },
+          {
+            "key": "y:10",
+            "axis": "y",
+            "value": "10",
+            "position": "338.333333",
+            "label": "10"
+          },
+          {
+            "key": "y:20",
+            "axis": "y",
+            "value": "20",
+            "position": "291.666667",
+            "label": "20"
+          },
+          {
+            "key": "y:30",
+            "axis": "y",
+            "value": "30",
+            "position": "245",
+            "label": "30"
+          },
+          {
+            "key": "y:40",
+            "axis": "y",
+            "value": "40",
+            "position": "198.333333",
+            "label": "40"
+          },
+          {
+            "key": "y:50",
+            "axis": "y",
+            "value": "50",
+            "position": "151.666667",
+            "label": "50"
+          },
+          {
+            "key": "y:60",
+            "axis": "y",
+            "value": "60",
+            "position": "105",
+            "label": "60"
+          },
+          {
+            "key": "x:Last year",
+            "axis": "x",
+            "value": "Last year",
+            "position": "237.5",
+            "label": "Last year"
+          },
+          {
+            "key": "x:This year",
+            "axis": "x",
+            "value": "This year",
+            "position": "532.5",
+            "label": "This year"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "y_min": 0.0,
+          "y_max": 60.0,
+          "tick_step": 10.0
+        }
+      },
+      "sha256": "034b8e5b89fe745c3fd7f3a66dd4848017dbd7135ffd4b3fbf2da6fe4f5db46f",
+      "width": 720,
+      "height": 480
+    }
+  ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-12T02:00:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Awaiting Mathematics and editorial review."
+    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
   }
 }
