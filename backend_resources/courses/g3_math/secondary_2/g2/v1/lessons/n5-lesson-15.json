@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-n5",
   "status": "draft",
@@ -8,53 +8,177 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-14T21:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026). Awaiting founder approval and Mathematics and editorial review."
   },
   "stable_key": "n5-lesson-15",
   "position": 7,
   "title": "Multiplying and dividing algebraic fractions",
-  "summary": "Factor numerators and denominators, cancel common factors, and convert division into multiplication by the reciprocal while respecting restrictions.",
+  "summary": "Simplify algebraic fractions by factorising and cancelling common factors, multiply and divide them (division means multiplying by the reciprocal), state the values that are not allowed, and check every answer by substituting.",
   "outcomes": [
     "5.15"
   ],
   "prerequisite_lessons": [
     "n5-lesson-14"
   ],
-  "estimated_minutes": 65,
+  "estimated_minutes": 75,
   "objectives": [
-    "Factor expressions before cancelling common factors.",
-    "Multiply algebraic fractions and simplify completely.",
-    "Divide algebraic fractions using the reciprocal and state excluded values."
+    "Cancel common factors in algebraic fractions, and explain why terms joined by + or − cannot be cancelled.",
+    "Multiply algebraic fractions, and divide them by multiplying by the reciprocal, after factorising every top and bottom.",
+    "State the values that are not allowed, use algebraic fractions in word problems and long products, and check answers by substituting."
   ],
   "sections": [
     {
       "stable_key": "n5-15-explanation-1",
       "position": 1,
       "type": "explanation",
-      "title": "Cancel factors, not terms",
+      "title": "Key ideas: cancel factors, not terms",
       "blocks": [
         {
           "type": "text",
-          "text": "Algebraic fractions follow the same rules as numerical fractions. Before multiplying, factor each numerator and denominator. A factor may be cancelled only when it multiplies the whole numerator and whole denominator."
-        },
-        {
-          "type": "display_math",
-          "latex": "\\frac{ab}{ac}=\\frac bc\\quad(a\\ne0)"
-        },
-        {
-          "type": "text",
-          "text": "Terms joined by addition or subtraction cannot be cancelled separately. For example, "
+          "text": "An algebraic fraction is a fraction with letters in it, such as "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{x}{x+2}"
+          "latex": "\\frac{3a}{4b}"
         },
         {
           "type": "text",
-          "text": " cannot be simplified because x is not a factor of the complete denominator. Writing brackets around factored expressions makes valid cancellation visible."
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x + 3}{5x}"
+        },
+        {
+          "type": "text",
+          "text": ". It follows the same rules as a fraction with numbers."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSimplifying with numbers. To simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{6}{15}"
+        },
+        {
+          "type": "text",
+          "text": ", write both numbers as products and cancel the common factor 3:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{6}{15} = \\frac{2 \\times 3}{5 \\times 3} = \\frac{2}{5}"
+        },
+        {
+          "type": "text",
+          "text": "Why cancelling is allowed: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{3} = 1"
+        },
+        {
+          "type": "text",
+          "text": ", and multiplying by 1 does not change a number. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{k \\times a}{k \\times b} = \\frac{a}{b}"
+        },
+        {
+          "type": "text",
+          "text": ", as long as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k \\ne 0"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe same with letters. Write powers as products, then cancel what is on the top and the bottom:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{6x^2}{9x} = \\frac{2 \\times 3 \\times x \\times x}{3 \\times 3 \\times x} = \\frac{2x}{3}"
+        },
+        {
+          "type": "text",
+          "text": "The most important rule: you can cancel only a factor, which means something that multiplies the whole top and the whole bottom. You cannot cancel a term joined by + or −. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x + 3}{x + 5}"
+        },
+        {
+          "type": "text",
+          "text": " does not simplify: the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is not a factor of the top, it is only part of it. With numbers, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 1"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4}{6}"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{5}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nA bracket can be a factor. In "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2(x + 3)}{5(x + 3)}"
+        },
+        {
+          "type": "text",
+          "text": ", the bracket "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 3)"
+        },
+        {
+          "type": "text",
+          "text": " multiplies the whole top and the whole bottom, so it cancels: the answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{5}"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
@@ -62,55 +186,107 @@
       "stable_key": "n5-15-explanation-2",
       "position": 2,
       "type": "explanation",
-      "title": "Multiply across after simplifying",
+      "title": "Multiplying: top times top, bottom times bottom",
       "blocks": [
         {
           "type": "text",
-          "text": "For multiplication, combine numerators and combine denominators. Cross-cancellation is simply cancellation of common factors before those products are formed. Cancelling early keeps coefficients and powers small."
+          "text": "To multiply fractions, multiply the tops and multiply the bottoms:"
         },
         {
           "type": "display_math",
-          "latex": "\\frac ab\\times\\frac cd=\\frac{ac}{bd}"
+          "latex": "\\frac{a}{b} \\times \\frac{c}{d} = \\frac{a \\times c}{b \\times d}"
         },
         {
           "type": "text",
-          "text": "Use index laws on repeated variables: "
+          "text": "With numbers: "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{a^m}{a^n}=a^{m-n}"
+          "latex": "\\frac{12}{18} \\times \\frac{9}{4}"
         },
         {
           "type": "text",
-          "text": " when "
+          "text": ". You may cancel before you multiply, because all the numbers are now factors of one big fraction. 12 and 4 share 4; 9 and 18 share 9:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{12}{18} \\times \\frac{9}{4} = \\frac{12 \\times 9}{18 \\times 4} = \\frac{3 \\times 1}{2 \\times 1} = \\frac{3}{2}"
+        },
+        {
+          "type": "text",
+          "text": "Why cancel first: the numbers stay small, so you make fewer mistakes by hand. You get the same answer either way: "
         },
         {
           "type": "inline_math",
-          "latex": "a\\ne0"
+          "latex": "\\frac{108}{72} = \\frac{3}{2}"
         },
         {
           "type": "text",
-          "text": ". Keep factors in a readable order and place any factor with a negative remaining power in the denominator."
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nValues that are not allowed. You cannot divide by 0, so a letter can never take a value that makes a bottom equal to 0. In "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3a}{4b}"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b \\ne 0"
+        },
+        {
+          "type": "text",
+          "text": ". These values stay forbidden even if the factor cancels later. Some questions ask you to state them."
         }
       ]
     },
     {
-      "stable_key": "n5-15-explanation-3",
+      "stable_key": "n5-15-method",
       "position": 3,
       "type": "explanation",
-      "title": "Division means multiply by the reciprocal",
+      "title": "A method that works every time",
       "blocks": [
         {
           "type": "text",
-          "text": "To divide by an algebraic fraction, multiply by its reciprocal. Reverse the entire divisor, including every factor, then proceed as for multiplication. The divisor itself must not equal zero, and every original denominator must also be non-zero."
-        },
-        {
-          "type": "display_math",
-          "latex": "\\frac ab\\div\\frac cd=\\frac ab\\times\\frac dc"
+          "text": "Use these steps for every multiplication or division of algebraic fractions."
         },
         {
           "type": "text",
-          "text": "Restrictions come from the original expression, even if a factor later cancels. Record excluded values before simplifying. This prevents the simplified expression from appearing defined at a value that was forbidden in the original question."
+          "text": "\n\nStep 1. For a division, change it into a multiplication: keep the first fraction, change ÷ into ×, and turn the second fraction upside down.\nStep 2. Factorise every top and every bottom completely: common factors, difference of two squares, quadratics. Put each bracket in its own pair of brackets.\nStep 3. Write everything as one big fraction, with all the factors on the top and all the factors on the bottom.\nStep 4. Cancel factors that appear on both the top and the bottom: numbers, letters and whole brackets.\nStep 5. Multiply what is left. Check by putting numbers into the question and into your answer."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy factorise first: you can only cancel factors. Until a top such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 25"
+        },
+        {
+          "type": "text",
+          "text": " is written as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 5)(x - 5)"
+        },
+        {
+          "type": "text",
+          "text": ", you cannot see the factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 5)"
+        },
+        {
+          "type": "text",
+          "text": " that may cancel."
         }
       ]
     },
@@ -118,11 +294,23 @@
       "stable_key": "n5-15-example-1",
       "position": 4,
       "type": "worked_example",
-      "title": "Multiply and cancel powers",
+      "title": "Example 1 (basic): multiply and cancel",
       "prompt": [
         {
           "type": "text",
-          "text": "Simplify (3a/4b)(10b²/9a²)."
+          "text": "Simplify:\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{8ab^2}{12a^2b}"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3a}{4b} \\times \\frac{10b^2}{9a^2}"
         }
       ],
       "steps": [
@@ -131,11 +319,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiply and display all factors."
+              "text": "(a) Write the top and the bottom as products."
             },
             {
               "type": "display_math",
-              "latex": "\\frac{3a\\cdot10b^2}{4b\\cdot9a^2}"
+              "latex": "\\frac{8ab^2}{12a^2b} = \\frac{2 \\times 4 \\times a \\times b \\times b}{3 \\times 4 \\times a \\times a \\times b}"
             }
           ]
         },
@@ -144,67 +332,136 @@
           "content": [
             {
               "type": "text",
-              "text": "Cancel numerical and variable factors."
+              "text": "Cancel 4, one "
             },
             {
-              "type": "display_math",
-              "latex": "\\frac{5b}{6a},\\quad a\\ne0,\\ b\\ne0"
-            }
-          ]
-        }
-      ],
-      "verification_note": "The unsimplified product is 30ab²/(36a²b) = (5b × 6ab)/(6a × 6ab), so the cancelled factor is 6ab, and multiplying 5b/(6a) by 6ab/(6ab) rebuilds the product."
-    },
-    {
-      "stable_key": "n5-15-example-2",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Divide using a reciprocal",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Simplify (5x/6y)÷(10x²/9y²)."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
+              "type": "inline_math",
+              "latex": "a"
+            },
             {
               "type": "text",
-              "text": "Multiply by the reciprocal of the complete divisor."
+              "text": " and one "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "\\frac{5x}{6y}\\times\\frac{9y^2}{10x^2}"
+              "latex": "\\frac{2b}{3a}"
+            },
+            {
+              "type": "text",
+              "text": "Why one "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": ": the top has one "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " and the bottom has two, so one "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " is left on the bottom."
             }
           ]
         },
         {
-          "position": 2,
+          "position": 3,
           "content": [
             {
               "type": "text",
-              "text": "Cancel common factors."
+              "text": "(b) Write one fraction: top times top, bottom times bottom."
             },
             {
               "type": "display_math",
-              "latex": "\\frac{3y}{4x},\\quad x\\ne0,\\ y\\ne0"
+              "latex": "\\frac{3a \\times 10b^2}{4b \\times 9a^2} = \\frac{3 \\times 10 \\times a \\times b \\times b}{4 \\times 9 \\times b \\times a \\times a}"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Cancel the numbers: 3 into 9 leaves 3, and 2 into 10 and 4 leaves 5 and 2. Cancel one "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " and one "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{5b}{2 \\times 3 \\times a} = \\frac{5b}{6a}, \\qquad a \\ne 0,\\ b \\ne 0"
             }
           ]
         }
       ],
-      "verification_note": "Substituting x = 3 and y = 2 gives 1/2 in both: the original is (15/12) ÷ (90/36) = 1.25 ÷ 2.5 = 0.5, and 3y/(4x) = 6/12 = 0.5."
+      "verification_note": "Put a = 2 and b = 3. (a) 8 × 2 × 9 ÷ (12 × 4 × 3) = 144 ÷ 144 = 1, and 2b ÷ 3a = 6 ÷ 6 = 1. (b) (6 ÷ 12) × (90 ÷ 36) = 0.5 × 2.5 = 1.25, and 5b ÷ 6a = 15 ÷ 12 = 1.25."
     },
     {
       "stable_key": "n5-15-recall",
-      "position": 6,
+      "position": 5,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: multiply and cancel",
       "prompt": [
         {
           "type": "text",
-          "text": "Simplify (2a/3b)(9b/4a²)."
+          "text": "Simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2a}{3b} \\times \\frac{9b}{4a^2}"
+        },
+        {
+          "type": "text",
+          "text": ". Enter your answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "response": {
@@ -225,15 +482,91 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Cancel b and one factor of a, and reduce "
+          "text": "One fraction: "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{18}{12}"
+          "latex": "\\frac{18ab}{12a^2b}"
         },
         {
           "type": "text",
-          "text": " to "
+          "text": ". Cancel 6, one "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{2a}"
+        },
+        {
+          "type": "text",
+          "text": ". The "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " cancels completely, but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b \\ne 0"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a \\ne 0"
+        },
+        {
+          "type": "text",
+          "text": " in the question. Type it as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3/(2a)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-15-explanation-3",
+      "position": 6,
+      "type": "explanation",
+      "title": "Dividing: multiply by the reciprocal",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The reciprocal of a fraction is the fraction turned upside down. The reciprocal of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": " is "
         },
         {
           "type": "inline_math",
@@ -241,23 +574,1873 @@
         },
         {
           "type": "text",
-          "text": ". The original requires a≠0 and b≠0."
+          "text": ", and the reciprocal of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x + 1}{4x}"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4x}{x + 1}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTo divide by a fraction, multiply by its reciprocal:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{a}{b} \\div \\frac{c}{d} = \\frac{a}{b} \\times \\frac{d}{c}"
+        },
+        {
+          "type": "text",
+          "text": "Why it works, with numbers: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\div \\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": " asks \"how many lots of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": " fit into 4?\". There are 3 thirds in each whole, so 12 thirds in 4, which is 6 lots of two thirds. And "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times \\frac{3}{2} = 6"
+        },
+        {
+          "type": "text",
+          "text": ". Dividing by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": " and multiplying by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{2}"
+        },
+        {
+          "type": "text",
+          "text": " give the same answer."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTurn over only the second fraction, the one you divide by, and turn over the whole of it. Then cancel and multiply as before."
+        },
+        {
+          "type": "text",
+          "text": "\n\nValues that are not allowed. In a division, the second fraction must not be 0, so its top cannot be 0 either. For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x + 1}{3} \\div \\frac{x - 2}{5}"
+        },
+        {
+          "type": "text",
+          "text": ", we need "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x \\ne 2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-15-example-2",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 2 (basic): divide using the reciprocal",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Simplify:\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4} \\div \\frac{9}{8}"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{5x}{6y} \\div \\frac{10x^2}{9y^2}"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Turn over the second fraction and multiply. Then cancel 3 with 9 and 4 with 8."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{3}{4} \\times \\frac{8}{9} = \\frac{1 \\times 2}{1 \\times 3} = \\frac{2}{3}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Do the same with letters. Turn over the whole of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{10x^2}{9y^2}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{5x}{6y} \\times \\frac{9y^2}{10x^2} = \\frac{5 \\times 9 \\times x \\times y \\times y}{6 \\times 10 \\times y \\times x \\times x}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Cancel 5 with 10 (leaves 2), 3 with 9 and 6 (leaves 3 and 2), one "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " and one "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{3y}{4x}, \\qquad x \\ne 0,\\ y \\ne 0"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4x"
+            },
+            {
+              "type": "text",
+              "text": " on the bottom: the numbers left on the bottom are 2 and 2, and one "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " is left."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 2/3 × 9/8 = 18/24 = 3/4, the first fraction. (b) Put x = 3 and y = 2: (15 ÷ 12) ÷ (90 ÷ 36) = 1.25 ÷ 2.5 = 0.5, and 3y ÷ 4x = 6 ÷ 12 = 0.5."
+    },
+    {
+      "stable_key": "n5-15-recall-divide",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: divide two fractions",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4x}{9y} \\div \\frac{8x^2}{3y^2}"
+        },
+        {
+          "type": "text",
+          "text": ". Enter your answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "y/(6*x)",
+        "canonical_latex": "\\frac{y}{6x}",
+        "variables": [
+          "x",
+          "y"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplified_fraction"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Turn over the second fraction: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4x}{9y} \\times \\frac{3y^2}{8x^2} = \\frac{12xy^2}{72x^2y}"
+        },
+        {
+          "type": "text",
+          "text": ". Cancel 12, one "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and one "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{y}{6x}"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 1"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4}{27} \\div \\frac{8}{27} = \\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{6} = \\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". Type it as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y/(6x)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-15-brackets",
+      "position": 9,
+      "type": "explanation",
+      "title": "Brackets: factorise first, then cancel whole brackets",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When a top or a bottom has a + or − sign, factorise it first. Use the methods from the earlier lessons:"
+        },
+        {
+          "type": "text",
+          "text": "\n\n• common factor: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 9 = 3(x + 3)"
+        },
+        {
+          "type": "text",
+          "text": "\n• difference of two squares: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 16 = (x + 4)(x - 4)"
+        },
+        {
+          "type": "text",
+          "text": "\n• quadratic: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 7x + 10 = (x + 2)(x + 5)"
+        },
+        {
+          "type": "text",
+          "text": "\n\nThen a whole bracket is one factor. It cancels only with the same whole bracket. For example:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{x^2 - 16}{6x} \\times \\frac{9x}{x - 4} = \\frac{(x + 4)(x - 4) \\times 9x}{6x \\times (x - 4)} = \\frac{3(x + 4)}{2}"
+        },
+        {
+          "type": "text",
+          "text": "Here "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 4)"
+        },
+        {
+          "type": "text",
+          "text": " cancels, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " cancels, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{9}{6} = \\frac{3}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". Leave the answer factorised, or expand it: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3x + 12}{2}"
+        },
+        {
+          "type": "text",
+          "text": " is also correct."
+        },
+        {
+          "type": "text",
+          "text": "\n\nA useful fact: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3 - x) = -(x - 3)"
+        },
+        {
+          "type": "text",
+          "text": ". The two brackets differ only by sign, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x - 3}{3 - x} = -1"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 5"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{-2} = -1"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-15-bracket-example",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 3: factorise, then cancel",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Simplify:\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x + 3}{5x} \\times \\frac{10x^2}{x + 3}"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x^2 + 7x + 10}{3x} \\times \\frac{9x^2}{x + 5}"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The bracket "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x + 3)"
+            },
+            {
+              "type": "text",
+              "text": " is a factor of a top and of a bottom. Cancel it, then cancel 5 and one "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{(x + 3) \\times 10x^2}{5x \\times (x + 3)} = \\frac{10x^2}{5x} = 2x, \\qquad x \\ne 0,\\ x \\ne -3"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Factorise the quadratic: product 10 and sum 7 gives 2 and 5."
+            },
+            {
+              "type": "display_math",
+              "latex": "x^2 + 7x + 10 = (x + 2)(x + 5)"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write one fraction and cancel "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x + 5)"
+            },
+            {
+              "type": "text",
+              "text": ", 3 and one "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{(x + 2)(x + 5) \\times 9x^2}{3x \\times (x + 5)} = \\frac{(x + 2) \\times 3x}{1} = 3x(x + 2)"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{9x^2}{3x} = \\frac{9 \\times x \\times x}{3 \\times x} = 3x"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Put x = 2. (a) (5 ÷ 10) × (40 ÷ 5) = 0.5 × 8 = 4, and 2x = 4. (b) (28 ÷ 6) × (36 ÷ 7) = 28 × 36 ÷ 42 = 24, and 3x(x + 2) = 6 × 4 = 24."
+    },
+    {
+      "stable_key": "n5-15-recall-brackets",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: a difference of two squares",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x^2 - 9}{2x} \\times \\frac{8x}{x + 3}"
+        },
+        {
+          "type": "text",
+          "text": ". Enter your answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "4*(x-3)",
+        "canonical_latex": "4(x-3)",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplified_fraction"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Factorise: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 9 = (x + 3)(x - 3)"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{(x + 3)(x - 3) \\times 8x}{2x \\times (x + 3)}"
+        },
+        {
+          "type": "text",
+          "text": ". Cancel "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 3)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and 2: the answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4(x - 3)"
+        },
+        {
+          "type": "text",
+          "text": ", or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x - 12"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 1"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{-8}{2} \\times \\frac{8}{4} = -8"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times (-2) = -8"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-15-divide-brackets-example",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 4: dividing with brackets",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Simplify, and state the values of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " that are not allowed:\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x - 1}{4x} \\div \\frac{(x - 1)^2}{10x^2}"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x^2 - 4}{x^2 + 5x + 6} \\div \\frac{x - 2}{3x + 9}"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Turn over the second fraction and multiply."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{x - 1}{4x} \\times \\frac{10x^2}{(x - 1)^2} = \\frac{(x - 1) \\times 10x^2}{4x \\times (x - 1)(x - 1)}"
+            },
+            {
+              "type": "text",
+              "text": "Why write "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x - 1)^2"
+            },
+            {
+              "type": "text",
+              "text": " as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x - 1)(x - 1)"
+            },
+            {
+              "type": "text",
+              "text": ": then you can see that only one of the two brackets cancels."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Cancel one "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x - 1)"
+            },
+            {
+              "type": "text",
+              "text": ", one "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " and 2."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{5x}{2(x - 1)}, \\qquad x \\ne 0,\\ x \\ne 1"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Factorise everything first."
+            },
+            {
+              "type": "display_math",
+              "latex": "x^2 - 4 = (x + 2)(x - 2), \\quad x^2 + 5x + 6 = (x + 2)(x + 3), \\quad 3x + 9 = 3(x + 3)"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Turn over the second fraction, write one fraction and cancel."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{(x + 2)(x - 2)}{(x + 2)(x + 3)} \\times \\frac{3(x + 3)}{x - 2} = 3"
+            },
+            {
+              "type": "text",
+              "text": "Why the answer is a number: every bracket cancels, so only the 3 is left."
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "State the values that are not allowed. Look at the question, before any cancelling. The bottoms give "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x \\ne -2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x \\ne -3"
+            },
+            {
+              "type": "text",
+              "text": ". The second fraction must not be 0, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x \\ne 2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "x \\ne -3,\\ -2,\\ 2"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Put x = 3: (2 ÷ 12) ÷ (4 ÷ 90) = (1/6) × (90/4) = 15/4, and 5x ÷ 2(x − 1) = 15 ÷ 4. (b) Put x = 1: (−3 ÷ 12) ÷ (−1 ÷ 12) = 3. Put x = 4: (12 ÷ 42) ÷ (2 ÷ 21) = (2/7) × (21/2) = 3."
+    },
+    {
+      "stable_key": "n5-15-recall-divide-brackets",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: divide with a quadratic",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x^2 + 3x + 2}{x} \\div \\frac{x + 1}{x^2}"
+        },
+        {
+          "type": "text",
+          "text": ". Enter your answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "x*(x+2)",
+        "canonical_latex": "x(x+2)",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplified_fraction"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Factorise: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 3x + 2 = (x + 1)(x + 2)"
+        },
+        {
+          "type": "text",
+          "text": ". Turn over the second fraction: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{(x + 1)(x + 2)}{x} \\times \\frac{x^2}{x + 1}"
+        },
+        {
+          "type": "text",
+          "text": ". Cancel "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 1)"
+        },
+        {
+          "type": "text",
+          "text": " and one "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ": the answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x(x + 2)"
+        },
+        {
+          "type": "text",
+          "text": ", or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 2x"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{12}{2} \\div \\frac{3}{4} = 6 \\times \\frac{4}{3} = 8"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 4 = 8"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-15-mistakes-cancel",
+      "position": 14,
+      "type": "explanation",
+      "title": "Common mistakes (1): cancelling and turning over",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: cancelling terms instead of factors.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x + 3}{x + 5} = \\frac{3}{5}"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is a term, not a factor of the whole top. The fraction "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x + 3}{x + 5}"
+        },
+        {
+          "type": "text",
+          "text": " cannot be simplified.\nHow to spot it: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 1"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4}{6} = \\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{5}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: dividing only one term by a number.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2x + 4}{2} = x + 4"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the 2 must divide the whole top. Factorise first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2(x + 2)}{2} = x + 2"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{10}{2} = 5"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x + 2 = 5"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x + 4 = 7"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: turning over the wrong fraction.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4} \\div \\frac{9}{8} = \\frac{4}{3} \\times \\frac{9}{8}"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: keep the first fraction and turn over the one you divide by: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4} \\times \\frac{8}{9} = \\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: say \"keep, change, turn over\". Only the second fraction is turned over."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: leaving 0 when everything cancels.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x}{x(x + 1)} = \\frac{0}{x + 1} = 0"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: when a factor cancels, it leaves 1, not 0, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x}{x} = 1"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x}{x(x + 1)} = \\frac{1}{x + 1}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{6} = \\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", which is not 0."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-15-boat-example",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 5: a journey on a river",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A boat goes 20 km up a river at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(v - 3)"
+        },
+        {
+          "type": "text",
+          "text": " km/h, and then 20 km back down at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(v + 3)"
+        },
+        {
+          "type": "text",
+          "text": " km/h, where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v > 3"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Write the time for each trip, in hours.\n(b) Find (time up) ÷ (time down), as a single fraction in its simplest form.\n(c) Find this value when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = 9"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Time = distance ÷ speed."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{time up} = \\frac{20}{v - 3}, \\qquad \\text{time down} = \\frac{20}{v + 3}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Divide: turn over the second fraction and multiply."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{20}{v - 3} \\div \\frac{20}{v + 3} = \\frac{20}{v - 3} \\times \\frac{v + 3}{20} = \\frac{v + 3}{v - 3}"
+            },
+            {
+              "type": "text",
+              "text": "Why the 20s cancel: 20 is a factor of the top and of the bottom. The brackets "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(v + 3)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(v - 3)"
+            },
+            {
+              "type": "text",
+              "text": " are different, so they do not cancel."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v = 9"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{9 + 3}{9 - 3} = \\frac{12}{6} = 2"
+            },
+            {
+              "type": "text",
+              "text": "Meaning: going up the river takes twice as long as coming back."
+            }
+          ]
+        }
+      ],
+      "verification_note": "With v = 9, the boat goes up at 6 km/h and takes 20 ÷ 6 = 10/3 hours. It comes down at 12 km/h and takes 20 ÷ 12 = 5/3 hours. (10/3) ÷ (5/3) = 2, the same answer."
+    },
+    {
+      "stable_key": "n5-15-scholarship-example",
+      "position": 16,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): a long product that cancels",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Show that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 - \\frac{1}{k^2} = \\frac{(k - 1)(k + 1)}{k \\times k}"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Hence, without a calculator, find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\left(1 - \\frac{1}{2^2}\\right)\\left(1 - \\frac{1}{3^2}\\right)\\left(1 - \\frac{1}{4^2}\\right) \\cdots \\left(1 - \\frac{1}{10^2}\\right)"
+        },
+        {
+          "type": "text",
+          "text": " as a fraction in its simplest form.\n(c) The same product, but ending with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\left(1 - \\frac{1}{n^2}\\right)"
+        },
+        {
+          "type": "text",
+          "text": ", is equal to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{8}{15}"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Write 1 as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{k^2}{k^2}"
+            },
+            {
+              "type": "text",
+              "text": ", subtract, then use the difference of two squares on the top."
+            },
+            {
+              "type": "display_math",
+              "latex": "1 - \\frac{1}{k^2} = \\frac{k^2}{k^2} - \\frac{1}{k^2} = \\frac{k^2 - 1}{k^2} = \\frac{(k - 1)(k + 1)}{k \\times k}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Write every bracket in this form, from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = 2"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = 10"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{1 \\times 3}{2 \\times 2} \\times \\frac{2 \\times 4}{3 \\times 3} \\times \\frac{3 \\times 5}{4 \\times 4} \\times \\cdots \\times \\frac{9 \\times 11}{10 \\times 10}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Cancel. Every number from 3 to 9 appears twice on the top and twice on the bottom, so it cancels. The 2 appears once on top and twice on the bottom; the 10 appears once on top and twice on the bottom."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{1 \\times 2 \\times 10 \\times 11}{2 \\times 2 \\times 10 \\times 10} = \\frac{1}{2} \\times \\frac{11}{10} = \\frac{11}{20}"
+            },
+            {
+              "type": "text",
+              "text": "Why only the ends are left: each fraction shares factors with the next one, so the middle of the long product cancels. Only the first and last few numbers remain."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) In the same way, the product ending at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2} \\times \\frac{n + 1}{n} = \\frac{n + 1}{2n}"
+            },
+            {
+              "type": "text",
+              "text": ". Solve "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{n + 1}{2n} = \\frac{8}{15}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "15(n + 1) = 16n \\quad\\Rightarrow\\quad 15n + 15 = 16n \\quad\\Rightarrow\\quad n = 15"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(b) Check the rule with a short product: (1 − 1/4)(1 − 1/9) = 3/4 × 8/9 = 2/3, and the rule (n + 1) ÷ 2n with n = 3 gives 4/6 = 2/3. With n = 10 the rule gives 11/20. (c) With n = 15, (n + 1) ÷ 2n = 16/30 = 8/15."
+    },
+    {
+      "stable_key": "n5-15-mistakes-values",
+      "position": 17,
+      "type": "explanation",
+      "title": "Common mistakes (2): factorising, signs and forbidden values",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: cancelling before factorising.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x^2 - 25}{x + 5} = \\frac{x^2 - 5}{x}"
+        },
+        {
+          "type": "text",
+          "text": "\", by cancelling 5 and 5.\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 25"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x + 5"
+        },
+        {
+          "type": "text",
+          "text": " are not products, so nothing in them can cancel yet. Factorise: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{(x + 5)(x - 5)}{x + 5} = x - 5"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4 - 25}{7} = -3"
+        },
+        {
+          "type": "text",
+          "text": ", which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x - 5"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4 - 5}{2} = -\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: treating a reversed bracket as the same bracket.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x - 3}{3 - x} = 1"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 - x = -(x - 3)"
+        },
+        {
+          "type": "text",
+          "text": ", so the fraction is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 5"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{-2} = -1"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: cancelling only one bracket of a square.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x - 1}{(x - 1)^2} = 1"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 1)^2 = (x - 1)(x - 1)"
+        },
+        {
+          "type": "text",
+          "text": ". One bracket cancels and one is left: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{x - 1}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: write every square as two brackets before you cancel."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: finding forbidden values from the answer.\nWrong working: \"The answer to Example 4(b) is 3, so every value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is allowed\".\nWhy it is wrong: the question has bottoms "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 2)(x + 3)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(x + 3)"
+        },
+        {
+          "type": "text",
+          "text": ", and divides by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x - 2}{3x + 9}"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -3"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2"
+        },
+        {
+          "type": "text",
+          "text": " are not allowed, even though they cancelled.\nHow to spot it: always find the forbidden values from the question, before you cancel."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-15-exam-tips",
+      "position": 18,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Simplify\" means cancel every common factor. The answer can be one fraction or a factorised expression.\n• \"As a single fraction in its simplest form\" means one top over one bottom, with nothing left to cancel.\n• \"State the values of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " for which it is not defined\" means the values that make a bottom 0, or the divisor 0.\n• \"Hence\" means use the result you have just shown."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. Write the division as a multiplication on its own line. Then write every factor on one big fraction line, and cross out the pairs you cancel, one pair at a time."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Substitute a number that is allowed, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4"
+        },
+        {
+          "type": "text",
+          "text": ", into the question and into your answer. Avoid values that make a bottom 0.\n2. Look for a factor that is still on the top and the bottom. If there is one, cancel it.\n3. Make sure you only cancelled factors, never terms joined by + or −."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTyping an answer. Use brackets to show what is divided: type "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{2a}"
+        },
+        {
+          "type": "text",
+          "text": " as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3/(2a)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{5x}{2(x - 1)}"
+        },
+        {
+          "type": "text",
+          "text": " as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x/(2(x-1))"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-15-recall-challenge",
+      "position": 19,
+      "type": "active_recall",
+      "title": "Challenge check: everything cancels",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "For all allowed values of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", the expression "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x^2 - 4}{3x + 6} \\div \\frac{x^2 - 5x + 6}{6x - 18}"
+        },
+        {
+          "type": "text",
+          "text": " is equal to a whole number. Find it. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "2",
+        "canonical_latex": "2",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Factorise: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 4 = (x + 2)(x - 2)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 6 = 3(x + 2)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 5x + 6 = (x - 2)(x - 3)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x - 18 = 6(x - 3)"
+        },
+        {
+          "type": "text",
+          "text": ". Turn over and multiply: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{(x + 2)(x - 2)}{3(x + 2)} \\times \\frac{6(x - 3)}{(x - 2)(x - 3)} = \\frac{6}{3} = 2"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{12}{18} \\div \\frac{2}{6} = \\frac{2}{3} \\times 3 = 2"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
       "stable_key": "n5-15-summary",
-      "position": 7,
+      "position": 20,
       "type": "summary",
-      "title": "Method checklist",
+      "title": "Summary: multiplying and dividing algebraic fractions on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Factor first, write multiplication explicitly, and cancel only complete common factors. Use index laws for remaining powers."
+          "text": "Algebraic fractions follow the rules of number fractions. Cancel only factors (things that multiply the whole top and the whole bottom), never terms joined by + or −."
         },
         {
           "type": "text",
-          "text": "For division, reverse the entire divisor. Record restrictions from all original denominators and from the divisor before cancellation."
+          "text": "\n\nMultiply: top times top, bottom times bottom. Cancel first to keep the numbers small. Powers: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x^2}{x} = \\frac{x \\times x}{x} = x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nDivide: keep the first fraction, change ÷ into ×, and turn the second fraction upside down. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{a}{b} \\div \\frac{c}{d} = \\frac{a}{b} \\times \\frac{d}{c}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nBrackets: factorise every top and bottom first (common factor, difference of two squares, quadratic). A whole bracket cancels only with the same whole bracket. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3 - x) = -(x - 3)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nForbidden values come from the question: no bottom can be 0, and you cannot divide by 0. Check answers by substituting an allowed number."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWatch out for: cancelling terms, dividing only one term, turning over the wrong fraction, leaving 0 instead of 1, and cancelling before factorising."
         }
       ]
     }
