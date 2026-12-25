@@ -16,8 +16,10 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import Response
 from psycopg import sql
 from psycopg.rows import dict_row
+from psycopg.types.json import Jsonb
 from pydantic import Field
 
+from .admin_repository import audit_event_type_exists
 from .contracts import ApiModel
 from .conventions import current_request_id
 from .db import connect
@@ -101,7 +103,8 @@ class DeletionRequestBody(ApiModel):
 
 class DeletionRequestRecord(ApiModel):
     request_id: UUID
-    student_id: UUID
+    # Null once the account is deleted; the request stays on record.
+    student_id: UUID | None
     student_email: str | None
     student_name: str | None
     guardian_email: str | None
@@ -351,14 +354,22 @@ class ParentRepository:
             ).fetchall()
         return {"requests": rows}
 
-    def close_request(self, request_id: UUID, status: str) -> None:
+    def close_request(self, request_id: UUID, status: str, administrator_id: str, audit_request_id: str) -> None:
         with self._connect() as connection:
-            if connection.execute(
+            row = connection.execute(
                 "update guardian_deletion_requests set status = %s, closed_at = now() where id = %s and status = 'open' "
-                "returning id",
+                "returning id, student_id",
                 (status, request_id),
-            ).fetchone() is None:
+            ).fetchone()
+            if row is None:
                 raise ParentError("deletion_request_not_found", "No open request with that id.", 404)
+            if audit_event_type_exists(connection, "deletion_request_closed"):
+                connection.execute(
+                    """insert into beta_audit_events (event_type, actor_user_id, target_user_id, request_id, metadata)
+                       values ('deletion_request_closed', %s, %s, %s, %s)""",
+                    (administrator_id, row["student_id"], audit_request_id,
+                     Jsonb({"deletion_request_id": str(row["id"]), "status": status})),
+                )
 
 
 router = APIRouter(prefix="/api/v1", tags=["parents"])
@@ -434,8 +445,8 @@ def list_deletion_requests(request: Request, administrator: AdminLearnerDependen
 def close_deletion_request(request_id: UUID, body: DeletionRequestClose, request: Request,
                            administrator: AdminLearnerDependency,
                            _rate_limit: AdminWriteRateLimitDependency) -> Response:
-    del administrator
-    _safe(lambda: _repository(request).close_request(request_id, body.status))
+    _safe(lambda: _repository(request).close_request(request_id, body.status, administrator.learner_id,
+                                                     current_request_id(request)))
     return Response(status_code=204)
 
 

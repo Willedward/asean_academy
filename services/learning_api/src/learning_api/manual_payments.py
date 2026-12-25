@@ -942,6 +942,22 @@ class ManualPaymentRepository:
         )
 
     @staticmethod
+    def _revoke_unused_invitation(connection, admin: AuthenticatedLearner, invitation_id, request_id: str,
+                                  reason: str) -> None:
+        """Revoke a payment's sign-up code that was never used, with the same audit line as a staff revoke."""
+        revoked = connection.execute(
+            """update beta_invitations set revoked_at = now()
+               where id = %s and use_count = 0 and revoked_at is null returning id""",
+            (invitation_id,),
+        ).fetchone()
+        if revoked is not None:
+            connection.execute(
+                """insert into beta_audit_events (event_type, actor_user_id, invitation_id, request_id, metadata)
+                   values ('invitation_revoked', %s, %s, %s, %s)""",
+                (admin.learner_id, invitation_id, request_id, Jsonb({"payment_action": reason})),
+            )
+
+    @staticmethod
     def _student_for(connection, email: str):
         row = connection.execute(
             "select id from profiles where lower(btrim(email)) = %s and role = 'student' limit 1", (email,)
@@ -1249,10 +1265,7 @@ class ManualPaymentRepository:
             )
             # An unused sign-up code for a refunded payment must not let the child in.
             if row["invitation_id"]:
-                connection.execute(
-                    "update beta_invitations set revoked_at = coalesce(revoked_at, now()) where id = %s and use_count = 0",
-                    (row["invitation_id"],),
-                )
+                self._revoke_unused_invitation(connection, admin, row["invitation_id"], request_id, "refund")
             self._audit(connection, admin, "refund", request_id, payment_id=payment_id, details={"note": note})
             return self._admin_row(connection, payment_id)
 
@@ -1278,10 +1291,7 @@ class ManualPaymentRepository:
                 (email, student_id, payment_id),
             )
             if row["invitation_id"]:
-                connection.execute(
-                    "update beta_invitations set revoked_at = coalesce(revoked_at, now()) where id = %s and use_count = 0",
-                    (row["invitation_id"],),
-                )
+                self._revoke_unused_invitation(connection, admin, row["invitation_id"], request_id, "email_correct")
                 connection.execute("update payment_requests set invitation_id = null where id = %s", (payment_id,))
                 row = {**row, "invitation_id": None}
             if row["status"] == "approved" and student_id is None:

@@ -437,14 +437,29 @@ class PostgresBetaOperationsRepository:
         }
 
     def audit_events(self, *, limit: int) -> dict:
+        # Payment decisions keep their own append-only table; show them in the same history.
         with self._connect() as connection:
             rows = connection.execute(
                 """
-                select id as event_id, event_type::text as event_type,
-                       actor_user_id, invitation_id, target_user_id,
-                       request_id, metadata, created_at
-                from beta_audit_events
-                order by created_at desc, id desc
+                select * from (
+                    select id as event_id, event_type::text as event_type,
+                           actor_user_id, invitation_id, target_user_id,
+                           request_id, metadata, created_at
+                    from beta_audit_events
+                    union all
+                    select md5('payment-admin-event:' || events.id::text)::uuid,
+                           'payment_' || events.action,
+                           events.actor_id, null::uuid, payments.student_id,
+                           coalesce(events.request_id, 'not recorded'),
+                           jsonb_strip_nulls(jsonb_build_object(
+                               'payment_reference', payments.reference,
+                               'plan_id', events.plan_id
+                           )) || events.details,
+                           events.created_at
+                    from payment_admin_events events
+                    left join payment_requests payments on payments.id = events.payment_request_id
+                ) events
+                order by created_at desc, event_id desc
                 limit %s
                 """,
                 (limit,),
