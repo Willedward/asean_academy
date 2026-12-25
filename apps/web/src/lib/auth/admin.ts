@@ -1,12 +1,17 @@
 import "server-only";
 
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { getServerLearner, ServerLearningApiError } from "@/lib/server/learning-api";
+import { ADMIN_PATH_HEADER, isAdminPath } from "./admin-path";
 import { requireVerifiedSession } from "./session";
 
 export async function requireAdministrator() {
-  const session = await requireVerifiedSession("/admin");
+  const requested = (await headers()).get(ADMIN_PATH_HEADER);
+  const session = await requireVerifiedSession(
+    requested && isAdminPath(new URL(requested, "https://app.invalid").pathname) ? requested : "/admin",
+  );
   if (!session) return null;
 
   let learner;
@@ -24,7 +29,7 @@ export async function requireAdministrator() {
   }
 
   if (!["content_admin", "academic_admin"].includes(learner.profile.role)) {
-    redirect("/learn");
+    redirect("/not-staff");
   }
   return learner;
 }
