@@ -287,6 +287,58 @@
         {
           "type": "text",
           "text": " that may cancel."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTyping an answer in a check. Use brackets to show what is divided: type "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{2a}"
+        },
+        {
+          "type": "text",
+          "text": " as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3/(2a)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{5x}{2(x - 1)}"
+        },
+        {
+          "type": "text",
+          "text": " as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x/(2(x-1))"
+        },
+        {
+          "type": "text",
+          "text": ". Without the brackets, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3/2a"
+        },
+        {
+          "type": "text",
+          "text": " could mean "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{2} \\times a"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
@@ -352,7 +404,7 @@
             },
             {
               "type": "display_math",
-              "latex": "\\frac{2b}{3a}"
+              "latex": "\\frac{2b}{3a}, \\qquad a \\ne 0,\\ b \\ne 0"
             },
             {
               "type": "text",
@@ -402,7 +454,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Cancel the numbers: 3 into 9 leaves 3, and 2 into 10 and 4 leaves 5 and 2. Cancel one "
+              "text": "Cancel the numbers. Divide 3 and 9 by 3: 3 becomes 1 and 9 becomes 3. Divide 10 and 4 by 2: they become 5 and 2. Then cancel one "
             },
             {
               "type": "inline_math",
@@ -461,6 +513,22 @@
         },
         {
           "type": "text",
+          "text": ". Use brackets for the bottom, for example "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3/(2a)"
+        },
+        {
+          "type": "text",
+          "text": " for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{2a}"
+        },
+        {
+          "type": "text",
           "text": "."
         }
       ],
@@ -474,7 +542,10 @@
           "b"
         ],
         "domain_constraints": [],
-        "accepted_equivalents": [],
+        "accepted_equivalents": [
+          "1.5/a",
+          "1.5/(a)"
+        ],
         "checker_config": {
           "form": "simplified_fraction"
         }
@@ -733,7 +804,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Cancel 5 with 10 (leaves 2), 3 with 9 and 6 (leaves 3 and 2), one "
+              "text": "Divide 5 and 10 by 5: they become 1 and 2. Divide 9 and 6 by 3: they become 3 and 2. Then cancel one "
             },
             {
               "type": "inline_math",
@@ -809,6 +880,22 @@
         {
           "type": "inline_math",
           "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". Use brackets for the bottom, for example "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5/(7b)"
+        },
+        {
+          "type": "text",
+          "text": " for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{5}{7b}"
         },
         {
           "type": "text",
@@ -1116,7 +1203,7 @@
             },
             {
               "type": "display_math",
-              "latex": "\\frac{(x + 2)(x + 5) \\times 9x^2}{3x \\times (x + 5)} = \\frac{(x + 2) \\times 3x}{1} = 3x(x + 2)"
+              "latex": "\\frac{(x + 2)(x + 5) \\times 9x^2}{3x \\times (x + 5)} = \\frac{(x + 2) \\times 3x}{1} = 3x(x + 2), \\qquad x \\ne 0,\\ x \\ne -5"
             },
             {
               "type": "text",
@@ -1898,7 +1985,15 @@
           "content": [
             {
               "type": "text",
-              "text": "(a) Write 1 as "
+              "text": "(a) First a number model: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1 - \\frac{1}{4} = \\frac{4}{4} - \\frac{1}{4} = \\frac{3}{4}"
+            },
+            {
+              "type": "text",
+              "text": ". In the same way, write 1 as "
             },
             {
               "type": "inline_math",
@@ -1906,7 +2001,7 @@
             },
             {
               "type": "text",
-              "text": ", subtract, then use the difference of two squares on the top."
+              "text": ", subtract the tops, then use the difference of two squares on the top."
             },
             {
               "type": "display_math",
@@ -2252,15 +2347,7 @@
         },
         {
           "type": "text",
-          "text": "\n\nTyping an answer. Use brackets to show what is divided: type "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{3}{2a}"
-        },
-        {
-          "type": "text",
-          "text": " as "
+          "text": "\n\nTyping an answer. Use brackets to show what is divided, as in the method section: "
         },
         {
           "type": "inline_math",
@@ -2268,19 +2355,11 @@
         },
         {
           "type": "text",
-          "text": " and "
+          "text": ", not "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{5x}{2(x - 1)}"
-        },
-        {
-          "type": "text",
-          "text": " as "
-        },
-        {
-          "type": "inline_math",
-          "latex": "5x/(2(x-1))"
+          "latex": "3/2a"
         },
         {
           "type": "text",
