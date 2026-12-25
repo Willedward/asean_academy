@@ -45,6 +45,8 @@ const STATUS: Record<MentorRow["status"], string> = { getting_ready: "Getting re
 const STEP_NAMES: Record<keyof Steps, string> = { details: "Details", profile: "Profile", training: "Training", agreement: "Agreement", times: "Free times" };
 const SESSION_STATUS: Record<string, string> = { booked: "Booked, not marked", taught: "Report late", mentor_absent: "Mentor didn't come", child_absent: "Child didn't come", cancelled: "Cancelled" };
 
+const CONCERN_LABEL: Record<string, string> = { child_safety: "A child's safety", family: "A family", session: "Something in a session", tech: "A tech problem", other: "Something else" };
+
 type Tab = "waiting" | "mentors" | "invites" | "packs" | "live";
 
 function Panel({ title, children, action }: { title: string; children: ReactNode; action?: ReactNode }) {
@@ -198,11 +200,11 @@ function Concern({ c, run }: { c: Overview["concerns"][number]; run: Run }) {
   const [note, setNote] = useState("");
   return (
     <div className={`space-y-2 rounded-xl border p-3 ${c.kind === "child_safety" ? "border-rose-300 bg-rose-50" : "border-slate-200"}`}>
-      <p className="m-0 text-sm font-bold">{c.kind === "child_safety" ? "A child's safety" : c.kind} · from {c.mentor_name}{c.student_name ? ` · about ${c.student_name}` : ""} · {at(c.created_at)}</p>
+      <p className="m-0 text-[13px] font-semibold text-slate-600">{CONCERN_LABEL[c.kind] ?? c.kind} · from {c.mentor_name}{c.student_name ? ` · about ${c.student_name}` : ""} · {at(c.created_at)}</p>
       <p className="m-0 whitespace-pre-wrap">{c.body}</p>
       <label className="block text-sm font-semibold">What the team did (the mentor sees this)
-        <input className={field} value={note} maxLength={1000} onChange={(e) => setNote(e.target.value)} /></label>
-      <Button onClick={() => void run(() => call(`/concerns/${c.concern_id}/close`, "POST", { team_note: note.trim() || null }), "Worry closed.")}>Close it</Button>
+        <textarea className={`${field} min-h-[72px]`} value={note} maxLength={1000} onChange={(e) => setNote(e.target.value)} /></label>
+      <Button disabled={!note.trim()} onClick={() => void run(() => call(`/concerns/${c.concern_id}/close`, "POST", { team_note: note.trim() || null }), "Worry closed.")}>Close it</Button>
     </div>
   );
 }

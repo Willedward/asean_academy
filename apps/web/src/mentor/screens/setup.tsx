@@ -93,7 +93,7 @@ const CARDS: [TrainingKey, Pair, [string, string][]][] = [
     ["Before: open the session in the app. Read the child's weak topics and what the last report said to do next.", "Sebelum: buka sesi di aplikasi. Baca topik lemah anak dan saran dari laporan terakhir."],
     ["Join from the app's Open the meeting button. It opens 10 minutes before. It is your own room, made by the team.", "Masuk lewat tombol Buka meeting di aplikasi. Tombol muncul 10 menit sebelum mulai. Ini ruang Anda sendiri, dibuat oleh tim."],
     ["Sessions are 60 minutes. Start on time and end on time.", "Sesi berlangsung 60 menit. Mulai dan selesai tepat waktu."],
-    ["If the child hasn't come after 10 minutes, tap The child didn't come. If you can't make it, tell the team in your mentor group as early as you can.", "Jika anak belum datang setelah 10 menit, ketuk Anak tidak datang. Jika Anda berhalangan, beri tahu tim di grup mentor secepatnya."],
+    ["If the child hasn't come after 10 minutes, tap \"[name] didn't come\" on the session page. If you can't make it, tap \"I couldn't make it\" and tell your team lead as early as you can.", "Jika anak belum datang setelah 10 menit, ketuk \"[nama] tidak datang\" di halaman sesi. Jika Anda berhalangan, ketuk \"Saya berhalangan\" dan beri tahu ketua tim secepatnya."],
   ]],
   ["safety", ["Keeping children safe online", "Menjaga anak tetap aman online"], [
     ["Teach only on the link in the app. Never send another link.", "Mengajar hanya lewat tautan di aplikasi. Jangan pernah mengirim tautan lain."],
@@ -139,7 +139,7 @@ export function Training() {
             </ul>
             {mentor.training[key]
               ? <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-[var(--mt-teal)]"><Icon name="check" size={18} />{w("Read", "Sudah dibaca")}</span>
-              : <Btn className="self-start" disabled={busy === key} onClick={() => tick(key)}>{w("Got it", "Saya mengerti")}</Btn>}
+              : <Btn className="self-start" disabled={busy === key} onClick={() => tick(key)}>{w("Mark as read", "Tandai sudah dibaca")}</Btn>}
           </Card>
         ))}
       </div>
@@ -154,7 +154,7 @@ export function AgreementPage() {
   const { mentor, setMentor, w, lang, go } = useMentor();
   const a = mentor.agreement;
   const signed = a.signed_version === a.version;
-  const [name, setName] = useState(mentor.full_name ?? "");
+  const [name, setName] = useState("");
   const [agree, setAgree] = useState(false);
   const [error, setError] = useState("");
   async function sign() {

@@ -96,8 +96,8 @@ export function LiveHourPage({ id }: { id: string }) {
           </Card>
         </div>
         <div className="flex min-w-0 flex-col gap-4">
-          <Card tone="sea" label={w("Hosting rules", "Aturan pembawa acara")}>
-            <b className="text-[16px]">{w("Hosting rules", "Aturan pembawa acara")}</b>
+          <Card tone="sea" label={w("Hosting rules", "Aturan memandu live hour")}>
+            <H2>{w("Hosting rules", "Aturan memandu live hour")}</H2>
             <ul className="m-0 flex flex-col gap-1 pl-5 text-[15px] leading-[1.5]">
               <li>{w("Children's cameras can stay off. Call on them by first name only.", "Kamera anak boleh mati. Panggil mereka dengan nama depan saja.")}</li>
               <li>{w("Answer questions for the whole group, not one child alone.", "Jawab pertanyaan untuk seluruh kelompok, bukan satu anak saja.")}</li>

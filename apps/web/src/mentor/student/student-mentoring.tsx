@@ -75,9 +75,9 @@ export function StudentMentoring({ startLang }: { startLang: Lang }) {
                     {h.note && <span className="text-[14px] text-[var(--mt-muted)]">{h.mentor_name}: {h.note}</span>}
                   </span>
                   {h.done ? <Chip tone="teal"><Icon name="check" size={14} />{w("Done", "Selesai")}</Chip> : (
-                    <span className="flex gap-2">
+                    <span className="flex w-full gap-2 sm:w-auto">
                       {h.lesson_key && <a className={btnClass("outline")} href={`/home/lessons/${encodeURIComponent(h.lesson_key)}`}>{w("Start", "Mulai")}</a>}
-                      <Btn kind="quiet" onClick={() => void act(() => api<View>(`me/mentoring/homework/${h.homework_id}/done`, { method: "POST" }))}>{w("I did it", "Sudah")}</Btn>
+                      {!h.lesson_key && <Btn kind="quiet" onClick={() => void act(() => api<View>(`me/mentoring/homework/${h.homework_id}/done`, { method: "POST" }))}>{w("I did it", "Aku sudah")}</Btn>}
                     </span>
                   )}
                 </div>
@@ -119,12 +119,12 @@ function LiveHourCard({ h, lang, act }: { h: View["live_hours"][number]; lang: L
               onChange={(e) => setQs(qs.map((x, j) => (j === i ? e.target.value : x)))} />
           ))}
           {qs.length < 3 && <Btn kind="quiet" className="self-start" onClick={() => setQs([...qs, ""])}>{w("Add another", "Tambah lagi")}</Btn>}
-          <Btn kind={h.signed_up_me ? "outline" : "gold"} className="self-start" onClick={() => void save()}>{h.signed_up_me ? w("Save questions", "Simpan pertanyaan") : w("I'm going", "Saya ikut")}</Btn>
+          <Btn kind={h.signed_up_me ? "outline" : "gold"} className="self-start" onClick={() => void save()}>{h.signed_up_me ? w("Save questions", "Simpan pertanyaan") : w("I'm going", "Aku ikut")}</Btn>
         </div>
       ) : (
         <div className="flex flex-wrap gap-2">
           <Btn onClick={() => setEditing(true)}>{w("Change my questions", "Ubah pertanyaanku")}</Btn>
-          <Btn kind="quiet" onClick={() => void act(() => api<View>(`me/live-hours/${h.live_hour_id}/signup`, { method: "DELETE" }))}>{w("I can't go", "Saya tidak bisa ikut")}</Btn>
+          <Btn kind="quiet" onClick={() => void act(() => api<View>(`me/live-hours/${h.live_hour_id}/signup`, { method: "DELETE" }))}>{w("I can't go", "Aku tidak bisa ikut")}</Btn>
         </div>
       )}
     </Card>

@@ -94,14 +94,14 @@ function ChildMentoring({ c, zone, lang, w, run }: { c: FamilyChild; zone: strin
             <div key={s.session_id} className={B.soft}>
               <p><b>{when(s.starts_at, zone, lang)}</b> · {s.mentor_name}{s.kind === "interview" ? ` · ${w("Interview practice", "Latihan wawancara")}` : ""}</p>
               {s.room_open && s.room_link
-                ? <a className={`${B.btnWide}`} href={s.room_link} target="_blank" rel="noreferrer">{w("Join the session", "Masuk ke sesi")}</a>
+                ? <a className={`${B.btnWide} text-white no-underline visited:text-white hover:text-white`} href={s.room_link} target="_blank" rel="noreferrer">{w("Join the session", "Masuk ke sesi")}</a>
                 : <p className={B.fine}>{w(`The join button appears here 10 minutes before. Your child joins with you nearby.`, `Tombol masuk muncul di sini 10 menit sebelumnya. Anak Anda masuk dengan Anda di dekatnya.`)}</p>}
               {cancelling === s.session_id ? (
                 <div className="flex flex-col gap-2">
                   <p>{w("Cancel this session? It goes back into your pack.", "Batalkan sesi ini? Sesi kembali ke paket Anda.")}</p>
                   <div className={B.row}>
                     <button type="button" className={B.btnRed} onClick={() => void run(() => call(`parent/mentoring/sessions/${s.session_id}/cancel`, "POST")).then(() => setCancelling(null))}>{w("Yes, cancel it", "Ya, batalkan")}</button>
-                    <button type="button" className={B.btnG} onClick={() => setCancelling(null)}>{w("Keep it", "Tetap")}</button>
+                    <button type="button" className={B.btnG} onClick={() => setCancelling(null)}>{w("Keep it", "Jangan batalkan")}</button>
                   </div>
                 </div>
               ) : (
@@ -177,7 +177,7 @@ function BookPanel({ c, zone, lang, w, run, onClose, interviewPack }: { c: Famil
   }, [c.student_id]);
   const L = (x?: Pair | null) => (x ? (lang === "id" ? x[1] || x[0] : x[0] || x[1]) : "");
   return (
-    <div className="flex flex-col gap-3 rounded-[16px] border border-[#e4e1d8] p-4" role="group" aria-label={w("Book a session", "Pesan sesi")}>
+    <div className="flex flex-col gap-3 rounded-[16px] border border-[var(--line,#e4e1d8)] p-4" role="group" aria-label={w("Book a session", "Pesan sesi")}>
       <div className="flex items-center justify-between gap-2">
         <h3 className={B.h2}>{pick ? w(`Pick a time with ${pick.name}`, `Pilih waktu dengan ${pick.name}`) : w("Pick a mentor", "Pilih mentor")}</h3>
         <button type="button" className={B.link} onClick={pick ? () => setPick(null) : onClose}>{pick ? w("Other mentors", "Mentor lain") : w("Close", "Tutup")}</button>
@@ -253,8 +253,8 @@ function FreeTimes({ times, zone, lang, w, confirm, onPick }: { times: string[];
           <legend className="mb-1 text-[14px] font-semibold">{d}</legend>
           <div className="flex flex-wrap gap-2">
             {list.map((t) => (
-              <button key={t} type="button" aria-pressed={chosen === t} onClick={() => setChosen(t)}
-                className={`min-h-11 cursor-pointer rounded-full border px-4 text-[15px] font-semibold ${chosen === t ? "border-[#1b7f88] bg-[#e6f0ef] text-[#0f3d40]" : "border-[#7f9292] bg-white text-[#0f3d40]"}`}>
+              <button key={t} type="button" onClick={() => setChosen(t)}
+                role="radio" aria-checked={chosen === t} className={`${B.pick} min-h-11 items-center`}>
                 {when(t, zone, lang, false)}
               </button>
             ))}
@@ -285,7 +285,7 @@ function RateCard({ s, w, run }: { s: Session; w: ReturnType<typeof T>; run: Run
   );
   return (
     <div className={B.soft} role="group" aria-label={w("How was it?", "Bagaimana sesinya?")}>
-      <p><b>{w(`How was the session with ${s.mentor_name}?`, `Bagaimana sesi dengan ${s.mentor_name}?`)}</b> {w("Only our team sees this. Three quick taps.", "Hanya tim kami yang melihat ini. Tiga ketukan cepat.")}</p>
+      <p><b>{w(`How was the session with ${s.mentor_name}?`, `Bagaimana sesi dengan ${s.mentor_name}?`)}</b> {w("Only our team sees this. Three quick taps.", "Hanya tim kami yang melihat ini. Cukup tiga klik.")}</p>
       <div className="flex flex-col gap-1">
         <span className="text-[14px] font-semibold">{w("How helpful was it? 1 is not at all, 5 is very", "Seberapa membantu? 1 tidak sama sekali, 5 sangat")}</span>
         <div className={B.row} role="radiogroup" aria-label={w("How helpful", "Seberapa membantu")}>
@@ -310,7 +310,7 @@ function ReviewBox({ studentId, mentors, lang, w }: { studentId: string; mentors
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   if (sent) return <p className={B.ok} role="status">{w("Thank you. We'll check your review, then other families can read it.", "Terima kasih. Kami akan memeriksa ulasan Anda, lalu keluarga lain bisa membacanya.")}</p>;
-  if (!open) return <button type="button" className={`${B.link} self-start`} onClick={() => setOpen(true)}>{w("Write a review for other families", "Tulis ulasan untuk keluarga lain")}</button>;
+  if (!open) return <button type="button" className={`${B.link} self-start`} onClick={() => setOpen(true)}>{w("Want to help other families? Write a public review", "Ingin membantu keluarga lain? Tulis ulasan publik")}</button>;
   return (
     <div className="flex flex-col gap-2">
       {mentors.length > 1 && (

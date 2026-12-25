@@ -50,9 +50,9 @@ export function Times() {
   const cell = (d: number, t: string, big = false) => {
     const on = slots.has(key(d, t));
     return (
-      <button key={t} type="button" aria-pressed={on} onClick={() => flip(d, t)}
+      <button key={key(d, t)} type="button" aria-pressed={on} onClick={() => flip(d, t)}
         aria-label={`${WEEKDAYS[lang][d]} ${t} ${zoneName(a.time_zone)}`}
-        className={cx("mt-press mt-num flex cursor-pointer flex-col items-center justify-center rounded-lg border text-[13px] font-semibold",
+        className={cx("mt-press mt-num flex cursor-pointer flex-col items-center justify-center rounded-xl border text-[13px] font-semibold",
           big ? "min-h-14 gap-[2px]" : "min-h-9",
           on ? "border-[var(--mt-teal)] bg-[var(--mt-teal)] text-[var(--mt-card)]" : "border-[var(--mt-line)] bg-[var(--mt-card)] text-[var(--mt-muted)] hover:border-[var(--mt-teal)]")}>
         {big ? <><span className="text-[15px]">{t}</span><span className={cx("text-[12px] font-medium", on ? "opacity-85" : "")}>{shiftClock(t, a.time_zone, fam)} {zoneName(fam)}</span></> : on ? <Icon name="check" size={16} /> : <span className="sr-only">{w("Off", "Mati")}</span>}
@@ -68,7 +68,7 @@ export function Times() {
       <Card label={w("Bookings", "Pesanan")}>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
           <div className="flex-1"><Check checked={taking} onChange={setTaking}>{w("Families can book me", "Keluarga bisa memesan saya")}<span className="block text-[14px] text-[var(--mt-muted)]">{w("Turn this off for a busy patch. Booked sessions still happen.", "Matikan saat sedang sibuk. Sesi yang sudah dipesan tetap berjalan.")}</span></Check></div>
-          <Field label={w("Most sessions a week", "Sesi terbanyak per minggu")}>
+          <Field label={w("Most sessions a week", "Maksimal sesi per minggu")}>
             <Select value={max} onChange={(e) => setMax(Number(e.target.value))} className="sm:w-[140px]">
               {[1, 2, 3, 4, 5, 6, 8, 10, 12].map((n) => <option key={n} value={n}>{n}</option>)}
             </Select>
@@ -88,7 +88,7 @@ export function Times() {
               <button key={d} type="button" aria-pressed={dayOpen === i} onClick={() => setDayOpen(i)}
                 className={cx("flex min-h-12 cursor-pointer flex-col items-center justify-center rounded-xl border text-[13px] font-semibold",
                   dayOpen === i ? "border-[var(--mt-ink)] bg-[var(--mt-ink)] text-[var(--mt-page)]" : "border-[var(--mt-line)] bg-[var(--mt-card)] text-[var(--mt-ink)]")}>
-                {d}<span className="mt-num text-[11px] font-medium opacity-75">{perDay(i) || "–"}</span>
+                {d}<span className="mt-num text-[12px] font-medium">{perDay(i) || "–"}</span>
               </button>
             ))}
           </div>
@@ -112,8 +112,8 @@ export function Times() {
         {extra.length > 0 && <Muted>{w(`Plus ${extra.length} half-hour times the team set for you.`, `Ditambah ${extra.length} waktu setengah jam yang diatur tim.`)}</Muted>}
       </Card>
 
-      <Card label={w("Away days", "Hari libur")}>
-        <H2>{w("Away days", "Hari libur")}</H2>
+      <Card label={w("Away days", "Hari tidak bisa mengajar")}>
+        <H2>{w("Away days", "Hari tidak bisa mengajar")}</H2>
         <Muted>{w("Days you can't teach, like exams or trips. Families can't book them. Sessions already booked on these days aren't cancelled, so tell the team about those.", "Hari Anda tidak bisa mengajar, seperti ujian atau perjalanan. Keluarga tidak bisa memesannya. Sesi yang sudah dipesan di hari itu tidak dibatalkan, jadi beri tahu tim.")}</Muted>
         <div className="flex flex-wrap items-end gap-2">
           <Field label={w("Add a day", "Tambah hari")}><Input type="date" min={today} value={newAway} onChange={(e) => setNewAway(e.target.value)} /></Field>
@@ -125,7 +125,7 @@ export function Times() {
               <li key={d} className="inline-flex items-center gap-1 rounded-full border border-[var(--mt-line-strong)] py-1 pr-1 pl-3 text-[14px] font-semibold">
                 {new Intl.DateTimeFormat(lang === "id" ? "id-ID" : "en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`))}
                 <button type="button" aria-label={w(`Remove ${d}`, `Hapus ${d}`)} onClick={() => setAway((x) => x.filter((y) => y !== d))}
-                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-[var(--mt-muted)] hover:bg-[var(--mt-sea)]"><Icon name="close" size={16} /></button>
+                  className="-my-1 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-[var(--mt-muted)] hover:bg-[var(--mt-sea)]"><Icon name="close" size={16} /></button>
               </li>
             ))}
           </ul>
@@ -133,7 +133,7 @@ export function Times() {
       </Card>
 
       {error && <Notice tone="error">{error}</Notice>}
-      <div className="sticky bottom-[76px] z-30 flex items-center gap-3 rounded-2xl border border-[var(--mt-line)] bg-[var(--mt-card)] p-3 lg:bottom-4">
+      <div className={cx("z-30 flex items-center gap-3 rounded-2xl border border-[var(--mt-line)] bg-[var(--mt-card)] p-3", changed && "sticky bottom-[calc(68px+env(safe-area-inset-bottom))] shadow-[0_8px_24px_rgba(15,61,64,0.14)] lg:bottom-4")}>
         <Btn kind="gold" disabled={busy || !changed} onClick={save}>{w("Save free times", "Simpan waktu luang")}</Btn>
         <span className="text-[14px] text-[var(--mt-muted)]">{changed ? w("You have changes to save.", "Ada perubahan yang belum disimpan.") : w("All saved.", "Semua tersimpan.")}</span>
       </div>

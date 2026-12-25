@@ -17,10 +17,10 @@ export function ChildSnapshot({ s }: { s: Snapshot }) {
         <H2>{w(`${s.first_name}'s progress`, `Kemajuan ${s.first_name}`)}</H2>
         {s.track && <Chip>{s.track}</Chip>}
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Fact label={w("Lessons learned", "Pelajaran dikuasai")} value={`${s.lessons_learned} / ${s.lessons_started}`} sub={w("of those started", "dari yang dimulai")} />
-        <Fact label={w("Ready for the test", "Siap untuk tes")} value={s.readiness_percent === null ? "–" : `${s.readiness_percent}%`} />
-        <Fact label={w("Try again due", "Coba lagi jatuh tempo")} value={s.try_again.due} sub={w(`${s.try_again.queued} waiting`, `${s.try_again.queued} menunggu`)} />
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        <Fact label={w("Lessons mastered", "Pelajaran dikuasai")} value={`${s.lessons_learned} / ${s.lessons_started}`} sub={w("of lessons started", "dari pelajaran yang dimulai")} />
+        <Fact label={w("Readiness check", "Cek kesiapan")} value={s.readiness_percent === null ? w("Not yet", "Belum") : `${s.readiness_percent}%`} sub={s.readiness_percent === null ? w("Not taken yet", "Belum dikerjakan") : undefined} />
+        <Fact label={w("Questions to retry", "Soal ulang")} value={s.try_again.due} sub={s.try_again.queued ? w(`due now, ${s.try_again.queued} later`, `sekarang, ${s.try_again.queued} nanti`) : w("due now", "untuk sekarang")} />
         <Fact label={w("Latest mock", "Ujian latihan terakhir")}
           value={s.latest_mock?.marks != null && s.latest_mock.out_of ? `${s.latest_mock.marks} / ${s.latest_mock.out_of}` : "–"}
           sub={s.latest_mock ? day(s.latest_mock.submitted_at, zone, lang) : w("None yet", "Belum ada")} />
@@ -31,7 +31,7 @@ export function ChildSnapshot({ s }: { s: Snapshot }) {
           <ul className="m-0 flex list-none flex-col gap-2 p-0">
             {s.weakest.map((x) => (
               <li key={x.lesson_key} className="flex items-center gap-3 text-[15px]">
-                <span className="min-w-0 flex-1 truncate">{x.title}</span>
+                <span className="line-clamp-2 min-w-0 flex-1 break-words">{x.title}</span>
                 <span aria-hidden="true" className="h-2 w-24 flex-none overflow-hidden rounded-full bg-[var(--mt-sea)]">
                   <span className="block h-full rounded-full bg-[var(--mt-coral)]" style={{ width: `${Math.max(4, x.percent)}%` }} />
                 </span>
@@ -143,7 +143,7 @@ export function PastReports({ reports }: { reports: Report[] }) {
         <Card key={r.report_id ?? r.session_at}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <b className="text-[16px]">{r.session_at ? day(r.session_at, mentor.availability.time_zone, lang) : ""}{r.mentor_name ? ` · ${r.mentor_name}` : ""}</b>
-            {r.kind === "interview" && <Chip tone="gold">{w("Interview", "Wawancara")}</Chip>}
+            {r.kind === "interview" && <Chip>{w("Interview", "Wawancara")}</Chip>}
           </div>
           <ReportText r={r} />
         </Card>

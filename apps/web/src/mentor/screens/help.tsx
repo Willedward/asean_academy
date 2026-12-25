@@ -11,14 +11,14 @@ import { Area, Btn, Card, Chip, cx, Field, H2, Icon, Muted, Notice, Row } from "
 export function Help({ sessionId }: { sessionId?: string }) {
   const { w, lang, mentor, go, toast } = useMentor();
   const { data, setData, error, again } = useLoad<{ concerns: Concern[] }>("mentor/concerns");
-  const [kind, setKind] = useState<Concern["kind"]>(sessionId ? "session" : "child_safety");
+  const [kind, setKind] = useState<Concern["kind"] | null>(sessionId ? "session" : null);
   const [body, setBody] = useState("");
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
   async function send() {
     setBusy(true); setProblem("");
     try {
-      setData(await api<{ concerns: Concern[] }>("mentor/concerns", { method: "POST", body: { kind, body, session_id: sessionId ?? null } }));
+      setData(await api<{ concerns: Concern[] }>("mentor/concerns", { method: "POST", body: { kind: kind ?? "other", body, session_id: sessionId ?? null } }));
       setBody("");
       toast(w("Sent. The team reads these the same day.", "Terkirim. Tim membacanya di hari yang sama."));
     } catch (e) { setProblem(e instanceof Error ? e.message : String(e)); } finally { setBusy(false); }
@@ -28,7 +28,7 @@ export function Help({ sessionId }: { sessionId?: string }) {
       <PageHead title={w("Help and safety", "Bantuan dan keamanan")} />
       <Notice tone="error">
         <b>{w("If a child is in danger right now", "Jika seorang anak dalam bahaya saat ini")}</b>{" "}
-        {w("call the team lead in your mentor group straight away, then write it here too.", "langsung telepon ketua tim di grup mentor Anda, lalu tulis juga di sini.")}
+        {w("call your team lead straight away (the number is pinned in your mentor group), then write it here too.", "langsung telepon ketua tim Anda (nomornya disematkan di grup mentor), lalu tulis juga di sini.")}
       </Notice>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <Card label={w("Tell the team about a worry", "Beri tahu tim tentang kekhawatiran")}>
@@ -38,10 +38,10 @@ export function Help({ sessionId }: { sessionId?: string }) {
             <legend className="mb-1 text-[15px] font-semibold">{w("It's about", "Tentang")}</legend>
             <div className="flex flex-wrap gap-2">
               {CONCERN_KINDS.map(([k, label]) => (
-                <label key={k} className={cx("flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-[15px] font-semibold",
+                <label key={k} className={cx("flex min-h-11 cursor-pointer items-center gap-1 rounded-full border px-4 text-[15px] font-semibold has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--mt-focus)]",
                   kind === k ? "border-[var(--mt-teal)] bg-[var(--mt-teal-soft)] text-[var(--mt-ink)]" : "border-[var(--mt-line-strong)] text-[var(--mt-muted)]")}>
                   <input type="radio" name="concern-kind" className="sr-only" checked={kind === k} onChange={() => setKind(k)} />
-                  {lang === "id" ? label[1] : label[0]}
+                  {kind === k && <Icon name="check" size={16} />}{lang === "id" ? label[1] : label[0]}
                 </label>
               ))}
             </div>
@@ -50,7 +50,7 @@ export function Help({ sessionId }: { sessionId?: string }) {
             <Area rows={5} maxLength={2000} value={body} onChange={(e) => setBody(e.target.value)} />
           </Field>
           {problem && <Notice tone="error">{problem}</Notice>}
-          <Btn kind="gold" className="self-start" disabled={busy || body.trim().length < 5} onClick={send}>{w("Send to the team", "Kirim ke tim")}</Btn>
+          <Btn kind="gold" className="self-start" disabled={busy || !kind || body.trim().length < 5} onClick={send}>{w("Send to the team", "Kirim ke tim")}</Btn>
         </Card>
         <div className="flex min-w-0 flex-col gap-4">
           <section aria-labelledby="re-read" className="flex flex-col gap-2">
@@ -66,7 +66,7 @@ export function Help({ sessionId }: { sessionId?: string }) {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <b className="text-[15px]">{(() => { const l = CONCERN_KINDS.find(([k]) => k === c.kind)![1]; return lang === "id" ? l[1] : l[0]; })()}</b>
                     <span className="flex items-center gap-2 text-[13px] text-[var(--mt-muted)]">{day(c.created_at, mentor.availability.time_zone, lang)}
-                      {c.status === "open" ? <Chip tone="gold">{w("Open", "Terbuka")}</Chip> : <Chip tone="teal">{w("Closed", "Selesai")}</Chip>}</span>
+                      {c.status === "open" ? <Chip>{w("With the team", "Sedang ditangani")}</Chip> : <Chip tone="teal">{w("Closed", "Selesai")}</Chip>}</span>
                   </div>
                   <p className="m-0 line-clamp-3 text-[15px] leading-[1.5]">{c.body}</p>
                   {c.team_note && <Muted><b>{w("The team", "Tim")}:</b> {c.team_note}</Muted>}

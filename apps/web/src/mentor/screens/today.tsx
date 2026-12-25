@@ -19,7 +19,7 @@ export function Today() {
       {!data ? <Loading error={error} again={again} /> : (
         <>
           {data.reports_to_write.length > 0 && (
-            <Card tone="gold" label={w("Reports to write", "Laporan yang perlu ditulis")}>
+            <Card className="border-l-4 border-l-[var(--mt-coral)]" label={w("Reports to write", "Laporan yang perlu ditulis")}>
               <H2>{w(`${data.reports_to_write.length} report${data.reports_to_write.length > 1 ? "s" : ""} to write`, `${data.reports_to_write.length} laporan perlu ditulis`)}</H2>
               <Muted>{w("Parents read these. Send each one within 24 hours of the session.", "Orang tua membaca laporan ini. Kirim masing-masing dalam 24 jam setelah sesi.")}</Muted>
               <div className="flex flex-col gap-2">
@@ -28,7 +28,7 @@ export function Today() {
                   return (
                     <SessionRow key={s.session_id} s={s} extra={
                       left === null ? null : left > 0
-                        ? <Chip tone="gold">{w(`${left} h left`, `Sisa ${left} jam`)}</Chip>
+                        ? <Chip tone="coral">{w(`${left} h left`, `Sisa ${left} jam`)}</Chip>
                         : <Chip tone="coral">{w("Late", "Terlambat")}</Chip>} />
                   );
                 })}
@@ -44,12 +44,12 @@ export function Today() {
                   <div className="flex flex-col gap-3">
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                       <span className="mt-title text-[26px] font-semibold">{s.student_name}</span>
-                      <Chip tone={s.kind === "interview" ? "gold" : "teal"}>{s.kind === "interview" ? w("Interview practice", "Latihan wawancara") : w("Lesson", "Pelajaran")}</Chip>
+                      <Chip tone={s.kind === "interview" ? "plain" : "teal"}>{s.kind === "interview" ? w("Interview practice", "Latihan wawancara") : w("Lesson", "Pelajaran")}</Chip>
                     </div>
                     <span className="mt-num text-[16px] font-semibold">{day(s.starts_at, mine, lang)}, {both(s.starts_at, mine, fam, lang)}</span>
                     {s.family_note && <Notice>{w("From the family", "Dari keluarga")}: {s.family_note}</Notice>}
                     <RoomButton s={s} />
-                    <Btn className="self-start" onClick={() => go("session", s.session_id)}>{w("Get ready for it", "Bersiap untuk sesi ini")}</Btn>
+                    <Btn className="self-start" onClick={() => go("session", s.session_id)}>{w("See notes and homework", "Lihat catatan dan PR")}</Btn>
                   </div>
                 );
               })() : (
@@ -71,7 +71,7 @@ export function Today() {
                   <b className="text-[17px]">{lang === "id" ? data.live_hour.topic[1] : data.live_hour.topic[0]}</b>
                   <span className="mt-num text-[15px]">{day(data.live_hour.starts_at, mine, lang)}, {both(data.live_hour.starts_at, mine, fam, lang)}</span>
                   <span className="text-[14px] text-[var(--mt-muted)]">{w(`${data.live_hour.signed_up ?? 0} children signed up`, `${data.live_hour.signed_up ?? 0} anak mendaftar`)}</span>
-                  <Btn className="self-start" onClick={() => go("live-hour", data.live_hour!.live_hour_id)}>{w("Open", "Buka")}</Btn>
+                  <Btn className="self-start" onClick={() => go("live-hour", data.live_hour!.live_hour_id)}>{w("See the plan", "Lihat rencananya")}</Btn>
                 </Card>
               )}
             </div>

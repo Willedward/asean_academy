@@ -306,9 +306,9 @@ export const SCORE_ROWS: [ScoreRowKey, Pair][] = [
 ];
 export const LEVELS: Record<1 | 2 | 3 | 4, Pair> = {
   1: ["Just starting", "Baru mulai"],
-  2: ["Getting there", "Hampir"],
+  2: ["Getting there", "Mulai bisa"],
   3: ["Good", "Baik"],
-  4: ["Strong", "Kuat"],
+  4: ["Strong", "Sangat baik"],
 };
 
 export const CONCERN_KINDS: [Concern["kind"], Pair][] = [

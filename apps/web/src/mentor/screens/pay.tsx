@@ -14,7 +14,7 @@ export function Pay() {
   return (
     <>
       <PageHead title={w("Sessions and pay", "Sesi dan honor")}
-        sub={w("The team counts sessions you taught, sessions where the child didn't come, and live hours you hosted. The amount for each is in your agreement. Each month shows Checked, then Paid.", "Tim menghitung sesi yang Anda ajar, sesi saat anak tidak datang, dan live hour yang Anda bawakan. Jumlah honor untuk masing-masing ada di perjanjian Anda. Setiap bulan akan berstatus Diperiksa, lalu Dibayar.")} />
+        sub={w("The team counts sessions you taught, sessions where the child didn't come, and live hours you hosted. The amount for each is in your agreement. Each month goes Counting, then Checked, then Paid.", "Tim menghitung sesi yang Anda ajar, sesi saat anak tidak datang, dan live hour yang Anda bawakan. Jumlah honor untuk masing-masing ada di perjanjian Anda. Setiap bulan berstatus Sedang dihitung, lalu Diperiksa, lalu Dibayar.")} />
       {!data ? <Loading error={error} again={again} /> : !now ? <Empty title={w("Nothing counted yet", "Belum ada yang dihitung")} /> : (
         <>
           <section aria-labelledby="this-month" className="flex flex-col gap-3">
@@ -35,7 +35,7 @@ export function Pay() {
                   <tr className="border-b border-[var(--mt-line)] text-[13px] text-[var(--mt-muted)]">
                     <th scope="col" className="py-2 pr-3 font-semibold">{w("Month", "Bulan")}</th>
                     <th scope="col" className="py-2 pr-3 text-right font-semibold">{w("Taught", "Diajar")}</th>
-                    <th scope="col" className="py-2 pr-3 text-right font-semibold">{w("No-show", "Tidak hadir")}</th>
+                    <th scope="col" className="py-2 pr-3 text-right font-semibold">{w("Child didn't come", "Anak tidak datang")}</th>
                     <th scope="col" className="py-2 pr-3 text-right font-semibold">{w("Live hours", "Live hour")}</th>
                     <th scope="col" className="py-2 pr-3 text-right font-semibold">{w("Reports late or missing", "Laporan terlambat atau tidak ada")}</th>
                     <th scope="col" className="py-2 font-semibold">{w("Status", "Status")}</th>
@@ -52,7 +52,7 @@ export function Pay() {
                       <td className="py-3">
                         {m.status === "paid" ? <Chip tone="teal">{w("Paid", "Dibayar")}{m.paid_at ? ` ${day(m.paid_at, mentor.availability.time_zone, lang)}` : ""}</Chip>
                           : m.status === "checked" ? <Chip tone="gold">{w("Checked", "Diperiksa")}</Chip>
-                            : <Chip>{w("Counting", "Dihitung")}</Chip>}
+                            : <Chip>{w("Counting", "Sedang dihitung")}</Chip>}
                       </td>
                     </tr>
                   ))}

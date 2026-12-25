@@ -18,7 +18,7 @@ export function StatusChip({ s }: { s: Session }) {
   const { w } = useMentor();
   switch (s.status) {
     case "booked": return <Chip tone="teal">{w("Booked", "Dipesan")}</Chip>;
-    case "taught": return s.has_report ? <Chip>{w("Report sent", "Laporan terkirim")}</Chip> : <Chip tone="gold">{w("Report to write", "Laporan belum ditulis")}</Chip>;
+    case "taught": return s.has_report ? <Chip>{w("Report sent", "Laporan terkirim")}</Chip> : <Chip tone="coral">{w("Report to write", "Laporan belum ditulis")}</Chip>;
     case "child_absent": return <Chip>{w("Child didn't come", "Anak tidak datang")}</Chip>;
     case "mentor_absent": return <Chip tone="coral">{w("You couldn't make it", "Anda berhalangan")}</Chip>;
     default: return <Chip>{w("Cancelled", "Dibatalkan")}</Chip>;
@@ -33,7 +33,8 @@ export function SessionRow({ s, extra }: { s: Session; extra?: ReactNode }) {
       <Avatar name={s.student_name ?? "?"} />
       <span className="flex min-w-0 flex-1 flex-col">
         <b className="truncate text-[16px] font-semibold">{s.student_name}{s.kind === "interview" ? ` · ${w("Interview", "Wawancara")}` : ""}</b>
-        <span className="mt-num truncate text-[14px] text-[var(--mt-muted)]">{day(s.starts_at, mine, lang)}, {both(s.starts_at, mine, mentor.family_time_zone, lang)}</span>
+        <span className="mt-num text-[14px] text-[var(--mt-muted)]">{day(s.starts_at, mine, lang)}, {both(s.starts_at, mine, mentor.family_time_zone, lang)}</span>
+        <span className="mt-1 flex sm:hidden">{extra ?? <StatusChip s={s} />}</span>
       </span>
       <span className="hidden flex-none sm:inline-flex">{extra ?? <StatusChip s={s} />}</span>
     </Row>
@@ -115,25 +116,26 @@ export function SessionPage({ id }: { id: string }) {
               {s.family_note && <Notice>{w("From the family", "Dari keluarga")}: {s.family_note}</Notice>}
               <RoomButton s={s} />
               <H2>{w("How did it go?", "Bagaimana sesinya?")}</H2>
-              {!data.can_say.taught && !data.can_say.child_absent && !data.can_say.mentor_absent && (
-                <Muted>{w("You can answer this once the session has started.", "Anda bisa menjawab ini setelah sesi dimulai.")}</Muted>
-              )}
+              {!data.can_say.taught && !data.can_say.child_absent && !data.can_say.mentor_absent ? (
+                <Muted>{w("After the session starts, come back here to say how it went.", "Setelah sesi dimulai, kembali ke sini untuk mencatat hasilnya.")}</Muted>
+              ) : (
               <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                <Btn kind="gold" disabled={busy || !data.can_say.taught} onClick={() => outcome("taught")}><Icon name="check" size={18} />{w("I taught it", "Saya sudah mengajar")}</Btn>
+                <Btn kind="outline" disabled={busy || !data.can_say.taught} onClick={() => outcome("taught")}><Icon name="check" size={18} />{w("I taught it", "Saya sudah mengajar")}</Btn>
                 <Btn disabled={busy || !data.can_say.child_absent} onClick={() => setAsking("child_absent")}>{w(`${name} didn't come`, `${name} tidak datang`)}</Btn>
                 <Btn kind="quiet" disabled={busy || !data.can_say.mentor_absent} onClick={() => setAsking("mentor_absent")}>{w("I couldn't make it", "Saya berhalangan")}</Btn>
               </div>
+              )}
               {data.can_say.taught && !data.can_say.child_absent && (
                 <Muted>{w(`If ${name} hasn't come, wait 10 minutes. Then you can say so here.`, `Jika ${name} belum datang, tunggu 10 menit. Setelah itu Anda bisa mencatatnya di sini.`)}</Muted>
               )}
               {asking && (
-                <div role="alertdialog" aria-labelledby="ask-title" className="flex flex-col gap-3 rounded-xl border border-[var(--mt-gold-edge)] bg-[var(--mt-gold-soft)] p-3">
+                <div role="group" aria-labelledby="ask-title" className="flex flex-col gap-3 rounded-xl border border-[var(--mt-gold-edge)] bg-[var(--mt-gold-soft)] p-3">
                   <b id="ask-title" className="text-[16px]">{asking === "child_absent" ? w(`Mark that ${name} didn't come?`, `Catat bahwa ${name} tidak datang?`) : w("Mark that you couldn't make it?", "Catat bahwa Anda berhalangan?")}</b>
                   <span className="text-[15px] leading-[1.5]">{asking === "child_absent"
                     ? w("The family uses up this session and the team is told. You waited at least 10 minutes in the room.", "Sesi ini terpakai dan tim diberi tahu. Anda sudah menunggu minimal 10 menit di ruang meeting.")
                     : w("The family gets this session back and the team is told. Please also tell the team in your mentor group.", "Keluarga mendapat sesi ini kembali dan tim diberi tahu. Mohon beri tahu juga tim di grup mentor Anda.")}</span>
                   <div className="flex flex-wrap gap-2">
-                    <Btn kind={asking === "mentor_absent" ? "danger" : "outline"} disabled={busy} onClick={() => outcome(asking)}>{w("Yes, mark it", "Ya, catat")}</Btn>
+                    <Btn autoFocus kind={asking === "mentor_absent" ? "danger" : "outline"} disabled={busy} onClick={() => outcome(asking)}>{w("Yes, mark it", "Ya, catat")}</Btn>
                     <Btn kind="quiet" onClick={() => setAsking(null)}>{w("Go back", "Kembali")}</Btn>
                   </div>
                 </div>
@@ -205,15 +207,15 @@ function ReportForm({ id, detail, onSaved }: { id: string; detail: SessionDetail
   }
   const due = s.report_due_at;
   const boxes: [keyof Report, string, string][] = [
-    ["did", w("What we did", "Yang kami kerjakan"), w("We worked on ratio word problems with bar models.", "Kami mengerjakan soal cerita perbandingan dengan model batang.")],
-    ["went_well", w("What went well", "Yang berjalan baik"), w("He drew the bar model on his own by the third question.", "Di soal ketiga dia sudah menggambar model batang sendiri.")],
-    ["practise", w("What to practise", "Yang perlu dilatih"), w("Reading the question twice before starting.", "Membaca soal dua kali sebelum mulai.")],
-    ["next_step", w("Next session", "Sesi berikutnya"), w("Percentages, then a short timed set.", "Persentase, lalu satu set singkat dengan waktu.")],
+    ["did", w("What we did", "Yang kami kerjakan"), w("e.g. We worked on ratio word problems with bar models.", "Contoh: Kami mengerjakan soal cerita perbandingan dengan model batang.")],
+    ["went_well", w("What went well", "Yang berjalan baik"), w("e.g. He drew the bar model on his own by the third question.", "Contoh: Di soal ketiga dia sudah menggambar model batang sendiri.")],
+    ["practise", w("What to practise", "Yang perlu dilatih"), w("e.g. Reading the question twice before starting.", "Contoh: Membaca soal dua kali sebelum mulai.")],
+    ["next_step", w("Next session", "Sesi berikutnya"), w("e.g. Percentages, then a short timed set.", "Contoh: Persentase, lalu satu set soal singkat berwaktu.")],
   ];
   return (
-    <Card tone="gold" label={w("Parent report", "Laporan orang tua")}>
+    <Card label={w("Report for the parents", "Laporan untuk orang tua")}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <H2>{w("Parent report", "Laporan orang tua")}</H2>
+        <H2>{w("Report for the parents", "Laporan untuk orang tua")}</H2>
         {due && <span className="mt-num text-[14px] font-semibold">{w(`Send by ${day(due, mentor.availability.time_zone, lang)}, ${clock(due, mentor.availability.time_zone, lang)}`, `Kirim sebelum ${day(due, mentor.availability.time_zone, lang)}, ${clock(due, mentor.availability.time_zone, lang)}`)}</span>}
       </div>
       <Muted>{w("One or two plain sentences in each box. The family reads this in the app.", "Satu atau dua kalimat sederhana di setiap kotak. Keluarga membacanya di aplikasi.")}</Muted>
@@ -237,9 +239,9 @@ function ReportForm({ id, detail, onSaved }: { id: string; detail: SessionDetail
                 <span id={`row-${k}`} className="text-[15px] font-semibold">{lang === "id" ? label[1] : label[0]}</span>
                 <div role="radiogroup" aria-labelledby={`row-${k}`} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {([1, 2, 3, 4] as const).map((lv) => (
-                    <label key={lv} className={`flex min-h-11 cursor-pointer items-center justify-center rounded-xl border px-2 text-center text-[14px] font-semibold ${row?.level === lv ? "border-[var(--mt-teal)] bg-[var(--mt-teal-soft)] text-[var(--mt-ink)]" : "border-[var(--mt-line-strong)] text-[var(--mt-muted)]"}`}>
+                    <label key={lv} className={`flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-xl border px-2 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--mt-focus)] text-center text-[14px] font-semibold ${row?.level === lv ? "border-[var(--mt-teal)] bg-[var(--mt-teal-soft)] text-[var(--mt-ink)]" : "border-[var(--mt-line-strong)] text-[var(--mt-muted)]"}`}>
                       <input type="radio" className="sr-only" name={`lv-${k}`} checked={row?.level === lv} onChange={() => setRow(k, { level: lv })} />
-                      {lang === "id" ? LEVELS[lv][1] : LEVELS[lv][0]}
+                      {row?.level === lv && <Icon name="check" size={16} />}{lang === "id" ? LEVELS[lv][1] : LEVELS[lv][0]}
                     </label>
                   ))}
                 </div>

@@ -3,7 +3,8 @@
 /* The mentor app (25 Dec 2026): what an alumni mentor sees after signing in. One page at /mentor with views in the
  * address (?v=sessions, ?v=session&id=...), so the back button and shared links work. Plan and defaults:
  * design/mentor-app-2026-12/README.md in the vault. */
-import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import "./mentor.css";
@@ -94,14 +95,21 @@ export function MentorApp({ startLang }: { startLang?: Lang }) {
   // eslint-disable-next-line react-hooks/set-state-in-effect -- reload only sets state after the network answers
   useEffect(() => { void reload(); }, [reload]);
   useEffect(() => { if (!toastText) return; const x = setTimeout(() => setToast(""), 3600); return () => clearTimeout(x); }, [toastText]);
-  useEffect(() => { window.scrollTo({ top: 0 }); }, [view, id]);
+  const first = useRef(true);
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+    // After the first page, move focus to the new page so screen readers hear the change.
+    if (first.current) { first.current = false; return; }
+    document.getElementById("mentor-main")?.focus({ preventScroll: true });
+  }, [view, id]);
 
-  const go = useCallback((v: View, next?: string) => {
+  const hrefFor = useCallback((v: View, next?: string) => {
     const q = new URLSearchParams();
     if (v !== "today") q.set("v", v);
     if (next) q.set("id", next);
-    router.push(q.size ? `${pathname}?${q}` : pathname);
-  }, [pathname, router]);
+    return q.size ? `${pathname}?${q}` : pathname;
+  }, [pathname]);
+  const go = useCallback((v: View, next?: string) => router.push(hrefFor(v, next)), [hrefFor, router]);
 
   const shell = (body: ReactNode) => (
     <div className="mt min-h-dvh" data-theme={theme} lang={lang}>{body}</div>
@@ -155,11 +163,11 @@ export function MentorApp({ startLang }: { startLang?: Lang }) {
               <span className="text-[13px] font-semibold text-[var(--mt-muted)]">{w("Mentor", "Mentor")}{name ? ` · ${name}` : ""}</span>
             </div>
             {NAV.map(([v, icon, en, idText]) => (
-              <button key={v} type="button" onClick={() => go(v === "today" && gettingReady ? "setup" : v)} aria-current={active === v ? "page" : undefined}
-                className={cx("mt-press flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border-0 px-3 text-left text-[15px] font-semibold",
+              <Link key={v} href={hrefFor(v === "today" && gettingReady ? "setup" : v)} aria-current={active === v ? "page" : undefined}
+                className={cx("mt-press flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border-0 px-3 text-left text-[15px] font-semibold no-underline",
                   active === v ? "bg-[var(--mt-sea)] text-[var(--mt-ink)]" : "bg-transparent text-[var(--mt-muted)] hover:bg-[var(--mt-sea)] hover:text-[var(--mt-ink)]")}>
                 <Icon name={icon} />{v === "today" && gettingReady ? w("Getting ready", "Persiapan") : w(en, idText)}
-              </button>
+              </Link>
             ))}
             <div className="mt-auto flex flex-col gap-2 px-3 pt-4">
               <LangSwitch />
@@ -181,15 +189,15 @@ export function MentorApp({ startLang }: { startLang?: Lang }) {
           <nav aria-label={w("Mentor menu", "Menu mentor")} className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-[var(--mt-line)] bg-[var(--mt-card)] pb-[env(safe-area-inset-bottom)] lg:hidden">
             {PHONE_NAV.map((v) => {
               const item = NAV.find((n) => n[0] === v);
-              const label = v === "more" ? w("More", "Lainnya") : v === "today" && gettingReady ? w("Getting ready", "Persiapan") : w(item![2], item![3]);
+              const label = v === "more" ? w("More", "Lainnya") : v === "today" && gettingReady ? w("Steps", "Langkah") : w(item![2], item![3]);
               const on = v === "more" ? ["live", "pay", "profile", "help", "more", "live-hour"].includes(active) : active === v;
               return (
-                <button key={v} type="button" onClick={() => go(v === "today" && gettingReady ? "setup" : v)} aria-current={on ? "page" : undefined}
-                  className={cx("flex min-h-[60px] cursor-pointer flex-col items-center justify-center gap-1 border-0 bg-transparent px-1 text-[12px] leading-tight font-semibold",
+                <Link key={v} href={hrefFor(v === "today" && gettingReady ? "setup" : v)} aria-current={on ? "page" : undefined}
+                  className={cx("flex min-h-[60px] cursor-pointer flex-col items-center justify-center gap-1 border-0 bg-transparent px-1 text-[12px] leading-tight font-semibold no-underline",
                     on ? "text-[var(--mt-ink)]" : "text-[var(--mt-muted)]")}>
                   <span className={cx("flex h-7 w-12 items-center justify-center rounded-full", on && "bg-[var(--mt-sea)]")}><Icon name={item ? item[1] : "more"} /></span>
                   <span className="max-w-full truncate">{label}</span>
-                </button>
+                </Link>
               );
             })}
           </nav>

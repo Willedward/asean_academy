@@ -31,7 +31,7 @@ export function H2({ children, id }: { children: ReactNode; id?: string }) {
   return <h2 id={id} className="mt-title m-0 text-[20px] leading-tight font-semibold">{children}</h2>;
 }
 export function Muted({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cx("m-0 text-[14px] leading-[1.5] text-[var(--mt-muted)]", className)}>{children}</p>;
+  return <p className={cx("m-0 text-[14px] leading-[1.5] text-pretty text-[var(--mt-muted)]", className)}>{children}</p>;
 }
 
 type BtnKind = "gold" | "outline" | "quiet" | "danger";
@@ -45,11 +45,11 @@ export function Btn({ kind = "outline", className, children, ...rest }: ButtonHT
 export function btnClass(kind: BtnKind = "outline") {
   return cx(
     "mt-press inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-[15px]",
-    "font-semibold no-underline disabled:cursor-not-allowed disabled:opacity-50",
-    kind === "gold" && "border border-[var(--mt-gold-edge)] bg-[var(--mt-gold)] text-[var(--mt-gold-ink)] hover:brightness-105",
+    "font-semibold no-underline disabled:cursor-not-allowed disabled:opacity-100 disabled:border-[var(--mt-line)] disabled:bg-[var(--mt-sea)] disabled:text-[var(--mt-muted)]",
+    kind === "gold" && "border border-[var(--mt-gold-edge)] bg-[var(--mt-gold)] text-[var(--mt-gold-ink)] hover:bg-[#f5b552]",
     kind === "outline" && "border border-[var(--mt-line-strong)] bg-[var(--mt-card)] text-[var(--mt-ink)] hover:border-[var(--mt-teal)]",
     kind === "quiet" && "min-h-10 border border-transparent bg-transparent px-2 text-[var(--mt-teal)] underline-offset-4 hover:underline",
-    kind === "danger" && "border border-[var(--mt-coral)] bg-[var(--mt-card)] text-[var(--mt-coral)]",
+    kind === "danger" && "border border-[var(--mt-coral)] bg-[var(--mt-card)] text-[var(--mt-coral)] hover:bg-[var(--mt-coral-soft)]",
   );
 }
 
@@ -67,7 +67,7 @@ export function Chip({ children, tone = "plain" }: { children: ReactNode; tone?:
 
 const fieldClass = cx(
   "box-border w-full rounded-xl border border-[var(--mt-field)] bg-[var(--mt-card)] px-3 py-[10px] text-[16px]",
-  "text-[var(--mt-ink)] placeholder:text-[var(--mt-muted)] placeholder:opacity-80",
+  "text-[var(--mt-ink)] placeholder:text-[var(--mt-muted)]",
 );
 
 export function Field({ label, hint, children, count }: { label: string; hint?: string; children: ReactNode; count?: string }) {
@@ -116,7 +116,7 @@ export function Tabs<K extends string>({ tabs, value, onChange, label }: {
   return (
     <div role="tablist" aria-label={label} className="flex gap-1 overflow-x-auto border-b border-[var(--mt-line)]">
       {tabs.map(([k, text, count], i) => (
-        <button key={k} ref={(el) => { refs.current[i] = el; }} type="button" role="tab" aria-selected={value === k}
+        <button key={k} id={`tab-${k}`} aria-controls="mt-tabpanel" ref={(el) => { refs.current[i] = el; }} type="button" role="tab" aria-selected={value === k}
           tabIndex={value === k ? 0 : -1} onClick={() => onChange(k)} onKeyDown={(e) => key(e, i)}
           className={cx("-mb-px min-h-11 cursor-pointer border-b-2 bg-transparent px-3 text-[15px] font-semibold whitespace-nowrap",
             value === k ? "border-[var(--mt-teal)] text-[var(--mt-ink)]" : "border-transparent text-[var(--mt-muted)] hover:text-[var(--mt-ink)]")}>
@@ -151,7 +151,7 @@ export function Row({ children, onClick, label }: { children: ReactNode; onClick
   const cls = "flex w-full min-w-0 items-center gap-3 rounded-xl border border-[var(--mt-line)] bg-[var(--mt-card)] px-3 py-3 text-left text-[var(--mt-ink)]";
   if (!onClick) return <div className={cls}>{children}</div>;
   return (
-    <button type="button" aria-label={label} onClick={onClick}
+    <button type="button" data-label={label} onClick={onClick}
       className={cx(cls, "mt-press cursor-pointer hover:border-[var(--mt-teal)]")}>
       {children}
       <Icon name="chevron" className="ml-auto flex-none text-[var(--mt-muted)]" />
@@ -163,7 +163,7 @@ export function Row({ children, onClick, label }: { children: ReactNode; onClick
 export function Avatar({ name, size = 40, photo }: { name: string; size?: number; photo?: string | null }) {
   if (photo) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={photo} alt="" width={size} height={size} className="flex-none rounded-full object-cover outline outline-1 -outline-offset-1 outline-black/10" />;
+    return <img src={photo} alt="" width={size} height={size} className="flex-none rounded-full object-cover outline outline-1 -outline-offset-1 outline-[color-mix(in_srgb,var(--mt-ink)_12%,transparent)]" />;
   }
   return (
     <span aria-hidden="true" style={{ width: size, height: size, fontSize: size * 0.42 }}
@@ -213,7 +213,7 @@ export function BackLink({ onClick, children }: { onClick: () => void; children:
 export function Fact({ label, value, sub }: { label: string; value: ReactNode; sub?: string }) {
   const id = useId();
   return (
-    <div className="flex min-w-0 flex-col gap-1 rounded-xl border border-[var(--mt-line)] bg-[var(--mt-card)] p-3" aria-labelledby={id}>
+    <div role="group" className="flex min-h-[92px] min-w-0 flex-col gap-1 rounded-xl border border-[var(--mt-line)] bg-[var(--mt-card)] p-3" aria-labelledby={id}>
       <span id={id} className="text-[13px] font-semibold text-[var(--mt-muted)]">{label}</span>
       <span className="mt-num text-[20px] leading-tight font-semibold">{value}</span>
       {sub && <span className="text-[13px] text-[var(--mt-muted)]">{sub}</span>}
