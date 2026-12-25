@@ -8,6 +8,7 @@ import {
   amountDigits,
   type BankDetails,
   formatDate,
+  type PlanChoice,
   paymentCall,
   type PaymentOptions,
   type PublicPlan,
@@ -42,14 +43,6 @@ export function CopyButton({ text, label, copied: copiedLabel = "Copied" }: { te
 function today(): string {
   const now = new Date();
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-}
-
-export type PlanChoice = { tier: PublicPlan["tier"]; kind: PublicPlan["kind"] };
-
-/** ?plan=practice|practice_tutor&length=monthly|until_test, from the plans page. Anything else picks nothing. */
-export function choiceFrom(plan?: string, length?: string): PlanChoice | undefined {
-  if ((plan !== "practice" && plan !== "practice_tutor") || (length !== "monthly" && length !== "until_test")) return undefined;
-  return { tier: plan, kind: length };
 }
 
 const TIER_NAME: Record<PublicPlan["tier"], string> = { practice: "Practice", practice_tutor: "Practice + AI Tutor" };
