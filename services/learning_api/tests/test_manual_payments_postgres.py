@@ -13,8 +13,8 @@ import pytest
 from psycopg.rows import dict_row
 from test_admin import request
 
-from learning_api.account_deletion_repository import PostgresAccountDeletionRepository
 from learning_api import manual_payments
+from learning_api.account_deletion_repository import PostgresAccountDeletionRepository
 from learning_api.config import Settings
 from learning_api.dependencies import current_learner
 from learning_api.identity import AuthenticatedLearner
