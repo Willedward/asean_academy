@@ -68,7 +68,7 @@ export function AdminPaymentsPanel() {
   const outcome = useRef<HTMLDivElement>(null);
   // The message sits at the top of the page. On a phone the card that was tapped is far below it.
   useEffect(() => {
-    if (error || notice) outcome.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (error || notice) outcome.current?.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
   }, [error, notice]);
 
   /** Runs one change and shows its outcome. Resolves true when the change saved. */
