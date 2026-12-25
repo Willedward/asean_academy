@@ -41,6 +41,8 @@ from .league import admin_router as league_admin_router
 from .league import router as league_router
 from .manual_payments import UPLOAD_BODY_LIMIT_BYTES, UPLOAD_PATHS
 from .manual_payments import router as payments_router
+from .mentoring import admin_router as mentoring_admin_router
+from .mentoring import router as mentoring_router
 from .observability import configure_logging
 from .parent_accounts import router as parent_router
 from .routers.admin import router as admin_router
@@ -557,6 +559,8 @@ def create_app(
     application.include_router(tutor_evaluation_router)
     application.include_router(waitlist_router)
     application.include_router(parent_router)
+    application.include_router(mentoring_router)
+    application.include_router(mentoring_admin_router)
     application.include_router(payments_router)
     application.include_router(league_router)
     application.include_router(league_admin_router)
