@@ -8,6 +8,7 @@
  * ---------------------------------------------------------------------------------------------- */
 import { useState } from "react";
 
+import { rememberLang } from "../../../lib/lang-url";
 import { ready, shown, type Lang, type Text } from "../interest/founders-content";
 import { PLANS_CSS } from "../plans/plans-css";
 import { READING, type Pick, type ReadingContent } from "./reading-content";
@@ -51,8 +52,8 @@ export function ReadingAtHomePage({ lang: lang0 = "en", content = READING }: { l
       <header className="bar">
         <a className="logo" href={`/join${lang === "id" ? "?lang=id" : ""}`}><b>Next</b>Scholar</a>
         <span className="lang" role="group" aria-label={tt("Language", "Bahasa")}>
-          <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
-          <button type="button" aria-pressed={lang === "id"} onClick={() => setLang("id")}>ID</button>
+          <button type="button" aria-pressed={lang === "en"} onClick={() => { setLang("en"); rememberLang("en"); }}>EN</button>
+          <button type="button" aria-pressed={lang === "id"} onClick={() => { setLang("id"); rememberLang("id"); }}>ID</button>
         </span>
       </header>
       <main>

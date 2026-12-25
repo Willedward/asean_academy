@@ -1,11 +1,12 @@
 "use client";
 
-import { type FormEvent, useCallback, useEffect, useState } from "react";
+import { type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 
 import type { components } from "@/lib/api/schema";
 import { words, type Lang } from "@/living-islands/screens/parent/parent-data";
 import { B, ConsentSwitch } from "@/living-islands/screens/signup/signup-parts";
 import { CONSENTS, type ConsentKey } from "@/living-islands/screens/signup/signup-rules";
+import { rememberLang } from "@/living-islands/lib/lang-url";
 
 type Child = {
   student_id: string;
@@ -70,16 +71,40 @@ export function ReadingAtHomeCard({ lang, w }: { lang: Lang; w: Words }) {
   );
 }
 
+class ParentApiError extends Error {
+  constructor(message: string, readonly code?: string) {
+    super(message);
+  }
+}
+
+const OFFLINE = "No connection. Check your internet and try again.";
+
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`/api/v1/${path}`, {
-    ...init,
-    cache: "no-store",
-    headers: { Accept: "application/json", "Content-Type": "application/json", ...init?.headers },
-  });
+  let response: Response;
+  try {
+    response = await fetch(`/api/v1/${path}`, {
+      ...init,
+      cache: "no-store",
+      headers: { Accept: "application/json", "Content-Type": "application/json", ...init?.headers },
+    });
+  } catch {
+    // The browser's own text ("Failed to fetch") means nothing to a parent.
+    throw new ParentApiError(OFFLINE, "offline");
+  }
   const body = await response.json().catch(() => null);
-  if (!response.ok) throw new Error(body?.error?.message ?? "Something went wrong. Try again.");
+  if (!response.ok) throw new ParentApiError(body?.error?.message ?? "Something went wrong. Try again.", body?.error?.code);
   return body as T;
 }
+
+/* The API speaks English; these are the messages a parent can meet here, in Bahasa Indonesia too. */
+const ERRORS_ID: Record<string, string> = {
+  offline: "Tidak ada koneksi. Periksa internet Anda lalu coba lagi.",
+  link_code_invalid: "Kode itu salah atau sudah kedaluwarsa. Minta kode baru dari anak Anda.",
+  parent_account_required: "Akun ini adalah akun siswa atau staf. Masuk dengan akun orang tua sendiri.",
+  verified_email_required: "Masuk dengan alamat email yang sudah diverifikasi.",
+  child_not_linked: "Anak ini tidak terhubung ke akun Anda.",
+  consent_required: "Data belajar dibutuhkan agar aplikasi berjalan. Untuk menghentikannya, minta penghapusan akun.",
+};
 
 type Account = { email: string | null; canLink: boolean };
 
@@ -105,18 +130,29 @@ export function ParentApp({ lang: startLang }: { lang: Lang }) {
   const [busy, setBusy] = useState(false);
   const [asking, setAsking] = useState<string | null>(null);
   const [note, setNote] = useState("");
+  // Consent switches move at once; each change waits its turn so none is dropped (`${student_id}:${key}` -> new value).
+  const [saving, setSaving] = useState<Record<string, boolean>>({});
+  const queue = useRef<Promise<unknown>>(Promise.resolve());
+
+  const explain = useCallback((caught: unknown) => {
+    const message = caught instanceof Error ? caught.message : String(caught);
+    const code = caught instanceof ParentApiError ? caught.code : undefined;
+    return lang === "id" && code && ERRORS_ID[code] ? ERRORS_ID[code] : message;
+  }, [lang]);
 
   const run = useCallback(async (work: () => Promise<{ children: Child[] }>) => {
     setBusy(true);
     setError(null);
     try {
       setChildren((await work()).children);
+      return true;
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : String(caught));
+      setError(explain(caught));
+      return false;
     } finally {
       setBusy(false);
     }
-  }, []);
+  }, [explain]);
   useEffect(() => {
     let gone = false;
     call<{ children: Child[]; signed_in_email?: string | null; can_link?: boolean }>("parent/children").then(
@@ -125,19 +161,48 @@ export function ParentApp({ lang: startLang }: { lang: Lang }) {
         setChildren(result.children);
         setAccount({ email: result.signed_in_email ?? null, canLink: result.can_link ?? true });
       },
-      (caught: unknown) => { if (!gone) setError(caught instanceof Error ? caught.message : String(caught)); },
+      (caught: unknown) => { if (!gone) setError(explain(caught)); },
     );
     return () => { gone = true; };
+    // Only on the first load; a language switch must not fetch again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  function toggle(child: Child, key: ConsentKey) {
+    const id = `${child.student_id}:${key}`;
+    const next = !(saving[id] ?? child.consents[key]);
+    setSaving((now) => ({ ...now, [id]: next }));
+    setError(null);
+    queue.current = queue.current.then(async () => {
+      try {
+        const result = await call<{ children: Child[] }>(`parent/children/${child.student_id}/consents`, {
+          method: "PUT",
+          body: JSON.stringify({ consents: { [key]: next } }),
+        });
+        setChildren(result.children);
+      } catch (caught) {
+        setError(explain(caught));
+      } finally {
+        // A newer tap on the same switch keeps its own value until its save finishes.
+        setSaving((now) => {
+          if (now[id] !== next) return now;
+          const rest = { ...now };
+          delete rest[id];
+          return rest;
+        });
+      }
+    });
+  }
 
   function link(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    const element = event.currentTarget;
+    const form = new FormData(element);
     if (!String(form.get("name") ?? "").trim()) return setError(w.t("Type your name.", "Ketik nama Anda."));
     void run(() => call("parent/links", {
       method: "POST",
       body: JSON.stringify({ code: String(form.get("code") ?? ""), display_name: String(form.get("name") ?? "") }),
-    }));
+    })).then((linked) => { if (linked) element.reset(); }); // The used code is no good for another child.
   }
 
   async function download(child: Child) {
@@ -150,7 +215,7 @@ export function ParentApp({ lang: startLang }: { lang: Lang }) {
       a.click();
       URL.revokeObjectURL(url);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : String(caught));
+      setError(caught instanceof TypeError ? w.t(OFFLINE, ERRORS_ID.offline ?? OFFLINE) : explain(caught));
     }
   }
 
@@ -162,7 +227,7 @@ export function ParentApp({ lang: startLang }: { lang: Lang }) {
       <div className="flex items-center justify-between gap-3">
         <span className={B.eye}>NextScholar · {w.t("Parent", "Orang tua")}</span>
         <div className={B.row}>
-          <button className={B.link} type="button" onClick={() => setLang(lang === "en" ? "id" : "en")}>{lang === "en" ? "Bahasa Indonesia" : "English"}</button>
+          <button className={B.link} type="button" onClick={() => { const next = lang === "en" ? "id" : "en"; setLang(next); rememberLang(next); }}>{lang === "en" ? "Bahasa Indonesia" : "English"}</button>
           <SignOut lang={lang} className={B.link} label={w.t("Sign out", "Keluar")} />
         </div>
       </div>
@@ -195,17 +260,14 @@ export function ParentApp({ lang: startLang }: { lang: Lang }) {
             <h3 className={B.h2}>{w.t("What you agree to", "Yang Anda setujui")}</h3>
             <div>
               {SHOWN.map((c) => (
-                <ConsentSwitch key={c.key} w={w} k={c.key} child={name} on={child.consents[c.key]}
+                <ConsentSwitch key={c.key} w={w} k={c.key} child={name} on={saving[`${child.student_id}:${c.key}`] ?? child.consents[c.key]}
                   lockedNote={w.t("Needed for lessons and progress. To stop it, request deletion below.", "Dibutuhkan untuk pelajaran dan kemajuan. Untuk menghentikannya, minta penghapusan di bawah.")}
-                  onToggle={() => {
-                    if (busy || c.required) return;
-                    void run(() => call(`parent/children/${child.student_id}/consents`, {
-                      method: "PUT",
-                      body: JSON.stringify({ consents: { [c.key]: !child.consents[c.key] } }),
-                    }));
-                  }} />
+                  onToggle={() => { if (!c.required) toggle(child, c.key); }} />
               ))}
             </div>
+            {Object.keys(saving).some((id) => id.startsWith(`${child.student_id}:`)) && (
+              <p className={B.fine} role="status">{w.t("Saving…", "Menyimpan…")}</p>
+            )}
             <h3 className={B.h2}>{w.t("Your data", "Data Anda")}</h3>
             <div className={B.row}>
               <button className={B.btnG} type="button" onClick={() => void download(child)}>{w.t("Download everything we keep", "Unduh semua data kami")}</button>
@@ -238,7 +300,7 @@ export function ParentApp({ lang: startLang }: { lang: Lang }) {
 
       {account?.canLink !== false && <section className={B.card} aria-labelledby="link-child">
         <h2 className={B.h2} id="link-child">{children?.length ? w.t("Link another child", "Hubungkan anak lain") : w.t("Link your child", "Hubungkan anak Anda")}</h2>
-        <p>{w.t("On your child's account, open Me, then Settings, then Share a code with your parent. Codes work once, for 24 hours.", "Di akun anak Anda, buka Saya, lalu Pengaturan, lalu Bagikan kode ke orang tua. Kode hanya bisa dipakai sekali, selama 24 jam.")}</p>
+        <p>{w.t("On your child's account, open Me, then Settings, then Share a code with your parent. Codes work once, for 24 hours.", "Di akun anak Anda, buka Me, lalu Settings, lalu Share a code (aplikasi anak berbahasa Inggris). Kode hanya bisa dipakai sekali, selama 24 jam.")}</p>
         <form className="flex flex-col gap-3" onSubmit={link}>
           <label className={B.fld}>{w.t("Your name", "Nama Anda")}<input className={B.input} name="name" required maxLength={80} autoComplete="name" /></label>
           <label className={B.fld}>{w.t("Your child's code", "Kode anak Anda")}<input className={B.input} name="code" required maxLength={20} placeholder="NS-XXXX-XXXX" autoComplete="off" /></label>

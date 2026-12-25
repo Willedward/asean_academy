@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { words } from "@/living-islands/screens/parent/parent-data";
@@ -43,6 +43,13 @@ describe("ReadingAtHomeCard", () => {
   });
 });
 
+const dimas = {
+  student_id: "c1", display_name: "Dimas", linked_at: "2026-12-01T00:00:00Z",
+  consents: { learning: true, aiTutor: false, recordings: false, monthlyReport: false, marketing: false },
+  progress: { lessons_started: 1, lessons_learned: 0, last_active_on: null, latest_readiness_percent: null },
+  deletion_requested: false, access: none,
+};
+
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 }
@@ -69,5 +76,59 @@ describe("ParentApp", () => {
     expect(screen.getByRole("button", { name: "Keluar" })).toBeInTheDocument();
     expect(container.querySelector('input[name="next"]')).toHaveValue("/parent?lang=id");
     expect(screen.queryByTestId("wrong-account")).toBeNull();
+  });
+
+  it("keeps the language in the address", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => json({ children: [], can_link: true })));
+    render(<ParentApp lang="en" />);
+    fireEvent.click(await screen.findByRole("button", { name: "Bahasa Indonesia" }));
+    expect(window.location.search).toBe("?lang=id");
+    fireEvent.click(screen.getByRole("button", { name: "English" }));
+    expect(window.location.search).toBe("");
+  });
+
+  it("moves a switch at once and saves two quick taps in turn", async () => {
+    const saves: unknown[] = [];
+    let release: () => void = () => {};
+    vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      if (String(input).endsWith("parent/children")) return json({ children: [dimas], can_link: true });
+      const change = JSON.parse(String(init?.body)).consents;
+      saves.push(change);
+      await new Promise<void>((done) => { release = done; });
+      return json({ children: [{ ...dimas, consents: { ...dimas.consents, ...change } }] });
+    }));
+    render(<ParentApp lang="en" />);
+    const switches = await screen.findAllByRole("switch");
+    const [tutor, report] = switches.filter((s) => s.getAttribute("aria-checked") === "false");
+    fireEvent.click(tutor!);
+    expect(tutor).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("status")).toHaveTextContent("Saving");
+    fireEvent.click(report!);
+    expect(report).toHaveAttribute("aria-checked", "true");
+    await waitFor(() => expect(saves).toHaveLength(1));
+    await act(async () => release());
+    await waitFor(() => expect(saves).toHaveLength(2));
+    await act(async () => release());
+    await waitFor(() => expect(screen.queryByText("Saving…")).toBeNull());
+    expect(saves).toEqual([{ aiTutor: true }, { monthlyReport: true }]);
+  });
+
+  it("says there is no connection instead of the browser's text, in the parent's language", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => { throw new TypeError("Failed to fetch"); }));
+    render(<ParentApp lang="id" />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Tidak ada koneksi");
+  });
+
+  it("clears the code and name after linking", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) =>
+      json(String(input).endsWith("parent/links") ? { children: [dimas] } : { children: [], can_link: true })));
+    render(<ParentApp lang="en" />);
+    const code = await screen.findByLabelText(/Your child's code/);
+    fireEvent.change(screen.getByLabelText(/Your name/), { target: { value: "Ibu Rahma" } });
+    fireEvent.change(code, { target: { value: "NS-ABCD-EFGH" } });
+    fireEvent.submit(code.closest("form")!);
+    expect(await screen.findByRole("heading", { name: "Dimas" })).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByLabelText(/Your child's code/)).toHaveValue(""));
+    expect(screen.getByLabelText(/Your name/)).toHaveValue("");
   });
 });
