@@ -1,22 +1,22 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "n2-lesson-04",
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-n2",
   "position": 1,
   "status": "draft",
   "title": "Map scales involving distance and area",
-  "summary": "Interpret ratio and statement scales, convert map lengths to real distances, and apply the squared scale factor to areas.",
+  "summary": "Read ratio and statement scales, change map lengths into real distances and back, use the squared scale for areas, and solve two-map and photocopy questions by hand.",
   "outcomes": [
     "2.4"
   ],
   "prerequisite_lessons": [],
-  "estimated_minutes": 55,
+  "estimated_minutes": 70,
   "objectives": [
-    "Interpret a scale written as 1 : n using consistent units.",
-    "Convert between map length and real distance in either direction.",
-    "Use the square of the linear scale factor for corresponding areas."
+    "Read a scale written as 1 : n or in words, and change between the two forms using the same units.",
+    "Change map lengths into real distances and real distances into map lengths, and find a lost scale from one known length.",
+    "Use the square of the length scale for areas, including two maps and enlarged copies, and check answers by hand."
   ],
   "mastery_policy_key": "n2-default-v1",
   "sections": [
@@ -24,19 +24,95 @@
       "stable_key": "n2-24-meaning",
       "position": 1,
       "type": "explanation",
-      "title": "Read a scale as a ratio in matching units",
+      "title": "Key ideas: what a map scale means",
       "blocks": [
         {
           "type": "text",
-          "text": "A map is a reduced representation of a real place. A representative fraction such as 1 : 50 000 means that 1 unit on the map represents 50 000 of the same unit in reality. It may mean 1 cm represents 50 000 cm, or 1 mm represents 50 000 mm. The ratio itself has no unit because both quantities use the same unit. Since 50 000 cm = 500 m, 1 cm on the map represents 500 m in reality; the map length and the real length are not equal, so write “represents” rather than “=”."
-        },
-        {
-          "type": "display_math",
-          "latex": "1:50\\,000=1\\text{ cm}:50\\,000\\text{ cm}"
+          "text": "A map is a drawing of a real place, made smaller by the same amount in every direction. The scale tells you how much smaller."
         },
         {
           "type": "text",
-          "text": "A statement scale, such as ‘1 cm represents 2 km’, can be converted to ratio form only after both sides use the same unit. Since 2 km = 200 000 cm, the representative fraction is 1 : 200 000. Keeping a short unit-conversion line prevents the common error of comparing centimetres directly with kilometres."
+          "text": "\n\nRatio scale. A scale such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 50\\,000"
+        },
+        {
+          "type": "text",
+          "text": " means that 1 unit on the map represents 50 000 of the same unit in real life. So 1 cm on the map represents 50 000 cm on the ground, and 1 mm on the map represents 50 000 mm."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy the units must match: a ratio compares two amounts of the same kind, so a ratio scale has no unit of its own. You can choose any unit, but both sides must use it. That is why "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 50\\,000"
+        },
+        {
+          "type": "text",
+          "text": " never means 1 cm to 50 000 km."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy we say \"represents\" and not \"equals\": 1 cm on the paper is not equal to 500 m of road. The short length on the map stands for the long length on the ground."
+        },
+        {
+          "type": "display_math",
+          "latex": "1 : 50\\,000 \\quad\\text{means}\\quad 1\\text{ cm represents } 50\\,000\\text{ cm} = 500\\text{ m} = 0.5\\text{ km}"
+        },
+        {
+          "type": "text",
+          "text": "Statement scale. A scale can also be written in words, such as \"1 cm represents 2 km\". To change it into ratio form, write both lengths in the same unit. Since 2 km = 200 000 cm, the scale is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 200\\,000"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nYou need these length facts all the time:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l} \\text{length} & \\text{in smaller units} \\\\ \\hline 1\\text{ m} & 100\\text{ cm} \\\\ 1\\text{ km} & 1000\\text{ m} = 100\\,000\\text{ cm} \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "A quick way by hand: to change centimetres into kilometres, divide by 100 000, which means crossing off five zeros. So 50 000 cm = 0.5 km and 250 000 cm = 2.5 km."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLarge and small drawings. The bigger "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " is, the more ground fits into each centimetre, so the same place is drawn smaller. A town plan at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 5000"
+        },
+        {
+          "type": "text",
+          "text": " shows single streets. A country map at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 5\\,000\\,000"
+        },
+        {
+          "type": "text",
+          "text": " shows only the main roads."
         }
       ]
     },
@@ -44,43 +120,123 @@
       "stable_key": "n2-24-distance",
       "position": 2,
       "type": "explanation",
-      "title": "Move between map length and real distance",
+      "title": "Lengths: from the map to the ground and back",
       "blocks": [
         {
           "type": "text",
-          "text": "For a scale 1 : n, multiply a map length by n to obtain the corresponding real length in the same unit. Divide a real length by n to obtain its map length. Decide the direction before calculating: a real distance should normally be much larger than the map measurement."
+          "text": "For a scale "
         },
         {
-          "type": "display_math",
-          "latex": "\\text{real length}=\\text{map length}\\times n,\\qquad \\text{map length}=\\frac{\\text{real length}}{n}"
+          "type": "inline_math",
+          "latex": "1 : n"
         },
         {
           "type": "text",
-          "text": "Convert units after applying the scale, or convert both measurements to the same unit before applying it. For long distances, centimetres can then be converted using 100 cm = 1 m and 100 000 cm = 1 km. Record the unit at every stage so that a numerically plausible answer does not hide a conversion error."
+          "text": ", with both lengths in the same unit:"
         },
         {
-          "type": "asset_ref",
-          "asset_key": "n2-lesson-04-map-scales"
+          "type": "display_math",
+          "latex": "\\text{real length} = \\text{map length} \\times n \\qquad\\qquad \\text{map length} = \\text{real length} \\div n"
+        },
+        {
+          "type": "text",
+          "text": "Why: every real length is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " times as long as its map length. So from the map to real life you multiply, and from real life back to the map you divide."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe \"1 cm represents\" line. It is usually easier to change the scale into one useful sentence first. At "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 25\\,000"
+        },
+        {
+          "type": "text",
+          "text": ", 1 cm represents 25 000 cm = 250 m = 0.25 km. Then a road 6 cm long on the map is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\times 0.25 = 1.5"
+        },
+        {
+          "type": "text",
+          "text": " km long, and a real road 2 km long is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\div 0.25 = 8"
+        },
+        {
+          "type": "text",
+          "text": " cm long on the map."
+        },
+        {
+          "type": "text",
+          "text": "\n\nDecide the direction before you calculate. A real distance is always much bigger than its map length. If your real distance comes out smaller than the map length, you divided when you should have multiplied."
+        },
+        {
+          "type": "text",
+          "text": "\n\nA map with no scale. If you know one real length and its length on the map, you can find the scale. For example, a bridge 900 m long is drawn 3 cm long. Then 1 cm represents "
+        },
+        {
+          "type": "inline_math",
+          "latex": "900 \\div 3 = 300"
+        },
+        {
+          "type": "text",
+          "text": " m. Since 300 m = 30 000 cm, the scale is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 30\\,000"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
-      "stable_key": "n2-24-area",
+      "stable_key": "n2-24-method",
       "position": 3,
       "type": "explanation",
-      "title": "Square the scale factor for area",
+      "title": "A method that works every time",
       "blocks": [
         {
           "type": "text",
-          "text": "Area measures two dimensions. If every length is multiplied by n, both the length and width receive that factor, so the area is multiplied by n². The area scale for a linear scale 1 : n is therefore 1 : n². Do not multiply an area by n only."
-        },
-        {
-          "type": "display_math",
-          "latex": "\\frac{\\text{real area}}{\\text{map area}}=n^2"
+          "text": "Use these steps for every map scale question, for lengths and for areas."
         },
         {
           "type": "text",
-          "text": "A safer alternative for rectangles and other simple shapes is to convert each map dimension to its real length first, then calculate the real area. Both methods agree. When changing square units, square the unit conversion too: 1 m² = 10 000 cm² and 1 km² = 1 000 000 m². Land areas are also measured in hectares: 1 hectare (ha) = 10 000 m², so 1 km² = 100 ha. The diagram shows the area rule at scale 1 : 50 000: a 2 cm side represents 1 km, so a 4 cm² square on the map represents 1 km², not 4 × 50 000 cm²."
+          "text": "\n\nStep 1. Write the \"1 cm represents\" line. Change "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : n"
+        },
+        {
+          "type": "text",
+          "text": " into \"1 cm represents ___ m\" or \"1 cm represents ___ km\", using the unit the question asks for.\nStep 2. Decide the direction. Map to real life: multiply. Real life to map: divide.\nStep 3. For an area, square the line first: if 1 cm represents 0.5 km, then 1 cm² represents "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.5^2 = 0.25"
+        },
+        {
+          "type": "text",
+          "text": " km². You will see why later in this lesson.\nStep 4. Give the answer in the unit the question asks for, then check that its size makes sense."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy this order works: if you change units in the middle of the working, it is easy to lose or add a zero. Writing the \"1 cm represents\" line once, at the start, keeps the units clear for the whole question."
         }
       ]
     },
@@ -88,11 +244,19 @@
       "stable_key": "n2-24-distance-example",
       "position": 4,
       "type": "worked_example",
-      "title": "Worked example: find a real route distance",
+      "title": "Example 1 (basic): map length and real distance",
       "prompt": [
         {
           "type": "text",
-          "text": "A route measures 7.4 cm on a map with scale 1 : 50 000. Find the real distance in kilometres."
+          "text": "A map has scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 40\\,000"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Write the scale in the form \"1 cm represents ___ m\".\n(b) A road is 6.5 cm long on the map. Find its real length in kilometres.\n(c) Two villages are 3.2 km apart. Find their distance apart on the map, in centimetres."
         }
       ],
       "steps": [
@@ -101,11 +265,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiply the map length by the scale factor to obtain centimetres in reality."
+              "text": "(a) Change 40 000 cm into metres and kilometres."
             },
             {
               "type": "display_math",
-              "latex": "7.4\\times50\\,000=370\\,000\\text{ cm}"
+              "latex": "1\\text{ cm represents } 40\\,000\\text{ cm} = 400\\text{ m} = 0.4\\text{ km}"
+            },
+            {
+              "type": "text",
+              "text": "Why: 100 cm = 1 m, so divide by 100 to get metres. Then 1000 m = 1 km, so divide by 1000 to get kilometres."
             }
           ]
         },
@@ -114,11 +282,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Convert centimetres to metres."
+              "text": "(b) From the map to real life, so multiply."
             },
             {
               "type": "display_math",
-              "latex": "370\\,000\\div100=3\\,700\\text{ m}"
+              "latex": "6.5 \\times 0.4 = 2.6\\text{ km}"
+            },
+            {
+              "type": "text",
+              "text": "Why it is easy by hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "65 \\times 4 = 260"
+            },
+            {
+              "type": "text",
+              "text": ". There are two decimal places in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6.5 \\times 0.4"
+            },
+            {
+              "type": "text",
+              "text": ", so the answer is 2.60, which is 2.6."
             }
           ]
         },
@@ -127,92 +315,67 @@
           "content": [
             {
               "type": "text",
-              "text": "Convert metres to kilometres."
+              "text": "Check (b) the long way, by multiplying by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " in centimetres first."
             },
             {
               "type": "display_math",
-              "latex": "3\\,700\\div1\\,000=3.7\\text{ km}"
+              "latex": "6.5 \\times 40\\,000 = 260\\,000\\text{ cm} = 2600\\text{ m} = 2.6\\text{ km}"
             }
           ]
-        }
-      ],
-      "verification_note": "At this scale, each map centimetre represents 0.5 km, so 7.4 × 0.5 = 3.7 km confirms the answer."
-    },
-    {
-      "stable_key": "n2-24-area-example",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Worked example: find a real land area",
-      "prompt": [
+        },
         {
-          "type": "text",
-          "text": "A rectangular reserve measures 3.2 cm by 2.4 cm on a map with scale 1 : 25 000. Find its real area in square kilometres."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
+          "position": 4,
           "content": [
             {
               "type": "text",
-              "text": "Convert each map dimension to its real length."
+              "text": "(c) From real life to the map, so divide."
             },
             {
               "type": "display_math",
-              "latex": "3.2\\times25\\,000=80\\,000\\text{ cm}=0.8\\text{ km}"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "2.4\\times25\\,000=60\\,000\\text{ cm}=0.6\\text{ km}"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
+              "latex": "3.2 \\div 0.4 = 32 \\div 4 = 8\\text{ cm}"
+            },
             {
               "type": "text",
-              "text": "Multiply the real dimensions."
+              "text": "Why: multiplying both numbers by 10 does not change the answer of a division, and "
             },
             {
-              "type": "display_math",
-              "latex": "0.8\\times0.6=0.48\\text{ km}^2"
+              "type": "inline_math",
+              "latex": "32 \\div 4"
+            },
+            {
+              "type": "text",
+              "text": " is easy."
             }
           ]
         }
       ],
-      "verification_note": "The map area is 7.68 cm². Multiplying by 25 000² and converting cm² to km² also gives 0.48 km²."
-    },
-    {
-      "stable_key": "n2-24-errors",
-      "position": 6,
-      "type": "explanation",
-      "title": "Choose the correct factor and check reasonableness",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Three checks catch most scale errors. First, make the ratio units match. Second, multiply when moving from map to reality and divide when moving from reality to map. Third, use n² for an area comparison. A larger scale denominator produces a smaller drawing of the same place, even though the number in the denominator is larger."
-        },
-        {
-          "type": "text",
-          "text": "A curved road measured with string or a digital tool uses the same length-scale rule, but measurement precision matters. If the question asks for rounding, give the accuracy it states; otherwise give the exact value. If the prompt asks for straight-line distance, do not substitute the longer road route; identify exactly what was measured."
-        }
-      ]
+      "verification_note": "Reverse check for (c): 8 cm × 0.4 km = 3.2 km, the distance in the question. Both real distances (2.6 km and 3.2 km) are much longer than the map lengths, as they should be."
     },
     {
       "stable_key": "n2-24-recall",
-      "position": 7,
+      "position": 5,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: from the map to the ground",
       "prompt": [
         {
           "type": "text",
-          "text": "A straight path is 6 cm long on a map with scale 1 : 20 000. Enter the real length in kilometres."
+          "text": "A straight path is 6 cm long on a map with scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 20\\,000"
+        },
+        {
+          "type": "text",
+          "text": ". Find the real length of the path in kilometres. Enter the number only."
         }
       ],
       "response": {
@@ -220,41 +383,1449 @@
         "comparison_mode": "exact_numeric",
         "canonical_answer": "1.2",
         "canonical_latex": "1.2",
-        "accepted_answers": [
-          "6/5"
-        ],
+        "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "km",
-          "accepted": [
-            "km",
-            "kilometre",
-            "kilometres"
-          ],
-          "required": true
-        }
+        "unit": null
       },
       "feedback": [
         {
           "type": "text",
-          "text": "6 × 20 000 = 120 000 cm = 1 200 m = 1.2 km. The real length is larger than the map length, as expected."
+          "text": "1 cm represents 20 000 cm = 200 m = 0.2 km. So 6 cm represents "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\times 0.2 = 1.2"
+        },
+        {
+          "type": "text",
+          "text": " km. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\times 20\\,000 = 120\\,000"
+        },
+        {
+          "type": "text",
+          "text": " cm, and 120 000 cm = 1200 m = 1.2 km."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-24-statement-example",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Example 2: statement scales and a lost scale",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) A map says \"1 cm represents 2.5 km\". Write this scale in the form "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : n"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) A sketch map has no scale. A bridge that is 1200 m long is drawn 3 cm long. A road on the same map is 7 cm long. Find the scale of the map in the form "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : n"
+        },
+        {
+          "type": "text",
+          "text": ", and the real length of the road in metres.\n(c) On a plan, 4 cm represents 1 km. Write the scale in the form "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : n"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Write 2.5 km in centimetres, so that both sides use the same unit."
+            },
+            {
+              "type": "display_math",
+              "latex": "2.5\\text{ km} = 2.5 \\times 100\\,000\\text{ cm} = 250\\,000\\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "Why: a ratio scale has no unit, so both lengths must be in the same unit before we write "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1 : n"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "So 1 cm represents 250 000 cm."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{scale} = 1 : 250\\,000"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Find what 1 cm represents, using the bridge."
+            },
+            {
+              "type": "display_math",
+              "latex": "3\\text{ cm represents } 1200\\text{ m} \\quad\\Rightarrow\\quad 1\\text{ cm represents } 1200 \\div 3 = 400\\text{ m}"
+            },
+            {
+              "type": "text",
+              "text": "Why: dividing by 3 gives the amount for one centimetre. This is the unitary method."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Change 400 m into centimetres to write the ratio."
+            },
+            {
+              "type": "display_math",
+              "latex": "400\\text{ m} = 40\\,000\\text{ cm} \\quad\\Rightarrow\\quad \\text{scale} = 1 : 40\\,000"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the \"1 cm represents\" line for the road."
+            },
+            {
+              "type": "display_math",
+              "latex": "7 \\times 400 = 2800\\text{ m}"
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) 4 cm represents 1 km = 1000 m, so 1 cm represents "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1000 \\div 4 = 250"
+            },
+            {
+              "type": "text",
+              "text": " m."
+            },
+            {
+              "type": "display_math",
+              "latex": "250\\text{ m} = 25\\,000\\text{ cm} \\quad\\Rightarrow\\quad \\text{scale} = 1 : 25\\,000"
+            },
+            {
+              "type": "text",
+              "text": "Why: the ratio form always starts with 1, so first find what one centimetre represents."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 250 000 cm = 2.5 km, as given. (b) 3 cm × 400 m = 1200 m, the bridge. The road is longer than the bridge on the map, and 2800 m is longer than 1200 m. (c) 4 × 25 000 = 100 000 cm = 1 km."
+    },
+    {
+      "stable_key": "n2-24-recall-statement",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Quick check: writing a scale as 1 : n",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A road atlas says that 1 cm represents 4 km. The scale is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : n"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "400000",
+        "canonical_latex": "400\\,000",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "4 km = "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 100\\,000"
+        },
+        {
+          "type": "text",
+          "text": " cm = 400 000 cm. So 1 cm represents 400 000 cm, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 400\\,000"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-24-area",
+      "position": 8,
+      "type": "explanation",
+      "title": "Areas: why the scale is squared",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An area has two directions, a length and a width. When a shape is drawn at scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : n"
+        },
+        {
+          "type": "text",
+          "text": ", its length and its width are both "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " times smaller. So its area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n \\times n = n^2"
+        },
+        {
+          "type": "text",
+          "text": " times smaller."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{length scale } 1 : n \\quad\\Rightarrow\\quad \\text{area scale } 1 : n^2"
+        },
+        {
+          "type": "text",
+          "text": "Why: think of a square with sides of 1 cm on a map with scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 50\\,000"
+        },
+        {
+          "type": "text",
+          "text": ". Each real side is 0.5 km, so the real area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.5 \\times 0.5 = 0.25"
+        },
+        {
+          "type": "text",
+          "text": " km². One square centimetre on the map stands for 0.25 km², not 0.5 km²."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n2-lesson-04-map-scales"
+        },
+        {
+          "type": "text",
+          "text": "In the diagram, the scale is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 50\\,000"
+        },
+        {
+          "type": "text",
+          "text": ", so 2 cm on the map represents 1 km. The map square has area "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 2 = 4"
+        },
+        {
+          "type": "text",
+          "text": " cm², and the real square has area "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 \\times 1 = 1"
+        },
+        {
+          "type": "text",
+          "text": " km². So 4 cm² represents 1 km², and 1 cm² represents "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 \\div 4 = 0.25"
+        },
+        {
+          "type": "text",
+          "text": " km²."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe easiest method by hand is to square the \"1 cm represents\" line:"
+        },
+        {
+          "type": "display_math",
+          "latex": "1\\text{ cm represents } 0.5\\text{ km} \\quad\\Rightarrow\\quad 1\\text{ cm}^2\\text{ represents } 0.5^2 = 0.25\\text{ km}^2"
+        },
+        {
+          "type": "text",
+          "text": "Another safe method for a rectangle: change its length and its width into real lengths first, then multiply them. Both methods always give the same answer."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSquare units. When you change square units, you must square the length fact too:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l} \\text{length fact} & \\text{area fact} \\\\ \\hline 1\\text{ m} = 100\\text{ cm} & 1\\text{ m}^2 = 100^2\\text{ cm}^2 = 10\\,000\\text{ cm}^2 \\\\ 1\\text{ km} = 1000\\text{ m} & 1\\text{ km}^2 = 1000^2\\text{ m}^2 = 1\\,000\\,000\\text{ m}^2 \\\\ 100\\text{ m by } 100\\text{ m} & 1\\text{ hectare (ha)} = 10\\,000\\text{ m}^2 \\\\ & 1\\text{ km}^2 = 100\\text{ ha} \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Going back. If you know what 1 cm² represents and you need the length scale, take the square root. For example, if 1 cm² represents 4 km², then 1 cm represents "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{4} = 2"
+        },
+        {
+          "type": "text",
+          "text": " km."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-24-area-example",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: from a map area to a real area",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A rectangular nature reserve measures 3.2 cm by 2.4 cm on a map with scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 25\\,000"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Find the real area of the reserve in km².\n(b) What is the real area in hectares?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the \"1 cm represents\" line."
+            },
+            {
+              "type": "display_math",
+              "latex": "1\\text{ cm represents } 25\\,000\\text{ cm} = 250\\text{ m} = 0.25\\text{ km}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Method 1: change each side into a real length."
+            },
+            {
+              "type": "display_math",
+              "latex": "3.2 \\times 0.25 = 0.8\\text{ km}, \\qquad 2.4 \\times 0.25 = 0.6\\text{ km}"
+            },
+            {
+              "type": "text",
+              "text": "Why it is easy by hand: multiplying by 0.25 is the same as dividing by 4, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3.2 \\div 4 = 0.8"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2.4 \\div 4 = 0.6"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiply the real length by the real width."
+            },
+            {
+              "type": "display_math",
+              "latex": "0.8 \\times 0.6 = 0.48\\text{ km}^2"
+            },
+            {
+              "type": "text",
+              "text": "By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8 \\times 6 = 48"
+            },
+            {
+              "type": "text",
+              "text": ", and there are two decimal places in total."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Method 2: square the \"1 cm represents\" line, then use the map area."
+            },
+            {
+              "type": "display_math",
+              "latex": "1\\text{ cm}^2\\text{ represents } 0.25^2 = 0.0625\\text{ km}^2, \\qquad \\text{map area} = 3.2 \\times 2.4 = 7.68\\text{ cm}^2"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiply the map area by 0.0625."
+            },
+            {
+              "type": "display_math",
+              "latex": "7.68 \\times 0.0625 = 7.68 \\div 16 = 0.48\\text{ km}^2"
+            },
+            {
+              "type": "text",
+              "text": "Why divide by 16: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.0625 = \\frac{1}{16}"
+            },
+            {
+              "type": "text",
+              "text": ", because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.25 = \\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\left(\\frac{1}{4}\\right)^2 = \\frac{1}{16}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Change km² into hectares."
+            },
+            {
+              "type": "display_math",
+              "latex": "0.48 \\times 100 = 48\\text{ ha}"
+            },
+            {
+              "type": "text",
+              "text": "Why: 1 km² = 100 ha."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Both methods give 0.48 km². Size check: the reserve is smaller than 1 km by 1 km, so its area must be less than 1 km². Hectare check: 0.8 km = 800 m and 0.6 km = 600 m, and 800 × 600 = 480 000 m² = 48 ha."
+    },
+    {
+      "stable_key": "n2-24-recall-area",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: a real area",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A lake has an area of 15 cm² on a map with scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 20\\,000"
+        },
+        {
+          "type": "text",
+          "text": ". Find the real area of the lake in km². Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "0.6",
+        "canonical_latex": "0.6",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "1 cm represents 20 000 cm = 0.2 km, so 1 cm² represents "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.2^2 = 0.04"
+        },
+        {
+          "type": "text",
+          "text": " km². The real area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 \\times 0.04 = 0.6"
+        },
+        {
+          "type": "text",
+          "text": " km². A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 \\times 0.2 = 3"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets to square the scale."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-24-area-reverse-example",
+      "position": 11,
+      "type": "worked_example",
+      "title": "Example 4: from a real area to the map, and finding n",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) A park has a real area of 2 km². Find its area on a map with scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 50\\,000"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) On another map, a district with a real area of 50 km² is drawn with an area of 8 cm². The scale of this map is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : n"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Square the \"1 cm represents\" line."
+            },
+            {
+              "type": "display_math",
+              "latex": "1\\text{ cm represents } 0.5\\text{ km} \\quad\\Rightarrow\\quad 1\\text{ cm}^2\\text{ represents } 0.25\\text{ km}^2"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "From real life to the map, so divide."
+            },
+            {
+              "type": "display_math",
+              "latex": "2 \\div 0.25 = 2 \\times 4 = 8\\text{ cm}^2"
+            },
+            {
+              "type": "text",
+              "text": "Why: each square centimetre on the map covers 0.25 km², so we ask how many lots of 0.25 fit into 2. Dividing by 0.25 is the same as multiplying by 4."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Work out what 1 cm² represents on the second map."
+            },
+            {
+              "type": "display_math",
+              "latex": "1\\text{ cm}^2\\text{ represents } 50 \\div 8 = 6.25\\text{ km}^2"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Take the square root to get back to a length."
+            },
+            {
+              "type": "display_math",
+              "latex": "1\\text{ cm represents } \\sqrt{6.25} = 2.5\\text{ km}"
+            },
+            {
+              "type": "text",
+              "text": "Why: the area scale is the square of the length scale, so the square root takes us back. By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "25 \\times 25 = 625"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2.5 \\times 2.5 = 6.25"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the length in centimetres to find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "2.5\\text{ km} = 250\\,000\\text{ cm} \\quad\\Rightarrow\\quad n = 250\\,000"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 8 cm² × 0.25 km² = 2 km², the area in the question. (b) At 1 : 250 000, 1 cm represents 2.5 km, so 1 cm² represents 6.25 km², and 8 × 6.25 = 50 km², the area in the question."
+    },
+    {
+      "stable_key": "n2-24-two-maps-example",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 5: two maps, one path and a walking time",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A walking path is 8 cm long on map A, which has scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 60\\,000"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Find the real length of the path in kilometres.\n(b) Map B has scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 40\\,000"
+        },
+        {
+          "type": "text",
+          "text": ". How long is the path on map B, in centimetres?\n(c) Wei walks the whole path at a steady 4 km/h. How many minutes does she take?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) On map A, 1 cm represents 60 000 cm = 0.6 km."
+            },
+            {
+              "type": "display_math",
+              "latex": "8 \\times 0.6 = 4.8\\text{ km}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Go through the real length. On map B, 1 cm represents 40 000 cm = 0.4 km."
+            },
+            {
+              "type": "display_math",
+              "latex": "4.8 \\div 0.4 = 48 \\div 4 = 12\\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "Why go through the real length: the real path is the same for both maps. Only the drawing changes."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Check (b) with a shortcut. Map B has a smaller "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": ", so its drawing is bigger, by the factor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{60\\,000}{40\\,000} = \\frac{3}{2}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "8 \\times \\frac{3}{2} = 12\\text{ cm}"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Use time = distance ÷ speed."
+            },
+            {
+              "type": "display_math",
+              "latex": "4.8 \\div 4 = 1.2\\text{ hours}"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "Change hours into minutes."
+            },
+            {
+              "type": "display_math",
+              "latex": "1.2 \\times 60 = 72\\text{ minutes}"
+            },
+            {
+              "type": "text",
+              "text": "Why not 1 hour 20 minutes: 0.2 of an hour is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.2 \\times 60 = 12"
+            },
+            {
+              "type": "text",
+              "text": " minutes, not 20 minutes."
+            }
+          ]
+        }
+      ],
+      "verification_note": "12 cm × 0.4 km = 4.8 km, the same real length as from map A. Time check: in 1 hour Wei walks 4 km, and in the next 12 minutes (one fifth of an hour) she walks 0.8 km more, so 4.8 km takes 72 minutes."
+    },
+    {
+      "stable_key": "n2-24-errors",
+      "position": 13,
+      "type": "explanation",
+      "title": "Common mistakes (1): units and direction",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: mixing units.\nWrong working: \"The scale is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 50\\,000"
+        },
+        {
+          "type": "text",
+          "text": ", so 3 cm on the map represents "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 50\\,000 = 150\\,000"
+        },
+        {
+          "type": "text",
+          "text": " m.\"\nWhy it is wrong: the 50 000 is in the same unit as the map length, centimetres. So 3 cm represents 150 000 cm = 1500 m = 1.5 km.\nHow to spot it: write the unit on every line. A path of 150 km on a local walking map would be far too long."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: going in the wrong direction.\nWrong working: \"A real road is 2 km long. The map scale is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 25\\,000"
+        },
+        {
+          "type": "text",
+          "text": ", so 1 cm represents 0.25 km, and the map length is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 0.25 = 0.5"
+        },
+        {
+          "type": "text",
+          "text": " cm.\"\nWhy it is wrong: from real life to the map you divide, so the map length is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\div 0.25 = 8"
+        },
+        {
+          "type": "text",
+          "text": " cm.\nHow to spot it: do the reverse check. 0.5 cm on the map represents "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.5 \\times 0.25 = 0.125"
+        },
+        {
+          "type": "text",
+          "text": " km, not 2 km."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: the wrong number of zeros from centimetres to kilometres.\nWrong working: \"370 000 cm = 370 km, because 1 km = 1000 cm.\"\nWhy it is wrong: 1 km = 1000 m = 100 000 cm. So 370 000 cm = 3.7 km.\nHow to spot it: from centimetres to kilometres, always cross off five zeros (divide by 100 000)."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: thinking a bigger "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " gives a bigger drawing.\nWrong working: \"A map at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 100\\,000"
+        },
+        {
+          "type": "text",
+          "text": " shows the town bigger than a map at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 10\\,000"
+        },
+        {
+          "type": "text",
+          "text": ", because 100 000 is bigger.\"\nWhy it is wrong: at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 100\\,000"
+        },
+        {
+          "type": "text",
+          "text": ", 1 cm represents 1 km. At "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 10\\,000"
+        },
+        {
+          "type": "text",
+          "text": ", 1 cm represents only 100 m. So the town looks ten times smaller on the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 100\\,000"
+        },
+        {
+          "type": "text",
+          "text": " map.\nHow to spot it: write the \"1 cm represents\" line for each map and compare. More ground in each centimetre means a smaller drawing."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-24-copy-example",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): an enlarged photocopy",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A map has scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 60\\,000"
+        },
+        {
+          "type": "text",
+          "text": ". It is enlarged on a photocopier, so every length on the copy is the same number of times longer than on the map. A lake has an area of 4 cm² on the map and 9 cm² on the copy.\n(a) By what number is every length multiplied on the copy?\n(b) The scale of the copy is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : n"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) A forest has a real area of 0.8 km². Find its area on the copy, in cm²."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Compare the two areas of the same lake."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{area factor} = \\frac{9}{4}"
+            },
+            {
+              "type": "text",
+              "text": "Why: the lake is the same lake, so this fraction tells us how much bigger every area is on the copy."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Take the square root to get the length factor."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{length factor} = \\sqrt{\\frac{9}{4}} = \\frac{3}{2} = 1.5"
+            },
+            {
+              "type": "text",
+              "text": "Why: areas are multiplied by the square of the length factor, so the square root takes us back. Check: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.5^2 = 2.25 = \\frac{9}{4}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Each length on the copy is 1.5 times longer, so each centimetre on the copy covers less ground."
+            },
+            {
+              "type": "display_math",
+              "latex": "1\\text{ cm on the copy represents } 60\\,000 \\div 1.5 = 40\\,000\\text{ cm} \\quad\\Rightarrow\\quad n = 40\\,000"
+            },
+            {
+              "type": "text",
+              "text": "Why divide: a bigger drawing of the same place has a smaller "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": ". By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "60\\,000 \\div 1.5 = 120\\,000 \\div 3 = 40\\,000"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Square the \"1 cm represents\" line for the copy."
+            },
+            {
+              "type": "display_math",
+              "latex": "1\\text{ cm represents } 0.4\\text{ km} \\quad\\Rightarrow\\quad 1\\text{ cm}^2\\text{ represents } 0.4^2 = 0.16\\text{ km}^2"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "From real life to the copy, so divide."
+            },
+            {
+              "type": "display_math",
+              "latex": "0.8 \\div 0.16 = 80 \\div 16 = 5\\text{ cm}^2"
+            },
+            {
+              "type": "text",
+              "text": "Why multiply both by 100: it removes the decimals and does not change the answer of the division."
+            }
+          ]
+        }
+      ],
+      "verification_note": "On the original map, 1 cm² represents 0.6² = 0.36 km², so the lake is 4 × 0.36 = 1.44 km². On the copy, 9 × 0.16 = 1.44 km² as well: the same lake. Forest check: 5 cm² × 0.16 km² = 0.8 km²."
+    },
+    {
+      "stable_key": "n2-24-recall-copy",
+      "position": 15,
+      "type": "active_recall",
+      "title": "Quick check: an area on a photocopy",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A map is photocopied so that every length on the copy is 150% of the length on the map. A field has an area of 12 cm² on the map. Find its area on the copy, in cm². Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "27",
+        "canonical_latex": "27",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Every length is multiplied by 1.5, so every area is multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.5^2 = 2.25"
+        },
+        {
+          "type": "text",
+          "text": ". The area on the copy is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 \\times 2.25 = 27"
+        },
+        {
+          "type": "text",
+          "text": " cm². A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 \\times 1.5 = 18"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets to square the factor."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-24-mistakes-area",
+      "position": 16,
+      "type": "explanation",
+      "title": "Common mistakes (2): areas, square units and copies",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: using the length scale for an area.\nWrong working: \"A field is 4 cm² on a map at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 50\\,000"
+        },
+        {
+          "type": "text",
+          "text": ", so its real area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 50\\,000 = 200\\,000"
+        },
+        {
+          "type": "text",
+          "text": " cm².\"\nWhy it is wrong: areas use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n^2"
+        },
+        {
+          "type": "text",
+          "text": ". 1 cm represents 0.5 km, so 1 cm² represents 0.25 km², and 4 cm² represents 1 km².\nHow to spot it: 200 000 cm² is only 20 m², about the size of a small classroom. That is far too small for a field drawn 4 cm² on this map."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: changing square units with the length fact.\nWrong working: \"1 m² = 100 cm².\"\nWhy it is wrong: a square with sides of 1 m has sides of 100 cm, so its area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100 \\times 100 = 10\\,000"
+        },
+        {
+          "type": "text",
+          "text": " cm².\nHow to spot it: whenever the unit has a small ², square the conversion number too."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: mixing up hectares.\nWrong working: \"1 ha = 1000 m², so 1 km² = 1000 ha.\"\nWhy it is wrong: 1 ha is a square 100 m by 100 m, which is 10 000 m². And 1 km² = 1 000 000 m² = 100 ha.\nHow to spot it: remember the picture of a 100 m by 100 m square, a little bigger than a football field."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: forgetting to square a photocopy factor.\nWrong working: \"The copy is 150% of the map, so a 12 cm² field becomes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 \\times 1.5 = 18"
+        },
+        {
+          "type": "text",
+          "text": " cm².\"\nWhy it is wrong: 150% is a length factor. Areas are multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.5^2 = 2.25"
+        },
+        {
+          "type": "text",
+          "text": ", so the field becomes 27 cm².\nHow to spot it: any length factor, from a scale or from a photocopier, must be squared before you use it on an area."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-24-exam-tips",
+      "position": 17,
+      "type": "explanation",
+      "title": "Exam tips: wording, units and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully. These mean the same thing:\n• \"scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : n"
+        },
+        {
+          "type": "text",
+          "text": "\", \"drawn to a scale of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : n"
+        },
+        {
+          "type": "text",
+          "text": "\" and \"a scale of 1 to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": "\" all mean that 1 cm represents "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " cm.\n• \"1 cm represents 2 km\", \"1 cm stands for 2 km\" and \"every centimetre is 2 km\" are statement scales.\n• \"real\", \"actual\" and \"on the ground\" all mean the length or area in real life.\n• A \"plan\" or a \"chart\" is a map too, and uses the same rules."
+        },
+        {
+          "type": "text",
+          "text": "\n\nUnits. Use the unit the question asks for. Lengths: 1 km = 100 000 cm (five zeros). Areas: 1 km² = 10 000 000 000 cm² (ten zeros), which is why it is safer to square the \"1 cm represents\" line in kilometres than to work in square centimetres."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Size: real lengths and areas are always much bigger than map lengths and areas.\n2. Reverse: put your answer back through the scale and see if you get the number in the question.\n3. Areas: did you square the scale? If you used only "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " for an area, the answer is wrong.\n4. Two maps or a copy: the real place does not change. Find the real length or area first, then draw it again."
+        },
+        {
+          "type": "text",
+          "text": "\n\nStraight-line distances. If one point is a few centimetres east and a few centimetres north of another point on the map, the straight line between them is the longest side of a right-angled triangle. Use Pythagoras' theorem on the map first, then use the scale. For example, 3 cm east and 4 cm north give a map distance of:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5\\text{ cm}"
+        },
+        {
+          "type": "text",
+          "text": "Read what was measured. A road or a river usually bends, so its length is longer than the straight-line distance. Use the one the question asks for. Give exact answers unless the question asks you to round."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-24-recall-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: a straight-line distance",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "On a map with scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 20\\,000"
+        },
+        {
+          "type": "text",
+          "text": ", a tower is 9 cm east and 12 cm north of a school. Find the real straight-line distance between the tower and the school, in kilometres. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "On the map, the straight-line distance is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{9^2 + 12^2} = \\sqrt{81 + 144} = \\sqrt{225} = 15"
+        },
+        {
+          "type": "text",
+          "text": " cm. 1 cm represents 20 000 cm = 0.2 km, so 15 cm represents "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 \\times 0.2 = 3"
+        },
+        {
+          "type": "text",
+          "text": " km. A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(9 + 12) \\times 0.2 = 4.2"
+        },
+        {
+          "type": "text",
+          "text": " km, which walks east and then north instead of in a straight line."
         }
       ]
     },
     {
       "stable_key": "n2-lesson-04-summary",
-      "position": 8,
+      "position": 19,
       "type": "summary",
-      "title": "Method checklist",
+      "title": "Summary: map scales on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Write the scale in matching units and decide whether you are moving from map to reality or from reality to map. Apply the linear factor to every length, then convert to the requested unit."
+          "text": "Scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : n"
         },
         {
           "type": "text",
-          "text": "For area, convert both dimensions before multiplying or use the squared scale factor. Check square-unit conversions separately and confirm that the size of the answer is reasonable for the place shown."
+          "text": ": 1 unit on the map represents "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " of the same unit in real life. Start by writing \"1 cm represents ___ m\" or \"___ km\"."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLengths: from the map to real life, multiply; from real life to the map, divide. Real lengths are always much bigger than map lengths."
+        },
+        {
+          "type": "text",
+          "text": "\n\nUnits: 1 m = 100 cm and 1 km = 100 000 cm (five zeros). To change a statement scale into "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : n"
+        },
+        {
+          "type": "text",
+          "text": ", write both lengths in centimetres. To find a lost scale, work out what 1 cm represents from one known length."
+        },
+        {
+          "type": "text",
+          "text": "\n\nAreas: square the length scale. If 1 cm represents 0.5 km, then 1 cm² represents 0.25 km². Square units: 1 m² = 10 000 cm², 1 km² = 1 000 000 m², 1 ha = 10 000 m² and 1 km² = 100 ha. To go back from an area to a length, take the square root."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTwo maps or a photocopy: the real place stays the same. Lengths change by a factor, and areas change by the square of that factor."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWatch out for: mixing units, dividing when you should multiply, the wrong number of zeros, using "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " instead of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n^2"
+        },
+        {
+          "type": "text",
+          "text": " for areas, and forgetting to square a photocopy factor."
         }
       ]
     }
@@ -264,7 +1835,7 @@
       "asset_key": "n2-lesson-04-map-scales",
       "kind": "chart",
       "format": "svg",
-      "path": "assets/n2-lesson-04-map-scales-r2.svg",
+      "path": "assets/n2-lesson-04-map-scales-r3.svg",
       "alt_text": "At map scale 1 : 50 000, a square with 2 cm sides on the map, area 4 cm², represents a real square with 1 km sides, area 1 km². The side lengths are marked along the bottom edges and the areas inside the squares. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
@@ -324,9 +1895,9 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-14T12:00:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 3: full lesson notes rewritten to the pilot standard (December 2026); diagram generated with nextscholar-data-chart-svg-v1. Awaiting founder approval and Mathematics and editorial review."
   }
 }
