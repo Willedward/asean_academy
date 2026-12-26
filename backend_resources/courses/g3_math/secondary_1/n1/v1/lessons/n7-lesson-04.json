@@ -78,7 +78,7 @@
         },
         {
           "type": "display_math",
-          "latex": "\\begin{array}{l|l} \\text{consecutive numbers} & n, \\; n + 1, \\; n + 2 \\\\ \\text{consecutive even or odd numbers} & n, \\; n + 2, \\; n + 4 \\\\ \\text{ages in } k \\text{ years} & \\text{everyone's age goes up by } k \\\\ \\text{perimeter of a rectangle} & 2(\\text{length} + \\text{width}) \\\\ \\text{angles of a triangle} & \\text{add up to } 180^\\circ \\\\ \\text{distance} & \\text{speed} \\times \\text{time} \\end{array}"
+          "latex": "\\begin{array}{l|l} \\text{consecutive numbers} & n, \\; n + 1, \\; n + 2 \\\\ \\text{consecutive even or odd numbers} & n, \\; n + 2, \\; n + 4 \\\\ \\text{ages in } k \\text{ years} & \\text{everyone's age goes up by } k \\\\ \\text{perimeter of a rectangle} & 2(\\text{length} + \\text{width}) \\\\ \\text{angles of a triangle (from primary school)} & \\text{add up to } 180^\\circ \\\\ \\text{distance} & \\text{speed} \\times \\text{time} \\end{array}"
         }
       ]
     },
@@ -200,7 +200,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Three identical folders and a pen costing $2 cost $17 altogether. What is the price of one folder, in dollars? Type the number only."
+          "text": "Three identical folders and a pen costing $2 cost $17 altogether. What is the price of one folder, in dollars? Type only the number, for example 6, not x = 6."
         }
       ],
       "response": {
@@ -248,7 +248,15 @@
         },
         {
           "type": "text",
-          "text": ". Check: three folders at $5 are $15, and $15 + $2 = $17. A common wrong answer is 6.33, from "
+          "text": ". Check: three folders at $5 are $15, and $15 + $2 = $17. A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{19}{3}"
+        },
+        {
+          "type": "text",
+          "text": " (about 6.33), from "
         },
         {
           "type": "inline_math",
@@ -512,7 +520,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Mira is 5 years older than Jon. The sum of their ages is 37. How old is Jon? Type the number only."
+          "text": "Mira is 5 years older than Jon. The sum of their ages is 37. How old is Jon? Type only the number, for example 6, not x = 6."
         }
       ],
       "response": {
@@ -754,7 +762,7 @@
         },
         {
           "type": "text",
-          "text": ". Type the number only."
+          "text": ". Type only the number, for example 6, not x = 6."
         }
       ],
       "response": {
@@ -770,7 +778,7 @@
       "feedback": [
         {
           "type": "text",
-          "text": "The angles add up to "
+          "text": "The angles of a triangle add up to "
         },
         {
           "type": "inline_math",
@@ -778,7 +786,7 @@
         },
         {
           "type": "text",
-          "text": ": "
+          "text": " (from primary school): "
         },
         {
           "type": "inline_math",
@@ -980,7 +988,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A shirt costs $8 more than a cap. Three shirts and two caps cost $94 altogether. What is the price of one cap, in dollars? Type the number only."
+          "text": "A shirt costs $8 more than a cap. Three shirts and two caps cost $94 altogether. What is the price of one cap, in dollars? Type only the number, for example 6, not x = 6."
         }
       ],
       "response": {
@@ -1371,11 +1379,19 @@
         },
         {
           "type": "text",
-          "text": ".\nHow to spot it: check with your answer. "
+          "text": ".\nHow to spot it: with length + width = 54 you get "
         },
         {
           "type": "inline_math",
-          "latex": "8 + 19 = 27"
+          "latex": "w = 17"
+        },
+        {
+          "type": "text",
+          "text": " and a length of 37. The perimeter is then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(37 + 17) = 108"
         },
         {
           "type": "text",
@@ -1455,7 +1471,7 @@
         },
         {
           "type": "text",
-          "text": ".\n• \"times as old\" and \"twice\" multiply: use a bracket for a sum.\n• \"consecutive\" means one after another; \"consecutive odd\" goes up in twos.\n• \"altogether\" or \"in all\" usually gives the total, one side of the equation.\n• \"Form an equation\" means write the equation in terms of your letter, and say what the letter means.\n\nLayout. Write \"Let … be …\". Then a table if there are several amounts. Then the equation, the solving, the check in words, and a sentence that answers the question.\n\nCheck your answer by hand:\n1. Put the answer back into the story, not just the equation.\n2. Does it make sense: a whole number of people, a positive length, an age that is not too big?\n3. Did you answer the question asked: both numbers, the length and the width, the time?\n\nTyping answers. Type the number only, for example 14 for $14 or 40 for "
+          "text": ".\n• \"times as old\" and \"twice\" multiply: use a bracket for a sum.\n• \"consecutive\" means one after another; \"consecutive odd\" goes up in twos.\n• \"altogether\" or \"in all\" usually gives the total, one side of the equation.\n• \"Form an equation\" means write the equation in terms of your letter, and say what the letter means.\n\nLayout. Write \"Let … be …\". Then a table if there are several amounts. Then the equation, the solving, the check in words, and a sentence that answers the question.\n\nCheck your answer by hand:\n1. Put the answer back into the story, not just the equation.\n2. Does it make sense: a whole number of people, a positive length, an age that is not too big?\n3. Did you answer the question asked: both numbers, the length and the width, the time?\n\nTyping answers. Type only the number, for example 14 for $14 or 40 for "
         },
         {
           "type": "inline_math",
@@ -1463,7 +1479,7 @@
         },
         {
           "type": "text",
-          "text": ". Do not type the unit or the $ sign."
+          "text": ", not c = 14. Do not type the unit or the $ sign."
         }
       ]
     },
@@ -1475,7 +1491,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Three consecutive even numbers are such that the smallest plus three times the largest is 84. Find the middle number. Type the number only."
+          "text": "Three consecutive even numbers are such that the smallest plus three times the largest is 84. Find the middle number. Type only the number, for example 6, not x = 6."
         }
       ],
       "response": {
