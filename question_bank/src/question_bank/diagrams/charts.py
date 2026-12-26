@@ -1962,6 +1962,8 @@ def coordinate_points(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Di
     Every grid line is drawn across the whole window, both axes are numbered (every whole number,
     or every second one when the unit is small), negative numbers included, and a point may not
     sit on the edge of the window. Each point's label is placed by the author with ``dx``/``dy``.
+    Optional ``polygons`` (``points``, ``shaded``, ``dashed``) and ``segments`` (``from``, ``to``,
+    ``dashed``) draw shapes in grid units; their corners may lie on the edge of the window.
     """
     from ..svg_metrics import text_box
 
@@ -1995,6 +1997,43 @@ def coordinate_points(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Di
     for tick in range(y_min, y_max + 1):
         builder.line(left, sy(tick), right, sy(tick), stroke=GRID, width=1)
         builder.tick("y", tick, sy(tick))
+
+    def corner(value: Any) -> tuple[float, float]:
+        cx, cy = float(value[0]), float(value[1])
+        if not (x_min <= cx <= x_max and y_min <= cy <= y_max):
+            raise ValueError("Each shape corner must lie inside the grid")
+        return cx, cy
+
+    # Optional shapes in grid units, drawn over the grid and under the axes, numbers and points:
+    # polygons (shaded or outlined, solid or dashed) and single segments.
+    for index, shape in enumerate(inputs.get("polygons", [])):
+        corners = [corner(value) for value in shape["points"]]
+        if len(corners) < 3:
+            raise ValueError("A polygon needs at least three corners")
+        d = "M " + " L ".join(f"{_fmt(sx(cx))} {_fmt(sy(cy))}" for cx, cy in corners) + " Z"
+        builder.path(
+            d,
+            stroke=INK if not shape.get("dashed") else MUTED,
+            width=3 if not shape.get("dashed") else 2.5,
+            fill=FILL if shape.get("shaded") else "none",
+            attrs={
+                "data-role": f"polygon-{index}",
+                "stroke-dasharray": "10 8" if shape.get("dashed") else None,
+                "fill-opacity": "0.75" if shape.get("shaded") else None,
+            },
+        )
+    for index, segment in enumerate(inputs.get("segments", [])):
+        (ax, ay), (bx, by) = corner(segment["from"]), corner(segment["to"])
+        builder.line(
+            sx(ax),
+            sy(ay),
+            sx(bx),
+            sy(by),
+            stroke=MUTED if segment.get("dashed") else INK,
+            width=2.5 if segment.get("dashed") else 3,
+            dash="10 8" if segment.get("dashed") else None,
+            attrs={"data-role": f"segment-{index}"},
+        )
     builder.line(left, sy(0), right, sy(0), width=3)
     builder.line(sx(0), top, sx(0), bottom, width=3)
     # Axis numbers sit just below the x-axis and just left of the y-axis, on a white plate so the
