@@ -1,22 +1,22 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "s1-lesson-05",
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-s1",
   "position": 1,
   "status": "draft",
   "title": "Dot diagrams, histograms and stem-and-leaf diagrams",
-  "summary": "Read distributions accurately from dot diagrams, histograms and stem-and-leaf diagrams, including unequal class widths.",
+  "summary": "Read dot diagrams, stem-and-leaf diagrams (including back-to-back ones) and histograms with equal and unequal class widths, find frequencies, the most common value, the range and estimates by hand, and check every answer against the total.",
   "outcomes": [
     "1.5"
   ],
   "prerequisite_lessons": [],
-  "estimated_minutes": 55,
+  "estimated_minutes": 65,
   "objectives": [
-    "Read frequencies, clusters, gaps and spread from dot diagrams.",
-    "Decode ordered values and keys in stem-and-leaf diagrams.",
-    "Interpret histogram area and frequency density when class widths differ."
+    "Read frequencies, the most common value, the range, clusters, gaps and outliers from a dot diagram.",
+    "Decode a stem-and-leaf diagram with its key, and compare two groups with a back-to-back diagram.",
+    "Read histograms with equal and unequal class widths using frequency density, find a missing frequency and make estimates inside a class."
   ],
   "mastery_policy_key": "s1-default-v1",
   "sections": [
@@ -24,130 +24,167 @@
       "stable_key": "s1-05-explanation-1",
       "position": 1,
       "type": "explanation",
-      "title": "Read a dot diagram",
+      "title": "Key ideas: dot diagrams",
       "blocks": [
         {
           "type": "text",
-          "text": "A dot diagram (also called a dot plot) shows each observation as one dot above a number line. Read the horizontal scale first, then count stacked dots to obtain a frequency. The layout exposes repeated values, gaps, clusters and possible outliers while preserving every observation. Range is the greatest value minus the least value."
+          "text": "In Sec 1 you used tables, bar graphs and pie charts. This lesson adds three displays for numerical data: dot diagrams, stem-and-leaf diagrams and histograms."
+        },
+        {
+          "type": "text",
+          "text": "\n\nA dot diagram (also called a dot plot) has a number line. Each value in the data is one dot, placed above its number. When a value comes up again, the new dot goes on top of the last one, so equal values make a stack."
         },
         {
           "type": "asset_ref",
           "asset_key": "s1-lesson-05-diagram"
+        },
+        {
+          "type": "text",
+          "text": "What you can read from a dot diagram:\n• The frequency of a value: the number of dots above it. Three students read 2 books.\n• The total: count all the dots. Here there are 20, one for each student.\n• The most common value: the tallest stack. Here it is 3 books. (It is called the mode. You will meet it again in a later lesson.)\n• The range: the largest value minus the smallest value. Here "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 - 1 = 8"
+        },
+        {
+          "type": "text",
+          "text": " books. The range tells you how spread out the data is.\n• Clusters, gaps and outliers. Most dots are in a cluster from 1 to 6. Nobody read 7 or 8 books, so there is a gap. The two 9s are far from the rest; a value far from the others is called an outlier."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy the scale must be even. The number line has equal steps, and it shows the numbers with no dots too (0, 7, 8 and 10). This is what makes the gap visible. If you left out the empty numbers, the 9s would look close to the 6s."
         }
       ]
     },
     {
-      "stable_key": "s1-05-example-dot",
-      "position": 2,
-      "type": "worked_example",
-      "title": "Worked example: read a dot diagram",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "The dot diagram shows the number of hours of sport that 10 students played in one week. Find the mode and the range, and describe any gap."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Count the dots above each value. The tallest stack is three dots above 4, so the mode is 4 hours."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "The least value is 2 and the greatest is 9."
-            },
-            {
-              "type": "display_math",
-              "latex": "\\text{range}=9-2=7\\text{ hours}"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "No student played 7 or 8 hours, so the value 9 stands apart from the main cluster from 2 to 6."
-            }
-          ]
-        }
-      ],
-      "verification_note": "There are 1 + 2 + 3 + 2 + 1 + 1 = 10 dots, one for each student."
-    },
-    {
       "stable_key": "s1-05-explanation-2",
-      "position": 3,
+      "position": 2,
       "type": "explanation",
-      "title": "Decode stem-and-leaf values",
+      "title": "Key ideas: stem-and-leaf diagrams",
       "blocks": [
         {
           "type": "text",
-          "text": "A stem-and-leaf diagram orders exact observations while showing distribution shape. The key is essential: 4|7 may mean 47, 4.7 or another scale. For back-to-back diagrams, both leaf sets share the same stem but extend in opposite directions."
+          "text": "A stem-and-leaf diagram splits each value into a stem (the first digits) and a leaf (the last digit). The leaves of each stem go in one row, in order from smallest to largest."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-05-stem"
+        },
+        {
+          "type": "text",
+          "text": "The key tells you how to read a row. Here \"6 | 2 means 62 seconds\". So the row "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7 \\,|\\, 0\\ 1\\ 1\\ 4\\ 6\\ 9"
+        },
+        {
+          "type": "text",
+          "text": " means 70, 71, 71, 74, 76 and 79 seconds."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy the key matters. The same row could mean very different numbers. \"6 | 2\" could mean 62, or 6.2, or 620. Without the key, you cannot tell. Always read the key first, and always write one when you draw a diagram."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy a stem-and-leaf diagram is useful:\n• It keeps every value, so you can read each one exactly.\n• The values are already in order, so the smallest and largest are easy to find.\n• Turned on its side, it looks like a bar chart: the longest row shows where most values are."
+        },
+        {
+          "type": "text",
+          "text": "\n\nBack-to-back diagrams. To compare two groups, put the stems in the middle. One group's leaves go to the right, and the other group's leaves go to the left. The left leaves are read from the stem outwards, so the smallest is next to the stem."
         }
       ]
     },
     {
       "stable_key": "s1-05-explanation-3",
-      "position": 4,
+      "position": 3,
       "type": "explanation",
-      "title": "Use area in a histogram",
+      "title": "Key ideas: histograms and frequency density",
       "blocks": [
         {
           "type": "text",
-          "text": "Histogram bars touch because the variable is continuous. With equal class widths, frequency comparisons can use bar heights. With unequal widths, bar area represents frequency and height represents frequency density: frequency density = frequency divided by class width."
+          "text": "A histogram shows grouped continuous data, such as times, masses or heights. The data are put into classes, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 \\le t < 20"
+        },
+        {
+          "type": "text",
+          "text": ": from 10 minutes up to, but not including, 20 minutes. A time of exactly 20 minutes goes in the next class, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20 \\le t < 30"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-05-histogram"
+        },
+        {
+          "type": "text",
+          "text": "Why the bars touch. The data are continuous: every time from 0 to 50 minutes is possible, and the classes follow on with no space between them. A bar chart for categories, such as favourite fruits, has gaps between its bars."
+        },
+        {
+          "type": "text",
+          "text": "\n\nEqual class widths. When every class has the same width, the height of each bar is the frequency. In the diagram, 14 students took from 10 up to 20 minutes."
+        },
+        {
+          "type": "text",
+          "text": "\n\nUnequal class widths. Now the height is not the frequency. The area of each bar is the frequency, and the height is the frequency density:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{frequency density} = \\frac{\\text{frequency}}{\\text{class width}}, \\qquad \\text{frequency} = \\text{class width} \\times \\text{frequency density}"
+        },
+        {
+          "type": "text",
+          "text": "Why area. Suppose 10 parcels have masses from 6 to 10 kg, and 8 parcels have masses from 0 to 2 kg. The first class is twice as wide. If we drew both bars by frequency, the wide bar would look far bigger, just because it is wide. Dividing by the width gives \"parcels per kg\", which is fair to compare. Then the area, width times height, gives back the frequency."
         }
       ]
     },
     {
-      "stable_key": "s1-05-example-1",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Worked example: interpret unequal widths",
-      "prompt": [
+      "stable_key": "s1-05-method-steps",
+      "position": 4,
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
         {
           "type": "text",
-          "text": "A class of width 5 has frequency density 4 and a class of width 10 has frequency density 2. Find both frequencies."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Use frequency = class width × frequency density."
-            }
-          ]
+          "text": "Step 1. Read the title, the axis labels and the key. Write down what one dot, one leaf or one unit of height means, and the unit (books, seconds, kg).\nStep 2. For a histogram, find each class width: the upper boundary minus the lower boundary.\nStep 3. Are the widths equal? Then height = frequency. If not, frequency = width "
         },
         {
-          "position": 2,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "5\\times4=20,\\qquad 10\\times2=20"
-            }
-          ]
+          "type": "inline_math",
+          "latex": "\\times"
+        },
+        {
+          "type": "text",
+          "text": " height.\nStep 4. Count, decode or calculate what the question asks for.\nStep 5. Check: the frequencies add up to the total, and the answer has the right unit."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy Step 1 comes first: every mistake in reading a display starts with reading the scale or the key wrongly."
         }
-      ],
-      "verification_note": "Both bars have area 20 although the first is twice as tall, which is why area, not height, shows frequency here."
+      ]
     },
     {
-      "stable_key": "s1-05-example-2",
-      "position": 6,
+      "stable_key": "s1-05-example-dot",
+      "position": 5,
       "type": "worked_example",
-      "title": "Worked example: read a stem-and-leaf diagram",
+      "title": "Example 1 (basic): read a dot diagram",
       "prompt": [
         {
           "type": "text",
-          "text": "The row 3 | 1 4 4 8 has key 3 | 1 = 31. Find its median and range."
+          "text": "Use the dot diagram of the number of books that 20 students read in June (in the Key ideas). Answer each part.\n(a) How many students read 4 books?\n(b) What is the most common number of books?\n(c) Find the range.\n(d) How many students read fewer than 3 books?\n(e) Describe one gap in the data."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-05-diagram"
         }
       ],
       "steps": [
@@ -156,7 +193,11 @@
           "content": [
             {
               "type": "text",
-              "text": "The ordered values are 31, 34, 34 and 38."
+              "text": "(a) Count the dots above 4: there are 4. So 4 students read 4 books."
+            },
+            {
+              "type": "text",
+              "text": "\n\n(b) The tallest stack is above 3, with 5 dots. The most common number is 3 books."
             }
           ]
         },
@@ -165,11 +206,11 @@
           "content": [
             {
               "type": "text",
-              "text": "There are four values, so the median is the mean of the middle two."
+              "text": "(c) The smallest value is 1 and the largest is 9."
             },
             {
               "type": "display_math",
-              "latex": "\\frac{34+34}{2}=34"
+              "latex": "\\text{range} = 9 - 1 = 8 \\text{ books}"
             }
           ]
         },
@@ -177,23 +218,448 @@
           "position": 3,
           "content": [
             {
+              "type": "text",
+              "text": "(d) \"Fewer than 3\" means 1 or 2 books, not 3. There is 1 dot at 1 and 3 dots at 2."
+            },
+            {
               "type": "display_math",
-              "latex": "\\text{range}=38-31=7"
+              "latex": "1 + 3 = 4 \\text{ students}"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(e) No student read 7 or 8 books. The two students who read 9 books are apart from the main group, from 1 to 6 books."
             }
           ]
         }
       ],
-      "verification_note": "Two values lie below 34 and two at or above it, and 31 + 7 = 38."
+      "verification_note": "Add the stacks: 1 + 3 + 5 + 4 + 3 + 2 + 2 = 20, one dot for each student. The range uses values (1 and 9), not stack heights."
     },
     {
       "stable_key": "s1-05-recall",
-      "position": 7,
+      "position": 6,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: a dot diagram",
       "prompt": [
         {
           "type": "text",
-          "text": "A class of width 6 has frequency density 3. Find its frequency."
+          "text": "Use the dot diagram of books read in June by 20 students. What fraction of the students read more than 4 books? Type the fraction with a slash, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3/4"
+        },
+        {
+          "type": "text",
+          "text": ", or as a decimal."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "7/20",
+        "canonical_latex": "\\frac{7}{20}",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "More than 4 means 5, 6 or 9 books: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 + 2 + 2 = 7"
+        },
+        {
+          "type": "text",
+          "text": " students out of 20, so the fraction is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{7}{20}"
+        },
+        {
+          "type": "text",
+          "text": " (or 0.35, or 35%). A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{11}{20}"
+        },
+        {
+          "type": "text",
+          "text": ", which also counts the 4 students who read exactly 4 books: \"more than 4\" does not include 4."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-05-example-2",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 2: read a stem-and-leaf diagram",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The stem-and-leaf diagram shows the times of 15 runners in a 400 m race. Answer each part."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-05-stem"
+        },
+        {
+          "type": "text",
+          "text": "(a) Find the fastest and the slowest times.\n(b) Find the range of the times.\n(c) How many runners took less than 75 seconds?\n(d) Which time appears most often?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The leaves are in order, so the fastest (smallest) time is the first leaf of the first row: 6 | 2, which is 62 seconds. The slowest is the last leaf of the last row: 9 | 5, which is 95 seconds."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b)"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{range} = 95 - 62 = 33 \\text{ seconds}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) All of the 6 row: 62, 65, 68. Then from the 7 row: 70, 71, 71 and 74 (76 is too big)."
+            },
+            {
+              "type": "display_math",
+              "latex": "3 + 4 = 7 \\text{ runners}"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) In the 8 row, the leaf 3 appears three times. So 83 seconds appears most often."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy we look at the leaves, not the rows: the 7 row is the longest, but that says the 70s are the most common group. The single most common time is 83 seconds."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Count the leaves: 3 + 6 + 4 + 2 = 15, one for each runner. Check (b): 62 + 33 = 95 ✓."
+    },
+    {
+      "stable_key": "s1-05-recall-stem",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: decode with the key",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The stem-and-leaf diagram shows the masses of 8 cats. The key is 3 | 4 means 3.4 kg."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{c|l} 3 & 4\\ \\ 8 \\\\ 4 & 0\\ \\ 2\\ \\ 2\\ \\ 7 \\\\ 5 & 1\\ \\ 6 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Find the range of the masses, in kg. Type a decimal point if you need one, such as 1.5. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "2.2",
+        "canonical_latex": "2.2",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "With the key, the smallest mass is 3.4 kg and the largest is 5.6 kg. Range "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 5.6 - 3.4 = 2.2"
+        },
+        {
+          "type": "text",
+          "text": " kg. A common wrong answer is 22, from reading the values as 34 and 56. The key says 3 | 4 means 3.4."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-05-errors",
+      "position": 9,
+      "type": "explanation",
+      "title": "Common mistakes (1): dot diagrams and stem-and-leaf diagrams",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: ignoring the key.\nWrong working: \"3 | 4 and 5 | 6 are 34 kg and 56 kg, so the range is 22 kg\".\nWhy it is wrong: the key says 3 | 4 means 3.4 kg. The values are 3.4 kg and 5.6 kg, so the range is 2.2 kg.\nHow to spot it: read the key before anything else, and write the first value in full to check."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: using stack heights for the range.\nWrong working: \"The tallest stack has 5 dots and the shortest has 1, so the range is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 - 1 = 4"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the range uses the values on the number line, not the number of dots. The values go from 1 to 9 books, so the range is 8 books.\nHow to spot it: the range has the same unit as the data (books, seconds, kg)."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: writing the range as two numbers.\nWrong working: \"The range is 62 to 95 seconds\".\nWhy it is wrong: the range is one number: the largest minus the smallest, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "95 - 62 = 33"
+        },
+        {
+          "type": "text",
+          "text": " seconds.\nHow to spot it: if your answer has the word \"to\" in it, subtract."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: leaving out the empty values.\nWrong working: Drawing a dot diagram with only the numbers 1, 2, 3, 4, 5, 6 and 9 on the line, equally spaced.\nWhy it is wrong: the line must go up in equal steps, with 7 and 8 included even though they have no dots. Without them, the gap disappears and 9 looks like part of the main group.\nHow to spot it: check that every whole number from the smallest to the largest is on the line. In a stem-and-leaf diagram, keep a stem with no leaves too."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-05-example-hist",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 3: a histogram with equal class widths",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The histogram shows the time, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t"
+        },
+        {
+          "type": "text",
+          "text": " minutes, that 40 students took to get to school. Answer each part."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-05-histogram"
+        },
+        {
+          "type": "text",
+          "text": "(a) How many students took from 10 minutes up to 20 minutes, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 \\le t < 20"
+        },
+        {
+          "type": "text",
+          "text": "?\n(b) How many students took 30 minutes or more?\n(c) What fraction of the students took less than 20 minutes?\n(d) Can you tell how many students took less than 15 minutes? Explain."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) All the classes are 10 minutes wide, so each height is a frequency. The bar for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10 \\le t < 20"
+            },
+            {
+              "type": "text",
+              "text": " has height 14. So 14 students."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) 30 minutes or more is the last two classes."
+            },
+            {
+              "type": "display_math",
+              "latex": "6 + 3 = 9 \\text{ students}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Less than 20 minutes is the first two classes: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6 + 14 = 20"
+            },
+            {
+              "type": "text",
+              "text": " students."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{20}{40} = \\frac{1}{2}"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) No. 15 is in the middle of the class "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10 \\le t < 20"
+            },
+            {
+              "type": "text",
+              "text": ". The histogram shows that 14 students are somewhere in this class, but not how many are below 15."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy: grouping the data keeps the counts but loses the exact values."
+            }
+          ]
+        }
+      ],
+      "verification_note": "The bars add up to the total: 6 + 14 + 11 + 6 + 3 = 40 ✓. In (c), 20 + 11 + 9 = 40, so the three groups (under 20, 20 to 30, 30 or more) cover everyone exactly once."
+    },
+    {
+      "stable_key": "s1-05-example-1",
+      "position": 11,
+      "type": "worked_example",
+      "title": "Example 4: a histogram with unequal class widths",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The histogram shows the masses of 50 parcels. The classes have different widths. Answer each part."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-05-density"
+        },
+        {
+          "type": "text",
+          "text": "(a) Find the number of parcels in each class.\n(b) The bar for 6 kg to 10 kg is shorter than the bar for 0 kg to 2 kg. Does it have fewer parcels?\n(c) Estimate how many parcels have a mass of less than 3 kg."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The widths are not equal, so use frequency = class width "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\times"
+            },
+            {
+              "type": "text",
+              "text": " frequency density."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\begin{array}{c|c|c|c} \\text{mass (kg)} & \\text{width} & \\text{density} & \\text{frequency} \\\\ \\hline 0 \\text{ to } 2 & 2 & 4 & 8 \\\\ 2 \\text{ to } 4 & 2 & 7 & 14 \\\\ 4 \\text{ to } 6 & 2 & 6 & 12 \\\\ 6 \\text{ to } 10 & 4 & 2.5 & 10 \\\\ 10 \\text{ to } 16 & 6 & 1 & 6 \\end{array}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) No. The 6 to 10 kg class has 10 parcels and the 0 to 2 kg class has 8. The bar is shorter but twice as wide, so its area is bigger."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) All 8 parcels in 0 to 2 kg are under 3 kg. The class 2 to 4 kg has 14 parcels. 3 kg is halfway through this class. If the masses are spread evenly, about half of them are under 3 kg: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "14 \\div 2 = 7"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "8 + 7 = 15 \\text{ parcels (an estimate)}"
+            },
+            {
+              "type": "text",
+              "text": "Why it is only an estimate: we do not know the exact masses inside the class."
+            }
+          ]
+        }
+      ],
+      "verification_note": "The frequencies add up to the total: 8 + 14 + 12 + 10 + 6 = 50 ✓. Each frequency is a whole number, as a count must be."
+    },
+    {
+      "stable_key": "s1-05-recall-density",
+      "position": 12,
+      "type": "active_recall",
+      "title": "Quick check: frequency from a histogram",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In a histogram, the class "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20 \\le x < 35"
+        },
+        {
+          "type": "text",
+          "text": " has a bar of height 1.2 on the frequency density scale. Find the frequency of this class. Enter the number only."
         }
       ],
       "response": {
@@ -209,23 +675,551 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Frequency equals class width multiplied by density: 6×3=18."
+          "text": "The class width is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "35 - 20 = 15"
+        },
+        {
+          "type": "text",
+          "text": ". Frequency "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 15 \\times 1.2 = 18"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 1.2, which reads the height as the frequency. Another is 16.8, from using a width of 14."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-05-errors-2",
+      "position": 13,
+      "type": "explanation",
+      "title": "Common mistakes (2): histograms",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: reading the height as the frequency when the widths differ.\nWrong working: \"The 6 to 10 kg bar is 2.5 high, so 2.5 parcels\".\nWhy it is wrong: the height is the frequency density. Frequency = width "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\times"
+        },
+        {
+          "type": "text",
+          "text": " height = "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 2.5 = 10"
+        },
+        {
+          "type": "text",
+          "text": " parcels. A count of 2.5 parcels is impossible anyway.\nHow to spot it: look at the vertical axis label. \"Frequency density\" means multiply by the width."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: getting the class width wrong.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "20 \\le x < 35"
+        },
+        {
+          "type": "text",
+          "text": " has width 16, because 20, 21, …, 35 is 16 numbers\".\nWhy it is wrong: the width is the upper boundary minus the lower boundary: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "35 - 20 = 15"
+        },
+        {
+          "type": "text",
+          "text": ". The data are continuous, so you do not count whole numbers.\nHow to spot it: always subtract the two boundaries."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: putting a boundary value in the wrong class.\nWrong working: \"A journey of exactly 20 minutes goes in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 \\le t < 20"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t < 20"
+        },
+        {
+          "type": "text",
+          "text": " means less than 20, so 20 itself is not in that class. It goes in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20 \\le t < 30"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: read the signs: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\le"
+        },
+        {
+          "type": "text",
+          "text": " includes the number, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "<"
+        },
+        {
+          "type": "text",
+          "text": " does not."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: reading exact values from a histogram.\nWrong working: \"The fastest student took 0 minutes and the slowest took 50 minutes, so the range is 50 minutes\".\nWhy it is wrong: the histogram shows only classes. The fastest time is somewhere from 0 to 10 minutes. All you can say is that the range is less than 50 minutes.\nHow to spot it: ask: does this display keep the exact values? A histogram does not; a dot diagram and a stem-and-leaf diagram do."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-05-example-back",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 5: compare two groups with a back-to-back diagram",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The back-to-back stem-and-leaf diagram shows the test marks of 12 students in Class A and 15 students in Class B. Key: for Class A, 2 | 6 means 62 marks; for Class B, 6 | 5 means 65 marks. Answer each part."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{r|c|l} \\text{Class A} & & \\text{Class B} \\\\ \\hline 9\\ \\ 8\\ \\ 5 & 5 & 4 \\\\ 7\\ \\ 4\\ \\ 2\\ \\ 2 & 6 & 1\\ \\ 5\\ \\ 8 \\\\ 8\\ \\ 5\\ \\ 1 & 7 & 0\\ \\ 3\\ \\ 3\\ \\ 6\\ \\ 9 \\\\ 3\\ \\ 0 & 8 & 2\\ \\ 4\\ \\ 4\\ \\ 7 \\\\ & 9 & 1\\ \\ 5 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "(a) Find the range for each class.\n(b) For each class, find the fraction of students who scored 70 or more.\n(c) Which class did better? Give a reason."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Class A's leaves are read from the stem outwards. Its smallest mark is 55 (the 5 next to the stem in the top row) and its largest is 83. Class B's marks go from 54 to 95."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{Class A: } 83 - 55 = 28, \\qquad \\text{Class B: } 95 - 54 = 41"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Class A: 71, 75, 78, 80 and 83, so 5 of 12. Class B: the 7, 8 and 9 rows, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5 + 4 + 2 = 11"
+            },
+            {
+              "type": "text",
+              "text": " of 15."
+            },
+            {
+              "type": "text",
+              "text": "\n\nTo compare, use a common denominator, 60:"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{5}{12} = \\frac{25}{60}, \\qquad \\frac{11}{15} = \\frac{44}{60}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Class B did better: a bigger fraction of its students scored 70 or more ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{44}{60}"
+            },
+            {
+              "type": "text",
+              "text": " against "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{25}{60}"
+            },
+            {
+              "type": "text",
+              "text": "), and its best marks are higher. Its marks are also more spread out (range 41 against 28)."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy fractions, not counts: the classes are different sizes, so \"11 against 5\" would not be fair."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Count the leaves: Class A has 3 + 4 + 3 + 2 = 12 and Class B has 1 + 3 + 5 + 4 + 2 = 15 ✓. In (b), Class A has 12 − 5 = 7 students below 70: 55, 58, 59, 62, 62, 64, 67 ✓."
+    },
+    {
+      "stable_key": "s1-05-recall-back",
+      "position": 15,
+      "type": "active_recall",
+      "title": "Quick check: a back-to-back diagram",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Use the back-to-back stem-and-leaf diagram for Class A and Class B in Example 5."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{r|c|l} \\text{Class A} & & \\text{Class B} \\\\ \\hline 9\\ \\ 8\\ \\ 5 & 5 & 4 \\\\ 7\\ \\ 4\\ \\ 2\\ \\ 2 & 6 & 1\\ \\ 5\\ \\ 8 \\\\ 8\\ \\ 5\\ \\ 1 & 7 & 0\\ \\ 3\\ \\ 3\\ \\ 6\\ \\ 9 \\\\ 3\\ \\ 0 & 8 & 2\\ \\ 4\\ \\ 4\\ \\ 7 \\\\ & 9 & 1\\ \\ 5 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "How many students in Class B scored more than the highest mark in Class A? Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The highest mark in Class A is 83 (the leaf 3 on stem 8, read as 83). Class B marks above 83: 84, 84, 87, 91 and 95. That is 5 students. A common wrong answer is 2, from counting only the 9 row. Another is 6, which also counts 82; but 82 is less than 83."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-05-scholarship-example",
+      "position": 16,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): a missing bar",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The histogram shows the time, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t"
+        },
+        {
+          "type": "text",
+          "text": " minutes, that 80 students took to solve a puzzle. The bar for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 \\le t < 20"
+        },
+        {
+          "type": "text",
+          "text": " is missing. Answer each part."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-05-missing"
+        },
+        {
+          "type": "text",
+          "text": "(a) Find the frequency of each of the three classes shown.\n(b) Find the frequency of the missing class, and the height of its bar.\n(c) Estimate the number of students who took from 8 minutes up to 14 minutes."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Frequency = class width "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\times"
+            },
+            {
+              "type": "text",
+              "text": " frequency density."
+            },
+            {
+              "type": "display_math",
+              "latex": "0 \\le t < 5: \\ 5 \\times 2 = 10, \\qquad 5 \\le t < 10: \\ 5 \\times 5 = 25, \\qquad 20 \\le t < 30: \\ 10 \\times 1 = 10"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The four classes hold all 80 students."
+            },
+            {
+              "type": "display_math",
+              "latex": "80 - 10 - 25 - 10 = 35 \\text{ students}"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{height} = \\frac{35}{20 - 10} = \\frac{35}{10} = 3.5"
+            },
+            {
+              "type": "text",
+              "text": "Why we divide by 10: the class is 10 minutes wide, and the height is the frequency per minute."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The range 8 to 14 minutes crosses two classes. Assume the times are spread evenly inside each class."
+            },
+            {
+              "type": "text",
+              "text": "\n\nFrom 8 to 10 is 2 of the 5 minutes in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5 \\le t < 10"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{5} \\times 25 = 10"
+            },
+            {
+              "type": "text",
+              "text": " students. Or, with the density: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 5 = 10"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\nFrom 10 to 14 is 4 of the 10 minutes in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10 \\le t < 20"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4 \\times 3.5 = 14"
+            },
+            {
+              "type": "text",
+              "text": " students."
+            },
+            {
+              "type": "display_math",
+              "latex": "10 + 14 = 24 \\text{ students (an estimate)}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "In (b), the four frequencies add up to 10 + 25 + 35 + 10 = 80 ✓, and 3.5 lies between the heights of its neighbours (5 and 1), which fits the shape. In (c), 24 is less than the 25 + 35 = 60 students in the two classes it crosses, as it must be."
+    },
+    {
+      "stable_key": "s1-05-exam-tips",
+      "position": 17,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"More than 4\" does not include 4. \"At least 4\" or \"4 or more\" does.\n• \"Range\": one number, largest minus smallest, with a unit.\n• \"Frequency density\" on the axis: multiply by the class width to get a frequency.\n• \"Estimate\": the question expects you to assume the values are spread evenly inside a class.\n• \"Key\": read it first. It tells you whether 4 | 7 is 47, 4.7 or something else."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. For a histogram with unequal widths, make a small table: class, width, density, frequency. It keeps your working clear and makes the total easy to check."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Do the frequencies add up to the total given?\n2. Is every frequency a whole number? A count of 2.5 parcels means you forgot to multiply by the width.\n3. Is the range less than the whole scale, and does it have the data's unit?\n4. Does your answer fit the picture? The longest row or the biggest area should hold the most values."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTyping answers. Type the number only, without units or the % sign. Use a decimal point, such as 2.2."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-05-recall-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: draw a bar to scale",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In a histogram, the class "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 \\le x < 15"
+        },
+        {
+          "type": "text",
+          "text": " has frequency 20 and its bar is drawn 8 cm tall. The next class, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 \\le x < 25"
+        },
+        {
+          "type": "text",
+          "text": ", has frequency 30. How tall, in cm, should its bar be drawn? Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Use frequency density. First class: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20 \\div 5 = 4"
+        },
+        {
+          "type": "text",
+          "text": ", drawn 8 cm tall, so 1 unit of density is 2 cm. Second class: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30 \\div 10 = 3"
+        },
+        {
+          "type": "text",
+          "text": ", so it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 2 = 6"
+        },
+        {
+          "type": "text",
+          "text": " cm tall. Check with areas: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 \\times 8 = 40"
+        },
+        {
+          "type": "text",
+          "text": " for frequency 20, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 \\times 6 = 60"
+        },
+        {
+          "type": "text",
+          "text": " for frequency 30; both are 2 times the frequency ✓. A common wrong answer is 12, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{30}{20} \\times 8"
+        },
+        {
+          "type": "text",
+          "text": ", which uses the heights as frequencies and forgets that the second class is twice as wide."
         }
       ]
     },
     {
       "stable_key": "s1-05-summary",
-      "position": 8,
+      "position": 19,
       "type": "summary",
-      "title": "Lesson checklist",
+      "title": "Summary: three displays on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Dot diagram: count the dots at each value to read frequencies, the mode, the range and gaps. Stem-and-leaf diagram: use the key to decode exact values, already in order. Histogram: with unequal class widths, bar area shows frequency and height shows frequency density."
+          "text": "Dot diagram: one dot per value, on an even number line. Read frequencies (stacks), the most common value (tallest stack), the range (largest minus smallest value), clusters, gaps and outliers."
         },
         {
           "type": "text",
-          "text": "Read the scale or key first, then calculate, and say what the result means for the data."
+          "text": "\n\nStem-and-leaf diagram: stems and ordered leaves. Read the key first. It keeps every exact value in order. Back-to-back diagrams compare two groups; the left leaves are read from the stem outwards."
+        },
+        {
+          "type": "text",
+          "text": "\n\nHistogram: grouped continuous data; the bars touch. Equal widths: height = frequency. Unequal widths: area = frequency, so frequency = width "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\times"
+        },
+        {
+          "type": "text",
+          "text": " frequency density."
+        },
+        {
+          "type": "text",
+          "text": "\n\nClasses like "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 \\le t < 20"
+        },
+        {
+          "type": "text",
+          "text": " include 10 but not 20. Width = upper boundary minus lower boundary."
+        },
+        {
+          "type": "text",
+          "text": "\n\nA histogram loses exact values: answers inside a class are estimates, assuming the values are spread evenly."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck: frequencies add up to the total, counts are whole numbers, and the answer has the data's unit."
         }
       ]
     }
@@ -235,8 +1229,8 @@
       "asset_key": "s1-lesson-05-diagram",
       "kind": "chart",
       "format": "svg",
-      "path": "assets/s1-lesson-05-distributions-r2.svg",
-      "alt_text": "Dot diagram of the hours of sport played by 10 students in one week: one dot at 2, two at 3, three at 4, two at 5, one at 6 and one at 9, on a scale from 2 to 9.",
+      "path": "assets/s1-lesson-05-diagram-r3.svg",
+      "alt_text": "Dot diagram titled Books read in June by 20 students, on a scale from 0 to 10 books: one dot at 1, three at 2, five at 3, four at 4, three at 5, two at 6, none at 0, 7, 8 or 10, and two at 9.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
         "diagram_kind": "dot_plot",
@@ -244,19 +1238,32 @@
         "template": "dot_plot",
         "inputs": {
           "values": [
+            1,
+            2,
+            2,
             2,
             3,
             3,
+            3,
+            3,
+            3,
             4,
             4,
             4,
+            4,
+            5,
             5,
             5,
             6,
+            6,
+            9,
             9
           ],
-          "title": "Hours of sport in one week",
-          "alt_text": "Dot diagram of the hours of sport played by 10 students in one week: one dot at 2, two at 3, three at 4, two at 5, one at 6 and one at 9, on a scale from 2 to 9."
+          "x_min": 0,
+          "x_max": 10,
+          "title": "Books read in June by 20 students",
+          "x_label": "Number of books read",
+          "alt_text": "Dot diagram titled Books read in June by 20 students, on a scale from 0 to 10 books: one dot at 1, three at 2, five at 3, four at 4, three at 5, two at 6, none at 0, 7, 8 or 10, and two at 9."
         },
         "viewbox": [
           720,
@@ -266,10 +1273,10 @@
           {
             "key": "dot-0",
             "kind": "dot",
-            "value": "2",
+            "value": "1",
             "tag": "circle",
             "geometry": {
-              "cx": "80",
+              "cx": "140",
               "cy": "357",
               "r": "9"
             }
@@ -277,10 +1284,10 @@
           {
             "key": "dot-1",
             "kind": "dot",
-            "value": "3",
+            "value": "2",
             "tag": "circle",
             "geometry": {
-              "cx": "165.714286",
+              "cx": "200",
               "cy": "357",
               "r": "9"
             }
@@ -288,10 +1295,10 @@
           {
             "key": "dot-2",
             "kind": "dot",
-            "value": "3",
+            "value": "2",
             "tag": "circle",
             "geometry": {
-              "cx": "165.714286",
+              "cx": "200",
               "cy": "323",
               "r": "9"
             }
@@ -299,143 +1306,1035 @@
           {
             "key": "dot-3",
             "kind": "dot",
-            "value": "4",
+            "value": "2",
             "tag": "circle",
             "geometry": {
-              "cx": "251.428571",
-              "cy": "357",
+              "cx": "200",
+              "cy": "289",
               "r": "9"
             }
           },
           {
             "key": "dot-4",
             "kind": "dot",
-            "value": "4",
+            "value": "3",
             "tag": "circle",
             "geometry": {
-              "cx": "251.428571",
-              "cy": "323",
+              "cx": "260",
+              "cy": "357",
               "r": "9"
             }
           },
           {
             "key": "dot-5",
             "kind": "dot",
-            "value": "4",
+            "value": "3",
             "tag": "circle",
             "geometry": {
-              "cx": "251.428571",
-              "cy": "289",
+              "cx": "260",
+              "cy": "323",
               "r": "9"
             }
           },
           {
             "key": "dot-6",
             "kind": "dot",
-            "value": "5",
+            "value": "3",
             "tag": "circle",
             "geometry": {
-              "cx": "337.142857",
-              "cy": "357",
+              "cx": "260",
+              "cy": "289",
               "r": "9"
             }
           },
           {
             "key": "dot-7",
             "kind": "dot",
-            "value": "5",
+            "value": "3",
             "tag": "circle",
             "geometry": {
-              "cx": "337.142857",
-              "cy": "323",
+              "cx": "260",
+              "cy": "255",
               "r": "9"
             }
           },
           {
             "key": "dot-8",
             "kind": "dot",
-            "value": "6",
+            "value": "3",
             "tag": "circle",
             "geometry": {
-              "cx": "422.857143",
-              "cy": "357",
+              "cx": "260",
+              "cy": "221",
               "r": "9"
             }
           },
           {
             "key": "dot-9",
             "kind": "dot",
+            "value": "4",
+            "tag": "circle",
+            "geometry": {
+              "cx": "320",
+              "cy": "357",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-10",
+            "kind": "dot",
+            "value": "4",
+            "tag": "circle",
+            "geometry": {
+              "cx": "320",
+              "cy": "323",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-11",
+            "kind": "dot",
+            "value": "4",
+            "tag": "circle",
+            "geometry": {
+              "cx": "320",
+              "cy": "289",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-12",
+            "kind": "dot",
+            "value": "4",
+            "tag": "circle",
+            "geometry": {
+              "cx": "320",
+              "cy": "255",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-13",
+            "kind": "dot",
+            "value": "5",
+            "tag": "circle",
+            "geometry": {
+              "cx": "380",
+              "cy": "357",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-14",
+            "kind": "dot",
+            "value": "5",
+            "tag": "circle",
+            "geometry": {
+              "cx": "380",
+              "cy": "323",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-15",
+            "kind": "dot",
+            "value": "5",
+            "tag": "circle",
+            "geometry": {
+              "cx": "380",
+              "cy": "289",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-16",
+            "kind": "dot",
+            "value": "6",
+            "tag": "circle",
+            "geometry": {
+              "cx": "440",
+              "cy": "357",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-17",
+            "kind": "dot",
+            "value": "6",
+            "tag": "circle",
+            "geometry": {
+              "cx": "440",
+              "cy": "323",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-18",
+            "kind": "dot",
             "value": "9",
             "tag": "circle",
             "geometry": {
-              "cx": "680",
+              "cx": "620",
               "cy": "357",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-19",
+            "kind": "dot",
+            "value": "9",
+            "tag": "circle",
+            "geometry": {
+              "cx": "620",
+              "cy": "323",
               "r": "9"
             }
           }
         ],
         "chart_ticks": [
           {
+            "key": "x:0",
+            "axis": "x",
+            "value": "0",
+            "position": "80",
+            "label": "0"
+          },
+          {
+            "key": "x:1",
+            "axis": "x",
+            "value": "1",
+            "position": "140",
+            "label": "1"
+          },
+          {
             "key": "x:2",
             "axis": "x",
             "value": "2",
-            "position": "80",
+            "position": "200",
             "label": "2"
           },
           {
             "key": "x:3",
             "axis": "x",
             "value": "3",
-            "position": "165.714286",
+            "position": "260",
             "label": "3"
           },
           {
             "key": "x:4",
             "axis": "x",
             "value": "4",
-            "position": "251.428571",
+            "position": "320",
             "label": "4"
           },
           {
             "key": "x:5",
             "axis": "x",
             "value": "5",
-            "position": "337.142857",
+            "position": "380",
             "label": "5"
           },
           {
             "key": "x:6",
             "axis": "x",
             "value": "6",
-            "position": "422.857143",
+            "position": "440",
             "label": "6"
           },
           {
             "key": "x:7",
             "axis": "x",
             "value": "7",
-            "position": "508.571429",
+            "position": "500",
             "label": "7"
           },
           {
             "key": "x:8",
             "axis": "x",
             "value": "8",
-            "position": "594.285714",
+            "position": "560",
             "label": "8"
           },
           {
             "key": "x:9",
             "axis": "x",
             "value": "9",
-            "position": "680",
+            "position": "620",
             "label": "9"
+          },
+          {
+            "key": "x:10",
+            "axis": "x",
+            "value": "10",
+            "position": "680",
+            "label": "10"
           }
         ],
         "forbidden_visible_labels": [],
         "min_phone_font_px": 12.43
       },
-      "sha256": "a8a07da24b1ca2c2aab0b207f8409487d11977a85bdba243a105952f4c677c2c",
+      "sha256": "14673928148ae220c0f752df024d3f6647f64612d6ffe4e787335267d3033750",
+      "width": 720,
+      "height": 480
+    },
+    {
+      "asset_key": "s1-lesson-05-stem",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-lesson-05-stem-r3.svg",
+      "alt_text": "Stem-and-leaf diagram titled Times of 15 runners in a 400 m race, key 6 | 2 means 62 seconds. Stem 6: leaves 2, 5, 8. Stem 7: leaves 0, 1, 1, 4, 6, 9. Stem 8: leaves 3, 3, 3, 7. Stem 9: leaves 0, 5.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "stem_leaf",
+        "lesson_key": "s1-lesson-05",
+        "template": "stem_leaf",
+        "inputs": {
+          "rows": [
+            {
+              "stem": 6,
+              "leaves": [
+                2,
+                5,
+                8
+              ]
+            },
+            {
+              "stem": 7,
+              "leaves": [
+                0,
+                1,
+                1,
+                4,
+                6,
+                9
+              ]
+            },
+            {
+              "stem": 8,
+              "leaves": [
+                3,
+                3,
+                3,
+                7
+              ]
+            },
+            {
+              "stem": 9,
+              "leaves": [
+                0,
+                5
+              ]
+            }
+          ],
+          "key": "6 | 2 means 62 seconds",
+          "title": "Times of 15 runners in a 400 m race",
+          "alt_text": "Stem-and-leaf diagram titled Times of 15 runners in a 400 m race, key 6 | 2 means 62 seconds. Stem 6: leaves 2, 5, 8. Stem 7: leaves 0, 1, 1, 4, 6, 9. Stem 8: leaves 3, 3, 3, 7. Stem 9: leaves 0, 5."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "row-0",
+            "kind": "stem-leaf-row",
+            "value": "6|2 5 8",
+            "tag": "text",
+            "geometry": {
+              "x": "335",
+              "y": "125"
+            }
+          },
+          {
+            "key": "row-1",
+            "kind": "stem-leaf-row",
+            "value": "7|0 1 1 4 6 9",
+            "tag": "text",
+            "geometry": {
+              "x": "335",
+              "y": "183"
+            }
+          },
+          {
+            "key": "row-2",
+            "kind": "stem-leaf-row",
+            "value": "8|3 3 3 7",
+            "tag": "text",
+            "geometry": {
+              "x": "335",
+              "y": "241"
+            }
+          },
+          {
+            "key": "row-3",
+            "kind": "stem-leaf-row",
+            "value": "9|0 5",
+            "tag": "text",
+            "geometry": {
+              "x": "335",
+              "y": "299"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "f82d8d7794b49ec89e612a90c26a17809dbc0e15d215196368bcaa787c828985",
+      "width": 720,
+      "height": 480
+    },
+    {
+      "asset_key": "s1-lesson-05-histogram",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-lesson-05-histogram-r3.svg",
+      "alt_text": "Histogram titled Time taken by 40 students to get to school. Time in minutes on the horizontal axis, in equal classes of 10 minutes from 0 to 50; number of students on the vertical axis. The bars have heights 6 for 0 to 10, 14 for 10 to 20, 11 for 20 to 30, 6 for 30 to 40 and 3 for 40 to 50 minutes.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "histogram",
+        "lesson_key": "s1-lesson-05",
+        "template": "histogram",
+        "inputs": {
+          "bins": [
+            {
+              "start": 0,
+              "end": 10,
+              "height": 6
+            },
+            {
+              "start": 10,
+              "end": 20,
+              "height": 14
+            },
+            {
+              "start": 20,
+              "end": 30,
+              "height": 11
+            },
+            {
+              "start": 30,
+              "end": 40,
+              "height": 6
+            },
+            {
+              "start": 40,
+              "end": 50,
+              "height": 3
+            }
+          ],
+          "y_max": 14,
+          "tick_step": 2,
+          "title": "Time taken by 40 students to get to school",
+          "x_label": "Time (minutes)",
+          "y_label": "Number of students",
+          "alt_text": "Histogram titled Time taken by 40 students to get to school. Time in minutes on the horizontal axis, in equal classes of 10 minutes from 0 to 50; number of students on the vertical axis. The bars have heights 6 for 0 to 10, 14 for 10 to 20, 11 for 20 to 30, 6 for 30 to 40 and 3 for 40 to 50 minutes."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "bin-0",
+            "kind": "histogram-bin",
+            "value": "6",
+            "tag": "rect",
+            "geometry": {
+              "x": "90",
+              "y": "252.142857",
+              "width": "118",
+              "height": "132.857143"
+            }
+          },
+          {
+            "key": "bin-1",
+            "kind": "histogram-bin",
+            "value": "14",
+            "tag": "rect",
+            "geometry": {
+              "x": "208",
+              "y": "75",
+              "width": "118",
+              "height": "310"
+            }
+          },
+          {
+            "key": "bin-2",
+            "kind": "histogram-bin",
+            "value": "11",
+            "tag": "rect",
+            "geometry": {
+              "x": "326",
+              "y": "141.428571",
+              "width": "118",
+              "height": "243.571429"
+            }
+          },
+          {
+            "key": "bin-3",
+            "kind": "histogram-bin",
+            "value": "6",
+            "tag": "rect",
+            "geometry": {
+              "x": "444",
+              "y": "252.142857",
+              "width": "118",
+              "height": "132.857143"
+            }
+          },
+          {
+            "key": "bin-4",
+            "kind": "histogram-bin",
+            "value": "3",
+            "tag": "rect",
+            "geometry": {
+              "x": "562",
+              "y": "318.571429",
+              "width": "118",
+              "height": "66.428571"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "385",
+            "label": "0"
+          },
+          {
+            "key": "y:2",
+            "axis": "y",
+            "value": "2",
+            "position": "340.714286",
+            "label": "2"
+          },
+          {
+            "key": "y:4",
+            "axis": "y",
+            "value": "4",
+            "position": "296.428571",
+            "label": "4"
+          },
+          {
+            "key": "y:6",
+            "axis": "y",
+            "value": "6",
+            "position": "252.142857",
+            "label": "6"
+          },
+          {
+            "key": "y:8",
+            "axis": "y",
+            "value": "8",
+            "position": "207.857143",
+            "label": "8"
+          },
+          {
+            "key": "y:10",
+            "axis": "y",
+            "value": "10",
+            "position": "163.571429",
+            "label": "10"
+          },
+          {
+            "key": "y:12",
+            "axis": "y",
+            "value": "12",
+            "position": "119.285714",
+            "label": "12"
+          },
+          {
+            "key": "y:14",
+            "axis": "y",
+            "value": "14",
+            "position": "75",
+            "label": "14"
+          },
+          {
+            "key": "x:0",
+            "axis": "x",
+            "value": "0",
+            "position": "90",
+            "label": "0"
+          },
+          {
+            "key": "x:10",
+            "axis": "x",
+            "value": "10",
+            "position": "208",
+            "label": "10"
+          },
+          {
+            "key": "x:20",
+            "axis": "x",
+            "value": "20",
+            "position": "326",
+            "label": "20"
+          },
+          {
+            "key": "x:30",
+            "axis": "x",
+            "value": "30",
+            "position": "444",
+            "label": "30"
+          },
+          {
+            "key": "x:40",
+            "axis": "x",
+            "value": "40",
+            "position": "562",
+            "label": "40"
+          },
+          {
+            "key": "x:50",
+            "axis": "x",
+            "value": "50",
+            "position": "680",
+            "label": "50"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "x_min": 0.0,
+          "x_max": 50.0,
+          "y_min": 0,
+          "y_max": 14.0,
+          "tick_step": 2.0
+        }
+      },
+      "sha256": "a503b56ae5f7fc6b58d950b4161e688044a9fd9dcf1070857711eb1002cacc2b",
+      "width": 720,
+      "height": 480
+    },
+    {
+      "asset_key": "s1-lesson-05-density",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-lesson-05-density-r3.svg",
+      "alt_text": "Histogram titled Masses of 50 parcels, with unequal class widths. Mass in kg on the horizontal axis, with class boundaries 0, 2, 4, 6, 10 and 16; frequency density in parcels per kg on the vertical axis. The bar heights are 4 for 0 to 2 kg, 7 for 2 to 4 kg, 6 for 4 to 6 kg, 2.5 for 6 to 10 kg and 1 for 10 to 16 kg.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "histogram",
+        "lesson_key": "s1-lesson-05",
+        "template": "histogram",
+        "inputs": {
+          "bins": [
+            {
+              "start": 0,
+              "end": 2,
+              "height": 4
+            },
+            {
+              "start": 2,
+              "end": 4,
+              "height": 7
+            },
+            {
+              "start": 4,
+              "end": 6,
+              "height": 6
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "height": 2.5
+            },
+            {
+              "start": 10,
+              "end": 16,
+              "height": 1
+            }
+          ],
+          "y_max": 8,
+          "tick_step": 1,
+          "title": "Masses of 50 parcels",
+          "x_label": "Mass (kg)",
+          "y_label": "Frequency density (per kg)",
+          "alt_text": "Histogram titled Masses of 50 parcels, with unequal class widths. Mass in kg on the horizontal axis, with class boundaries 0, 2, 4, 6, 10 and 16; frequency density in parcels per kg on the vertical axis. The bar heights are 4 for 0 to 2 kg, 7 for 2 to 4 kg, 6 for 4 to 6 kg, 2.5 for 6 to 10 kg and 1 for 10 to 16 kg."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "bin-0",
+            "kind": "histogram-bin",
+            "value": "4",
+            "tag": "rect",
+            "geometry": {
+              "x": "90",
+              "y": "230",
+              "width": "73.75",
+              "height": "155"
+            }
+          },
+          {
+            "key": "bin-1",
+            "kind": "histogram-bin",
+            "value": "7",
+            "tag": "rect",
+            "geometry": {
+              "x": "163.75",
+              "y": "113.75",
+              "width": "73.75",
+              "height": "271.25"
+            }
+          },
+          {
+            "key": "bin-2",
+            "kind": "histogram-bin",
+            "value": "6",
+            "tag": "rect",
+            "geometry": {
+              "x": "237.5",
+              "y": "152.5",
+              "width": "73.75",
+              "height": "232.5"
+            }
+          },
+          {
+            "key": "bin-3",
+            "kind": "histogram-bin",
+            "value": "2.5",
+            "tag": "rect",
+            "geometry": {
+              "x": "311.25",
+              "y": "288.125",
+              "width": "147.5",
+              "height": "96.875"
+            }
+          },
+          {
+            "key": "bin-4",
+            "kind": "histogram-bin",
+            "value": "1",
+            "tag": "rect",
+            "geometry": {
+              "x": "458.75",
+              "y": "346.25",
+              "width": "221.25",
+              "height": "38.75"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "385",
+            "label": "0"
+          },
+          {
+            "key": "y:1",
+            "axis": "y",
+            "value": "1",
+            "position": "346.25",
+            "label": "1"
+          },
+          {
+            "key": "y:2",
+            "axis": "y",
+            "value": "2",
+            "position": "307.5",
+            "label": "2"
+          },
+          {
+            "key": "y:3",
+            "axis": "y",
+            "value": "3",
+            "position": "268.75",
+            "label": "3"
+          },
+          {
+            "key": "y:4",
+            "axis": "y",
+            "value": "4",
+            "position": "230",
+            "label": "4"
+          },
+          {
+            "key": "y:5",
+            "axis": "y",
+            "value": "5",
+            "position": "191.25",
+            "label": "5"
+          },
+          {
+            "key": "y:6",
+            "axis": "y",
+            "value": "6",
+            "position": "152.5",
+            "label": "6"
+          },
+          {
+            "key": "y:7",
+            "axis": "y",
+            "value": "7",
+            "position": "113.75",
+            "label": "7"
+          },
+          {
+            "key": "y:8",
+            "axis": "y",
+            "value": "8",
+            "position": "75",
+            "label": "8"
+          },
+          {
+            "key": "x:0",
+            "axis": "x",
+            "value": "0",
+            "position": "90",
+            "label": "0"
+          },
+          {
+            "key": "x:2",
+            "axis": "x",
+            "value": "2",
+            "position": "163.75",
+            "label": "2"
+          },
+          {
+            "key": "x:4",
+            "axis": "x",
+            "value": "4",
+            "position": "237.5",
+            "label": "4"
+          },
+          {
+            "key": "x:6",
+            "axis": "x",
+            "value": "6",
+            "position": "311.25",
+            "label": "6"
+          },
+          {
+            "key": "x:10",
+            "axis": "x",
+            "value": "10",
+            "position": "458.75",
+            "label": "10"
+          },
+          {
+            "key": "x:16",
+            "axis": "x",
+            "value": "16",
+            "position": "680",
+            "label": "16"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "x_min": 0.0,
+          "x_max": 16.0,
+          "y_min": 0,
+          "y_max": 8.0,
+          "tick_step": 1.0
+        }
+      },
+      "sha256": "120b7c9e8914580168711bf1caebc7ed55242070917cba9e99b635bba6f1cdd3",
+      "width": 720,
+      "height": 480
+    },
+    {
+      "asset_key": "s1-lesson-05-missing",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-lesson-05-missing-r3.svg",
+      "alt_text": "Histogram titled Puzzle times of 80 students, with unequal class widths. Time in minutes on the horizontal axis, with class boundaries 0, 5, 10, 20 and 30; frequency density in students per minute on the vertical axis. The bar heights are 2 for 0 to 5 minutes, 5 for 5 to 10 minutes and 1 for 20 to 30 minutes. The bar for 10 to 20 minutes is missing and marked with a question mark.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "histogram",
+        "lesson_key": "s1-lesson-05",
+        "template": "histogram",
+        "inputs": {
+          "bins": [
+            {
+              "start": 0,
+              "end": 5,
+              "height": 2
+            },
+            {
+              "start": 5,
+              "end": 10,
+              "height": 5
+            },
+            {
+              "start": 10,
+              "end": 20,
+              "height": null
+            },
+            {
+              "start": 20,
+              "end": 30,
+              "height": 1
+            }
+          ],
+          "y_max": 6,
+          "tick_step": 1,
+          "title": "Puzzle times of 80 students",
+          "x_label": "Time (minutes)",
+          "y_label": "Frequency density (per min)",
+          "alt_text": "Histogram titled Puzzle times of 80 students, with unequal class widths. Time in minutes on the horizontal axis, with class boundaries 0, 5, 10, 20 and 30; frequency density in students per minute on the vertical axis. The bar heights are 2 for 0 to 5 minutes, 5 for 5 to 10 minutes and 1 for 20 to 30 minutes. The bar for 10 to 20 minutes is missing and marked with a question mark."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "bin-0",
+            "kind": "histogram-bin",
+            "value": "2",
+            "tag": "rect",
+            "geometry": {
+              "x": "90",
+              "y": "281.666667",
+              "width": "98.333333",
+              "height": "103.333333"
+            }
+          },
+          {
+            "key": "bin-1",
+            "kind": "histogram-bin",
+            "value": "5",
+            "tag": "rect",
+            "geometry": {
+              "x": "188.333333",
+              "y": "126.666667",
+              "width": "98.333333",
+              "height": "258.333333"
+            }
+          },
+          {
+            "key": "bin-2",
+            "kind": "missing-histogram-bin",
+            "value": "unknown",
+            "tag": "rect",
+            "geometry": {
+              "x": "286.666667",
+              "y": "75",
+              "width": "196.666667",
+              "height": "310"
+            }
+          },
+          {
+            "key": "bin-3",
+            "kind": "histogram-bin",
+            "value": "1",
+            "tag": "rect",
+            "geometry": {
+              "x": "483.333333",
+              "y": "333.333333",
+              "width": "196.666667",
+              "height": "51.666667"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "385",
+            "label": "0"
+          },
+          {
+            "key": "y:1",
+            "axis": "y",
+            "value": "1",
+            "position": "333.333333",
+            "label": "1"
+          },
+          {
+            "key": "y:2",
+            "axis": "y",
+            "value": "2",
+            "position": "281.666667",
+            "label": "2"
+          },
+          {
+            "key": "y:3",
+            "axis": "y",
+            "value": "3",
+            "position": "230",
+            "label": "3"
+          },
+          {
+            "key": "y:4",
+            "axis": "y",
+            "value": "4",
+            "position": "178.333333",
+            "label": "4"
+          },
+          {
+            "key": "y:5",
+            "axis": "y",
+            "value": "5",
+            "position": "126.666667",
+            "label": "5"
+          },
+          {
+            "key": "y:6",
+            "axis": "y",
+            "value": "6",
+            "position": "75",
+            "label": "6"
+          },
+          {
+            "key": "x:0",
+            "axis": "x",
+            "value": "0",
+            "position": "90",
+            "label": "0"
+          },
+          {
+            "key": "x:5",
+            "axis": "x",
+            "value": "5",
+            "position": "188.333333",
+            "label": "5"
+          },
+          {
+            "key": "x:10",
+            "axis": "x",
+            "value": "10",
+            "position": "286.666667",
+            "label": "10"
+          },
+          {
+            "key": "x:20",
+            "axis": "x",
+            "value": "20",
+            "position": "483.333333",
+            "label": "20"
+          },
+          {
+            "key": "x:30",
+            "axis": "x",
+            "value": "30",
+            "position": "680",
+            "label": "30"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "x_min": 0.0,
+          "x_max": 30.0,
+          "y_min": 0,
+          "y_max": 6.0,
+          "tick_step": 1.0
+        }
+      },
+      "sha256": "9162327898382c1b8a1390391b99af3457bf5a9ba9b4674108de99eb14e951db",
       "width": 720,
       "height": 480
     }
@@ -443,9 +2342,9 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-15T22:00:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 3: full lesson notes rewritten to the pilot standard (December 2026); five diagrams drawn with nextscholar-data-chart-svg-v1. Awaiting founder approval and Mathematics and editorial review."
   }
 }

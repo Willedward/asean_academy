@@ -649,6 +649,9 @@ def dot_plot(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
         builder.line(x, baseline - 8, x, baseline + 8, width=2)
         builder.text(tick, x, baseline + 38, size=25)
         builder.tick("x", tick, x)
+    # An optional axis title, centred under the tick numbers as in the histogram.
+    if inputs.get("x_label"):
+        builder.text(str(inputs["x_label"]), (left + right) / 2, baseline + 78, size=25)
     for index, value in enumerate(values):
         stack = counts.get(value, 0)
         counts[value] = stack + 1

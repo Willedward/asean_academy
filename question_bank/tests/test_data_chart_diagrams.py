@@ -315,6 +315,15 @@ def test_chart_options_default_to_the_existing_rendering():
     )
 
 
+def test_dot_plot_can_name_its_axis_without_moving_the_dots():
+    plain = charts.dot_plot(SAMPLES["dot_plot"])
+    named = charts.dot_plot({**SAMPLES["dot_plot"], "x_label": "Number of books read"})
+    assert "Number of books read" in named.svg
+    assert "Number of books read" not in plain.svg
+    assert named.generation_spec["chart_marks"] == plain.generation_spec["chart_marks"]
+    assert named.generation_spec["chart_ticks"] == plain.generation_spec["chart_ticks"]
+
+
 def test_horizontal_scale_declares_x_ticks():
     diagram = charts.vertical_scale({"ticks": [2019, 2020, 2023], "orientation": "horizontal"})
 
