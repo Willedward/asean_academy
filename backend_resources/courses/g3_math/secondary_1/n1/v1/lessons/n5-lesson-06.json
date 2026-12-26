@@ -1,130 +1,460 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "n5-lesson-06",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n5",
   "position": 6,
   "status": "draft",
   "title": "Addition and subtraction of linear expressions",
-  "summary": "Add and subtract linear expressions by removing brackets correctly and combining only terms with identical variable parts.",
+  "summary": "Collect like terms, add and subtract linear expressions in brackets by keeping or changing every sign, work with several letters, and check each answer with a number.",
   "outcomes": [
     "5.6"
   ],
   "prerequisite_lessons": [
     "n5-lesson-05"
   ],
-  "estimated_minutes": 45,
+  "estimated_minutes": 55,
   "objectives": [
-    "Identify like terms by matching their complete variable parts.",
-    "Add and subtract expressions while preserving every sign.",
-    "Verify equivalent expressions through substitution or reverse grouping."
+    "Say which terms are like terms (the same letters with the same powers) and collect them by adding their coefficients, keeping each sign with its term.",
+    "Add and subtract expressions in brackets: a plus sign keeps every sign, and a minus sign changes every sign in the bracket.",
+    "Simplify expressions with several letters and use them in perimeters, money and number problems, checking with a number."
   ],
   "mastery_policy_key": "n5-default-v1",
   "sections": [
     {
-      "stable_key": "like-terms",
+      "stable_key": "n5-06-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Only like terms combine",
+      "title": "Key ideas: like terms",
       "blocks": [
         {
           "type": "text",
-          "text": "Like terms have exactly the same variable part, including every variable and exponent. The terms 4x and −7x are like terms, while 4x and 4x² are not. Constants form their own group. Combine coefficients and keep the shared variable part unchanged."
+          "text": "Like terms have exactly the same letters, with the same powers. Only the coefficients may differ."
         },
         {
           "type": "display_math",
-          "latex": "4x-7x=-3x,\\qquad 2ab+5ab=7ab"
+          "latex": "\\begin{array}{l|l} \\text{like terms} & \\text{not like terms} \\\\ \\hline 3x \\text{ and } -5x & 3x \\text{ and } 3 \\\\ 2ab \\text{ and } 7ba & 2a \\text{ and } 2ab \\\\ 4x^2 \\text{ and } x^2 & 4x \\text{ and } 4x^2 \\\\ 6 \\text{ and } -1 \\text{ (constants)} & y \\text{ and } y^2 \\end{array}"
         },
         {
           "type": "text",
-          "text": "Addition allows brackets to be removed without changing internal signs. Subtraction is different: subtracting an expression means adding its opposite, so every sign in the subtracted bracket changes. Writing an intermediate line prevents the minus sign from affecting only the first term."
+          "text": "To collect like terms, add their coefficients and keep the letters."
+        },
+        {
+          "type": "display_math",
+          "latex": "3x + 5x = 8x, \\qquad 7k - 2k = 5k, \\qquad 2ab + 7ba = 9ab"
+        },
+        {
+          "type": "text",
+          "text": "Why it works: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x"
+        },
+        {
+          "type": "text",
+          "text": " is 3 lots of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x"
+        },
+        {
+          "type": "text",
+          "text": " is 5 lots of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", so together they are 8 lots of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". Try "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 10"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30 + 50 = 80"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8 \\times 10 = 80"
+        },
+        {
+          "type": "text",
+          "text": ". And "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ba = ab"
+        },
+        {
+          "type": "text",
+          "text": ", because multiplying works in any order.\n\nWhy unlike terms stay apart: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 2"
+        },
+        {
+          "type": "text",
+          "text": " is not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x"
+        },
+        {
+          "type": "text",
+          "text": ". With "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 10"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 2 = 32"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x = 50"
+        },
+        {
+          "type": "text",
+          "text": ". In the same way, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x + x^2"
+        },
+        {
+          "type": "text",
+          "text": " is not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x^2"
+        },
+        {
+          "type": "text",
+          "text": ": with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 + 9 = 12"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 9 = 18"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nThe sign in front of a term belongs to it (N5 Lesson 2). In "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6m - 4 + 2m"
+        },
+        {
+          "type": "text",
+          "text": ", the terms are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6m"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "+2m"
+        },
+        {
+          "type": "text",
+          "text": ". You may move a term to another place, but its sign moves with it."
+        },
+        {
+          "type": "display_math",
+          "latex": "6m - 4 + 2m = 6m + 2m - 4 = 8m - 4"
         }
       ]
     },
     {
-      "stable_key": "expression-subtraction-example",
+      "stable_key": "n5-06-method",
       "position": 2,
-      "type": "worked_example",
-      "title": "Worked example: subtract two expressions",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Simplify (9a − 4) − (3a + 7)."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Rewrite subtraction of the second bracket by changing both signs."
-            },
-            {
-              "type": "display_math",
-              "latex": "9a-4-3a-7"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Group the a-terms and the constants."
-            },
-            {
-              "type": "display_math",
-              "latex": "(9a-3a)+(-4-7)"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "Combine each group."
-            },
-            {
-              "type": "display_math",
-              "latex": "6a-11"
-            }
-          ]
-        }
-      ],
-      "verification_note": "For a = 2, the original expression is 14 − 13 = 1, and 6(2) − 11 is also 1."
-    },
-    {
-      "stable_key": "multi-variable-collection",
-      "position": 3,
       "type": "explanation",
-      "title": "Organise several kinds of terms",
+      "title": "A method that works every time: group, collect, check",
       "blocks": [
         {
           "type": "text",
-          "text": "Expressions may contain several variables. Treat x-terms, y-terms and constants as separate columns. A term xy belongs to another group because its variable part contains both x and y. Reordering by the commutative law makes the groups visible without changing their values."
+          "text": "Step 1. Remove any brackets. A "
         },
         {
-          "type": "display_math",
-          "latex": "3x-2y+5+4y-x-7=(3x-x)+(-2y+4y)+(5-7)"
+          "type": "inline_math",
+          "latex": "+"
         },
         {
           "type": "text",
-          "text": "Keep the sign attached to each term while moving it. The expression above simplifies to 2x + 2y − 2. A negative coefficient belongs to the term, so −2y must move as one unit rather than leaving its minus sign behind."
+          "text": " in front keeps every sign inside. A "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-"
+        },
+        {
+          "type": "text",
+          "text": " in front changes every sign inside.\nStep 2. Mark the like terms, each with the sign in front of it. Use a different mark for each kind: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " terms, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " terms, constants.\nStep 3. Add the coefficients of each kind. A letter on its own, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", has coefficient 1. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-x"
+        },
+        {
+          "type": "text",
+          "text": " has coefficient "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 4. Write the answer with the letters first, in alphabetical order, and the constant last. Leave out any term that comes to 0.\nStep 5. Check with a number, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ", in the question and in your answer.\n\nExample: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4a + 5 - a - 9"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 2: the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " terms are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-a"
+        },
+        {
+          "type": "text",
+          "text": ". The constants are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "+5"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-9"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 3: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 - 1 = 3"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3a"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 - 9 = -4"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 4: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3a - 4"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 5: with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8 + 5 - 2 - 9 = 2"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 2 - 4 = 2"
+        },
+        {
+          "type": "text",
+          "text": ". They agree."
         }
       ]
     },
     {
-      "stable_key": "two-variable-subtraction-example",
-      "position": 4,
+      "stable_key": "n5-06-example-1",
+      "position": 3,
       "type": "worked_example",
-      "title": "Worked example: subtract with negative terms",
+      "title": "Example 1 (basic): collect like terms",
       "prompt": [
         {
           "type": "text",
-          "text": "Simplify (5p − 2q + 7) − (−3p + 4q − 6)."
+          "text": "Simplify each expression.\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7k + 2k - 4k"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6m - m + 3"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 + 3t - 8 - 7t"
+        },
+        {
+          "type": "text",
+          "text": "\n(d) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x^2 + 3x - x^2 + x"
         }
       ],
       "steps": [
@@ -133,11 +463,59 @@
           "content": [
             {
               "type": "text",
-              "text": "Change every sign in the second bracket."
+              "text": "(a) All three are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " terms. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7 + 2 - 4 = 5"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "5p-2q+7+3p-4q+6"
+              "latex": "7k + 2k - 4k = 5k"
+            },
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-m"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1m"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6 - 1 = 5"
+            },
+            {
+              "type": "text",
+              "text": ". The 3 is a constant and stays apart."
+            },
+            {
+              "type": "display_math",
+              "latex": "6m - m + 3 = 5m + 3"
             }
           ]
         },
@@ -146,11 +524,87 @@
           "content": [
             {
               "type": "text",
-              "text": "Group like terms."
+              "text": "(c) The "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": " terms are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+3t"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-7t"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 - 7 = -4"
+            },
+            {
+              "type": "text",
+              "text": ". The constants are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+5"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-8"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5 - 8 = -3"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "(5p+3p)+(-2q-4q)+(7+6)"
+              "latex": "5 + 3t - 8 - 7t = -4t - 3"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4t"
+            },
+            {
+              "type": "text",
+              "text": ": taking away 7 lots of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": " after adding 3 lots leaves 4 lots taken away."
             }
           ]
         },
@@ -159,46 +613,488 @@
           "content": [
             {
               "type": "text",
-              "text": "Combine coefficients and constants."
+              "text": "(d) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2"
+            },
+            {
+              "type": "text",
+              "text": " terms and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " terms are different kinds. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x^2 - x^2 = x^2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x + x = 4x"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "8p-6q+13"
+              "latex": "2x^2 + 3x - x^2 + x = x^2 + 4x"
             }
           ]
         }
       ],
-      "verification_note": "With p = 2 and q = 1, both the original and simplified expressions evaluate to 23."
+      "verification_note": "Check with numbers. (a) k = 2: 14 + 4 − 8 = 10 and 5 × 2 = 10. (b) m = 2: 12 − 2 + 3 = 13 and 10 + 3 = 13. (c) t = 2: 5 + 6 − 8 − 14 = −11 and −8 − 3 = −11. (d) x = 3: 18 + 9 − 9 + 3 = 21 and 9 + 12 = 21."
     },
     {
-      "stable_key": "equivalence-checks",
+      "stable_key": "n5-06-check-collect",
+      "position": 4,
+      "type": "active_recall",
+      "title": "Quick check: collect like terms",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5w + 8 - 2w - 3"
+        },
+        {
+          "type": "text",
+          "text": ". Type the simplified expression, for example 3n+4, with no equals sign."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "3w+5",
+        "canonical_latex": "3w+5",
+        "variables": [
+          "w"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "expanded"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The "
+        },
+        {
+          "type": "inline_math",
+          "latex": "w"
+        },
+        {
+          "type": "text",
+          "text": " terms are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5w"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2w"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 - 2 = 3"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3w"
+        },
+        {
+          "type": "text",
+          "text": ". The constants are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "+8"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8 - 3 = 5"
+        },
+        {
+          "type": "text",
+          "text": ". So the answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3w + 5"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "w = 2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 + 8 - 4 - 3 = 11"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 + 5 = 11"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8w"
+        },
+        {
+          "type": "text",
+          "text": ", which adds the unlike terms "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3w"
+        },
+        {
+          "type": "text",
+          "text": " and 5. Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7w + 5"
+        },
+        {
+          "type": "text",
+          "text": ", which adds "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2w"
+        },
+        {
+          "type": "text",
+          "text": " instead of taking it away."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-06-brackets",
       "position": 5,
       "type": "explanation",
-      "title": "Use substitution to detect sign errors",
+      "title": "Adding and subtracting expressions in brackets",
       "blocks": [
         {
           "type": "text",
-          "text": "Two expressions are equivalent when they have the same value for every permitted variable choice. Substituting one convenient set of values is a useful error check, although it is not a proof. Values such as 0, 1 and −1 expose missing constants and sign changes quickly."
+          "text": "A plus sign in front of a bracket: just remove the bracket. Every sign inside stays the same."
         },
         {
           "type": "display_math",
-          "latex": "(A)-(B)=A+(-B)"
+          "latex": "(6y + 1) + (2y - 7) = 6y + 1 + 2y - 7"
         },
         {
           "type": "text",
-          "text": "Common errors include combining unlike terms, changing only the first sign after a subtraction bracket, or losing a zero coefficient. If x-terms cancel, write 0x mentally and retain any remaining y-terms and constants. Then present the final expression without the zero term."
+          "text": "A minus sign in front of a bracket: you take away the whole bracket. So you take away every term inside, and every sign inside changes."
+        },
+        {
+          "type": "display_math",
+          "latex": "-(2x + 3) = -2x - 3, \\qquad -(4n - 8) = -4n + 8"
+        },
+        {
+          "type": "text",
+          "text": "Why every sign changes: taking away "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + 3"
+        },
+        {
+          "type": "text",
+          "text": " means taking away "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x"
+        },
+        {
+          "type": "text",
+          "text": " and then also taking away 3. Taking away "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-8"
+        },
+        {
+          "type": "text",
+          "text": " is the same as adding 8 (N1 Lesson 3).\n\nTry it with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 10"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50 - (2x + 3) = 50 - 23 = 27"
+        },
+        {
+          "type": "text",
+          "text": ". Changing both signs gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50 - 2x - 3 = 50 - 20 - 3 = 27"
+        },
+        {
+          "type": "text",
+          "text": ". The same. If you change only the first sign, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50 - 2x + 3 = 33"
+        },
+        {
+          "type": "text",
+          "text": ", which is wrong.\n\nA minus sign in front of a bracket is like multiplying every term by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": ". N5 Lesson 7 shows how to multiply a bracket by any number."
         }
       ]
+    },
+    {
+      "stable_key": "n5-06-example-2",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Example 2: add and subtract brackets",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Simplify each expression.\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(6y + 1) + (2y - 7)"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(10n - 3) - (4n - 8)"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3 - 2t) - (5 - t)"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Plus in front, so remove the brackets as they are. Then collect."
+            },
+            {
+              "type": "display_math",
+              "latex": "6y + 1 + 2y - 7 = 8y - 6"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Minus in front of the second bracket, so change both of its signs: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4n"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+8"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "10n - 3 - 4n + 8 = 6n + 5"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+8"
+            },
+            {
+              "type": "text",
+              "text": ": taking away "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-8"
+            },
+            {
+              "type": "text",
+              "text": " is adding 8."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Change both signs in the second bracket: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-5"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+t"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "3 - 2t - 5 + t = -t - 2"
+            },
+            {
+              "type": "text",
+              "text": "The "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": " terms: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2 + 1 = -1"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-t"
+            },
+            {
+              "type": "text",
+              "text": ". The constants: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 - 5 = -2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check with numbers. (a) y = 2: 13 + (−3) = 10 and 16 − 6 = 10. (b) n = 2: 17 − 0 = 17 and 12 + 5 = 17. (c) t = 4: (3 − 8) − (5 − 4) = −5 − 1 = −6 and −4 − 2 = −6."
     },
     {
       "stable_key": "linear-operations-recall",
-      "position": 6,
+      "position": 7,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: add two expressions",
       "prompt": [
         {
           "type": "text",
-          "text": "Simplify (4x + 3) + (2x - 5)."
+          "text": "Simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4x + 3) + (2x - 5)"
+        },
+        {
+          "type": "text",
+          "text": ". Type the simplified expression, for example 3n+4, with no equals sign."
         }
       ],
       "response": {
@@ -218,19 +1114,1974 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Combine the x-terms and constants separately: 4x + 2x + 3 - 5."
+          "text": "Plus in front, so remove the brackets: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x + 3 + 2x - 5"
+        },
+        {
+          "type": "text",
+          "text": ". Collect the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " terms, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x + 2x = 6x"
+        },
+        {
+          "type": "text",
+          "text": ", and the constants, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 - 5 = -2"
+        },
+        {
+          "type": "text",
+          "text": ". So the answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x - 2"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "11 + (-1) = 10"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 - 2 = 10"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x + 8"
+        },
+        {
+          "type": "text",
+          "text": ", which adds 5 instead of taking it away. Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x"
+        },
+        {
+          "type": "text",
+          "text": ", which adds all the numbers together: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x - 2"
+        },
+        {
+          "type": "text",
+          "text": " is not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
-      "stable_key": "n5-lesson-06-summary",
-      "position": 7,
-      "type": "summary",
-      "title": "Method checklist",
+      "stable_key": "n5-06-several-letters",
+      "position": 8,
+      "type": "explanation",
+      "title": "Several letters at once",
       "blocks": [
         {
           "type": "text",
-          "text": "Attach each sign to its term, remove addition brackets directly, and change every sign in a subtracted bracket. Group terms only when their full variable parts match, combine their coefficients, and keep constants separate. Check the simplified form with a simple substitution."
+          "text": "With more than one letter, sort the terms into kinds, like columns: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " terms, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " terms, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy"
+        },
+        {
+          "type": "text",
+          "text": " terms and constants. Collect each kind on its own."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l|l|l} x \\text{ terms} & y \\text{ terms} & xy \\text{ terms} & \\text{constants} \\end{array}"
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy"
+        },
+        {
+          "type": "text",
+          "text": " is a different kind from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". When "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 5"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 5"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy = 10"
+        },
+        {
+          "type": "text",
+          "text": " are three different numbers, so they cannot be added into one term.\n\nIf one kind adds up to 0, it disappears. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3a - 3a = 0a = 0"
+        },
+        {
+          "type": "text",
+          "text": ", so no "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " term is left.\n\nThe order of the answer does not change its value, but write it in a tidy order: letters in alphabetical order, then the constant."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-06-example-3",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: several letters",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Simplify each expression.\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4c - 5d + 2) - (c - 2d - 6)"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3xy + 2x - xy + 5y - 4x"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Change every sign in the second bracket: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-c"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+2d"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+6"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "4c - 5d + 2 - c + 2d + 6"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Collect each kind: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4c - c = 3c"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-5d + 2d = -3d"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 + 6 = 8"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "3c - 3d + 8"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The "
+            },
+            {
+              "type": "inline_math",
+              "latex": "xy"
+            },
+            {
+              "type": "text",
+              "text": " terms: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3xy - xy = 2xy"
+            },
+            {
+              "type": "text",
+              "text": ". The "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " terms: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x - 4x = -2x"
+            },
+            {
+              "type": "text",
+              "text": ". The "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " term: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5y"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "2xy - 2x + 5y"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2xy"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2x"
+            },
+            {
+              "type": "text",
+              "text": " stay apart: they are different kinds of term."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check with numbers. (a) c = 2, d = 1: (8 − 5 + 2) − (2 − 2 − 6) = 5 + 6 = 11, and 6 − 3 + 8 = 11. (b) x = 2, y = 5: 30 + 4 − 10 + 25 − 8 = 41, and 20 − 4 + 25 = 41."
+    },
+    {
+      "stable_key": "n5-06-check-subtract",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: subtract a bracket",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(9h - 2k) - (4h - 7k)"
+        },
+        {
+          "type": "text",
+          "text": ". Type the simplified expression, for example 3n+4, with no equals sign."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "5h+5k",
+        "canonical_latex": "5h+5k",
+        "variables": [
+          "h",
+          "k"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "expanded"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Change both signs in the second bracket: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9h - 2k - 4h + 7k"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9h - 4h = 5h"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2k + 7k = 5k"
+        },
+        {
+          "type": "text",
+          "text": ". So the answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5h + 5k"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 1"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "16 - 1 = 15"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 + 5 = 15"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5h - 9k"
+        },
+        {
+          "type": "text",
+          "text": ", which changes only the first sign in the bracket. Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10hk"
+        },
+        {
+          "type": "text",
+          "text": ", which adds unlike terms."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-06-example-4",
+      "position": 11,
+      "type": "worked_example",
+      "title": "Example 4: the sides of a triangle",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The sides of a triangle are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x + 1)"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x - 2)"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 4)"
+        },
+        {
+          "type": "text",
+          "text": " cm.\n(a) Write an expression for the perimeter of the triangle, as simply as you can.\n(b) How much longer is the second side than the first side?\n(c) Find the three sides and the perimeter when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 5"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The perimeter is the sum of the three sides. All the signs in front of the brackets are plus."
+            },
+            {
+              "type": "display_math",
+              "latex": "(2x + 1) + (3x - 2) + (x + 4) = 2x + 1 + 3x - 2 + x + 4 = 6x + 3 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "The "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " terms: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 + 3 + 1 = 6"
+            },
+            {
+              "type": "text",
+              "text": ". The constants: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1 - 2 + 4 = 3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) \"How much longer\" means take away the first side from the second. Change both signs of the first side."
+            },
+            {
+              "type": "display_math",
+              "latex": "(3x - 2) - (2x + 1) = 3x - 2 - 2x - 1 = x - 3 \\text{ cm}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) When "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 5"
+            },
+            {
+              "type": "text",
+              "text": " the sides are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2(5) + 1 = 11"
+            },
+            {
+              "type": "text",
+              "text": " cm, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3(5) - 2 = 13"
+            },
+            {
+              "type": "text",
+              "text": " cm and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5 + 4 = 9"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{perimeter} = 11 + 13 + 9 = 33 \\text{ cm}, \\qquad 6(5) + 3 = 33"
+            },
+            {
+              "type": "text",
+              "text": "The second side is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "13 - 11 = 2"
+            },
+            {
+              "type": "text",
+              "text": " cm longer, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x - 3 = 2"
+            },
+            {
+              "type": "text",
+              "text": ". Both answers agree."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Such a triangle can exist: each side is shorter than the other two together (13 < 11 + 9, 11 < 13 + 9, 9 < 11 + 13). The expressions in (a) and (b) give the same numbers as the sides themselves, 33 cm and 2 cm. Note that (b) only makes sense when x is more than 3; for smaller x the first side is the longer one."
+    },
+    {
+      "stable_key": "n5-06-example-5",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 5: money",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Ali has $"
+        },
+        {
+          "type": "inline_math",
+          "latex": "(5p + 12)"
+        },
+        {
+          "type": "text",
+          "text": ", Bala has $"
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3p - 4)"
+        },
+        {
+          "type": "text",
+          "text": " and Chen has $"
+        },
+        {
+          "type": "inline_math",
+          "latex": "(20 - p)"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Write an expression for the total amount they have.\n(b) How much more does Ali have than Bala?\n(c) Check both answers when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p = 6"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Add the three amounts. Plus in front of each bracket."
+            },
+            {
+              "type": "display_math",
+              "latex": "5p + 12 + 3p - 4 + 20 - p = 7p + 28 \\text{ dollars}"
+            },
+            {
+              "type": "text",
+              "text": "The "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p"
+            },
+            {
+              "type": "text",
+              "text": " terms: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5 + 3 - 1 = 7"
+            },
+            {
+              "type": "text",
+              "text": ". The constants: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12 - 4 + 20 = 28"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Take away Bala's amount from Ali's. Change both signs in Bala's bracket."
+            },
+            {
+              "type": "display_math",
+              "latex": "(5p + 12) - (3p - 4) = 5p + 12 - 3p + 4 = 2p + 16 \\text{ dollars}"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+4"
+            },
+            {
+              "type": "text",
+              "text": ": taking away "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4"
+            },
+            {
+              "type": "text",
+              "text": " is adding 4."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) When "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p = 6"
+            },
+            {
+              "type": "text",
+              "text": ": Ali has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30 + 12 = 42"
+            },
+            {
+              "type": "text",
+              "text": " dollars, Bala has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "18 - 4 = 14"
+            },
+            {
+              "type": "text",
+              "text": " dollars and Chen has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20 - 6 = 14"
+            },
+            {
+              "type": "text",
+              "text": " dollars.\nThe total is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "42 + 14 + 14 = 70"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7(6) + 28 = 70"
+            },
+            {
+              "type": "text",
+              "text": ".\nAli has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "42 - 14 = 28"
+            },
+            {
+              "type": "text",
+              "text": " dollars more, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2(6) + 16 = 28"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Both expressions match the amounts worked out one by one. Also, Bala must have a positive amount, so 3p − 4 > 0 and p is at least 2 when p is a whole number; Chen needs p < 20. The value p = 6 fits both."
+    },
+    {
+      "stable_key": "n5-06-check-odd",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: three odd numbers",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " is an integer. Three consecutive odd numbers are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2k + 1"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2k + 3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2k + 5"
+        },
+        {
+          "type": "text",
+          "text": ". Write their sum as simply as you can. Type the simplified expression, for example 3n+4, with no equals sign."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "6k+9",
+        "canonical_latex": "6k+9",
+        "variables": [
+          "k"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "expanded"
+        }
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "(2k + 1) + (2k + 3) + (2k + 5) = 2k + 2k + 2k + 1 + 3 + 5 = 6k + 9"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 3"
+        },
+        {
+          "type": "text",
+          "text": ": the numbers are 7, 9 and 11, with sum 27, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\times 3 + 9 = 27"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6k + 3"
+        },
+        {
+          "type": "text",
+          "text": ", which uses "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 + 3 + 5 = 3"
+        },
+        {
+          "type": "text",
+          "text": " by mistake. Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15k"
+        },
+        {
+          "type": "text",
+          "text": ", which adds the constants to the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " terms."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-06-example-6",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): a number and its reverse",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A two-digit number has tens digit "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t"
+        },
+        {
+          "type": "text",
+          "text": " and ones digit "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u"
+        },
+        {
+          "type": "text",
+          "text": ", so its value is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10t + u"
+        },
+        {
+          "type": "text",
+          "text": " (N5 Lesson 1). Reversing the digits gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10u + t"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Find the sum of the number and its reverse, as simply as you can. Explain why the sum is always a multiple of 11.\n(b) Find the number minus its reverse. Explain why it is always a multiple of 9.\n(c) The sum of a two-digit number and its reverse is 132, and the number minus its reverse is 36. Find the number."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Add, then collect: the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": " terms are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10t + t = 11t"
+            },
+            {
+              "type": "text",
+              "text": " and the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "u"
+            },
+            {
+              "type": "text",
+              "text": " terms are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "u + 10u = 11u"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "(10t + u) + (10u + t) = 11t + 11u"
+            },
+            {
+              "type": "inline_math",
+              "latex": "11t"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 11 and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "11u"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 11. Two multiples of 11 add to a multiple of 11. So the sum is always a multiple of 11: it is 11 lots of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t + u"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Change both signs in the second bracket, then collect."
+            },
+            {
+              "type": "display_math",
+              "latex": "(10t + u) - (10u + t) = 10t + u - 10u - t = 9t - 9u"
+            },
+            {
+              "type": "inline_math",
+              "latex": "9t"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9u"
+            },
+            {
+              "type": "text",
+              "text": " are both multiples of 9, and one multiple of 9 minus another is a multiple of 9. So the answer is always a multiple of 9: it is 9 lots of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t - u"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) From (a), "
+            },
+            {
+              "type": "inline_math",
+              "latex": "11t + 11u = 132"
+            },
+            {
+              "type": "text",
+              "text": ", so 11 lots of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t + u"
+            },
+            {
+              "type": "text",
+              "text": " make 132. So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t + u = 132 \\div 11 = 12"
+            },
+            {
+              "type": "text",
+              "text": ".\nFrom (b), "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9t - 9u = 36"
+            },
+            {
+              "type": "text",
+              "text": ", so 9 lots of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t - u"
+            },
+            {
+              "type": "text",
+              "text": " make 36. So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t - u = 36 \\div 9 = 4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add the two results: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(t + u) + (t - u) = 2t"
+            },
+            {
+              "type": "text",
+              "text": ", because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "u - u = 0"
+            },
+            {
+              "type": "text",
+              "text": ". So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2t = 12 + 4 = 16"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t = 8"
+            },
+            {
+              "type": "text",
+              "text": ". Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "u = 12 - 8 = 4"
+            },
+            {
+              "type": "text",
+              "text": ".\nThe number is 84.\nWhy "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": " is the bigger digit: the number minus its reverse is positive (36), so the tens digit is bigger."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check with the digits: 84 + 48 = 132 and 84 − 48 = 36. Also check (a) and (b) with 47: 47 + 74 = 121 = 11 × 11, and 74 − 47 = 27 = 9 × 3."
+    },
+    {
+      "stable_key": "n5-06-mistakes",
+      "position": 15,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: adding unlike terms.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 2 = 5x"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: 3 and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x"
+        },
+        {
+          "type": "text",
+          "text": " are different kinds. With "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 10"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 2 = 32"
+        },
+        {
+          "type": "text",
+          "text": ", not 50.\nHow to spot it: only terms with exactly the same letters and powers can be collected.\n\nMistake 2: mixing "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x + x^2 = 5x^2"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 + 9 = 21"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 \\times 9 = 45"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the powers must match too.\n\nMistake 3: leaving a sign behind.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "6m - 4 + 2m = 6m + 2m + 4 = 8m + 4"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the 4 had a minus sign, and it must move with it: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8m - 4"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: underline each term together with the sign in front of it.\n\nMistake 4: changing only the first sign after a minus.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "(10n - 3) - (4n - 8) = 10n - 3 - 4n - 8"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: you take away the whole bracket, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-8"
+        },
+        {
+          "type": "text",
+          "text": " becomes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "+8"
+        },
+        {
+          "type": "text",
+          "text": ". The answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6n + 5"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6n - 11"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: try "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 2"
+        },
+        {
+          "type": "text",
+          "text": ". The question gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "17 - 0 = 17"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6n - 11"
+        },
+        {
+          "type": "text",
+          "text": " gives 1.\n\nMistake 5: forgetting that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1x"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "6m - m = 6"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-m"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1m"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6m - m = 5m"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: try "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m = 2"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 - 2 = 10"
+        },
+        {
+          "type": "text",
+          "text": ", not 6.\n\nMistake 6: thinking "
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy"
+        },
+        {
+          "type": "text",
+          "text": " is like "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "3xy + 2x = 5xy"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " are three different kinds. With "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 5"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3xy + 2x = 34"
+        },
+        {
+          "type": "text",
+          "text": ", not 50.\nHow to spot it: the letters of the two terms must be exactly the same.\n\nMistake 7: taking away in the wrong order.\nWrong working: \"How much more is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5p + 12"
+        },
+        {
+          "type": "text",
+          "text": " than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3p - 4"
+        },
+        {
+          "type": "text",
+          "text": "? "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3p - 4) - (5p + 12) = -2p - 16"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: \"how much more is A than B\" means A − B. The answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2p + 16"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: try "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p = 6"
+        },
+        {
+          "type": "text",
+          "text": ". Ali has $42 and Bala $14, so the answer must be positive, 28.\n\nMistake 8: writing a zero term or dropping a term that is not zero.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3a + b) - (3a - b) = 0"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3a - 3a = 0"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b - (-b) = 2b"
+        },
+        {
+          "type": "text",
+          "text": ". The answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2b"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: collect every kind, one at a time, and leave out only the kinds that come to 0."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-06-exam-tips",
+      "position": 16,
+      "type": "explanation",
+      "title": "Exam tips: wording, typing and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Simplify\" means remove the brackets and collect all the like terms.\n• \"Subtract A from B\" means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B - A"
+        },
+        {
+          "type": "text",
+          "text": ". \"How much more is A than B\" means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A - B"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"The sum\" means add everything. Put each expression in brackets first, so the signs stay with their terms.\n• \"Consecutive\" numbers are 1 apart; consecutive odd or even numbers are 2 apart.\n\nLayout. Write a line with the brackets removed, then a line with the answer. Under the line with no brackets, mark each kind of term in a different way.\n\nCheck your answer by hand:\n1. Choose a number for each letter, such as 2 or 3. Use a different number for each letter.\n2. Work out the question with these numbers, with the brackets.\n3. Work out your answer with the same numbers. The two values must be equal.\n4. Count the terms of each kind. Your answer should have at most one term of each kind.\n\nTyping answers. Type the simplified answer only, for example 6x-2 or 3c-3d+8. You may type the terms in any order. The box marks an answer that is not simplified, such as 4x+3+2x-5, as wrong, even though it has the same value. Do not type an equals sign."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-06-check-challenge",
+      "position": 17,
+      "type": "active_recall",
+      "title": "Challenge check: three brackets",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3a - 2b + 5) - (a - 4b - 1) - (2a + b)"
+        },
+        {
+          "type": "text",
+          "text": ". Type the simplified expression, for example 3n+4, with no equals sign."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "b+6",
+        "canonical_latex": "b+6",
+        "variables": [
+          "a",
+          "b"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "expanded"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Change every sign in the second and third brackets: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3a - 2b + 5 - a + 4b + 1 - 2a - b"
+        },
+        {
+          "type": "text",
+          "text": ". The "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " terms: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 - 1 - 2 = 0"
+        },
+        {
+          "type": "text",
+          "text": ", so they disappear. The "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " terms: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2 + 4 - 1 = 1"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ". The constants: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 + 1 = 6"
+        },
+        {
+          "type": "text",
+          "text": ". The answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b + 6"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 1"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(6 - 2 + 5) - (2 - 4 - 1) - (4 + 1) = 9 + 3 - 5 = 7"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 + 6 = 7"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b + 4"
+        },
+        {
+          "type": "text",
+          "text": ", which changes the sign of 1 the wrong way. Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4a + b + 6"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets to change the sign of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2a"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-06-summary",
+      "position": 18,
+      "type": "summary",
+      "title": "Summary: adding and subtracting expressions on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Like terms have the same letters with the same powers: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5x"
+        },
+        {
+          "type": "text",
+          "text": "; "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2ab"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7ba"
+        },
+        {
+          "type": "text",
+          "text": ". Not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": ", and not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nCollect like terms by adding the coefficients: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 5x = 8x"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6m - m = 5m"
+        },
+        {
+          "type": "text",
+          "text": ". The sign in front of a term belongs to it.\n\nBrackets:\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "+(\\ldots)"
+        },
+        {
+          "type": "text",
+          "text": ": remove the bracket, signs stay: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(6y + 1) + (2y - 7) = 8y - 6"
+        },
+        {
+          "type": "text",
+          "text": ".\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-(\\ldots)"
+        },
+        {
+          "type": "text",
+          "text": ": change every sign inside: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(10n - 3) - (4n - 8) = 10n - 3 - 4n + 8 = 6n + 5"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nSeveral letters: collect each kind on its own. A kind that adds to 0 disappears.\n\n\"How much more is A than B\" is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A - B"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nCheck every answer with a number for each letter, such as 2 and 3."
         }
       ]
     }
@@ -239,9 +3090,9 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-12T17:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Expanded to the full lesson-note standard; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026). Uses only N1 to N4 number skills and N5 Lessons 1 to 5. Brackets are removed only when a plus or minus sign stands in front of them; multiplying a bracket by a number is N5 Lesson 7, and factorising is N5 Lesson 8, so 11t + 11u is explained as \"11 lots of t plus 11 lots of u\". Money is in dollars. The check linear-operations-recall keeps its stable key and question. No diagram: the tables are KaTeX arrays. Awaiting founder approval and Mathematics and editorial review."
   }
 }
