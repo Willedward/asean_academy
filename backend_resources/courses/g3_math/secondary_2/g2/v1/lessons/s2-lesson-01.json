@@ -1,22 +1,22 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "s2-lesson-01",
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-s2",
   "position": 1,
   "status": "draft",
   "title": "Probability as a measure of chance",
-  "summary": "Represent likelihood on the probability scale, convert among fractions, decimals and percentages, and distinguish theoretical probability from experimental results.",
+  "summary": "Place probabilities on the scale from 0 to 1, move between fractions, decimals and percentages, use complements and the rule that all outcomes add up to 1, and compare theoretical probability with relative frequency and expected frequency.",
   "outcomes": [
     "2.1"
   ],
   "prerequisite_lessons": [],
-  "estimated_minutes": 50,
+  "estimated_minutes": 60,
   "objectives": [
-    "Interpret probability as a number from 0 to 1 inclusive.",
-    "Express the same probability as a fraction, decimal or percentage.",
-    "Use complements and repeated-trial evidence to reason about chance."
+    "Interpret probability as a number from 0 to 1 inclusive, and write the same probability as a fraction, decimal or percentage.",
+    "Use the complement and the rule that the probabilities of all outcomes add up to 1 to find missing probabilities, including sector angles.",
+    "Estimate probabilities from relative frequency, find expected frequencies, and explain why more trials give a better estimate."
   ],
   "mastery_policy_key": "s2-default-v1",
   "sections": [
@@ -24,55 +24,71 @@
       "stable_key": "s2-21-scale",
       "position": 1,
       "type": "explanation",
-      "title": "Place chance on a numerical scale",
+      "title": "Key ideas: probability measures chance on a scale from 0 to 1",
       "blocks": [
         {
           "type": "text",
-          "text": "Probability measures how likely an event is. An event is a stated result or collection of results, such as ‘the spinner lands on blue’. Probability 0 means the event is impossible and probability 1 means it is certain. Every valid probability lies between these endpoints, including 0 and 1. Values closer to 1 describe more likely events; values closer to 0 describe less likely events."
+          "text": "Probability is a number that says how likely an event is. An event is a result we are interested in, such as \"the spinner lands on blue\". We write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(A)"
+        },
+        {
+          "type": "text",
+          "text": " for \"the probability of event "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": "\"."
+        },
+        {
+          "type": "text",
+          "text": "\n\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P = 0"
+        },
+        {
+          "type": "text",
+          "text": ": the event is impossible (a normal die showing 7).\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P = 1"
+        },
+        {
+          "type": "text",
+          "text": ": the event is certain (a normal die showing a number less than 7).\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P = \\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ": an even chance; the event and its opposite are equally likely."
+        },
+        {
+          "type": "display_math",
+          "latex": "0 \\le P(A) \\le 1"
+        },
+        {
+          "type": "text",
+          "text": "Why it can never be more than 1 or less than 0: a probability is a fraction of all the chances. You cannot have more than all of them, or fewer than none."
         },
         {
           "type": "asset_ref",
           "asset_key": "s2-lesson-01-probability-scale"
         },
         {
-          "type": "display_math",
-          "latex": "0\\le P(A)\\le1"
-        },
-        {
           "type": "text",
-          "text": "The diagram marks the probability 0.68 from the first worked example: it lies between "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{1}{2}"
-        },
-        {
-          "type": "text",
-          "text": " and 1, so the event is likely but not certain. The point "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{1}{2}"
-        },
-        {
-          "type": "text",
-          "text": " represents an even chance: the event and its opposite are equally likely. Words such as unlikely and likely describe regions rather than exact values: unlikely covers the values between 0 and "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{1}{2}"
-        },
-        {
-          "type": "text",
-          "text": ", and likely covers the values between "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{1}{2}"
-        },
-        {
-          "type": "text",
-          "text": " and 1. An event with probability 0.48 is slightly less likely than an even chance, while probability 0.8 is likely but still not certain."
+          "text": "The point 0.68 is between 0.5 and 1: the ferry is likely to arrive within five minutes, but it is not certain. Words such as \"unlikely\" (between 0 and 0.5) and \"likely\" (between 0.5 and 1) describe regions of the scale, not exact values."
         }
       ]
     },
@@ -80,177 +96,555 @@
       "stable_key": "s2-21-forms-and-complements",
       "position": 2,
       "type": "explanation",
-      "title": "Move between forms and use the complement",
+      "title": "Key ideas: three forms, and the probability that it does not happen",
       "blocks": [
         {
           "type": "text",
-          "text": "A probability may be written as a fraction, decimal or percentage. These forms name the same point on the scale. Divide the numerator by the denominator to obtain a decimal, and multiply a decimal by 100% to obtain a percentage. Keep an exact fraction when rounding a decimal would lose information."
+          "text": "A probability can be written as a fraction, a decimal or a percentage. They are the same point on the scale."
         },
         {
           "type": "display_math",
-          "latex": "\\frac{3}{8}=0.375=37.5\\%"
+          "latex": "\\frac{3}{8} = 0.375 = 37.5\\%"
         },
         {
           "type": "text",
-          "text": "The complement of event A, written A', means that A does not occur. Exactly one of A and A' must occur, so their probabilities total 1. This gives a fast route when the opposite event is easier to describe. For example, ‘at least one rainy day’ is the complement of ‘no rainy days’."
+          "text": "To turn a fraction into a decimal, divide the top by the bottom. To turn a decimal into a percentage, multiply by 100%. Keep the exact fraction if the decimal does not end, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe complement of event "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": ", written "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A'"
+        },
+        {
+          "type": "text",
+          "text": ", is \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " does not happen\". Exactly one of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A'"
+        },
+        {
+          "type": "text",
+          "text": " happens, so their probabilities add up to 1."
         },
         {
           "type": "display_math",
-          "latex": "P(A')=1-P(A)"
+          "latex": "P(A') = 1 - P(A)"
+        },
+        {
+          "type": "text",
+          "text": "More generally, if a list of outcomes covers every possibility and no two can happen together, their probabilities add up to 1. This lets you find a missing probability."
+        }
+      ]
+    },
+    {
+      "stable_key": "s2-21-theory-experiment",
+      "position": 3,
+      "type": "explanation",
+      "title": "Key ideas: theory, experiments and expected frequency",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Theoretical probability comes from a model. For a fair die, each score has probability "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{6}"
+        },
+        {
+          "type": "text",
+          "text": ", because the six faces are equally likely."
+        },
+        {
+          "type": "text",
+          "text": "\n\nExperimental probability (also called relative frequency) comes from real trials:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{relative frequency} = \\frac{\\text{number of times the event happened}}{\\text{number of trials}}"
+        },
+        {
+          "type": "text",
+          "text": "Why more trials help: in a few trials, chance can give very uneven results. Over many trials, the relative frequency usually settles close to the true probability. So a large experiment gives a better estimate than a small one."
+        },
+        {
+          "type": "text",
+          "text": "\n\nExpected frequency tells you about how many times to expect an event in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " trials:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{expected frequency} = P(A) \\times n"
+        },
+        {
+          "type": "text",
+          "text": "It is a long-run average, not a promise. Rolling a fair die 60 times, you expect about 10 sixes, but you could easily get 7 or 14."
+        }
+      ]
+    },
+    {
+      "stable_key": "s2-21-method-steps",
+      "position": 4,
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Step 1. Name the event clearly, in words.\nStep 2. Decide where the probability comes from: a fair model (theory) or results of trials (experiment).\nStep 3. For \"does not happen\", use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 - P"
+        },
+        {
+          "type": "text",
+          "text": ". For a missing outcome, use \"all the probabilities add up to 1\".\nStep 4. For \"how many times\", multiply the probability by the number of trials.\nStep 5. Check: the answer is between 0 and 1, and the event and its complement add up to 1."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy Step 5 matters: a probability of 1.2 or −0.3 is always a sign of an error."
         }
       ]
     },
     {
       "stable_key": "s2-21-scale-example",
-      "position": 3,
-      "type": "worked_example",
-      "title": "Worked example: interpret and convert a probability",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "The probability that a ferry arrives within five minutes is 0.68. Express this as a percentage, find the probability that it does not arrive within five minutes, and describe which event is more likely."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Convert the decimal to a percentage."
-            },
-            {
-              "type": "display_math",
-              "latex": "0.68\\times100\\%=68\\%"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Use the complement for the probability of waiting longer than five minutes."
-            },
-            {
-              "type": "display_math",
-              "latex": "1-0.68=0.32"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "Since 0.68 is greater than 0.32 and greater than 0.5, arriving within five minutes is the more likely event. It is not certain because 0.68 is less than 1."
-            }
-          ]
-        }
-      ],
-      "verification_note": "The event and its complement give 0.68 + 0.32 = 1, and 68% + 32% = 100%, so the two forms agree."
-    },
-    {
-      "stable_key": "s2-21-experimental-example",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: use experimental probability",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "A new game wheel is spun 80 times and lands on gold 18 times. Estimate the probability of gold and use the estimate to predict the number of gold results in the next 200 spins."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Experimental probability is the observed relative frequency."
-            },
-            {
-              "type": "display_math",
-              "latex": "P(\\text{gold})\\approx\\frac{18}{80}=\\frac{9}{40}=0.225"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Expected frequency = probability × number of trials, so multiply the estimated probability by the new number of trials."
-            },
-            {
-              "type": "display_math",
-              "latex": "0.225\\times200=45"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "Predict about 45 gold results. This is a long-run estimate, not a promise that exactly 45 will occur."
-            }
-          ]
-        }
-      ],
-      "verification_note": "The prediction preserves the observed rate: 45/200 = 0.225, the same relative frequency as 18/80. The formula also works backwards: to expect 90 gold results you would need about 90 ÷ 0.225 = 400 spins."
-    },
-    {
-      "stable_key": "s2-21-theory-experiment",
       "position": 5,
-      "type": "explanation",
-      "title": "Separate a model from observed results",
-      "blocks": [
+      "type": "worked_example",
+      "title": "Example 1 (basic): read and convert a probability",
+      "prompt": [
         {
           "type": "text",
-          "text": "Theoretical probability comes from a mathematical model of the possible outcomes. For a fair coin, the model gives "
-        },
-        {
-          "type": "inline_math",
-          "latex": "P(\\text{heads})=\\frac{1}{2}"
-        },
-        {
-          "type": "text",
-          "text": ". Experimental probability comes from actual trials: number of times the event occurs divided by total trials. A small experiment can differ noticeably from the theoretical value because chance creates natural variation."
-        },
-        {
-          "type": "display_math",
-          "latex": "\\text{experimental probability}=\\frac{\\text{event frequency}}{\\text{number of trials}}"
-        },
-        {
-          "type": "text",
-          "text": "As the number of independent trials grows, experimental probability often becomes more stable and tends towards the theoretical probability when the model is appropriate. A disagreement after only a few trials does not prove that an object is unfair. Evidence of bias becomes stronger when a substantial, well-controlled set of trials repeatedly departs from the model."
-        },
-        {
-          "type": "text",
-          "text": "Check every answer against the probability scale. A negative probability, a value greater than 1, or complementary probabilities that do not total 1 signals an error. Also distinguish probability from frequency: 0.3 is a proportion, while 30 successes is a count and needs a stated number of trials."
+          "text": "The probability that a ferry arrives within five minutes is 0.68. Answer each part.\n(a) Write this as a percentage and as a fraction in its simplest form.\n(b) Find the probability that the ferry does not arrive within five minutes.\n(c) Which is more likely? Use the probability scale."
         }
-      ]
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.68 \\times 100\\% = 68\\%"
+            },
+            {
+              "type": "text",
+              "text": ". As a fraction, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.68 = \\frac{68}{100} = \\frac{17}{25}"
+            },
+            {
+              "type": "text",
+              "text": ", dividing the top and bottom by 4."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Use the complement:"
+            },
+            {
+              "type": "display_math",
+              "latex": "1 - 0.68 = 0.32"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Arriving within five minutes (0.68) is more likely than not (0.32). On the scale, 0.68 is above 0.5, so it is likely, but it is below 1, so it is not certain."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check: 0.68 + 0.32 = 1 ✓ and 68% + 32% = 100% ✓. 17 ÷ 25 = 0.68 ✓."
     },
     {
       "stable_key": "s2-21-recall",
       "position": 6,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: the complement",
       "prompt": [
         {
           "type": "text",
-          "text": "An event has probability 0.37. Enter the probability of its complement."
+          "text": "The probability that a train is late is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{20}"
+        },
+        {
+          "type": "text",
+          "text": ". Find the probability that the train is not late. Give your answer as a decimal. Enter the number only."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "0.63",
-        "canonical_latex": "0.63",
-        "accepted_answers": [
-          "63/100"
-        ],
+        "canonical_answer": "0.85",
+        "canonical_latex": "0.85",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "P(\\text{not late}) = 1 - \\frac{3}{20} = \\frac{17}{20} = 0.85"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.15 + 0.85 = 1"
+        },
+        {
+          "type": "text",
+          "text": " ✓. A common wrong answer is 0.17, from writing the 17 of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{17}{20}"
+        },
+        {
+          "type": "text",
+          "text": " as a decimal without dividing by 20. Another is 0.97, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 - 0.03"
+        },
+        {
+          "type": "text",
+          "text": ", which treats "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{20}"
+        },
+        {
+          "type": "text",
+          "text": " as 0.03."
+        }
+      ]
+    },
+    {
+      "stable_key": "s2-21-compare-example",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 2: compare probabilities in different forms",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Four events have probabilities "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{5}{8}"
+        },
+        {
+          "type": "text",
+          "text": ", 0.6, 62% and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": ". Answer each part.\n(a) Put them in order from least likely to most likely.\n(b) Which of the numbers 1.2, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-0.1"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{9}{10}"
+        },
+        {
+          "type": "text",
+          "text": " and 0 cannot be probabilities?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Write each as a decimal: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{8} = 0.625"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.6"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "62\\% = 0.62"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{3} = 0.666\\ldots"
+            },
+            {
+              "type": "text",
+              "text": "\n\nIn order: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.6,\\ 62\\%,\\ \\frac{5}{8},\\ \\frac{2}{3}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy decimals: they are easy to compare place by place. 0.600 < 0.620 < 0.625 < 0.666…"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) 1.2 is more than 1 and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-0.1"
+            },
+            {
+              "type": "text",
+              "text": " is less than 0, so neither can be a probability. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{9}{10}"
+            },
+            {
+              "type": "text",
+              "text": " and 0 can (0 means impossible)."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a) with a common denominator for the closest pair: 62% = 62/100 = 0.62 and 5/8 = 62.5/100, so 5/8 is just bigger ✓."
+    },
+    {
+      "stable_key": "s2-21-recall-forms",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: fraction to percentage",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The probability of a seed growing is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{7}{8}"
+        },
+        {
+          "type": "text",
+          "text": ". Write this probability as a percentage. Enter the number. You may type the % sign or leave it out."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "87.5",
+        "canonical_latex": "87.5\\%",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "\\frac{7}{8} = 7 \\div 8 = 0.875"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.875 \\times 100\\% = 87.5\\%"
+        },
+        {
+          "type": "text",
+          "text": ". A quick way: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{8} = 12.5\\%"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{7}{8} = 7 \\times 12.5\\% = 87.5\\%"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 0.875, which is the decimal, not the percentage. Another is 78, from reading the digits of the fraction."
+        }
+      ]
+    },
+    {
+      "stable_key": "s2-21-experimental-example",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: experimental probability and expected frequency",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A game wheel is spun 80 times and lands on gold 18 times. Answer each part.\n(a) Estimate the probability of gold.\n(b) Predict the number of gold results in the next 200 spins."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The relative frequency is the number of golds out of the number of spins:"
+            },
+            {
+              "type": "display_math",
+              "latex": "P(\\text{gold}) \\approx \\frac{18}{80} = \\frac{9}{40} = 0.225"
+            },
+            {
+              "type": "text",
+              "text": "To find the decimal by hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{9}{40} = \\frac{225}{1000}"
+            },
+            {
+              "type": "text",
+              "text": ", multiplying the top and bottom by 25."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Expected frequency = probability × number of spins:"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{9}{40} \\times 200 = 9 \\times 5 = 45"
+            },
+            {
+              "type": "text",
+              "text": "Why \"about 45\": the estimate comes from only 80 spins, and the next 200 spins will vary by chance too."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check: 45 out of 200 is 45 ÷ 200 = 0.225, the same rate as 18 out of 80 ✓."
+    },
+    {
+      "stable_key": "s2-21-recall-expected",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: expected frequency",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In a trial, 45 of 60 seeds grew. Use this result to estimate how many of 200 seeds will grow. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "150",
+        "canonical_latex": "150",
+        "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": null
@@ -258,19 +652,431 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Subtract from 1: 1 − 0.37 = 0.63. The event and its complement must total 1."
+          "text": "The relative frequency is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{45}{60} = \\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": ". The expected number is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4} \\times 200 = 150"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 185, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "200 - 15"
+        },
+        {
+          "type": "text",
+          "text": ", which subtracts the 15 seeds that did not grow instead of using the rate. Another is 50, which is the number expected not to grow."
         }
       ]
     },
     {
-      "stable_key": "s2-lesson-01-summary",
-      "position": 7,
-      "type": "summary",
-      "title": "Method checklist",
+      "stable_key": "s2-21-errors",
+      "position": 11,
+      "type": "explanation",
+      "title": "Common mistakes (1): the scale and the forms",
       "blocks": [
         {
           "type": "text",
-          "text": "Identify the event precisely, then place its probability between 0 and 1. Use 0 for impossible, "
+          "text": "Mistake 1: a probability bigger than 1.\nWrong working: \"The probability of rain is 30\", or \"the probability is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{8}{5}"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: a probability is a part of all the chances, so it is between 0 and 1. 30 should be 30% (0.3).\nHow to spot it: any answer above 1 or below 0 is wrong."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: mixing percentages and decimals.\nWrong working: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.68 = 0.68\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nWhy it is wrong: to change a decimal to a percentage, multiply by 100: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.68 = 68\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: a percentage is out of 100, so 0.68% would be very unlikely, not likely."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: subtracting from 100 instead of 1.\nWrong working: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(\\text{not late}) = 100 - 0.15 = 99.85"
+        },
+        {
+          "type": "text",
+          "text": ".\nWhy it is wrong: with decimals or fractions, the total is 1. Use 100 only with percentages: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\% - 15\\% = 85\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: use the same form all the way through."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: dividing by the wrong total.\nWrong working: 18 golds and 62 others: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(\\text{gold}) = \\frac{18}{62}"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: relative frequency divides by the number of trials, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "18 + 62 = 80"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the bottom number is how many times you tried."
+        }
+      ]
+    },
+    {
+      "stable_key": "s2-21-theory-example",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 4: theory against experiment",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A die was rolled 60 times. The bar chart shows the results."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s2-lesson-01-die-results"
+        },
+        {
+          "type": "text",
+          "text": "Answer each part.\n(a) Find the relative frequency of a six.\n(b) How many sixes would you expect in 60 rolls of a fair die?\n(c) Mina says, \"The die is biased towards six.\" Is the evidence strong enough?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The six came up 16 times out of 60: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{16}{60} = \\frac{4}{15}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) For a fair die, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P(6) = \\frac{1}{6}"
+            },
+            {
+              "type": "text",
+              "text": ", so the expected number is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{6} \\times 60 = 10"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Not yet. 16 is more than 10, but in only 60 rolls chance alone can give results this uneven. Mina should roll the die many more times (for example 600). If the six still comes up far more often than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{6}"
+            },
+            {
+              "type": "text",
+              "text": " of the time, the evidence becomes strong."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy: the more trials there are, the closer the relative frequency of a fair die usually gets to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{6}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check the bar chart total: 8 + 11 + 9 + 7 + 9 + 16 = 60 ✓. For a fair die, the expected 10 per score × 6 scores = 60 ✓."
+    },
+    {
+      "stable_key": "s2-21-missing-example",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 5: the probabilities add up to 1",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A spinner has red, blue and yellow sectors. Answer each part."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s2-lesson-01-spinner"
+        },
+        {
+          "type": "text",
+          "text": "(a) Find the probability of each colour.\n(b) The spinner is spun 60 times. How many times would you expect yellow?\n(c) A different spinner has four colours, with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(\\text{red}) = x"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(\\text{blue}) = 2x"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(\\text{green}) = x + 0.1"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(\\text{white}) = 0.3"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The chance of each colour is its angle out of 360°."
+            },
+            {
+              "type": "display_math",
+              "latex": "P(\\text{red}) = \\frac{120}{360} = \\frac{1}{3}, \\qquad P(\\text{blue}) = \\frac{90}{360} = \\frac{1}{4}, \\qquad P(\\text{yellow}) = \\frac{150}{360} = \\frac{5}{12}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{12} \\times 60 = 5 \\times 5 = 25"
+            },
+            {
+              "type": "text",
+              "text": " times."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The four colours cover every outcome, so the probabilities add up to 1:"
+            },
+            {
+              "type": "display_math",
+              "latex": "x + 2x + (x + 0.1) + 0.3 = 1 \\quad\\Rightarrow\\quad 4x + 0.4 = 1 \\quad\\Rightarrow\\quad 4x = 0.6 \\quad\\Rightarrow\\quad x = 0.15"
+            },
+            {
+              "type": "text",
+              "text": "Why check each value: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P(\\text{blue}) = 0.3"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P(\\text{green}) = 0.25"
+            },
+            {
+              "type": "text",
+              "text": " are both between 0 and 1, so the answer makes sense."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): 1/3 + 1/4 + 5/12 = 4/12 + 3/12 + 5/12 = 1 ✓. Check (c): 0.15 + 0.3 + 0.25 + 0.3 = 1 ✓."
+    },
+    {
+      "stable_key": "s2-21-recall-angle",
+      "position": 14,
+      "type": "active_recall",
+      "title": "Quick check: the angle of a sector",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A spinner has red, blue and yellow sectors. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(\\text{red}) = \\frac{1}{6}"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(\\text{blue}) = \\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". Find the angle of the yellow sector, in degrees. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "120",
+        "canonical_latex": "120",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "P(\\text{yellow}) = 1 - \\frac{1}{6} - \\frac{1}{2} = \\frac{6}{6} - \\frac{1}{6} - \\frac{3}{6} = \\frac{2}{6} = \\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": ". The angle is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{3} \\times 360° = 120°"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 33, from treating "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": " as 33%. Another is 240, which is the angle of red and blue together."
+        }
+      ]
+    },
+    {
+      "stable_key": "s2-21-errors-2",
+      "position": 15,
+      "type": "explanation",
+      "title": "Common mistakes (2): experiments and models",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: treating expected frequency as certain.\nWrong working: \"A fair die rolled 60 times will give exactly 10 sixes\".\nWhy it is wrong: 10 is what to expect on average. The real number varies by chance.\nHow to spot it: say \"about 10\" or \"we expect 10\"."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: deciding a die is biased after a few rolls.\nWrong working: \"16 sixes in 60 rolls, so the die is unfair\".\nWhy it is wrong: small experiments vary a lot. Many more trials are needed for strong evidence.\nHow to spot it: ask how many trials there were. More trials give a better estimate."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: thinking two outcomes always means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "rac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " each.\nWrong working: \"A team either wins or loses, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(\\text{win}) = \\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the outcomes need not be equally likely. A strong team wins far more often.\nHow to spot it: use "
         },
         {
           "type": "inline_math",
@@ -278,15 +1084,369 @@
         },
         {
           "type": "text",
-          "text": " for an even chance and 1 for certain."
+          "text": " only when the two outcomes are equally likely, such as a fair coin."
         },
         {
           "type": "text",
-          "text": "Convert consistently among fractions, decimals and percentages. For the opposite event, calculate 1 − P(A) and check that the pair totals 1."
+          "text": "\n\nMistake 8: using 100 instead of 360 for a spinner.\nWrong working: Sector of 90°: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "P = \\frac{90}{100}"
         },
         {
           "type": "text",
-          "text": "Use theoretical probability for a justified model and experimental probability for observed trials. Treat expected frequency as a prediction over many trials rather than an exact short-run result."
+          "text": "\".\nWhy it is wrong: a full turn is 360°, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P = \\frac{90}{360} = \\frac{1}{4}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the angles of all the sectors must add up to 360°."
+        }
+      ]
+    },
+    {
+      "stable_key": "s2-21-scholarship-example",
+      "position": 16,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): changing a relative frequency",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Bayu has scored 12 of his first 30 shots at goal in practice. Answer each part.\n(a) In his next session he scores with every shot he takes. His relative frequency of scoring, over all his shots, becomes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". How many shots did he take in that session?\n(b) After that, how many more shots, all scored, would he need for his relative frequency to become "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{5}"
+        },
+        {
+          "type": "text",
+          "text": "?\n(c) Explain why his relative frequency can never reach 1, however many shots he scores."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Let him take "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " shots, all scored. Then he has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12 + n"
+            },
+            {
+              "type": "text",
+              "text": " goals from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30 + n"
+            },
+            {
+              "type": "text",
+              "text": " shots."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{12 + n}{30 + n} = \\frac{1}{2} \\quad\\Rightarrow\\quad 2(12 + n) = 30 + n \\quad\\Rightarrow\\quad 24 + 2n = 30 + n \\quad\\Rightarrow\\quad n = 6"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) He now has 18 goals from 36 shots. Let him score "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m"
+            },
+            {
+              "type": "text",
+              "text": " more:"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{18 + m}{36 + m} = \\frac{3}{5} \\quad\\Rightarrow\\quad 5(18 + m) = 3(36 + m) \\quad\\Rightarrow\\quad 90 + 5m = 108 + 3m \\quad\\Rightarrow\\quad m = 9"
+            },
+            {
+              "type": "text",
+              "text": "Why cross-multiply: it turns the fraction equation into a linear equation, which you can solve by hand."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) He has missed 18 shots, and those misses stay in the count. With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "g"
+            },
+            {
+              "type": "text",
+              "text": " goals in total he has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "g + 18"
+            },
+            {
+              "type": "text",
+              "text": " shots, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{g}{g + 18}"
+            },
+            {
+              "type": "text",
+              "text": " is always less than 1 because the bottom is bigger than the top."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): 18 ÷ 36 = 1/2 ✓. Check (b): 27 ÷ 45 = 3/5 ✓. Each extra goal raises the rate, but more slowly each time: 6 shots took him from 0.4 to 0.5, and 9 more from 0.5 to 0.6."
+    },
+    {
+      "stable_key": "s2-21-exam-tips",
+      "position": 17,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Estimate the probability\": use the relative frequency from the data.\n• \"How many times would you expect\": multiply the probability by the number of trials.\n• \"Does not\", \"not\": use the complement, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 - P"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"Give your answer as a fraction in its simplest form\": cancel common factors."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. Write the probability with its event, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(\\text{gold}) = \\frac{9}{40}"
+        },
+        {
+          "type": "text",
+          "text": ". Then do the arithmetic."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Every probability is between 0 and 1.\n2. An event and its complement add up to 1; all the outcomes add up to 1.\n3. An expected frequency is not more than the number of trials.\n4. Fractions to decimals: make the bottom 10, 100 or 1000, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{9}{40} = \\frac{225}{1000}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTyping answers. Type a fraction with a slash, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3/8"
+        },
+        {
+          "type": "text",
+          "text": ", or a decimal with a point. For a percentage, the % sign is optional."
+        }
+      ]
+    },
+    {
+      "stable_key": "s2-21-recall-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: a spinner with four colours",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A spinner has four colours. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(\\text{red}) = 0.3"
+        },
+        {
+          "type": "text",
+          "text": ". The probability of blue is twice the probability of green. The probability of yellow is 0.1 more than the probability of green. The spinner is spun 600 times. How many times would you expect blue? Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "180",
+        "canonical_latex": "180",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Let "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(\\text{green}) = g"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.3 + 2g + g + (g + 0.1) = 1"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4g + 0.4 = 1"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "g = 0.15"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(\\text{blue}) = 0.3"
+        },
+        {
+          "type": "text",
+          "text": ", and the expected number of blues is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.3 \\times 600 = 180"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.3 + 0.3 + 0.15 + 0.25 = 1"
+        },
+        {
+          "type": "text",
+          "text": " ✓. A common wrong answer is 90, which is the expected number of greens. Another is 0.3, which is the probability, not the number of times."
+        }
+      ]
+    },
+    {
+      "stable_key": "s2-lesson-01-summary",
+      "position": 19,
+      "type": "summary",
+      "title": "Summary: probability as a measure of chance on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Scale: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0 \\le P(A) \\le 1"
+        },
+        {
+          "type": "text",
+          "text": ". 0 is impossible, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " is an even chance, 1 is certain."
+        },
+        {
+          "type": "text",
+          "text": "\n\nForms: fraction, decimal and percentage are the same value, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{8} = 0.375 = 37.5\\%"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nComplement: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(A') = 1 - P(A)"
+        },
+        {
+          "type": "text",
+          "text": ". All the outcomes of an experiment add up to 1."
+        },
+        {
+          "type": "text",
+          "text": "\n\nExperiment: relative frequency = times the event happened ÷ number of trials. More trials give a better estimate."
+        },
+        {
+          "type": "text",
+          "text": "\n\nExpected frequency = "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(A) \\times n"
+        },
+        {
+          "type": "text",
+          "text": ". It is an average to expect, not a certain result."
         }
       ]
     }
@@ -294,9 +1454,9 @@
   "assets": [
     {
       "asset_key": "s2-lesson-01-probability-scale",
-      "kind": "number_line",
+      "kind": "chart",
       "format": "svg",
-      "path": "assets/s2-lesson-01-probability-scale-r3.svg",
+      "path": "assets/s2-lesson-01-probability-scale-r4.svg",
       "alt_text": "Probability scale from 0 to 1 with the point P at 0.68, between the even-chance point 0.5 and certainty at 1.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
@@ -410,14 +1570,320 @@
       "sha256": "7efe7a86a6c02a56a385ac3b2e343d7f2d6564834e83224a0d9edc092fe2f4ac",
       "width": 720,
       "height": 480
+    },
+    {
+      "asset_key": "s2-lesson-01-die-results",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s2-lesson-01-die-results-r4.svg",
+      "alt_text": "Bar chart titled Results of 60 rolls of one die. Number of rolls for each score: 1 came up 8 times, 2 came up 11 times, 3 came up 9 times, 4 came up 7 times, 5 came up 9 times and 6 came up 16 times.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "bar_chart",
+        "lesson_key": "s2-lesson-01",
+        "template": "bar_chart",
+        "inputs": {
+          "categories": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "values": [
+            8,
+            11,
+            9,
+            7,
+            9,
+            16
+          ],
+          "y_min": 0,
+          "y_max": 18,
+          "tick_step": 2,
+          "y_label": "Number of rolls",
+          "x_label": "Score on the die",
+          "title": "Results of 60 rolls of one die",
+          "alt_text": "Bar chart titled Results of 60 rolls of one die. Number of rolls for each score: 1 came up 8 times, 2 came up 11 times, 3 came up 9 times, 4 came up 7 times, 5 came up 9 times and 6 came up 16 times."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "bar-0",
+            "kind": "bar",
+            "value": "8",
+            "tag": "rect",
+            "geometry": {
+              "x": "109.666667",
+              "y": "260.555556",
+              "width": "59",
+              "height": "124.444444"
+            }
+          },
+          {
+            "key": "bar-1",
+            "kind": "bar",
+            "value": "11",
+            "tag": "rect",
+            "geometry": {
+              "x": "208",
+              "y": "213.888889",
+              "width": "59",
+              "height": "171.111111"
+            }
+          },
+          {
+            "key": "bar-2",
+            "kind": "bar",
+            "value": "9",
+            "tag": "rect",
+            "geometry": {
+              "x": "306.333333",
+              "y": "245",
+              "width": "59",
+              "height": "140"
+            }
+          },
+          {
+            "key": "bar-3",
+            "kind": "bar",
+            "value": "7",
+            "tag": "rect",
+            "geometry": {
+              "x": "404.666667",
+              "y": "276.111111",
+              "width": "59",
+              "height": "108.888889"
+            }
+          },
+          {
+            "key": "bar-4",
+            "kind": "bar",
+            "value": "9",
+            "tag": "rect",
+            "geometry": {
+              "x": "503",
+              "y": "245",
+              "width": "59",
+              "height": "140"
+            }
+          },
+          {
+            "key": "bar-5",
+            "kind": "bar",
+            "value": "16",
+            "tag": "rect",
+            "geometry": {
+              "x": "601.333333",
+              "y": "136.111111",
+              "width": "59",
+              "height": "248.888889"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "385",
+            "label": "0"
+          },
+          {
+            "key": "y:2",
+            "axis": "y",
+            "value": "2",
+            "position": "353.888889",
+            "label": "2"
+          },
+          {
+            "key": "y:4",
+            "axis": "y",
+            "value": "4",
+            "position": "322.777778",
+            "label": "4"
+          },
+          {
+            "key": "y:6",
+            "axis": "y",
+            "value": "6",
+            "position": "291.666667",
+            "label": "6"
+          },
+          {
+            "key": "y:8",
+            "axis": "y",
+            "value": "8",
+            "position": "260.555556",
+            "label": "8"
+          },
+          {
+            "key": "y:10",
+            "axis": "y",
+            "value": "10",
+            "position": "229.444444",
+            "label": "10"
+          },
+          {
+            "key": "y:12",
+            "axis": "y",
+            "value": "12",
+            "position": "198.333333",
+            "label": "12"
+          },
+          {
+            "key": "y:14",
+            "axis": "y",
+            "value": "14",
+            "position": "167.222222",
+            "label": "14"
+          },
+          {
+            "key": "y:16",
+            "axis": "y",
+            "value": "16",
+            "position": "136.111111",
+            "label": "16"
+          },
+          {
+            "key": "y:18",
+            "axis": "y",
+            "value": "18",
+            "position": "105",
+            "label": "18"
+          },
+          {
+            "key": "x:1",
+            "axis": "x",
+            "value": "1",
+            "position": "139.166667",
+            "label": "1"
+          },
+          {
+            "key": "x:2",
+            "axis": "x",
+            "value": "2",
+            "position": "237.5",
+            "label": "2"
+          },
+          {
+            "key": "x:3",
+            "axis": "x",
+            "value": "3",
+            "position": "335.833333",
+            "label": "3"
+          },
+          {
+            "key": "x:4",
+            "axis": "x",
+            "value": "4",
+            "position": "434.166667",
+            "label": "4"
+          },
+          {
+            "key": "x:5",
+            "axis": "x",
+            "value": "5",
+            "position": "532.5",
+            "label": "5"
+          },
+          {
+            "key": "x:6",
+            "axis": "x",
+            "value": "6",
+            "position": "630.833333",
+            "label": "6"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "y_min": 0.0,
+          "y_max": 18.0,
+          "tick_step": 2.0
+        }
+      },
+      "sha256": "51b1bafd6113cc6b0f1ee42f414e6f406f612d4fe53a8db595410d27be48f688",
+      "width": 720,
+      "height": 480
+    },
+    {
+      "asset_key": "s2-lesson-01-spinner",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s2-lesson-01-spinner-r4.svg",
+      "alt_text": "Spinner titled A spinner with three colours, drawn to scale as a circle cut into three sectors: red with angle 120°, blue with angle 90° and yellow with angle 150°.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "pie_chart",
+        "lesson_key": "s2-lesson-01",
+        "template": "pie_chart",
+        "inputs": {
+          "labels": [
+            "Red 120°",
+            "Blue 90°",
+            "Yellow 150°"
+          ],
+          "values": [
+            120,
+            90,
+            150
+          ],
+          "title": "A spinner with three colours",
+          "alt_text": "Spinner titled A spinner with three colours, drawn to scale as a circle cut into three sectors: red with angle 120°, blue with angle 90° and yellow with angle 150°."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "sector-0",
+            "kind": "pie-sector",
+            "value": "120",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 262 L360 112 A150 150 0 0 1 489.903811 337 Z"
+            }
+          },
+          {
+            "key": "sector-1",
+            "kind": "pie-sector",
+            "value": "90",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 262 L489.903811 337 A150 150 0 0 1 285 391.903811 Z"
+            }
+          },
+          {
+            "key": "sector-2",
+            "kind": "pie-sector",
+            "value": "150",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 262 L285 391.903811 A150 150 0 0 1 360 112 Z"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "afbf25aaf67fb10e2f7194d7bb9f199cebf7e062c2193cfd9695f204f263c316",
+      "width": 720,
+      "height": 480
     }
   ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-14T15:00:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026); three diagrams drawn with nextscholar-data-chart-svg-v1. Awaiting founder approval and Mathematics and editorial review."
   }
 }
