@@ -1,79 +1,184 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "n1-lesson-07",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n1",
   "position": 7,
   "status": "draft",
   "title": "Approximation and estimation",
-  "summary": "Round values to decimal places or significant figures and estimate numerical results.",
+  "summary": "Round positive and negative numbers to the nearest 10, 100 or 1000, to decimal places and to significant figures, estimate calculations by rounding to 1 significant figure, and find the smallest and largest values a rounded measurement could have, all by hand.",
   "outcomes": [
     "1.7"
   ],
   "prerequisite_lessons": [
     "n1-lesson-04"
   ],
-  "estimated_minutes": 30,
+  "estimated_minutes": 60,
   "objectives": [
-    "Round positive and negative values to a stated accuracy.",
-    "Use rounded values and bounds to estimate and interpret results."
+    "Round positive and negative numbers to a given place, number of decimal places or number of significant figures, keeping the zeros that hold place value.",
+    "Estimate a calculation by rounding every number to 1 significant figure, and compare the estimate with the exact answer.",
+    "Find the lower and upper bounds of a rounded measurement, and use them to find the least and greatest perimeter, area or total."
   ],
   "mastery_policy_key": "n1-default-v1",
   "sections": [
     {
-      "stable_key": "rounding-place-value",
+      "stable_key": "n1-07-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Round using the first discarded digit",
+      "title": "Key ideas: rounding and estimating",
       "blocks": [
         {
           "type": "text",
-          "text": "To round to a stated decimal place, locate that place and inspect the digit immediately to its right. To round to significant figures, begin counting at the first non-zero digit. If the first discarded digit is 5 or more, increase the retained digit by 1; otherwise leave it unchanged. Replace discarded whole-number places with zeros so the value's magnitude remains clear."
+          "text": "Rounding gives a simpler number that is close to the exact one. We use it when the exact value is not needed, or when a measurement cannot be exact.\n\nThe rule. Look at the first digit you remove.\n• If it is 5, 6, 7, 8 or 9, round up: add 1 to the last digit you keep.\n• If it is 0, 1, 2, 3 or 4, round down: keep the last digit as it is.\n\nWhy: rounding goes to the nearer value. "
         },
         {
-          "type": "display_math",
-          "latex": "38.746\\approx38.75\\text{ (2 d.p.)},\\qquad0.004836\\approx0.00484\\text{ (3 s.f.)}"
+          "type": "inline_math",
+          "latex": "4.37"
+        },
+        {
+          "type": "text",
+          "text": " is nearer to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4.4"
+        },
+        {
+          "type": "text",
+          "text": " than to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4.3"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4.37 - 4.3 = 0.07"
+        },
+        {
+          "type": "text",
+          "text": " but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4.4 - 4.37 = 0.03"
+        },
+        {
+          "type": "text",
+          "text": ". When the removed part is exactly halfway, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4.35"
+        },
+        {
+          "type": "text",
+          "text": ", we agree to round up.\n\nThree kinds of rounding:\n• to the nearest 10, 100, 1000, …\n• to a number of decimal places (d.p.): count the digits after the decimal point.\n• to a number of significant figures (s.f.): count from the first digit that is not zero.\n\nEstimating means rounding every number in a calculation to an easy number, usually 1 significant figure, and then working it out in your head. An estimate checks that an exact answer has the right size."
         }
       ]
     },
     {
-      "stable_key": "rounding-negative-values",
+      "stable_key": "n1-07-places",
       "position": 2,
       "type": "explanation",
-      "title": "Apply place value consistently to negative numbers",
+      "title": "Rounding to the nearest 10, 100, 1000 and to decimal places",
       "blocks": [
         {
           "type": "text",
-          "text": "Round the magnitude using the ordinary place-value rule, then retain the negative sign. For example, -6.47 rounds to -6.5 to one decimal place because 6.47 rounds to 6.5. On the number line, -6.5 is slightly smaller than -6.47, but it is the nearer tenth. Trailing zeros may be necessary to communicate accuracy: writing 4.50 (3 s.f.) shows greater precision than 4.5 (2 s.f.)."
-        }
-      ]
-    },
-    {
-      "stable_key": "estimation-and-bounds",
-      "position": 3,
-      "type": "explanation",
-      "title": "Estimate with convenient values and interpret accuracy",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "An estimate replaces exact values with nearby numbers that are easy to calculate mentally. Preserve the sign and approximate scale of each quantity. State the chosen approximations before calculating so the reasoning can be checked. If a value rounds to a stated unit, the original lies from half a unit below the rounded value up to, but not including, half a unit above it. These bounds describe possible original values; they are not additional rounding."
+          "text": "To the nearest 100: look at the tens digit. Replace the digits after the hundreds with zeros."
         },
         {
           "type": "display_math",
-          "latex": "7.3\\text{ correct to 1 d.p.}\\quad\\Rightarrow\\quad7.25\\le x<7.35"
+          "latex": "57381 \\approx 57400 \\text{ (nearest 100)}, \\qquad 57381 \\approx 57000 \\text{ (nearest 1000)}"
+        },
+        {
+          "type": "text",
+          "text": "Why the zeros: they keep the size of the number. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "57381"
+        },
+        {
+          "type": "text",
+          "text": " is about fifty-seven thousand, so the answer must still have five digits. Writing "
+        },
+        {
+          "type": "inline_math",
+          "latex": "574"
+        },
+        {
+          "type": "text",
+          "text": " would be a much smaller number.\n\nTo 2 decimal places: look at the third digit after the point. Do not write zeros in place of decimal digits you remove. Just leave them out."
+        },
+        {
+          "type": "display_math",
+          "latex": "38.746 \\approx 38.75 \\text{ (2 d.p.)}, \\qquad 26.4983 \\approx 26.50 \\text{ (2 d.p.)}"
+        },
+        {
+          "type": "text",
+          "text": "Why "
+        },
+        {
+          "type": "inline_math",
+          "latex": "26.50"
+        },
+        {
+          "type": "text",
+          "text": " and not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "26.5"
+        },
+        {
+          "type": "text",
+          "text": ": the question asks for 2 decimal places, so you must write two digits after the point. The 0 shows that the answer is correct to the nearest hundredth.\n\nRounding up can carry into the next place, like adding."
+        },
+        {
+          "type": "display_math",
+          "latex": "9.9973 \\approx 10.00 \\text{ (2 d.p.)}, \\qquad 2.96 \\approx 3.0 \\text{ (1 d.p.)}"
+        },
+        {
+          "type": "text",
+          "text": "Negative numbers. Round the number without the minus sign, then put the minus sign back."
+        },
+        {
+          "type": "display_math",
+          "latex": "-6.47 \\approx -6.5 \\text{ (1 d.p.)}, \\qquad -3.0451 \\approx -3.05 \\text{ (2 d.p.)}"
         }
       ]
     },
     {
-      "stable_key": "significant-figures-example",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: round a small decimal",
-      "prompt": [
+      "stable_key": "n1-07-sig-figs",
+      "position": 3,
+      "type": "explanation",
+      "title": "Significant figures",
+      "blocks": [
         {
           "type": "text",
-          "text": "Round "
+          "text": "Significant figures count from the first digit that is not zero."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|c|l} \\text{number} & \\text{s.f.} & \\text{why} \\\\ \\hline 4.07 & 3 & \\text{a zero between two other digits counts} \\\\ 0.0052 & 2 & \\text{zeros at the start only show the place: they do not count} \\\\ 2.50 & 3 & \\text{a zero at the end of a decimal counts} \\\\ 57400 \\text{ (rounded to 3 s.f.)} & 3 & \\text{the zeros at the end only hold the places} \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "To round to 3 s.f., find the first three significant figures. Then look at the next digit."
+        },
+        {
+          "type": "display_math",
+          "latex": "0.004638 \\approx 0.00464 \\text{ (3 s.f.)}, \\qquad 57381 \\approx 57400 \\text{ (3 s.f.)}, \\qquad 53607 \\approx 54000 \\text{ (2 s.f.)}"
+        },
+        {
+          "type": "text",
+          "text": "Why "
         },
         {
           "type": "inline_math",
@@ -81,93 +186,63 @@
         },
         {
           "type": "text",
-          "text": " to three significant figures."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Leading zeros locate the decimal point but are not significant. The first three significant digits are 4, 6 and 3."
-            },
-            {
-              "type": "display_math",
-              "latex": "0.00\\underline{463}8"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "The next digit is 8, so increase the third significant digit from 3 to 4."
-            },
-            {
-              "type": "display_math",
-              "latex": "0.004638\\approx0.00464"
-            }
-          ]
-        }
-      ],
-      "verification_note": "The rounded value has exactly three significant digits, 4, 6 and 4, and differs from 0.004638 by only 0.000002."
-    },
-    {
-      "stable_key": "estimation-example",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Worked example: estimate a numerical expression",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Estimate "
+          "text": " keeps the zeros at the start: they show where the point is. "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{39.7\\times0.198}{2.03}"
+          "latex": "0.00464"
         },
         {
           "type": "text",
-          "text": " using one significant figure for each number."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Round each value to one significant figure."
-            },
-            {
-              "type": "display_math",
-              "latex": "39.7\\approx40,\\qquad0.198\\approx0.2,\\qquad2.03\\approx2"
-            }
-          ]
+          "text": " and "
         },
         {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Evaluate the simplified expression."
-            },
-            {
-              "type": "display_math",
-              "latex": "\\frac{40\\times0.2}{2}=\\frac{8}{2}=4"
-            }
-          ]
+          "type": "inline_math",
+          "latex": "464"
+        },
+        {
+          "type": "text",
+          "text": " are very different numbers.\n\nRound once, from the original number. Do not round in steps. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.0078549"
+        },
+        {
+          "type": "text",
+          "text": " to 3 s.f. is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.00785"
+        },
+        {
+          "type": "text",
+          "text": ", because the digit after 7, 8, 5 is 4. Rounding first to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.007855"
+        },
+        {
+          "type": "text",
+          "text": " and then to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.00786"
+        },
+        {
+          "type": "text",
+          "text": " gives a wrong answer."
         }
-      ],
-      "verification_note": "The exact value is 3.87…, so the estimate 4 has the right size."
+      ]
     },
     {
       "stable_key": "approximation-recall",
-      "position": 6,
+      "position": 4,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: a large number to 3 significant figures",
       "prompt": [
         {
           "type": "text",
@@ -175,18 +250,18 @@
         },
         {
           "type": "inline_math",
-          "latex": "78\\,649"
+          "latex": "78649"
         },
         {
           "type": "text",
-          "text": " to three significant figures."
+          "text": " to 3 significant figures. Type large numbers without spaces, commas or dots, for example 54000."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "rounded_sf",
         "canonical_answer": "78600",
-        "canonical_latex": "78\\,600",
+        "canonical_latex": "78600",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": 3,
@@ -195,19 +270,1939 @@
       "feedback": [
         {
           "type": "text",
-          "text": "The first three significant digits are 7, 8 and 6. The next digit is 4, so keep 6 unchanged and replace the remaining places with zeros: 78 600."
+          "text": "The first three significant figures are 7, 8 and 6. The next digit is 4, so round down. Then fill the places with zeros to keep the size of the number: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "78600"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "786"
+        },
+        {
+          "type": "text",
+          "text": ", which leaves out the zeros that hold the places. Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "78700"
+        },
+        {
+          "type": "text",
+          "text": ", which rounds up although the next digit is 4."
         }
       ]
     },
     {
-      "stable_key": "approximation-summary",
+      "stable_key": "n1-07-example-1",
+      "position": 5,
+      "type": "worked_example",
+      "title": "Example 1 (basic): round in different ways",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Answer each part by hand.\n(a) Round "
+        },
+        {
+          "type": "inline_math",
+          "latex": "26.4983"
+        },
+        {
+          "type": "text",
+          "text": " to 2 decimal places, to 1 decimal place, to the nearest whole number and to 3 significant figures.\n(b) Round "
+        },
+        {
+          "type": "inline_math",
+          "latex": "53607"
+        },
+        {
+          "type": "text",
+          "text": " to 2 significant figures and to the nearest 100.\n(c) Round "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3.0451"
+        },
+        {
+          "type": "text",
+          "text": " to 2 decimal places."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) 2 d.p.: the third decimal digit is 8, so round up. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "26.49 \\to 26.50"
+            },
+            {
+              "type": "text",
+              "text": ".\n1 d.p.: the second decimal digit is 9, so round up: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "26.4 \\to 26.5"
+            },
+            {
+              "type": "text",
+              "text": ".\nNearest whole number: the first decimal digit is 4, so round down: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "26"
+            },
+            {
+              "type": "text",
+              "text": ".\n3 s.f.: the first three significant figures are 2, 6 and 4. The next digit is 9, so round up: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "26.5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) 2 s.f.: the first two significant figures are 5 and 3. The next digit is 6, so round up and fill with zeros: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "54000"
+            },
+            {
+              "type": "text",
+              "text": ".\nNearest 100: the tens digit is 0, so round down: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "53600"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy "
+            },
+            {
+              "type": "inline_math",
+              "latex": "54000"
+            },
+            {
+              "type": "text",
+              "text": " and not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "54"
+            },
+            {
+              "type": "text",
+              "text": ": the zeros keep the number at about fifty-four thousand."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Round "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3.0451"
+            },
+            {
+              "type": "text",
+              "text": " first. The third decimal digit is 5, so round up: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3.05"
+            },
+            {
+              "type": "text",
+              "text": ". Then put the minus sign back."
+            },
+            {
+              "type": "display_math",
+              "latex": "-3.0451 \\approx -3.05"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 26.50 is within 0.005 of 26.4983 (26.50 − 26.4983 = 0.0017). (b) 54000 − 53607 = 393, which is less than half of 1000, so 54000 is the nearer thousand. (c) −3.05 and −3.0451 differ by only 0.0049."
+    },
+    {
+      "stable_key": "n1-07-check-sig-figs",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Quick check: 3 significant figures",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Round "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.0078549"
+        },
+        {
+          "type": "text",
+          "text": " to 3 significant figures. Enter the number only. You can type a decimal point or a comma, for example 0.0123 or 0,0123."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "rounded_sf",
+        "canonical_answer": "0.00785",
+        "canonical_latex": "0.00785",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": 3,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The first significant figure is 7. The first three are 7, 8 and 5, and the next digit is 4. So round down: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.00785"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.00786"
+        },
+        {
+          "type": "text",
+          "text": ", from rounding in two steps ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.007855"
+        },
+        {
+          "type": "text",
+          "text": " first). Always round once, from the original number."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-07-check-dp",
       "position": 7,
-      "type": "summary",
-      "title": "Accuracy checklist",
+      "type": "active_recall",
+      "title": "Quick check: 2 decimal places",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Round "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9.9973"
+        },
+        {
+          "type": "text",
+          "text": " to 2 decimal places. Write all the decimal places asked for. You can type a decimal point or a comma, for example 4.50 or 4,50."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "rounded_dp",
+        "canonical_answer": "10.00",
+        "canonical_latex": "10.00",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": 2,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The third decimal digit is 7, so round up. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9.99"
+        },
+        {
+          "type": "text",
+          "text": " goes up by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.01"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10.00"
+        },
+        {
+          "type": "text",
+          "text": ". The answer must show 2 decimal places, so write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10.00"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9.10"
+        },
+        {
+          "type": "text",
+          "text": ", which puts the carried 1 in the wrong place."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-07-estimate",
+      "position": 8,
+      "type": "explanation",
+      "title": "Estimating a calculation",
       "blocks": [
         {
           "type": "text",
-          "text": "Identify whether the question asks for decimal places or significant figures, inspect the first discarded digit, preserve zeros that communicate place value, round only at the final step unless estimating, state the convenient values used in an estimate, and compare the result with the expected sign and magnitude."
+          "text": "To estimate, round every number to 1 significant figure. Then calculate by hand."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{29.7 \\times 0.0512}{0.198} \\approx \\frac{30 \\times 0.05}{0.2} = \\frac{1.5}{0.2} = \\frac{15}{2} = 7.5"
+        },
+        {
+          "type": "text",
+          "text": "Why 1 significant figure: each number has only one digit that is not zero, so the working is easy to do in your head.\n\nUseful facts for the working (from Lesson 4):\n• Dividing by 0.2 is the same as multiplying by 5. Dividing by 0.5 is the same as multiplying by 2.\n• Dividing by 0.02 is the same as multiplying by 50. Multiply the top and the bottom by 100: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{24}{0.02} = \\frac{2400}{2} = 1200"
+        },
+        {
+          "type": "text",
+          "text": ".\n• For a square root, round to a perfect square if the 1 s.f. number is one: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{99.2} \\approx \\sqrt{100} = 10"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nAn estimate is not the exact answer. In the test, write the rounded numbers you used, then the estimate. If a question asks for an estimate, do not give the exact answer instead."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-07-method",
+      "position": 9,
+      "type": "explanation",
+      "title": "A method that works every time: estimate, then check",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Step 1. Round every number to 1 significant figure. Write the rounded numbers down.\nStep 2. Work out powers and roots of the rounded numbers.\nStep 3. Multiply and divide. Clear decimals from the bottom by multiplying the top and the bottom by 10, 100, …\nStep 4. Write the estimate with the sign "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\approx"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 5. Check the size: does the estimate have the right number of digits? Is the sign right?"
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-07-example-2",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 2: estimate by rounding to 1 significant figure",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "By rounding each number to 1 significant figure, estimate the value of\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{59.3 \\times 0.412}{0.0196}"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{\\sqrt{398.6}}{1.97}"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Round each number to 1 s.f."
+            },
+            {
+              "type": "display_math",
+              "latex": "59.3 \\approx 60, \\qquad 0.412 \\approx 0.4, \\qquad 0.0196 \\approx 0.02"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.0196 \\approx 0.02"
+            },
+            {
+              "type": "text",
+              "text": ": the first significant figure is 1, and the next digit is 9, so round up to 2."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Top: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "60 \\times 0.4 = 24"
+            },
+            {
+              "type": "text",
+              "text": ". Divide by 0.02: multiply the top and the bottom by 100."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{24}{0.02} = \\frac{2400}{2} = 1200"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Round: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "398.6 \\approx 400"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.97 \\approx 2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{\\sqrt{400}}{2} = \\frac{20}{2} = 10"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Size check: dividing by a small number such as 0.02 makes the answer much bigger, so an answer in the thousands makes sense. The exact value is about 1246, close to 1200. (b) √398.6 is a little less than 20, and 1.97 is a little less than 2, so the answer is close to 10."
+    },
+    {
+      "stable_key": "n1-07-check-estimate",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: an estimate",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "By rounding each number to 1 significant figure, estimate the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{28.7 \\times 0.0613}{0.192}"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "9",
+        "canonical_latex": "9",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Round: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "28.7 \\approx 30"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.0613 \\approx 0.06"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.192 \\approx 0.2"
+        },
+        {
+          "type": "text",
+          "text": ". Top: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30 \\times 0.06 = 1.8"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1.8}{0.2} = \\frac{18}{2} = 9"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.9"
+        },
+        {
+          "type": "text",
+          "text": ", from dividing by 2 instead of by 0.2."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-07-bounds",
+      "position": 12,
+      "type": "explanation",
+      "title": "Bounds: the smallest and largest possible values",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A measurement such as \"7.3 cm, correct to 1 d.p.\" is rounded. The real length could be a little more or a little less.\n\nThe lower bound is the smallest value that rounds to 7.3. The upper bound is the value halfway to the next one up. Go half a unit down and half a unit up. Here the unit is 0.1, so half a unit is 0.05."
+        },
+        {
+          "type": "display_math",
+          "latex": "7.25 \\le x < 7.35"
+        },
+        {
+          "type": "text",
+          "text": "Why "
+        },
+        {
+          "type": "inline_math",
+          "latex": "<"
+        },
+        {
+          "type": "text",
+          "text": " at the top: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7.35"
+        },
+        {
+          "type": "text",
+          "text": " rounds up to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7.4"
+        },
+        {
+          "type": "text",
+          "text": ", so it is not allowed. But every number just below it, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7.3499"
+        },
+        {
+          "type": "text",
+          "text": ", rounds to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7.3"
+        },
+        {
+          "type": "text",
+          "text": ". So we still call "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7.35"
+        },
+        {
+          "type": "text",
+          "text": " the upper bound, and we write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "<"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\le"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nThe unit is the place you rounded to:\n• to the nearest 100: half a unit is 50. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2400 \\Rightarrow 2350 \\le m < 2450"
+        },
+        {
+          "type": "text",
+          "text": ".\n• to 2 s.f. for 8.2: the unit is 0.1, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8.15 \\le L < 8.25"
+        },
+        {
+          "type": "text",
+          "text": ".\n• to 2 d.p. for 0.70: the unit is 0.01, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.695 \\le x < 0.705"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nBounds in a calculation. For each number, ask: should it be as big as possible or as small as possible? For positive numbers:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l|l} \\text{calculation} & \\text{greatest result} & \\text{least result} \\\\ \\hline a + b & \\text{upper } a + \\text{upper } b & \\text{lower } a + \\text{lower } b \\\\ a \\times b & \\text{upper } a \\times \\text{upper } b & \\text{lower } a \\times \\text{lower } b \\\\ a - b & \\text{upper } a - \\text{lower } b & \\text{lower } a - \\text{upper } b \\\\ a \\div b & \\text{upper } a \\div \\text{lower } b & \\text{lower } a \\div \\text{upper } b \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Why a difference and a quotient are different: taking away a smaller number leaves more, and dividing by a smaller number gives a bigger answer. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 - 2 = 8"
+        },
+        {
+          "type": "text",
+          "text": " is more than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 - 3 = 7"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 \\div 2 = 6"
+        },
+        {
+          "type": "text",
+          "text": " is more than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 \\div 3 = 4"
+        },
+        {
+          "type": "text",
+          "text": ". So for the greatest "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a - b"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a \\div b"
+        },
+        {
+          "type": "text",
+          "text": ", use the lower bound of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nFor a total of 15 equal items, multiply the bound by 15. A box of 2.4 kg (nearest 0.1 kg) has a lower bound of 2.35 kg, so the least mass of 15 boxes is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 \\times 2.35 = 35.25"
+        },
+        {
+          "type": "text",
+          "text": " kg."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-07-example-3",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 3: write the bounds",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the lower bound and the upper bound of each measurement.\n(a) A length is 8.2 m, correct to 2 significant figures.\n(b) A mass is 2400 kg, correct to the nearest 100 kg.\n(c) A thickness is 0.70 mm, correct to 2 decimal places."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) 2 s.f. of 8.2 means the last digit kept is the tenths. The unit is 0.1, so half a unit is 0.05."
+            },
+            {
+              "type": "display_math",
+              "latex": "8.2 - 0.05 = 8.15, \\qquad 8.2 + 0.05 = 8.25, \\qquad 8.15 \\le L < 8.25"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The unit is 100 kg, so half a unit is 50 kg."
+            },
+            {
+              "type": "display_math",
+              "latex": "2400 - 50 = 2350, \\qquad 2400 + 50 = 2450, \\qquad 2350 \\le m < 2450"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The unit is 0.01 mm, so half a unit is 0.005 mm."
+            },
+            {
+              "type": "display_math",
+              "latex": "0.70 - 0.005 = 0.695, \\qquad 0.70 + 0.005 = 0.705, \\qquad 0.695 \\le t < 0.705"
+            },
+            {
+              "type": "text",
+              "text": "Why the 0 in 0.70 matters: it tells us the thickness was rounded to 2 d.p., not to 1 d.p."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Round each lower bound back: 8.15 → 8.2 (2 s.f.), 2350 → 2400 (nearest 100), 0.695 → 0.70 (2 d.p.). They all give the measurement again, so the bounds are right. A number just above each upper bound, such as 8.26, rounds to a different value."
+    },
+    {
+      "stable_key": "n1-07-check-bound",
+      "position": 14,
+      "type": "active_recall",
+      "title": "Quick check: an upper bound",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A pencil is 12.6 cm long, correct to 1 decimal place. Find the upper bound of its length, in cm. Enter the number only. You can type a decimal point or a comma, for example 8.25 or 8,25."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "12.65",
+        "canonical_latex": "12.65",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The unit is 0.1 cm, so half a unit is 0.05 cm. The upper bound is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12.6 + 0.05 = 12.65"
+        },
+        {
+          "type": "text",
+          "text": " cm. A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12.7"
+        },
+        {
+          "type": "text",
+          "text": ", which adds a whole unit instead of half a unit. Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12.64"
+        },
+        {
+          "type": "text",
+          "text": ": the upper bound is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12.65"
+        },
+        {
+          "type": "text",
+          "text": ", even though 12.65 itself rounds up to 12.7."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-07-example-4",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 4: bounds of an area",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The side of a square is 5.6 cm, correct to the nearest 0.1 cm. Find the lower bound and the upper bound of its area."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Bounds of the side. Half of 0.1 is 0.05."
+            },
+            {
+              "type": "display_math",
+              "latex": "5.55 \\le s < 5.65"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Least area: use the lower bound. Work with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "555 \\times 555"
+            },
+            {
+              "type": "text",
+              "text": ", then count decimal places (Lesson 4)."
+            },
+            {
+              "type": "display_math",
+              "latex": "555 \\times 555 = 555 \\times 500 + 555 \\times 55 = 277500 + 30525 = 308025"
+            },
+            {
+              "type": "inline_math",
+              "latex": "5.55"
+            },
+            {
+              "type": "text",
+              "text": " has 2 decimal places, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5.55^2"
+            },
+            {
+              "type": "text",
+              "text": " has 4: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5.55^2 = 30.8025"
+            },
+            {
+              "type": "text",
+              "text": " cm²."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Greatest area: use the upper bound."
+            },
+            {
+              "type": "display_math",
+              "latex": "565 \\times 565 = 565 \\times 500 + 565 \\times 65 = 282500 + 36725 = 319225"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5.65^2 = 31.9225"
+            },
+            {
+              "type": "text",
+              "text": " cm². The area is in the interval "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30.8025 \\le A < 31.9225"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Estimate: 5.6² = 31.36 (because 56² = 3136, from Lesson 2). Both bounds are close to 31.36, one below and one above, as they should be."
+    },
+    {
+      "stable_key": "n1-07-example-5",
+      "position": 16,
+      "type": "worked_example",
+      "title": "Example 5: estimate first or round the answer?",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "a = 28.6"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 4.13"
+        },
+        {
+          "type": "text",
+          "text": ". Find the difference between "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ab"
+        },
+        {
+          "type": "text",
+          "text": " rounded to 1 significant figure and the estimate made by rounding "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " to 1 significant figure before multiplying."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Exact product by hand. Split "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4.13"
+            },
+            {
+              "type": "text",
+              "text": " into "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4 + 0.13"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "28.6 \\times 4 = 114.4, \\qquad 28.6 \\times 0.13 = 3.718, \\qquad ab = 114.4 + 3.718 = 118.118"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Round the exact answer to 1 s.f. The first digit is 1 (hundreds), and the next digit is 1, so round down."
+            },
+            {
+              "type": "display_math",
+              "latex": "118.118 \\approx 100"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Estimate first: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "28.6 \\approx 30"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4.13 \\approx 4"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30 \\times 4 = 120"
+            },
+            {
+              "type": "text",
+              "text": ".\nThe difference is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "120 - 100 = 20"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy they are different: the estimate 120 is close to the exact 118.118. The big change comes from rounding 118.118 to 1 s.f., which goes down to 100."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check 28.6 × 0.13: 286 × 13 = 2860 + 858 = 3718, and there are 1 + 2 = 3 decimal places, so 3.718. Also 118.118 is between 100 and 150, so it rounds to 100 (1 s.f.)."
+    },
+    {
+      "stable_key": "n1-07-example-6",
+      "position": 17,
+      "type": "worked_example",
+      "title": "Example 6: bounds of a difference and a quotient",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The numbers "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " are 7.3 and 1.8, each correct to the nearest 0.1. Answer each part by hand.\n(a) Find the greatest and the least possible value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a - b"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Find the upper bound of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{a}{b}"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) Find the lower bound of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{a}{b}"
+        },
+        {
+          "type": "text",
+          "text": ", giving your answer to 3 significant figures."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the bounds first. Half a unit is 0.05."
+            },
+            {
+              "type": "display_math",
+              "latex": "7.25 \\le a < 7.35, \\qquad 1.75 \\le b < 1.85"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Greatest difference: take the biggest "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " and take away the smallest "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "7.35 - 1.75 = 5.6"
+            },
+            {
+              "type": "text",
+              "text": "Least difference: take the smallest "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " and take away the biggest "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "7.25 - 1.85 = 5.4"
+            },
+            {
+              "type": "text",
+              "text": "Why not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7.35 - 1.85"
+            },
+            {
+              "type": "text",
+              "text": ": taking away more leaves less. That gives 5.5, which is not the greatest."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Upper bound of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{a}{b}"
+            },
+            {
+              "type": "text",
+              "text": ": the biggest top and the smallest bottom. Clear the decimals, then cancel by 35."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{7.35}{1.75} = \\frac{735}{175} = \\frac{21}{5} = 4.2"
+            },
+            {
+              "type": "text",
+              "text": "Why the lower bound of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": ": dividing by a smaller number gives a bigger answer. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{7.35}{1.85}"
+            },
+            {
+              "type": "text",
+              "text": " is only about 3.97."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Lower bound of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{a}{b}"
+            },
+            {
+              "type": "text",
+              "text": ": the smallest top and the biggest bottom. Cancel by 5, then divide by hand."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{7.25}{1.85} = \\frac{725}{185} = \\frac{145}{37} = 3.918\\ldots \\approx 3.92 \\text{ (3 s.f.)}"
+            },
+            {
+              "type": "text",
+              "text": "Long division: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "37 \\times 3 = 111"
+            },
+            {
+              "type": "text",
+              "text": ", remainder 34. Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "340 \\div 37 = 9"
+            },
+            {
+              "type": "text",
+              "text": " (333), remainder 7. Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "70 \\div 37 = 1"
+            },
+            {
+              "type": "text",
+              "text": ", remainder 33. Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "330 \\div 37 = 8"
+            },
+            {
+              "type": "text",
+              "text": ". So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3.918\\ldots"
+            },
+            {
+              "type": "text",
+              "text": ", and the 4th digit is 8, so round up to 3.92."
+            }
+          ]
+        }
+      ],
+      "verification_note": "With the rounded values, a − b = 7.3 − 1.8 = 5.5, which is between 5.4 and 5.6. Also a ÷ b = 7.3 ÷ 1.8 = 4.05…, which is between 3.92 and 4.2. Check (b) backwards: 1.75 × 4.2 = 7.35. Check (c): 37 × 3.918 = 144.966, close to 145."
+    },
+    {
+      "stable_key": "n1-07-example-7",
+      "position": 18,
+      "type": "worked_example",
+      "title": "Example 7 (scholarship level): bounds of a rectangle",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A rectangle is 9.6 cm long and 4.3 cm wide. Both are correct to 1 decimal place.\n(a) Find the least possible perimeter.\n(b) Find the greatest possible area.\n(c) Rina says the area is 41.28 cm², correct to 2 decimal places. Explain why this is not a sensible answer."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the bounds first. Half a unit is 0.05 cm."
+            },
+            {
+              "type": "display_math",
+              "latex": "9.55 \\le \\text{length} < 9.65, \\qquad 4.25 \\le \\text{width} < 4.35"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Least perimeter: use both lower bounds."
+            },
+            {
+              "type": "display_math",
+              "latex": "2 \\times (9.55 + 4.25) = 2 \\times 13.8 = 27.6 \\text{ cm}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Greatest area: use both upper bounds. Work with whole numbers first."
+            },
+            {
+              "type": "display_math",
+              "latex": "965 \\times 435 = 965 \\times 400 + 965 \\times 35 = 386000 + 33775 = 419775"
+            },
+            {
+              "type": "text",
+              "text": "There are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 + 2 = 4"
+            },
+            {
+              "type": "text",
+              "text": " decimal places, so the greatest area is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "41.9775"
+            },
+            {
+              "type": "text",
+              "text": " cm². (It is an upper bound: the area is less than this.)"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The least area uses the lower bounds."
+            },
+            {
+              "type": "display_math",
+              "latex": "955 \\times 425 = 955 \\times 400 + 955 \\times 25 = 382000 + 23875 = 405875, \\quad\\text{so}\\quad 9.55 \\times 4.25 = 40.5875"
+            },
+            {
+              "type": "text",
+              "text": "So the area can be anything from about 40.59 cm² to about 41.98 cm². We do not even know the whole number of square centimetres for sure. Giving 41.28 to 2 d.p. claims much more accuracy than the measurements have."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Check: 9.6 + 4.3 = 13.9, so the perimeter is about 27.8 cm, and the least value 27.6 is a little less. (b) 9.6 × 4.3 = 41.28, and the greatest area 41.9775 is a little more. (c) The interval 40.5875 to 41.9775 contains 41.28, but it is about 1.4 cm² wide, so 2 d.p. is not sensible."
+    },
+    {
+      "stable_key": "n1-07-mistakes",
+      "position": 19,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: leaving out the zeros that hold the places.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "57381 \\approx 574"
+        },
+        {
+          "type": "text",
+          "text": " to 3 s.f.\"\nWhy it is wrong: the answer must keep its size: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "57400"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the rounded number should be close to the original number.\n\nMistake 2: counting zeros at the start as significant figures.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.004638 \\approx 0.005"
+        },
+        {
+          "type": "text",
+          "text": " to 3 s.f.\"\nWhy it is wrong: the first significant figure is 4. To 3 s.f. it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.00464"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: put your finger on the first digit that is not zero, then count.\n\nMistake 3: dropping a zero that the accuracy needs.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "9.9973 \\approx 10"
+        },
+        {
+          "type": "text",
+          "text": " to 2 d.p.\"\nWhy it is wrong: 2 d.p. needs two digits after the point: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10.00"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: count the digits after the point in your answer.\n\nMistake 4: rounding in steps.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.0078549 \\to 0.007855 \\to 0.00786"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: round once from the original number: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.00785"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: look only at the one digit after the last digit you keep.\n\nMistake 5: rounding a negative number the wrong way.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6.47 \\approx -6.4"
+        },
+        {
+          "type": "text",
+          "text": " to 1 d.p., because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6.4"
+        },
+        {
+          "type": "text",
+          "text": " is bigger.\"\nWhy it is wrong: round "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6.47"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6.5"
+        },
+        {
+          "type": "text",
+          "text": ", then put back the minus sign: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6.5"
+        },
+        {
+          "type": "text",
+          "text": ". It is the nearer value.\nHow to spot it: find the distance to each possible answer.\n\nMistake 6: giving the exact answer when an estimate is asked for.\nWrong working: \"Estimate "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{28.7 \\times 0.0613}{0.192}"
+        },
+        {
+          "type": "text",
+          "text": ": it is about 9.16.\"\nWhy it is wrong: the question asks you to round to 1 s.f. first. The estimate is 9.\nHow to spot it: your working must show the rounded numbers.\n\nMistake 7: adding a whole unit for the upper bound.\nWrong working: \"12.6 to 1 d.p.: the upper bound is 12.7.\"\nWhy it is wrong: go up half a unit: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12.6 + 0.05 = 12.65"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: 12.7 is a different rounded value. The bound is halfway between 12.6 and 12.7.\n\nMistake 8: using two upper bounds for the greatest difference or quotient.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 7.3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 1.8"
+        },
+        {
+          "type": "text",
+          "text": ", to the nearest 0.1. The greatest "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a \\div b"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7.35 \\div 1.85"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: dividing by a bigger number gives a smaller answer. For the greatest quotient, use the upper bound of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and the lower bound of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7.35 \\div 1.75 = 4.2"
+        },
+        {
+          "type": "text",
+          "text": ". A difference works the same way: the greatest "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a - b"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7.35 - 1.75 = 5.6"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: for each number, ask whether it should be as big or as small as possible to make the answer big. Also, the greatest area is not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9.6 \\times 4.3"
+        },
+        {
+          "type": "text",
+          "text": ": that uses the rounded values, not the bounds."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-07-exam-tips",
+      "position": 20,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Correct to 2 decimal places\" means two digits after the point, even when the last one is 0, such as 10.00.\n• \"Correct to 3 significant figures\" means three digits from the first digit that is not zero.\n• \"By rounding each number to 1 significant figure\" means you must show the rounded numbers.\n• \"Lower bound\" and \"upper bound\" mean half a unit below and half a unit above.\n\nLayout. Underline the digits you keep, then write the next digit and say \"round up\" or \"round down\". For bounds, write the full interval, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8.15 \\le L < 8.25"
+        },
+        {
+          "type": "text",
+          "text": ", before you calculate.\n\nCheck your answer by hand:\n1. The rounded number must be close to the original and have the same size.\n2. Count the decimal places or significant figures in your answer.\n3. An estimate must be near the exact answer. Check with one quick exact step if you can.\n4. A bound must round back to the given measurement.\n5. For a difference or a quotient, the second number works the other way: a bigger "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " makes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a - b"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a \\div b"
+        },
+        {
+          "type": "text",
+          "text": " smaller.\n\nTyping answers. Type large numbers without spaces, commas or dots, for example 54000. For a decimal, you can type a point or a comma, for example 12.65 or 12,65. For a negative answer, type the minus sign first, for example -3.05."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-07-check-challenge",
+      "position": 21,
+      "type": "active_recall",
+      "title": "Challenge check: the upper bound of a quotient",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The numbers "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "q"
+        },
+        {
+          "type": "text",
+          "text": " are 8.5 and 2.3, each correct to the nearest 0.1. Find the upper bound of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{p}{q}"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only. You can type a decimal point or a comma, for example 2.5 or 2,5."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3.8",
+        "canonical_latex": "3.8",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "For the greatest quotient, use the upper bound of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p"
+        },
+        {
+          "type": "text",
+          "text": " and the lower bound of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "q"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{8.55}{2.25}"
+        },
+        {
+          "type": "text",
+          "text": ". Multiply the top and the bottom by 4: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{34.2}{9} = 3.8"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.25 \\times 3.8 = 8.55"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is about "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3.64"
+        },
+        {
+          "type": "text",
+          "text": ", from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{8.55}{2.35}"
+        },
+        {
+          "type": "text",
+          "text": ", which uses the upper bound of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "q"
+        },
+        {
+          "type": "text",
+          "text": ". Dividing by a bigger number gives a smaller answer, so that is not the greatest."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-07-summary",
+      "position": 22,
+      "type": "summary",
+      "title": "Summary: approximation and estimation on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rounding rule: look at the first digit you remove. 5 or more: round up. 4 or less: round down. Round once, from the original number.\n\nPlaces: to the nearest 100, fill with zeros: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "57381 \\approx 57400"
+        },
+        {
+          "type": "text",
+          "text": ". To 2 d.p., write exactly two digits after the point: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9.9973 \\approx 10.00"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nSignificant figures: count from the first digit that is not zero. Zeros at the start do not count. Zeros between digits count. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.004638 \\approx 0.00464"
+        },
+        {
+          "type": "text",
+          "text": " (3 s.f.).\n\nNegative numbers: round without the minus sign, then put it back: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6.47 \\approx -6.5"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nEstimate: round every number to 1 s.f., show the rounded numbers, then calculate: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{28.7 \\times 0.0613}{0.192} \\approx \\frac{30 \\times 0.06}{0.2} = 9"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nBounds: half a unit down and half a unit up: 7.3 (1 d.p.) gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7.25 \\le x < 7.35"
+        },
+        {
+          "type": "text",
+          "text": ". For a sum or a product, the greatest result uses both upper bounds and the least uses both lower bounds. For a difference or a quotient, the second number works the other way: greatest "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a - b"
+        },
+        {
+          "type": "text",
+          "text": " = upper "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " − lower "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ", and greatest "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a \\div b"
+        },
+        {
+          "type": "text",
+          "text": " = upper "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " ÷ lower "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWatch out for: leaving out place-holding zeros, counting zeros at the start, rounding in steps, adding a whole unit for a bound, and using the upper bound of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " for the greatest "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a - b"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a \\div b"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     }
@@ -216,6 +2211,9 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-13T18:22:31+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex"
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Revision 5: full lesson notes rewritten to the pilot standard (December 2026), building on the short rounding section of Lesson 4. After the batch B audit: the bounds rule now covers differences and quotients (greatest a − b = upper a − lower b, greatest a ÷ b = upper a ÷ lower b), with a new Example 6 and a quotient challenge check. The check approximation-recall keeps its old stable key, because the checker tests read it. No diagram: the bound number lines need decimal ticks, which the number-line template does not draw. Awaiting founder approval and Mathematics and editorial review."
   }
 }

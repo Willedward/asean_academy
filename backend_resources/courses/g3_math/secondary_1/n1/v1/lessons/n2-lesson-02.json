@@ -1,68 +1,184 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n2-lesson-02",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n2",
   "position": 2,
-  "status": "published",
+  "status": "draft",
   "title": "Writing a ratio in its simplest form",
-  "summary": "Reduce two-term and multi-term ratios to relatively prime positive integer terms, including ratios with unlike units and rational values.",
+  "summary": "Write ratios of whole numbers, decimals, fractions, mixed numbers, percentages and quantities in different units in their simplest form, with two or three terms, and use a simplified ratio to find a sum from a difference or to join two ratios, checking every answer by hand.",
   "outcomes": [
     "2.2"
   ],
   "prerequisite_lessons": [
     "n2-lesson-01"
   ],
-  "estimated_minutes": 35,
+  "estimated_minutes": 55,
   "objectives": [
-    "Reduce whole-number ratios using the highest common factor of every term.",
-    "Convert unlike units before simplifying a ratio.",
-    "Clear fractions and decimals to obtain a simplest multi-term integer ratio."
+    "Divide every term of a two-term or three-term ratio by the HCF of all the terms, and check that the result is in its simplest form.",
+    "Change quantities into the same unit, and clear decimals, fractions, mixed numbers and percentages, before simplifying a ratio.",
+    "Use a simplified ratio to find a sum from a difference, and join two ratios with a shared term into one ratio in its simplest form."
   ],
   "mastery_policy_key": "n2-default-v1",
   "sections": [
     {
-      "stable_key": "simplest-ratio-definition",
+      "stable_key": "n2-02-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "What simplest form means",
+      "title": "Key ideas: what \"simplest form\" means",
       "blocks": [
         {
           "type": "text",
-          "text": "A ratio is in simplest form when every term is a positive integer and the terms have no common factor greater than 1. For a three-term ratio, the divisor must be common to all three terms. Pairwise simplification can give a wrong result because every term must be scaled together."
-        }
-      ]
-    },
-    {
-      "stable_key": "simplest-ratio-process",
-      "position": 2,
-      "type": "explanation",
-      "title": "Use one consistent process",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "First convert all quantities to the same unit. Next clear fractions or decimals by multiplying every term by one common number. Finally divide all integer terms by their highest common factor. A final check should confirm both that the ratio is equivalent to the original and that the integer terms are relatively prime."
-        }
-      ]
-    },
-    {
-      "stable_key": "three-term-ratio-example",
-      "position": 3,
-      "type": "worked_example",
-      "title": "Worked example: simplify three rational terms",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Write "
+          "text": "A ratio is in its simplest form when:\n• every term is a whole number, and\n• the terms have no common factor bigger than 1. Their HCF is 1.\n\nFor example, "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac12:\\frac34:1.25"
+          "latex": "2:3"
         },
         {
           "type": "text",
-          "text": " in its simplest form."
+          "text": " is in its simplest form. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4:6"
+        },
+        {
+          "type": "text",
+          "text": " is not, because 4 and 6 have the common factor 2. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:1.5"
+        },
+        {
+          "type": "text",
+          "text": " is not either, because 1.5 is not a whole number.\n\nWhy we simplify: many ratios mean the same comparison. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "48:72"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "24:36"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4:6"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2:3"
+        },
+        {
+          "type": "text",
+          "text": " are all equal. The simplest form is the one with the smallest whole numbers. It is the easiest to read and to use, and everyone gets the same answer.\n\nWhy the comparison does not change: dividing every term by the same number is like cancelling a fraction. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{48}{72} = \\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "48:72 = 2:3"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nIn Lesson 1 of this unit you met simplest form briefly. This lesson shows a method that works for every kind of ratio: whole numbers, three terms, different units, decimals, fractions and percentages."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-02-hcf",
+      "position": 2,
+      "type": "explanation",
+      "title": "Divide by the HCF in one step",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Find the HCF of all the terms (Numbers, Lesson 2). Then divide every term by it. One step is enough."
+        },
+        {
+          "type": "display_math",
+          "latex": "48 = 2^4 \\times 3, \\qquad 72 = 2^3 \\times 3^2, \\qquad \\text{HCF} = 2^3 \\times 3 = 24"
+        },
+        {
+          "type": "display_math",
+          "latex": "48:72 = (48 \\div 24):(72 \\div 24) = 2:3"
+        },
+        {
+          "type": "text",
+          "text": "Why the HCF: it is the biggest number that divides every term. After dividing by it, no common factor is left. If you divide by a smaller common factor, such as 4, you get "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12:18"
+        },
+        {
+          "type": "text",
+          "text": ". That is correct but not finished: 12 and 18 still have the common factor 6.\n\nYou may also divide in small steps, such as by 2, then 2, then 6. Just keep going until the HCF of the terms is 1.\n\nThree terms. The HCF must divide all three terms."
+        },
+        {
+          "type": "display_math",
+          "latex": "30:45:75, \\qquad \\text{HCF of } 30, 45, 75 = 15, \\qquad 30:45:75 = 2:3:5"
+        },
+        {
+          "type": "text",
+          "text": "Why all three together: a ratio of three terms is one comparison. If you simplify the terms two at a time, the middle term can be divided by different numbers, and the comparison changes."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-02-method",
+      "position": 3,
+      "type": "explanation",
+      "title": "A method that works every time: simplest form",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Step 1. Write the terms in the order of the words in the question.\nStep 2. Change every quantity into the same unit (the smaller unit is usually easier).\nStep 3. Change percentages into decimals or fractions, and mixed numbers into improper fractions.\nStep 4. Clear decimals: multiply every term by 10, 100 or 1000. Clear fractions: multiply every term by the LCM of the bottoms.\nStep 5. Divide every term by the HCF of all the terms.\nStep 6. Check: every term is a whole number, the HCF is 1, and the first term divided by the second gives the same value as at the start."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-02-example-1",
+      "position": 4,
+      "type": "worked_example",
+      "title": "Example 1 (basic): whole numbers",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Write each ratio in its simplest form.\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "48:72"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30:45:75"
         }
       ],
       "steps": [
@@ -71,7 +187,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Write 1.25 as 5/4. The denominators are now 2, 4 and 4."
+              "text": "(a) Write each number as a product of primes."
+            },
+            {
+              "type": "display_math",
+              "latex": "48 = 2^4 \\times 3, \\qquad 72 = 2^3 \\times 3^2"
+            },
+            {
+              "type": "text",
+              "text": "Take the smaller power of each common prime: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2^3 \\times 3 = 24"
+            },
+            {
+              "type": "text",
+              "text": ". So the HCF is 24."
             }
           ]
         },
@@ -80,11 +212,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiply every term by 4, the lowest common multiple of the denominators."
+              "text": "Divide both terms by 24."
             },
             {
               "type": "display_math",
-              "latex": "4\\left(\\frac12:\\frac34:\\frac54\\right)=2:3:5"
+              "latex": "48:72 = 2:3"
             }
           ]
         },
@@ -93,30 +225,179 @@
           "content": [
             {
               "type": "text",
-              "text": "The integers 2, 3 and 5 have highest common factor 1, so the ratio is already simplest."
+              "text": "(b) All three numbers end in 0 or 5, so 5 is a common factor. They are all in the 3 times table too, so 3 is a common factor. The HCF is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 5 = 15"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "30:45:75 = (30 \\div 15):(45 \\div 15):(75 \\div 15) = 2:3:5"
+            },
+            {
+              "type": "text",
+              "text": "2, 3 and 5 are prime numbers with no common factor, so this is the simplest form."
             }
           ]
         }
       ],
-      "verification_note": "Dividing each resulting term by its original term gives the same scale factor of 4."
+      "verification_note": "(a) 2 × 24 = 48 and 3 × 24 = 72, so 2:3 scales back to 48:72. 48 ÷ 72 = 2/3, the same as 2 ÷ 3. (b) 2 × 15 = 30, 3 × 15 = 45 and 5 × 15 = 75. The HCF of 2, 3 and 5 is 1."
     },
     {
-      "stable_key": "mixed-unit-ratio-example",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: convert units before simplifying",
+      "stable_key": "n2-02-check-whole",
+      "position": 5,
+      "type": "active_recall",
+      "title": "Quick check: three whole numbers",
       "prompt": [
         {
           "type": "text",
-          "text": "Simplify "
+          "text": "Write "
         },
         {
           "type": "inline_math",
-          "latex": "2.4\\text{ m}:90\\text{ cm}"
+          "latex": "45:60:105"
+        },
+        {
+          "type": "text",
+          "text": " in its simplest form. Type the ratio with colons, for example 3:4 or 3:4:7. Use whole numbers only."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_ratio",
+        "canonical_expression": "3:4:7",
+        "canonical_latex": "3:4:7",
+        "variables": [],
+        "domain_constraints": [
+          "positive ratio terms"
+        ],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "terms": 3,
+          "require_simplest_integer_terms": true
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The HCF of 45, 60 and 105 is 15, because each number is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 \\times"
+        },
+        {
+          "type": "text",
+          "text": " something: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "45 = 15 \\times 3"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60 = 15 \\times 4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "105 = 15 \\times 7"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "45:60:105 = 3:4:7"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9:12:21"
+        },
+        {
+          "type": "text",
+          "text": ", from dividing by 5 only. 9, 12 and 21 still have the common factor 3."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-02-units",
+      "position": 6,
+      "type": "explanation",
+      "title": "Different units: change to the same unit first",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A ratio compares two numbers of the same kind. So both quantities must be in the same unit before you simplify."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l} \\text{bigger unit} & \\text{in the smaller unit} \\\\ \\hline 1 \\text{ kg} & 1000 \\text{ g} \\\\ 1 \\text{ m} & 100 \\text{ cm} \\\\ 1 \\text{ km} & 1000 \\text{ m} \\\\ 1 \\text{ litre} & 1000 \\text{ ml} \\\\ 1 \\text{ hour} & 60 \\text{ minutes} \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Why the smaller unit: the numbers become whole numbers, so there are no decimals to clear.\n\nBe careful with time. Hours and minutes do not work like decimals, because 1 hour is 60 minutes, not 100 minutes."
+        },
+        {
+          "type": "display_math",
+          "latex": "2 \\text{ hours } 15 \\text{ minutes} = 2 \\times 60 + 15 = 135 \\text{ minutes}, \\quad\\text{not}\\quad 2.15 \\text{ hours}"
+        },
+        {
+          "type": "text",
+          "text": "Money. Both amounts are usually in rupiah already, so just leave out \"Rp\": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\text{Rp}7500 : \\text{Rp}12000 = 7500:12000 = 5:8"
+        },
+        {
+          "type": "text",
+          "text": " (divide by 1500).\n\nAfter the units are the same, the ratio has no unit. Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5:8"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 \\text{ g}:8 \\text{ g}"
         },
         {
           "type": "text",
           "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-02-example-2",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 2: different units",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Write each ratio in its simplest form.\n(a) 2 hours 15 minutes : 45 minutes\n(b) 750 g : 1.2 kg\n(c) 0.6 litres : 450 ml"
         }
       ],
       "steps": [
@@ -125,11 +406,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Convert metres to centimetres."
+              "text": "(a) Change the hours into minutes."
             },
             {
               "type": "display_math",
-              "latex": "2.4\\text{ m}=240\\text{ cm}"
+              "latex": "2 \\text{ hours } 15 \\text{ minutes} = 120 + 15 = 135 \\text{ minutes}"
+            },
+            {
+              "type": "display_math",
+              "latex": "135:45 = 3:1 \\quad (\\div 45)"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3:1"
+            },
+            {
+              "type": "text",
+              "text": " is fine: a ratio may have 1 as a term. It means the first time is 3 times as long as the second."
             }
           ]
         },
@@ -138,41 +435,78 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide both terms by their highest common factor, 30."
+              "text": "(b) Change kilograms into grams: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.2 \\text{ kg} = 1.2 \\times 1000 = 1200"
+            },
+            {
+              "type": "text",
+              "text": " g."
             },
             {
               "type": "display_math",
-              "latex": "240:90=8:3"
+              "latex": "750:1200 = 75:120 = 5:8"
+            },
+            {
+              "type": "text",
+              "text": "First divide by 10, then by 15. (In one step, the HCF is 150.)"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Change litres into millilitres: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.6 \\text{ litres} = 600"
+            },
+            {
+              "type": "text",
+              "text": " ml."
+            },
+            {
+              "type": "display_math",
+              "latex": "600:450 = 4:3 \\quad (\\div 150)"
+            },
+            {
+              "type": "text",
+              "text": "Why not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.6:450"
+            },
+            {
+              "type": "text",
+              "text": ": that compares litres with millilitres. It would say the second amount is 750 times the first, which is wrong."
             }
           ]
         }
       ],
-      "verification_note": "The terms use the same unit before cancellation, and 8 and 3 are relatively prime."
+      "verification_note": "(a) 3 × 45 = 135, so 3:1 is right. (b) 5 × 150 = 750 and 8 × 150 = 1200. (c) 4 × 150 = 600 and 3 × 150 = 450. In (c) the first amount is bigger, and 4 > 3, so the order is right."
     },
     {
-      "stable_key": "simplest-ratio-recall",
-      "position": 5,
+      "stable_key": "n2-02-check-units",
+      "position": 8,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: hours and minutes",
       "prompt": [
         {
           "type": "text",
-          "text": "Write "
-        },
-        {
-          "type": "inline_math",
-          "latex": "0.6:1.5"
-        },
-        {
-          "type": "text",
-          "text": " in its simplest form."
+          "text": "A film lasts 1 hour 20 minutes. A cartoon lasts 50 minutes. Write the ratio of the length of the film to the length of the cartoon in its simplest form. Type the ratio with colons, for example 3:4 or 3:4:7. Use whole numbers only."
         }
       ],
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "exact_ratio",
-        "canonical_expression": "2:5",
-        "canonical_latex": "2:5",
+        "canonical_expression": "8:5",
+        "canonical_latex": "8:5",
         "variables": [],
         "domain_constraints": [
           "positive ratio terms"
@@ -186,19 +520,1474 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Multiply both terms by 10 to get 6:15, then divide both terms by 3 to get 2:5."
+          "text": "Change to minutes: 1 hour 20 minutes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 60 + 20 = 80"
+        },
+        {
+          "type": "text",
+          "text": " minutes. So the ratio is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "80:50"
+        },
+        {
+          "type": "text",
+          "text": ". Divide by the HCF, 10: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8:5"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12:5"
+        },
+        {
+          "type": "text",
+          "text": ", from writing 1 hour 20 minutes as 120 minutes. Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.2:50"
+        },
+        {
+          "type": "text",
+          "text": ", which mixes hours and minutes."
         }
       ]
     },
     {
-      "stable_key": "simplest-ratio-summary",
-      "position": 6,
-      "type": "summary",
-      "title": "Method checklist",
+      "stable_key": "n2-02-decimals-fractions",
+      "position": 9,
+      "type": "explanation",
+      "title": "Decimals, fractions and percentages",
       "blocks": [
         {
           "type": "text",
-          "text": "Make units identical, clear rational terms with one common multiplier, divide every term by the common highest factor, and confirm the final positive integer terms have highest common factor 1."
+          "text": "Decimals. Look for the term with the most decimal places. Multiply every term by 10 for one place, 100 for two places, 1000 for three places."
+        },
+        {
+          "type": "display_math",
+          "latex": "0.36:1.5 = 36:150 \\quad (\\times 100, \\text{ because } 0.36 \\text{ has two decimal places})"
+        },
+        {
+          "type": "text",
+          "text": "Why the most decimal places: multiplying by 10 would give "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3.6:15"
+        },
+        {
+          "type": "text",
+          "text": ", and 3.6 is still not a whole number.\n\nFractions. Multiply every term by the LCM of the bottoms (Numbers, Lesson 2). Each fraction then becomes a whole number."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{2}{3}:\\frac{5}{4} = 8:15 \\quad (\\times 12, \\text{ because } \\tfrac{2}{3} \\times 12 = 8 \\text{ and } \\tfrac{5}{4} \\times 12 = 15)"
+        },
+        {
+          "type": "text",
+          "text": "Mixed numbers. Change them into improper fractions first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1\\frac{1}{4} = \\frac{5}{4}"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nA fraction and a decimal together. Change the decimal into a fraction, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.75 = \\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": ", or change the fraction into a decimal if it stops, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{5} = 0.4"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nPercentages. \"Per cent\" means \"out of 100\", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "40\\% = \\frac{40}{100} = 0.4"
+        },
+        {
+          "type": "text",
+          "text": ". Change every percentage into a decimal or a fraction before you start."
+        },
+        {
+          "type": "display_math",
+          "latex": "40\\% : 0.6 = 0.4 : 0.6 = 4:6 = 2:3"
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-02-example-3",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 3: decimals, fractions and a percentage",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Write each ratio in its simplest form, with whole numbers.\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.36:1.5"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3}:1\\frac{1}{4}:0.75"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "40\\%:0.6"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) 0.36 has two decimal places, so multiply both terms by 100."
+            },
+            {
+              "type": "display_math",
+              "latex": "0.36:1.5 = 36:150"
+            },
+            {
+              "type": "text",
+              "text": "The HCF of 36 and 150 is 6, because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "36 = 2^2 \\times 3^2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "150 = 2 \\times 3 \\times 5^2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "36:150 = 6:25"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Write every term as a fraction."
+            },
+            {
+              "type": "display_math",
+              "latex": "1\\frac{1}{4} = \\frac{5}{4}, \\qquad 0.75 = \\frac{3}{4}, \\qquad\\text{so the ratio is}\\quad \\frac{2}{3}:\\frac{5}{4}:\\frac{3}{4}"
+            },
+            {
+              "type": "text",
+              "text": "The bottoms are 3, 4 and 4. The LCM is 12. Multiply all three terms by 12."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{2}{3} \\times 12 = 8, \\qquad \\frac{5}{4} \\times 12 = 15, \\qquad \\frac{3}{4} \\times 12 = 9"
+            },
+            {
+              "type": "text",
+              "text": "So the ratio is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8:15:9"
+            },
+            {
+              "type": "text",
+              "text": ". The HCF of 8, 15 and 9 is 1, so this is the simplest form."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40\\% = 0.4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "0.4:0.6 = 4:6 = 2:3"
+            },
+            {
+              "type": "text",
+              "text": "Why not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40:0.6"
+            },
+            {
+              "type": "text",
+              "text": ": 40% is not the number 40. It means 40 out of 100, which is 0.4."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 6 ÷ 25 = 0.24, and 0.36 ÷ 1.5 = 36 ÷ 150 = 0.24. The same value. (b) 8:15 = (2/3):(5/4), because (2/3) ÷ (5/4) = 8/15. (c) 2 ÷ 3 = 0.666… and 0.4 ÷ 0.6 = 4 ÷ 6 = 0.666…"
+    },
+    {
+      "stable_key": "n2-02-check-fractions",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: a fraction and a mixed number",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}:1\\frac{1}{6}"
+        },
+        {
+          "type": "text",
+          "text": " in its simplest form, with whole numbers. Type the ratio with colons, for example 3:4 or 3:4:7. Use whole numbers only."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_ratio",
+        "canonical_expression": "9:14",
+        "canonical_latex": "9:14",
+        "variables": [],
+        "domain_constraints": [
+          "positive ratio terms"
+        ],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "terms": 2,
+          "require_simplest_integer_terms": true
+        }
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "1\\frac{1}{6} = \\frac{7}{6}"
+        },
+        {
+          "type": "text",
+          "text": ". The LCM of 4 and 6 is 12. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4} \\times 12 = 9"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{7}{6} \\times 12 = 14"
+        },
+        {
+          "type": "text",
+          "text": ", so the ratio is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9:14"
+        },
+        {
+          "type": "text",
+          "text": ". The HCF of 9 and 14 is 1. A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3:7"
+        },
+        {
+          "type": "text",
+          "text": ", from using only the tops. The bottoms are different, so that changes the comparison."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-02-using",
+      "position": 12,
+      "type": "explanation",
+      "title": "Using a simplified ratio: a difference and two ratios",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A simple ratio makes the next step easy.\n\nFrom a difference to a sum. Suppose two lengths are in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3:5"
+        },
+        {
+          "type": "text",
+          "text": ". The longer one is 2 parts more than the shorter one. If the difference is 14 cm, then 2 parts "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 14"
+        },
+        {
+          "type": "text",
+          "text": " cm, so 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 7"
+        },
+        {
+          "type": "text",
+          "text": " cm. Then the sum is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 + 5 = 8"
+        },
+        {
+          "type": "text",
+          "text": " parts "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 56"
+        },
+        {
+          "type": "text",
+          "text": " cm.\nWhy we divide by the difference in parts: the 14 cm is the gap between the two lengths. The gap is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 - 3 = 2"
+        },
+        {
+          "type": "text",
+          "text": " parts, not 8 parts.\n\nJoining two ratios. If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a:b = 2:3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b:c = 4:5"
+        },
+        {
+          "type": "text",
+          "text": ", the term "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " is 3 parts in one ratio and 4 parts in the other. Make it the same number, using the LCM of 3 and 4, which is 12."
+        },
+        {
+          "type": "display_math",
+          "latex": "a:b = 8:12 \\;(\\times 4), \\qquad b:c = 12:15 \\;(\\times 3), \\qquad a:b:c = 8:12:15"
+        },
+        {
+          "type": "text",
+          "text": "Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a:c = 8:15"
+        },
+        {
+          "type": "text",
+          "text": ". Check that the joined ratio is still in its simplest form: the HCF of 8, 12 and 15 is 1."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-02-example-4",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 4: from a difference to a sum",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two ribbons have lengths in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.72:1.2"
+        },
+        {
+          "type": "text",
+          "text": ". The longer ribbon is 14 cm longer than the shorter one. Find the total length of the two ribbons."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Simplify the ratio first. Multiply by 100, then divide by the HCF, 24."
+            },
+            {
+              "type": "display_math",
+              "latex": "0.72:1.2 = 72:120 = 3:5"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The difference is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5 - 3 = 2"
+            },
+            {
+              "type": "text",
+              "text": " parts."
+            },
+            {
+              "type": "display_math",
+              "latex": "2 \\text{ parts} = 14 \\text{ cm}, \\qquad 1 \\text{ part} = 7 \\text{ cm}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "The total is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 + 5 = 8"
+            },
+            {
+              "type": "text",
+              "text": " parts."
+            },
+            {
+              "type": "display_math",
+              "latex": "8 \\times 7 = 56 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "Why simplify first: with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.72:1.2"
+            },
+            {
+              "type": "text",
+              "text": " the \"parts\" are decimals. With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3:5"
+            },
+            {
+              "type": "text",
+              "text": " they are whole numbers, and the working is short."
+            }
+          ]
+        }
+      ],
+      "verification_note": "The ribbons are 3 × 7 = 21 cm and 5 × 7 = 35 cm. 35 − 21 = 14 (the given difference) and 21:35 = 3:5. Also 21 + 35 = 56."
+    },
+    {
+      "stable_key": "n2-02-check-sum",
+      "position": 14,
+      "type": "active_recall",
+      "title": "Quick check: from a difference to a sum",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Ani and Budi save money in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.45:0.75"
+        },
+        {
+          "type": "text",
+          "text": ". Budi saves Rp6000 more than Ani. How much do they save altogether, in rupiah? Type the number only, without \"Rp\", spaces, commas or dots, for example 15000."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "24000",
+        "canonical_latex": "24000",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "0.45:0.75 = 45:75 = 3:5"
+        },
+        {
+          "type": "text",
+          "text": ". The difference is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 - 3 = 2"
+        },
+        {
+          "type": "text",
+          "text": " parts "
+        },
+        {
+          "type": "inline_math",
+          "latex": "="
+        },
+        {
+          "type": "text",
+          "text": " Rp6000, so 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "="
+        },
+        {
+          "type": "text",
+          "text": " Rp3000. Altogether they save "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8 \\times 3000 = "
+        },
+        {
+          "type": "text",
+          "text": " Rp24000. A common wrong answer is Rp48000, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8 \\times 6000"
+        },
+        {
+          "type": "text",
+          "text": ", which treats the difference as 1 part. Another is Rp6000 itself, which is only the difference."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-02-example-5",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 5: join two ratios",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The masses of three bags "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " are such that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A:B = 2:3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B:C = 4:5"
+        },
+        {
+          "type": "text",
+          "text": ". Answer both parts.\n(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A:B:C"
+        },
+        {
+          "type": "text",
+          "text": " in its simplest form.\n(b) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A:C"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " is 3 parts in the first ratio and 4 parts in the second. The LCM of 3 and 4 is 12."
+            },
+            {
+              "type": "display_math",
+              "latex": "A:B = 2:3 = 8:12 \\;(\\times 4), \\qquad B:C = 4:5 = 12:15 \\;(\\times 3)"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Now "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " is 12 parts in both. Join them."
+            },
+            {
+              "type": "display_math",
+              "latex": "A:B:C = 8:12:15"
+            },
+            {
+              "type": "text",
+              "text": "The HCF of 8, 12 and 15 is 1, so this is the simplest form."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Leave out "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "A:C = 8:15"
+            },
+            {
+              "type": "text",
+              "text": "Why not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2:5"
+            },
+            {
+              "type": "text",
+              "text": ": the 2 and the 5 come from ratios with different-sized parts. Only after "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " is the same number can you compare "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " directly."
+            }
+          ]
+        }
+      ],
+      "verification_note": "8:12 = 2:3 (divide by 4) and 12:15 = 4:5 (divide by 3). Both given ratios are still true, so A:B:C = 8:12:15 is right."
+    },
+    {
+      "stable_key": "n2-02-example-6",
+      "position": 16,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): join, then use the ratio",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The numbers "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "q"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r"
+        },
+        {
+          "type": "text",
+          "text": " are such that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p:q = 1.5:2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "q:r = \\frac{5}{6}:\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p:q:r"
+        },
+        {
+          "type": "text",
+          "text": " in its simplest form.\n(b) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(p + r):q"
+        },
+        {
+          "type": "text",
+          "text": " in its simplest form.\n(c) Given that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p + q + r = 235"
+        },
+        {
+          "type": "text",
+          "text": ", find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "q"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Simplify each ratio first."
+            },
+            {
+              "type": "display_math",
+              "latex": "p:q = 1.5:2 = 15:20 = 3:4, \\qquad q:r = \\frac{5}{6}:\\frac{1}{2} = 5:3 \\;(\\times 6)"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "q"
+            },
+            {
+              "type": "text",
+              "text": " is 4 parts in one ratio and 5 parts in the other. The LCM of 4 and 5 is 20."
+            },
+            {
+              "type": "display_math",
+              "latex": "p:q = 15:20 \\;(\\times 5), \\qquad q:r = 20:12 \\;(\\times 4), \\qquad p:q:r = 15:20:12"
+            },
+            {
+              "type": "text",
+              "text": "The HCF of 15, 20 and 12 is 1."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Think of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p"
+            },
+            {
+              "type": "text",
+              "text": " as 15 parts, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q"
+            },
+            {
+              "type": "text",
+              "text": " as 20 parts and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r"
+            },
+            {
+              "type": "text",
+              "text": " as 12 parts. Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p + r"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15 + 12 = 27"
+            },
+            {
+              "type": "text",
+              "text": " parts."
+            },
+            {
+              "type": "display_math",
+              "latex": "(p + r):q = 27:20"
+            },
+            {
+              "type": "text",
+              "text": "The HCF of 27 and 20 is 1, so this is the simplest form.\nWhy parts work: every term is a number of the same-sized part. So we can add parts like we add apples."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p + q + r"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15 + 20 + 12 = 47"
+            },
+            {
+              "type": "text",
+              "text": " parts."
+            },
+            {
+              "type": "display_math",
+              "latex": "47 \\text{ parts} = 235, \\qquad 1 \\text{ part} = 235 \\div 47 = 5"
+            },
+            {
+              "type": "display_math",
+              "latex": "q = 20 \\times 5 = 100"
+            },
+            {
+              "type": "text",
+              "text": "Check the division by hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "47 \\times 5 = 235"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "p = 15 × 5 = 75, q = 100 and r = 12 × 5 = 60. Then 75 + 100 + 60 = 235. Also 75:100 = 3:4 = 1.5:2, and 100:60 = 5:3 = (5/6):(1/2). Both given ratios are true. For (b): 75 + 60 = 135, and 135:100 = 27:20."
+    },
+    {
+      "stable_key": "n2-02-mistakes",
+      "position": 17,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: stopping too early.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "48:72 = 24:36"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: 24 and 36 still have the common factor 12. The simplest form is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2:3"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: check that the HCF of your terms is 1.\n\nMistake 2: simplifying three terms two at a time.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "12:18:27"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12:18 = 2:3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "18:27 = 2:3"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2:3:3"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: 18 was divided by 6 in the first part and by 9 in the second. Divide all three terms by their HCF, 3: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4:6:9"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: multiply your answer back by one number. You must get every original term.\n\nMistake 3: treating hours and minutes like decimals.\nWrong working: \"2 hours 15 minutes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 2.15"
+        },
+        {
+          "type": "text",
+          "text": " hours.\"\nWhy it is wrong: 1 hour is 60 minutes, so 2 hours 15 minutes is 135 minutes (or 2.25 hours).\nHow to spot it: always change time into minutes before you write the ratio.\n\nMistake 4: mixing units.\nWrong working: \"750 g : 1.2 kg "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 750:1.2"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: change 1.2 kg into 1200 g first. Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "750:1200 = 5:8"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: write the unit next to each number before you start.\n\nMistake 5: multiplying only one term.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.36:1.5 = 36:1.5"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: multiply every term by 100: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "36:150"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the first term divided by the second must give the same value before and after.\n\nMistake 6: not multiplying by enough.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.36:1.5 = 3.6:15"
+        },
+        {
+          "type": "text",
+          "text": " ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\times 10"
+        },
+        {
+          "type": "text",
+          "text": ").\"\nWhy it is wrong: 3.6 is not a whole number. 0.36 has two decimal places, so multiply by 100.\nHow to spot it: after clearing decimals, there must be no decimal point left.\n\nMistake 7: reading a percentage as a whole number.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "40\\% : 0.6 = 40:0.6 = 400:6 = 200:3"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "40\\% = 0.4"
+        },
+        {
+          "type": "text",
+          "text": ". So the ratio is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.4:0.6 = 2:3"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: change every percentage into a decimal first.\n\nMistake 8: dividing a difference by the total number of parts.\nWrong working: \"The ratio is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3:5"
+        },
+        {
+          "type": "text",
+          "text": " and the difference is 14 cm, so 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 14 \\div 8"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the difference is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 - 3 = 2"
+        },
+        {
+          "type": "text",
+          "text": " parts. So 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 14 \\div 2 = 7"
+        },
+        {
+          "type": "text",
+          "text": " cm.\nHow to spot it: check your two amounts. Their difference must be the given difference."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-02-exam-tips",
+      "position": 18,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"In its simplest form\" means whole numbers with HCF 1, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3:4:7"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6:8:14"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:1.5"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"In simplest whole-number terms\" means the same thing.\n• \"The ratio of A to B\" means A first. Keep the order of the words.\n• Look for units in the question. Change them before you write the ratio.\n• \"Differ by\" or \"more than\" gives a difference. Divide it by the difference in parts.\n\nLayout. Write the names above the terms, such as \"film : cartoon\". Write each step on a new line: same units, clear decimals or fractions, divide by the HCF.\n\nCheck your answer by hand:\n1. Every term is a whole number.\n2. The HCF of the terms is 1. Try 2, 3, 5, 7 and any other prime that divides the smallest term.\n3. Multiply your answer back by one number. You must get the ratio you started with (after the units and decimals are cleared).\n4. Divide the first term by the second, before and after. The value must be the same.\n\nTyping answers. Type a ratio with colons, for example 3:4 or 3:4:7. Type an amount as a number only, for example 24000, without \"Rp\", spaces, commas or dots."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-02-check-challenge",
+      "position": 19,
+      "type": "active_recall",
+      "title": "Challenge check: join two ratios",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The numbers "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " are such that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a:b = \\frac{3}{4}:1"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b:c = 0.6:0.9"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a:b:c"
+        },
+        {
+          "type": "text",
+          "text": " in its simplest form. Type the ratio with colons, for example 3:4 or 3:4:7. Use whole numbers only."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_ratio",
+        "canonical_expression": "3:4:6",
+        "canonical_latex": "3:4:6",
+        "variables": [],
+        "domain_constraints": [
+          "positive ratio terms"
+        ],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "terms": 3,
+          "require_simplest_integer_terms": true
+        }
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "a:b = \\frac{3}{4}:1 = 3:4"
+        },
+        {
+          "type": "text",
+          "text": " ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\times 4"
+        },
+        {
+          "type": "text",
+          "text": "). "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b:c = 0.6:0.9 = 6:9 = 2:3"
+        },
+        {
+          "type": "text",
+          "text": ". Now "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " is 4 parts and 2 parts. Make it 4 in both: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b:c = 4:6"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a:b:c = 3:4:6"
+        },
+        {
+          "type": "text",
+          "text": ", and the HCF is 1. A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3:4:3"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3:2:3"
+        },
+        {
+          "type": "text",
+          "text": ", which joins the ratios before the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " terms are the same."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-02-summary",
+      "position": 20,
+      "type": "summary",
+      "title": "Summary: simplest form on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Simplest form: every term is a whole number and the HCF of all the terms is 1. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "48:72 = 2:3"
+        },
+        {
+          "type": "text",
+          "text": " (divide by the HCF, 24).\n\nThree terms: divide all three terms by the HCF of all three. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30:45:75 = 2:3:5"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nUnits: change to the same unit first. Time: 2 hours 15 minutes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 135"
+        },
+        {
+          "type": "text",
+          "text": " minutes, not 2.15 hours.\n\nDecimals: multiply every term by 10, 100 or 1000 (look at the most decimal places). "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.36:1.5 = 36:150 = 6:25"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nFractions and mixed numbers: change mixed numbers into improper fractions, then multiply by the LCM of the bottoms. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}:1\\frac{1}{6} = 9:14"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nPercentages: change them into decimals first. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "40\\%:0.6 = 0.4:0.6 = 2:3"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nDifference to sum: 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "="
+        },
+        {
+          "type": "text",
+          "text": " difference "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\div"
+        },
+        {
+          "type": "text",
+          "text": " difference in parts.\n\nJoining ratios: make the shared term the same with the LCM, then join: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2:3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4:5"
+        },
+        {
+          "type": "text",
+          "text": " give "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8:12:15"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWatch out for: stopping before the HCF is 1, simplifying three terms two at a time, hours written as decimals, mixed units, and multiplying only one term."
         }
       ]
     }
@@ -207,9 +1996,9 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-10T18:45:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
-    "reviewed_at": "2026-10-11T19:45:09+08:00",
-    "reviewed_by": "William Edward Sugiharto",
-    "review_notes": "Approved for Mathematics and editorial review."
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Revision 2: full lesson notes rewritten to the pilot standard (December 2026), building on N2 Lesson 1. The lesson was published at revision 1, so it goes back to draft for new approval. No diagram: the ratio working is shown in KaTeX tables. Awaiting founder approval and Mathematics and editorial review."
   }
 }

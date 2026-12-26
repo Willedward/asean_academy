@@ -1,178 +1,116 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "n2-lesson-03",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n2",
   "position": 3,
-  "status": "published",
+  "status": "draft",
   "title": "Problems involving ratio",
-  "summary": "Model sharing, scaling, linked ratios and changing quantities by representing each ratio term as a number of equal parts.",
+  "summary": "Solve ratio problems with equal parts: share a total, find amounts from one quantity or a difference, and work out before-and-after problems by finding what stays the same, including transfers, ages and mixtures, checking every answer by hand.",
   "outcomes": [
     "2.3"
   ],
   "prerequisite_lessons": [
     "n2-lesson-02"
   ],
-  "estimated_minutes": 40,
+  "estimated_minutes": 60,
   "objectives": [
-    "Divide a total or a difference in a stated ratio.",
-    "Scale recipes and linked comparisons with a consistent part value.",
-    "Reconstruct original quantities after transfers, additions or removals change a ratio."
+    "Share a total in a ratio of two or three terms, and find the other amounts from one known amount or from a difference.",
+    "Solve before-and-after ratio problems by finding the quantity, the total or the difference that stays the same.",
+    "Combine two mixtures and find how much to add to reach a new ratio, checking the answer against the story."
   ],
   "mastery_policy_key": "n2-default-v1",
   "sections": [
     {
-      "stable_key": "ratio-parts-model",
+      "stable_key": "n2-03-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Turn ratio terms into equal parts",
+      "title": "Key ideas: think in equal parts",
       "blocks": [
         {
           "type": "text",
-          "text": "If three quantities are in the ratio "
+          "text": "A ratio tells us how many equal parts each quantity has. If Ani, Budi and Citra share money in the ratio "
         },
         {
           "type": "inline_math",
-          "latex": "a:b:c"
+          "latex": "2:3:4"
         },
         {
           "type": "text",
-          "text": ", write them as "
+          "text": ", then Ani gets 2 parts, Budi gets 3 parts and Citra gets 4 parts. Every part is the same amount.\n\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n2-lesson-03-parts"
+        },
+        {
+          "type": "text",
+          "text": "The picture shows Rp360000 shared in the ratio "
         },
         {
           "type": "inline_math",
-          "latex": "ak,bk,ck"
+          "latex": "2:3:4"
         },
         {
           "type": "text",
-          "text": " for one positive part value "
+          "text": ". There are "
         },
         {
           "type": "inline_math",
-          "latex": "k"
+          "latex": "2 + 3 + 4 = 9"
         },
         {
           "type": "text",
-          "text": ". A known total gives "
+          "text": " parts, so each part is "
         },
         {
           "type": "inline_math",
-          "latex": "(a+b+c)k"
+          "latex": "360000 \\div 9 = 40000"
         },
         {
           "type": "text",
-          "text": ". A known difference gives the difference between the relevant coefficients multiplied by "
-        },
-        {
-          "type": "inline_math",
-          "latex": "k"
-        },
-        {
-          "type": "text",
-          "text": ". Keep labels beside the parts so the final value answers the correct quantity."
+          "text": " rupiah.\n\nWhy parts work: once we know the value of 1 part, we can find every amount. So in almost every ratio problem, the aim is to find 1 part.\n\nWhat the question gives you decides how you find 1 part:\n• a total: divide it by the total number of parts.\n• one amount: divide it by that quantity's own number of parts.\n• a difference: divide it by the difference in parts.\n• a change (before and after): find what stays the same first. This comes later in the lesson.\n\nAlways label the parts, such as \"Ani : Budi : Citra\". Then you answer the quantity the question asks for."
         }
       ]
     },
     {
-      "stable_key": "sharing-total-example",
+      "stable_key": "n2-03-method",
       "position": 2,
-      "type": "worked_example",
-      "title": "Worked example: divide a total among three groups",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "A sum of S$252 is shared among A, B and C in the ratio "
-        },
-        {
-          "type": "inline_math",
-          "latex": "3:4:5"
-        },
-        {
-          "type": "text",
-          "text": ". Find C's share."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Count the total number of equal parts."
-            },
-            {
-              "type": "display_math",
-              "latex": "3+4+5=12"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Find the value of one part."
-            },
-            {
-              "type": "display_math",
-              "latex": "252\\div12=21"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "C receives 5 parts."
-            },
-            {
-              "type": "display_math",
-              "latex": "5\\times21=105"
-            }
-          ]
-        }
-      ],
-      "verification_note": "The three shares are 63, 84 and 105; they add to 252 and have ratio 3:4:5."
-    },
-    {
-      "stable_key": "scaling-and-linked-ratios",
-      "position": 3,
       "type": "explanation",
-      "title": "Scale and link ratios",
+      "title": "A method that works every time: equal parts",
       "blocks": [
         {
           "type": "text",
-          "text": "For a recipe or map scale, find the multiplier connecting a known amount to the required amount and apply it to every linked quantity. To combine two ratios that share a quantity, scale both ratios until the shared term has the same number of parts, then join the remaining terms. The shared quantity is counted once."
+          "text": "Step 1. Write the names above the ratio, in the order of the question. Simplify the ratio if you can (Lesson 2).\nStep 2. Find what the question gives: a total, one amount, a difference, or a change.\nStep 3. Write the number of parts that matches the given amount. For a total, add the parts. For a difference, subtract the parts.\nStep 4. Find 1 part: given amount "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\div"
+        },
+        {
+          "type": "text",
+          "text": " number of parts.\nStep 5. Multiply 1 part by the number of parts the question asks for.\nStep 6. Check: put your amounts back into the story. The total, the difference and the ratio must all be right."
         }
       ]
     },
     {
-      "stable_key": "changed-ratio-example",
-      "position": 4,
+      "stable_key": "n2-03-example-1",
+      "position": 3,
       "type": "worked_example",
-      "title": "Worked example: reconstruct a changed ratio",
+      "title": "Example 1 (basic): share a total",
       "prompt": [
         {
           "type": "text",
-          "text": "The ratio of red to blue beads is "
+          "text": "Rp360000 is shared among Ani, Budi and Citra in the ratio "
         },
         {
           "type": "inline_math",
-          "latex": "3:5"
+          "latex": "2:3:4"
         },
         {
           "type": "text",
-          "text": ". After 12 red beads are added, the ratio becomes "
-        },
-        {
-          "type": "inline_math",
-          "latex": "1:1"
-        },
-        {
-          "type": "text",
-          "text": ". Find the original total number of beads."
+          "text": ". Find how much each person gets."
         }
       ],
       "steps": [
@@ -181,23 +119,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the original numbers be "
+              "text": "Add the parts."
             },
             {
-              "type": "inline_math",
-              "latex": "3k"
-            },
-            {
-              "type": "text",
-              "text": " red and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5k"
-            },
-            {
-              "type": "text",
-              "text": " blue."
+              "type": "display_math",
+              "latex": "2 + 3 + 4 = 9 \\text{ parts}"
             }
           ]
         },
@@ -206,11 +132,27 @@
           "content": [
             {
               "type": "text",
-              "text": "The new 1:1 ratio means the two quantities are equal."
+              "text": "Find 1 part. By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "36 \\div 9 = 4"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360000 \\div 9 = 40000"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "3k+12=5k"
+              "latex": "1 \\text{ part} = \\text{Rp}40000"
             }
           ]
         },
@@ -219,45 +161,45 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve for one part, then find the original total."
+              "text": "Multiply by each person's parts."
             },
             {
               "type": "display_math",
-              "latex": "12=2k\\Rightarrow k=6"
+              "latex": "\\text{Ani} = 2 \\times 40000 = \\text{Rp}80000, \\quad \\text{Budi} = 3 \\times 40000 = \\text{Rp}120000, \\quad \\text{Citra} = 4 \\times 40000 = \\text{Rp}160000"
             },
             {
-              "type": "display_math",
-              "latex": "3k+5k=8k=48"
+              "type": "text",
+              "text": "Why divide by 9 and not by 3: the money is shared among all the parts, and there are 9 parts altogether."
             }
           ]
         }
       ],
-      "verification_note": "Originally there are 18 red and 30 blue beads; adding 12 red beads gives 30:30, which is 1:1."
+      "verification_note": "Add the shares: 80000 + 120000 + 160000 = 360000. The ratio 80000:120000:160000 = 2:3:4 (divide by 40000). Citra has the most parts and the most money."
     },
     {
-      "stable_key": "ratio-problem-recall",
-      "position": 5,
+      "stable_key": "n2-03-check-share",
+      "position": 4,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: share a total",
       "prompt": [
         {
           "type": "text",
-          "text": "S$84 is divided in the ratio "
+          "text": "Rp300000 is shared among three friends in the ratio "
         },
         {
           "type": "inline_math",
-          "latex": "2:5"
+          "latex": "4:5:6"
         },
         {
           "type": "text",
-          "text": ". Find the smaller share."
+          "text": ". Find the middle share, in rupiah. Type the number only, without \"Rp\", spaces, commas or dots, for example 15000."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "24",
-        "canonical_latex": "24",
+        "canonical_answer": "100000",
+        "canonical_latex": "100000",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -266,30 +208,2009 @@
       "feedback": [
         {
           "type": "text",
-          "text": "There are 7 equal parts. Each part is S$12, so the smaller share is 2 \u00d7 S$12 = S$24."
+          "text": "There are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 + 5 + 6 = 15"
+        },
+        {
+          "type": "text",
+          "text": " parts. 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 300000 \\div 15 = 20000"
+        },
+        {
+          "type": "text",
+          "text": ". The middle share is 5 parts: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 \\times 20000 = 100000"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 60000, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "300000 \\div 5"
+        },
+        {
+          "type": "text",
+          "text": ", which divides by the middle term instead of by the total number of parts."
         }
       ]
     },
     {
-      "stable_key": "ratio-problem-summary",
-      "position": 6,
-      "type": "summary",
-      "title": "Problem-solving checklist",
+      "stable_key": "n2-03-amount-difference",
+      "position": 5,
+      "type": "explanation",
+      "title": "One amount known, or a difference known",
       "blocks": [
         {
           "type": "text",
-          "text": "Label the ratio terms, represent each quantity with a common part value, translate the known total or change into an equation, solve for one part, answer the named quantity with its unit, and substitute back into the story to verify the total and final ratio."
+          "text": "One amount known. Match the amount with its own term. If red pens : blue pens "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 4:9"
+        },
+        {
+          "type": "text",
+          "text": " and there are 36 blue pens, then 9 parts "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 36"
+        },
+        {
+          "type": "text",
+          "text": ". So 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 4"
+        },
+        {
+          "type": "text",
+          "text": ", and there are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 4 = 16"
+        },
+        {
+          "type": "text",
+          "text": " red pens.\nWhy match carefully: 36 is the number of blue pens, so it belongs to the 9 parts, not to the 4 parts.\n\nA difference known. If boys : girls "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 5:8"
+        },
+        {
+          "type": "text",
+          "text": " and there are 18 more girls than boys, then the girls have "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8 - 5 = 3"
+        },
+        {
+          "type": "text",
+          "text": " more parts. So 3 parts "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 18"
+        },
+        {
+          "type": "text",
+          "text": ", and 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 6"
+        },
+        {
+          "type": "text",
+          "text": ".\nWhy subtract the parts: the 18 is the gap between the two amounts. The gap is the extra parts, not all the parts.\n\nSometimes the question asks for the total. Find 1 part first, then multiply by the total number of parts."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-03-example-2",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Example 2: one amount, and a difference",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) The ratio of red pens to blue pens in a box is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4:9"
+        },
+        {
+          "type": "text",
+          "text": ". There are 36 blue pens. How many pens are there altogether?\n(b) The ratio of boys to girls in a club is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5:8"
+        },
+        {
+          "type": "text",
+          "text": ". There are 18 more girls than boys. How many members does the club have?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The 36 blue pens are 9 parts."
+            },
+            {
+              "type": "display_math",
+              "latex": "9 \\text{ parts} = 36, \\qquad 1 \\text{ part} = 4"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Altogether there are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4 + 9 = 13"
+            },
+            {
+              "type": "text",
+              "text": " parts."
+            },
+            {
+              "type": "display_math",
+              "latex": "13 \\times 4 = 52 \\text{ pens}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The girls have "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8 - 5 = 3"
+            },
+            {
+              "type": "text",
+              "text": " more parts than the boys."
+            },
+            {
+              "type": "display_math",
+              "latex": "3 \\text{ parts} = 18, \\qquad 1 \\text{ part} = 6"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "The club has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5 + 8 = 13"
+            },
+            {
+              "type": "text",
+              "text": " parts."
+            },
+            {
+              "type": "display_math",
+              "latex": "13 \\times 6 = 78 \\text{ members}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Red pens: 4 × 4 = 16. Blue: 36. 16 + 36 = 52, and 16:36 = 4:9 (divide by 4). (b) Boys: 5 × 6 = 30. Girls: 8 × 6 = 48. 48 − 30 = 18, and 30 + 48 = 78."
+    },
+    {
+      "stable_key": "n2-03-check-difference",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Quick check: from a difference",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The ratio of Dani's stickers to Eka's stickers is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4:7"
+        },
+        {
+          "type": "text",
+          "text": ". Eka has 27 more stickers than Dani. How many stickers do they have altogether? Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "99",
+        "canonical_latex": "99",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Eka has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7 - 4 = 3"
+        },
+        {
+          "type": "text",
+          "text": " more parts. 3 parts "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 27"
+        },
+        {
+          "type": "text",
+          "text": ", so 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 9"
+        },
+        {
+          "type": "text",
+          "text": ". Altogether there are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 + 7 = 11"
+        },
+        {
+          "type": "text",
+          "text": " parts: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "11 \\times 9 = 99"
+        },
+        {
+          "type": "text",
+          "text": ". Check: Dani has 36 and Eka has 63, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "63 - 36 = 27"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 27, which is only the difference. Another is 297, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "11 \\times 27"
+        },
+        {
+          "type": "text",
+          "text": ". Divide the difference by the difference in parts, 3."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-03-before-after",
+      "position": 8,
+      "type": "explanation",
+      "title": "Before and after: find what stays the same",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a \"before and after\" problem, a ratio changes because something is added, taken away or moved. The trick is to find what does not change. Then make it the same number of parts in both ratios."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l} \\text{what happens} & \\text{what stays the same} \\\\ \\hline \\text{only one quantity changes} & \\text{the other quantity} \\\\ \\text{one person gives to another} & \\text{the total} \\\\ \\text{the same amount is added to both (ages)} & \\text{the difference} \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Why this works: the parts in the two ratios may have different sizes. When the unchanged amount has the same number of parts in both ratios, the parts are the same size. Then we can compare them.\n\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n2-lesson-03-transfer"
+        },
+        {
+          "type": "text",
+          "text": "The picture shows a transfer. Andi and Beni have money in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7:5"
+        },
+        {
+          "type": "text",
+          "text": ". Andi gives Rp12000 to Beni, and the ratio becomes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5:7"
+        },
+        {
+          "type": "text",
+          "text": ". The total is 12 parts both times, so the parts are the same size. Andi lost 2 parts, and those 2 parts are the Rp12000.\n\nIf the totals are different numbers of parts, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3:2"
+        },
+        {
+          "type": "text",
+          "text": " (5 parts) and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:1"
+        },
+        {
+          "type": "text",
+          "text": " (2 parts), make them the same with the LCM: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3:2 = 6:4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:1 = 5:5"
+        },
+        {
+          "type": "text",
+          "text": ". Now both totals are 10 parts.\n\nSometimes both quantities change by different amounts, and nothing stays the same. Then use the parts of the first ratio and look at the gap. For example, boys and girls are in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7:4"
+        },
+        {
+          "type": "text",
+          "text": ". Then 10 boys leave and 8 girls join, and now the numbers are equal. At first the boys had 3 more parts than the girls. Taking away 10 boys and adding 8 girls closes this gap. So the 3 parts are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 + 8 = 18"
+        },
+        {
+          "type": "text",
+          "text": " children, and 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 6"
+        },
+        {
+          "type": "text",
+          "text": ". At first there were "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7 \\times 6 = 42"
+        },
+        {
+          "type": "text",
+          "text": " boys and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 6 = 24"
+        },
+        {
+          "type": "text",
+          "text": " girls. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "42 - 10 = 32"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "24 + 8 = 32"
+        },
+        {
+          "type": "text",
+          "text": ", which are equal."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-03-example-3",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: only one quantity changes",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A box has mangoes and apples in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2:5"
+        },
+        {
+          "type": "text",
+          "text": ". After 18 more mangoes are put in, the ratio becomes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4:5"
+        },
+        {
+          "type": "text",
+          "text": ". How many fruits were in the box at first?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Only the mangoes change. The apples stay the same. The apples are 5 parts in both ratios, so the parts are already the same size."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{before } 2:5, \\qquad \\text{after } 4:5"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The mangoes go up from 2 parts to 4 parts. The extra 2 parts are the 18 new mangoes."
+            },
+            {
+              "type": "display_math",
+              "latex": "2 \\text{ parts} = 18, \\qquad 1 \\text{ part} = 9"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "At first there were "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 + 5 = 7"
+            },
+            {
+              "type": "text",
+              "text": " parts."
+            },
+            {
+              "type": "display_math",
+              "latex": "7 \\times 9 = 63 \\text{ fruits}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "At first: 2 × 9 = 18 mangoes and 5 × 9 = 45 apples, 63 fruits. After: 18 + 18 = 36 mangoes and 45 apples. 36:45 = 4:5 (divide by 9). The story works."
+    },
+    {
+      "stable_key": "n2-03-example-4",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 4: one person gives to another",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Andi and Beni have money in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7:5"
+        },
+        {
+          "type": "text",
+          "text": ". Andi gives Rp12000 to Beni. Now the ratio is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5:7"
+        },
+        {
+          "type": "text",
+          "text": ". How much money did Andi have at first?\n(b) Citra and Dewi have money in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3:2"
+        },
+        {
+          "type": "text",
+          "text": ". Citra gives Rp8000 to Dewi. Now they have the same amount. How much money did Citra have at first?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Money only moves from Andi to Beni, so the total stays the same. Both ratios have "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7 + 5 = 12"
+            },
+            {
+              "type": "text",
+              "text": " parts, so the parts are the same size.\nAndi goes from 7 parts to 5 parts. He gave 2 parts."
+            },
+            {
+              "type": "display_math",
+              "latex": "2 \\text{ parts} = 12000, \\qquad 1 \\text{ part} = 6000, \\qquad \\text{Andi at first} = 7 \\times 6000 = \\text{Rp}42000"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The total stays the same again. But "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3:2"
+            },
+            {
+              "type": "text",
+              "text": " has 5 parts and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1:1"
+            },
+            {
+              "type": "text",
+              "text": " has 2 parts. The LCM of 5 and 2 is 10."
+            },
+            {
+              "type": "display_math",
+              "latex": "3:2 = 6:4, \\qquad 1:1 = 5:5"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Citra goes from 6 parts to 5 parts. She gave 1 part."
+            },
+            {
+              "type": "display_math",
+              "latex": "1 \\text{ part} = 8000, \\qquad \\text{Citra at first} = 6 \\times 8000 = \\text{Rp}48000"
+            },
+            {
+              "type": "text",
+              "text": "Why we cannot use "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3:2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1:1"
+            },
+            {
+              "type": "text",
+              "text": " directly: 1 part of the first ratio is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{5}"
+            },
+            {
+              "type": "text",
+              "text": " of the total, but 1 part of the second is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": " of the total. Those parts are not the same size."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) At first Andi has 42000 and Beni has 30000. After: 30000 and 42000, and 30000:42000 = 5:7. (b) At first Citra has 48000 and Dewi has 32000 (48000:32000 = 3:2). After: 40000 and 40000, the same amount."
+    },
+    {
+      "stable_key": "n2-03-check-unchanged",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: one quantity changes",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In a choir, the ratio of boys to girls is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3:4"
+        },
+        {
+          "type": "text",
+          "text": ". Then 10 more boys join, and the ratio becomes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5:4"
+        },
+        {
+          "type": "text",
+          "text": ". How many boys were in the choir at first? Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The girls stay the same, and they are 4 parts in both ratios. The boys go from 3 parts to 5 parts, so 2 parts "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 10"
+        },
+        {
+          "type": "text",
+          "text": " and 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 5"
+        },
+        {
+          "type": "text",
+          "text": ". At first there were "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 5 = 15"
+        },
+        {
+          "type": "text",
+          "text": " boys. Check: 15 boys and 20 girls; after, 25 boys and 20 girls, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25:20 = 5:4"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 25, which is the number of boys after the 10 join."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-03-example-5",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 5: ages, where the difference stays the same",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The ratio of Rina's age to her father's age is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2:7"
+        },
+        {
+          "type": "text",
+          "text": ". In 15 years, the ratio will be "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:2"
+        },
+        {
+          "type": "text",
+          "text": ". How old are Rina and her father now?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Both people get 15 years older, so the difference in their ages stays the same.\nNow the difference is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7 - 2 = 5"
+            },
+            {
+              "type": "text",
+              "text": " parts. Later it is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 - 1 = 1"
+            },
+            {
+              "type": "text",
+              "text": " part. Make the difference 5 parts in both ratios."
+            },
+            {
+              "type": "display_math",
+              "latex": "1:2 = 5:10 \\;(\\times 5)"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Rina goes from 2 parts now to 5 parts later. The extra 3 parts are the 15 years."
+            },
+            {
+              "type": "display_math",
+              "latex": "3 \\text{ parts} = 15, \\qquad 1 \\text{ part} = 5"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\text{Rina now} = 2 \\times 5 = 10, \\qquad \\text{father now} = 7 \\times 5 = 35"
+            },
+            {
+              "type": "text",
+              "text": "Why not the total: the total of the ages goes up by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15 + 15 = 30"
+            },
+            {
+              "type": "text",
+              "text": " years, so it is not the same. The difference does not change."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Now: 10 and 35, and 10:35 = 2:7. In 15 years: 25 and 50, and 25:50 = 1:2. The difference is 25 both times."
+    },
+    {
+      "stable_key": "n2-03-check-transfer",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: one person gives to another",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Wati and Yuni have money in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4:5"
+        },
+        {
+          "type": "text",
+          "text": ". Wati gives Rp6000 to Yuni. Now the ratio is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:2"
+        },
+        {
+          "type": "text",
+          "text": ". How much money did Wati have at first, in rupiah? Type the number only, without \"Rp\", spaces, commas or dots, for example 15000."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "24000",
+        "canonical_latex": "24000",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The total stays the same. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4:5"
+        },
+        {
+          "type": "text",
+          "text": " has 9 parts and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:2"
+        },
+        {
+          "type": "text",
+          "text": " has 3 parts, so write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:2 = 3:6"
+        },
+        {
+          "type": "text",
+          "text": ". Now both totals are 9 parts. Wati goes from 4 parts to 3 parts, so 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 6000"
+        },
+        {
+          "type": "text",
+          "text": ". At first Wati had "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 6000 = 24000"
+        },
+        {
+          "type": "text",
+          "text": ". Check: 24000 and 30000 at first; after, 18000 and 36000, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "18000:36000 = 1:2"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 8000, from using "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4:5"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:2"
+        },
+        {
+          "type": "text",
+          "text": " without making the totals the same."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-03-example-6",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): mixing two jugs",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Jug A has syrup and water in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:3"
+        },
+        {
+          "type": "text",
+          "text": ". Jug B has syrup and water in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2:3"
+        },
+        {
+          "type": "text",
+          "text": ". Sari pours 200 ml from jug A and 500 ml from jug B into an empty bottle.\n(a) Find the ratio of syrup to water in the bottle, in its simplest form.\n(b) How much water must she add to make the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:2"
+        },
+        {
+          "type": "text",
+          "text": "?\n(c) Instead of water, how much syrup could she add to make the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3:5"
+        },
+        {
+          "type": "text",
+          "text": "?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Work out the syrup and the water from each jug.\nJug A: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1 + 3 = 4"
+            },
+            {
+              "type": "text",
+              "text": " parts "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 200"
+            },
+            {
+              "type": "text",
+              "text": " ml, so 1 part "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 50"
+            },
+            {
+              "type": "text",
+              "text": " ml. Syrup "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 50"
+            },
+            {
+              "type": "text",
+              "text": " ml, water "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 150"
+            },
+            {
+              "type": "text",
+              "text": " ml.\nJug B: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 + 3 = 5"
+            },
+            {
+              "type": "text",
+              "text": " parts "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 500"
+            },
+            {
+              "type": "text",
+              "text": " ml, so 1 part "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 100"
+            },
+            {
+              "type": "text",
+              "text": " ml. Syrup "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 200"
+            },
+            {
+              "type": "text",
+              "text": " ml, water "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 300"
+            },
+            {
+              "type": "text",
+              "text": " ml."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add them up."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{syrup} = 50 + 200 = 250 \\text{ ml}, \\qquad \\text{water} = 150 + 300 = 450 \\text{ ml}"
+            },
+            {
+              "type": "display_math",
+              "latex": "250:450 = 25:45 = 5:9"
+            },
+            {
+              "type": "text",
+              "text": "Why we cannot add the ratios: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1:3"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2:3"
+            },
+            {
+              "type": "text",
+              "text": " describe different amounts (200 ml and 500 ml). Adding them would give "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3:6 = 1:2"
+            },
+            {
+              "type": "text",
+              "text": ", which is wrong."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Adding water does not change the syrup. Syrup stays 250 ml. For "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1:2"
+            },
+            {
+              "type": "text",
+              "text": ", the water must be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 250 = 500"
+            },
+            {
+              "type": "text",
+              "text": " ml."
+            },
+            {
+              "type": "display_math",
+              "latex": "500 - 450 = 50 \\text{ ml of water}"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Adding syrup does not change the water. Water stays 450 ml, and in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3:5"
+            },
+            {
+              "type": "text",
+              "text": " it is 5 parts. So 1 part "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 450 \\div 5 = 90"
+            },
+            {
+              "type": "text",
+              "text": " ml, and the syrup must be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 90 = 270"
+            },
+            {
+              "type": "text",
+              "text": " ml."
+            },
+            {
+              "type": "display_math",
+              "latex": "270 - 250 = 20 \\text{ ml of syrup}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 250 + 450 = 700 ml, which is 200 + 500. (b) 250:500 = 1:2. (c) 270:450 = 3:5 (divide by 90). In each part, the quantity that we did not add stayed the same."
+    },
+    {
+      "stable_key": "n2-03-mistakes",
+      "position": 15,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: dividing a total by one term.\nWrong working: \"Rp360000 in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2:3:4"
+        },
+        {
+          "type": "text",
+          "text": ": Ani gets "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360000 \\div 2"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the total is all "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 + 3 + 4 = 9"
+        },
+        {
+          "type": "text",
+          "text": " parts. 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 360000 \\div 9 = 40000"
+        },
+        {
+          "type": "text",
+          "text": ", so Ani gets 80000.\nHow to spot it: add your shares. They must make the total.\n\nMistake 2: matching an amount with the wrong term.\nWrong working: \"Red : blue "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 4:9"
+        },
+        {
+          "type": "text",
+          "text": " and there are 36 blue pens, so 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 36 \\div 4"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the 36 blue pens are 9 parts. 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 36 \\div 9 = 4"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: write the name of the quantity under its number of parts.\n\nMistake 3: dividing a difference by the total number of parts.\nWrong working: \"Boys : girls "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 5:8"
+        },
+        {
+          "type": "text",
+          "text": " with 18 more girls, so 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 18 \\div 13"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the 18 is the difference, which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8 - 5 = 3"
+        },
+        {
+          "type": "text",
+          "text": " parts. 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 6"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: check the difference of your two amounts.\n\nMistake 4: comparing parts of different sizes.\nWrong working: \"Citra : Dewi goes from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3:2"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:1"
+        },
+        {
+          "type": "text",
+          "text": ", so Citra gave 2 parts.\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3:2"
+        },
+        {
+          "type": "text",
+          "text": " has 5 parts and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:1"
+        },
+        {
+          "type": "text",
+          "text": " has 2 parts, so the parts are not the same size. Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6:4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5:5"
+        },
+        {
+          "type": "text",
+          "text": ": Citra gave 1 part.\nHow to spot it: the amount that stays the same must have the same number of parts in both ratios.\n\nMistake 5: forgetting that a transfer changes both amounts.\nWrong working: \"Andi gives Rp12000, so only Andi's amount changes.\"\nWhy it is wrong: Beni gets the Rp12000, so his amount goes up. The total stays the same.\nHow to spot it: in a transfer, one amount goes down and the other goes up by the same amount.\n\nMistake 6: adding years to only one person.\nWrong working: \"In 15 years Rina is 25 and her father is still 35.\"\nWhy it is wrong: everyone gets older by the same number of years. So the difference stays the same, not the total.\nHow to spot it: in an age problem, add the years to every person.\n\nMistake 7: adding the ratios of two mixtures.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2:3"
+        },
+        {
+          "type": "text",
+          "text": " mixed give "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3:6 = 1:2"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the ratios describe different volumes. Find the syrup and the water in millilitres first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "250:450 = 5:9"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: work with real amounts, not with ratios, when you mix.\n\nMistake 8: answering the wrong quantity.\nWrong working: \"How many boys were there at first? Answer: 25.\"\nWhy it is wrong: 25 is the number of boys after the change. At first there were 15.\nHow to spot it: read the question again, and look for words such as \"at first\", \"now\", \"altogether\" and \"each\"."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-03-exam-tips",
+      "position": 16,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Shared in the ratio\" means the shares add up to the total.\n• \"More than\" or \"fewer than\" gives a difference. Use the difference in parts.\n• \"At first\", \"in the end\" and \"now\" tell you which ratio the answer belongs to.\n• \"Gives to\", \"transfers\" or \"moves\" means the total stays the same.\n• \"In 5 years\" or \"5 years ago\" in an age problem means the difference stays the same.\n\nLayout. Write \"before\" and \"after\" ratios one above the other, with the names above them. Make the unchanged amount the same number of parts. Write \"1 part =\" on its own line.\n\nCheck your answer by hand:\n1. Work out every amount, before and after.\n2. Put them back into the story: the total, the difference and each ratio must be right.\n3. Simplify your amounts. They must give the ratios in the question.\n4. Ask whether the answer makes sense, for example a share smaller than the total.\n\nTyping answers. Type amounts as numbers only, for example 24000, without \"Rp\", spaces, commas or dots."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-03-check-challenge",
+      "position": 17,
+      "type": "active_recall",
+      "title": "Challenge check: ages",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The ratio of Dina's age to her mother's age is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:4"
+        },
+        {
+          "type": "text",
+          "text": ". In 18 years, the ratio will be "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:2"
+        },
+        {
+          "type": "text",
+          "text": ". How old is Dina's mother now? Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "36",
+        "canonical_latex": "36",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The difference in age stays the same. Now it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 - 1 = 3"
+        },
+        {
+          "type": "text",
+          "text": " parts. Later it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 - 1 = 1"
+        },
+        {
+          "type": "text",
+          "text": " part, so write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:2 = 3:6"
+        },
+        {
+          "type": "text",
+          "text": ". Dina goes from 1 part to 3 parts, so 2 parts "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 18"
+        },
+        {
+          "type": "text",
+          "text": " years and 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 9"
+        },
+        {
+          "type": "text",
+          "text": ". Her mother is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 9 = 36"
+        },
+        {
+          "type": "text",
+          "text": " now. Check: now 9 and 36 ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:4"
+        },
+        {
+          "type": "text",
+          "text": "); in 18 years 27 and 54 ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:2"
+        },
+        {
+          "type": "text",
+          "text": "). A common wrong answer is 54, which is the mother's age in 18 years. Another is 24, from using 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 18 \\div 3 = 6"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n2-03-summary",
+      "position": 18,
+      "type": "summary",
+      "title": "Summary: ratio problems on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Equal parts: a ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2:3:4"
+        },
+        {
+          "type": "text",
+          "text": " means 2, 3 and 4 equal parts. Find 1 part, then multiply.\n\nTotal given: 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "="
+        },
+        {
+          "type": "text",
+          "text": " total "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\div"
+        },
+        {
+          "type": "text",
+          "text": " (sum of the parts). Rp360000 in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2:3:4"
+        },
+        {
+          "type": "text",
+          "text": ": 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 360000 \\div 9 = 40000"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nOne amount given: divide it by its own number of parts. 36 blue pens are 9 parts, so 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 4"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nDifference given: divide it by the difference in parts. 18 more girls in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5:8"
+        },
+        {
+          "type": "text",
+          "text": ": 1 part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 18 \\div 3 = 6"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nBefore and after: find what stays the same, and make it the same number of parts in both ratios.\n• One quantity changes: the other stays the same.\n• One person gives to another: the total stays the same.\n• Ages: the difference stays the same.\n\nMixtures: find the real amounts of each part first, then add. Never add the ratios.\n\nWatch out for: dividing by one term, matching an amount with the wrong term, comparing parts of different sizes, and answering \"now\" when the question asks \"at first\"."
         }
       ]
     }
   ],
-  "assets": [],
+  "assets": [
+    {
+      "asset_key": "n2-lesson-03-parts",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/n2-lesson-03-parts-r3.svg",
+      "alt_text": "Equal parts picture. Ani has 2 squares, Budi has 3 squares and Citra has 4 squares. Each square is one part, worth 40000 rupiah. There are 9 squares, which make Rp360000.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "pictogram",
+        "lesson_key": "n2-lesson-03",
+        "template": "pictogram",
+        "inputs": {
+          "rows": [
+            {
+              "label": "Ani",
+              "count": 2
+            },
+            {
+              "label": "Budi",
+              "count": 3
+            },
+            {
+              "label": "Citra",
+              "count": 4
+            }
+          ],
+          "key": 40000,
+          "symbol": "■",
+          "show_key": false,
+          "title": "2 : 3 : 4. Each ■ is Rp40000",
+          "alt_text": "Equal parts picture. Ani has 2 squares, Budi has 3 squares and Citra has 4 squares. Each square is one part, worth 40000 rupiah. There are 9 squares, which make Rp360000."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "icon-0-0",
+            "kind": "icon",
+            "value": "40000",
+            "tag": "text",
+            "geometry": {
+              "x": "200",
+              "y": "124"
+            }
+          },
+          {
+            "key": "icon-0-1",
+            "kind": "icon",
+            "value": "40000",
+            "tag": "text",
+            "geometry": {
+              "x": "258",
+              "y": "124"
+            }
+          },
+          {
+            "key": "icon-1-0",
+            "kind": "icon",
+            "value": "40000",
+            "tag": "text",
+            "geometry": {
+              "x": "200",
+              "y": "194"
+            }
+          },
+          {
+            "key": "icon-1-1",
+            "kind": "icon",
+            "value": "40000",
+            "tag": "text",
+            "geometry": {
+              "x": "258",
+              "y": "194"
+            }
+          },
+          {
+            "key": "icon-1-2",
+            "kind": "icon",
+            "value": "40000",
+            "tag": "text",
+            "geometry": {
+              "x": "316",
+              "y": "194"
+            }
+          },
+          {
+            "key": "icon-2-0",
+            "kind": "icon",
+            "value": "40000",
+            "tag": "text",
+            "geometry": {
+              "x": "200",
+              "y": "264"
+            }
+          },
+          {
+            "key": "icon-2-1",
+            "kind": "icon",
+            "value": "40000",
+            "tag": "text",
+            "geometry": {
+              "x": "258",
+              "y": "264"
+            }
+          },
+          {
+            "key": "icon-2-2",
+            "kind": "icon",
+            "value": "40000",
+            "tag": "text",
+            "geometry": {
+              "x": "316",
+              "y": "264"
+            }
+          },
+          {
+            "key": "icon-2-3",
+            "kind": "icon",
+            "value": "40000",
+            "tag": "text",
+            "geometry": {
+              "x": "374",
+              "y": "264"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "a1b211100fac6dfd857b596b9a7082c15d8553e668f1df8f1705c2769e651480",
+      "width": 720,
+      "height": 480
+    },
+    {
+      "asset_key": "n2-lesson-03-transfer",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/n2-lesson-03-transfer-r3.svg",
+      "alt_text": "Before and after picture. At first: Andi has 7 squares and Beni has 5 squares. After: Andi has 5 squares and Beni has 7 squares. Each square is one part, worth 6000 rupiah. The total is 12 squares both times, and Andi gives 2 squares, which is Rp12000, to Beni.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "pictogram",
+        "lesson_key": "n2-lesson-03",
+        "template": "pictogram",
+        "inputs": {
+          "rows": [
+            {
+              "label": "Andi first",
+              "count": 7
+            },
+            {
+              "label": "Beni first",
+              "count": 5
+            },
+            {
+              "label": "Andi after",
+              "count": 5
+            },
+            {
+              "label": "Beni after",
+              "count": 7
+            }
+          ],
+          "key": 6000,
+          "symbol": "■",
+          "show_key": false,
+          "title": "Total 12 parts. Each ■ is Rp6000",
+          "alt_text": "Before and after picture. At first: Andi has 7 squares and Beni has 5 squares. After: Andi has 5 squares and Beni has 7 squares. Each square is one part, worth 6000 rupiah. The total is 12 squares both times, and Andi gives 2 squares, which is Rp12000, to Beni."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "icon-0-0",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "200",
+              "y": "124"
+            }
+          },
+          {
+            "key": "icon-0-1",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "258",
+              "y": "124"
+            }
+          },
+          {
+            "key": "icon-0-2",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "316",
+              "y": "124"
+            }
+          },
+          {
+            "key": "icon-0-3",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "374",
+              "y": "124"
+            }
+          },
+          {
+            "key": "icon-0-4",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "432",
+              "y": "124"
+            }
+          },
+          {
+            "key": "icon-0-5",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "490",
+              "y": "124"
+            }
+          },
+          {
+            "key": "icon-0-6",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "548",
+              "y": "124"
+            }
+          },
+          {
+            "key": "icon-1-0",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "200",
+              "y": "194"
+            }
+          },
+          {
+            "key": "icon-1-1",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "258",
+              "y": "194"
+            }
+          },
+          {
+            "key": "icon-1-2",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "316",
+              "y": "194"
+            }
+          },
+          {
+            "key": "icon-1-3",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "374",
+              "y": "194"
+            }
+          },
+          {
+            "key": "icon-1-4",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "432",
+              "y": "194"
+            }
+          },
+          {
+            "key": "icon-2-0",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "200",
+              "y": "264"
+            }
+          },
+          {
+            "key": "icon-2-1",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "258",
+              "y": "264"
+            }
+          },
+          {
+            "key": "icon-2-2",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "316",
+              "y": "264"
+            }
+          },
+          {
+            "key": "icon-2-3",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "374",
+              "y": "264"
+            }
+          },
+          {
+            "key": "icon-2-4",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "432",
+              "y": "264"
+            }
+          },
+          {
+            "key": "icon-3-0",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "200",
+              "y": "334"
+            }
+          },
+          {
+            "key": "icon-3-1",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "258",
+              "y": "334"
+            }
+          },
+          {
+            "key": "icon-3-2",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "316",
+              "y": "334"
+            }
+          },
+          {
+            "key": "icon-3-3",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "374",
+              "y": "334"
+            }
+          },
+          {
+            "key": "icon-3-4",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "432",
+              "y": "334"
+            }
+          },
+          {
+            "key": "icon-3-5",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "490",
+              "y": "334"
+            }
+          },
+          {
+            "key": "icon-3-6",
+            "kind": "icon",
+            "value": "6000",
+            "tag": "text",
+            "geometry": {
+              "x": "548",
+              "y": "334"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "f8e9709725a978d4f49f773d8b9ff51d31092e7c5808dd2d9d61e9f6b234c5c3",
+      "width": 720,
+      "height": 480
+    }
+  ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-10T18:45:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
-    "reviewed_at": "2026-10-11T19:45:09+08:00",
-    "reviewed_by": "William Edward Sugiharto",
-    "review_notes": "Approved for Mathematics and editorial review."
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Revision 3: full lesson notes rewritten to the pilot standard (December 2026), building on N2 Lessons 1 and 2. The lesson was published at revision 2, so it goes back to draft for new approval. Before-and-after problems are solved with equal parts, not with equations, because algebra comes later in the course. Two diagrams: equal-parts pictures drawn with the checked pictogram template, regenerated from the content data with nextscholar-data-chart-svg-v1, with the rupiah value of each square in the titles. Awaiting founder approval and Mathematics and editorial review."
   }
 }

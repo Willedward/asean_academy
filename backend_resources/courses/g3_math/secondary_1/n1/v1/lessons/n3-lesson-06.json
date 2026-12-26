@@ -1,84 +1,320 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "n3-lesson-06",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n3",
   "position": 6,
   "status": "draft",
   "title": "Problems involving percentages",
-  "summary": "Model multi-step percentage problems involving profit, loss, discounts, taxes, budgets and mixtures while tracking the reference quantity at each step.",
+  "summary": "Solve percentage problems about money and mixtures: discounts, profit and loss, tax and service charges, commission, simple interest, spending \"of the rest\", and changing the percentage in a mixture, by naming the 100% at every step and working by hand.",
   "outcomes": [
     "3.6"
   ],
   "prerequisite_lessons": [
     "n3-lesson-05"
   ],
-  "estimated_minutes": 35,
+  "estimated_minutes": 55,
   "objectives": [
-    "Translate a percentage problem into quantities, reference bases and multipliers.",
-    "Solve multi-step applications involving money, budgets and mixtures.",
-    "Verify a solution using estimation, units and a forward calculation."
+    "Name the reference (the 100%) for discount, profit and loss, tax and service charge, commission and simple interest, and find each amount by hand.",
+    "Solve multi-step problems where a percentage is \"of the rest\", and find the amount at the start from the amount left.",
+    "Change the percentage in a mixture by finding the part that stays the same, and check every answer forwards."
   ],
   "mastery_policy_key": "n3-default-v1",
   "sections": [
     {
-      "stable_key": "percentage-problem-model",
+      "stable_key": "n3-06-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Label the base at every step",
+      "title": "Key ideas: name the 100% every time",
       "blocks": [
         {
           "type": "text",
-          "text": "Many errors come from using the correct percentage with the wrong base. Mark the quantity that represents 100% at each stage. Profit percentage commonly uses cost price as its base; discount uses marked price; tax is calculated on the price after any discount."
-        }
-      ]
-    },
-    {
-      "stable_key": "percentage-problem-strategy",
-      "position": 2,
-      "type": "explanation",
-      "title": "Build the calculation before evaluating it",
-      "blocks": [
+          "text": "Most mistakes in percentage problems come from the wrong reference. So for each percentage, ask: \"a percentage of what?\" That amount is the "
+        },
         {
-          "type": "text",
-          "text": "Write each increase or decrease as a multiplier and keep exact values until the last step. For mixtures or budgets, translate each statement separately, then combine the resulting amounts. Finally check that the units and size of the answer fit the context."
-        }
-      ]
-    },
-    {
-      "stable_key": "percentage-money-terms",
-      "position": 3,
-      "type": "explanation",
-      "title": "Words used in money problems",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Cost price is what a seller pays for an item; selling price is what the customer pays. Profit = selling price \u2212 cost price, and profit percentage uses the cost price as the base. The marked price is the price shown before any discount; a discount is a percentage of the marked price. A mark-up is a percentage added to the cost price to set the marked price."
+          "type": "inline_math",
+          "latex": "100\\%"
         },
         {
           "type": "text",
-          "text": "Commission is a percentage of the value of sales paid to the person who made them. A sales tax, such as Singapore\u2019s Goods and Services Tax (GST, 9%), is a percentage added to the price after any discount. Simple interest on a sum P at R% per year for T years is"
+          "text": ".\n\nTo find a percentage of an amount, multiply: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "35\\%"
+        },
+        {
+          "type": "text",
+          "text": " of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360 = \\frac{35}{100} \\times 360 = 126"
+        },
+        {
+          "type": "text",
+          "text": ". By hand: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": " is 36 and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5\\%"
+        },
+        {
+          "type": "text",
+          "text": " is 18, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "35\\% = 36 + 36 + 36 + 18 = 126"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMoney words and their "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": ":"
         },
         {
           "type": "display_math",
-          "latex": "I=\\frac{PRT}{100}"
+          "latex": "\\begin{array}{l|l|l} \\text{word} & \\text{what it means} & \\text{the } 100\\% \\\\ \\hline \\text{discount} & \\text{money taken off a price} & \\text{the marked price} \\\\ \\text{profit or loss} & \\text{selling price minus cost price} & \\text{the cost price} \\\\ \\text{tax, service charge} & \\text{money added to a price} & \\text{the price before it is added} \\\\ \\text{commission} & \\text{pay for selling} & \\text{the value of the sales} \\\\ \\text{simple interest} & \\text{money paid each year for saving} & \\text{the money saved at the start} \\end{array}"
         },
         {
           "type": "text",
-          "text": "For example, S$2000 at 3% per year for 4 years earns 2000 \u00d7 3 \u00d7 4 \u00f7 100 = S$240 interest."
+          "text": "The marked price is the price on the label. The cost price is what the shop pays. The selling price is what the customer pays. Profit "
+        },
+        {
+          "type": "inline_math",
+          "latex": "="
+        },
+        {
+          "type": "text",
+          "text": " selling price "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-"
+        },
+        {
+          "type": "text",
+          "text": " cost price. A loss is when the selling price is less than the cost price.\n\nWhy profit uses the cost price: the shop wants to know how much it gains compared with what it paid."
         }
       ]
     },
     {
-      "stable_key": "percentage-budget-example",
+      "stable_key": "n3-06-rest",
+      "position": 2,
+      "type": "explanation",
+      "title": "Of the whole, or of the rest?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read each percentage carefully. Is it a percentage of the whole amount, or of what is left?\n\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n3-lesson-06-spending"
+        },
+        {
+          "type": "text",
+          "text": "Dewi spends "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " of her money on books. Then she spends "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25\\%"
+        },
+        {
+          "type": "text",
+          "text": " of the rest on a meal.\nAfter the books, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "80\\%"
+        },
+        {
+          "type": "text",
+          "text": " of her money is left. The meal is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25\\%"
+        },
+        {
+          "type": "text",
+          "text": " of that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "80\\%"
+        },
+        {
+          "type": "text",
+          "text": ":"
+        },
+        {
+          "type": "display_math",
+          "latex": "25\\% \\text{ of } 80\\% = \\frac{1}{4} \\times 80\\% = 20\\% \\text{ of her money}"
+        },
+        {
+          "type": "text",
+          "text": "So she spends "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " on books and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " on a meal, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\% - 20\\% - 20\\% = 60\\%"
+        },
+        {
+          "type": "text",
+          "text": " is left. The pie chart shows these three parts.\n\nWhy the meal is not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25\\%"
+        },
+        {
+          "type": "text",
+          "text": " of her money: \"of the rest\" means the reference is the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "80\\%"
+        },
+        {
+          "type": "text",
+          "text": " that is left, not the whole "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWith multipliers: after the books "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.8"
+        },
+        {
+          "type": "text",
+          "text": " is left, and after the meal "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.75"
+        },
+        {
+          "type": "text",
+          "text": " of that is left. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.8 \\times 0.75 = 0.6"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60\\%"
+        },
+        {
+          "type": "text",
+          "text": " is left."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-06-method",
+      "position": 3,
+      "type": "explanation",
+      "title": "A method that works every time: percentage problems",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Step 1. Read each sentence. For each percentage, write its "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 2. Work in the same order as the story. Find each amount, or write each change as a multiplier.\nStep 3. Keep exact numbers. Round only at the end, if the question asks.\nStep 4. If you know the amount at the end, work back to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": " (Lesson 5).\nStep 5. Answer the question that is asked: the price paid, the profit, a percentage or an amount.\nStep 6. Check forwards with your answer, and check that the size makes sense."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-06-example-1",
       "position": 4,
       "type": "worked_example",
-      "title": "Worked example: percentages of a budget",
+      "title": "Example 1 (basic): a part and a discount",
       "prompt": [
         {
           "type": "text",
-          "text": "A club spends 35% of a S$2400 budget on equipment and 25% of the remainder on transport. How much remains?"
+          "text": "(a) A school has 360 students. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "35\\%"
+        },
+        {
+          "type": "text",
+          "text": " of them come to school by bus. How many students come by bus?\n(b) A bag has a marked price of Rp150000. It is sold at a "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30\\%"
+        },
+        {
+          "type": "text",
+          "text": " discount. Find the sale price."
         }
       ],
       "steps": [
@@ -87,11 +323,23 @@
           "content": [
             {
               "type": "text",
-              "text": "After equipment, 65% of the budget remains."
+              "text": "(a) The "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100\\%"
+            },
+            {
+              "type": "text",
+              "text": " is all 360 students."
             },
             {
               "type": "display_math",
-              "latex": "2400\\times0.65=1560"
+              "latex": "10\\% = 36, \\qquad 5\\% = 18, \\qquad 35\\% = 3 \\times 36 + 18 = 126"
+            },
+            {
+              "type": "text",
+              "text": "So 126 students come by bus."
             }
           ]
         },
@@ -100,150 +348,222 @@
           "content": [
             {
               "type": "text",
-              "text": "After transport, 75% of that remainder is left."
+              "text": "(b) The "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100\\%"
+            },
+            {
+              "type": "text",
+              "text": " is the marked price. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 150000 is 15000."
             },
             {
               "type": "display_math",
-              "latex": "1560\\times0.75=1170"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
+              "latex": "30\\% = 3 \\times 15000 = 45000, \\qquad 150000 - 45000 = 105000"
+            },
             {
               "type": "text",
-              "text": "S$1170 remains."
+              "text": "The sale price is Rp105000.\nOr with one multiplier (Lesson 4): "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.7 \\times 150000 = 105000"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
       ],
-      "verification_note": "S$1170 is 48.75% of the original budget, matching the combined multiplier 0.65 \u00d7 0.75 = 0.4875."
+      "verification_note": "(a) 126 is a little more than a third of 360 (which is 120), and 35% is a little more than a third. (b) The discount 45000 is 30% of 150000, because 45000 ÷ 150000 = 0.3."
     },
     {
-      "stable_key": "percentage-markup-example",
+      "stable_key": "n3-06-check-discount",
       "position": 5,
-      "type": "worked_example",
-      "title": "Worked example: mark-up, discount and profit",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "A shop buys a bag for S$80 and marks it up by 40%. It then sells the bag at a 15% discount on the marked price. Find the selling price and the profit as a percentage of the cost price."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Mark-up: the marked price is 140% of the cost price."
-            },
-            {
-              "type": "display_math",
-              "latex": "80\\times1.40=112"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Discount: the selling price is 85% of the marked price."
-            },
-            {
-              "type": "display_math",
-              "latex": "112\\times0.85=95.20"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "The profit is S$95.20 \u2212 S$80 = S$15.20. Use the cost price as the base."
-            },
-            {
-              "type": "display_math",
-              "latex": "\\frac{15.20}{80}\\times100\\%=19\\%"
-            }
-          ]
-        }
-      ],
-      "verification_note": "The overall multiplier is 1.40 \u00d7 0.85 = 1.19, which is a 19% profit, matching the answer."
-    },
-    {
-      "stable_key": "percentage-mixture-example",
-      "position": 6,
-      "type": "worked_example",
-      "title": "Worked example: change a concentration",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "A 500 ml drink is 30% juice. How much water must be added so that juice is 20% of the final drink?"
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Find the fixed amount of juice."
-            },
-            {
-              "type": "display_math",
-              "latex": "0.30\\times500=150\\text{ ml}"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Let the final volume be V. The 150 ml of juice is 20% of V."
-            },
-            {
-              "type": "display_math",
-              "latex": "0.20V=150\\quad\\Rightarrow\\quad V=750\\text{ ml}"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "Subtract the original volume."
-            },
-            {
-              "type": "display_math",
-              "latex": "750-500=250\\text{ ml}"
-            }
-          ]
-        }
-      ],
-      "verification_note": "After adding 250 ml of water, 150/750 = 0.20, so the final drink is 20% juice."
-    },
-    {
-      "stable_key": "percentage-profit-recall",
-      "position": 7,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: a sale price",
       "prompt": [
         {
           "type": "text",
-          "text": "An item costs S$200 and sells for S$230. Find the profit as a percentage of the cost price."
+          "text": "A book has a marked price of Rp85000. It is sold at a "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " discount. Find the sale price, in rupiah. Type the number only, without \"Rp\", spaces, commas or dots, for example 15000."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "15",
-        "canonical_latex": "15\\%",
+        "canonical_answer": "68000",
+        "canonical_latex": "68000",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": " of 85000 is 8500, so the discount is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\% = 17000"
+        },
+        {
+          "type": "text",
+          "text": ". The sale price is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "85000 - 17000 = 68000"
+        },
+        {
+          "type": "text",
+          "text": " rupiah. Or: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.8 \\times 85000 = 68000"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 17000, which is only the discount. Another is 102000, which adds the discount."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-06-example-2",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Example 2: profit and loss",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) A trader buys a fan for Rp250000 and sells it for Rp290000. Find the profit as a percentage of the cost price.\n(b) Pak Joko buys a phone for Rp1500000. He sells it at a loss of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Find the selling price."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The profit is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "290000 - 250000 = 40000"
+            },
+            {
+              "type": "text",
+              "text": ". The "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100\\%"
+            },
+            {
+              "type": "text",
+              "text": " is the cost price, Rp250000."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{40000}{250000} = \\frac{4}{25} = \\frac{16}{100} = 16\\%"
+            },
+            {
+              "type": "text",
+              "text": "Why not divide by 290000: profit is always compared with the cost price."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100\\%"
+            },
+            {
+              "type": "text",
+              "text": " is the cost price, Rp1500000. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1\\%"
+            },
+            {
+              "type": "text",
+              "text": " is 15000, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12\\% = 12 \\times 15000 = 180000"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "1500000 - 180000 = 1320000"
+            },
+            {
+              "type": "text",
+              "text": "The selling price is Rp1320000."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 16% of 250000 = 0.16 × 250000 = 40000, the profit. (b) A loss means the selling price is less than the cost price, and 1320000 < 1500000. Also 1320000 ÷ 1500000 = 0.88 = 88%, which is 100% − 12%."
+    },
+    {
+      "stable_key": "percentage-profit-recall",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Quick check: profit as a percentage",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A trader buys a bicycle for Rp1200000 and sells it for Rp1440000. Find the profit as a percentage of the cost price. Enter the number. You may type the % sign, for example 25 or 25%."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "20",
+        "canonical_latex": "20\\%",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -259,30 +579,1546 @@
       "feedback": [
         {
           "type": "text",
-          "text": "The profit is S$30. Cost price is the reference, so 30 \u00f7 200 \u00d7 100% = 15%."
+          "text": "The profit is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1440000 - 1200000 = 240000"
+        },
+        {
+          "type": "text",
+          "text": ". The reference is the cost price: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{240000}{1200000} = \\frac{24}{120} = \\frac{1}{5} = 20\\%"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is about 16.7%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{240000}{1440000}"
+        },
+        {
+          "type": "text",
+          "text": ", which uses the selling price. Another is 120%, which is the selling price as a percentage of the cost price."
         }
       ]
     },
     {
-      "stable_key": "percentage-problem-summary",
+      "stable_key": "n3-06-example-3",
       "position": 8,
-      "type": "summary",
-      "title": "Method checklist",
+      "type": "worked_example",
+      "title": "Example 3: a discount, then a tax",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A television has a marked price of Rp4000000. It is sold at a "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\%"
+        },
+        {
+          "type": "text",
+          "text": " discount. Then a "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": " tax is added to the sale price. Answer both parts.\n(a) Find the price the customer pays.\n(b) Is this the same as a "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5\\%"
+        },
+        {
+          "type": "text",
+          "text": " discount on the marked price? Explain."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Discount: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 4000000. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10\\%"
+            },
+            {
+              "type": "text",
+              "text": " is 400000 and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5\\%"
+            },
+            {
+              "type": "text",
+              "text": " is 200000, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15\\% = 600000"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{sale price} = 4000000 - 600000 = 3400000"
+            },
+            {
+              "type": "text",
+              "text": "Tax: the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100\\%"
+            },
+            {
+              "type": "text",
+              "text": " is now the sale price. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 3400000 is 340000."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{price paid} = 3400000 + 340000 = 3740000"
+            },
+            {
+              "type": "text",
+              "text": "The customer pays Rp3740000."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) No. A "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5\\%"
+            },
+            {
+              "type": "text",
+              "text": " discount would give "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4000000 - 200000 = 3800000"
+            },
+            {
+              "type": "text",
+              "text": ". The tax is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10\\%"
+            },
+            {
+              "type": "text",
+              "text": " of the smaller sale price, so it adds less than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10\\%"
+            },
+            {
+              "type": "text",
+              "text": " of the marked price.\nOverall multiplier: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.85 \\times 1.1 = 0.935"
+            },
+            {
+              "type": "text",
+              "text": ". The customer pays "
+            },
+            {
+              "type": "inline_math",
+              "latex": "93.5\\%"
+            },
+            {
+              "type": "text",
+              "text": " of the marked price, which is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6.5\\%"
+            },
+            {
+              "type": "text",
+              "text": " less."
+            }
+          ]
+        }
+      ],
+      "verification_note": "0.935 × 4000000 = 3740000, the same as (a). The order does not change the final price: 4000000 × 1.1 × 0.85 = 4400000 × 0.85 = 3740000 too."
+    },
+    {
+      "stable_key": "n3-06-example-4",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 4: commission and simple interest",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Ani earns a basic pay of Rp3000000 a month. She also earns a commission of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\%"
+        },
+        {
+          "type": "text",
+          "text": " of the value of her sales. In May her sales are Rp40000000. Find her total pay for May.\n(b) Pak Hadi saves Rp6000000 in a bank. The bank pays simple interest of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3.5\\%"
+        },
+        {
+          "type": "text",
+          "text": " per year. How much money does he have after 2 years?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100\\%"
+            },
+            {
+              "type": "text",
+              "text": " for the commission is the sales, Rp40000000. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1\\%"
+            },
+            {
+              "type": "text",
+              "text": " is 400000, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\% = 800000"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{total pay} = 3000000 + 800000 = 3800000"
+            },
+            {
+              "type": "text",
+              "text": "Ani's total pay is Rp3800000.\nWhy not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\%"
+            },
+            {
+              "type": "text",
+              "text": " of the basic pay: commission is a percentage of the sales.\nCommission above a sales level: sometimes the commission is paid only on the sales above a level, for example "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\%"
+            },
+            {
+              "type": "text",
+              "text": " of the sales above Rp10000000. Take the level away first, then find the percentage of what is left. If Ani had this deal:"
+            },
+            {
+              "type": "display_math",
+              "latex": "40000000 - 10000000 = 30000000, \\qquad 1\\% = 300000, \\qquad 2\\% = 600000"
+            },
+            {
+              "type": "text",
+              "text": "Her total pay would be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3000000 + 600000 = 3600000"
+            },
+            {
+              "type": "text",
+              "text": " rupiah. To work back from a total pay of Rp3600000: take away the basic pay to get the commission, 600000. Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\% = 600000"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1\\% = 300000"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100\\% = 30000000"
+            },
+            {
+              "type": "text",
+              "text": ", the sales above the level. Add the level back: the sales are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30000000 + 10000000 = 40000000"
+            },
+            {
+              "type": "text",
+              "text": " rupiah."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Simple interest means the bank pays the same interest every year, always on the money saved at the start."
+            },
+            {
+              "type": "display_math",
+              "latex": "1\\% \\text{ of } 6000000 = 60000, \\qquad 3.5\\% = 3.5 \\times 60000 = 210000 \\text{ per year}"
+            },
+            {
+              "type": "text",
+              "text": "For 2 years: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 210000 = 420000"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "6000000 + 420000 = 6420000"
+            },
+            {
+              "type": "text",
+              "text": "He has Rp6420000 after 2 years."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 800000 ÷ 40000000 = 8 ÷ 400 = 0.02 = 2%. (b) The interest each year, 210000, is a little more than 3% of 6000000, which is 180000, as 3.5% should be. Two years of interest is 420000, so the total is 6420000. Above a level: 2% of 30000000 is 600000, and 600000 ÷ 30000000 = 0.02 = 2%. Sales of 40000000 are 30000000 above the level of 10000000."
+    },
+    {
+      "stable_key": "n3-06-check-interest",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: simple interest",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Rina saves Rp1500000. The bank pays simple interest of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5\\%"
+        },
+        {
+          "type": "text",
+          "text": " per year. Find the interest she earns in 4 years, in rupiah. Type the number only, without \"Rp\", spaces, commas or dots, for example 15000."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "300000",
+        "canonical_latex": "300000",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The interest each year is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5\\%"
+        },
+        {
+          "type": "text",
+          "text": " of 1500000. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": " is 150000, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5\\%"
+        },
+        {
+          "type": "text",
+          "text": " is 75000. In 4 years: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 75000 = 300000"
+        },
+        {
+          "type": "text",
+          "text": " rupiah. A common wrong answer is 75000, which is the interest for only 1 year. Another is 1800000, which is the total money, not the interest."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-06-example-5",
+      "position": 11,
+      "type": "worked_example",
+      "title": "Example 5: of the rest",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Sinta spends "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " of her money on books. Then she spends "
+        },
+        {
+          "type": "inline_math",
+          "latex": "40\\%"
+        },
+        {
+          "type": "text",
+          "text": " of the rest on a meal. She has Rp240000 left. Answer all three parts.\n(a) What percentage of her money does she spend on the meal?\n(b) How much money did she have at first?\n(c) How much more does she spend on the meal than on the books?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) After the books, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "80\\%"
+            },
+            {
+              "type": "text",
+              "text": " is left. The meal is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40\\%"
+            },
+            {
+              "type": "text",
+              "text": " of the rest."
+            },
+            {
+              "type": "display_math",
+              "latex": "40\\% \\text{ of } 80\\% = \\frac{2}{5} \\times 80\\% = 32\\%"
+            },
+            {
+              "type": "text",
+              "text": "So the meal is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "32\\%"
+            },
+            {
+              "type": "text",
+              "text": " of her money."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) She has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100\\% - 20\\% - 32\\% = 48\\%"
+            },
+            {
+              "type": "text",
+              "text": " left. Work back (Lesson 5)."
+            },
+            {
+              "type": "display_math",
+              "latex": "48\\% = 240000, \\qquad 1\\% = 240000 \\div 48 = 5000, \\qquad 100\\% = 500000"
+            },
+            {
+              "type": "text",
+              "text": "She had Rp500000 at first."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Books: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 500000 "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 100000"
+            },
+            {
+              "type": "text",
+              "text": ". The rest is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "500000 - 100000 = 400000"
+            },
+            {
+              "type": "text",
+              "text": ". Meal: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 400000 "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 160000"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "160000 - 100000 = 60000"
+            },
+            {
+              "type": "text",
+              "text": "She spends Rp60000 more on the meal. This matches (a): "
+            },
+            {
+              "type": "inline_math",
+              "latex": "32\\% - 20\\% = 12\\%"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 500000 is 60000.\nWhy we change to amounts: the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20\\%"
+            },
+            {
+              "type": "text",
+              "text": " is of all her money and the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40\\%"
+            },
+            {
+              "type": "text",
+              "text": " is of the rest. They have different references, so change both into amounts (or into percentages of her money) before you compare."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Forwards: 500000 − 100000 = 400000 after the books. 400000 − 160000 = 240000 after the meal. This is the money in the question."
+    },
+    {
+      "stable_key": "n3-06-check-rest",
+      "position": 12,
+      "type": "active_recall",
+      "title": "Quick check: of the rest",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A club spends "
+        },
+        {
+          "type": "inline_math",
+          "latex": "40\\%"
+        },
+        {
+          "type": "text",
+          "text": " of its money on equipment. Then it spends "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25\\%"
+        },
+        {
+          "type": "text",
+          "text": " of the rest on transport. What percentage of its money is left? Enter the number. You may type the % sign, for example 25 or 25%."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "45",
+        "canonical_latex": "45\\%",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%",
+            "percent"
+          ],
+          "required": true
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "After the equipment, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60\\%"
+        },
+        {
+          "type": "text",
+          "text": " is left. Transport is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25\\%"
+        },
+        {
+          "type": "text",
+          "text": " of the rest: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{4} \\times 60\\% = 15\\%"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\% - 40\\% - 15\\% = 45\\%"
+        },
+        {
+          "type": "text",
+          "text": " is left. Or: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.6 \\times 0.75 = 0.45"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 35%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\% - 40\\% - 25\\%"
+        },
+        {
+          "type": "text",
+          "text": ", which takes the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25\\%"
+        },
+        {
+          "type": "text",
+          "text": " of the whole. Another is 15%, which is the transport."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-06-example-6",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): change the mix",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A jug holds 600 ml of drink. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25\\%"
+        },
+        {
+          "type": "text",
+          "text": " of the drink is juice and the rest is water.\n(a) How much water must be added so that juice is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " of the drink?\n(b) Start again with the same 600 ml. How much juice must be added so that juice is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "40\\%"
+        },
+        {
+          "type": "text",
+          "text": " of the drink?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Find what stays the same (N2, Lesson 3). When we add water, the juice does not change."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{juice} = 25\\% \\text{ of } 600 = 150 \\text{ ml}"
+            },
+            {
+              "type": "text",
+              "text": "After adding water, the 150 ml of juice is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20\\%"
+            },
+            {
+              "type": "text",
+              "text": " of the new drink. Work back to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100\\%"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "20\\% = 150, \\qquad 100\\% = 5 \\times 150 = 750 \\text{ ml}"
+            },
+            {
+              "type": "text",
+              "text": "Water added: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "750 - 600 = 150"
+            },
+            {
+              "type": "text",
+              "text": " ml."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) When we add juice, the water does not change."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{water} = 600 - 150 = 450 \\text{ ml}"
+            },
+            {
+              "type": "text",
+              "text": "After adding juice, juice is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40\\%"
+            },
+            {
+              "type": "text",
+              "text": ", so the water is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100\\% - 40\\% = 60\\%"
+            },
+            {
+              "type": "text",
+              "text": " of the new drink."
+            },
+            {
+              "type": "display_math",
+              "latex": "60\\% = 450, \\qquad 10\\% = 75, \\qquad 100\\% = 750 \\text{ ml}"
+            },
+            {
+              "type": "text",
+              "text": "Juice added: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "750 - 600 = 150"
+            },
+            {
+              "type": "text",
+              "text": " ml."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why not \"the juice must fall by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5\\%"
+            },
+            {
+              "type": "text",
+              "text": ", so add "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 600 ml\": the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20\\%"
+            },
+            {
+              "type": "text",
+              "text": " is of the new, bigger drink. Always find the amount that stays the same, and make it the right percentage of the new total."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 150 ml of juice in 750 ml: 150 ÷ 750 = 0.2 = 20%. (b) 150 + 150 = 300 ml of juice in 750 ml: 300 ÷ 750 = 0.4 = 40%, and the water is still 450 ml."
+    },
+    {
+      "stable_key": "n3-06-mistakes",
+      "position": 14,
+      "type": "explanation",
+      "title": "Common mistakes",
       "blocks": [
         {
           "type": "text",
-          "text": "Name the 100% base for every percentage, translate changes into multipliers, preserve exact values through the working, and verify the final result against the wording, units and a reasonable estimate."
+          "text": "Mistake 1: giving the discount instead of the sale price.\nWrong working: \"A "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " discount on Rp85000: the answer is Rp17000.\"\nWhy it is wrong: 17000 is the discount. The sale price is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "85000 - 17000 = 68000"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: read what the question asks for: the discount, or the price.\n\nMistake 2: profit as a percentage of the selling price.\nWrong working: \"Bought for Rp250000, sold for Rp290000: profit "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= \\frac{40000}{290000} \\approx 13.8\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: profit is a percentage of the cost price: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{40000}{250000} = 16\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: write \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\% ="
+        },
+        {
+          "type": "text",
+          "text": " cost price\" before you divide.\n\nMistake 3: adding a discount and a tax as percentages.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\%"
+        },
+        {
+          "type": "text",
+          "text": " off and then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": " tax, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5\\%"
+        },
+        {
+          "type": "text",
+          "text": " off: Rp3800000.\"\nWhy it is wrong: the tax is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": " of the sale price, not of the marked price. The customer pays "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.85 \\times 1.1 = 0.935"
+        },
+        {
+          "type": "text",
+          "text": " of the marked price, Rp3740000.\nHow to spot it: do the two steps with real amounts.\n\nMistake 4: \"of the rest\" taken as \"of the whole\".\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " on books and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25\\%"
+        },
+        {
+          "type": "text",
+          "text": " of the rest on a meal, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "45\\%"
+        },
+        {
+          "type": "text",
+          "text": " is spent.\"\nWhy it is wrong: the meal is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25\\%"
+        },
+        {
+          "type": "text",
+          "text": " of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "80\\%"
+        },
+        {
+          "type": "text",
+          "text": ", which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "40\\%"
+        },
+        {
+          "type": "text",
+          "text": " is spent and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60\\%"
+        },
+        {
+          "type": "text",
+          "text": " is left.\nHow to spot it: after each step, write how much is left.\n\nMistake 5: simple interest for one year only.\nWrong working: \"Rp1500000 at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5\\%"
+        },
+        {
+          "type": "text",
+          "text": " simple interest for 4 years: interest "
+        },
+        {
+          "type": "inline_math",
+          "latex": "="
+        },
+        {
+          "type": "text",
+          "text": " Rp75000.\"\nWhy it is wrong: Rp75000 is the interest for 1 year. For 4 years it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 75000 = 300000"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: check the number of years in the question.\n\nMistake 6: commission on the wrong amount.\nWrong working: \"Commission of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\%"
+        },
+        {
+          "type": "text",
+          "text": " with a basic pay of Rp3000000: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\%"
+        },
+        {
+          "type": "text",
+          "text": " of 3000000 "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 60000"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: commission is a percentage of the sales, Rp40000000. It is Rp800000.\nHow to spot it: commission is always of the value of the sales.\n\nMistake 7: answering a different question.\nWrong working: \"Pak Hadi has Rp420000 after 2 years.\"\nWhy it is wrong: 420000 is the interest. The question asks how much money he has: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6000000 + 420000 = 6420000"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: underline the last sentence of the question, and answer exactly that.\n\nMistake 8: changing the percentage of a mix the wrong way.\nWrong working: \"600 ml is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25\\%"
+        },
+        {
+          "type": "text",
+          "text": " juice. To make it "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " juice, add "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5\\%"
+        },
+        {
+          "type": "text",
+          "text": " of 600 ml "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 30"
+        },
+        {
+          "type": "text",
+          "text": " ml of water.\"\nWhy it is wrong: then 150 ml of juice is in 630 ml, which is about "
+        },
+        {
+          "type": "inline_math",
+          "latex": "23.8\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Keep the juice the same: 150 ml must be "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": ", so the drink is 750 ml, and we add 150 ml of water.\nHow to spot it: check forwards: divide the juice by the new total."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-06-exam-tips",
+      "position": 15,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Marked price\", \"cost price\", \"selling price\": write each one down with its value.\n• \"Profit (or loss) as a percentage\": divide by the cost price.\n• \"Of the rest\" or \"of the remainder\": the reference is what is left, not the whole.\n• \"Of her original money\" or \"of the total\": the reference is the whole.\n• \"Simple interest per year\": the same interest every year, on the money at the start.\n• \"Including tax\" or \"after tax\": the price with the tax added. To find the price before tax, work back (Lesson 5).\n\nLayout. Write \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\% ="
+        },
+        {
+          "type": "text",
+          "text": "\" for each step. Then one line for each amount, in the order of the story.\n\nCheck your answer by hand:\n1. Work forwards with your answer, step by step. You must get the numbers in the question.\n2. Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5\\%"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1\\%"
+        },
+        {
+          "type": "text",
+          "text": " pieces. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3.5\\%"
+        },
+        {
+          "type": "text",
+          "text": " of 6000000 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3.5 \\times 60000 = 210000"
+        },
+        {
+          "type": "text",
+          "text": ".\n3. Check the size: a discount gives less, a tax gives more, a profit means the selling price is bigger than the cost price.\n4. For a mix, divide the part by the new total. You must get the new percentage.\n\nTyping answers. Type an amount as a number only, for example 68000, without \"Rp\", spaces, commas or dots. Type a percentage with or without the % sign, for example 45 or 45%."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-06-check-challenge",
+      "position": 16,
+      "type": "active_recall",
+      "title": "Challenge check: make the salt water stronger",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "400 g of salt water is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\%"
+        },
+        {
+          "type": "text",
+          "text": " salt. Some water is boiled away, and no salt is lost. Now the salt water is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " salt. How many grams of water were boiled away? Enter the number of grams, with or without \"g\"."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "100",
+        "canonical_latex": "100",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "g",
+          "accepted": [
+            "g",
+            "gram",
+            "grams"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The salt does not change: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\%"
+        },
+        {
+          "type": "text",
+          "text": " of 400 g is 60 g. Now 60 g is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " of the salt water. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\% = 30"
+        },
+        {
+          "type": "text",
+          "text": " g, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\% = 300"
+        },
+        {
+          "type": "text",
+          "text": " g. The water boiled away is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "400 - 300 = 100"
+        },
+        {
+          "type": "text",
+          "text": " g. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60 \\div 300 = 0.2 = 20\\%"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 20, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5\\%"
+        },
+        {
+          "type": "text",
+          "text": " of 400 g. Another is 300, which is the salt water that is left."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-06-summary",
+      "position": 17,
+      "type": "summary",
+      "title": "Summary: percentage problems on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ask \"a percentage of what?\" for every percentage. That amount is the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nDiscount: of the marked price. Profit and loss: of the cost price. Tax and service charge: of the price before they are added. Commission: of the sales. Simple interest: of the money at the start, the same every year.\n\nOf the rest: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " on books, then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25\\%"
+        },
+        {
+          "type": "text",
+          "text": " of the rest on a meal. The meal is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25\\%"
+        },
+        {
+          "type": "text",
+          "text": " of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "80\\%"
+        },
+        {
+          "type": "text",
+          "text": ", which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " of her money. Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60\\%"
+        },
+        {
+          "type": "text",
+          "text": " is left.\n\nTwo steps: a "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\%"
+        },
+        {
+          "type": "text",
+          "text": " discount and then a "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": " tax is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.85 \\times 1.1 = 0.935"
+        },
+        {
+          "type": "text",
+          "text": " of the marked price, not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5\\%"
+        },
+        {
+          "type": "text",
+          "text": " off.\n\nAmount at the end known: work back to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "48\\% = 240000"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1\\% = 5000"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\% = 500000"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMixtures: find the part that stays the same, then make it the new percentage of the new total.\n\nCheck forwards every time, and answer exactly the question that is asked."
         }
       ]
     }
   ],
-  "assets": [],
+  "assets": [
+    {
+      "asset_key": "n3-lesson-06-spending",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/n3-lesson-06-spending-r3.svg",
+      "alt_text": "Pie chart of Dewi's money. Books are 20% of the circle. The meal is 20% of the circle, which is 25% of the 80% left after the books. The money left is 60% of the circle.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "pie_chart",
+        "lesson_key": "n3-lesson-06",
+        "template": "pie_chart",
+        "inputs": {
+          "labels": [
+            "Books 20%",
+            "Meal 20%",
+            "Left 60%"
+          ],
+          "values": [
+            20,
+            20,
+            60
+          ],
+          "title": "Dewi's money: the meal is 25% of the rest",
+          "alt_text": "Pie chart of Dewi's money. Books are 20% of the circle. The meal is 20% of the circle, which is 25% of the 80% left after the books. The money left is 60% of the circle."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "sector-0",
+            "kind": "pie-sector",
+            "value": "20",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 262 L360 112 A150 150 0 0 1 502.658477 215.647451 Z"
+            }
+          },
+          {
+            "key": "sector-1",
+            "kind": "pie-sector",
+            "value": "20",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 262 L502.658477 215.647451 A150 150 0 0 1 448.167788 383.352549 Z"
+            }
+          },
+          {
+            "key": "sector-2",
+            "kind": "pie-sector",
+            "value": "60",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 262 L448.167788 383.352549 A150 150 0 1 1 360 112 Z"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "e0a39ee94846761dedf47d7919f5ff4533aaaed24753e2931855d2abee0d03aa",
+      "width": 720,
+      "height": 480
+    }
+  ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-12T02:00:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Awaiting Mathematics and editorial review."
+    "review_notes": "Revision 3: full lesson notes rewritten to the pilot standard (December 2026), building on N3 Lessons 1 to 5. Money is in rupiah, and the Singapore GST example is replaced by a general tax and a service charge. Simple interest is worked year by year in words, with no formula letters, because algebra comes later in the course. Mixture problems use the part that stays the same, as in N2 Lesson 3, with no equations. One diagram: a pie chart of money spent \"of the rest\", drawn with the checked chart renderer. Awaiting founder approval and Mathematics and editorial review."
   }
 }
