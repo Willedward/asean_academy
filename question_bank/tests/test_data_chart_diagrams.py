@@ -495,6 +495,26 @@ def test_coordinate_points_draws_optional_shapes_and_notes_in_grid_units():
         charts.coordinate_points({**inputs, "segments": [{"from": [-7, 0], "to": [0, 0]}]})
 
 
+def test_line_graph_fixed_axis_numbers_keep_negatives_in_place():
+    inputs = {
+        "lines": [{"a": -2, "b": 1, "c": 1}],
+        "x_min": -3,
+        "x_max": 3,
+        "y_min": -3,
+        "y_max": 5,
+        "points": [{"x": 0, "y": 1, "label": "(0, 1)"}],
+        "alt_text": "The line y = 2x + 1.",
+    }
+    plain = charts.line_graph(inputs)
+    fixed = charts.line_graph({**inputs, "fixed_axis_numbers": True})
+    plain_texts = [n.text for n in ET.fromstring(plain.svg).iter() if n.tag.endswith("text")]
+    fixed_texts = [n.text for n in ET.fromstring(fixed.svg).iter() if n.tag.endswith("text")]
+
+    assert "−3" not in plain_texts and "O" in plain_texts
+    assert {"−3", "−2", "3", "5"} <= set(fixed_texts)
+    assert "O" not in fixed_texts
+
+
 def _labels_crossing_plotted_marks(svg):
     """Text boxes that a plotted line, curve or point runs through, ignoring plated labels."""
     from question_bank.svg_metrics import iter_texts, path_polylines, segment_box_distance
