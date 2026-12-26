@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import type { WaitlistRequest, WaitlistResult } from "@/living-islands/api-types";
 import { DeviceContext, useMeasuredDevice } from "@/living-islands/lib/viewport";
 import { InterestPage } from "@/living-islands/screens/misc/interest-page";
+import { FreeLessonContext } from "@/living-islands/screens/misc/interest/free-lesson";
 import { FinalContext } from "@/living-islands/screens/misc/stage-layer";
 
 /* The desktop layout is drawn for a 1280 x 800 stage. Here it fills the window, as in the landing build. */
@@ -28,7 +29,7 @@ export async function sendSignUp(req: WaitlistRequest, source?: string): Promise
   }
 }
 
-export function JoinPage({ lang, source }: { lang: "en" | "id"; source?: string }) {
+export function JoinPage({ lang, source, tryLesson = false }: { lang: "en" | "id"; source?: string; tryLesson?: boolean }) {
   const router = useRouter();
   const [box, device] = useMeasuredDevice<HTMLDivElement>();
   useEffect(() => {
@@ -46,6 +47,7 @@ export function JoinPage({ lang, source }: { lang: "en" | "id"; source?: string 
   return (
     <DeviceContext.Provider value={device}>
       <FinalContext.Provider value>
+      <FreeLessonContext.Provider value={tryLesson}>
         <style>{FILL}</style>
         <div ref={box} className="li-final li-landing fixed inset-0 overflow-hidden bg-[#fffaf0]">
           <InterestPage
@@ -53,13 +55,19 @@ export function JoinPage({ lang, source }: { lang: "en" | "id"; source?: string 
             onJoin={(req) => sendSignUp(req, source)}
             onAction={(target) => {
               if (target === "sign-in") router.push("/login");
-              // The public short maths check is not open yet: until it is, its buttons lead to the waitlist form.
+              // With the free lesson on, the maths-check buttons open it, in the language the page is showing now.
+              if (target === "short-check" && tryLesson) {
+                router.push(document.documentElement.lang === "id" ? "/try?lang=id" : "/try");
+                return;
+              }
+              // Otherwise the public short maths check is not open yet, so its buttons lead to the waitlist form.
               if (target === "short-check") {
                 document.getElementById("nx-join")?.scrollIntoView({ block: "start", behavior: "smooth" });
               }
             }}
           />
         </div>
+      </FreeLessonContext.Provider>
       </FinalContext.Provider>
     </DeviceContext.Provider>
   );

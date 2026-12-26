@@ -45,6 +45,22 @@ services:
         value: "true"
       - key: ASEAN_ACADEMY_TUTOR_ENABLED
         value: "true"
+      # Try a free lesson before signing up, and daily study reminders by Web Push. Off until the founders
+      # switch them on. Reminders also need the three VAPID values (scripts/generate_vapid_keys.py) set in
+      # the dashboard, never here, and a cron job running scripts/send_study_reminders.py every 15 minutes.
+      - key: ASEAN_ACADEMY_TRY_LESSON_ENABLED
+        value: "false"
+      # Entry levels the free lesson offers. Sec 3 only until Sec 1 practice is ready; "sec1,sec3" adds Sec 1.
+      - key: ASEAN_ACADEMY_TRY_LESSON_LEVELS
+        value: sec3
+      - key: ASEAN_ACADEMY_WEB_PUSH_ENABLED
+        value: "false"
+      - key: ASEAN_ACADEMY_VAPID_PUBLIC_KEY
+        sync: false
+      - key: ASEAN_ACADEMY_VAPID_PRIVATE_KEY
+        sync: false
+      - key: ASEAN_ACADEMY_VAPID_SUBJECT
+        sync: false
       # Open to students and staff (William, 13 December 2026). Use "staff" to close it to students again.
       - key: ASEAN_ACADEMY_TUTOR_AUDIENCE
         value: everyone
@@ -146,6 +162,17 @@ services:
       # "default" opens the new learner design everywhere. "false" brings the old pages back.
       - key: ASEAN_ACADEMY_LIVING_ISLANDS_UI
         value: default
+      # The same switches on the web side: the /try pages, the landing's free-lesson buttons, the home-screen
+      # install sheet with its service worker, and the reminder card. Off until the founders switch them on.
+      - key: ASEAN_ACADEMY_TRY_LESSON_ENABLED
+        value: "false"
+      # Entry levels the free lesson offers. Sec 3 only until Sec 1 practice is ready; "sec1,sec3" adds Sec 1.
+      - key: ASEAN_ACADEMY_TRY_LESSON_LEVELS
+        value: sec3
+      - key: ASEAN_ACADEMY_INSTALL_APP_ENABLED
+        value: "false"
+      - key: ASEAN_ACADEMY_WEB_PUSH_ENABLED
+        value: "false"
       - key: ASEAN_ACADEMY_ABUSE_HASH_SECRET
         fromService:
           type: web

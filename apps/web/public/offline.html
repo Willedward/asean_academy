@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>You're offline · NextScholar</title>
+<style>
+  :root { --page: #fbfaf7; --card: #fff; --line: #e4e1d8; --ink: #0f3d40; --muted: #4e6667; --gold: #e3a44b; }
+  @media (prefers-color-scheme: dark) { :root { --page: #0d2224; --card: #13302f; --line: #2a4a49; --ink: #eef4f1; --muted: #a7bdbc; --gold: #f0b45e; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: var(--page); color: var(--ink);
+    font-family: Figtree, "Helvetica Neue", system-ui, sans-serif; }
+  main { max-width: 420px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+  img { width: 56px; height: 56px; border-radius: 14px; }
+  h1 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1.15; margin: 18px 0 8px; }
+  p { color: var(--muted); line-height: 1.6; margin: 0; }
+  button { margin-top: 22px; min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--gold); color: #0f3d40;
+    font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #1f6f8b; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/icons/icon-192.png" alt="" width="56" height="56">
+  <h1>You're offline</h1>
+  <p>NextScholar needs the internet to load your lessons and save your answers. Check your connection, then try again.</p>
+  <p lang="id" style="margin-top:10px">Kamu sedang offline. Periksa koneksi internet, lalu coba lagi.</p>
+  <button type="button" onclick="location.reload()">Try again</button>
+</main>
+</body>
+</html>

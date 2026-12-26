@@ -65,6 +65,8 @@ from .routers.review_queue import router as review_queue_router
 from .routers.tutor import admin_router as tutor_admin_router
 from .routers.tutor import router as tutor_router
 from .routers.tutor_evaluation import router as tutor_evaluation_router
+from .study_reminders import router as study_reminders_router
+from .try_lesson import router as try_lesson_router
 from .waitlist import router as waitlist_router
 
 LOGGER = logging.getLogger("learning_api")
@@ -79,6 +81,8 @@ def _protect_review_cache(request: Request, response) -> None:
         or path.startswith("/api/v1/gat/")
         or path.startswith("/api/v1/maths-mocks/")
         or path.startswith("/api/v1/test/gat")
+        or path.startswith("/api/v1/try-lesson")
+        or path.startswith("/api/v1/me/push-subscriptions")
         or path.startswith("/api/v1/test/engagement/")
         or path.startswith("/api/v1/test/essay-jobs/")
         or (
@@ -185,7 +189,9 @@ def create_app(
         allow_origins=list(settings.cors_origins),
         allow_credentials=True,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-        allow_headers=["Authorization", "Content-Type", "Idempotency-Key", "X-Request-ID"],
+        allow_headers=[
+            "Authorization", "Content-Type", "Idempotency-Key", "X-Request-ID", "X-Try-Lesson-Token"
+        ],
         expose_headers=[
             REQUEST_ID_HEADER,
             RELEASE_SHA_HEADER,
@@ -542,6 +548,8 @@ def create_app(
     application.include_router(tutor_admin_router)
     application.include_router(tutor_evaluation_router)
     application.include_router(waitlist_router)
+    application.include_router(try_lesson_router)
+    application.include_router(study_reminders_router)
     application.include_router(parent_router)
     application.include_router(payments_router)
     application.include_router(league_router)
