@@ -49,7 +49,12 @@ def test_integrated_secondary_1_n5_lessons_meet_the_depth_gate(repository_root):
         assert lesson.position == position
         assert lesson.outcomes == [f"5.{position}"]
         assert lesson_note_depth_shortfalls(lesson) == []
-        assert lesson.assets == []
+        # N5 lessons may carry only checked data-chart diagrams (n5-lesson-05: a growing pattern).
+        assert all(
+            asset.kind == "chart"
+            and (asset.generation_spec or {}).get("renderer") == "nextscholar-data-chart-svg-v1"
+            for asset in lesson.assets
+        )
 
 
 def test_unit_may_have_several_reserve_pools_but_one_checkpoint_pool():
