@@ -1,96 +1,116 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "n4-lesson-03",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n4",
   "position": 3,
   "status": "draft",
   "title": "Problems involving rate and speed",
-  "summary": "Model multi-step rate and speed situations involving missing quantities, relative motion, stops, net rates and scheduled arrival times.",
+  "summary": "Solve speed and rate problems in several steps: find a time, a distance or a speed needed, a time of arrival, when two travellers meet or one catches up, and how long two taps or pumps take together, all by hand.",
   "outcomes": [
     "4.3"
   ],
   "prerequisite_lessons": [
     "n4-lesson-02"
   ],
-  "estimated_minutes": 35,
+  "estimated_minutes": 60,
   "objectives": [
-    "Select and rearrange the distance\u2013speed\u2013time relationship for an unknown quantity.",
-    "Model closing speed, relative speed and net rates from the direction of change.",
-    "Check multi-stage solutions using time, distance and unit constraints."
+    "Choose speed = distance ÷ time, distance = speed × time or time = distance ÷ speed, and use it for each stage of a journey, including stops and times of day.",
+    "Use the closing speed: add the speeds when two travellers move towards each other, and subtract them when one catches up with the other, including a head start.",
+    "Add or subtract work rates, such as the part of a tank filled in one hour, and check every answer by following each traveller or tap."
   ],
   "mastery_policy_key": "n4-default-v1",
   "sections": [
     {
-      "stable_key": "distance-speed-time-model",
+      "stable_key": "n4-03-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Choose the relationship that matches the unknown",
+      "title": "Key ideas: one stage at a time, and the closing speed",
       "blocks": [
         {
           "type": "text",
-          "text": "Start from "
+          "text": "Most speed problems have several steps. Work on one stage at a time. For each stage you need the distance, the speed and the time. If you know two of them, find the third."
         },
         {
-          "type": "inline_math",
-          "latex": "d=st"
-        },
-        {
-          "type": "text",
-          "text": ". Rearrange it as "
-        },
-        {
-          "type": "inline_math",
-          "latex": "s=\\frac{d}{t}"
+          "type": "display_math",
+          "latex": "\\text{speed} = \\frac{\\text{distance}}{\\text{time}}, \\qquad \\text{distance} = \\text{speed} \\times \\text{time}, \\qquad \\text{time} = \\frac{\\text{distance}}{\\text{speed}}"
         },
         {
           "type": "text",
-          "text": " or "
+          "text": "A stop is a stage with a time but no distance.\n\nWhen two people or vehicles move on the same road, look at the gap between them.\n• Towards each other: in each hour the gap gets smaller by both distances. So the gap closes at the sum of the speeds.\n• Same direction, the faster one behind: in each hour the faster one gains the difference of the speeds. So the gap closes at the difference of the speeds.\nThis speed is called the closing speed."
         },
         {
-          "type": "inline_math",
-          "latex": "t=\\frac{d}{s}"
+          "type": "display_math",
+          "latex": "\\text{time to meet (or to catch up)} = \\frac{\\text{gap}}{\\text{closing speed}}"
         },
         {
           "type": "text",
-          "text": ". Convert units before substituting, and write a short definition for any unknown used in a multi-stage problem."
+          "text": "Why: two cars 180 km apart drive towards each other at 50 km/h and 40 km/h. After 1 hour they have driven "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50 + 40 = 90"
+        },
+        {
+          "type": "text",
+          "text": " km together, so the gap is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180 - 90 = 90"
+        },
+        {
+          "type": "text",
+          "text": " km. After 2 hours the gap is 0, and they meet.\n\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n4-lesson-03-gap"
+        },
+        {
+          "type": "text",
+          "text": "The graph shows a catch-up (Example 4). A van is 20 km ahead of a car. Along the bottom is the time in minutes after the car passes a petrol station. Up the side is the gap in km. The car is 16 km/h faster, so the gap gets smaller by 4 km in every 15 minutes. The line goes down in equal steps and reaches 0 after 75 minutes. That is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20 \\div 16 = 1\\frac{1}{4}"
+        },
+        {
+          "type": "text",
+          "text": " h."
         }
       ]
     },
     {
-      "stable_key": "relative-and-net-rates",
+      "stable_key": "n4-03-method",
       "position": 2,
       "type": "explanation",
-      "title": "Combine rates according to direction",
+      "title": "A method that works every time: speed problems in steps",
       "blocks": [
         {
           "type": "text",
-          "text": "When objects move towards each other, add their speeds to find the closing speed. When one follows another in the same direction, subtract to find the rate at which the gap closes. For filling and draining, inflow minus outflow gives the net rate. A schedule problem is often easiest when total allowed time is found first."
+          "text": "Step 1. Read the question. Draw a line for the road, and mark the towns, the travellers and their directions.\nStep 2. Make the units match: hours with km/h, seconds with m/s. Change minutes to a fraction of an hour.\nStep 3. Make a table with one row for each stage: distance, speed and time. Fill in the missing box in each row.\nStep 4. If one traveller starts later, find how far the first one goes before the second starts. Then find the gap at that moment.\nStep 5. Use the closing speed: add the speeds (towards each other) or subtract them (same direction).\nStep 6. Answer the question that is asked: a time, a time of day, or a distance from one town.\nStep 7. Check: follow each traveller separately with your answer. Their distances must fit the road.\n\nTime of day. Add the time taken to the start time. Change a fraction of an hour to minutes: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": " h is 45 minutes, and 1.25 h is 1 hour 15 minutes."
         }
       ]
     },
     {
-      "stable_key": "rate-problem-errors",
+      "stable_key": "n4-03-example-1",
       "position": 3,
-      "type": "explanation",
-      "title": "Common errors",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Check the direction before combining speeds: add them when the objects move towards each other, and subtract them when one follows the other. Keep a head start or a delay as a separate stage, and remember that a stop adds time but no distance. When the answer is a time of day, add the travel time to the starting time and convert any decimal part of an hour to minutes; for example, 1.25 hours is 1 hour 15 minutes."
-        }
-      ]
-    },
-    {
-      "stable_key": "catch-up-example",
-      "position": 4,
       "type": "worked_example",
-      "title": "Worked example: catch-up motion",
+      "title": "Example 1 (basic): a time and a distance",
       "prompt": [
         {
           "type": "text",
-          "text": "A van is 15 km ahead of a car. They travel in the same direction at 50 km/h and 65 km/h respectively. How long does the car take to catch the van?"
+          "text": "Answer all three parts.\n(a) A coach travels 210 km at a constant speed of 70 km/h. Find the time taken.\n(b) A car travels at a constant speed of 64 km/h for 2 hours 15 minutes. Find the distance.\n(c) A train travels 99 km at a constant speed of 66 km/h. Find the time in hours and minutes."
         }
       ],
       "steps": [
@@ -99,11 +119,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Find how quickly the car closes the gap."
+              "text": "(a) We know the distance and the speed, so divide."
             },
             {
               "type": "display_math",
-              "latex": "65-50=15\\text{ km/h}"
+              "latex": "\\text{time} = \\frac{210}{70} = 3 \\text{ h}"
             }
           ]
         },
@@ -112,52 +132,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide the initial gap by the closing speed."
+              "text": "(b) Change the time to hours: 15 minutes is "
             },
             {
-              "type": "display_math",
-              "latex": "t=\\frac{15}{15}=1\\text{ h}"
-            }
-          ]
-        }
-      ],
-      "verification_note": "In one hour, the car travels 15 km farther than the van, exactly closing the initial gap."
-    },
-    {
-      "stable_key": "scheduled-journey-example",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Worked example: recover time after a stop",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "A vehicle must travel 180 km in 3 hours. It covers the first 60 km at 40 km/h and then stops for 15 minutes. Find the speed needed for the remaining distance."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
+              "type": "inline_math",
+              "latex": "\\frac{1}{4}"
+            },
             {
               "type": "text",
-              "text": "Find the time already used."
+              "text": " h, so the time is "
             },
             {
-              "type": "display_math",
-              "latex": "\\frac{60}{40}+0.25=1.75\\text{ h}"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
+              "type": "inline_math",
+              "latex": "2\\frac{1}{4}"
+            },
             {
               "type": "text",
-              "text": "Find the remaining time and distance."
+              "text": " h."
             },
             {
               "type": "display_math",
-              "latex": "3-1.75=1.25\\text{ h},\\qquad180-60=120\\text{ km}"
+              "latex": "\\text{distance} = 64 \\times 2\\tfrac{1}{4} = 128 + 16 = 144 \\text{ km}"
             }
           ]
         },
@@ -166,33 +161,644 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the required speed."
+              "text": "(c) Divide, then change the part of an hour to minutes."
             },
             {
               "type": "display_math",
-              "latex": "\\frac{120}{1.25}=96\\text{ km/h}"
+              "latex": "\\text{time} = \\frac{99}{66} = \\frac{3}{2} = 1\\tfrac{1}{2} \\text{ h} = 1 \\text{ h } 30 \\text{ min}"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{99}{66} = \\frac{3}{2}"
+            },
+            {
+              "type": "text",
+              "text": ": divide the top and the bottom by 33."
             }
           ]
         }
       ],
-      "verification_note": "The final stage takes 120 \u00f7 96 = 1.25 hours, so the travel and stop times total exactly 3 hours."
+      "verification_note": "(a) 70 × 3 = 210 km. (b) 144 ÷ 2.25 = 64 km/h. (c) In 1.5 h at 66 km/h the train goes 66 + 33 = 99 km."
     },
     {
       "stable_key": "journey-time-recall",
-      "position": 6,
+      "position": 4,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: a time in minutes",
       "prompt": [
         {
           "type": "text",
-          "text": "A train travels 144 km at 72 km/h. Find the travelling time."
+          "text": "A train travels 135 km at a constant speed of 90 km/h. Find the time taken, in minutes. You may type the unit min or leave it out, for example 40 or 40 min."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2",
-        "canonical_latex": "2\\text{ h}",
+        "canonical_answer": "90",
+        "canonical_latex": "90\\text{ min}",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "min",
+          "accepted": [
+            "min",
+            "minutes"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Time "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= \\frac{135}{90} = \\frac{3}{2} = 1\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " h. In minutes: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1\\frac{1}{2} \\times 60 = 90"
+        },
+        {
+          "type": "text",
+          "text": " minutes. Check: in 90 minutes, which is 1.5 h, the train goes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "90 \\times 1.5 = 135"
+        },
+        {
+          "type": "text",
+          "text": " km. A common wrong answer is 1.5, which is the time in hours, not minutes. Another is 1.3, from writing 1 hour 30 minutes as 1.30."
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-03-example-2",
+      "position": 5,
+      "type": "worked_example",
+      "title": "Example 2: a time of day and a speed needed",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Answer both parts.\n(a) Siti leaves home at 7:40 a.m. She cycles 18 km to school at a constant speed of 24 km/h. At what time does she arrive?\n(b) A van must travel 150 km in 2 hours 30 minutes. It goes the first 60 km at 48 km/h. Then it stops for 15 minutes. Find the speed it needs for the rest of the journey."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Find the time, then change it to minutes."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{time} = \\frac{18}{24} = \\frac{3}{4} \\text{ h} = 45 \\text{ min}"
+            },
+            {
+              "type": "text",
+              "text": "7:40 a.m. plus 45 minutes: 20 minutes take us to 8:00 a.m., and 25 more minutes give 8:25 a.m."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Time used so far: the first stage takes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{60}{48} = \\frac{5}{4} = 1\\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": " h, and the stop is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": " h."
+            },
+            {
+              "type": "display_math",
+              "latex": "1\\tfrac{1}{4} + \\tfrac{1}{4} = 1\\tfrac{1}{2} \\text{ h}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "What is left: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\frac{1}{2} - 1\\frac{1}{2} = 1"
+            },
+            {
+              "type": "text",
+              "text": " h, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "150 - 60 = 90"
+            },
+            {
+              "type": "text",
+              "text": " km."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{speed needed} = \\frac{90}{1} = 90 \\text{ km/h}"
+            },
+            {
+              "type": "text",
+              "text": "Why find the time left first: the van must cover the rest of the road in the time that is left. The stop uses some of that time."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) From 7:40 a.m. to 8:25 a.m. is 45 minutes, and 24 × 3/4 = 18 km. (b) Times: 1 h 15 min + 15 min + 1 h = 2 h 30 min, and distances: 60 + 90 = 150 km. Both match the question."
+    },
+    {
+      "stable_key": "n4-03-check-needed",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Quick check: the speed needed",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A bus must travel 200 km in 4 hours. It goes the first 90 km at 60 km/h. Then it stops for 30 minutes. Find the speed it needs for the rest of the journey, in km/h. You may type the unit km/h or leave it out, for example 50 or 50 km/h."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "55",
+        "canonical_latex": "55\\text{ km/h}",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "km/h",
+          "accepted": [
+            "km/h",
+            "kilometres per hour"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "First stage: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{90}{60} = 1\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " h. With the stop: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1\\frac{1}{2} + \\frac{1}{2} = 2"
+        },
+        {
+          "type": "text",
+          "text": " h used. Left: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 - 2 = 2"
+        },
+        {
+          "type": "text",
+          "text": " h for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "200 - 90 = 110"
+        },
+        {
+          "type": "text",
+          "text": " km. Speed "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= \\frac{110}{2} = 55"
+        },
+        {
+          "type": "text",
+          "text": " km/h. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1\\frac{1}{2} + \\frac{1}{2} + 2 = 4"
+        },
+        {
+          "type": "text",
+          "text": " h. A common wrong answer is 44, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "110 \\div 2.5"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets the stop. Another is 50, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "200 \\div 4"
+        },
+        {
+          "type": "text",
+          "text": ", which is the average speed for the whole journey."
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-03-meet-catch",
+      "position": 7,
+      "type": "explanation",
+      "title": "Meeting and catching up",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Towards each other. Two travellers start at the two ends of a road and move towards each other.\n• The gap at the start is the length of the road.\n• The closing speed is the sum of the speeds.\n• They meet when the gap is 0. Together they have travelled the whole road.\n\nCatching up. A faster traveller follows a slower one in the same direction.\n• The gap is the head start of the slower one.\n• The closing speed is the difference of the speeds.\n• The faster one catches up when the gap is 0. Then both are the same distance from the start.\n\nA late start. If one traveller starts later, the other one has already moved. Find how far: speed × the extra time. Then find the gap when the second one starts, and use the closing speed from that moment.\n\nWhy the closing speed works: we do not need to know where each traveller is all the time. We only need how fast the gap changes, and the gap changes by the same amount every hour."
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-03-example-3",
+      "position": 8,
+      "type": "worked_example",
+      "title": "Example 3: moving towards each other",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Towns P and Q are 180 km apart. At 8:00 a.m., car A leaves P and drives towards Q at 50 km/h. At the same time, car B leaves Q and drives towards P at 40 km/h.\n(a) At what time do they meet?\n(b) How far from P do they meet?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) They move towards each other, so the gap closes at the sum of the speeds."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{closing speed} = 50 + 40 = 90 \\text{ km/h}, \\qquad \\text{time} = \\frac{180}{90} = 2 \\text{ h}"
+            },
+            {
+              "type": "text",
+              "text": "They meet 2 hours after 8:00 a.m., at 10:00 a.m."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Car A starts at P and drives for 2 hours."
+            },
+            {
+              "type": "display_math",
+              "latex": "50 \\times 2 = 100 \\text{ km from P}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Car B drives 40 × 2 = 80 km from Q. Together: 100 + 80 = 180 km, the whole road. So both cars are at the same place, 100 km from P."
+    },
+    {
+      "stable_key": "n4-03-example-4",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 4: catching up after a head start",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A van passes a petrol station at a constant 40 km/h. 30 minutes later, a car passes the same petrol station in the same direction at a constant 56 km/h.\n(a) How long after passing the petrol station does the car catch up with the van?\n(b) How far from the petrol station does this happen?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Head start: in the 30 minutes ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": " h) before the car arrives, the van goes"
+            },
+            {
+              "type": "display_math",
+              "latex": "40 \\times \\tfrac{1}{2} = 20 \\text{ km}"
+            },
+            {
+              "type": "text",
+              "text": "So the gap is 20 km when the car passes the petrol station."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Same direction, so the gap closes at the difference of the speeds."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{closing speed} = 56 - 40 = 16 \\text{ km/h}, \\qquad \\text{time} = \\frac{20}{16} = \\frac{5}{4} \\text{ h} = 1 \\text{ h } 15 \\text{ min}"
+            },
+            {
+              "type": "text",
+              "text": "This is the graph in the key ideas: the gap gets 4 km smaller in every 15 minutes."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The car drives for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1\\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": " h at 56 km/h."
+            },
+            {
+              "type": "display_math",
+              "latex": "56 \\times 1\\tfrac{1}{4} = 56 + 14 = 70 \\text{ km}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "The van drives for 30 min + 1 h 15 min = 1 h 45 min = 7/4 h. 40 × 7/4 = 70 km. The car is also 70 km from the petrol station, so they are side by side."
+    },
+    {
+      "stable_key": "n4-03-check-meet",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: a late start",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two towns are 270 km apart. Bus A leaves the first town at 9:00 a.m. and travels towards the second town at 50 km/h. Bus B leaves the second town at 10:00 a.m. and travels towards the first town at 60 km/h. How far from the first town do the buses meet, in km? You may type the unit km or leave it out, for example 50 or 50 km."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "150",
+        "canonical_latex": "150\\text{ km}",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "km",
+          "accepted": [
+            "km",
+            "kilometres"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "By 10:00 a.m. bus A has travelled "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50 \\times 1 = 50"
+        },
+        {
+          "type": "text",
+          "text": " km, so the gap is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "270 - 50 = 220"
+        },
+        {
+          "type": "text",
+          "text": " km. Then the closing speed is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50 + 60 = 110"
+        },
+        {
+          "type": "text",
+          "text": " km/h, and the time is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "220 \\div 110 = 2"
+        },
+        {
+          "type": "text",
+          "text": " h. Bus A travels for 3 hours altogether: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50 \\times 3 = 150"
+        },
+        {
+          "type": "text",
+          "text": " km. Check: bus B travels "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60 \\times 2 = 120"
+        },
+        {
+          "type": "text",
+          "text": " km, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150 + 120 = 270"
+        },
+        {
+          "type": "text",
+          "text": " km. A common wrong answer is 100, which uses only the 2 hours for bus A. Another is about 122.7, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{270}{110} \\times 50"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets that bus A starts 1 hour earlier."
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-03-work-rates",
+      "position": 11,
+      "type": "explanation",
+      "title": "Taps and pumps: work together",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A tap that fills a tank in 6 hours fills "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{6}"
+        },
+        {
+          "type": "text",
+          "text": " of the tank in each hour. This is its rate, in tanks per hour.\n\nWorking together: add the parts done in one hour.\nTap A fills a tank in 6 hours, and tap B fills it in 3 hours."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{in 1 hour: } \\frac{1}{6} + \\frac{1}{3} = \\frac{1}{6} + \\frac{2}{6} = \\frac{3}{6} = \\frac{1}{2} \\text{ of the tank}"
+        },
+        {
+          "type": "text",
+          "text": "Half the tank in each hour, so the whole tank takes 2 hours.\n\nWorking against each other: a drain empties while a tap fills. Subtract the part the drain empties.\n\nWhy not add the times: two taps together are faster than either tap alone. So the time together must be less than the shorter time. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 + 3 = 9"
+        },
+        {
+          "type": "text",
+          "text": " hours is far too long.\n\nTime for the whole job: divide 1 whole tank by the part done in one hour."
+        },
+        {
+          "type": "display_math",
+          "latex": "1 \\div \\frac{1}{2} = 2 \\text{ hours}"
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-03-example-5",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 5: two taps and a drain",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Tap A fills an empty tank in 3 hours. Tap B fills it in 6 hours. A drain empties a full tank in 4 hours.\n(a) Both taps are open and the drain is closed. How long do they take to fill the empty tank?\n(b) Both taps are open and the drain is open too. How long does it take to fill the empty tank?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Add the parts filled in one hour."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{1}{3} + \\frac{1}{6} = \\frac{2}{6} + \\frac{1}{6} = \\frac{3}{6} = \\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": "Half the tank in each hour, so the time is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1 \\div \\frac{1}{2} = 2"
+            },
+            {
+              "type": "text",
+              "text": " hours."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The drain takes away "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": " of the tank each hour."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{1}{2} - \\frac{1}{4} = \\frac{1}{4} \\text{ of the tank each hour}"
+            },
+            {
+              "type": "text",
+              "text": "The time is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1 \\div \\frac{1}{4} = 4"
+            },
+            {
+              "type": "text",
+              "text": " hours.\nWhy subtract: the drain works against the taps. The tank fills only by the difference."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) In 2 hours tap A fills 2/3 and tap B fills 2/6 = 1/3 of the tank, and 2/3 + 1/3 = 1 full tank. (b) In 4 hours the taps fill 4 × 1/2 = 2 tanks of water and the drain takes away 4 × 1/4 = 1 tank, so 1 full tank is left."
+    },
+    {
+      "stable_key": "n4-03-check-pipes",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: two pipes together",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Pipe A fills a pool in 10 hours. Pipe B fills the same pool in 15 hours. Both pipes are open. How many hours do they take to fill the empty pool? You may type the unit hours or leave it out, for example 5 or 5 hours."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "6",
+        "canonical_latex": "6\\text{ h}",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -200,39 +806,612 @@
           "canonical": "h",
           "accepted": [
             "h",
-            "hour",
             "hours"
           ],
-          "required": true
+          "required": false
         }
       },
       "feedback": [
         {
           "type": "text",
-          "text": "Use time = distance \u00f7 speed. The travelling time is 144 \u00f7 72 = 2 hours."
+          "text": "In 1 hour: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{10} + \\frac{1}{15} = \\frac{3}{30} + \\frac{2}{30} = \\frac{5}{30} = \\frac{1}{6}"
+        },
+        {
+          "type": "text",
+          "text": " of the pool. So the whole pool takes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 \\div \\frac{1}{6} = 6"
+        },
+        {
+          "type": "text",
+          "text": " hours. Check: in 6 hours pipe A fills "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{6}{10}"
+        },
+        {
+          "type": "text",
+          "text": " and pipe B fills "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{6}{15}"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{5} + \\frac{2}{5} = 1"
+        },
+        {
+          "type": "text",
+          "text": " pool. A common wrong answer is 25, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 + 15"
+        },
+        {
+          "type": "text",
+          "text": ", which adds the times. Another is 12.5, the mean of the times. Both are longer than pipe A alone, so they cannot be right."
         }
       ]
     },
     {
-      "stable_key": "rate-problems-summary",
-      "position": 7,
-      "type": "summary",
-      "title": "Method checklist",
+      "stable_key": "n4-03-example-6",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): the running dog",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Ali and Budi stand 36 km apart on a straight road. At the same moment they start to walk towards each other. Ali walks at 5 km/h and Budi walks at 4 km/h. Ali's dog starts with Ali and runs at 12 km/h towards Budi. When it reaches Budi, it turns and runs back to Ali. It keeps running between them until Ali and Budi meet.\n(a) How far does the dog run altogether?\n(b) How far from Ali's starting point is the dog when it first reaches Budi?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Do not follow each trip of the dog. That needs many steps. Ask a simpler question: for how long does the dog run?\nThe dog runs until Ali and Budi meet. They walk towards each other, so the closing speed is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5 + 4 = 9"
+            },
+            {
+              "type": "text",
+              "text": " km/h."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{time} = \\frac{36}{9} = 4 \\text{ h}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The dog runs at 12 km/h for all those 4 hours."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{distance} = 12 \\times 4 = 48 \\text{ km}"
+            },
+            {
+              "type": "text",
+              "text": "Why this works: the dog's speed never changes, so its distance is speed × time. Turning does not change the speed."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The dog and Budi move towards each other, so their gap closes at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12 + 4 = 16"
+            },
+            {
+              "type": "text",
+              "text": " km/h. The gap starts at 36 km."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{time} = \\frac{36}{16} = \\frac{9}{4} = 2\\tfrac{1}{4} \\text{ h}, \\qquad \\text{dog's distance} = 12 \\times 2\\tfrac{1}{4} = 24 + 3 = 27 \\text{ km}"
+            },
+            {
+              "type": "text",
+              "text": "The dog is 27 km from Ali's starting point."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Ali walks 5 × 4 = 20 km and Budi walks 4 × 4 = 16 km, and 20 + 16 = 36 km, so they do meet after 4 hours. (b) In 2¼ h Budi walks 4 × 2¼ = 9 km, so he is 36 − 9 = 27 km from Ali's start, the same place as the dog."
+    },
+    {
+      "stable_key": "n4-03-mistakes",
+      "position": 15,
+      "type": "explanation",
+      "title": "Common mistakes",
       "blocks": [
         {
           "type": "text",
-          "text": "Define the unknown, align units, choose d = st or the correct combined rate, account for every stage and stop, solve with units attached, and substitute the result back into the original situation."
+          "text": "Mistake 1: adding the speeds when the travellers go the same way.\nWrong working: \"The van goes at 40 km/h and the car at 56 km/h, so the gap closes at 96 km/h.\"\nWhy it is wrong: both move in the same direction. The car gains only "
+        },
+        {
+          "type": "inline_math",
+          "latex": "56 - 40 = 16"
+        },
+        {
+          "type": "text",
+          "text": " km each hour.\nHow to spot it: draw arrows. Towards each other: add. Same direction: subtract.\n\nMistake 2: forgetting the head start.\nWrong working: \"The car starts 30 minutes later, but the gap is 0 at the start.\"\nWhy it is wrong: in those 30 minutes the van has already gone "
+        },
+        {
+          "type": "inline_math",
+          "latex": "40 \\times \\frac{1}{2} = 20"
+        },
+        {
+          "type": "text",
+          "text": " km.\nHow to spot it: write the gap at the moment the second traveller starts.\n\nMistake 3: giving the time when the question asks for a distance.\nWrong working: \"They meet after 2 hours. Answer: 2.\"\nWhy it is wrong: the question asks \"how far from P\". The answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50 \\times 2 = 100"
+        },
+        {
+          "type": "text",
+          "text": " km.\nHow to spot it: read the last sentence of the question again before you write the answer.\n\nMistake 4: the wrong time for one traveller after a late start.\nWrong working: \"Bus A leaves at 9:00 a.m. and they meet 2 hours after 10:00 a.m., so bus A goes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50 \\times 2 = 100"
+        },
+        {
+          "type": "text",
+          "text": " km.\"\nWhy it is wrong: bus A has been travelling since 9:00 a.m., so it travels for 3 hours: 150 km.\nHow to spot it: check that the two distances add up to the whole road.\n\nMistake 5: writing hours and minutes as a decimal.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "1\\frac{1}{4}"
+        },
+        {
+          "type": "text",
+          "text": " h is 1.15 h\" or \"1 hour 30 minutes is 1.3 h\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{4}"
+        },
+        {
+          "type": "text",
+          "text": " h is 15 minutes, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1\\frac{1}{4}"
+        },
+        {
+          "type": "text",
+          "text": " h is 1 h 15 min, which is 1.25 h. 1 h 30 min is 1.5 h.\nHow to spot it: change the fraction to minutes by multiplying by 60.\n\nMistake 6: forgetting a stop when finding the time left.\nWrong working: \"The bus used 1.5 h, so 2.5 h is left for 110 km.\"\nWhy it is wrong: the 30-minute stop uses time too. Only 2 h is left, so the speed needed is 55 km/h.\nHow to spot it: add all the times in your answer. They must make the time in the question.\n\nMistake 7: adding the times of two taps.\nWrong working: \"Pipe A takes 10 h and pipe B takes 15 h, so together they take 25 h.\"\nWhy it is wrong: two pipes together are faster than one. Add the parts done in 1 hour: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{10} + \\frac{1}{15} = \\frac{1}{6}"
+        },
+        {
+          "type": "text",
+          "text": ", so 6 hours.\nHow to spot it: the time together must be less than the shorter time.\n\nMistake 8: following every trip of the dog.\nWrong working: \"The dog runs to Budi, then back to Ali, then to Budi again...\"\nWhy it is wrong: there are many trips, and each one is shorter. It is easier to find how long the dog runs.\nHow to spot it: if a part of the problem goes on and on, look for the total time instead."
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-03-exam-tips",
+      "position": 16,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Towards each other\" or \"in opposite directions towards\": add the speeds.\n• \"In the same direction\", \"catches up\" or \"overtakes\": subtract the speeds.\n• \"Later\" or \"after\": the first traveller has a head start.\n• \"How far from P\": measure from P, not from the other town.\n• \"At what time\": add the time taken to the start time, and give a time of day.\n• \"Fills in 6 hours\": it fills "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{6}"
+        },
+        {
+          "type": "text",
+          "text": " of the tank each hour.\n\nLayout. Draw the road as a line, with the towns at the ends and an arrow for each traveller. Write each speed above its arrow. Write the gap between them.\n\nCheck your answer by hand:\n1. Follow each traveller with your time. Find each distance.\n2. Towards each other: the two distances add up to the road. Catching up: the two distances from the start are equal.\n3. For taps: multiply each rate by your time. The parts must add up to 1 full tank.\n4. Check the size: two taps together are faster than either one alone.\n\nTyping answers. Type a time or a distance as a number, with or without its unit, for example 90 or 90 min. Give the unit the question asks for: minutes are not hours. For a fraction of an hour, change it to minutes or type a decimal, for example 1.25."
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-03-check-challenge",
+      "position": 17,
+      "type": "active_recall",
+      "title": "Challenge check: the car catches the van",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A van leaves a depot at 8:00 a.m. and travels at a constant 48 km/h. A car leaves the same depot at 8:40 a.m. and follows the van along the same road at a constant 64 km/h. How far from the depot does the car catch up with the van, in km? You may type the unit km or leave it out, for example 50 or 50 km."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "128",
+        "canonical_latex": "128\\text{ km}",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "km",
+          "accepted": [
+            "km",
+            "kilometres"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Head start: in 40 minutes ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": " h) the van goes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "48 \\times \\frac{2}{3} = 32"
+        },
+        {
+          "type": "text",
+          "text": " km. Same direction, so the gap closes at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "64 - 48 = 16"
+        },
+        {
+          "type": "text",
+          "text": " km/h. Time to catch up: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "32 \\div 16 = 2"
+        },
+        {
+          "type": "text",
+          "text": " h. The car drives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "64 \\times 2 = 128"
+        },
+        {
+          "type": "text",
+          "text": " km. Check: the van drives for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": " h, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "48 \\times 2\\frac{2}{3} = 96 + 32 = 128"
+        },
+        {
+          "type": "text",
+          "text": " km, the same place. A common wrong answer is 2, the time and not the distance. Another is about 18.3, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{32}{48 + 64} \\times 64"
+        },
+        {
+          "type": "text",
+          "text": ", which adds the speeds."
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-03-summary",
+      "position": 18,
+      "type": "summary",
+      "title": "Summary: speed and rate problems on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Work one stage at a time. For each stage, find the distance, the speed and the time:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{distance} = \\text{speed} \\times \\text{time}, \\qquad \\text{time} = \\frac{\\text{distance}}{\\text{speed}}, \\qquad \\text{speed} = \\frac{\\text{distance}}{\\text{time}}"
+        },
+        {
+          "type": "text",
+          "text": "Make the units match first. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": " h is 45 min.\n\nSpeed needed: find the distance left and the time left, including stops. Then divide.\n\nTwo travellers: look at the gap.\n• Towards each other: closing speed = sum of the speeds.\n• Same direction: closing speed = difference of the speeds."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{time} = \\frac{\\text{gap}}{\\text{closing speed}}"
+        },
+        {
+          "type": "text",
+          "text": "If one starts later, find the head start first.\n\nTaps and pumps: a tap that fills a tank in 6 hours fills "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{6}"
+        },
+        {
+          "type": "text",
+          "text": " of it each hour. Add the parts for taps together; subtract a drain. Time = "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 \\div"
+        },
+        {
+          "type": "text",
+          "text": " (part done each hour).\n\nCheck by following each traveller (or tap) separately."
         }
       ]
     }
   ],
-  "assets": [],
+  "assets": [
+    {
+      "asset_key": "n4-lesson-03-gap",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/n4-lesson-03-gap-r3.svg",
+      "alt_text": "Line graph of the gap between a van and a car. The gap in km is on the up axis. The time in minutes after the car passes the petrol station is along the bottom. At 0 minutes the gap is 20 km. At 15 minutes it is 16 km, at 30 minutes 12 km, at 45 minutes 8 km, at 60 minutes 4 km and at 75 minutes 0 km. The gap gets 4 km smaller every 15 minutes, so the car catches the van after 75 minutes.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "line_chart",
+        "lesson_key": "n4-lesson-03",
+        "template": "line_chart",
+        "inputs": {
+          "categories": [
+            "0",
+            "15",
+            "30",
+            "45",
+            "60",
+            "75"
+          ],
+          "values": [
+            20,
+            16,
+            12,
+            8,
+            4,
+            0
+          ],
+          "y_max": 24,
+          "tick_step": 4,
+          "y_label": "Gap (km)",
+          "show_values": true,
+          "title": "Gap after each 15 minutes",
+          "alt_text": "Line graph of the gap between a van and a car. The gap in km is on the up axis. The time in minutes after the car passes the petrol station is along the bottom. At 0 minutes the gap is 20 km. At 15 minutes it is 16 km, at 30 minutes 12 km, at 45 minutes 8 km, at 60 minutes 4 km and at 75 minutes 0 km. The gap gets 4 km smaller every 15 minutes, so the car catches the van after 75 minutes."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "point-0",
+            "kind": "point",
+            "value": "20",
+            "tag": "circle",
+            "geometry": {
+              "cx": "139.166667",
+              "cy": "151.666667",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-1",
+            "kind": "point",
+            "value": "16",
+            "tag": "circle",
+            "geometry": {
+              "cx": "237.5",
+              "cy": "198.333333",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-2",
+            "kind": "point",
+            "value": "12",
+            "tag": "circle",
+            "geometry": {
+              "cx": "335.833333",
+              "cy": "245",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-3",
+            "kind": "point",
+            "value": "8",
+            "tag": "circle",
+            "geometry": {
+              "cx": "434.166667",
+              "cy": "291.666667",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-4",
+            "kind": "point",
+            "value": "4",
+            "tag": "circle",
+            "geometry": {
+              "cx": "532.5",
+              "cy": "338.333333",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-5",
+            "kind": "point",
+            "value": "0",
+            "tag": "circle",
+            "geometry": {
+              "cx": "630.833333",
+              "cy": "385",
+              "r": "6"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "385",
+            "label": "0"
+          },
+          {
+            "key": "y:4",
+            "axis": "y",
+            "value": "4",
+            "position": "338.333333",
+            "label": "4"
+          },
+          {
+            "key": "y:8",
+            "axis": "y",
+            "value": "8",
+            "position": "291.666667",
+            "label": "8"
+          },
+          {
+            "key": "y:12",
+            "axis": "y",
+            "value": "12",
+            "position": "245",
+            "label": "12"
+          },
+          {
+            "key": "y:16",
+            "axis": "y",
+            "value": "16",
+            "position": "198.333333",
+            "label": "16"
+          },
+          {
+            "key": "y:20",
+            "axis": "y",
+            "value": "20",
+            "position": "151.666667",
+            "label": "20"
+          },
+          {
+            "key": "y:24",
+            "axis": "y",
+            "value": "24",
+            "position": "105",
+            "label": "24"
+          },
+          {
+            "key": "x:0",
+            "axis": "x",
+            "value": "0",
+            "position": "139.166667",
+            "label": "0"
+          },
+          {
+            "key": "x:15",
+            "axis": "x",
+            "value": "15",
+            "position": "237.5",
+            "label": "15"
+          },
+          {
+            "key": "x:30",
+            "axis": "x",
+            "value": "30",
+            "position": "335.833333",
+            "label": "30"
+          },
+          {
+            "key": "x:45",
+            "axis": "x",
+            "value": "45",
+            "position": "434.166667",
+            "label": "45"
+          },
+          {
+            "key": "x:60",
+            "axis": "x",
+            "value": "60",
+            "position": "532.5",
+            "label": "60"
+          },
+          {
+            "key": "x:75",
+            "axis": "x",
+            "value": "75",
+            "position": "630.833333",
+            "label": "75"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "y_min": 0.0,
+          "y_max": 24.0,
+          "tick_step": 4.0
+        }
+      },
+      "sha256": "c00e5abc217fe6ec30773b896b2dcbc8a565543e2036b2f9313473c5653d4f72",
+      "width": 720,
+      "height": 480
+    }
+  ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-12T13:00:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Awaiting Mathematics and editorial review."
+    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
   }
 }
