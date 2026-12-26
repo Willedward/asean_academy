@@ -222,7 +222,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A bus travels 210 km in 3.5 hours. Find its average speed in km/h. You may type the unit km/h or leave it out, for example 50 or 50 km/h."
+          "text": "A bus travels 210 km in 3.5 hours. Find its average speed in km/h. Type the number only, or the number and km/h, for example 50 or 50 km/h."
         }
       ],
       "response": {
@@ -237,7 +237,8 @@
           "canonical": "km/h",
           "accepted": [
             "km/h",
-            "kilometres per hour"
+            "kilometres per hour",
+            "kilometers per hour"
           ],
           "required": false
         }
@@ -386,7 +387,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A boat travels 33 km in 45 minutes. Find its average speed in km/h. You may type the unit km/h or leave it out, for example 50 or 50 km/h."
+          "text": "A boat travels 33 km in 45 minutes. Find its average speed in km/h. Type the number only, or the number and km/h, for example 50 or 50 km/h."
         }
       ],
       "response": {
@@ -401,7 +402,8 @@
           "canonical": "km/h",
           "accepted": [
             "km/h",
-            "kilometres per hour"
+            "kilometres per hour",
+            "kilometers per hour"
           ],
           "required": false
         }
@@ -563,18 +565,28 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A tap fills a tank with 240 litres of water in the first 10 minutes. Then it gives 160 litres in the next 15 minutes. Find the average rate for the whole 25 minutes, in litres per minute. Type the number only."
+          "text": "A tap fills a tank with 240 litres of water in the first 10 minutes. Then it gives 160 litres in the next 15 minutes. Find the average rate for the whole 25 minutes, in litres per minute. Type the number only, for example 12."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
         "canonical_answer": "16",
-        "canonical_latex": "16",
+        "canonical_latex": "16\\text{ litres per minute}",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "litres per minute",
+          "accepted": [
+            "litres per minute",
+            "liters per minute",
+            "l/min",
+            "litres/min",
+            "litres"
+          ],
+          "required": false
+        }
       },
       "feedback": [
         {
@@ -733,18 +745,28 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A car uses 21 litres of fuel to travel 300 km. Find its fuel use in litres per 100 km. Type the number only."
+          "text": "A car uses 21 litres of fuel to travel 300 km. Find its fuel use in litres per 100 km. Type the number only, for example 5."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
         "canonical_answer": "7",
-        "canonical_latex": "7",
+        "canonical_latex": "7\\text{ litres per 100 km}",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "litres per 100 km",
+          "accepted": [
+            "litres per 100 km",
+            "liters per 100 km",
+            "l/100 km",
+            "l/100km",
+            "litres"
+          ],
+          "required": false
+        }
       },
       "feedback": [
         {
@@ -1054,7 +1076,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Read the wording carefully:\n• \"Constant speed\" or \"steady speed\": the speed is the same all the time.\n• \"Average speed for the whole journey\": total distance ÷ total time.\n• \"Including the rest\" or \"for the whole period\": add the time of the stop.\n• \"There and back\" or \"returns along the same road\": both stages have the same distance.\n• \"Per\", \"for each\" and \"a\" mean the same thing: 15 litres per minute = 15 litres a minute.\n\nLayout. Make a small table with one row for each stage and the columns distance, speed and time. Fill in the missing box in each row. Then add the distance column and the time column.\n\nCheck your answer by hand:\n1. Multiply your average speed by the total time. You must get the total distance.\n2. With no stop, the average speed is between the slowest and the fastest stage speeds.\n3. Ask if the size makes sense. A person walks at about 4 to 6 km/h. A car on a main road goes about 40 to 100 km/h.\n4. When the distance is not given, choose an easy one. The answer must not depend on your choice.\n\nTyping answers. Type a speed as a number, with or without its unit, for example 44 or 44 km/h. Do not type a different unit, such as m/s, when the question asks for km/h. For a decimal, type a point, for example 4.5."
+          "text": "Read the wording carefully:\n• \"Constant speed\" or \"steady speed\": the speed is the same all the time.\n• \"Average speed for the whole journey\": total distance ÷ total time.\n• \"Including the rest\" or \"for the whole period\": add the time of the stop.\n• \"There and back\" or \"returns along the same road\": both stages have the same distance.\n• \"Per\", \"for each\" and \"a\" mean the same thing: 15 litres per minute = 15 litres a minute.\n\nLayout. Make a small table with one row for each stage and the columns distance, speed and time. Fill in the missing box in each row. Then add the distance column and the time column.\n\nCheck your answer by hand:\n1. Multiply your average speed by the total time. You must get the total distance.\n2. With no stop, the average speed is between the slowest and the fastest stage speeds.\n3. Ask if the size makes sense. A person walks at about 4 to 6 km/h. A car on a main road goes about 40 to 100 km/h.\n4. When the distance is not given, choose an easy one. The answer must not depend on your choice.\n\nTyping answers. Type a speed as a number, or as a number and km/h, for example 44 or 44 km/h. Do not type a different unit, such as m/s, when the question asks for km/h. When a check says \"Type the number only\", type just the number, for example 16. For a decimal, type a point, for example 4.5."
         }
       ]
     },
@@ -1066,14 +1088,14 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Dewi rides from her village to a market at an average speed of 45 km/h. She comes back along the same road. Her average speed for the whole journey, there and back, is 60 km/h. Find her average speed on the way back, in km/h. You may type the unit km/h or leave it out, for example 50 or 50 km/h."
+          "text": "Dewi rides from her village to a market at an average speed of 42 km/h. She comes back along the same road. Her average speed for the whole journey, there and back, is 56 km/h. Find her average speed on the way back, in km/h. Type the number only, or the number and km/h, for example 50 or 50 km/h."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "90",
-        "canonical_latex": "90\\text{ km/h}",
+        "canonical_answer": "84",
+        "canonical_latex": "84\\text{ km/h}",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -1081,7 +1103,8 @@
           "canonical": "km/h",
           "accepted": [
             "km/h",
-            "kilometres per hour"
+            "kilometres per hour",
+            "kilometers per hour"
           ],
           "required": false
         }
@@ -1089,19 +1112,19 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Choose an easy distance, such as 180 km each way. There: "
+          "text": "Choose an easy distance that 42 and 56 both divide into, such as 168 km each way. There: "
         },
         {
           "type": "inline_math",
-          "latex": "180 \\div 45 = 4"
+          "latex": "168 \\div 42 = 4"
         },
         {
           "type": "text",
-          "text": " h. The whole journey is 360 km at an average of 60 km/h, so it takes "
+          "text": " h. The whole journey is 336 km at an average of 56 km/h, so it takes "
         },
         {
           "type": "inline_math",
-          "latex": "360 \\div 60 = 6"
+          "latex": "336 \\div 56 = 6"
         },
         {
           "type": "text",
@@ -1117,7 +1140,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "180 \\div 2 = 90"
+          "latex": "168 \\div 2 = 84"
         },
         {
           "type": "text",
@@ -1125,11 +1148,11 @@
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{360}{4 + 2} = 60"
+          "latex": "\\frac{336}{4 + 2} = 56"
         },
         {
           "type": "text",
-          "text": " km/h. A common wrong answer is 75, from making 60 the mean of 45 and 75. But the two stages take different times, so the mean does not work."
+          "text": " km/h. A common wrong answer is 70, from making 56 the mean of 42 and 70. But the two stages take different times, so the mean does not work."
         }
       ]
     },
@@ -1200,7 +1223,8 @@
           "y_label": "Distance (km)",
           "show_values": true,
           "title": "150 km in 3 hours, with a stop",
-          "alt_text": "Line graph of a car journey. Distance in km is on the up axis and time in hours is along the bottom. At 0 h the distance is 0 km. At 1 h it is 60 km. At 2 h it is still 60 km, because the car stops for an hour and the line is flat. At 3 h it is 150 km. The total is 150 km in 3 hours, an average speed of 50 km/h."
+          "alt_text": "Line graph of a car journey. Distance in km is on the up axis and time in hours is along the bottom. At 0 h the distance is 0 km. At 1 h it is 60 km. At 2 h it is still 60 km, because the car stops for an hour and the line is flat. At 3 h it is 150 km. The total is 150 km in 3 hours, an average speed of 50 km/h.",
+          "x_label": "Time (hours)"
         },
         "viewbox": [
           720,
@@ -1353,7 +1377,7 @@
           "tick_step": 20.0
         }
       },
-      "sha256": "a1789fae2d5b4c5ccc28708f9c7227d295725b7f85672b3d8cf2a3b43a3a87cf",
+      "sha256": "b3c0ab474389792d8d70d64a04930dddadb2245a0d89dcc777d8cde2cc75b491",
       "width": 720,
       "height": 480
     }

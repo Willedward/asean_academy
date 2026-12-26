@@ -432,6 +432,9 @@ def line_chart(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
         builder.path(
             "M78 382 l10 -8 l10 8 l10 -8", stroke=INK, width=3, attrs={"data-role": "axis-break"}
         )
+    # Optional x-axis title, centred under the tick labels as in the histogram.
+    if inputs.get("x_label"):
+        builder.text(str(inputs["x_label"]), (left + right) / 2, 385.0 + 78, size=25)
     return _finish(
         builder,
         template="line_chart",

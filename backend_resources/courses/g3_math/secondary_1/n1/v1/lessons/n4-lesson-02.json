@@ -30,7 +30,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A speed such as 72 km/h has two units: kilometres on top and hours on the bottom. To change the units of a rate, change the top unit and the bottom unit, one at a time. The speed itself does not change. Only the way we write it changes.\n\nThe links you need:"
+          "text": "A speed such as 60 km/h has two units: kilometres on top and hours on the bottom. To change the units of a rate, change the top unit and the bottom unit, one at a time. The speed itself does not change. Only the way we write it changes.\n\nThe links you need:"
         },
         {
           "type": "display_math",
@@ -58,7 +58,7 @@
         },
         {
           "type": "display_math",
-          "latex": "\\begin{array}{c|c|c|c|c|c} \\text{km/h} & 18 & 36 & 45 & 90 & 108 \\\\ \\hline \\text{m/s} & 5 & 10 & 12.5 & 25 & 30 \\end{array}"
+          "latex": "\\begin{array}{c|c|c|c|c|c} \\text{km/h} & 18 & 36 & 45 & 90 & 144 \\\\ \\hline \\text{m/s} & 5 & 10 & 12.5 & 25 & 40 \\end{array}"
         },
         {
           "type": "text",
@@ -179,7 +179,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A fast train travels at 162 km/h. Express this speed in m/s. You may type the unit m/s or leave it out, for example 20 or 20 m/s."
+          "text": "A fast train travels at 162 km/h. Express this speed in m/s. Type the number only, or the number and m/s, for example 20 or 20 m/s."
         }
       ],
       "response": {
@@ -194,7 +194,8 @@
           "canonical": "m/s",
           "accepted": [
             "m/s",
-            "metres per second"
+            "metres per second",
+            "meters per second"
           ],
           "required": false
         }
@@ -328,7 +329,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A delivery trolley moves at 350 m/min. Express its speed in km/h. You may type the unit km/h or leave it out, for example 50 or 50 km/h."
+          "text": "A delivery trolley moves at 350 m/min. Express its speed in km/h. Type the number only, or the number and km/h, for example 50 or 50 km/h."
         }
       ],
       "response": {
@@ -343,7 +344,8 @@
           "canonical": "km/h",
           "accepted": [
             "km/h",
-            "kilometres per hour"
+            "kilometres per hour",
+            "kilometers per hour"
           ],
           "required": false
         }
@@ -419,7 +421,7 @@
         },
         {
           "type": "text",
-          "text": "Per second to per hour: multiply by 3600. Per hour to per second: divide by 3600.\n\nA large answer. Some answers are big numbers, such as 12600. Type them with no spaces, commas or dots between the digits.\n\nIf a question uses a unit you do not know, it must give you the link, for example \"1 cubic metre = 1000 litres\". Use the link in the same way."
+          "text": "Per second to per hour: multiply by 3600. Per hour to per second: divide by 3600.\n\nA large answer. Some answers are big numbers, such as 43200. Type them with no spaces, commas or dots between the digits.\n\nIf a question uses a unit you do not know, it must give you the link, for example \"1 cubic metre = 1000 litres\". Use the link in the same way."
         }
       ]
     },
@@ -512,11 +514,21 @@
         "type": "numeric",
         "comparison_mode": "exact_numeric",
         "canonical_answer": "12600",
-        "canonical_latex": "12600",
+        "canonical_latex": "12600\\text{ litres per hour}",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "litres per hour",
+          "accepted": [
+            "litres per hour",
+            "liters per hour",
+            "l/h",
+            "litres/h",
+            "litres"
+          ],
+          "required": false
+        }
       },
       "feedback": [
         {
@@ -646,7 +658,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Answer both parts.\n(a) Car A travels at 81 km/h. Car B travels at 24 m/s. Which car is faster, and by how many m/s?\n(b) A go-kart covers 1.5 km in 75 seconds. Find its average speed in km/h."
+          "text": "Answer both parts.\n(a) Car A travels at 81 km/h. Car B travels at 24 m/s. Which car is faster, and by how many m/s?\n(b) A go-kart covers 1.1 km in 50 seconds. Find its average speed in km/h."
         }
       ],
       "steps": [
@@ -684,12 +696,24 @@
             },
             {
               "type": "display_math",
-              "latex": "1.5 \\text{ km} = 1500 \\text{ m}, \\qquad \\frac{1500}{75} = 20 \\text{ m/s}, \\qquad 20 \\times 3.6 = 72 \\text{ km/h}"
+              "latex": "1.1 \\text{ km} = 1100 \\text{ m}, \\qquad \\frac{1100}{50} = 22 \\text{ m/s}, \\qquad 22 \\times 3.6 = 79.2 \\text{ km/h}"
+            },
+            {
+              "type": "text",
+              "text": "By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "22 \\times 3.6 = 22 \\times 3 + 22 \\times 0.6 = 66 + 13.2 = 79.2"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
       ],
-      "verification_note": "(a) 24 m/s × 3.6 = 86.4 km/h, which is more than 81 km/h, so Car B is faster. (b) At 72 km/h the kart goes 72 km in 3600 s, so in 75 s it goes 72 × 75 ÷ 3600 = 1.5 km."
+      "verification_note": "(a) 24 m/s × 3.6 = 86.4 km/h, which is more than 81 km/h, so Car B is faster. (b) At 79.2 km/h the kart goes 79.2 km in 3600 s, so in 50 s it goes 79.2 × 50 ÷ 3600 = 1.1 km."
     },
     {
       "stable_key": "n4-02-check-bird",
@@ -699,7 +723,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A bird flies 1.8 km in 2 minutes. Find its average speed in m/s. You may type the unit m/s or leave it out, for example 20 or 20 m/s."
+          "text": "A bird flies 1.8 km in 2 minutes. Find its average speed in m/s. Type the number only, or the number and m/s, for example 20 or 20 m/s."
         }
       ],
       "response": {
@@ -714,7 +738,8 @@
           "canonical": "m/s",
           "accepted": [
             "m/s",
-            "metres per second"
+            "metres per second",
+            "meters per second"
           ],
           "required": false
         }
@@ -766,7 +791,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A train goes past a man who stands next to the track. It takes 9 seconds to pass him, from the moment the front reaches him to the moment the back passes him. The same train passes completely through a tunnel 360 m long in 33 seconds, from the moment its front enters to the moment its back leaves. The speed of the train does not change.\n(a) Find the speed of the train in km/h.\n(b) Find the length of the train."
+          "text": "A train goes past a man who stands next to the track. It takes 9 seconds to pass him, from the moment the front reaches him to the moment the back passes him. The same train passes completely through a tunnel 400 m long in 34 seconds, from the moment its front enters to the moment its back leaves. The speed of the train does not change.\n(a) Find the speed of the train in km/h.\n(b) Find the length of the train."
         }
       ],
       "steps": [
@@ -788,19 +813,27 @@
             },
             {
               "type": "inline_math",
-              "latex": "33 - 9 = 24"
+              "latex": "34 - 9 = 25"
             },
             {
               "type": "text",
-              "text": " seconds longer than the man. In those 24 seconds the front moves the extra 360 m of the tunnel."
+              "text": " seconds longer than the man. In those 25 seconds the front moves the extra 400 m of the tunnel."
             },
             {
               "type": "display_math",
-              "latex": "\\text{speed} = \\frac{360}{24} = 15 \\text{ m/s}, \\qquad 15 \\times 3.6 = 54 \\text{ km/h}"
+              "latex": "\\text{speed} = \\frac{400}{25} = 16 \\text{ m/s}, \\qquad 16 \\times 3.6 = 57.6 \\text{ km/h}"
             },
             {
               "type": "text",
-              "text": "Why subtract: both times include one train length. The difference is only the tunnel."
+              "text": "By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "16 \\times 3.6 = 16 \\times 3 + 16 \\times 0.6 = 48 + 9.6 = 57.6"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy subtract: both times include one train length. The difference is only the tunnel."
             }
           ]
         },
@@ -813,12 +846,12 @@
             },
             {
               "type": "display_math",
-              "latex": "\\text{length} = 15 \\times 9 = 135 \\text{ m}"
+              "latex": "\\text{length} = 16 \\times 9 = 144 \\text{ m}"
             }
           ]
         }
       ],
-      "verification_note": "Through the tunnel the front moves 360 + 135 = 495 m, and 495 ÷ 15 = 33 seconds, as in the question. Passing the man: 135 ÷ 15 = 9 seconds."
+      "verification_note": "Through the tunnel the front moves 400 + 144 = 544 m, and 544 ÷ 16 = 34 seconds, as in the question. Passing the man: 144 ÷ 16 = 9 seconds."
     },
     {
       "stable_key": "n4-02-mistakes",
@@ -828,11 +861,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Mistake 1: changing only one unit.\nWrong working: \"54 km/h = 54000 m/s.\"\nWhy it is wrong: the kilometres became metres, but the hours are still hours. 54000 m/h is "
+          "text": "Mistake 1: changing only one unit.\nWrong working: \"63 km/h = 63000 m/s.\"\nWhy it is wrong: the kilometres became metres, but the hours are still hours. 63000 m/h is "
         },
         {
           "type": "inline_math",
-          "latex": "54000 \\div 3600 = 15"
+          "latex": "63000 \\div 3600 = 17.5"
         },
         {
           "type": "text",
@@ -876,11 +909,11 @@
         },
         {
           "type": "text",
-          "text": " m.\"\nWhy it is wrong: m/s needs the time in seconds. 25 minutes is 1500 s, so the distance is 6000 m.\nHow to spot it: the time unit must match the bottom unit of the speed.\n\nMistake 8: forgetting the length of the train.\nWrong working: \"A train passes through a 360 m tunnel at 15 m/s, so it takes "
+          "text": " m.\"\nWhy it is wrong: m/s needs the time in seconds. 25 minutes is 1500 s, so the distance is 6000 m.\nHow to spot it: the time unit must match the bottom unit of the speed.\n\nMistake 8: forgetting the length of the train.\nWrong working: \"A train passes through a 400 m tunnel at 16 m/s, so it takes "
         },
         {
           "type": "inline_math",
-          "latex": "360 \\div 15 = 24"
+          "latex": "400 \\div 16 = 25"
         },
         {
           "type": "text",
@@ -896,7 +929,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Read the wording carefully:\n• \"Express in\" or \"convert to\": the speed stays the same, only the units change.\n• \"Passes a pole\" or \"passes a person\": the front moves one train length.\n• \"Passes completely through\" or \"crosses completely\": the front moves the tunnel (or bridge) length plus the train length.\n• Look at the unit asked for in the answer: km/h, m/s, m/min or km.\n\nLayout. Write the units in every line: \"2.1 km/min = 2100 m/min = 35 m/s\". Change one unit in each step.\n\nCheck your answer by hand:\n1. Do the change backwards. 25 m/s × 3.6 = 90 km/h.\n2. Check the size: a smaller bottom unit gives a smaller number; a smaller top unit gives a bigger number.\n3. Remember the table: 18 km/h = 5 m/s, 36 km/h = 10 m/s, 72 km/h = 20 m/s.\n4. To divide by 3.6, multiply by 10 and divide by 36, or multiply by 5 and divide by 18.\n\nTyping answers. Type a speed with or without its unit, for example 45 or 45 m/s. Do not type a different unit from the one asked for. Type a big number with no spaces, commas or dots, for example 12600. For a decimal, type a point, for example 7.5."
+          "text": "Read the wording carefully:\n• \"Express in\" or \"convert to\": the speed stays the same, only the units change.\n• \"Passes a pole\" or \"passes a person\": the front moves one train length.\n• \"Passes completely through\" or \"crosses completely\": the front moves the tunnel (or bridge) length plus the train length.\n• Look at the unit asked for in the answer: km/h, m/s, m/min or km.\n\nLayout. Write the units in every line: \"2.1 km/min = 2100 m/min = 35 m/s\". Change one unit in each step.\n\nCheck your answer by hand:\n1. Do the change backwards. 25 m/s × 3.6 = 90 km/h.\n2. Check the size: a smaller bottom unit gives a smaller number; a smaller top unit gives a bigger number.\n3. Remember the table: 18 km/h = 5 m/s, 36 km/h = 10 m/s, 90 km/h = 25 m/s.\n4. To divide by 3.6, multiply by 10 and divide by 36, or multiply by 5 and divide by 18.\n\nTyping answers. Type a speed as a number, or as a number and its short unit, for example 45 or 45 m/s. Do not type a different unit from the one asked for. Type a big number with no spaces, commas or dots, for example 43200. For a decimal, type a point, for example 7.5."
         }
       ]
     },
@@ -908,7 +941,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A train takes 12 seconds to pass a lamp post. It takes 32 seconds to pass completely along a platform 300 m long. Its speed does not change. Find the length of the train, in metres. You may type the unit m or leave it out, for example 100 or 100 m."
+          "text": "A train takes 12 seconds to pass a lamp post. It takes 32 seconds to pass completely along a platform 300 m long. Its speed does not change. Find the length of the train, in metres. Type the number only, or the number and m, for example 100 or 100 m."
         }
       ],
       "response": {
