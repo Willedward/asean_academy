@@ -30,7 +30,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A quadrilateral is a polygon with four sides. Six special quadrilaterals have names. Each name has a short definition, and the other properties follow from it.\n• Parallelogram: both pairs of opposite sides are parallel.\n• Rectangle: a parallelogram with four right angles.\n• Rhombus: a parallelogram with four equal sides.\n• Square: a parallelogram with four equal sides and four right angles.\n• Trapezium: exactly one pair of parallel sides.\n• Kite: two pairs of equal sides, each pair next to each other, and not all four sides equal.\nIn the kite below, the two sides with one tick are equal, and the two sides with two ticks are equal. Each equal pair meets at a corner.\n"
+          "text": "A quadrilateral is a polygon with four sides. Six special quadrilaterals have names. Each name has a short definition, and the other properties follow from it.\n• Parallelogram: both pairs of opposite sides are parallel.\n• Rectangle: a parallelogram with four right angles.\n• Rhombus: a parallelogram with four equal sides.\n• Square: a parallelogram with four equal sides and four right angles.\n• Trapezium: exactly one pair of parallel sides.\n• Kite: two pairs of equal sides, each pair next to each other. A rhombus fits this too, so a rhombus is a special kite.\nIn the kite below, the two sides with one tick are equal, and the two sides with two ticks are equal. Each equal pair meets at a corner.\n"
         },
         {
           "type": "asset_ref",
@@ -54,11 +54,11 @@
         },
         {
           "type": "display_math",
-          "latex": "\\begin{array}{l|l} \\text{shape} & \\text{it is also a} \\\\ \\hline \\text{square} & \\text{rectangle, rhombus, parallelogram} \\\\ \\text{rectangle} & \\text{parallelogram} \\\\ \\text{rhombus} & \\text{parallelogram (and a kite)} \\\\ \\text{parallelogram} & \\text{(only itself)} \\\\ \\text{trapezium} & \\text{(only itself)} \\\\ \\text{kite} & \\text{(only itself)} \\end{array}"
+          "latex": "\\begin{array}{l|l} \\text{shape} & \\text{it is also a} \\\\ \\hline \\text{square} & \\text{rectangle, rhombus, parallelogram, kite} \\\\ \\text{rectangle} & \\text{parallelogram} \\\\ \\text{rhombus} & \\text{parallelogram, kite} \\\\ \\text{parallelogram} & \\text{(only itself)} \\\\ \\text{trapezium} & \\text{(only itself)} \\\\ \\text{kite} & \\text{(only itself)} \\end{array}"
         },
         {
           "type": "text",
-          "text": "Why a rhombus counts as a kite: its sides make two pairs of equal sides next to each other. In this course we keep the word kite for one with sides that are not all equal, so a rhombus is usually just called a rhombus.\nThe arrow goes one way only. Every square is a rectangle, but not every rectangle is a square: a rectangle 3 cm by 5 cm has unequal sides.\nA trapezium is never a parallelogram: it has exactly one pair of parallel sides, and a parallelogram has two.\n\nAlways give the most special name that fits. If a shape has four equal sides and four right angles, \"parallelogram\" is true, but \"square\" is the answer the question wants.\n\nWhich shapes have which properties:"
+          "text": "Why a rhombus counts as a kite: its four equal sides make two pairs of equal sides next to each other. When all four sides are equal, we give the more special name, rhombus. So \"kite\" as an answer means a kite whose sides are not all equal.\nThe arrow goes one way only. Every square is a rectangle, but not every rectangle is a square: a rectangle 3 cm by 5 cm has unequal sides.\nA trapezium is never a parallelogram: it has exactly one pair of parallel sides, and a parallelogram has two.\n\nAlways give the most special name that fits. If a shape has four equal sides and four right angles, \"parallelogram\" is true, but \"square\" is the answer the question wants.\n\nWhich shapes have which properties:"
         },
         {
           "type": "display_math",
@@ -130,7 +130,7 @@
         },
         {
           "type": "display_math",
-          "latex": "\\begin{array}{l|l} \\text{the diagonals} & \\text{the quadrilateral is a} \\\\ \\hline \\text{bisect each other} & \\text{parallelogram} \\\\ \\text{bisect each other and are equal} & \\text{rectangle} \\\\ \\text{bisect each other at } 90^\\circ & \\text{rhombus} \\\\ \\text{bisect each other, are equal and meet at } 90^\\circ & \\text{square} \\\\ \\text{meet at } 90^\\circ \\text{, and only one is bisected} & \\text{kite} \\end{array}"
+          "latex": "\\begin{array}{l|l} \\text{the diagonals} & \\text{the quadrilateral is a} \\\\ \\hline \\text{bisect each other} & \\text{parallelogram} \\\\ \\text{bisect each other and are equal} & \\text{rectangle} \\\\ \\text{bisect each other at } 90^\\circ & \\text{rhombus} \\\\ \\text{bisect each other, are equal and meet at } 90^\\circ & \\text{square} \\\\ \\text{meet at } 90^\\circ \\text{, and only one is bisected} & \\text{kite (not a rhombus)} \\end{array}"
         },
         {
           "type": "text",
@@ -438,7 +438,47 @@
         },
         {
           "type": "text",
-          "text": ". That gives two pairs of equal sides next to each other: a kite. If the diagonals also bisect each other, all four sides are equal: a rhombus."
+          "text": ". That gives two pairs of equal sides next to each other: a kite. The fold also puts "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle ABD"
+        },
+        {
+          "type": "text",
+          "text": " on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle CBD"
+        },
+        {
+          "type": "text",
+          "text": ", so the diagonal "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BD"
+        },
+        {
+          "type": "text",
+          "text": " bisects the angles at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "D"
+        },
+        {
+          "type": "text",
+          "text": ". If the diagonals also bisect each other, all four sides are equal: a rhombus."
         }
       ]
     },
@@ -495,7 +535,7 @@
           "content": [
             {
               "type": "text",
-              "text": "(a) Four equal sides make a rhombus. An angle of 70° is not a right angle, so it is not a square.\nAnswer: rhombus."
+              "text": "(a) A quadrilateral with four equal sides is always a parallelogram. Its diagonals are lines of symmetry (fold along one, and the equal sides fit on each other), so they bisect each other at 90°. So it is a rhombus. An angle of 70° is not a right angle, so it is not a square.\nAnswer: rhombus."
             }
           ]
         },
@@ -561,7 +601,15 @@
             },
             {
               "type": "text",
-              "text": ". Two pairs of equal sides next to each other, and not all four equal, make a kite.\nAnswer: kite."
+              "text": ". Two pairs of equal sides next to each other make a kite. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PQ \\ne RQ"
+            },
+            {
+              "type": "text",
+              "text": ", so the sides are not all equal and it is not a rhombus.\nAnswer: kite."
             }
           ]
         },
@@ -585,7 +633,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A parallelogram has perpendicular diagonals but no right angle. Which shape must it be? Enter 1 for rectangle, 2 for rhombus, 3 for square or 4 for kite. Type the number only."
+          "text": "A parallelogram has perpendicular diagonals, but none of its corner angles is 90°. Which shape must it be? Give the most special name. Enter 1 for rectangle, 2 for rhombus, 3 for square or 4 for kite. Type the number only."
         }
       ],
       "response": {
@@ -601,7 +649,7 @@
       "feedback": [
         {
           "type": "text",
-          "text": "The diagonals of a parallelogram bisect each other. If they also meet at 90°, folding along one diagonal shows that the sides next to each other are equal, so all four sides are equal: a rhombus. It has no right angle, so it cannot be a rectangle or a square. So the answer is 2. A common wrong answer is 4, kite: a kite has perpendicular diagonals too, but a kite is not a parallelogram. Another is 3, square, which needs a right angle."
+          "text": "The diagonals of a parallelogram bisect each other. If they also meet at 90°, folding along one diagonal shows that the sides next to each other are equal, so all four sides are equal: a rhombus. None of its corners is 90°, so it cannot be a rectangle or a square. So the answer is 2. A common wrong answer is 4, kite: a rhombus is a special kite, but rhombus is the more special name, and the question tells you it is a parallelogram. Another is 3, square, which needs a right angle."
         }
       ]
     },
@@ -613,7 +661,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Each diagram shows only the two diagonals of a quadrilateral. Name each quadrilateral, and say what else would make it a square. Use the diagrams to answer each part.\n(a) Both diagonals are cut into four equal parts, all with the same tick mark. They cross at a slant.\n"
+          "text": "Each diagram shows only the two diagonals of a quadrilateral. Name each quadrilateral, and say what else would make it a square. Use the diagrams to answer each part.\n(a) The crossing point cuts the two diagonals into four equal parts, all with the same tick mark. They cross at a slant.\n"
         },
         {
           "type": "asset_ref",
@@ -643,7 +691,7 @@
           "content": [
             {
               "type": "text",
-              "text": "(b) The diagonals meet at 90°, and one of them is bisected by the other. Folding along the diagonal that is not bisected puts one end of the bisected diagonal on the other end. So it has two pairs of equal sides next to each other.\nAnswer: kite. To be a square, both diagonals would need to be bisected and to be equal in length."
+              "text": "(b) The diagonals meet at 90°, and one of them is bisected by the other. Folding along the diagonal that is not bisected puts one end of the bisected diagonal on the other end. So it has two pairs of equal sides next to each other.\nAnswer: kite, and not a rhombus, because only one diagonal is bisected. To be a square, both diagonals would need to be bisected and to be equal in length."
             }
           ]
         }
@@ -1119,7 +1167,7 @@
       "feedback": [
         {
           "type": "text",
-          "text": "A rectangle, a rhombus and a square all have two pairs of parallel sides, so they are always parallelograms. A trapezium has only one pair. A kite with sides that are not all equal has none. So the answer is 3. A common wrong answer is 2, which forgets that a square is a parallelogram. Another is 4, which counts the trapezium."
+          "text": "A rectangle, a rhombus and a square all have two pairs of parallel sides, so they are always parallelograms. A trapezium has only one pair. A kite need not have any: one whose sides are not all equal has none. So the answer is 3. A common wrong answer is 2, which forgets that a square is a parallelogram. Another is 4, which counts the trapezium."
         }
       ]
     },
@@ -1712,7 +1760,7 @@
         },
         {
           "type": "text",
-          "text": ".\n\nMistake 6: thinking equal diagonals make a square.\nWrong working: \"The diagonals are equal and bisect each other, so it is a square.\"\nWhy it is wrong: that is a rectangle. A square also needs the diagonals at 90°.\nHow to spot it: look at the table. Each extra fact moves one step down the family.\n\nMistake 7: using angles that are next to each other as if they were opposite.\nWrong working: \"Angles 90°, 90°, 60°, 120°: two equal angles, so it is a kite.\"\nWhy it is wrong: shape names come from sides and parallel lines, not from two equal angles. Use co-interior angles to test for parallel sides.\nHow to spot it: write the angles in order round the shape, and add each pair next to each other.\n\nMistake 8: assuming a rhombus has right angles.\nWrong working: \""
+          "text": ".\n\nMistake 6: thinking equal diagonals make a square.\nWrong working: \"The diagonals are equal and bisect each other, so it is a square.\"\nWhy it is wrong: that is a rectangle. A square also needs the diagonals at 90°.\nHow to spot it: look at the table. Each extra fact moves one step down the family.\n\nMistake 7: naming a shape from two equal angles.\nWrong working: \"Angles 90°, 90°, 60°, 120°: two equal angles, so it is a kite.\"\nWhy it is wrong: shape names come from sides and parallel lines, not from two equal angles. A kite's equal angles are opposite each other, and here the two 90° angles are next to each other. Use co-interior angles to test for parallel sides.\nHow to spot it: write the angles in order round the shape, and add each pair next to each other.\n\nMistake 8: thinking a rhombus has right angles.\nWrong working: \""
         },
         {
           "type": "inline_math",
@@ -1728,7 +1776,7 @@
         },
         {
           "type": "text",
-          "text": ".\"\nWhy it is wrong: only a square has right angles. A rhombus can have angles of 78° and 102°.\nHow to spot it: a right angle must be marked or given."
+          "text": ".\"\nWhy it is wrong: a rhombus has right angles only when it is a square. A rhombus can have angles of 78° and 102°.\nHow to spot it: a right angle must be marked or given."
         }
       ]
     },
@@ -1740,7 +1788,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Read the wording carefully:\n• \"Must be\" means for every shape of that name. \"Could be\" means for at least one.\n• \"Bisect each other\" means both diagonals are cut in half. \"One bisects the other\" is a kite.\n• \"Perpendicular\" means meeting at 90°.\n• \"The most special name\" means go as far down the family as the facts allow.\n• \"Give a reason\" means name the fact, for example \"diagonals bisect each other at 90°, so it is a rhombus\".\n\nCheck your answer by hand:\n1. Does your shape have every fact in the question? Go through them one by one.\n2. Does your answer need a fact that you were not given? If so, go one step back up the family.\n3. For angles, check the sum 360°, and test each pair of angles next to each other for 180°.\n4. For a \"not always\" answer, describe one counter-example.\n\nTyping answers. When a question gives numbered choices, type the number, for example 2, not the word. For an angle, type the number of degrees, for example 116. You may add the ° sign."
+          "text": "Read the wording carefully:\n• \"Must be\" means for every shape of that name. \"Could be\" means for at least one.\n• \"Bisect each other\" means both diagonals are cut in half. \"One diagonal bisects the other at 90°\", with the other diagonal not bisected, means a kite that is not a rhombus.\n• \"Perpendicular\" means meeting at 90°.\n• \"The most special name\" means go as far down the family as the facts allow.\n• \"Give a reason\" means name the fact, for example \"diagonals bisect each other at 90°, so it is a rhombus\".\n\nCheck your answer by hand:\n1. Does your shape have every fact in the question? Go through them one by one.\n2. Does your answer need a fact that you were not given? If so, go one step back up the family.\n3. For angles, check the sum 360°, and test each pair of angles next to each other for 180°.\n4. For a \"not always\" answer, describe one counter-example.\n\nTyping answers. When a question gives numbered choices, type the number, for example 2, not the word. For an angle, type the number of degrees, for example 116. You may add the ° sign."
         }
       ]
     },
@@ -1933,7 +1981,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Definitions: parallelogram, two pairs of parallel sides; rectangle, a parallelogram with right angles; rhombus, a parallelogram with equal sides; square, both; trapezium, exactly one pair of parallel sides; kite, two pairs of equal sides next to each other.\n\nFamily: every square is a rectangle and a rhombus; every rectangle and every rhombus is a parallelogram. Not the other way round.\n\nDiagonals: bisect each other, parallelogram; and equal, rectangle; and at 90°, rhombus; all three, square; at 90° with only one bisected, kite.\n\nAngles: angles next to each other that add up to 180° show a pair of parallel sides.\n\nMethod: use only facts that are given or marked, count the parallel pairs, go down the family as far as the facts allow, and give the most special name with a reason. To show \"not always\", give one counter-example."
+          "text": "Definitions: parallelogram, two pairs of parallel sides; rectangle, a parallelogram with right angles; rhombus, a parallelogram with equal sides; square, both; trapezium, exactly one pair of parallel sides; kite, two pairs of equal sides next to each other.\n\nFamily: every square is a rectangle and a rhombus; every rectangle and every rhombus is a parallelogram. Not the other way round.\n\nDiagonals: bisect each other, parallelogram; and equal, rectangle; and at 90°, rhombus; all three, square; at 90° with only one bisected, kite (a rhombus is a special kite).\n\nAngles: angles next to each other that add up to 180° show a pair of parallel sides.\n\nMethod: use only facts that are given or marked, count the parallel pairs, go down the family as far as the facts allow, and give the most special name with a reason. To show \"not always\", give one counter-example."
         }
       ]
     }
