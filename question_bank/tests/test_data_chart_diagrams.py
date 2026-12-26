@@ -345,6 +345,18 @@ def test_dot_plot_can_number_every_fifth_tick_on_a_long_scale():
     assert sparse.generation_spec["chart_ticks"] == plain.generation_spec["chart_ticks"]
 
 
+def test_pie_chart_can_fill_each_sector_with_its_named_colour():
+    inputs = {"labels": ["Red", "Blue"], "values": [1, 3]}
+    plain = charts.pie_chart(inputs)
+    filled = charts.pie_chart({**inputs, "fills": ["#f4b6b0", "#bcd7f2"]})
+    assert "#f4b6b0" in filled.svg and "#f4b6b0" not in plain.svg
+    assert [mark["key"] for mark in filled.generation_spec["chart_marks"]] == [
+        mark["key"] for mark in plain.generation_spec["chart_marks"]
+    ]
+    with pytest.raises(ValueError):
+        charts.pie_chart({**inputs, "fills": ["#f4b6b0"]})
+
+
 def test_histogram_can_show_an_unknown_bin_as_a_question_mark_only():
     bins = [{"start": 0, "end": 5, "height": 2}, {"start": 5, "end": 15, "height": None}]
     base = {"bins": bins, "y_max": 6, "tick_step": 1, "y_label": "Frequency density"}

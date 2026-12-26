@@ -134,11 +134,27 @@
         },
         {
           "type": "display_math",
-          "latex": "\\text{number of outcomes} = \\text{first-stage choices} \\times \\text{second-stage choices}"
+          "latex": "\\text{number of outcomes} = \\text{first-stage choices} \\times \\text{second-stage choices left}"
         },
         {
           "type": "text",
-          "text": "Why multiply: each of the 3 colours has its own row of 2 coin results, so there are 3 lots of 2. This works only when every first choice can go with every second choice."
+          "text": "Why multiply: each of the 3 colours has its own column of 2 coin results, so there are 3 lots of 2. In general, multiply the number of first choices by the number of second choices left after each one. Without replacement, each first choice leaves one item fewer, so 3 counters give "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 2"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 3"
+        },
+        {
+          "type": "text",
+          "text": "."
         },
         {
           "type": "text",
@@ -1023,7 +1039,7 @@
         },
         {
           "type": "text",
-          "text": "\n\nMistake 7: multiplying when the choices depend on each other.\nWrong working: Two counters from three, without replacement: \""
+          "text": "\n\nMistake 7: using 3 × 3 when the first counter is not put back.\nWrong working: Two counters from three, without replacement: \""
         },
         {
           "type": "inline_math",
@@ -1443,7 +1459,7 @@
       "kind": "chart",
       "format": "svg",
       "path": "assets/s2-lesson-02-sample-space-r4.svg",
-      "alt_text": "Sample-space table titled One colour at random, then a fair coin. The columns are the colours red, blue and green, chosen at random, and the rows are the coin results H and T. The six cells are RH, BH, GH, RT, BT and GT, each an equally likely outcome.",
+      "alt_text": "Sample-space table titled Colour (columns), then a fair coin (rows). The columns are the colours red, blue and green, chosen at random, and the rows are the coin results H and T. The six cells are RH, BH, GH, RT, BT and GT, each an equally likely outcome.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
         "diagram_kind": "data_table",
@@ -1473,8 +1489,8 @@
             ]
           ],
           "compact": true,
-          "title": "One colour at random, then a fair coin",
-          "alt_text": "Sample-space table titled One colour at random, then a fair coin. The columns are the colours red, blue and green, chosen at random, and the rows are the coin results H and T. The six cells are RH, BH, GH, RT, BT and GT, each an equally likely outcome."
+          "title": "Colour (columns), then a fair coin (rows)",
+          "alt_text": "Sample-space table titled Colour (columns), then a fair coin (rows). The columns are the colours red, blue and green, chosen at random, and the rows are the coin results H and T. The six cells are RH, BH, GH, RT, BT and GT, each an equally likely outcome."
         },
         "viewbox": [
           720,
@@ -1546,7 +1562,7 @@
         "forbidden_visible_labels": [],
         "min_phone_font_px": 12.43
       },
-      "sha256": "cefb01dff90da6b96775fe40ec7951399c24c5f0e4b26fc4e4fa867b5ac96942",
+      "sha256": "c779175150b11de5fccf9e4758b849348ec254a962696f7d97930b6d035b58f3",
       "width": 720,
       "height": 339
     },
@@ -1666,7 +1682,7 @@
       "kind": "chart",
       "format": "svg",
       "path": "assets/s2-lesson-02-dice-totals-r4.svg",
-      "alt_text": "Table titled Totals of two fair dice. The rows are the score on the first die, 1 to 6, and the columns are the score on the second die, 1 to 6. Each cell is the total: row 1 is 2 to 7, row 2 is 3 to 8, row 3 is 4 to 9, row 4 is 5 to 10, row 5 is 6 to 11 and row 6 is 7 to 12. The 36 cells are equally likely; the total 7 appears 6 times, on the diagonal from bottom left to top right.",
+      "alt_text": "Table titled Totals: first die down, second across. The rows are the score on the first die, 1 to 6, and the columns are the score on the second die, 1 to 6. Each cell is the total: row 1 is 2 to 7, row 2 is 3 to 8, row 3 is 4 to 9, row 4 is 5 to 10, row 5 is 6 to 11 and row 6 is 7 to 12. The 36 cells are equally likely; the total 7 appears 6 times, on the diagonal from bottom left to top right.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
         "diagram_kind": "data_table",
@@ -1741,8 +1757,8 @@
             ]
           ],
           "compact": true,
-          "title": "Totals of two fair dice",
-          "alt_text": "Table titled Totals of two fair dice. The rows are the score on the first die, 1 to 6, and the columns are the score on the second die, 1 to 6. Each cell is the total: row 1 is 2 to 7, row 2 is 3 to 8, row 3 is 4 to 9, row 4 is 5 to 10, row 5 is 6 to 11 and row 6 is 7 to 12. The 36 cells are equally likely; the total 7 appears 6 times, on the diagonal from bottom left to top right."
+          "title": "Totals: first die down, second across",
+          "alt_text": "Table titled Totals: first die down, second across. The rows are the score on the first die, 1 to 6, and the columns are the score on the second die, 1 to 6. Each cell is the total: row 1 is 2 to 7, row 2 is 3 to 8, row 3 is 4 to 9, row 4 is 5 to 10, row 5 is 6 to 11 and row 6 is 7 to 12. The 36 cells are equally likely; the total 7 appears 6 times, on the diagonal from bottom left to top right."
         },
         "viewbox": [
           720,
@@ -2114,7 +2130,7 @@
         "forbidden_visible_labels": [],
         "min_phone_font_px": 12.43
       },
-      "sha256": "12a412b716c6c68ee35d1d88eb9572aa0f72cb09847bc2a02d638322a97cb533",
+      "sha256": "2f465ccc05c8cbf687047847bf58dd5bf3e0ed253df82bbd7248ef6ad169cbff",
       "width": 720,
       "height": 435
     }

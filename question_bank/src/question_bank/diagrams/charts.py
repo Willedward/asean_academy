@@ -940,6 +940,10 @@ def pie_chart(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
     total = sum(values)
     angle = -math.pi / 2
     colors = [FILL, "#f7d9c9", "#e4ead7", "#eee1f4", "#f4e8c1"]
+    # Optional: one fill per sector, so a spinner's colours can match their names.
+    if inputs.get("fills") is not None:
+        colors = [str(item) for item in inputs["fills"]]
+        _same_length(labels, colors, "labels and fills")
     for index, value in enumerate(values):
         end = angle + value / total * 2 * math.pi
         x1, y1 = cx + radius * math.cos(angle), cy + radius * math.sin(angle)
