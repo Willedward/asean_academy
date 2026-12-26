@@ -274,6 +274,7 @@ def _plot_axes(
     tick_step: float,
     categories: Sequence[str],
     y_label: str,
+    x_label: str | None = None,
 ) -> tuple[Callable[[float], float], list[float]]:
     left, right, top, bottom = 90.0, 680.0, 105.0, 385.0
     values = _ticks(y_min, y_max, tick_step)
@@ -296,6 +297,9 @@ def _plot_axes(
             x = left + (index + 0.5) * spacing
             builder.text(category, x, bottom + 38, size=25, weight=500)
             builder.tick("x", category, x, category)
+    # An optional x-axis title, centred under the category labels.
+    if x_label:
+        builder.text(x_label, (left + right) / 2, bottom + 78, size=25)
     return scale, values
 
 
@@ -333,6 +337,7 @@ def bar_chart(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
         tick_step=tick_step,
         categories=categories,
         y_label=str(inputs.get("y_label", "Value")),
+        x_label=inputs.get("x_label"),
     )
     left, right, bottom = 90.0, 680.0, 385.0
     spacing = (right - left) / len(categories)
@@ -409,6 +414,7 @@ def line_chart(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
         tick_step=tick_step,
         categories=categories,
         y_label=str(inputs.get("y_label", "Value")),
+        x_label=inputs.get("x_label"),
     )
     left, right = 90.0, 680.0
     spacing = (right - left) / len(categories)

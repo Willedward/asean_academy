@@ -324,6 +324,17 @@ def test_dot_plot_can_name_its_axis_without_moving_the_dots():
     assert named.generation_spec["chart_ticks"] == plain.generation_spec["chart_ticks"]
 
 
+def test_bar_and_line_charts_can_name_the_category_axis_without_moving_marks():
+    for name in ("bar_chart", "line_chart"):
+        render = getattr(charts, name)
+        plain = render(SAMPLES[name])
+        named = render({**SAMPLES[name], "x_label": "Month"})
+        assert ">Month<" in named.svg
+        assert ">Month<" not in plain.svg
+        assert named.generation_spec["chart_marks"] == plain.generation_spec["chart_marks"]
+        assert named.generation_spec["chart_ticks"] == plain.generation_spec["chart_ticks"]
+
+
 def test_histogram_can_show_an_unknown_bin_as_a_question_mark_only():
     bins = [{"start": 0, "end": 5, "height": 2}, {"start": 5, "end": 15, "height": None}]
     base = {"bins": bins, "y_max": 6, "tick_step": 1, "y_label": "Frequency density"}
