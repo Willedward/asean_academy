@@ -291,16 +291,18 @@ def test_all_sec2_g4_g5_questions_and_lessons_regenerate_and_validate(repository
     for key in ("g4-lesson-01", "g4-lesson-02", "g4-lesson-03", "g5-lesson-06"):
         lesson = json.loads((course / "lessons" / f"{key}.json").read_text())
         for asset in lesson["assets"]:
-            stored = asset["generation_spec"].get("template") in rt.TEMPLATES
+            template = asset["generation_spec"].get("template")
+            stored = template in rt.TEMPLATES or template in me.TEMPLATES
             assert asset["asset_key"] in LESSON_TEMPLATES or stored
             diagram = render_lesson_asset(lesson, asset)
             assert render_lesson_asset(lesson, asset).svg == diagram.svg
             assert _findings_from_memory(diagram, None) == []
             rendered += 1
     # g4-lesson-01 also draws a shorter side and a rectangle diagonal, g4-lesson-02 a triangle
-    # from its sides, and g4-lesson-03 its sine and cosine worked examples, an angle of elevation
-    # and two points of observation, from stored inputs.
-    assert rendered == 13
+    # from its sides, g4-lesson-03 its sine and cosine worked examples, an angle of elevation
+    # and two points of observation, and g5-lesson-06 a closed cone, a cone on a hemisphere and
+    # liquid in a cone, from stored inputs.
+    assert rendered == 16
 
 
 def _findings_from_memory(diagram, context):
