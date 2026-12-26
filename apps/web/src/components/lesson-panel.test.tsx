@@ -185,8 +185,8 @@ describe("LessonPanel", () => {
     const recordStart = vi.fn().mockResolvedValue(progress);
     const sectionProgress: LessonSectionProgressResponse = {
       lesson_key: "n1-lesson-01",
-      lesson_revision: 2,
-      total_sections: 7,
+      lesson_revision: 3,
+      total_sections: 21,
       completed_count: 0,
       completed_section_keys: [],
     };
@@ -209,7 +209,9 @@ describe("LessonPanel", () => {
       await screen.findByRole("heading", { name: lessonFixture.title }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Prime and composite numbers" }),
+      screen.getByRole("heading", {
+        name: "Key ideas: factors, primes and composite numbers",
+      }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: "Video lesson will be added here" }),

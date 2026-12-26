@@ -17,8 +17,8 @@ import { LessonContent, type LessonContentApi } from "./lesson-content";
 
 const initialProgress: LessonSectionProgressResponse = {
   lesson_key: "n1-lesson-01",
-  lesson_revision: 2,
-  total_sections: 7,
+  lesson_revision: 3,
+  total_sections: 21,
   completed_count: 0,
   completed_section_keys: [],
 };
@@ -30,19 +30,19 @@ describe("LessonContent", () => {
     const firstCompleted: LessonSectionProgressResponse = {
       ...initialProgress,
       completed_count: 1,
-      completed_section_keys: ["prime-numbers"],
+      completed_section_keys: ["n1-01-key-ideas"],
     };
     const recallCompleted: LessonSectionProgressResponse = {
       ...initialProgress,
       completed_count: 2,
-      completed_section_keys: ["prime-numbers", "factorise-84-check"],
+      completed_section_keys: ["n1-01-key-ideas", "n1-01-check-primes"],
     };
     const recallResult: ActiveRecallAttemptResponse = {
       correct: true,
       error: null,
       feedback: [
         { type: "text", text: "Correct. " },
-        { type: "inline_math", latex: "84=2^2\\times3\\times7" },
+        { type: "text", text: "There are 4 primes between 20 and 40." },
       ],
       progress: recallCompleted,
     };
@@ -77,27 +77,29 @@ describe("LessonContent", () => {
     await waitFor(() =>
       expect(api.setCompletion).toHaveBeenCalledWith(
         "n1-lesson-01",
-        "prime-numbers",
+        "n1-01-key-ideas",
         true,
       ),
     );
 
-    fireEvent.change(screen.getByLabelText("Your answer"), {
-      target: { value: "2^2 * 3 * 7" },
+    fireEvent.change(screen.getAllByLabelText("Your answer")[0]!, {
+      target: { value: "4" },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+    fireEvent.click(
+      screen.getAllByRole("button", { name: "Check answer" })[0]!,
+    );
 
     await waitFor(() =>
       expect(api.checkRecall).toHaveBeenCalledWith(
         "n1-lesson-01",
-        "factorise-84-check",
-        "2^2 * 3 * 7",
+        "n1-01-check-primes",
+        "4",
       ),
     );
     expect(
       await screen.findByText("Correct", { selector: "p" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("2 of 7 sections complete")).toBeInTheDocument();
+    expect(screen.getByText("2 of 21 sections complete")).toBeInTheDocument();
   });
 
   it("gives a wrong recall answer a message that fits any topic", async () => {
@@ -120,10 +122,12 @@ describe("LessonContent", () => {
       />,
     );
 
-    fireEvent.change(screen.getByLabelText("Your answer"), {
-      target: { value: "56" },
+    fireEvent.change(screen.getAllByLabelText("Your answer")[0]!, {
+      target: { value: "5" },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+    fireEvent.click(
+      screen.getAllByRole("button", { name: "Check answer" })[0]!,
+    );
 
     expect(
       await screen.findByText(

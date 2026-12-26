@@ -48,15 +48,19 @@ test("a learner opens a lesson from the map, saves progress, checks an answer an
   await expect(page.getByRole("button", { name: "Mark as not done" }).first()).toBeVisible();
 
   /* Check yourself is marked on the server: a wrong answer, then the right one with the server's feedback */
+  /* the lesson has several checks: use the first one ("how many primes between 20 and 40?") */
+  const checks = page.getByRole("button", { name: "Check", exact: true });
+  const checksBefore = await checks.count();
   const answer = page.getByRole("textbox").first();
-  await answer.fill("2*42");
-  await page.getByRole("button", { name: "Check", exact: true }).click();
-  /* wait for the server's verdict in the answer's own status line (the prompt itself says "prime") */
-  await expect(page.getByRole("status").filter({ hasText: /Not quite|Not yet|must be prime/i }).first()).toBeVisible();
-  await expect(page.getByRole("button", { name: "Check", exact: true })).toBeEnabled();
-  await answer.fill("2^2*3*7");
-  await page.getByRole("button", { name: "Check", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Check", exact: true })).toHaveCount(0);
+  await answer.fill("5");
+  await checks.first().click();
+  /* wait for the server's verdict in the answer's own status line */
+  await expect(page.getByRole("status").filter({ hasText: /Not quite|Not yet/i }).first()).toBeVisible();
+  await expect(checks.first()).toBeEnabled();
+  await answer.fill("4");
+  await checks.first().click();
+  /* a correct answer closes that check, so one Check button fewer */
+  await expect(checks).toHaveCount(checksBefore - 1);
 
   /* no preview-only controls on real data */
   await expect(page.getByRole("button", { name: "Pretend I finished it" })).toHaveCount(0);
