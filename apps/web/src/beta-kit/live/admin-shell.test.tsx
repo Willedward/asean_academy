@@ -30,6 +30,7 @@ describe("AdminShell", () => {
     expect(
       screen.getByRole("link", { name: "System status" }),
     ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Payments" })).toBeInTheDocument();
     expect(screen.getByText("Academic administrator")).toBeInTheDocument();
     expect(
       screen.getByRole("heading", {
@@ -56,6 +57,9 @@ describe("AdminShell", () => {
     ).not.toBeInTheDocument();
     expect(
       screen.queryByRole("link", { name: "System status" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Payments" }),
     ).not.toBeInTheDocument();
     expect(screen.getByText("Content administrator")).toBeInTheDocument();
   });

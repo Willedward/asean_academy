@@ -50,3 +50,35 @@ def test_signature_does_not_cover_another_address():
 def test_client_address_needs_a_secret():
     headers = {CLIENT_ADDRESS_HEADER: ADDRESS, CLIENT_ADDRESS_SIGNATURE_HEADER: "anything"}
     assert client_ip(request(headers), trust_proxy_headers=False) == "198.51.100.1"
+
+
+def test_spoofed_leading_forwarded_entry_is_ignored():
+    headers = {"x-forwarded-for": "1.2.3.4, 203.0.113.7"}
+    assert client_ip(request(headers), trust_proxy_headers=True) == ADDRESS
+
+
+def test_single_forwarded_entry_is_the_one_the_proxy_added():
+    headers = {"x-forwarded-for": ADDRESS}
+    assert client_ip(request(headers), trust_proxy_headers=True) == ADDRESS
+
+
+def test_trusted_hops_pick_the_entry_the_outer_proxy_saw():
+    headers = {"x-forwarded-for": "1.2.3.4, 203.0.113.7, 10.0.0.2"}
+    assert client_ip(request(headers), trust_proxy_headers=True, trusted_proxy_hops=2) == ADDRESS
+    assert (
+        client_ip(request(headers), trust_proxy_headers=True, trusted_proxy_hops=5) == "1.2.3.4"
+    )
+
+
+def test_forwarded_header_is_ignored_unless_trusted():
+    headers = {"x-forwarded-for": "1.2.3.4, 203.0.113.7"}
+    assert client_ip(request(headers), trust_proxy_headers=False) == "198.51.100.1"
+
+
+def test_signed_client_address_wins_over_forwarded_header():
+    headers = {
+        "x-forwarded-for": "1.2.3.4, 198.51.100.9",
+        CLIENT_ADDRESS_HEADER: ADDRESS,
+        CLIENT_ADDRESS_SIGNATURE_HEADER: client_address_signature(SECRET, ADDRESS),
+    }
+    assert client_ip(request(headers), trust_proxy_headers=True, proxy_secret=SECRET) == ADDRESS

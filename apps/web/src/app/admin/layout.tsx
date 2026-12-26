@@ -51,12 +51,12 @@ function EstablishedAdminLayout({
     ["/admin/invitations", "Invitations"],
     ["/admin/waitlist", "Waiting list"],
     ["/admin/deletion-requests", "Deletion requests"],
-    ["/admin/payments", "Payments"],
     ["/admin/league", "League"],
     ["/admin/audit", "Audit history"],
     ...(academic
       ? ([
           ["/admin/users", "Users & roles"],
+          ["/admin/payments", "Payments"],
           ["/admin/essay-feedback", "Essay feedback gate"],
           ["/admin/operations", "System status"],
         ] as [string, string][])

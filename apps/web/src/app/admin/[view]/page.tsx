@@ -56,7 +56,8 @@ export default async function AdminView({
   const administrator = await requireAdministrator();
   if (!administrator) return null;
   if (
-    ["users", "operations", "essay-feedback"].includes(view) &&
+    // Payments: bank details, QRIS and approvals are for full administrators only.
+    ["users", "operations", "essay-feedback", "payments"].includes(view) &&
     administrator.profile.role !== "academic_admin"
   )
     redirect("/admin");

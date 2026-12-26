@@ -2730,7 +2730,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Public: the unique amount to pay for a plan or an upgrade, held for three days */
+        /** Public, sign-in optional: the unique amount to pay for a plan or an upgrade, held for three days; one live hold per plan, at most three per account or network */
         post: operations["getPaymentAmount"];
         delete?: never;
         options?: never;

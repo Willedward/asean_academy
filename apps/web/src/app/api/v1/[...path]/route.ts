@@ -6,6 +6,7 @@ import {
   getVerifiedSession,
   isAuthenticationConfigured,
 } from "@/lib/auth/session";
+import { forwardedClientAddress } from "@/lib/server/client-address";
 import { ensureLearningApiReady } from "@/lib/server/learning-api-readiness";
 
 const FORWARDED_REQUEST_HEADERS = [
@@ -37,15 +38,18 @@ const PUBLIC_PATHS = new Set([
   "payments/upgrade-options",
 ]);
 
+// Public, but a signed-in parent's holds are kept per account rather than per network.
+const OPTIONAL_AUTH_PATHS = new Set(["payments/amount"]);
+
 type Context = { params: Promise<{ path: string[] }> };
 
 // The API sees this server's address, so per-address limits need the learner's own.
 function setClientAddress(request: NextRequest, headers: Headers) {
   const secret = process.env.ASEAN_ACADEMY_ABUSE_HASH_SECRET;
-  const address = request.headers
-    .get("x-forwarded-for")
-    ?.split(",", 1)[0]
-    ?.trim();
+  const address = forwardedClientAddress(
+    request.headers.get("x-forwarded-for"),
+    Number(process.env.ASEAN_ACADEMY_TRUSTED_PROXY_HOPS ?? "1"),
+  );
   if (!secret || !address) return;
   headers.set("x-academy-client-address", address);
   headers.set(
@@ -124,6 +128,9 @@ async function forward(
     const session = await getVerifiedSession();
     if (!session) return authenticationError();
     headers.set("Authorization", `Bearer ${session.accessToken}`);
+  } else if (isAuthenticationConfigured() && OPTIONAL_AUTH_PATHS.has(relativePath)) {
+    const session = await getVerifiedSession();
+    if (session) headers.set("Authorization", `Bearer ${session.accessToken}`);
   }
 
   const hasBody = request.method !== "GET" && request.method !== "HEAD";

@@ -72,7 +72,8 @@ const links: AdminLink[] = [
   { href: "/admin/invitations", label: "Invitations", icon: Send },
   { href: "/admin/waitlist", label: "Waiting list", icon: ListChecks },
   { href: "/admin/deletion-requests", label: "Deletion requests", icon: Trash2 },
-  { href: "/admin/payments", label: "Payments", icon: CreditCard },
+  // Bank details and approvals: full administrators only.
+  { href: "/admin/payments", label: "Payments", icon: CreditCard, academicOnly: true },
   { href: "/admin/league", label: "League", icon: Trophy },
   { href: "/admin/audit", label: "Audit history", icon: History },
   {
