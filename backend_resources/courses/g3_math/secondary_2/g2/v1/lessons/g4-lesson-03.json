@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-g4",
   "status": "draft",
@@ -8,15 +8,15 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-14T14:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 5: full lesson notes rewritten to the pilot standard (December 2026); five diagrams drawn with nextscholar-right-triangle-svg-v2. Awaiting founder approval and Mathematics and editorial review."
   },
   "stable_key": "g4-lesson-03",
   "position": 3,
   "title": "Sine, cosine and tangent in right-angled triangles",
-  "summary": "Choose and apply sine, cosine or tangent to calculate unknown sides and acute angles, including contextual elevation problems.",
+  "summary": "Name the sides of a right-angled triangle from an angle, use sine, cosine and tangent to find sides and angles by hand with exact values for 30°, 45° and 60° or given values, and solve angle of elevation and depression problems, checking every answer by hand.",
   "outcomes": [
     "4.3"
   ],
@@ -24,26 +24,90 @@
     "g4-lesson-01",
     "g4-lesson-02"
   ],
-  "estimated_minutes": 70,
+  "estimated_minutes": 75,
   "objectives": [
-    "Label opposite, adjacent and hypotenuse relative to a chosen angle.",
-    "Choose a trigonometric ratio containing the known and required quantities.",
-    "Calculate sides and angles using degree mode and appropriate rounding."
+    "Name the hypotenuse, opposite and adjacent sides from a chosen angle, and explain why sine, cosine and tangent depend only on the angle.",
+    "Choose the right ratio to find a side or an angle by hand, using exact values for 30°, 45° and 60°, values given in the question, or a ratio found from a Pythagorean triple.",
+    "Solve angle of elevation and depression problems, including eye height and two points of observation, and check answers by hand."
   ],
   "sections": [
     {
       "stable_key": "g4-43-label",
       "position": 1,
       "type": "explanation",
-      "title": "Label sides relative to the angle",
+      "title": "Key ideas: naming the sides from the angle",
       "blocks": [
         {
           "type": "text",
-          "text": "The hypotenuse is always opposite the right angle. The opposite and adjacent labels depend on the acute reference angle θ. The adjacent side touches θ but is not the hypotenuse."
+          "text": "In the last two lessons you worked with the sides of a right-angled triangle. Now we also use its angles. Trigonometry links an angle to the lengths of the sides."
+        },
+        {
+          "type": "text",
+          "text": "\n\nPick one of the two acute angles and call it "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": " (the Greek letter theta). Then name the three sides from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": ":"
+        },
+        {
+          "type": "text",
+          "text": "\n\n• The hypotenuse is opposite the right angle. It is the longest side.\n• The opposite side is across the triangle from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": ". It does not touch "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": ".\n• The adjacent side touches "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": ", and is not the hypotenuse. (\"Adjacent\" means \"next to\".)"
         },
         {
           "type": "asset_ref",
           "asset_key": "g4-lesson-03-trigonometry"
+        },
+        {
+          "type": "text",
+          "text": "Why the names depend on the angle. Two sides touch "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": ": the hypotenuse and one other side. That other side is the adjacent side. If you use the other acute angle instead, the opposite and adjacent sides swap. The hypotenuse never changes."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSo always mark the angle you are using first. Then name the sides."
         }
       ]
     },
@@ -51,84 +115,355 @@
       "stable_key": "g4-43-ratios",
       "position": 2,
       "type": "explanation",
-      "title": "Choose a ratio",
+      "title": "Key ideas: sine, cosine and tangent",
       "blocks": [
         {
           "type": "text",
-          "text": "Sine uses opposite and hypotenuse, cosine uses adjacent and hypotenuse, and tangent uses opposite and adjacent. Choose the ratio containing the side you know and the quantity you need."
+          "text": "For an acute angle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": " in a right-angled triangle, we name three ratios of sides:"
         },
         {
           "type": "display_math",
-          "latex": "\\sin\\theta=\\frac{O}{H},\\quad\\cos\\theta=\\frac{A}{H},\\quad\\tan\\theta=\\frac{O}{A}"
+          "latex": "\\sin\\theta = \\frac{\\text{opposite}}{\\text{hypotenuse}}, \\qquad \\cos\\theta = \\frac{\\text{adjacent}}{\\text{hypotenuse}}, \\qquad \\tan\\theta = \\frac{\\text{opposite}}{\\text{adjacent}}"
+        },
+        {
+          "type": "text",
+          "text": "Say \"sine\", \"cosine\" and \"tangent\". To remember them, use SOH CAH TOA: Sine is Opposite over Hypotenuse, Cosine is Adjacent over Hypotenuse, Tangent is Opposite over Adjacent."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe triangle in the diagram is drawn with sides in the ratio 3 : 4 : 5. Say they are 3 cm, 4 cm and 5 cm. The side opposite "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": " is 3 cm and the adjacent side is 4 cm. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin\\theta = \\frac{3}{5}"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\cos\\theta = \\frac{4}{5}"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan\\theta = \\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy the ratios depend only on the angle. Draw any two right-angled triangles with the same angle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": ". They have two equal angles ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": " and 90°), so they are similar (AA, from the similar triangles lesson). In similar triangles, every side is multiplied by the same scale factor. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{\\text{opposite}}{\\text{hypotenuse}}"
+        },
+        {
+          "type": "text",
+          "text": " is the same number in both. A 6, 8, 10 triangle has the same angle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": " as the 3, 4, 5 triangle, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{6}{10} = \\frac{3}{5}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTwo facts that help you check. The hypotenuse is the longest side, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin\\theta"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\cos\\theta"
+        },
+        {
+          "type": "text",
+          "text": " are always less than 1. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan\\theta"
+        },
+        {
+          "type": "text",
+          "text": " can be any positive number: it is less than 1 when the opposite side is shorter than the adjacent side."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-43-special",
+      "position": 3,
+      "type": "explanation",
+      "title": "Key ideas: exact values for 30°, 45° and 60°",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "There is no calculator in the test. For most angles, the question tells you the value to use, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin 70^\\circ \\approx 0.94"
+        },
+        {
+          "type": "text",
+          "text": ". But three angles have exact values that you can work out yourself."
+        },
+        {
+          "type": "text",
+          "text": "\n\n45°. Cut a square of side 1 along a diagonal. You get a right-angled triangle with two 45° angles and two sides of 1. By Pythagoras' theorem, the hypotenuse is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{1^2 + 1^2} = \\sqrt{2}"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 45^\\circ = \\frac{1}{1} = 1"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin 45^\\circ = \\cos 45^\\circ = \\frac{1}{\\sqrt{2}}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\n30° and 60°. Take an equilateral triangle of side 2. All its angles are 60°. Draw the line from the top to the middle of the base. It cuts the triangle into two right-angled triangles with angles 30°, 60° and 90°. Each one has hypotenuse 2 and base 1. By Pythagoras' theorem, the height is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{2^2 - 1^2} = \\sqrt{3}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe side 1 is opposite the 30° angle, and the side "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{3}"
+        },
+        {
+          "type": "text",
+          "text": " is opposite the 60° angle. So:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{c|ccc} & 30^\\circ & 45^\\circ & 60^\\circ \\\\ \\hline \\sin & \\frac{1}{2} & \\frac{1}{\\sqrt{2}} & \\frac{\\sqrt{3}}{2} \\\\ \\cos & \\frac{\\sqrt{3}}{2} & \\frac{1}{\\sqrt{2}} & \\frac{1}{2} \\\\ \\tan & \\frac{1}{\\sqrt{3}} & 1 & \\sqrt{3} \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "The ones you will use most: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin 30^\\circ = \\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\cos 60^\\circ = \\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 45^\\circ = 1"
+        },
+        {
+          "type": "text",
+          "text": ". They are whole-number friendly. In this course you leave "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{3}"
+        },
+        {
+          "type": "text",
+          "text": " as it is. When an answer has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{3}"
+        },
+        {
+          "type": "text",
+          "text": " in it, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\sqrt{3}"
+        },
+        {
+          "type": "text",
+          "text": " m, the check asks you for the number in front, 20."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin 30^\\circ = \\cos 60^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ": in the same triangle, the side opposite the 30° angle is the side adjacent to the 60° angle."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-43-method-steps",
+      "position": 4,
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Step 1. Draw a sketch. Mark the right angle and the angle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": " you are using.\nStep 2. Name the sides from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": ": hypotenuse (opposite the right angle), opposite, adjacent.\nStep 3. Circle the side you know and the side you want (or the two sides you know, if you want the angle).\nStep 4. Choose the ratio that uses exactly those two sides: O and H give sine, A and H give cosine, O and A give tangent.\nStep 5. Write the equation, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin 30^\\circ = \\frac{x}{18}"
+        },
+        {
+          "type": "text",
+          "text": ". If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is on top, multiply. If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is on the bottom, divide.\nStep 6. Check: the hypotenuse is the longest side, and the answer has the right unit. Round only at the end."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy Step 3 matters: each ratio uses two sides. If you choose a ratio with a side you do not know and do not want, you have two unknowns and cannot finish."
         }
       ]
     },
     {
       "stable_key": "g4-43-example-side",
-      "position": 3,
+      "position": 5,
       "type": "worked_example",
-      "title": "Worked example: calculate a side with a special angle",
+      "title": "Example 1 (basic): find a side, the unknown on top",
       "prompt": [
         {
           "type": "text",
-          "text": "A ramp makes a 30° angle with horizontal ground and has horizontal length 6 m. Find its vertical rise. Leave your answer in surd form."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The rise is opposite and 6 m is adjacent. "
-            },
-            {
-              "type": "display_math",
-              "latex": "\\tan30^\\circ=\\frac{h}{6}"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Use the exact value  "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\tan30^\\circ=\\frac{1}{\\sqrt3}"
-            },
-            {
-              "type": "text",
-              "text": " . "
-            },
-            {
-              "type": "display_math",
-              "latex": "h=6\\tan30^\\circ=\\frac{6}{\\sqrt3}=\\frac{6\\sqrt3}{3}=2\\sqrt3\\text{ m}"
-            }
-          ]
-        }
-      ],
-      "verification_note": "The rise is shorter than the horizontal run because the angle is less than 45°."
-    },
-    {
-      "stable_key": "g4-43-example-hypotenuse",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: use sine when the hypotenuse is given",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "A 6 m ladder leans against a vertical wall and makes an angle of 70° with the horizontal ground. Given that  "
+          "text": "(a) A right-angled triangle has hypotenuse 18 cm. One acute angle is 30°. Find the side opposite this angle.\n(b) A right-angled triangle has an acute angle of 45°. The side adjacent to it is 12 m. Find the side opposite it.\n(c) A 6 m ladder leans against a wall and makes an angle of 70° with the level ground. Find how far up the wall it reaches, correct to 1 decimal place. Use "
         },
         {
           "type": "inline_math",
-          "latex": "\\sin70^\\circ\\approx0.94"
+          "latex": "\\sin 70^\\circ \\approx 0.94"
         },
         {
           "type": "text",
-          "text": " , find the height the ladder reaches up the wall, correct to 1 decimal place."
+          "text": "."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g4-lesson-03-sine"
         }
       ],
       "steps": [
@@ -137,11 +472,11 @@
           "content": [
             {
               "type": "text",
-              "text": "The ladder is the hypotenuse, 6 m. The height up the wall is opposite the 70° angle. Opposite and hypotenuse are in the sine ratio."
+              "text": "(a) We know the hypotenuse and want the opposite side. O and H: use sine."
             },
             {
               "type": "display_math",
-              "latex": "\\sin70^\\circ=\\frac{h}{6}"
+              "latex": "\\sin 30^\\circ = \\frac{x}{18} \\quad\\Rightarrow\\quad x = 18 \\times \\sin 30^\\circ = 18 \\times \\frac{1}{2} = 9 \\text{ cm}"
             }
           ]
         },
@@ -149,23 +484,140 @@
           "position": 2,
           "content": [
             {
+              "type": "text",
+              "text": "(b) We know the adjacent side and want the opposite side. O and A: use tangent."
+            },
+            {
               "type": "display_math",
-              "latex": "h=6\\sin70^\\circ\\approx6\\times0.94=5.64\\approx5.6\\text{ m}"
+              "latex": "\\tan 45^\\circ = \\frac{x}{12} \\quad\\Rightarrow\\quad x = 12 \\times 1 = 12 \\text{ m}"
+            },
+            {
+              "type": "text",
+              "text": "Why it is the same: a 45° right-angled triangle is half a square, so its two shorter sides are equal."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The ladder is the hypotenuse, 6 m. The height up the wall, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": ", is opposite the 70° angle. O and H: use sine."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\sin 70^\\circ = \\frac{h}{6} \\quad\\Rightarrow\\quad h = 6 \\times \\sin 70^\\circ \\approx 6 \\times 0.94 = 5.64 \\approx 5.6 \\text{ m}"
+            },
+            {
+              "type": "text",
+              "text": "Why we multiply: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": " is on top of the fraction, so multiply both sides by 6."
             }
           ]
         }
       ],
-      "verification_note": "The height is less than the 6 m ladder, as every shorter side must be. Tangent would not work here, because the adjacent side is not known."
+      "verification_note": "(a) 9 cm is half of 18 cm: in a 30°, 60°, 90° triangle the shortest side is half the hypotenuse. (b) Check with Pythagoras: the hypotenuse is √(144 + 144) = √288, which is between 16 and 17 (16² = 256, 17² = 289), so it is longer than 12 m, as it must be. (c) 5.64 m is less than the 6 m ladder, and close to it, because 70° is a steep angle."
     },
     {
-      "stable_key": "g4-43-example-angle",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Worked example: find an angle from its cosine",
+      "stable_key": "g4-43-recall",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Quick check: a side from the hypotenuse",
       "prompt": [
         {
           "type": "text",
-          "text": "An 8 m ladder leans against a vertical wall. Its foot is 4 m from the wall on horizontal ground. Find the angle θ between the ladder and the ground."
+          "text": "In a right-angled triangle, the hypotenuse is 26 cm and one acute angle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": " is 30°. Find the length of the side opposite "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": ", in cm. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "13",
+        "canonical_latex": "13",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "We know the hypotenuse and want the opposite side, so use sine: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 26 \\times \\sin 30^\\circ = 26 \\times \\frac{1}{2} = 13"
+        },
+        {
+          "type": "text",
+          "text": " cm. A common wrong answer is 52, from dividing by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " instead of multiplying. The opposite side cannot be longer than the hypotenuse."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-43-example-hypotenuse",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 2: find a side, the unknown on the bottom",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) In a right-angled triangle, the side opposite a 30° angle is 8 cm. Find the hypotenuse.\n(b) A ladder makes an angle of 70° with the level ground and reaches 4.7 m up a vertical wall. Find the length of the ladder. Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin 70^\\circ \\approx 0.94"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) A ramp rises 4.2 m at an angle of 40° to the horizontal. Find the horizontal distance it covers. Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 40^\\circ \\approx 0.84"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "steps": [
@@ -174,11 +626,47 @@
           "content": [
             {
               "type": "text",
-              "text": "Relative to θ, the 4 m distance along the ground is adjacent and the 8 m ladder is the hypotenuse, so use cosine. "
+              "text": "(a) We know the opposite side and want the hypotenuse "
+            },
+            {
+              "type": "inline_math",
+              "latex": "H"
+            },
+            {
+              "type": "text",
+              "text": ". O and H: use sine."
             },
             {
               "type": "display_math",
-              "latex": "\\cos\\theta=\\frac{4}{8}=\\frac12"
+              "latex": "\\sin 30^\\circ = \\frac{8}{H} \\quad\\Rightarrow\\quad H \\times \\sin 30^\\circ = 8 \\quad\\Rightarrow\\quad H = 8 \\div \\frac{1}{2} = 16 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "Why we divide: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "H"
+            },
+            {
+              "type": "text",
+              "text": " is on the bottom. Multiply both sides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "H"
+            },
+            {
+              "type": "text",
+              "text": " first, then divide both sides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\sin 30^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -187,105 +675,1401 @@
           "content": [
             {
               "type": "text",
-              "text": "Recall the special angle whose cosine is one half. "
+              "text": "(b) The height 4.7 m is opposite the 70° angle. The ladder "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L"
+            },
+            {
+              "type": "text",
+              "text": " is the hypotenuse. Use sine."
             },
             {
               "type": "display_math",
-              "latex": "\\cos60^\\circ=\\frac12,\\qquad\\theta=60^\\circ"
+              "latex": "\\sin 70^\\circ = \\frac{4.7}{L} \\quad\\Rightarrow\\quad L = \\frac{4.7}{\\sin 70^\\circ} \\approx \\frac{4.7}{0.94} = \\frac{470}{94} = 5 \\text{ m}"
+            },
+            {
+              "type": "text",
+              "text": "By hand: multiply the top and the bottom by 100, then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "94 \\times 5 = 470"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The rise 4.2 m is opposite the 40° angle. The horizontal distance "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " is adjacent. O and A: use tangent."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\tan 40^\\circ = \\frac{4.2}{d} \\quad\\Rightarrow\\quad d = \\frac{4.2}{\\tan 40^\\circ} \\approx \\frac{4.2}{0.84} = \\frac{420}{84} = 5 \\text{ m}"
             }
           ]
         }
       ],
-      "verification_note": "Check: the foot is half the ladder length from the wall, which matches cos 60° = 1/2. The angle is fairly steep because the foot is close to the wall."
+      "verification_note": "Put each answer back in. (a) 16 × ½ = 8 ✓. (b) 5 × 0.94 = 4.7 ✓, and the 5 m ladder is longer than the 4.7 m height. (c) 5 × 0.84 = 4.2 ✓. The ramp's distance is more than its rise because 40° is less than 45°, where the two would be equal."
+    },
+    {
+      "stable_key": "g4-43-recall-cosine",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: choose the ratio",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In a right-angled triangle, one acute angle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": " is 60°. The side adjacent to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": " is 9 cm. Find the hypotenuse, in cm. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "18",
+        "canonical_latex": "18",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "We know the adjacent side and want the hypotenuse. A and H: use cosine. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\cos 60^\\circ = \\frac{9}{H}"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "H = 9 \\div \\frac{1}{2} = 18"
+        },
+        {
+          "type": "text",
+          "text": " cm. A common wrong answer is 4.5, from multiplying by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". The hypotenuse must be longer than 9 cm."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-43-errors",
+      "position": 9,
+      "type": "explanation",
+      "title": "Common mistakes (1): naming sides and choosing the ratio",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: naming the sides from the wrong angle.\nWrong working: \"In the 3, 4, 5 triangle, the 4 side is opposite "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin\\theta = \\frac{4}{5}"
+        },
+        {
+          "type": "text",
+          "text": "\", when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": " is the angle at the end of the 4 side.\nWhy it is wrong: the 4 side touches "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": ", so it is adjacent. The opposite side is 3, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin\\theta = \\frac{3}{5}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: mark "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": " first. The opposite side is the one that does not touch "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: calling the hypotenuse the adjacent side.\nWrong working: \"The ladder touches the angle at the ground, so the ladder is adjacent\".\nWhy it is wrong: two sides touch "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": ". The one opposite the right angle is always the hypotenuse. The ladder is the hypotenuse; the ground is adjacent.\nHow to spot it: find the hypotenuse first, opposite the right angle. Then name the other two."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: multiplying when the unknown is on the bottom.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin 30^\\circ = \\frac{8}{H}"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "H = 8 \\times \\frac{1}{2} = 4"
+        },
+        {
+          "type": "text",
+          "text": " cm\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "H"
+        },
+        {
+          "type": "text",
+          "text": " is on the bottom, so you divide: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "H = 8 \\div \\frac{1}{2} = 16"
+        },
+        {
+          "type": "text",
+          "text": " cm. A hypotenuse of 4 cm would be shorter than the 8 cm side.\nHow to spot it: put your answer back in: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{8}{4} = 2"
+        },
+        {
+          "type": "text",
+          "text": ", which is not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: turning a ratio upside down.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan\\theta = \\frac{\\text{adjacent}}{\\text{opposite}} = \\frac{4}{3}"
+        },
+        {
+          "type": "text",
+          "text": "\" for the 3, 4, 5 triangle.\nWhy it is wrong: tangent is opposite over adjacent: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan\\theta = \\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4}{3}"
+        },
+        {
+          "type": "text",
+          "text": " is the tangent of the other acute angle.\nHow to spot it: say SOH CAH TOA as you write. The first letter after S, C or T goes on top."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-43-example-angle",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 3: find an angle",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) An 8 m ladder leans against a vertical wall. Its foot is 4 m from the wall on level ground. Find the angle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": " between the ladder and the ground."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g4-lesson-03-cosine"
+        },
+        {
+          "type": "text",
+          "text": "(b) A right-angled triangle has two shorter sides of 5 cm each. Find its acute angles.\n(c) A ramp rises 6 m over a horizontal distance of 8 m. Find the angle it makes with the ground, to the nearest degree. Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 37^\\circ \\approx 0.75"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) From "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\theta"
+            },
+            {
+              "type": "text",
+              "text": ", the 4 m along the ground is adjacent and the 8 m ladder is the hypotenuse. A and H: use cosine."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\cos\\theta = \\frac{4}{8} = \\frac{1}{2}, \\qquad \\cos 60^\\circ = \\frac{1}{2}, \\qquad \\text{so } \\theta = 60^\\circ"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) From either acute angle, the opposite and adjacent sides are both 5 cm. O and A: use tangent."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\tan\\theta = \\frac{5}{5} = 1, \\qquad \\tan 45^\\circ = 1, \\qquad \\text{so } \\theta = 45^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "The other acute angle is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "180^\\circ - 90^\\circ - 45^\\circ = 45^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " too."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The rise 6 m is opposite the angle and the 8 m is adjacent. Use tangent."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\tan\\theta = \\frac{6}{8} = 0.75 \\approx \\tan 37^\\circ, \\qquad \\text{so } \\theta \\approx 37^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "Why we can stop there: the question gives the angle whose tangent is 0.75. You do not need to work it out."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Angle sum: the angle at the top of the wall is 180° − 90° − 60° = 30°, and sin 30° = 4/8 = ½ also fits. (b) A right-angled triangle with two equal sides is half a square, with two 45° angles. (c) 6, 8, 10 is a Pythagorean triple, so the ramp is 10 m long. The angle is less than 45° because the rise (6 m) is less than the distance (8 m)."
+    },
+    {
+      "stable_key": "g4-43-recall-angle",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: an angle from two sides",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In a right-angled triangle, the side opposite the angle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": " is 9 cm and the hypotenuse is 18 cm. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": ", in degrees. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "O and H: use sine. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin\\theta = \\frac{9}{18} = \\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin 30^\\circ = \\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta = 30^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 60, from using cosine: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\cos 60^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " is also "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", but cosine uses the adjacent side, not the opposite side."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-43-example-ratio",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 4: one ratio gives you the others",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": " is an acute angle with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin\\theta = \\frac{5}{13}"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\cos\\theta"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan\\theta"
+        },
+        {
+          "type": "text",
+          "text": " as fractions.\n(b) A 39 m rope runs in a straight line from the top of a vertical mast to a peg on level ground. The rope makes the angle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": " with the ground. Find the height of the mast and the distance from the peg to the foot of the mast."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Draw a right-angled triangle with opposite side 5 and hypotenuse 13. Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\sin\\theta = \\frac{5}{13}"
+            },
+            {
+              "type": "text",
+              "text": ". Find the adjacent side with Pythagoras' theorem."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{adjacent}^2 = 13^2 - 5^2 = 169 - 25 = 144, \\qquad \\text{adjacent} = 12"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\cos\\theta = \\frac{12}{13}, \\qquad \\tan\\theta = \\frac{5}{12}"
+            },
+            {
+              "type": "text",
+              "text": "Why we may choose the sizes 5 and 13: every right-angled triangle with this angle is similar to this one, so the ratios are the same."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The rope is the hypotenuse, 39 m. The mast is opposite "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\theta"
+            },
+            {
+              "type": "text",
+              "text": " and the ground is adjacent."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{height} = 39 \\times \\sin\\theta = 39 \\times \\frac{5}{13} = 15 \\text{ m}, \\qquad \\text{distance} = 39 \\times \\cos\\theta = 39 \\times \\frac{12}{13} = 36 \\text{ m}"
+            },
+            {
+              "type": "text",
+              "text": "By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "39 \\div 13 = 3"
+            },
+            {
+              "type": "text",
+              "text": ", so the triangle is the 5, 12, 13 triangle enlarged by 3."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 5, 12, 13 is a known triple, and tan θ = sin θ ÷ cos θ = (5/13) ÷ (12/13) = 5/12 ✓. (b) 15² + 36² = 225 + 1296 = 1521 = 39² ✓. Both answers are shorter than the 39 m rope."
     },
     {
       "stable_key": "g4-43-elevation",
-      "position": 6,
+      "position": 13,
       "type": "explanation",
       "title": "Angles of elevation and depression",
       "blocks": [
         {
           "type": "text",
-          "text": "An angle of elevation is measured upward from a horizontal line; an angle of depression is measured downward from a horizontal line. The horizontal lines through the two points are parallel, so the angle of elevation from the lower point equals the angle of depression from the higher point: they are alternate angles. Add observer or instrument height only after calculating the vertical difference from eye level."
+          "text": "The angle of elevation is the angle you look up through, from the horizontal, to see something above you. The angle of depression is the angle you look down through, from the horizontal, to see something below you."
+        },
+        {
+          "type": "text",
+          "text": "\n\nBoth are measured from a horizontal line, never from a vertical line."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g4-lesson-03-elevation"
+        },
+        {
+          "type": "text",
+          "text": "In the diagram, the observer's eye is 1.5 m above the ground. The dashed line is the horizontal line from the eye. The right-angled triangle is above this line. So the tangent gives the height above the eye, not above the ground. Add the 1.5 m at the end."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy the angle of elevation from A to B equals the angle of depression from B to A. The horizontal lines through A and B are parallel. The line of sight AB crosses both. The two angles are alternate angles (Sec 1), so they are equal."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-43-example-elevation",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 5: elevation and depression",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) An observer stands 25 m from the foot of a vertical tower on level ground. Her eye is 1.5 m above the ground. The angle of elevation of the top of the tower from her eye is 40°. Find the height of the tower. Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 40^\\circ \\approx 0.84"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) From the top of a lighthouse 28 m above the sea, the angle of depression of a boat is 35°. Find the distance of the boat from the foot of the lighthouse. Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 35^\\circ \\approx 0.70"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Use the triangle above eye level. The horizontal 25 m is adjacent to the 40° angle. The height "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r"
+            },
+            {
+              "type": "text",
+              "text": " above her eye is opposite. Use tangent."
+            },
+            {
+              "type": "display_math",
+              "latex": "r = 25 \\times \\tan 40^\\circ \\approx 25 \\times 0.84 = 21 \\text{ m}"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{height of tower} \\approx 21 + 1.5 = 22.5 \\text{ m}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The angle of depression is at the top, between the horizontal and the line of sight. By alternate angles, the angle at the boat, between the sea and the line of sight, is also 35°."
+            },
+            {
+              "type": "text",
+              "text": "\n\nFrom the boat, the 28 m height is opposite and the distance "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " is adjacent."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\tan 35^\\circ = \\frac{28}{d} \\quad\\Rightarrow\\quad d \\approx \\frac{28}{0.70} = \\frac{280}{7} = 40 \\text{ m}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 21 m is less than 25 m, as it must be for an angle under 45°; the 1.5 m is added once. (b) 40 × 0.70 = 28 ✓. The depression angle is less than 45°, so the boat is further away (40 m) than the lighthouse is tall (28 m)."
+    },
+    {
+      "stable_key": "g4-43-recall-elevation",
+      "position": 15,
+      "type": "active_recall",
+      "title": "Quick check: an angle of elevation",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A boy stands 12 m from the foot of a vertical tree on level ground. His eye is 1.5 m above the ground. The angle of elevation of the top of the tree from his eye is 45°. Find the height of the tree, in m. Type a decimal point if you need one, such as 2.5. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "13.5",
+        "canonical_latex": "13.5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Above his eye: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 45^\\circ = \\frac{r}{12}"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r = 12 \\times 1 = 12"
+        },
+        {
+          "type": "text",
+          "text": " m. Add the eye height: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 + 1.5 = 13.5"
+        },
+        {
+          "type": "text",
+          "text": " m. A common wrong answer is 12, which forgets the 1.5 m from the ground to his eye."
         }
       ]
     },
     {
       "stable_key": "g4-43-precision",
-      "position": 7,
+      "position": 16,
       "type": "explanation",
-      "title": "Exact values and precision checks",
+      "title": "Common mistakes (2): values, rounding and heights",
       "blocks": [
         {
           "type": "text",
-          "text": "Learn the exact values  "
+          "text": "Mistake 5: rounding too early.\nWrong working: \""
         },
         {
           "type": "inline_math",
-          "latex": "\\sin30^\\circ=\\cos60^\\circ=\\frac12"
+          "latex": "h = 6 \\times \\sin 70^\\circ"
         },
         {
           "type": "text",
-          "text": " ,  "
+          "text": ". "
         },
         {
           "type": "inline_math",
-          "latex": "\\sin60^\\circ=\\cos30^\\circ=\\frac{\\sqrt3}{2}"
+          "latex": "\\sin 70^\\circ"
         },
         {
           "type": "text",
-          "text": " ,  "
+          "text": " is about 0.9, so "
         },
         {
           "type": "inline_math",
-          "latex": "\\sin45^\\circ=\\cos45^\\circ=\\frac{\\sqrt2}{2}"
+          "latex": "h \\approx 5.4"
         },
         {
           "type": "text",
-          "text": " ,  "
+          "text": " m\".\nWhy it is wrong: the question gives "
         },
         {
           "type": "inline_math",
-          "latex": "\\tan45^\\circ=1"
+          "latex": "\\sin 70^\\circ \\approx 0.94"
         },
         {
           "type": "text",
-          "text": " ,  "
+          "text": ". Rounding it to 0.9 first gives the wrong answer. "
         },
         {
           "type": "inline_math",
-          "latex": "\\tan60^\\circ=\\sqrt3"
+          "latex": "6 \\times 0.94 = 5.64"
         },
         {
           "type": "text",
-          "text": "  and  "
+          "text": ", so "
         },
         {
           "type": "inline_math",
-          "latex": "\\tan30^\\circ=\\frac{1}{\\sqrt3}"
+          "latex": "h \\approx 5.6"
         },
         {
           "type": "text",
-          "text": " . For other angles the question gives the value to use, such as sin 70° ≈ 0.94. Keep exact values such as √3 through intermediate steps and round only the final answer to the requested decimal places or significant figures. An acute angle must lie between 0° and 90°. Check the direction of change: a larger angle with the same adjacent length gives a greater opposite height. The hypotenuse must remain longer than either shorter side."
+          "text": " m.\nHow to spot it: use the value as given. Round only the final answer."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: forgetting the eye height.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "25 \\times 0.84 = 21"
+        },
+        {
+          "type": "text",
+          "text": ", so the tower is 21 m tall\".\nWhy it is wrong: the angle is measured from the eye, 1.5 m above the ground. 21 m is the height above the eye. The tower is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "21 + 1.5 = 22.5"
+        },
+        {
+          "type": "text",
+          "text": " m.\nHow to spot it: draw the horizontal line from the eye. Ask: \"What is below this line?\" Add it."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: measuring the angle of depression from the vertical.\nWrong working: \"The angle of depression is 35°, so the angle between the lighthouse and the line of sight is 35°\".\nWhy it is wrong: the angle of depression is measured down from the horizontal. The angle with the vertical lighthouse is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "90^\\circ - 35^\\circ = 55^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: draw the horizontal line at the top first. Put the angle between that line and the line of sight."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: mixing up the values for 30° and 60°.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin 60^\\circ = \\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", so the side opposite 60° is half the hypotenuse\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin 30^\\circ = \\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". The side opposite 60° is the longer of the two shorter sides: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", which is about 0.87.\nHow to spot it: the bigger angle has the bigger opposite side. Draw the half equilateral triangle (1, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{3}"
+        },
+        {
+          "type": "text",
+          "text": ", 2) and read the values from it."
         }
       ]
     },
     {
-      "stable_key": "g4-43-recall",
-      "position": 8,
-      "type": "active_recall",
-      "title": "Check your understanding",
+      "stable_key": "g4-43-scholarship-example",
+      "position": 17,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): angles of elevation from two points",
       "prompt": [
         {
           "type": "text",
-          "text": "In a right-angled triangle, the hypotenuse is 10 cm and one acute angle θ is 30°. Enter the length of the side opposite θ, in cm."
+          "text": "A vertical mast "
+        },
+        {
+          "type": "inline_math",
+          "latex": "TQ"
+        },
+        {
+          "type": "text",
+          "text": " stands on level ground, with its foot at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T"
+        },
+        {
+          "type": "text",
+          "text": ". Points "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " are on the ground, in a straight line with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = 40"
+        },
+        {
+          "type": "text",
+          "text": " m. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " is between "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T"
+        },
+        {
+          "type": "text",
+          "text": ". The angle of elevation of the top "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": " is 30° from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " and 60° from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Find the distance "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BT"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Find the height "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " of the mast. Leave "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{3}"
+        },
+        {
+          "type": "text",
+          "text": " in your answer.\n(c) Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{3} \\approx 1.732"
+        },
+        {
+          "type": "text",
+          "text": " to find the height correct to 1 decimal place."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g4-lesson-03-two-points"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Let "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BT = x"
+            },
+            {
+              "type": "text",
+              "text": " m. There are two right-angled triangles, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BTQ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ATQ"
+            },
+            {
+              "type": "text",
+              "text": ", both with the right angle at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "T"
+            },
+            {
+              "type": "text",
+              "text": ". In each, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": " is opposite the angle and the ground is adjacent. Use tangent in both."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{From } B: \\ \\tan 60^\\circ = \\frac{h}{x} \\quad\\Rightarrow\\quad h = \\sqrt{3}\\,x"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{From } A: \\ \\tan 30^\\circ = \\frac{h}{x + 40} \\quad\\Rightarrow\\quad h = \\frac{x + 40}{\\sqrt{3}}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Both are the same height "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": ", so the two expressions are equal. Multiply both sides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\sqrt{3}"
+            },
+            {
+              "type": "text",
+              "text": ", and use "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\sqrt{3} \\times \\sqrt{3} = 3"
+            },
+            {
+              "type": "text",
+              "text": " (this is what a square root means)."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\sqrt{3}\\,x = \\frac{x + 40}{\\sqrt{3}} \\quad\\Rightarrow\\quad 3x = x + 40 \\quad\\Rightarrow\\quad 2x = 40 \\quad\\Rightarrow\\quad x = 20 \\text{ m}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h = \\sqrt{3} \\times 20 = 20\\sqrt{3}"
+            },
+            {
+              "type": "text",
+              "text": " m."
+            },
+            {
+              "type": "text",
+              "text": "\n\n(c) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h \\approx 20 \\times 1.732 = 34.64 \\approx 34.6"
+            },
+            {
+              "type": "text",
+              "text": " m."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy we keep "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\sqrt{3}"
+            },
+            {
+              "type": "text",
+              "text": " until (c): rounding "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\sqrt{3}"
+            },
+            {
+              "type": "text",
+              "text": " early makes every later step a little wrong."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "A second way, with angles. In triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABQ"
+            },
+            {
+              "type": "text",
+              "text": ", the angle at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "180^\\circ - 60^\\circ = 120^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " (angles on a straight line). So the angle at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "180^\\circ - 30^\\circ - 120^\\circ = 30^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". Triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABQ"
+            },
+            {
+              "type": "text",
+              "text": " has two 30° angles, so it is isosceles and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BQ = AB = 40"
+            },
+            {
+              "type": "text",
+              "text": " m."
+            },
+            {
+              "type": "text",
+              "text": "\n\nIn triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BTQ"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BQ = 40"
+            },
+            {
+              "type": "text",
+              "text": " m is the hypotenuse: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BT = 40 \\times \\cos 60^\\circ = 20"
+            },
+            {
+              "type": "text",
+              "text": " m and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h = 40 \\times \\sin 60^\\circ = 40 \\times \\frac{\\sqrt{3}}{2} = 20\\sqrt{3}"
+            },
+            {
+              "type": "text",
+              "text": " m. The same answers."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Two different methods give BT = 20 m and h = 20√3 m. Check with Pythagoras in triangle BTQ: 20² + (20√3)² = 400 + 400 × 3 = 1600 = 40² = BQ² ✓. Check from A: AT = 20 + 40 = 60 m, and tan 30° = h ÷ 60 means h × √3 = 60. Indeed 20√3 × √3 = 20 × 3 = 60 ✓. The mast (about 34.6 m) is taller than BT = 20 m, as it must be for a 60° angle."
+    },
+    {
+      "stable_key": "g4-43-exam-tips",
+      "position": 18,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Angle of elevation\" or \"of depression\": measured from the horizontal. Draw that line first.\n• \"Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin 70^\\circ \\approx 0.94"
+        },
+        {
+          "type": "text",
+          "text": "\": use exactly that value. Look at which ratio they give you: it tells you which ratio to use.\n• \"Leave your answer in surd form\" or \"exact\": keep "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{3}"
+        },
+        {
+          "type": "text",
+          "text": ", such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\sqrt{3}"
+        },
+        {
+          "type": "text",
+          "text": " m.\n• \"Correct to 1 decimal place\": work with the given values, then round once at the end.\n• \"Eye level\", \"1.5 m above the ground\": add or subtract that height."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. Draw the triangle and mark the right angle and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": ". Write O, A and H on the sides. Then write the ratio with numbers, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 40^\\circ = \\frac{h}{25}"
+        },
+        {
+          "type": "text",
+          "text": ", then the answer with its unit."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. The hypotenuse must be the longest side. A sine or cosine can never be more than 1.\n2. Put the answer back into the ratio: does it give the value you used?\n3. Compare with 45°. Below 45°, the opposite side is shorter than the adjacent side. Above 45°, it is longer.\n4. For 30°, 60° and 90°, the sides are in the ratio 1 : "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{3}"
+        },
+        {
+          "type": "text",
+          "text": " : 2, about 1 : 1.7 : 2.\n5. If you know two sides, check the third with Pythagoras' theorem."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTyping answers. Type the number only, without units. Use a decimal point, such as 13.5. If the answer is a number times "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{3}"
+        },
+        {
+          "type": "text",
+          "text": ", such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\sqrt{3}"
+        },
+        {
+          "type": "text",
+          "text": ", the question asks for the number in front: type 20."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-43-recall-challenge",
+      "position": 19,
+      "type": "active_recall",
+      "title": "Challenge check: two angles of elevation",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A vertical tower stands on level ground. From a point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " on the ground, the angle of elevation of the top is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\alpha"
+        },
+        {
+          "type": "text",
+          "text": ", where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan\\alpha = \\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": ". From a point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": ", 15 m closer to the tower on the same straight line, the angle of elevation is 45°. Find the height of the tower, in m. Enter the number only."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "5",
-        "canonical_latex": "5",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -294,51 +2078,247 @@
       "feedback": [
         {
           "type": "text",
-          "text": "The hypotenuse is known and the opposite side is needed, so use sine: opposite = 10 sin 30° = 10 × 0.5 = 5 cm."
-        }
-      ]
-    },
-    {
-      "stable_key": "g4-43-recall-cosine",
-      "position": 9,
-      "type": "active_recall",
-      "title": "Check your understanding: choose the ratio",
-      "prompt": [
+          "text": "Let the height be "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
         {
           "type": "text",
-          "text": "In a right-angled triangle, the hypotenuse is 14 cm and one acute angle θ is 60°. Enter the length of the side adjacent to θ, in cm."
-        }
-      ],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "7",
-        "canonical_latex": "7",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "feedback": [
+          "text": " m. From "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
         {
           "type": "text",
-          "text": "The hypotenuse is known and the side next to θ is needed, so use cosine: adjacent = 14 cos 60° = 14 × 0.5 = 7 cm. Sine would give the opposite side instead."
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 45^\\circ = 1"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " m from the foot. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h + 15"
+        },
+        {
+          "type": "text",
+          "text": " m from the foot, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{h}{h + 15} = \\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": ". Multiply both sides by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(h + 15)"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3h = 2h + 30"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 30"
+        },
+        {
+          "type": "text",
+          "text": " m. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " is 45 m away and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{30}{45} = \\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": " ✓. A common wrong answer is 10, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan\\alpha = \\frac{h}{15}"
+        },
+        {
+          "type": "text",
+          "text": ", which uses "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " instead of the distance from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " to the foot of the tower."
         }
       ]
     },
     {
       "stable_key": "g4-lesson-03-summary",
-      "position": 10,
+      "position": 20,
       "type": "summary",
-      "title": "Lesson checklist",
+      "title": "Summary: sine, cosine and tangent on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Mark the right angle and reference angle, label O, A and H, then choose the ratio that contains the known and required quantities."
+          "text": "Mark the right angle and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
         },
         {
           "type": "text",
-          "text": "Use the exact values for 30°, 45° and 60° or the value given in the question, delay rounding, include observer height when needed and check the result against the diagram."
+          "text": ". Hypotenuse: opposite the right angle. Opposite: does not touch "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": ". Adjacent: touches "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\theta"
+        },
+        {
+          "type": "text",
+          "text": ", not the hypotenuse."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSOH CAH TOA: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin\\theta = \\frac{O}{H}"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\cos\\theta = \\frac{A}{H}"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan\\theta = \\frac{O}{A}"
+        },
+        {
+          "type": "text",
+          "text": ". The ratios depend only on the angle, because triangles with the same angles are similar."
+        },
+        {
+          "type": "text",
+          "text": "\n\nExact values: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin 30^\\circ = \\cos 60^\\circ = \\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 45^\\circ = 1"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin 60^\\circ = \\cos 30^\\circ = \\frac{\\sqrt{3}}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 60^\\circ = \\sqrt{3}"
+        },
+        {
+          "type": "text",
+          "text": ". Other angles: use the value the question gives."
+        },
+        {
+          "type": "text",
+          "text": "\n\nChoose the ratio with the side you know and the side you want. Unknown on top: multiply. Unknown on the bottom: divide. Angle: work out the ratio, then match it to an angle."
+        },
+        {
+          "type": "text",
+          "text": "\n\nElevation and depression are measured from the horizontal; they are equal (alternate angles). Add the eye height at the end."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck: hypotenuse longest, sine and cosine less than 1, put the answer back in, round only at the end."
         }
       ]
     }
@@ -348,7 +2328,7 @@
       "asset_key": "g4-lesson-03-trigonometry",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-lesson-03-trigonometry-r4.svg",
+      "path": "assets/g4-lesson-03-trigonometry-r5.svg",
       "alt_text": "Right-angled triangle with the acute angle θ marked at the base. The side opposite θ is labelled opposite, the side next to θ is labelled adjacent and the side opposite the right angle is labelled hypotenuse, with sin θ = opposite ÷ hypotenuse, cos θ = adjacent ÷ hypotenuse and tan θ = opposite ÷ adjacent.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
@@ -491,7 +2471,7 @@
       "asset_key": "g4-lesson-03-sine",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-lesson-03-sine-r4.svg",
+      "path": "assets/g4-lesson-03-sine-r5.svg",
       "alt_text": "Right-angled triangle with hypotenuse 6 m and a marked acute angle of 70°. The side opposite that angle is labelled h. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
@@ -646,7 +2626,7 @@
       "asset_key": "g4-lesson-03-cosine",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-lesson-03-cosine-r4.svg",
+      "path": "assets/g4-lesson-03-cosine-r5.svg",
       "alt_text": "Right-angled triangle with the acute angle θ marked. The hypotenuse is 8 m and the side adjacent θ is 4 m. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
@@ -800,6 +2780,453 @@
       "sha256": "f1b72f7d66d790d8cf1a8c3a43581c5bb815bc95e161f31edbe58c04cdc3794a",
       "width": 600,
       "height": 466
+    },
+    {
+      "asset_key": "g4-lesson-03-elevation",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g4-lesson-03-elevation-r5.svg",
+      "alt_text": "An observer stands 25 m from a vertical tower of height h on level ground. The observer's eye is 1.5 m above the ground. A dashed eye-level line meets the tower at a right angle, and the angle of elevation from eye level to the top is 40°. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-right-triangle-svg-v2",
+        "diagram_kind": "right_triangle",
+        "lesson_key": "g4-lesson-03",
+        "template": "elevation_observer",
+        "inputs": {
+          "distance": {
+            "value": 25,
+            "unit": "m"
+          },
+          "eye_height": {
+            "value": 1.5,
+            "unit": "m"
+          },
+          "angle": 40
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "distance": {
+            "value": 25,
+            "unit": "m"
+          },
+          "angle_degrees": 40.0,
+          "eye_height": {
+            "value": 1.5,
+            "unit": "m"
+          }
+        },
+        "forbidden_visible_labels": [
+          "22.5",
+          "22.48",
+          "21.0",
+          "21",
+          "20.98"
+        ],
+        "unknowns": [
+          {
+            "target": "segment:TQ",
+            "label": "h"
+          }
+        ],
+        "task": "angle_of_elevation",
+        "drawn_to_scale": true,
+        "viewbox": [
+          600.0,
+          440.0
+        ],
+        "points": {
+          "F": [
+            150.0,
+            319.73
+          ],
+          "E": [
+            150.0,
+            301.73
+          ],
+          "T": [
+            450.0,
+            319.73
+          ],
+          "P": [
+            450.0,
+            301.73
+          ],
+          "Q": [
+            450.0,
+            50.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "FT",
+            "from": "F",
+            "to": "T",
+            "hidden": false,
+            "role": "ground"
+          },
+          {
+            "key": "TQ",
+            "from": "T",
+            "to": "Q",
+            "hidden": false,
+            "role": "tower"
+          },
+          {
+            "key": "FE",
+            "from": "F",
+            "to": "E",
+            "hidden": false,
+            "role": "observer"
+          },
+          {
+            "key": "EP",
+            "from": "E",
+            "to": "P",
+            "hidden": true,
+            "role": "eye_level"
+          },
+          {
+            "key": "EQ",
+            "from": "E",
+            "to": "Q",
+            "hidden": false,
+            "role": "line_of_sight"
+          }
+        ],
+        "right_angles": [
+          {
+            "vertex": "P",
+            "arms": [
+              "E",
+              "Q"
+            ],
+            "marker_size": 18
+          }
+        ],
+        "angles": [
+          {
+            "vertex": "E",
+            "arms": [
+              "P",
+              "Q"
+            ],
+            "marker_key": "angle-E",
+            "drawn_degrees": 40.0,
+            "degrees": 40.0
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-E",
+            "center": [
+              150.0,
+              301.73
+            ],
+            "radius": 46.0,
+            "start_ray_point": [
+              450.0,
+              301.73
+            ],
+            "end_ray_point": [
+              450.0,
+              50.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "40°",
+            "target": "angle:E"
+          },
+          {
+            "text": "25 m",
+            "target": "segment:FT"
+          },
+          {
+            "text": "1.5 m",
+            "target": "segment:FE"
+          },
+          {
+            "text": "h",
+            "target": "segment:TQ"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "collinear",
+            "points": [
+              "T",
+              "P",
+              "Q"
+            ]
+          },
+          {
+            "type": "parallel",
+            "segments": [
+              "FT",
+              "EP"
+            ]
+          },
+          {
+            "type": "length_ratio",
+            "segments": [
+              "FE",
+              "FT"
+            ],
+            "value": 0.06,
+            "tolerance": 0.02
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "f99f1fd022a4f20994b5546db9820254a9faca49a35ab71e384f8f3b5d93b66b",
+      "width": 600,
+      "height": 440
+    },
+    {
+      "asset_key": "g4-lesson-03-two-points",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g4-lesson-03-two-points-r5.svg",
+      "alt_text": "A vertical mast of height h stands on level ground. Two observation points on the same line as the mast are 40 m apart; the nearer point is x from the mast. The angle of elevation of the top is 30° from the farther point and 60° from the nearer point. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-right-triangle-svg-v2",
+        "diagram_kind": "right_triangle",
+        "lesson_key": "g4-lesson-03",
+        "template": "two_position",
+        "inputs": {
+          "gap": {
+            "value": 40,
+            "unit": "m"
+          },
+          "far_angle": 30,
+          "near_angle": 60,
+          "point_labels": {
+            "F": "A",
+            "N": "B",
+            "T": "T",
+            "Q": "Q"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "gap": {
+            "value": 40,
+            "unit": "m"
+          },
+          "far_angle_degrees": 30.0,
+          "near_angle_degrees": 60.0
+        },
+        "forbidden_visible_labels": [
+          "34.6",
+          "34.64",
+          "20"
+        ],
+        "unknowns": [
+          {
+            "target": "segment:TQ",
+            "label": "h"
+          },
+          {
+            "target": "segment:NT",
+            "label": "x"
+          }
+        ],
+        "task": "two_angles_of_elevation",
+        "drawn_to_scale": true,
+        "viewbox": [
+          600.0,
+          434.0
+        ],
+        "points": {
+          "F": [
+            80.0,
+            304.03
+          ],
+          "N": [
+            373.33,
+            304.03
+          ],
+          "T": [
+            520.0,
+            304.03
+          ],
+          "Q": [
+            520.0,
+            50.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "FN",
+            "from": "F",
+            "to": "N",
+            "hidden": false,
+            "role": "ground"
+          },
+          {
+            "key": "NT",
+            "from": "N",
+            "to": "T",
+            "hidden": false,
+            "role": "ground"
+          },
+          {
+            "key": "TQ",
+            "from": "T",
+            "to": "Q",
+            "hidden": false,
+            "role": "mast"
+          },
+          {
+            "key": "FQ",
+            "from": "F",
+            "to": "Q",
+            "hidden": false,
+            "role": "line_of_sight"
+          },
+          {
+            "key": "NQ",
+            "from": "N",
+            "to": "Q",
+            "hidden": false,
+            "role": "line_of_sight"
+          }
+        ],
+        "right_angles": [
+          {
+            "vertex": "T",
+            "arms": [
+              "N",
+              "Q"
+            ],
+            "marker_size": 18
+          }
+        ],
+        "angles": [
+          {
+            "vertex": "F",
+            "arms": [
+              "N",
+              "Q"
+            ],
+            "marker_key": "angle-F",
+            "drawn_degrees": 30.0,
+            "degrees": 30.0
+          },
+          {
+            "vertex": "N",
+            "arms": [
+              "T",
+              "Q"
+            ],
+            "marker_key": "angle-N",
+            "drawn_degrees": 60.0,
+            "degrees": 60.0
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-F",
+            "center": [
+              80.0,
+              304.03
+            ],
+            "radius": 60.0,
+            "start_ray_point": [
+              373.33,
+              304.03
+            ],
+            "end_ray_point": [
+              520.0,
+              50.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-N",
+            "center": [
+              373.33,
+              304.03
+            ],
+            "radius": 46.0,
+            "start_ray_point": [
+              520.0,
+              304.03
+            ],
+            "end_ray_point": [
+              520.0,
+              50.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "30°",
+            "target": "angle:F"
+          },
+          {
+            "text": "60°",
+            "target": "angle:N"
+          },
+          {
+            "text": "40 m",
+            "target": "segment:FN"
+          },
+          {
+            "text": "x",
+            "target": "segment:NT"
+          },
+          {
+            "text": "h",
+            "target": "segment:TQ"
+          },
+          {
+            "text": "A",
+            "target": "caption:point-F"
+          },
+          {
+            "text": "B",
+            "target": "caption:point-N"
+          },
+          {
+            "text": "T",
+            "target": "caption:point-T"
+          },
+          {
+            "text": "Q",
+            "target": "caption:point-Q"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "collinear",
+            "points": [
+              "F",
+              "N",
+              "T"
+            ]
+          },
+          {
+            "type": "length_ratio",
+            "segments": [
+              "FN",
+              "NT"
+            ],
+            "value": 2.0,
+            "tolerance": 0.02
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "43179b229a39d01f79785d79f58407debf33af461f0e2e56ad63deca1dcc275c",
+      "width": 600,
+      "height": 434
     }
   ]
 }

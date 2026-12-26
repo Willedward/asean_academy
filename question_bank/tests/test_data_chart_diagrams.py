@@ -315,6 +315,61 @@ def test_chart_options_default_to_the_existing_rendering():
     )
 
 
+def test_dot_plot_can_name_its_axis_without_moving_the_dots():
+    plain = charts.dot_plot(SAMPLES["dot_plot"])
+    named = charts.dot_plot({**SAMPLES["dot_plot"], "x_label": "Number of books read"})
+    assert "Number of books read" in named.svg
+    assert "Number of books read" not in plain.svg
+    assert named.generation_spec["chart_marks"] == plain.generation_spec["chart_marks"]
+    assert named.generation_spec["chart_ticks"] == plain.generation_spec["chart_ticks"]
+
+
+def test_bar_and_line_charts_can_name_the_category_axis_without_moving_marks():
+    for name in ("bar_chart", "line_chart"):
+        render = getattr(charts, name)
+        plain = render(SAMPLES[name])
+        named = render({**SAMPLES[name], "x_label": "Month"})
+        assert ">Month<" in named.svg
+        assert ">Month<" not in plain.svg
+        assert named.generation_spec["chart_marks"] == plain.generation_spec["chart_marks"]
+        assert named.generation_spec["chart_ticks"] == plain.generation_spec["chart_ticks"]
+
+
+def test_dot_plot_can_number_every_fifth_tick_on_a_long_scale():
+    inputs = {"values": [12, 15, 37], "x_min": 10, "x_max": 40}
+    plain = charts.dot_plot(inputs)
+    sparse = charts.dot_plot({**inputs, "label_step": 5})
+    assert ">11<" in plain.svg and ">11<" not in sparse.svg
+    assert ">15<" in sparse.svg and ">40<" in sparse.svg
+    assert sparse.generation_spec["chart_marks"] == plain.generation_spec["chart_marks"]
+    assert sparse.generation_spec["chart_ticks"] == plain.generation_spec["chart_ticks"]
+
+
+def test_pie_chart_can_fill_each_sector_with_its_named_colour():
+    inputs = {"labels": ["Red", "Blue"], "values": [1, 3]}
+    plain = charts.pie_chart(inputs)
+    filled = charts.pie_chart({**inputs, "fills": ["#f4b6b0", "#bcd7f2"]})
+    assert "#f4b6b0" in filled.svg and "#f4b6b0" not in plain.svg
+    assert [mark["key"] for mark in filled.generation_spec["chart_marks"]] == [
+        mark["key"] for mark in plain.generation_spec["chart_marks"]
+    ]
+    with pytest.raises(ValueError):
+        charts.pie_chart({**inputs, "fills": ["#f4b6b0"]})
+
+
+def test_histogram_can_show_an_unknown_bin_as_a_question_mark_only():
+    bins = [{"start": 0, "end": 5, "height": 2}, {"start": 5, "end": 15, "height": None}]
+    base = {"bins": bins, "y_max": 6, "tick_step": 1, "y_label": "Frequency density"}
+    outlined = charts.histogram(base)
+    plain = charts.histogram({**base, "unknown_style": "question_mark"})
+    assert "stroke-dasharray" in outlined.svg
+    assert "stroke-dasharray" not in plain.svg
+    missing = plain.generation_spec["chart_marks"][-1]
+    assert missing["kind"] == "missing-histogram-bin"
+    assert float(missing["geometry"]["height"]) == 0
+    assert findings(plain) == []
+
+
 def test_horizontal_scale_declares_x_ticks():
     diagram = charts.vertical_scale({"ticks": [2019, 2020, 2023], "orientation": "horizontal"})
 

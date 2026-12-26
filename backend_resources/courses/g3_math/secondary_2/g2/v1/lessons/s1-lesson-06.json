@@ -1,24 +1,24 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "s1-lesson-06",
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-s1",
   "position": 2,
   "status": "draft",
   "title": "Choosing statistical representations",
-  "summary": "Choose a statistical display by matching its purpose, data type, audience and required detail.",
+  "summary": "Choose a dot diagram, stem-and-leaf diagram, histogram, frequency table, bar chart or pie chart from the data type, the number of values and the purpose, give a reason with a benefit and a cost, and work out what grouping loses, class widths, pie chart angles and fair comparisons by hand.",
   "outcomes": [
     "1.6"
   ],
   "prerequisite_lessons": [
     "s1-lesson-05"
   ],
-  "estimated_minutes": 55,
+  "estimated_minutes": 60,
   "objectives": [
-    "Compare the strengths and limits of dot diagrams, histograms, stem-and-leaf diagrams and tables.",
-    "Select a representation for discrete or continuous data.",
-    "Justify a choice using the information it preserves or hides."
+    "Choose a display by asking about the data type, the number of values, the need for exact values and the purpose, and justify it with a benefit and a cost.",
+    "Choose class widths and boundaries for a histogram, and work out what a grouped table loses, including the greatest and smallest possible range.",
+    "Use frequency density for unequal classes, pie chart angles for parts of a whole and fractions to compare groups of different sizes."
   ],
   "mastery_policy_key": "s1-default-v1",
   "sections": [
@@ -26,11 +26,19 @@
       "stable_key": "s1-06-explanation-1",
       "position": 1,
       "type": "explanation",
-      "title": "Start with the communication purpose",
+      "title": "Key ideas: ask four questions first",
       "blocks": [
         {
           "type": "text",
-          "text": "A useful representation answers the intended question. Dot diagrams (also called dot plots) show every observation as a dot, so repeats and gaps are visible in a small set of whole-number values within a narrow range. Stem-and-leaf diagrams keep the exact value of every observation in order, which suits a small set of values spread over several tens. Histograms show the shape of a large set of grouped continuous measurements, but individual values are lost. Frequency tables give compact counts for each value or class and support calculation."
+          "text": "In Sec 1 you used tables, bar graphs, pictograms, line graphs and pie charts. In the last lesson you learned dot diagrams, stem-and-leaf diagrams and histograms. Now you learn to choose the right one. Ask four questions."
+        },
+        {
+          "type": "text",
+          "text": "\n\n1. What type of data is it? Categories (such as ways of travelling), whole numbers you count (discrete, such as shoe sizes) or measurements (continuous, such as times).\n2. How many values are there? 15, or 2000?\n3. Must every exact value be kept?\n4. What is the display for? To show the shape, to compare two groups, to show parts of a whole, or to give counts for working out?"
+        },
+        {
+          "type": "text",
+          "text": "\n\nThen match the answers to a display:\n• Dot diagram: a small set of whole numbers close together, such as shoe sizes 36 to 42. Keeps every value; shows repeats and gaps.\n• Stem-and-leaf diagram: a small set of numbers spread over several tens, such as marks from 52 to 96. Keeps every value in order and shows the shape.\n• Histogram: many continuous measurements in classes. Shows the shape; loses the exact values.\n• Frequency table: counts for each value or class, for working out. Gives no picture of the shape.\n• Bar chart or pie chart (Sec 1): categories. A pie chart shows parts of one whole."
         },
         {
           "type": "asset_ref",
@@ -38,7 +46,7 @@
         },
         {
           "type": "text",
-          "text": "A quick way to choose between a dot diagram and a stem-and-leaf diagram: if the values are a few whole numbers close together, such as shoe sizes 36 to 42, use a dot diagram; if they spread over several tens, such as the test marks from 52 to 96 in the diagram, use a stem-and-leaf diagram, because a dot diagram would need a number line with 45 places for only 15 dots."
+          "text": "Why not a dot diagram for these marks: the marks go from 52 to 96, so the number line would need 45 places for only 15 dots. Almost every place would be empty, and the shape would be hard to see. The stem-and-leaf diagram puts them in 5 short rows."
         }
       ]
     },
@@ -46,11 +54,31 @@
       "stable_key": "s1-06-explanation-2",
       "position": 2,
       "type": "explanation",
-      "title": "Account for scale and sample size",
+      "title": "Key ideas: what each display keeps and what it hides",
       "blocks": [
         {
           "type": "text",
-          "text": "A display that works for 20 observations may fail for 2,000. Dot plots and stem-and-leaf diagrams can become crowded, while grouping makes a histogram scalable but sacrifices exact individual values. Choose class widths deliberately because wide classes can hide local structure."
+          "text": "Here are the same 15 marks, grouped in classes of 10 and drawn as a histogram."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-06-grouped"
+        },
+        {
+          "type": "text",
+          "text": "The shape is the same as the stem-and-leaf diagram turned on its side: the 60s are the biggest group. But the histogram has lost the exact marks. From the histogram you cannot tell that the top mark is 96, or that two students scored 67."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy grouping is still useful. With 2000 values, a dot diagram or a stem-and-leaf diagram would be far too crowded to read. Grouping into about 5 to 12 classes makes a clear picture of the shape, however many values there are."
+        },
+        {
+          "type": "text",
+          "text": "\n\nClass width matters. Very wide classes (say 2 or 3 classes) hide the shape: everything looks like one lump. Very narrow classes (say 100 classes) give a jagged picture with many empty bars. Choose a width that gives a clear shape, and use the same width for every class if you can."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe rule: the more you group, the easier the picture and the more detail you lose."
         }
       ]
     },
@@ -58,65 +86,55 @@
       "stable_key": "s1-06-explanation-3",
       "position": 3,
       "type": "explanation",
-      "title": "State a defensible trade-off",
+      "title": "Key ideas: give a reason with a benefit and a cost",
       "blocks": [
         {
           "type": "text",
-          "text": "A strong justification names both a benefit and a cost. For example, a histogram clearly compares distribution shape across many measurements, but exact readings cannot be recovered. Avoid selecting a chart only because it looks familiar."
+          "text": "In a test, \"choose a display\" usually comes with \"give a reason\". A strong reason says what the display keeps (the benefit) and what it loses or why the other choices are worse (the cost)."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWeak: \"A histogram, because it looks good\".\nStrong: \"A histogram, because 2000 times are too many to show one by one, and grouping them shows the shape. The exact times are lost, but the question does not need them\"."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy both parts: every display has a cost. Naming it shows that you have compared the choices, not just picked a familiar chart."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-06-method-steps",
+      "position": 4,
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Step 1. Write the data type: categories, discrete or continuous.\nStep 2. Write the number of values, and the smallest and largest.\nStep 3. Underline what the reader needs: exact values, the shape, a comparison, parts of a whole, or counts.\nStep 4. Cross out the displays that cannot work. Categories: no histogram, dot diagram or stem-and-leaf. Thousands of values: no dot diagram or stem-and-leaf.\nStep 5. From what is left, choose the one that gives the reader what they need.\nStep 6. Write the reason: one benefit and one cost."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy Step 4 helps: crossing out is quicker and safer than choosing straight away. Often only one display is left."
         }
       ]
     },
     {
       "stable_key": "s1-06-example-1",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: choose for exact retrieval",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Fifteen test marks between 52 and 96 must stay individually recoverable while showing their distribution. Choose a representation."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The data set is small and numerical, so every value can be shown."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "The marks spread over five tens, so a dot diagram would need a scale from 52 to 96 with many empty places."
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "A stem-and-leaf diagram with stems 5 to 9, as in the diagram, keeps every exact mark in order and shows the shape."
-            }
-          ]
-        }
-      ],
-      "verification_note": "Every leaf can be decoded with the key, so no mark is lost: the diagram holds 3 + 5 + 3 + 3 + 1 = 15 leaves, one for each mark."
-    },
-    {
-      "stable_key": "s1-06-example-2",
       "position": 5,
       "type": "worked_example",
-      "title": "Worked example: choose for a large continuous sample",
+      "title": "Example 1 (basic): choose a display",
       "prompt": [
         {
           "type": "text",
-          "text": "Two thousand reaction times must be compared by the shape of their distribution, not by looking up individual values. Choose a representation."
+          "text": "Choose the best display for each data set, and give a reason. Use code 1 for a dot diagram, 2 for a histogram, 3 for a stem-and-leaf diagram and 4 for a frequency table.\n(a) The shoe sizes of 18 students, from 36 to 42, to show which sizes are common."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-06-shoes"
+        },
+        {
+          "type": "text",
+          "text": "(b) The test marks of 15 students, from 52 to 96, keeping every mark and showing the shape.\n(c) The reaction times of 2000 drivers, measured to the nearest millisecond, to show the shape.\n(d) The number of goals scored by 40 teams, from 0 to 5, for a report that only needs how many teams scored each number."
         }
       ],
       "steps": [
@@ -125,7 +143,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The data are continuous and very numerous."
+              "text": "(a) Code 1, a dot diagram. There are few values, they are whole numbers, and they are close together (7 sizes). Each student is one dot, so the common sizes show as tall stacks: size 39 has 5 dots. Cost: it would not work for thousands of students."
             }
           ]
         },
@@ -134,7 +152,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Group them into adjacent intervals."
+              "text": "(b) Code 3, a stem-and-leaf diagram. The 15 marks spread over five tens, and every mark must be kept. The rows show the shape. Cost: it gets crowded with many values."
             }
           ]
         },
@@ -143,29 +161,38 @@
           "content": [
             {
               "type": "text",
-              "text": "Use a histogram, with frequency density if the class widths differ."
+              "text": "(c) Code 2, a histogram. 2000 continuous values are too many to show one by one. Grouping them shows the shape. Cost: the exact times are lost."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) Code 4, a frequency table. The report needs only the counts: a table with the values 0 to 5 and the number of teams for each. Cost: no picture of the shape, but none is needed."
             }
           ]
         }
       ],
-      "verification_note": "A dot diagram or stem-and-leaf diagram with 2 000 entries would be unreadable; a histogram with about ten classes shows the shape clearly."
+      "verification_note": "Check each choice against Step 4: (a) and (b) have few values, so dot and stem-and-leaf are allowed; (c) has 2000 values, which rules out dots and leaves; (d) asks only for counts, which a table gives directly. In (a), the dots add up: 1 + 2 + 4 + 5 + 3 + 2 + 1 = 18 ✓."
     },
     {
       "stable_key": "s1-06-recall",
       "position": 6,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: choose the code",
       "prompt": [
         {
           "type": "text",
-          "text": "Use code 1 for dot diagram and 2 for histogram. Which code suits 500 grouped continuous measurements?"
+          "text": "A coach records the long-jump distances of 24 students, in whole centimetres, from 312 cm to 389 cm. Few distances are repeated. She wants to read off each exact distance and still see how the distances are spread. Use code 1 for a dot diagram, 2 for a histogram, 3 for a stem-and-leaf diagram and 4 for a frequency table. Enter the code."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2",
-        "canonical_latex": "2",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -174,23 +201,755 @@
       "feedback": [
         {
           "type": "text",
-          "text": "A histogram communicates the shape of a large grouped continuous dataset."
+          "text": "Code 3, a stem-and-leaf diagram, with stems 31 to 38 and key 31 | 2 means 312 cm. Its 8 rows keep every exact distance in order and show the spread. A common wrong answer is 1: a dot diagram would need a line from 312 to 389, with 78 places for only 24 dots. Another is 2: a histogram would lose the exact distances."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-06-example-2",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 2: choose the class width for a histogram",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "2000 reaction times are measured. The shortest is 152 milliseconds (ms) and the longest is 447 ms. They are to be shown in a histogram with equal classes, starting at 150 ms and ending at 450 ms. Answer each part.\n(a) How many classes are there with a width of 25 ms?\n(b) How many with a width of 100 ms? With a width of 1 ms?\n(c) Which width would you choose? Give a reason."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The classes cover "
+            },
+            {
+              "type": "inline_math",
+              "latex": "450 - 150 = 300"
+            },
+            {
+              "type": "text",
+              "text": " ms."
+            },
+            {
+              "type": "display_math",
+              "latex": "300 \\div 25 = 12 \\text{ classes}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "300 \\div 100 = 3"
+            },
+            {
+              "type": "text",
+              "text": " classes, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "300 \\div 1 = 300"
+            },
+            {
+              "type": "text",
+              "text": " classes."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) A width of 25 ms. 12 classes show the shape clearly. 3 classes would squash everything into a few blocks and hide the shape. 300 classes would put only about 7 values in each class on average ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "2000 \\div 300"
+            },
+            {
+              "type": "text",
+              "text": " is between 6 and 7), so the bars would jump up and down."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy the classes start at 150 and end at 450: these are round numbers just outside the smallest and largest values, so every time fits in a class."
+            }
+          ]
+        }
+      ],
+      "verification_note": "12 × 25 = 300 ✓ and 3 × 100 = 300 ✓. 152 is in the first class (150 ≤ t < 175) and 447 is in the last (425 ≤ t < 450), so every value is covered."
+    },
+    {
+      "stable_key": "s1-06-recall-classes",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: how many classes?",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "360 lengths, from 121 mm to 478 mm, are grouped into equal classes of width 50 mm, starting at 100 mm and ending at 500 mm. How many classes are there? Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The classes cover "
+        },
+        {
+          "type": "inline_math",
+          "latex": "500 - 100 = 400"
+        },
+        {
+          "type": "text",
+          "text": " mm, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "400 \\div 50 = 8"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 7, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(478 - 121) \\div 50"
+        },
+        {
+          "type": "text",
+          "text": ", which is about 7; but the classes run from 100 to 500, not from the smallest to the largest value."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-06-errors",
+      "position": 9,
+      "type": "explanation",
+      "title": "Common mistakes (1): choosing the display",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: using a histogram for categories.\nWrong working: \"Favourite fruits of 30 students: draw a histogram\".\nWhy it is wrong: fruits are categories, not numbers on a scale. There are no class widths and the bars should not touch. Use a bar chart, or a pie chart for parts of the whole.\nHow to spot it: ask: can the data go on a number line? If not, no histogram, dot diagram or stem-and-leaf diagram."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: a dot diagram for values spread far apart.\nWrong working: \"Marks from 52 to 96: draw a dot diagram\".\nWhy it is wrong: the line needs 45 places for 15 dots. Most places are empty and the shape is lost. A stem-and-leaf diagram fits.\nHow to spot it: work out largest minus smallest. If it is much bigger than the number of values, do not use dots."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: a stem-and-leaf diagram for thousands of values.\nWrong working: \"2000 reaction times: use a stem-and-leaf diagram, so no value is lost\".\nWhy it is wrong: 2000 leaves cannot be read. Keeping every value is useless if nobody can see the shape. Use a histogram.\nHow to spot it: if you could not write all the values by hand in a few minutes, group them."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: a reason with no cost, or no reason.\nWrong working: \"A histogram is best because histograms are clear\".\nWhy it is wrong: this would fit any data. A reason must name what this data needs, what the display keeps, and what it loses.\nHow to spot it: check your reason has \"because\" with a fact about the data, and \"but\" with what is lost."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-06-example-3",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 3: what does grouping lose?",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A teacher has only the grouped table of the 15 test marks, not the stem-and-leaf diagram. All marks are whole numbers. Answer each part."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{c|ccccc} \\text{mark} & 50\\text{–}59 & 60\\text{–}69 & 70\\text{–}79 & 80\\text{–}89 & 90\\text{–}99 \\\\ \\hline \\text{frequency} & 3 & 5 & 3 & 3 & 1 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "(a) What is the greatest possible range of the marks?\n(b) Can she find how many students scored 75 or more? Use the stem-and-leaf diagram (in the Key ideas) to find the real number."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The smallest mark is at least 50, and the largest mark is at most 99. So the range is at most"
+            },
+            {
+              "type": "display_math",
+              "latex": "99 - 50 = 49"
+            },
+            {
+              "type": "text",
+              "text": "The real range, from the stem-and-leaf diagram, is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "96 - 52 = 44"
+            },
+            {
+              "type": "text",
+              "text": ". It is less than 49, as it must be."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Not exactly. 75 is inside the class 70–79. The table says 3 students are in this class but not which marks they have. She knows at least "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 + 1 = 4"
+            },
+            {
+              "type": "text",
+              "text": " (the 80s and 90s) and at most "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4 + 3 = 7"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\nFrom the stem-and-leaf diagram: 75, 78, 82, 85, 89 and 96. That is 6 students."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy this matters: if the teacher needs \"75 or more\", she must keep the exact marks, or choose classes with 75 as a boundary."
+            }
+          ]
+        }
+      ],
+      "verification_note": "The table adds up: 3 + 5 + 3 + 3 + 1 = 15 ✓. In (b), 6 is between the limits 4 and 7 ✓. In (a), 44 ≤ 49 ✓."
+    },
+    {
+      "stable_key": "s1-06-recall-range",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: the greatest possible range",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The lengths of 25 leaves, in whole millimetres, are given only in a grouped table with classes 20–24, 25–29, 30–34 and 35–39. Every class has at least one leaf. What is the greatest possible range, in mm? Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "19",
+        "canonical_latex": "19",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The shortest leaf is at least 20 mm and the longest is at most 39 mm, so the range is at most "
+        },
+        {
+          "type": "inline_math",
+          "latex": "39 - 20 = 19"
+        },
+        {
+          "type": "text",
+          "text": " mm. A common wrong answer is 20, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "40 - 20"
+        },
+        {
+          "type": "text",
+          "text": ": but the lengths are whole numbers and the last class ends at 39. Another is 15, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "35 - 20"
+        },
+        {
+          "type": "text",
+          "text": ", which uses the start of the last class."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-06-example-4",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 4: categories and parts of a whole",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "30 students were asked how they travel to school: 12 by bus, 9 by car, 6 walk and 3 by train. Answer each part.\n(a) Why is a histogram not possible?\n(b) The head teacher wants to see what fraction of these 30 students travels each way. Choose a display, and work out the angles."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-06-travel"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The data are categories. \"Bus\" and \"walk\" are not numbers on a scale, so there are no classes or widths."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) A pie chart: each sector is a part of the whole 30 students. Each student is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360^\\circ \\div 30 = 12^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{bus } 12 \\times 12^\\circ = 144^\\circ, \\quad \\text{car } 9 \\times 12^\\circ = 108^\\circ, \\quad \\text{walk } 6 \\times 12^\\circ = 72^\\circ, \\quad \\text{train } 3 \\times 12^\\circ = 36^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "Why a pie chart and not a bar chart: the question is about fractions of the whole. The bus sector is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{144}{360} = \\frac{2}{5}"
+            },
+            {
+              "type": "text",
+              "text": " of the circle, which you can see at once. A bar chart is better for comparing the counts themselves."
+            }
+          ]
+        }
+      ],
+      "verification_note": "The angles add up to 144 + 108 + 72 + 36 = 360° ✓, and the counts to 12 + 9 + 6 + 3 = 30 ✓. Bus is 12 of 30 = 2/5 of the students and 2/5 of 360° = 144° ✓."
+    },
+    {
+      "stable_key": "s1-06-errors-2",
+      "position": 13,
+      "type": "explanation",
+      "title": "Common mistakes (2): drawing the display you chose",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: a pie chart for things that are not parts of one whole.\nWrong working: A pie chart of the average rainfall in each month.\nWhy it is wrong: the months' rainfalls are not parts of a whole that means anything. A pie chart shows how one total is shared. Use a bar chart or a line graph.\nHow to spot it: ask: do the parts add up to a total that matters?"
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: unequal classes drawn with frequency as height.\nWrong working: Waiting times: 12 people in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0 \\le t < 10"
+        },
+        {
+          "type": "text",
+          "text": ", 18 in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 \\le t < 20"
+        },
+        {
+          "type": "text",
+          "text": " and 15 in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20 \\le t < 50"
+        },
+        {
+          "type": "text",
+          "text": ", drawn as bars of height 12, 18 and 15.\nWhy it is wrong: the last class is 3 times as wide, so its bar has the biggest area and looks like the most common. Use frequency density: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 \\div 30 = 0.5"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: if the widths differ, the vertical axis must say \"frequency density\"."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: comparing counts of groups of different sizes.\nWrong working: \"21 boys and 15 girls spend 3 hours or more a day on screens, so boys spend more\".\nWhy it is wrong: there are 70 boys and 50 girls. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{21}{70} = \\frac{3}{10}"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{15}{50} = \\frac{3}{10}"
+        },
+        {
+          "type": "text",
+          "text": ": the same fraction.\nHow to spot it: when the groups are different sizes, compare fractions or percentages."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: classes that overlap or leave gaps.\nWrong working: Classes 0–10, 10–20, 20–30 for times, with 10 in two classes.\nWhy it is wrong: each value must go in exactly one class. Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0 \\le t < 10"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 \\le t < 20"
+        },
+        {
+          "type": "text",
+          "text": " and so on.\nHow to spot it: test a boundary value: does it go in one class only?"
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-06-example-5",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 5: fix a histogram with unequal classes",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A clinic records how long 45 patients wait: 12 wait from 0 up to 10 minutes, 18 from 10 up to 20 minutes and 15 from 20 up to 50 minutes. Answer each part.\n(a) Find the frequency density of each class.\n(b) Which class has the most patients per minute of waiting time?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Frequency density = frequency ÷ class width."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{12}{10} = 1.2, \\qquad \\frac{18}{10} = 1.8, \\qquad \\frac{15}{50 - 20} = \\frac{15}{30} = 0.5"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The class "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10 \\le t < 20"
+            },
+            {
+              "type": "text",
+              "text": ", with 1.8 patients per minute. The last class has the second biggest frequency, but it is spread over 30 minutes, so its bar must be the lowest."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy: drawn with heights 12, 18 and 15, the last bar would be 30 wide and 15 tall, area 450, much bigger than the 10 by 18 bar (area 180). The picture would say the opposite of the truth."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Areas with the densities give back the frequencies: 10 × 1.2 = 12, 10 × 1.8 = 18, 30 × 0.5 = 15, total 45 ✓."
+    },
+    {
+      "stable_key": "s1-06-recall-density",
+      "position": 15,
+      "type": "active_recall",
+      "title": "Quick check: the height of a wide bar",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In a histogram, the class "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30 \\le t < 60"
+        },
+        {
+          "type": "text",
+          "text": " has frequency 12. Find the height of its bar on a frequency density scale. Type a decimal point if you need one, such as 0.5. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "0.4",
+        "canonical_latex": "0.4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The width is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60 - 30 = 30"
+        },
+        {
+          "type": "text",
+          "text": ", so the height is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 \\div 30 = 0.4"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 12, which uses the frequency as the height. Another is 2.5, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30 \\div 12"
+        },
+        {
+          "type": "text",
+          "text": ", which divides the wrong way round."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-06-scholarship-example",
+      "position": 16,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): plan the displays for a report",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A school surveys 120 students (70 boys and 50 girls) about their daily screen time, measured in minutes. The times go from 15 to 290 minutes. The principal wants three things:\n(i) a picture of the shape of all 120 times;\n(ii) the exact number of students with 180 minutes (3 hours) or more a day;\n(iii) a fair comparison of boys and girls.\n(a) Choose a display for (i), with a class width. (b) Explain how your classes make (ii) exact. (c) 21 boys and 15 girls have 180 minutes or more. Compare them fairly. (d) Explain why a stem-and-leaf diagram is a poor choice here."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) A histogram: 120 continuous times are too many for dots, and the principal wants the shape. Use equal classes of 30 minutes from 0 to 300: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "300 \\div 30 = 10"
+            },
+            {
+              "type": "text",
+              "text": " classes, a good number."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) 180 is a class boundary, because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "180 = 6 \\times 30"
+            },
+            {
+              "type": "text",
+              "text": ". The class "
+            },
+            {
+              "type": "inline_math",
+              "latex": "180 \\le t < 210"
+            },
+            {
+              "type": "text",
+              "text": " starts exactly at 180, so \"180 or more\" is exactly the last four classes added together."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWith classes of 40 minutes, 180 would be inside the class "
+            },
+            {
+              "type": "inline_math",
+              "latex": "160 \\le t < 200"
+            },
+            {
+              "type": "text",
+              "text": ", and the count could only be estimated."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The groups are different sizes, so compare fractions:"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{boys: } \\frac{21}{70} = \\frac{3}{10}, \\qquad \\text{girls: } \\frac{15}{50} = \\frac{3}{10}"
+            },
+            {
+              "type": "text",
+              "text": "The same fraction, 30%, of boys and of girls. \"21 against 15\" would wrongly suggest that boys spend more time."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) The times run from 15 to 290, so the stems would be 1 to 29: 29 rows for 120 leaves. It would be long and crowded, and the shape would be hard to see. The exact times are not needed for (i) or (iii), and (b) shows how to get (ii) without them."
+            }
+          ]
+        }
+      ],
+      "verification_note": "10 classes × 30 minutes = 300 ✓, covering 15 to 290. 21/70 = 0.3 and 15/50 = 0.3 ✓. Together 36 of 120 students = 3/10 ✓, which fits: if both groups are 3/10, the whole school is 3/10 too."
+    },
+    {
+      "stable_key": "s1-06-exam-tips",
+      "position": 17,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Keep every value\", \"read off each exact value\": dot diagram or stem-and-leaf diagram.\n• \"Show the shape\" of many measurements, \"grouped into intervals\": histogram.\n• \"Only needs how many\", \"for calculation\": frequency table.\n• \"Fraction of the whole\", \"share\": pie chart. \"Compare categories\": bar chart. \"Change over time\": line graph.\n• \"Give a reason\": one benefit and one cost."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. Name the display, then write \"because …, but …\". If you need numbers (classes, angles, densities), show them in a short table."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Cross out the displays that cannot work, and make sure yours was not crossed out.\n2. Pie chart angles add up to 360°. Histogram frequencies add up to the total.\n3. Classes cover every value once, with no gaps and no overlaps.\n4. Groups of different sizes: compare fractions, not counts."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTyping answers. For a code, type the single number, such as 3. For other answers, type the number only, with a decimal point if needed."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-06-recall-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: the smallest possible range",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Use the grouped table of the 15 test marks from Example 3. All marks are whole numbers."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{c|ccccc} \\text{mark} & 50\\text{–}59 & 60\\text{–}69 & 70\\text{–}79 & 80\\text{–}89 & 90\\text{–}99 \\\\ \\hline \\text{frequency} & 3 & 5 & 3 & 3 & 1 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "What is the smallest possible range of the marks? Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "31",
+        "canonical_latex": "31",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The smallest range comes when the lowest mark is as high as possible and the highest mark is as low as possible. The lowest mark is in 50–59, so it is at most 59. The highest is the one mark in 90–99, so it is at least 90. The smallest possible range is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "90 - 59 = 31"
+        },
+        {
+          "type": "text",
+          "text": ". The real range, 44, lies between 31 and 49 ✓. A common wrong answer is 49, which is the greatest possible range. Another is 40, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "90 - 50"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
       "stable_key": "s1-06-summary",
-      "position": 7,
+      "position": 19,
       "type": "summary",
-      "title": "Lesson checklist",
+      "title": "Summary: choosing a display on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Dot diagram: a few close whole-number values. Stem-and-leaf diagram: a small set of exact values over several tens. Histogram: many grouped continuous measurements. Frequency table: compact counts for calculation."
+          "text": "Ask: what type of data, how many values, must exact values be kept, and what is the display for?"
         },
         {
           "type": "text",
-          "text": "Justify a choice by naming what the display keeps and what it hides."
+          "text": "\n\nDot diagram: few whole numbers close together. Stem-and-leaf: few values over several tens, kept exactly. Histogram: many continuous values, shape only. Frequency table: counts. Bar chart: categories. Pie chart: parts of one whole. Line graph: change over time."
+        },
+        {
+          "type": "text",
+          "text": "\n\nGrouping trades detail for a clear picture. Choose about 5 to 12 equal classes; put a boundary where the question needs one, such as 180 minutes."
+        },
+        {
+          "type": "text",
+          "text": "\n\nUnequal classes need frequency density. Groups of different sizes need fractions or percentages."
+        },
+        {
+          "type": "text",
+          "text": "\n\nGive a reason with a benefit (\"because …\") and a cost (\"but …\")."
         }
       ]
     }
@@ -200,8 +959,8 @@
       "asset_key": "s1-lesson-06-diagram",
       "kind": "chart",
       "format": "svg",
-      "path": "assets/s1-lesson-06-representation-choice-r2.svg",
-      "alt_text": "Stem-and-leaf diagram of fifteen test marks with key 5 | 2 means 52 marks. Stem 5: leaves 2, 6, 8. Stem 6: leaves 1, 3, 4, 7, 7. Stem 7: leaves 1, 5, 8. Stem 8: leaves 2, 5, 9. Stem 9: leaf 6.",
+      "path": "assets/s1-lesson-06-diagram-r3.svg",
+      "alt_text": "Stem-and-leaf diagram titled Test marks of 15 students, key 5 | 2 means 52 marks. Stem 5: leaves 2, 6, 8. Stem 6: leaves 1, 3, 4, 7, 7. Stem 7: leaves 1, 5, 8. Stem 8: leaves 2, 5, 9. Stem 9: leaf 6.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
         "diagram_kind": "stem_leaf",
@@ -251,8 +1010,8 @@
             }
           ],
           "key": "5 | 2 means 52 marks",
-          "title": "Fifteen test marks",
-          "alt_text": "Stem-and-leaf diagram of fifteen test marks with key 5 | 2 means 52 marks. Stem 5: leaves 2, 6, 8. Stem 6: leaves 1, 3, 4, 7, 7. Stem 7: leaves 1, 5, 8. Stem 8: leaves 2, 5, 9. Stem 9: leaf 6."
+          "title": "Test marks of 15 students",
+          "alt_text": "Stem-and-leaf diagram titled Test marks of 15 students, key 5 | 2 means 52 marks. Stem 5: leaves 2, 6, 8. Stem 6: leaves 1, 3, 4, 7, 7. Stem 7: leaves 1, 5, 8. Stem 8: leaves 2, 5, 9. Stem 9: leaf 6."
         },
         "viewbox": [
           720,
@@ -314,7 +1073,601 @@
         "forbidden_visible_labels": [],
         "min_phone_font_px": 12.43
       },
-      "sha256": "2851ce80c6543cc49372c96256579e86d0644252e56d75e72058b853bfd09057",
+      "sha256": "d12d2a292acb194ce32488000fc5dd97f612930092134d02903f1c6dc94b4915",
+      "width": 720,
+      "height": 480
+    },
+    {
+      "asset_key": "s1-lesson-06-grouped",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-lesson-06-grouped-r3.svg",
+      "alt_text": "Histogram titled The same 15 test marks, grouped. Test mark out of 100 on the horizontal axis, in classes of 10 marks from 50 to 100; number of students on the vertical axis. The bars have heights 3 for 50 to 60, 5 for 60 to 70, 3 for 70 to 80, 3 for 80 to 90 and 1 for 90 to 100.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "histogram",
+        "lesson_key": "s1-lesson-06",
+        "template": "histogram",
+        "inputs": {
+          "bins": [
+            {
+              "start": 50,
+              "end": 60,
+              "height": 3
+            },
+            {
+              "start": 60,
+              "end": 70,
+              "height": 5
+            },
+            {
+              "start": 70,
+              "end": 80,
+              "height": 3
+            },
+            {
+              "start": 80,
+              "end": 90,
+              "height": 3
+            },
+            {
+              "start": 90,
+              "end": 100,
+              "height": 1
+            }
+          ],
+          "y_max": 6,
+          "tick_step": 1,
+          "title": "The same 15 test marks, grouped",
+          "x_label": "Test mark (out of 100)",
+          "y_label": "Number of students",
+          "alt_text": "Histogram titled The same 15 test marks, grouped. Test mark out of 100 on the horizontal axis, in classes of 10 marks from 50 to 100; number of students on the vertical axis. The bars have heights 3 for 50 to 60, 5 for 60 to 70, 3 for 70 to 80, 3 for 80 to 90 and 1 for 90 to 100."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "bin-0",
+            "kind": "histogram-bin",
+            "value": "3",
+            "tag": "rect",
+            "geometry": {
+              "x": "90",
+              "y": "230",
+              "width": "118",
+              "height": "155"
+            }
+          },
+          {
+            "key": "bin-1",
+            "kind": "histogram-bin",
+            "value": "5",
+            "tag": "rect",
+            "geometry": {
+              "x": "208",
+              "y": "126.666667",
+              "width": "118",
+              "height": "258.333333"
+            }
+          },
+          {
+            "key": "bin-2",
+            "kind": "histogram-bin",
+            "value": "3",
+            "tag": "rect",
+            "geometry": {
+              "x": "326",
+              "y": "230",
+              "width": "118",
+              "height": "155"
+            }
+          },
+          {
+            "key": "bin-3",
+            "kind": "histogram-bin",
+            "value": "3",
+            "tag": "rect",
+            "geometry": {
+              "x": "444",
+              "y": "230",
+              "width": "118",
+              "height": "155"
+            }
+          },
+          {
+            "key": "bin-4",
+            "kind": "histogram-bin",
+            "value": "1",
+            "tag": "rect",
+            "geometry": {
+              "x": "562",
+              "y": "333.333333",
+              "width": "118",
+              "height": "51.666667"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "385",
+            "label": "0"
+          },
+          {
+            "key": "y:1",
+            "axis": "y",
+            "value": "1",
+            "position": "333.333333",
+            "label": "1"
+          },
+          {
+            "key": "y:2",
+            "axis": "y",
+            "value": "2",
+            "position": "281.666667",
+            "label": "2"
+          },
+          {
+            "key": "y:3",
+            "axis": "y",
+            "value": "3",
+            "position": "230",
+            "label": "3"
+          },
+          {
+            "key": "y:4",
+            "axis": "y",
+            "value": "4",
+            "position": "178.333333",
+            "label": "4"
+          },
+          {
+            "key": "y:5",
+            "axis": "y",
+            "value": "5",
+            "position": "126.666667",
+            "label": "5"
+          },
+          {
+            "key": "y:6",
+            "axis": "y",
+            "value": "6",
+            "position": "75",
+            "label": "6"
+          },
+          {
+            "key": "x:50",
+            "axis": "x",
+            "value": "50",
+            "position": "90",
+            "label": "50"
+          },
+          {
+            "key": "x:60",
+            "axis": "x",
+            "value": "60",
+            "position": "208",
+            "label": "60"
+          },
+          {
+            "key": "x:70",
+            "axis": "x",
+            "value": "70",
+            "position": "326",
+            "label": "70"
+          },
+          {
+            "key": "x:80",
+            "axis": "x",
+            "value": "80",
+            "position": "444",
+            "label": "80"
+          },
+          {
+            "key": "x:90",
+            "axis": "x",
+            "value": "90",
+            "position": "562",
+            "label": "90"
+          },
+          {
+            "key": "x:100",
+            "axis": "x",
+            "value": "100",
+            "position": "680",
+            "label": "100"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "x_min": 50.0,
+          "x_max": 100.0,
+          "y_min": 0,
+          "y_max": 6.0,
+          "tick_step": 1.0
+        }
+      },
+      "sha256": "dbb88c437dbc3ac78f81acac34ac4e06b004b5740e5cabffddf27875b7d32020",
+      "width": 720,
+      "height": 480
+    },
+    {
+      "asset_key": "s1-lesson-06-shoes",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-lesson-06-shoes-r3.svg",
+      "alt_text": "Dot diagram titled Shoe sizes of 18 students, on a scale of EU shoe sizes from 36 to 42: one dot at 36, two at 37, four at 38, five at 39, three at 40, two at 41 and one at 42.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "dot_plot",
+        "lesson_key": "s1-lesson-06",
+        "template": "dot_plot",
+        "inputs": {
+          "values": [
+            36,
+            37,
+            37,
+            38,
+            38,
+            38,
+            38,
+            39,
+            39,
+            39,
+            39,
+            39,
+            40,
+            40,
+            40,
+            41,
+            41,
+            42
+          ],
+          "title": "Shoe sizes of 18 students",
+          "x_label": "Shoe size (EU sizes)",
+          "alt_text": "Dot diagram titled Shoe sizes of 18 students, on a scale of EU shoe sizes from 36 to 42: one dot at 36, two at 37, four at 38, five at 39, three at 40, two at 41 and one at 42."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "dot-0",
+            "kind": "dot",
+            "value": "36",
+            "tag": "circle",
+            "geometry": {
+              "cx": "80",
+              "cy": "357",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-1",
+            "kind": "dot",
+            "value": "37",
+            "tag": "circle",
+            "geometry": {
+              "cx": "180",
+              "cy": "357",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-2",
+            "kind": "dot",
+            "value": "37",
+            "tag": "circle",
+            "geometry": {
+              "cx": "180",
+              "cy": "323",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-3",
+            "kind": "dot",
+            "value": "38",
+            "tag": "circle",
+            "geometry": {
+              "cx": "280",
+              "cy": "357",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-4",
+            "kind": "dot",
+            "value": "38",
+            "tag": "circle",
+            "geometry": {
+              "cx": "280",
+              "cy": "323",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-5",
+            "kind": "dot",
+            "value": "38",
+            "tag": "circle",
+            "geometry": {
+              "cx": "280",
+              "cy": "289",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-6",
+            "kind": "dot",
+            "value": "38",
+            "tag": "circle",
+            "geometry": {
+              "cx": "280",
+              "cy": "255",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-7",
+            "kind": "dot",
+            "value": "39",
+            "tag": "circle",
+            "geometry": {
+              "cx": "380",
+              "cy": "357",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-8",
+            "kind": "dot",
+            "value": "39",
+            "tag": "circle",
+            "geometry": {
+              "cx": "380",
+              "cy": "323",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-9",
+            "kind": "dot",
+            "value": "39",
+            "tag": "circle",
+            "geometry": {
+              "cx": "380",
+              "cy": "289",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-10",
+            "kind": "dot",
+            "value": "39",
+            "tag": "circle",
+            "geometry": {
+              "cx": "380",
+              "cy": "255",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-11",
+            "kind": "dot",
+            "value": "39",
+            "tag": "circle",
+            "geometry": {
+              "cx": "380",
+              "cy": "221",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-12",
+            "kind": "dot",
+            "value": "40",
+            "tag": "circle",
+            "geometry": {
+              "cx": "480",
+              "cy": "357",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-13",
+            "kind": "dot",
+            "value": "40",
+            "tag": "circle",
+            "geometry": {
+              "cx": "480",
+              "cy": "323",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-14",
+            "kind": "dot",
+            "value": "40",
+            "tag": "circle",
+            "geometry": {
+              "cx": "480",
+              "cy": "289",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-15",
+            "kind": "dot",
+            "value": "41",
+            "tag": "circle",
+            "geometry": {
+              "cx": "580",
+              "cy": "357",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-16",
+            "kind": "dot",
+            "value": "41",
+            "tag": "circle",
+            "geometry": {
+              "cx": "580",
+              "cy": "323",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-17",
+            "kind": "dot",
+            "value": "42",
+            "tag": "circle",
+            "geometry": {
+              "cx": "680",
+              "cy": "357",
+              "r": "9"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "x:36",
+            "axis": "x",
+            "value": "36",
+            "position": "80",
+            "label": "36"
+          },
+          {
+            "key": "x:37",
+            "axis": "x",
+            "value": "37",
+            "position": "180",
+            "label": "37"
+          },
+          {
+            "key": "x:38",
+            "axis": "x",
+            "value": "38",
+            "position": "280",
+            "label": "38"
+          },
+          {
+            "key": "x:39",
+            "axis": "x",
+            "value": "39",
+            "position": "380",
+            "label": "39"
+          },
+          {
+            "key": "x:40",
+            "axis": "x",
+            "value": "40",
+            "position": "480",
+            "label": "40"
+          },
+          {
+            "key": "x:41",
+            "axis": "x",
+            "value": "41",
+            "position": "580",
+            "label": "41"
+          },
+          {
+            "key": "x:42",
+            "axis": "x",
+            "value": "42",
+            "position": "680",
+            "label": "42"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "159b48303e4ce73ca76ab2cb598a785cc128c047439030a6af86089093eae893",
+      "width": 720,
+      "height": 480
+    },
+    {
+      "asset_key": "s1-lesson-06-travel",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-lesson-06-travel-r3.svg",
+      "alt_text": "Pie chart titled How 30 students travel to school: bus 12 students (144°), car 9 students (108°), walk 6 students (72°) and train 3 students (36°).",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "pie_chart",
+        "lesson_key": "s1-lesson-06",
+        "template": "pie_chart",
+        "inputs": {
+          "labels": [
+            "Bus",
+            "Car",
+            "Walk",
+            "Train"
+          ],
+          "values": [
+            12,
+            9,
+            6,
+            3
+          ],
+          "title": "How 30 students travel to school",
+          "alt_text": "Pie chart titled How 30 students travel to school: bus 12 students (144°), car 9 students (108°), walk 6 students (72°) and train 3 students (36°)."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "sector-0",
+            "kind": "pie-sector",
+            "value": "12",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 262 L360 112 A150 150 0 0 1 448.167788 383.352549 Z"
+            }
+          },
+          {
+            "key": "sector-1",
+            "kind": "pie-sector",
+            "value": "9",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 262 L448.167788 383.352549 A150 150 0 0 1 217.341523 308.352549 Z"
+            }
+          },
+          {
+            "key": "sector-2",
+            "kind": "pie-sector",
+            "value": "6",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 262 L217.341523 308.352549 A150 150 0 0 1 271.832212 140.647451 Z"
+            }
+          },
+          {
+            "key": "sector-3",
+            "kind": "pie-sector",
+            "value": "3",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 262 L271.832212 140.647451 A150 150 0 0 1 360 112 Z"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "eda88a00171943cd563d0a40e21f484c9e4b378b124771414d8505825ed297ec",
       "width": 720,
       "height": 480
     }
@@ -322,9 +1675,9 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-15T22:00:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 3: full lesson notes rewritten to the pilot standard (December 2026); four diagrams drawn with nextscholar-data-chart-svg-v1. Awaiting founder approval and Mathematics and editorial review."
   }
 }

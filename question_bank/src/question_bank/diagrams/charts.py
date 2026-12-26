@@ -274,6 +274,7 @@ def _plot_axes(
     tick_step: float,
     categories: Sequence[str],
     y_label: str,
+    x_label: str | None = None,
 ) -> tuple[Callable[[float], float], list[float]]:
     left, right, top, bottom = 90.0, 680.0, 105.0, 385.0
     values = _ticks(y_min, y_max, tick_step)
@@ -296,6 +297,9 @@ def _plot_axes(
             x = left + (index + 0.5) * spacing
             builder.text(category, x, bottom + 38, size=25, weight=500)
             builder.tick("x", category, x, category)
+    # An optional x-axis title, centred under the category labels.
+    if x_label:
+        builder.text(x_label, (left + right) / 2, bottom + 78, size=25)
     return scale, values
 
 
@@ -333,6 +337,7 @@ def bar_chart(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
         tick_step=tick_step,
         categories=categories,
         y_label=str(inputs.get("y_label", "Value")),
+        x_label=inputs.get("x_label"),
     )
     left, right, bottom = 90.0, 680.0, 385.0
     spacing = (right - left) / len(categories)
@@ -409,6 +414,7 @@ def line_chart(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
         tick_step=tick_step,
         categories=categories,
         y_label=str(inputs.get("y_label", "Value")),
+        x_label=inputs.get("x_label"),
     )
     left, right = 90.0, 680.0
     spacing = (right - left) / len(categories)
@@ -644,11 +650,19 @@ def dot_plot(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
     left, right, baseline = 80.0, 680.0, 385.0
     builder.line(left, baseline, right, baseline, width=3)
     counts: dict[float, int] = {}
+    # Optional: number only every label_step-th tick, so long scales stay readable.
+    label_step = int(inputs.get("label_step", 1))
+    if label_step < 1:
+        raise ValueError("label_step must be at least 1")
     for tick in range(low, high + 1):
         x = left + (tick - low) / max(1, high - low) * (right - left)
         builder.line(x, baseline - 8, x, baseline + 8, width=2)
-        builder.text(tick, x, baseline + 38, size=25)
+        if (tick - low) % label_step == 0:
+            builder.text(tick, x, baseline + 38, size=25)
         builder.tick("x", tick, x)
+    # An optional axis title, centred under the tick numbers as in the histogram.
+    if inputs.get("x_label"):
+        builder.text(str(inputs["x_label"]), (left + right) / 2, baseline + 78, size=25)
     for index, value in enumerate(values):
         stack = counts.get(value, 0)
         counts[value] = stack + 1
@@ -774,6 +788,19 @@ def histogram(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
         builder.text(str(inputs["x_label"]), (left + right) / 2, bottom + 78, size=25)
     for index, (start, end, height) in enumerate(zip(starts, ends, heights, strict=True)):
         x, x2 = x_scale(start), x_scale(end)
+        if height is None and inputs.get("unknown_style") == "question_mark":
+            # Opt-in: no outline at all, so the empty class cannot be read as a height on the
+            # scale. The mark sits flat on the axis and only a "?" shows the missing bar.
+            builder.mark(
+                f"bin-{index}",
+                "missing-histogram-bin",
+                "unknown",
+                "rect",
+                {"x": x, "y": bottom, "width": x2 - x, "height": 0},
+                style={"fill": "none", "stroke": "none"},
+            )
+            builder.text("?", (x + x2) / 2, bottom - 24, size=36)
+            continue
         if height is None:
             builder.mark(
                 f"bin-{index}",
@@ -913,6 +940,10 @@ def pie_chart(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
     total = sum(values)
     angle = -math.pi / 2
     colors = [FILL, "#f7d9c9", "#e4ead7", "#eee1f4", "#f4e8c1"]
+    # Optional: one fill per sector, so a spinner's colours can match their names.
+    if inputs.get("fills") is not None:
+        colors = [str(item) for item in inputs["fills"]]
+        _same_length(labels, colors, "labels and fills")
     for index, value in enumerate(values):
         end = angle + value / total * 2 * math.pi
         x1, y1 = cx + radius * math.cos(angle), cy + radius * math.sin(angle)
