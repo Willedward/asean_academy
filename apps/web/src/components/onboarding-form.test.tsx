@@ -163,9 +163,12 @@ describe("OnboardingForm", () => {
       screen.getByRole("button", { name: "Join the beta course" }),
     );
 
-    expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Sign in with the email address that received this invitation. Request ID: request-123",
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent(
+      "Sign in with the email address that received this invitation.",
     );
+    // Learners get the reason, not a request ID.
+    expect(alert).not.toHaveTextContent("request-123");
     expect(replace).not.toHaveBeenCalled();
   });
 });

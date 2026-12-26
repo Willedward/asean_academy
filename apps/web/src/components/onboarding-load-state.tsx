@@ -77,9 +77,8 @@ export function OnboardingLoadState({
         <Callout tone={sessionRejected ? "danger" : "amber"} icon={AlertCircle}>
           <strong>{title}</strong>
           <span>{description}</span>
-          {requestId ? (
-            <span className="font-mono text-xs">Request ID: {requestId}</span>
-          ) : null}
+          {/* For staff only (devtools and logs); a new learner does not need a request ID. */}
+          {requestId ? <span hidden data-request-id={requestId} /> : null}
         </Callout>
 
         {warming ? (

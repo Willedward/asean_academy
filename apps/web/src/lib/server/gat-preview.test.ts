@@ -11,7 +11,11 @@ vi.mock("@/lib/auth/e2e-session", () => ({
 vi.mock("@/lib/server/learning-api", () => ({
   getServerGatForms: mocks.forms,
   getServerGatAvailability: mocks.live,
-  ServerLearningApiError: class ServerLearningApiError extends Error {},
+  ServerLearningApiError: class ServerLearningApiError extends Error {
+    constructor(readonly status = 500) {
+      super("refused");
+    }
+  },
 }));
 
 import { ServerLearningApiError } from "@/lib/server/learning-api";
@@ -19,8 +23,8 @@ import { gatPreviewAvailable, learnerGatMode } from "./gat-preview";
 
 const session = { accessToken: "t" } as Parameters<typeof learnerGatMode>[0];
 const FLAG = "ASEAN_ACADEMY_GAT_TEST_PREVIEW_ENABLED";
-const refused = () =>
-  new (ServerLearningApiError as unknown as new () => Error)();
+const refused = (status = 500) =>
+  new (ServerLearningApiError as unknown as new (status: number) => Error)(status);
 
 describe("the GAT gate", () => {
   beforeEach(() => {
@@ -60,5 +64,16 @@ describe("the GAT gate", () => {
     mocks.live.mockRejectedValue(refused());
     mocks.forms.mockRejectedValue(refused());
     expect(await learnerGatMode(session)).toBeNull();
+  });
+
+  it("on the GAT page itself, an API error is thrown so the page can offer a retry, not a 404", async () => {
+    mocks.live.mockRejectedValue(refused(429));
+    await expect(learnerGatMode(session, { strict: true })).rejects.toBeInstanceOf(ServerLearningApiError);
+    mocks.live.mockResolvedValue({ available: false });
+    mocks.forms.mockRejectedValue(refused(503));
+    await expect(learnerGatMode(session, { strict: true })).rejects.toBeInstanceOf(ServerLearningApiError);
+    // The preview's own "switched off" answer is still a plain "not here".
+    mocks.forms.mockRejectedValue(refused(404));
+    expect(await learnerGatMode(session, { strict: true })).toBeNull();
   });
 });

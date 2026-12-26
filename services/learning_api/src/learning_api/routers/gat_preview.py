@@ -9,9 +9,9 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Path, Request
 from ..admin_repository import BetaOperationsError
 from ..dependencies import (
     LearnerDependency,
+    LearnerPageReadRateLimitDependency,
     PracticeAttemptRateLimitDependency,
     PracticeSessionRateLimitDependency,
-    PracticeSupportRateLimitDependency,
 )
 from ..gat_assessment import GatError
 from ..gat_contracts import (
@@ -70,13 +70,13 @@ def safe(call):
 
 
 @router.get("/forms", response_model=GatForms, operation_id="getGatTestForms")
-def forms(learner: LearnerDependency, repo: Repository, _limit: PracticeSupportRateLimitDependency):
+def forms(learner: LearnerDependency, repo: Repository, _limit: LearnerPageReadRateLimitDependency):
     return safe(repo.forms)
 
 
 @router.get("/progress", response_model=GatProgress, operation_id="getGatTestProgress")
 def progress(
-    learner: LearnerDependency, repo: Repository, _limit: PracticeSupportRateLimitDependency
+    learner: LearnerDependency, repo: Repository, _limit: LearnerPageReadRateLimitDependency
 ):
     return safe(lambda: repo.progress(learner.learner_id))
 
@@ -99,7 +99,7 @@ def session(
     session_id: UUID,
     learner: LearnerDependency,
     repo: Repository,
-    _limit: PracticeSupportRateLimitDependency,
+    _limit: LearnerPageReadRateLimitDependency,
 ):
     return safe(lambda: repo.session(learner.learner_id, str(session_id)))
 

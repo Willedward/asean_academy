@@ -67,6 +67,15 @@ describe("phone map path", () => {
   });
 });
 
+describe("lesson counts on the phone map", () => {
+  it("says 1 lesson, not 1 lessons", () => {
+    const one = { kind: "module", hit: { x: 0, y: 0, w: 1, h: 1 }, module: { code: "E1", lessons: 1, state: "locked" } } as unknown as Parameters<typeof nodeSub>[0];
+    expect(nodeSub(one)).toBe("1 lesson");
+    const many = { ...one, module: { code: "E1", lessons: 3, state: "locked" } } as unknown as Parameters<typeof nodeSub>[0];
+    expect(nodeSub(many)).toBe("3 lessons");
+  });
+});
+
 describe("island banner on the phone", () => {
   it("keeps every stop and the checkpoint inside the picture, at least 2 : 1", () => {
     for (const s of ISLAND_SCENES) {

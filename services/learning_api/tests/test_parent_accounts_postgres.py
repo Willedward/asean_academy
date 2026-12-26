@@ -55,7 +55,11 @@ def test_parent_links_with_a_one_time_code(family):
     assert code.startswith("NS-") and code != first
     as_user("parent")
     assert _link(app, first).status_code == 404
-    linked = _link(app, code.lower().replace("-", ""))
+    # A short code gets the same plain answer as any other wrong code (glitch check 25 Dec).
+    short = _link(app, "abc")
+    assert short.status_code == 404 and short.json()["error"]["code"] == "link_code_invalid"
+    # Typed with spaces and without "NS-" still works.
+    linked = _link(app, " ".join(code[3:].lower().replace("-", "")[i : i + 4] for i in (0, 4)))
     assert linked.status_code == 200, linked.text
     (child,) = linked.json()["children"]
     assert child["display_name"] == "Dimas"
