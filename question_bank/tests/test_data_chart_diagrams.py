@@ -472,6 +472,29 @@ def test_coordinate_points_numbers_both_axes_and_keeps_points_off_the_edge():
         charts.coordinate_points({**inputs, "points": [{"x": 6, "y": 3}]})
 
 
+def test_coordinate_points_draws_optional_shapes_and_notes_in_grid_units():
+    inputs = {
+        **SAMPLES["coordinate_points"],
+        "polygons": [
+            {"points": [[-4, -2], [3, -2], [3, 4], [-4, 4]], "dashed": True},
+            {"points": [[-4, 1], [3, -2], [1, 4]], "shaded": True},
+        ],
+        "segments": [{"from": [-6, -3], "to": [6, 3], "accent": True}],
+        "notes": [{"x": 0, "y": -3, "text": "4 across"}],
+    }
+    plain = charts.coordinate_points(SAMPLES["coordinate_points"])
+    diagram = charts.coordinate_points(inputs)
+    root = ET.fromstring(diagram.svg)
+    roles = {node.attrib.get("data-role") for node in root.iter()}
+    texts = [node.text for node in root.iter() if node.tag.endswith("text")]
+
+    assert {"polygon-0", "polygon-1", "segment-0"} <= roles
+    assert "4 across" in texts
+    assert "polygon-0" not in plain.svg and "segment-0" not in plain.svg
+    with pytest.raises(ValueError, match="corner"):
+        charts.coordinate_points({**inputs, "segments": [{"from": [-7, 0], "to": [0, 0]}]})
+
+
 def _labels_crossing_plotted_marks(svg):
     """Text boxes that a plotted line, curve or point runs through, ignoring plated labels."""
     from question_bank.svg_metrics import iter_texts, path_polylines, segment_box_distance

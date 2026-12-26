@@ -1,40 +1,44 @@
 {
   "schema_version": "1.0.0",
-  "revision": 5,
+  "revision": 6,
   "stable_key": "n6-lesson-05",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n6",
   "position": 5,
   "status": "draft",
   "title": "Gradient of a linear graph as the ratio of vertical change to horizontal change",
-  "summary": "Calculate and interpret positive, negative, zero and fractional gradients from points, graphs and contexts.",
+  "summary": "Find the gradient of a straight line as vertical change divided by horizontal change, from a graph, from two points and from y = ax + b; read its sign, steepness and units; and use equal gradients for parallel lines, points on one line and missing coordinates.",
   "outcomes": [
     "6.5"
   ],
   "prerequisite_lessons": [
     "n6-lesson-04"
   ],
-  "estimated_minutes": 50,
+  "estimated_minutes": 55,
   "objectives": [
-    "Calculate gradient from vertical and horizontal changes.",
-    "Find gradient from two coordinates using a consistent subtraction order.",
-    "Use equal gradients to solve problems involving parallel or collinear lines."
+    "Find the gradient of a straight line as vertical change ÷ horizontal change, from a graph or from two points, taking both changes in the same order, and explain why it is the a in y = ax + b.",
+    "Say what a positive, negative, zero or undefined gradient shows, compare steepness, and give the units of a gradient in a context such as speed.",
+    "Use equal gradients to show that lines are parallel or that points lie on one straight line, and find a missing coordinate from a gradient."
   ],
   "mastery_policy_key": "n6-default-v1",
   "sections": [
     {
-      "stable_key": "n6-gradient-method",
+      "stable_key": "n6-05-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Calculate vertical change over horizontal change",
+      "title": "Key ideas: gradient is \"up for each one across\"",
       "blocks": [
         {
           "type": "text",
-          "text": "Gradient measures how y changes as x increases. Choose two distinct points on the line and subtract their coordinates in the same order. The numerator is the signed vertical change and the denominator is the signed horizontal change."
+          "text": "The gradient of a straight line says how steep it is, and which way it goes."
         },
         {
           "type": "display_math",
-          "latex": "m=\\frac{\\text{vertical change}}{\\text{horizontal change}}=\\frac{y_2-y_1}{x_2-x_1}"
+          "latex": "\\text{gradient} = \\frac{\\text{vertical change}}{\\text{horizontal change}}"
+        },
+        {
+          "type": "text",
+          "text": "Move along the line from one point to another. The horizontal change is how far you go across. The vertical change is how far you go up (positive) or down (negative).\n\n"
         },
         {
           "type": "asset_ref",
@@ -42,137 +46,239 @@
         },
         {
           "type": "text",
-          "text": "In the diagram, moving from (1, 1) to (5, 3) gives a horizontal change of 4 and a vertical change of 2, so the gradient is "
+          "text": "In the diagram, from "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{2}{4}=\\frac{1}{2}"
+          "latex": "(1, 1)"
         },
         {
           "type": "text",
-          "text": ". Reversing both point orders gives "
+          "text": " to "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{-2}{-4}"
+          "latex": "(5, 3)"
         },
         {
           "type": "text",
-          "text": ", the same result."
+          "text": " you go 4 across and 2 up, so the gradient is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{4} = \\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ": the line goes up "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " for each 1 across.\n\nWhy any two points give the same answer: a straight line goes up by the same amount for each step of 1 across (N6 Lesson 2). Twice as far across means twice as far up, so the fraction stays the same.\n\nThe gradient of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = ax + b"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ". Why: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " is the change in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " for each 1 in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " (N6 Lesson 3), and that is exactly the vertical change for a horizontal change of 1. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = \\frac{1}{2}x + \\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " is the line in the diagram.\n\nThe sign tells you the direction:\n• positive: the line rises from left to right;\n• negative: the line falls from left to right;\n• zero: the line is horizontal ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = k"
+        },
+        {
+          "type": "text",
+          "text": "), because the vertical change is 0;\n• a vertical line ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = h"
+        },
+        {
+          "type": "text",
+          "text": ") has no gradient (it is undefined), because the horizontal change is 0 and you cannot divide by 0."
         }
       ]
     },
     {
-      "stable_key": "n6-gradient-sign-steepness",
+      "stable_key": "n6-05-method",
       "position": 2,
       "type": "explanation",
-      "title": "Interpret sign, steepness and units",
+      "title": "A method that works every time",
       "blocks": [
         {
           "type": "text",
-          "text": "A line rising from left to right has positive gradient; a falling line has negative gradient. A horizontal line has zero vertical change and gradient 0. A vertical line has zero horizontal change, so its gradient is undefined because division by zero is impossible."
-        },
-        {
-          "type": "text",
-          "text": "For axes with equal visual scaling, a larger absolute gradient appears steeper. When the axes represent different quantities, attach units: a distance-time gradient may be kilometres per hour, while a cost-quantity gradient may be dollars per item."
-        },
-        {
-          "type": "display_math",
-          "latex": "\\text{gradient units}=\\frac{\\text{vertical-axis units}}{\\text{horizontal-axis units}}"
-        }
-      ]
-    },
-    {
-      "stable_key": "n6-gradient-parallel-collinear",
-      "position": 3,
-      "type": "explanation",
-      "title": "Use gradients for parallel and collinear lines",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Parallel non-vertical lines have equal gradients because they rise or fall at the same rate. Points are collinear when the gradient between one pair matches the gradient between another pair on the same proposed line."
-        },
-        {
-          "type": "text",
-          "text": "Equal gradients alone do not prove that two equations represent the same line: parallel lines can have different intercepts. To prove that a point lies on a given line, substitute it into the equation or show both the correct gradient and a shared point."
-        },
-        {
-          "type": "display_math",
-          "latex": "m_1=m_2\\Rightarrow\\text{parallel or the same line, depending on intercepts}"
-        }
-      ]
-    },
-    {
-      "stable_key": "n6-gradient-example",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: gradient from two points",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find the gradient of the line through (−3, 8) and (2, −7), and interpret its sign."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Calculate the signed vertical change."
-            },
-            {
-              "type": "display_math",
-              "latex": "-7-8=-15"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Calculate the matching horizontal change, in the same order."
-            },
-            {
-              "type": "display_math",
-              "latex": "2-(-3)=5"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "Divide and interpret."
-            },
-            {
-              "type": "display_math",
-              "latex": "m=\\frac{-15}{5}=-3"
-            }
-          ]
-        }
-      ],
-      "verification_note": "The negative result agrees with the line falling as x increases: moving 1 unit right corresponds to moving 3 units down. Taking the points in the other order gives 15 ÷ (−5) = −3 as well."
-    },
-    {
-      "stable_key": "n6-gradient-missing-coordinate-example",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Worked example: use a parallel gradient",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "The line through (1, 4) and (k, 10) is parallel to a line of gradient "
+          "text": "To find the gradient from two points "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{3}{2}"
+          "latex": "(x_1, y_1)"
         },
         {
           "type": "text",
-          "text": ". Find k."
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x_2, y_2)"
+        },
+        {
+          "type": "text",
+          "text": ":\nStep 1. Vertical change: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y_2 - y_1"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 2. Horizontal change, in the same order: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x_2 - x_1"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 3. Divide, and simplify."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{gradient} = \\frac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "text",
+          "text": "Step 4. Check the sign: does the line rise or fall from the first point to the second, going right?\n\nWhy the same order: if you go from the first point to the second for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ", you must do the same for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". Swapping both orders gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{-2}{-4} = \\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", the same answer. Swapping only one gives the wrong sign.\n\nFrom a graph, pick two points where the line crosses grid lines exactly. Read the numbers on the axes, not the squares, because the two axes can have different scales."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-05-example-1",
+      "position": 3,
+      "type": "worked_example",
+      "title": "Example 1 (basic): gradient from a graph",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Use the diagram of the line through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(1, 1)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(5, 3)"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Find the gradient.\n(b) Find it again, going from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(5, 3)"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(1, 1)"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) Find the gradient using the points "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-1, 0)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, 2)"
+        },
+        {
+          "type": "text",
+          "text": ", which are also on the line."
         }
       ],
       "steps": [
@@ -181,11 +287,43 @@
           "content": [
             {
               "type": "text",
-              "text": "Parallel lines have the same gradient."
+              "text": "(a) From "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(1, 1)"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(5, 3)"
+            },
+            {
+              "type": "text",
+              "text": ": across "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5 - 1 = 4"
+            },
+            {
+              "type": "text",
+              "text": ", up "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 - 1 = 2"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "\\frac{10-4}{k-1}=\\frac32"
+              "latex": "\\text{gradient} = \\frac{2}{4} = \\frac{1}{2}"
             }
           ]
         },
@@ -194,11 +332,43 @@
           "content": [
             {
               "type": "text",
-              "text": "Cross-multiply and solve."
+              "text": "(b) From "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(5, 3)"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(1, 1)"
+            },
+            {
+              "type": "text",
+              "text": ": across "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1 - 5 = -4"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1 - 3 = -2"
+            },
+            {
+              "type": "text",
+              "text": " (down 2)."
             },
             {
               "type": "display_math",
-              "latex": "\\frac6{k-1}=\\frac32\\Rightarrow12=3(k-1)\\Rightarrow k=5"
+              "latex": "\\text{gradient} = \\frac{-2}{-4} = \\frac{1}{2}"
             }
           ]
         },
@@ -207,26 +377,62 @@
           "content": [
             {
               "type": "text",
-              "text": "Check using the two completed points."
+              "text": "(c) From "
             },
             {
-              "type": "display_math",
-              "latex": "\\frac{10-4}{5-1}=\\frac64=\\frac32"
+              "type": "inline_math",
+              "latex": "(-1, 0)"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3, 2)"
+            },
+            {
+              "type": "text",
+              "text": ": across "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 - (-1) = 4"
+            },
+            {
+              "type": "text",
+              "text": ", up "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 - 0 = 2"
+            },
+            {
+              "type": "text",
+              "text": ". Gradient "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{4} = \\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": " again.\nWhy it is the same: it is the same straight line, so any two points on it give the same gradient."
             }
           ]
         }
       ],
-      "verification_note": "The verified gradient equals 3/2, and k = 5 places the second point to the right of the first, consistent with a positive gradient."
+      "verification_note": "Check with the rule y = ½x + ½: at x = 1, y = 1; at x = 5, y = 3; at x = −1, y = 0; at x = 3, y = 2. All four points fit, and the line rises, so the gradient must be positive."
     },
     {
       "stable_key": "n6-gradient-recall",
-      "position": 6,
+      "position": 4,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: rise over run",
       "prompt": [
         {
           "type": "text",
-          "text": "A line rises 12 units while moving 8 units to the right. Find its gradient."
+          "text": "A line rises 12 units while moving 8 units to the right. Find its gradient. Type the number only."
         }
       ],
       "response": {
@@ -244,7 +450,1257 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Gradient = vertical change ÷ horizontal change = 12 ÷ 8 = 1.5, which is "
+          "text": "Gradient = vertical change ÷ horizontal change "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= \\frac{12}{8} = \\frac{3}{2} = 1.5"
+        },
+        {
+          "type": "text",
+          "text": ". Check: for each 1 across, the line goes up 1.5, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8 \\times 1.5 = 12"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{8}{12}"
+        },
+        {
+          "type": "text",
+          "text": ", which divides the wrong way round. Another is 4, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 - 8"
+        },
+        {
+          "type": "text",
+          "text": ", which takes away instead of dividing."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-05-example-2",
+      "position": 5,
+      "type": "worked_example",
+      "title": "Example 2: gradient from two points",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the gradient of the line through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A(-4, 9)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B(2, -3)"
+        },
+        {
+          "type": "text",
+          "text": ". Does the line rise or fall?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Go from A to B. Vertical change: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3 - 9 = -12"
+            },
+            {
+              "type": "text",
+              "text": ". Horizontal change: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 - (-4) = 6"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{gradient} = \\frac{-12}{6} = -2"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The gradient is negative, so the line falls from left to right: down 2 for each 1 across.\nWhy put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4"
+            },
+            {
+              "type": "text",
+              "text": " in brackets: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 - (-4) = 2 + 4 = 6"
+            },
+            {
+              "type": "text",
+              "text": ". Without the bracket it is easy to write "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 - 4 = -2"
+            },
+            {
+              "type": "text",
+              "text": ", which gives the wrong sign."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check by going from B to A: (9 − (−3)) ÷ (−4 − 2) = 12 ÷ (−6) = −2. Same answer. Also, A is on the left and higher than B, so the line falls, as a negative gradient says."
+    },
+    {
+      "stable_key": "n6-05-check-points",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Quick check: two points",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the gradient of the line through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-1, 5)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, -7)"
+        },
+        {
+          "type": "text",
+          "text": ". Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "-3",
+        "canonical_latex": "-3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Vertical change: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-7 - 5 = -12"
+        },
+        {
+          "type": "text",
+          "text": ". Horizontal change: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 - (-1) = 4"
+        },
+        {
+          "type": "text",
+          "text": ". Gradient "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= \\frac{-12}{4} = -3"
+        },
+        {
+          "type": "text",
+          "text": ". Check: the line goes down as it goes right, so the gradient is negative. A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6"
+        },
+        {
+          "type": "text",
+          "text": ", from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{-12}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", which uses "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 - 1"
+        },
+        {
+          "type": "text",
+          "text": " and loses the sign of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": ". Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", which divides the wrong way round."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-05-example-3",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 3: sign, steepness and special lines",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) State the gradient of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 5 - 3x"
+        },
+        {
+          "type": "text",
+          "text": ", of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 4"
+        },
+        {
+          "type": "text",
+          "text": " and of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -2"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Line P has gradient "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4"
+        },
+        {
+          "type": "text",
+          "text": " and line Q has gradient 3. Which is steeper?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 5 - 3x"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = -3x + 5"
+            },
+            {
+              "type": "text",
+              "text": ", so its gradient is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = -3"
+            },
+            {
+              "type": "text",
+              "text": ".\n"
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 4"
+            },
+            {
+              "type": "text",
+              "text": " is horizontal. From "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, 4)"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(1, 4)"
+            },
+            {
+              "type": "text",
+              "text": " the vertical change is 0, so the gradient is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{0}{1} = 0"
+            },
+            {
+              "type": "text",
+              "text": ".\n"
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = -2"
+            },
+            {
+              "type": "text",
+              "text": " is vertical. From "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-2, 0)"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-2, 1)"
+            },
+            {
+              "type": "text",
+              "text": " the horizontal change is 0. Dividing by 0 is impossible, so the gradient is undefined."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Steepness depends on the size of the gradient, not its sign. P changes by 4 for each 1 across (down 4) and Q by 3 (up 3). "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4 > 3"
+            },
+            {
+              "type": "text",
+              "text": ", so P is steeper, even though "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4 < 3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why size, not sign: a slope going down 4 is as steep as a slope going up 4. The sign only tells you the direction."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a) with two points on y = 5 − 3x: (0, 5) and (1, 2) give (2 − 5) ÷ (1 − 0) = −3. Check (b): over 2 across, P moves 8 and Q moves 6, so P moves more."
+    },
+    {
+      "stable_key": "n6-05-units",
+      "position": 8,
+      "type": "explanation",
+      "title": "Gradient in a real situation: a rate with units",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When the axes show quantities, the gradient is a rate (N4). Its units are"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{\\text{units up the vertical axis}}{\\text{units along the horizontal axis}}"
+        },
+        {
+          "type": "text",
+          "text": "• Distance in km against time in hours: the gradient is a speed in km/h.\n• Cost in dollars against number of items: the gradient is dollars per item.\n• Water in litres against time in minutes: the gradient is litres per minute. A negative gradient means the water is going down.\n\nWhy the units come from the axes: the gradient is a vertical change divided by a horizontal change, so its units are the vertical units divided by the horizontal units."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-05-example-4",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 4: a distance-time graph",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A cyclist rides at a steady speed. The graph of distance (km) against time (minutes) is a straight line. After 10 minutes she has gone 3 km. After 30 minutes she has gone 9 km.\n(a) Find the gradient, with units.\n(b) Write the speed in km/h.\n(c) How far has she gone after 45 minutes?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The points are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(10, 3)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(30, 9)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{gradient} = \\frac{9 - 3}{30 - 10} = \\frac{6}{20} = 0.3 \\text{ km per minute}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) In one hour (60 minutes) she rides "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.3 \\times 60 = 18"
+            },
+            {
+              "type": "text",
+              "text": " km, so the speed is 18 km/h."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) From 30 to 45 minutes is 15 more minutes: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.3 \\times 15 = 4.5"
+            },
+            {
+              "type": "text",
+              "text": " km more. So she has gone "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9 + 4.5 = 13.5"
+            },
+            {
+              "type": "text",
+              "text": " km.\nWhy the gradient is the speed: it is the distance gone for each 1 minute, which is what speed means (N4 Lesson 1)."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check: at 0.3 km a minute, 10 minutes give 3 km and 30 minutes give 9 km, both as given. In km/h: 3 km in 10 minutes is 18 km in 60 minutes."
+    },
+    {
+      "stable_key": "n6-05-check-speed",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: a speed from a graph",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A distance-time graph for a car is a straight line through (2 hours, 150 km) and (5 hours, 390 km). Find the speed of the car in km/h. Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "80",
+        "canonical_latex": "80",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Gradient "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= \\frac{390 - 150}{5 - 2} = \\frac{240}{3} = 80"
+        },
+        {
+          "type": "text",
+          "text": " km/h. Check: in 3 hours at 80 km/h the car goes 240 km, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150 + 240 = 390"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 78, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "390 \\div 5"
+        },
+        {
+          "type": "text",
+          "text": ", which assumes the car started at 0 km at time 0. Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{80}"
+        },
+        {
+          "type": "text",
+          "text": ", which divides the wrong way round and gives hours per km."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-05-parallel",
+      "position": 11,
+      "type": "explanation",
+      "title": "Parallel lines and points on one line",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Parallel lines have the same gradient. Why: they go up by the same amount for each 1 across, so the gap between them never changes and they never meet (N6 Lesson 4)."
+        },
+        {
+          "type": "display_math",
+          "latex": "y = 2x + 1 \\text{ and } y = 2x - 5 \\text{ are parallel: both have gradient 2}"
+        },
+        {
+          "type": "text",
+          "text": "Equal gradients alone do not make two lines different. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2x + 1"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2x + 1"
+        },
+        {
+          "type": "text",
+          "text": " are the same line. Parallel lines have the same gradient and different "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercepts.\n\nThree points A, B and C lie on one straight line (they are collinear) when the gradient of AB is the same as the gradient of BC. Why: AB and BC are parallel and share the point B, so they are parts of the same line.\n\nTo find a missing coordinate from a gradient, work backwards:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{vertical change} = \\text{gradient} \\times \\text{horizontal change}, \\qquad \\text{horizontal change} = \\text{vertical change} \\div \\text{gradient}"
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-05-example-5",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 5: a missing coordinate",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) The line through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, -1)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(k, 7)"
+        },
+        {
+          "type": "text",
+          "text": " has gradient "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4}{3}"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) The line through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-3, m)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(1, 2)"
+        },
+        {
+          "type": "text",
+          "text": " is parallel to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 6 - 2x"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The vertical change is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7 - (-1) = 8"
+            },
+            {
+              "type": "text",
+              "text": ". Work backwards:"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{horizontal change} = 8 \\div \\frac{4}{3} = 8 \\times \\frac{3}{4} = 6"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = 2 + 6 = 8"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 6 - 2x"
+            },
+            {
+              "type": "text",
+              "text": " has gradient "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2"
+            },
+            {
+              "type": "text",
+              "text": ", so the line has gradient "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2"
+            },
+            {
+              "type": "text",
+              "text": " too. From "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-3, m)"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(1, 2)"
+            },
+            {
+              "type": "text",
+              "text": " the horizontal change is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1 - (-3) = 4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{vertical change} = -2 \\times 4 = -8"
+            },
+            {
+              "type": "text",
+              "text": "Going from P to Q, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " goes down 8. So P is 8 higher than Q: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m = 2 + 8 = 10"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why add 6 in (a): "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " is the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " of the second point, which is 6 across from the first point, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): (7 − (−1)) ÷ (8 − 2) = 8 ÷ 6 = 4/3. Check (b): (2 − 10) ÷ (1 − (−3)) = −8 ÷ 4 = −2. Both gradients are right."
+    },
+    {
+      "stable_key": "n6-05-check-missing",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: find a coordinate",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A line has gradient "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": ". It passes through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(1, 4)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(k, -6)"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ". Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The vertical change is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6 - 4 = -10"
+        },
+        {
+          "type": "text",
+          "text": ". The horizontal change is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-10 \\div (-2) = 5"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 1 + 5 = 6"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{-6 - 4}{6 - 1} = \\frac{-10}{5} = -2"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4"
+        },
+        {
+          "type": "text",
+          "text": ", from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 - 5"
+        },
+        {
+          "type": "text",
+          "text": ", which goes left instead of right. Another is 21, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 + (-10) \\times (-2)"
+        },
+        {
+          "type": "text",
+          "text": ", which multiplies instead of dividing."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-05-example-6",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): points on one line, and a parallel line",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The points are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A(-3, -2)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B(1, 4)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C(7, 13)"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Show that A, B and C lie on one straight line.\n(b) Find the rule of the line, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = ax + b"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) The line L passes through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "D(0, -5)"
+        },
+        {
+          "type": "text",
+          "text": " and is parallel to AB. Find the rule of L, and the point where L crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Gradient of AB: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\dfrac{4 - (-2)}{1 - (-3)} = \\dfrac{6}{4} = \\dfrac{3}{2}"
+            },
+            {
+              "type": "text",
+              "text": ". Gradient of BC: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\dfrac{13 - 4}{7 - 1} = \\dfrac{9}{6} = \\dfrac{3}{2}"
+            },
+            {
+              "type": "text",
+              "text": ".\nThe gradients are equal and B is on both, so A, B and C lie on one straight line."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = \\frac{3}{2}"
+            },
+            {
+              "type": "text",
+              "text": ". Step back from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B(1, 4)"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": ": take away one step of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{2}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "b = 4 - \\frac{3}{2} = \\frac{5}{2}, \\qquad y = \\frac{3}{2}x + \\frac{5}{2}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) L is parallel to AB, so its gradient is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{2}"
+            },
+            {
+              "type": "text",
+              "text": ". It passes through "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, -5)"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = -5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "L: \\; y = \\frac{3}{2}x - 5"
+            },
+            {
+              "type": "text",
+              "text": "On the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-axis, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 0"
+            },
+            {
+              "type": "text",
+              "text": ". Work backwards: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0 + 5 = 5"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5 \\div \\frac{3}{2} = 5 \\times \\frac{2}{3} = \\frac{10}{3}"
+            },
+            {
+              "type": "text",
+              "text": ". So L crosses the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-axis at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\left(\\frac{10}{3}, 0\\right)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why AB and L are different lines: they have the same gradient but different "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-intercepts, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{2}"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-5"
+            },
+            {
+              "type": "text",
+              "text": ". So they are parallel and never meet."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (b) with all three points: 3/2 × (−3) + 5/2 = −9/2 + 5/2 = −2, 3/2 × 1 + 5/2 = 4, and 3/2 × 7 + 5/2 = 26/2 = 13. Check (c): 3/2 × 10/3 − 5 = 5 − 5 = 0."
+    },
+    {
+      "stable_key": "n6-05-mistakes",
+      "position": 15,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: across over up.\nWrong working: \"Up 12 and across 8, so the gradient is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{8}{12} = \\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: gradient is vertical change over horizontal change: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{12}{8} = \\frac{3}{2}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the gradient is \"up for each 1 across\". "
         },
         {
           "type": "inline_math",
@@ -252,23 +1708,443 @@
         },
         {
           "type": "text",
-          "text": "."
+          "text": " across 8 gives 12 up.\n\nMistake 2: changes in different orders.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "A(-4, 9)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B(2, -3)"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{-3 - 9}{-4 - 2} = \\frac{-12}{-6} = 2"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the top goes A to B but the bottom goes B to A. Same order: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{-12}{6} = -2"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: A is higher on the left, so the line falls and the gradient is negative.\n\nMistake 3: losing a negative sign.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-1, 5)"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, -7)"
+        },
+        {
+          "type": "text",
+          "text": ": across "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 - 1 = 2"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 - (-1) = 4"
+        },
+        {
+          "type": "text",
+          "text": ". Put negative numbers in brackets.\nHow to spot it: count on the number line from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": " to 3: 4 steps.\n\nMistake 4: gradient 0 and undefined mixed up.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -2"
+        },
+        {
+          "type": "text",
+          "text": " has gradient 0.\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -2"
+        },
+        {
+          "type": "text",
+          "text": " is vertical. The horizontal change is 0, so the gradient is undefined. It is the horizontal line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = k"
+        },
+        {
+          "type": "text",
+          "text": " that has gradient 0.\nHow to spot it: a flat road has gradient 0. A wall has no gradient.\n\nMistake 5: counting squares when the scales are different.\nWrong working: \"The line goes 2 squares up and 4 squares across, so the gradient is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": "\", when each square up is 10 km and each square across is 1 hour.\nWhy it is wrong: read the axes: 20 km in 4 hours is 5 km/h.\nHow to spot it: read the numbers on the axes, and give the units.\n\nMistake 6: reading the wrong number in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = ax + b"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 5 - 3x"
+        },
+        {
+          "type": "text",
+          "text": " has gradient 5.\"\nWhy it is wrong: the gradient is the number multiplying "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: try two points, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, 5)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(1, 2)"
+        },
+        {
+          "type": "text",
+          "text": ": down 3 for 1 across.\n\nMistake 7: judging steepness by the sign.\nWrong working: \"Gradient 3 is steeper than gradient "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 > -4"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: steepness is the size. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4"
+        },
+        {
+          "type": "text",
+          "text": " changes by 4 for each 1 across, which is more than 3.\nHow to spot it: ignore the sign when you compare steepness.\n\nMistake 8: thinking equal gradients mean the same line.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = \\frac{3}{2}x + \\frac{5}{2}"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = \\frac{3}{2}x - 5"
+        },
+        {
+          "type": "text",
+          "text": " have the same gradient, so they are the same line.\"\nWhy it is wrong: they cross the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis at different points. They are parallel.\nHow to spot it: compare the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercepts too."
         }
       ]
     },
     {
-      "stable_key": "n6-lesson-05-summary",
-      "position": 7,
-      "type": "summary",
-      "title": "Method checklist",
+      "stable_key": "n6-05-exam-tips",
+      "position": 16,
+      "type": "explanation",
+      "title": "Exam tips: wording, typing and checking by hand",
       "blocks": [
         {
           "type": "text",
-          "text": "Subtract y-coordinates and x-coordinates in the same point order, simplify the ratio, and use the sign to check whether the line should rise or fall from left to right."
+          "text": "Read the wording carefully:\n• \"Gradient\" means vertical change ÷ horizontal change.\n• \"Parallel\" means the same gradient.\n• \"Collinear\" or \"lie on a straight line\" means the gradients of AB and BC are equal.\n• \"Interpret the gradient\" means say what it means in the situation, with units, such as \"the car goes 80 km each hour\".\n• \"Steeper\" means a bigger gradient, ignoring the sign.\n\nLayout. Write the two points. Write the vertical change, then the horizontal change, in the same order. Then divide and simplify.\n\nCheck your answer by hand:\n1. Does the sign match the picture? Rising lines are positive, falling lines are negative.\n2. Swap both orders: you must get the same answer.\n3. For a missing coordinate, put it back and work out the gradient again.\n4. In a context, check the units: vertical units per horizontal unit.\n\nTyping answers. Type the number only, for example -3, 1.5 or 3/2. Do not type units such as km/h. A gradient that is a fraction can be typed as a fraction, for example -1/2."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-05-check-challenge",
+      "position": 17,
+      "type": "active_recall",
+      "title": "Challenge check: a parallel line",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The line through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(-1, k)"
         },
         {
           "type": "text",
-          "text": "State gradient units in context. Equal gradients identify parallel directions; combine gradient with a shared point or intercept when deciding whether two descriptions give the same line."
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q(5, 2)"
+        },
+        {
+          "type": "text",
+          "text": " is parallel to the line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 4 - \\frac{x}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ". Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "y = 4 - \\frac{x}{2}"
+        },
+        {
+          "type": "text",
+          "text": " has gradient "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". From P to Q the horizontal change is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 - (-1) = 6"
+        },
+        {
+          "type": "text",
+          "text": ", so the vertical change is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{1}{2} \\times 6 = -3"
+        },
+        {
+          "type": "text",
+          "text": ". So Q is 3 lower than P: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 2 + 3 = 5"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2 - 5}{5 - (-1)} = \\frac{-3}{6} = -\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": ", from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 - 3"
+        },
+        {
+          "type": "text",
+          "text": ", which goes the wrong way: P must be higher, because the line falls from P to Q. Another is 4, which uses a horizontal change of 4 instead of 6."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-05-summary",
+      "position": 18,
+      "type": "summary",
+      "title": "Summary: gradient on one screen",
+      "blocks": [
+        {
+          "type": "display_math",
+          "latex": "\\text{gradient} = \\frac{\\text{vertical change}}{\\text{horizontal change}} = \\frac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "text",
+          "text": "Take both changes in the same order. Example: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A(-4, 9)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B(2, -3)"
+        },
+        {
+          "type": "text",
+          "text": " give "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{-12}{6} = -2"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nThe gradient of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = ax + b"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nPositive: rises. Negative: falls. Zero: horizontal ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = k"
+        },
+        {
+          "type": "text",
+          "text": "). Undefined: vertical ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = h"
+        },
+        {
+          "type": "text",
+          "text": "). Steeper means a bigger size, ignoring the sign.\n\nIn a context, the gradient is a rate with units: km/h, dollars per item.\n\nParallel lines: same gradient, different "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercepts. Collinear points: gradient of AB = gradient of BC.\n\nMissing coordinate: horizontal change = vertical change ÷ gradient. For gradient "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4}{3}"
+        },
+        {
+          "type": "text",
+          "text": " and a rise of 8: across "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8 \\div \\frac{4}{3} = 6"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nCheck the sign against the picture, and swap both orders to check."
         }
       ]
     }
@@ -278,70 +2154,100 @@
       "asset_key": "n6-lesson-05-gradient",
       "kind": "chart",
       "format": "svg",
-      "path": "assets/n6-lesson-05-gradient-r5.svg",
-      "alt_text": "Line through (1, 1) and (5, 3) with equal unit scales. From (1, 1) to (5, 3) the horizontal change is 4 and the vertical change is 2.",
+      "path": "assets/n6-lesson-05-gradient-r6.svg",
+      "alt_text": "Coordinate grid numbered from −1 to 6 on the x-axis and from −1 to 4 on the y-axis. A straight line passes through (1, 1) and (5, 3). A dashed line goes 4 units across from (1, 1) to (5, 1), labelled 4 across, and a dashed line goes 2 units up from (5, 1) to (5, 3), labelled 2 up. The gradient is 2 ÷ 4 = 1/2.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
-        "diagram_kind": "line_graph",
+        "diagram_kind": "coordinate_points",
         "lesson_key": "n6-lesson-05",
-        "template": "line_graph",
+        "template": "coordinate_points",
         "inputs": {
-          "lines": [
-            {
-              "a": 1,
-              "b": -2,
-              "c": -1
-            }
-          ],
           "x_min": -1,
           "x_max": 6,
           "y_min": -1,
           "y_max": 4,
+          "segments": [
+            {
+              "from": [
+                -1,
+                0
+              ],
+              "to": [
+                6,
+                3.5
+              ],
+              "accent": true
+            },
+            {
+              "from": [
+                1,
+                1
+              ],
+              "to": [
+                5,
+                1
+              ],
+              "dashed": true
+            },
+            {
+              "from": [
+                5,
+                1
+              ],
+              "to": [
+                5,
+                3
+              ],
+              "dashed": true
+            }
+          ],
+          "notes": [
+            {
+              "x": 3.6,
+              "y": 0.55,
+              "text": "4 across"
+            },
+            {
+              "x": 5.15,
+              "y": 1.9,
+              "text": "2 up",
+              "anchor": "start"
+            }
+          ],
           "points": [
             {
               "x": 1,
               "y": 1,
               "label": "(1, 1)",
-              "dx": 12,
-              "dy": 24
+              "dx": 14,
+              "dy": 30,
+              "anchor": "start"
             },
             {
               "x": 5,
               "y": 3,
               "label": "(5, 3)",
               "dx": -12,
-              "dy": -14,
+              "dy": -16,
               "anchor": "end"
             }
           ],
           "title": "Gradient from two points",
-          "alt_text": "Line through (1, 1) and (5, 3) with equal unit scales. From (1, 1) to (5, 3) the horizontal change is 4 and the vertical change is 2."
+          "alt_text": "Coordinate grid numbered from −1 to 6 on the x-axis and from −1 to 4 on the y-axis. A straight line passes through (1, 1) and (5, 3). A dashed line goes 4 units across from (1, 1) to (5, 1), labelled 4 across, and a dashed line goes 2 units up from (5, 1) to (5, 3), labelled 2 up. The gradient is 2 ÷ 4 = 1/2."
         },
         "viewbox": [
           720,
-          535
+          482
         ],
         "chart_marks": [
-          {
-            "key": "line-0",
-            "kind": "line",
-            "value": "1,-2,-1",
-            "tag": "line",
-            "geometry": {
-              "x1": "104",
-              "y1": "399",
-              "x2": "636",
-              "y2": "133"
-            }
-          },
           {
             "key": "point-0",
             "kind": "point",
             "value": "1,1",
             "tag": "circle",
             "geometry": {
-              "cx": "256",
-              "cy": "323",
+              "cx": "246",
+              "cy": "274",
               "r": "8"
             }
           },
@@ -351,8 +2257,8 @@
             "value": "5,3",
             "tag": "circle",
             "geometry": {
-              "cx": "560",
-              "cy": "171",
+              "cx": "550",
+              "cy": "122",
               "r": "8"
             }
           }
@@ -362,122 +2268,122 @@
             "key": "x:-1",
             "axis": "x",
             "value": "-1",
-            "position": "104",
+            "position": "94",
             "label": "-1"
           },
           {
             "key": "x:0",
             "axis": "x",
             "value": "0",
-            "position": "180",
+            "position": "170",
             "label": "0"
           },
           {
             "key": "x:1",
             "axis": "x",
             "value": "1",
-            "position": "256",
+            "position": "246",
             "label": "1"
           },
           {
             "key": "x:2",
             "axis": "x",
             "value": "2",
-            "position": "332",
+            "position": "322",
             "label": "2"
           },
           {
             "key": "x:3",
             "axis": "x",
             "value": "3",
-            "position": "408",
+            "position": "398",
             "label": "3"
           },
           {
             "key": "x:4",
             "axis": "x",
             "value": "4",
-            "position": "484",
+            "position": "474",
             "label": "4"
           },
           {
             "key": "x:5",
             "axis": "x",
             "value": "5",
-            "position": "560",
+            "position": "550",
             "label": "5"
           },
           {
             "key": "x:6",
             "axis": "x",
             "value": "6",
-            "position": "636",
+            "position": "626",
             "label": "6"
           },
           {
             "key": "y:-1",
             "axis": "y",
             "value": "-1",
-            "position": "475",
+            "position": "426",
             "label": "-1"
           },
           {
             "key": "y:0",
             "axis": "y",
             "value": "0",
-            "position": "399",
+            "position": "350",
             "label": "0"
           },
           {
             "key": "y:1",
             "axis": "y",
             "value": "1",
-            "position": "323",
+            "position": "274",
             "label": "1"
           },
           {
             "key": "y:2",
             "axis": "y",
             "value": "2",
-            "position": "247",
+            "position": "198",
             "label": "2"
           },
           {
             "key": "y:3",
             "axis": "y",
             "value": "3",
-            "position": "171",
+            "position": "122",
             "label": "3"
           },
           {
             "key": "y:4",
             "axis": "y",
             "value": "4",
-            "position": "95",
+            "position": "46",
             "label": "4"
           }
         ],
         "forbidden_visible_labels": [],
         "min_phone_font_px": 12.43,
         "axis": {
-          "x_min": -1.0,
-          "x_max": 6.0,
-          "y_min": -1.0,
-          "y_max": 4.0
+          "x_min": -1,
+          "x_max": 6,
+          "y_min": -1,
+          "y_max": 4
         },
         "unit_px": "76"
       },
-      "sha256": "528f4f9cab673a43153f534df218923922afdef8b981c8aaa4c95d4a287377a0",
+      "sha256": "25d9c31df6ce1debe306c1e700adae6214b4bc68f69f5aec839cd96d39c3625c",
       "width": 720,
-      "height": 535
+      "height": 482
     }
   ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-14T01:02:52+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 6: full lesson notes rewritten to the pilot standard (December 2026). Uses N1 to N5 (negative numbers, fractions, speed from N4) and N6 Lessons 1 to 4. No equations (N7): a missing coordinate is found from the gradient by working backwards (horizontal change = vertical change ÷ gradient), not by cross-multiplying. The gradient diagram is redrawn with coordinate_points, so the horizontal and vertical changes from (1, 1) to (5, 3) are drawn as dashed lines and labelled; the old revision files are kept. The check n6-gradient-recall keeps its stable key and question. Awaiting founder approval and Mathematics and editorial review."
   }
 }

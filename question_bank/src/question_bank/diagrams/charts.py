@@ -1963,7 +1963,9 @@ def coordinate_points(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Di
     or every second one when the unit is small), negative numbers included, and a point may not
     sit on the edge of the window. Each point's label is placed by the author with ``dx``/``dy``.
     Optional ``polygons`` (``points``, ``shaded``, ``dashed``) and ``segments`` (``from``, ``to``,
-    ``dashed``) draw shapes in grid units; their corners may lie on the edge of the window.
+    ``dashed``, ``accent``) draw shapes in grid units; their corners may lie on the edge of the
+    window. Optional ``notes`` (``x``, ``y``, ``text``, ``anchor``) write short labels, such as
+    "4 across", at a grid position.
     """
     from ..svg_metrics import text_box
 
@@ -2029,8 +2031,8 @@ def coordinate_points(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Di
             sy(ay),
             sx(bx),
             sy(by),
-            stroke=MUTED if segment.get("dashed") else INK,
-            width=2.5 if segment.get("dashed") else 3,
+            stroke=MUTED if segment.get("dashed") else ACCENT if segment.get("accent") else INK,
+            width=2.5 if segment.get("dashed") else 4 if segment.get("accent") else 3,
             dash="10 8" if segment.get("dashed") else None,
             attrs={"data-role": f"segment-{index}"},
         )
@@ -2084,6 +2086,15 @@ def coordinate_points(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Di
                 size=FONT,
                 anchor=str(point.get("anchor", "start")),
             )
+    for note in inputs.get("notes", []):
+        nx, ny = corner((note["x"], note["y"]))
+        builder.text(
+            str(note["text"]),
+            sx(nx),
+            sy(ny),
+            size=FONT,
+            anchor=str(note.get("anchor", "middle")),
+        )
     return _finish(
         builder,
         template="coordinate_points",
