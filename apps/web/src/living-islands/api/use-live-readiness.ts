@@ -58,34 +58,75 @@ export function useLiveReadiness(
   });
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
-  /* what the server already has, per question index */
-  const saved = useRef<Record<number, string>>(
-    Object.fromEntries(run.ans.flatMap((vals, k) => {
+  /* what the server already has, per question index (encoded for the API, and the boxes' values) */
+  const saved = useRef<Record<number, string>>({});
+  const savedVals = useRef<Record<number, readonly string[]>>({});
+  const loaded = useRef(false);
+  if (!loaded.current) {
+    loaded.current = true;
+    run.ans.forEach((vals, k) => {
       const a = answersForApi(session, k, vals);
-      return a ? [[k, encoded(a)]] : [];
-    })),
-  );
+      if (a) { saved.current[k] = encoded(a); savedVals.current[k] = vals; }
+    });
+  }
 
   const saveQuestion = useCallback(async (k: number, vals: readonly string[]) => {
     const answers = answersForApi(session, k, vals), position = positionAt(session, k);
     if (!answers || position === undefined || saved.current[k] === encoded(answers)) return;
     await api.save(session.session_id, position, answers);
     saved.current[k] = encoded(answers);
+    savedVals.current[k] = vals;
   }, [api, session]);
 
   const runRef = useRef(run);
   runRef.current = run;
-  const setRun = useCallback((next: CheckRun) => {
-    const prev = runRef.current;
-    /* leaving a question (next, back, skip, the review grid, the X): save it */
-    if (prev.step === "q" && (next.n !== prev.n || next.step !== "q")) {
-      void saveQuestion(prev.n, next.ans[prev.n] ?? []).then(
-        () => setSaveError(null),
-        (e) => setSaveError(message(e, "This answer could not be saved. It will be saved again when you submit.")),
-      );
+  /* a save in flight: a second tap on Save and next waits for it instead of skipping a question (glitch maths #5) */
+  const pending = useRef(false);
+  const [saving, setSaving] = useState(false);
+
+  /* Leaving question k: save it first and only then move on. A refused answer (422) or no connection keeps the
+   * learner on that question with the message, so nothing is lost and tapping again retries (glitch maths #1, #2).
+   * Resolves true when the learner may leave. */
+  const leaveQuestion = useCallback(async (k: number, vals: readonly string[]): Promise<boolean> => {
+    if (pending.current) return false;
+    pending.current = true;
+    setSaving(true);
+    try {
+      await saveQuestion(k, vals);
+      setSaveError(null);
+      return true;
+    } catch (e) {
+      setSaveError(message(e, "This answer could not be saved. Check your connection and tap again."));
+      return false;
+    } finally {
+      pending.current = false;
+      setSaving(false);
     }
-    setRunState(next);
   }, [saveQuestion]);
+
+  const setRun = useCallback((wanted: CheckRun) => {
+    const prev = runRef.current;
+    /* leaving a question (next, back, skip, the review grid): save it, then move */
+    if (prev.step === "q" && (wanted.n !== prev.n || wanted.step !== "q")) {
+      if (pending.current) return;
+      const k = prev.n;
+      let next = wanted;
+      /* Skip on a question the server already has keeps that answer: the server still marks it, so the review must
+       * count it as answered (glitch maths #4) */
+      const kept = savedVals.current[k];
+      if (kept && (next.ans[k] ?? []).every((v) => !v.trim())) next = { ...next, ans: next.ans.map((a, i) => (i === k ? [...kept] : a)) };
+      void leaveQuestion(k, next.ans[k] ?? []).then((ok) => { if (ok) setRunState(next); });
+      return;
+    }
+    setRunState(wanted);
+  }, [leaveQuestion]);
+
+  /* The X ("Save and leave"): save the open question before leaving. */
+  const saveOpen = useCallback(async () => {
+    const current = runRef.current;
+    if (current.step !== "q") return !pending.current;
+    return leaveQuestion(current.n, current.ans[current.n] ?? []);
+  }, [leaveQuestion]);
 
   const submit = useCallback(() => {
     const current = runRef.current;
@@ -103,5 +144,5 @@ export function useLiveReadiness(
     })();
   }, [api, islands, kind, saveQuestion, session.session_id]);
 
-  return { kind, form, assets, run, setRun, submit, submitError, saveError };
+  return { kind, form, assets, run, setRun, submit, submitError, saveError, saving, saveOpen };
 }

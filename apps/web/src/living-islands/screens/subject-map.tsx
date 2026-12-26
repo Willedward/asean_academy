@@ -482,8 +482,12 @@ export function SubjectMap({
       const isl = p.island;
       if (isl.state === "locked") {
         const cur = map.regions.maths.places.find((q) => q.kind === "island" && q.island.state === "current");
-        const curN = cur && cur.kind === "island" ? cur.island.n : 1;
-        return say(`Island ${isl.n} is still in the mist. Finish island ${curN} first!`, 2400);
+        /* name the island it really waits for (island 12 needs 11, not "island 1", glitch maths #15), and where you are
+           when that is further back */
+        const curN = cur && cur.kind === "island" ? cur.island.n : null, before = Math.max(1, isl.n - 1);
+        return say(curN === null || curN >= before
+          ? `Island ${isl.n} is still in the mist. Finish island ${before} first!`
+          : `Island ${isl.n} is still in the mist. It opens after island ${before}. You're on island ${curN}.`, 2400);
       }
       return void zoomIn(map.regions.maths.places.indexOf(p));
     }

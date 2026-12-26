@@ -15966,6 +15966,71 @@
         "title": "PracticeEntry",
         "type": "object"
       },
+      "PracticeSessionQuestionResult": {
+        "additionalProperties": false,
+        "description": "One resolved question of a session, for the result screen (no answers).",
+        "properties": {
+          "highest_hint_stage": {
+            "title": "Highest Hint Stage",
+            "type": "integer"
+          },
+          "incorrect_attempts": {
+            "title": "Incorrect Attempts",
+            "type": "integer"
+          },
+          "marks_available": {
+            "title": "Marks Available",
+            "type": "integer"
+          },
+          "marks_awarded": {
+            "title": "Marks Awarded",
+            "type": "integer"
+          },
+          "outcome_code": {
+            "title": "Outcome Code",
+            "type": "string"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "seconds": {
+            "title": "Seconds",
+            "type": "number"
+          },
+          "stable_key": {
+            "title": "Stable Key",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "correct",
+              "incorrect",
+              "gave_up"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "position",
+          "stable_key",
+          "title",
+          "outcome_code",
+          "status",
+          "marks_awarded",
+          "marks_available",
+          "incorrect_attempts",
+          "highest_hint_stage",
+          "seconds"
+        ],
+        "title": "PracticeSessionQuestionResult",
+        "type": "object"
+      },
       "PracticeSessionResponse": {
         "additionalProperties": false,
         "properties": {
@@ -16078,6 +16143,14 @@
           "question_count": {
             "title": "Question Count",
             "type": "integer"
+          },
+          "questions": {
+            "description": "Resolved questions in paper order. Only GET /practice-sessions/{id} fills this.",
+            "items": {
+              "$ref": "#/components/schemas/PracticeSessionQuestionResult"
+            },
+            "title": "Questions",
+            "type": "array"
           },
           "resolved_count": {
             "title": "Resolved Count",

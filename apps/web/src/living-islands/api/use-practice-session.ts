@@ -70,7 +70,11 @@ export function usePracticeSession(sessionId: string, api: PracticeApi = default
   const load = useCallback(async () => {
     setBusy(true);
     try { await show(await api.getNextQuestion(sessionId)); }
-    catch (e) { setError(message(e, "Practice could not be loaded.")); }
+    catch (e) {
+      /* an unknown, old or someone else's session (404), or a link that is not a session id (422) */
+      const missing = e instanceof ApiRequestError && (e.status === 404 || e.code === "validation_error");
+      setError(missing ? "We couldn't find this practice paper. It may be an old link." : message(e, "Practice could not be loaded."));
+    }
     finally { setBusy(false); setLoading(false); }
   }, [api, sessionId, show]);
 

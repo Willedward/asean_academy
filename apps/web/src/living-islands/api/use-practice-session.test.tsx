@@ -45,6 +45,13 @@ function fakeApi(over: Partial<PracticeApi> = {}): PracticeApi {
 }
 
 describe("usePracticeSession", () => {
+  it("says a paper that is not yours or does not exist could not be found, in plain words", async () => {
+    const api = fakeApi({ getNextQuestion: vi.fn(async () => { throw new ApiRequestError("Practice session was not found.", 404, "practice_session_not_found"); }) });
+    const { result } = renderHook(() => usePracticeSession("nope", api));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.error).toBe("We couldn't find this practice paper. It may be an old link.");
+  });
+
   it("loads the current question without answers, with its place in the paper and its diagrams", async () => {
     const api = fakeApi();
     const { result } = renderHook(() => usePracticeSession("s-1", api));

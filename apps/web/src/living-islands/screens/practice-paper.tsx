@@ -104,7 +104,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
   const party = useCelebrations();
   const focus = useFocusLook();
   const [say, setSay] = useState<{ text: string; happy: boolean; anim?: "hop" | "dance" }>({ text: "Read the question twice. What is it really asking for?", happy: false });
-  const [scores, setScores] = useState<Score[]>([]);
+  const [sitting, setScores] = useState<Score[]>([]);
   const [result, setResult] = useState(false);
   const [chat, setChat] = useState<{ open: boolean; log: number[] }>({ open: false, log: [] });
   const [shake, setShake] = useState<number | null>(null);
@@ -246,14 +246,12 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
       paperRef.current?.scrollTo({ top: 0 });
     } else {
       setResult(true);
-      const got = scores.reduce((a, s) => a + s.got, 0), max = scores.reduce((a, s) => a + s.max, 0);
+      const got = sitting.reduce((a, s) => a + s.got, 0), max = sitting.reduce((a, s) => a + s.max, 0);
       setSay({ text: got === max ? "Full marks on the whole paper!" : "Every mark here is one you earned yourself.", happy: true, anim: "dance" });
     }
   };
 
   const showResult = result || Boolean(live?.completed);
-  const total = scores.reduce((a, s) => a + s.got, 0), max = scores.reduce((a, s) => a + s.max, 0);
-  const first = scores.filter((s) => s.clean).length, gave = scores.filter((s) => s.gave).length;
   /* Calm islands: the week row on the result (today counts: they just practised) */
   const week = useWeek(true);
 
@@ -299,9 +297,30 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
   );
 
   if (live && !live.question && !live.completed) {
-    return <p role="status" className="p-8 text-center">{live.error ?? "Loading"}</p>;
+    if (!live.error) return <p role="status" className="p-8 text-center">Loading</p>;
+    /* a paper that could not be opened (an old or someone else's link): say so and offer a way back (glitch maths #11) */
+    return (
+      <div className="flex flex-col items-center gap-3 p-8 text-center" role="alert">
+        <p className="m-0">{live.error}</p>
+        <button className={kb()} type="button" onClick={onClose}>Back to the map</button>
+      </div>
+    );
   }
   if (showResult) {
+    /* live: the server's record of every question in the session, so a reload or a later visit shows the whole paper
+       (glitch maths #3); this sitting's own rows are the fallback, and keep their "maybe a guess" flag */
+    const server = live?.summary?.questions ?? [];
+    const whole = live ? server.length > 0 : false;
+    const here = (key: string) => sitting.find((s) => s.key === key);
+    const scores: Score[] = whole ? server.map((r) => ({
+      key: r.stable_key, title: r.title, got: r.marks_awarded, max: r.marks_available, gave: r.status === "gave_up",
+      clean: r.status !== "incorrect" && r.status !== "gave_up" && r.incorrect_attempts === 0 && r.highest_hint_stage === 0,
+      /* the server's time runs from when the question was first shown, breaks included; this sitting's own is closer */
+      secs: here(r.stable_key)?.secs ?? r.seconds, pace: mathsPace(r.marks_available), guess: here(r.stable_key)?.guess ?? false,
+    })) : sitting;
+    const total = scores.reduce((a, s) => a + s.got, 0), max = scores.reduce((a, s) => a + s.max, 0);
+    const first = scores.filter((s) => s.clean).length, gave = scores.filter((s) => s.gave).length;
+    const inSitting = whole ? "" : " this sitting";
     const proficient = max > 0 && total / max >= 0.7 && gave === 0;
     const back = scores.filter((s) => s.gave || !s.clean).length, level = paperLevel(total, max);
     const items: PaperItem[] = scores.map((s) => ({ key: s.key, title: s.title, got: s.got, max: s.max, clean: s.clean, gaveUp: s.gave, guess: s.guess, secs: s.secs }));
@@ -320,14 +339,14 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
               <ResultTiles compact={compact} className="max-w-[560px]" tiles={[
                 { label: "Questions", value: String(count), note: live?.summary ? `${live.summary.correct_count} right, ${live.summary.gave_up_count} shown` : `${first} right first try` },
                 live?.summary
-                  ? { label: "Accuracy", value: pctOf(live.summary.correct_count, live.summary.question_count), note: `${total} of ${max} marks this sitting` }
+                  ? { label: "Accuracy", value: pctOf(live.summary.correct_count, live.summary.question_count), note: `${total} of ${max} marks${inSitting}` }
                   : { label: "Accuracy", value: pctOf(total, max), note: `${total} of ${max} marks` },
                 { label: "Time", ...clockOf(scores.reduce((a, s) => a + s.secs, 0)) },
               ]} />
               {/* live: the week row needs the practice-days API (slice 6); the sample week is not shown */}
               {!live && <WeekIslands days={week} compact={compact} />}
               {live
-                ? <p>{first} right first try in this sitting.{back ? ` ${back} come${back === 1 ? "s" : ""} back in Review${gave ? ` (${gave} with the answer shown)` : ""}.` : ""}</p>
+                ? <p>{first} right first try{inSitting}.{back ? ` ${back} come${back === 1 ? "s" : ""} back in Review${gave ? ` (${gave} with the answer shown)` : ""}.` : ""}</p>
                 : <p>{first} of {questions.length} right first try.{back ? ` ${back} come${back === 1 ? "s" : ""} back tomorrow in Review${gave ? ` (${gave} with the answer shown)` : ""}.` : ""}</p>}
               <ol className={P.rlist}>
                 {scores.map((s, k) => (
@@ -339,6 +358,9 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
                   <b>Pacing.</b> {pacing.tips.join(" ")}
                 </div>
               )}
+              {/* live: the server never counts a paper with Show me how towards Learned (progress_repository: gave_up_count == 0),
+                  so say so instead of a bare "the map shows what opens next" (glitch maths #9) */}
+              {live?.mode === "guided_practice" && gave > 0 && <p role="note"><b>Show me how was used on {gave} question{gave === 1 ? "" : "s"}, so this paper doesn&apos;t count towards Learned.</b> To reach Learned and open the next lesson, finish a paper without Show me how.</p>}
               <p>{live ? "Your progress is saved. The map shows what opens next." : mode === "again" ? null : <>Finishing the paper opens the next lesson. {level === "Solid" ? <>Your skill meter for this lesson is now at least <b>Learned</b>.</> : level === "Familiar" ? "Your skill meter moved up a step. Score 80% on a paper to reach Learned." : "Score 80% on a paper to reach Learned on the skill meter."} </>}{live ? null : "Practise again any time for fresh questions from the full bank."}</p>
               <div className={P.trow}><button className={kb()} type="button" onClick={() => {
                 /* phase 35: Focus marks "lesson done" with a quiet toast, not a show */
