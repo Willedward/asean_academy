@@ -155,6 +155,27 @@ def test_checked_chart_templates_are_deterministic_and_validate(template, inputs
     assert findings(first) == []
 
 
+def test_line_graph_can_colour_each_label_like_its_line():
+    plain = charts.line_graph(SAMPLES["line_graph"])
+    matched = charts.line_graph({**SAMPLES["line_graph"], "matched_label_colours": True})
+
+    assert f'fill="{charts.INK}">4x + 3y = 29<' in plain.svg
+    assert f'fill="{charts.SECONDARY_DARK}">4x + 3y = 29<' in matched.svg
+    assert f'stroke="{charts.SECONDARY_DARK}"' in matched.svg
+    assert findings(matched) == []
+
+
+def test_parabola_graph_can_leave_out_chosen_y_numbers():
+    inputs = {"a": 1, "b": -2, "c": -3, "x_min": -3, "x_max": 5, "y_min": -5, "y_max": 6,
+              "alt_text": "Graph of y = x² − 2x − 3."}
+    plain = charts.parabola_graph(inputs)
+    skipped = charts.parabola_graph({**inputs, "skip_y_ticks": [-1, -2]})
+
+    assert ">-1<" in plain.svg or ">−1<" in plain.svg
+    assert skipped.svg.count(">-2<") + skipped.svg.count(">−2<") == plain.svg.count(">-2<") + plain.svg.count(">−2<") - 1
+    assert findings(skipped) == []
+
+
 def test_chart_validator_detects_a_changed_bar_height():
     diagram = charts.bar_chart(SAMPLES["bar_chart"])
     svg = diagram.svg.replace('data-chart-mark="bar-1"', 'data-chart-mark="bar-1"')

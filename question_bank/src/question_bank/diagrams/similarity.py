@@ -1108,6 +1108,8 @@ def shadow_pair(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
         )
     else:
         marks = f"A right angle is shown with a corner mark at the foot of the {large_name}."
+    # A person's shadow is "her" or "his" shadow; the default suits a pole or a stick.
+    possessive = inputs.get("possessive", "its")
     return figure.scene(
         template="shadow_pair",
         inputs=inputs,
@@ -1120,8 +1122,8 @@ def shadow_pair(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
         title=f"Shadows of a {small_name} and a {large_name}",
         alt_text=(
             f"Two triangles, each with an upright, its shadow along level ground and a dashed sun "
-            f"ray. The {small_name} is marked {height.text} and its shadow {shadow.text}. The "
-            f"{large_name} is marked h. {shadow_words} {marks}"
+            f"ray. The {small_name} is marked {height.text} and {possessive} shadow {shadow.text}. "
+            f"The {large_name} is marked h. {shadow_words} {marks}"
         ),
         answers=answers,
         derived=[tall, factor, other_shadow],
@@ -1509,9 +1511,11 @@ def centre_given_ray(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Dia
     factor = numerator / denominator
     image = (cx + factor * (ax - cx), cy + factor * (ay - cy))
     total = image[0] + image[1]
+    # The grid covers the centre, the point and the origin wherever each one lies. For a
+    # point left of and above the centre this is the same range as before.
     figure = _coordinate_scene(
-        (min(0, ax) - 2, max(0, cx) + 2),
-        (min(0, cy) - 2, max(0, ay) + 1),
+        (min(0, ax, cx) - 2, max(0, ax, cx) + 2),
+        (min(0, cy, ay) - 2, max(0, ay, cy) + 1),
         {"C": (float(cx), float(cy)), "A": (float(ax), float(ay))},
     )
     figure.line("C", "A", thin=True)

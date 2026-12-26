@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-n7",
   "status": "draft",
@@ -8,35 +8,151 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-15T16:00:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Awaiting Mathematics and editorial review."
+    "review_notes": "Revision 3: full lesson notes rewritten to the pilot standard (December 2026). No diagram. Awaiting founder approval and Mathematics and editorial review."
   },
   "stable_key": "n7-lesson-05",
   "position": 1,
   "title": "Equations and inequalities: meaning and solution sets",
-  "summary": "Distinguish equations from inequalities, test candidate values and reason about equivalent statements.",
+  "summary": "Tell equations from inequalities, test values by substituting into both sides, solve linear equations and simple inequalities by keeping the balance, recognise no solution and identities, and find whole-number solutions in word problems, checking every answer by hand.",
   "outcomes": [
     "7.5"
   ],
   "prerequisite_lessons": [],
-  "estimated_minutes": 55,
+  "estimated_minutes": 65,
   "objectives": [
-    "Classify algebraic statements as equations or inequalities and identify their solution sets.",
-    "Test whether a value satisfies a statement by substitution.",
-    "Create equivalent statements by preserving balance or order."
+    "Tell an equation from an inequality, describe its solution set, and test a value by substituting it into both sides.",
+    "Solve linear equations with brackets and letters on both sides, use a known solution to find an unknown number, and recognise identities and equations with no solution.",
+    "Solve simple inequalities, list whole-number solutions of one or two inequalities, and check answers by hand, including in word problems."
   ],
   "sections": [
     {
       "stable_key": "n7-05-explanation-1",
       "position": 1,
       "type": "explanation",
-      "title": "Read mathematical statements",
+      "title": "Key ideas: equations, inequalities and solution sets",
       "blocks": [
         {
           "type": "text",
-          "text": "An equation states that two expressions are equal. It may be true for one value, several values, every allowed value or no value. An inequality compares expressions using <, >, ≤ or ≥, so its solution is often a range rather than a single number. The solution set contains every value that makes the original statement true."
+          "text": "An equation says that two expressions are equal. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x - 2 = 10"
+        },
+        {
+          "type": "text",
+          "text": ". A solution is a value of the letter that makes the statement true. Here "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4"
+        },
+        {
+          "type": "text",
+          "text": " is a solution, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 4 - 2 = 10"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nAn inequality compares two expressions with one of these signs:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{c|l} \\text{sign} & \\text{meaning} \\\\ \\hline < & \\text{is less than} \\\\ > & \\text{is greater than} \\\\ \\le & \\text{is less than or equal to} \\\\ \\ge & \\text{is greater than or equal to} \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "The solution set is the set of all values that make the statement true. A linear equation such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x - 2 = 10"
+        },
+        {
+          "type": "text",
+          "text": " usually has one solution. An inequality usually has a whole range of solutions. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x + 1 > 3"
+        },
+        {
+          "type": "text",
+          "text": " is true for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2.5"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 100"
+        },
+        {
+          "type": "text",
+          "text": " and every other number greater than 2. So its solution set is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x > 2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy the difference: \"equal\" happens at one exact point, but \"greater than\" is true for every number on one side of that point."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSome equations are special. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + 1 = 2x + 3"
+        },
+        {
+          "type": "text",
+          "text": " is never true, so it has no solution. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(x + 1) = 2x + 2"
+        },
+        {
+          "type": "text",
+          "text": " is true for every value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "; this kind of statement is called an identity."
         }
       ]
     },
@@ -44,11 +160,107 @@
       "stable_key": "n7-05-explanation-2",
       "position": 2,
       "type": "explanation",
-      "title": "Test before you transform",
+      "title": "Testing a value: substitute into both sides",
       "blocks": [
         {
           "type": "text",
-          "text": "Substitution is the safest way to test a proposed solution. Replace every occurrence of the variable, evaluate both sides independently and then compare them. For an equation the values must be equal; for an inequality the stated order must hold. A failed test proves the candidate is not in the solution set."
+          "text": "To test whether a value is a solution, substitute it into the original statement. Work out the left side and the right side separately. Then compare them."
+        },
+        {
+          "type": "text",
+          "text": "\n\n• For an equation, the two sides must be equal.\n• For an inequality, the stated order must be true."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFor example, is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -2"
+        },
+        {
+          "type": "text",
+          "text": " a solution of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 - x = 3x + 13"
+        },
+        {
+          "type": "text",
+          "text": "? Left side: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 - (-2) = 7"
+        },
+        {
+          "type": "text",
+          "text": ". Right side: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(-2) + 13 = 7"
+        },
+        {
+          "type": "text",
+          "text": ". Both sides are 7, so yes."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy test the original statement: if you made a mistake while solving, testing your own working may repeat the mistake. The original statement is what the question asks about."
+        },
+        {
+          "type": "text",
+          "text": "\n\nBoundary values. In "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + 3 < 9"
+        },
+        {
+          "type": "text",
+          "text": ", the value "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 < 9"
+        },
+        {
+          "type": "text",
+          "text": ", which is false, because 9 is equal to 9, not less than it. But in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + 3 \\le 9"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 \\le 9"
+        },
+        {
+          "type": "text",
+          "text": ", which is true."
         }
       ]
     },
@@ -56,23 +268,127 @@
       "stable_key": "n7-05-explanation-3",
       "position": 3,
       "type": "explanation",
-      "title": "Preserve equivalence",
+      "title": "Keeping the balance: why the same change to both sides works",
       "blocks": [
         {
           "type": "text",
-          "text": "Adding or subtracting the same expression on both sides preserves an equation and an inequality. Multiplying or dividing an equation by a non-zero number preserves equality. For inequalities, multiplying or dividing by a negative number reverses the comparison sign; this rule is explored fully in the next lesson."
+          "text": "Think of an equation as a balance with the same weight on both sides. If you add, subtract, multiply or divide both sides by the same number, the balance stays level. So the new equation has the same solution as the old one. (You must not multiply or divide by 0.)"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{rcl} 3x + 2 &=& 14 \\\\ 3x &=& 12 \\qquad (\\text{subtract 2 from both sides}) \\\\ x &=& 4 \\qquad (\\text{divide both sides by 3}) \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Inequalities work in the same way when you add or subtract any number, or multiply or divide by a positive number. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 < 8"
+        },
+        {
+          "type": "text",
+          "text": ", and adding 2 gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7 < 10"
+        },
+        {
+          "type": "text",
+          "text": ", still true. Dividing by 2 gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.5 < 4"
+        },
+        {
+          "type": "text",
+          "text": ", still true."
+        },
+        {
+          "type": "text",
+          "text": "\n\nOne warning, which the next lesson practises in full. Multiplying or dividing by a negative number turns the order round. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 < 5"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2 > -5"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": " is to the right of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5"
+        },
+        {
+          "type": "text",
+          "text": " on the number line. So the sign must be reversed."
         }
       ]
     },
     {
-      "stable_key": "n7-05-errors",
+      "stable_key": "n7-05-method",
       "position": 4,
       "type": "explanation",
-      "title": "Common errors",
+      "title": "A method that works every time",
       "blocks": [
         {
           "type": "text",
-          "text": "Do not stop after testing one side: evaluate both sides and compare them. A boundary value satisfies ≤ or ≥ but not < or >. An equation such as 2x + 1 = 2x + 3 has no solution, while 2(x + 1) = 2x + 2 is true for every x; neither is a mistake."
+          "text": "To solve a linear equation:"
+        },
+        {
+          "type": "text",
+          "text": "\n\nStep 1. Expand any brackets. Multiply every term inside by the number outside.\nStep 2. Collect the letter terms on one side by adding or subtracting the same term on both sides.\nStep 3. Collect the number terms on the other side in the same way.\nStep 4. Divide both sides by the number in front of the letter.\nStep 5. Check by substituting your answer into both sides of the original equation."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTo solve a simple inequality, use the same steps, with one rule: if you multiply or divide by a negative number, reverse the sign. In this lesson, collect the letter on the side where its number stays positive, so you never need to divide by a negative number."
+        },
+        {
+          "type": "text",
+          "text": "\n\nAnswers can be negative, fractions, decimals or 0. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 1 = 1"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x = 0"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ". That is a real solution, not \"no solution\"."
         }
       ]
     },
@@ -80,11 +396,51 @@
       "stable_key": "n7-05-example-1",
       "position": 5,
       "type": "worked_example",
-      "title": "Worked example: check a candidate",
+      "title": "Example 1 (basic): test, then solve",
       "prompt": [
         {
           "type": "text",
-          "text": "Does x = 4 satisfy 3x − 2 = 10?"
+          "text": "(a) Does "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4"
+        },
+        {
+          "type": "text",
+          "text": " satisfy "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x - 2 = 10"
+        },
+        {
+          "type": "text",
+          "text": "?\n(b) Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x + 4 = 19"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x + 7 = -5"
+        },
+        {
+          "type": "text",
+          "text": ".\n(d) Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8x + 3 = 5"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "steps": [
@@ -93,11 +449,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Substitute x = 4 into the left side and evaluate it."
+              "text": "(a) Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 4"
+            },
+            {
+              "type": "text",
+              "text": " into the left side."
             },
             {
               "type": "display_math",
-              "latex": "3(4)-2=12-2=10"
+              "latex": "3(4) - 2 = 12 - 2 = 10"
+            },
+            {
+              "type": "text",
+              "text": "The left side equals the right side, 10. So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 4"
+            },
+            {
+              "type": "text",
+              "text": " is a solution."
             }
           ]
         },
@@ -106,44 +482,11 @@
           "content": [
             {
               "type": "text",
-              "text": "The left side equals the right side, 10, so x = 4 is a solution."
-            }
-          ]
-        }
-      ],
-      "verification_note": "The original equation becomes 10 = 10, a true statement."
-    },
-    {
-      "stable_key": "n7-05-example-inequality",
-      "position": 6,
-      "type": "worked_example",
-      "title": "Worked example: test values in an inequality",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Which of x = 1, 2 and 3 are in the solution set of 2x + 3 < 9?"
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Substitute each value into the left side."
+              "text": "(b) Subtract 4 from both sides, then divide both sides by 5."
             },
             {
               "type": "display_math",
-              "latex": "2(1)+3=5,\\qquad 2(2)+3=7,\\qquad 2(3)+3=9"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "5 < 9 and 7 < 9 are true, but 9 < 9 is false, because 9 is equal to 9, not less than it."
+              "latex": "5x = 15 \\quad\\Rightarrow\\quad x = 3"
             }
           ]
         },
@@ -152,22 +495,151 @@
           "content": [
             {
               "type": "text",
-              "text": "So x = 1 and x = 2 are in the solution set, and x = 3 is not."
+              "text": "(c) Subtract 7 from both sides. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-5 - 7 = -12"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "4x = -12 \\quad\\Rightarrow\\quad x = -3"
+            },
+            {
+              "type": "text",
+              "text": "Why negative: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-12 \\div 4"
+            },
+            {
+              "type": "text",
+              "text": " is a negative number divided by a positive number, so the answer is negative."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) Subtract 3 from both sides, then divide by 8."
+            },
+            {
+              "type": "display_math",
+              "latex": "8x = 2 \\quad\\Rightarrow\\quad x = \\frac{2}{8} = \\frac{1}{4} = 0.25"
+            },
+            {
+              "type": "text",
+              "text": "Why a fraction is fine: the solution does not have to be a whole number. Simplify the fraction or write it as a decimal."
             }
           ]
         }
       ],
-      "verification_note": "Solving gives 2x < 6, so x < 3, which agrees: 1 and 2 are less than 3, and 3 is not."
+      "verification_note": "Substitute each answer into the original equation. (b) 5 × 3 + 4 = 19. (c) 4 × (−3) + 7 = −12 + 7 = −5. (d) 8 × 0.25 + 3 = 2 + 3 = 5."
     },
     {
-      "stable_key": "n7-05-example-2",
-      "position": 7,
-      "type": "worked_example",
-      "title": "Worked example: make an identity",
+      "stable_key": "n7-05-recall-solve",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Quick check: a decimal answer",
       "prompt": [
         {
           "type": "text",
-          "text": "Find k so that (2k + 1)x − 4 = 7x − 4 is true for every value of x."
+          "text": "Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x - 3 = 4"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " only. For a decimal, you can type a point or a comma, for example 3.5 or 3,5."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "1.4",
+        "canonical_latex": "1.4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Add 3 to both sides: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x = 7"
+        },
+        {
+          "type": "text",
+          "text": ". Divide by 5: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{7}{5} = 1.4"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 \\times 1.4 - 3 = 7 - 3 = 4"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 0.2, which subtracts 3 instead of adding it."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-05-brackets-example",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 2: brackets and letters on both sides",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Solve:\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4(x - 1) - 3 = 13"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x - 4 = 2x + 14"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(2x + 1) = 4(x - 2) + 1"
         }
       ],
       "steps": [
@@ -176,7 +648,11 @@
           "content": [
             {
               "type": "text",
-              "text": "An identity needs the same coefficient of x and the same constant on both sides. The constants are already −4 on both sides."
+              "text": "(a) Expand the bracket. Every term inside is multiplied by 4."
+            },
+            {
+              "type": "display_math",
+              "latex": "4x - 4 - 3 = 13 \\quad\\Rightarrow\\quad 4x - 7 = 13 \\quad\\Rightarrow\\quad 4x = 20 \\quad\\Rightarrow\\quad x = 5"
             }
           ]
         },
@@ -184,23 +660,1204 @@
           "position": 2,
           "content": [
             {
+              "type": "text",
+              "text": "(b) Subtract "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x"
+            },
+            {
+              "type": "text",
+              "text": " from both sides, so the letter is only on the left, with a positive number in front."
+            },
+            {
               "type": "display_math",
-              "latex": "2k+1=7\\quad\\Rightarrow\\quad k=3"
+              "latex": "3x - 4 = 14 \\quad\\Rightarrow\\quad 3x = 18 \\quad\\Rightarrow\\quad x = 6"
+            },
+            {
+              "type": "text",
+              "text": "Why subtract "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x"
+            },
+            {
+              "type": "text",
+              "text": " and not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5x"
+            },
+            {
+              "type": "text",
+              "text": ": it leaves "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x"
+            },
+            {
+              "type": "text",
+              "text": ", which is positive, so the last step is a simple division."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Expand both sides first."
+            },
+            {
+              "type": "display_math",
+              "latex": "6x + 3 = 4x - 8 + 1 \\quad\\Rightarrow\\quad 6x + 3 = 4x - 7"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4x"
+            },
+            {
+              "type": "text",
+              "text": " and subtract 3 from both sides."
+            },
+            {
+              "type": "display_math",
+              "latex": "2x = -10 \\quad\\Rightarrow\\quad x = -5"
             }
           ]
         }
       ],
-      "verification_note": "With k = 3, both sides are 7x − 4, so every value of x makes the statement true."
+      "verification_note": "(a) 4(5 − 1) − 3 = 16 − 3 = 13. (b) Left 5 × 6 − 4 = 26, right 2 × 6 + 14 = 26. (c) Left 3 × (−9) = −27, right 4 × (−7) + 1 = −27."
     },
     {
-      "stable_key": "n7-05-recall",
+      "stable_key": "n7-05-recall-brackets",
       "position": 8,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: brackets on one side",
       "prompt": [
         {
           "type": "text",
-          "text": "Which whole number x satisfies both 3x − 2 > 4 and x < 4?"
+          "text": "Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(2x - 5) = 2x + 1"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Expand: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x - 15 = 2x + 1"
+        },
+        {
+          "type": "text",
+          "text": ". Subtract "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x - 15 = 1"
+        },
+        {
+          "type": "text",
+          "text": ". Add 15: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x = 16"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4"
+        },
+        {
+          "type": "text",
+          "text": ". Check: left "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 3 = 9"
+        },
+        {
+          "type": "text",
+          "text": ", right "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8 + 1 = 9"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer comes from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(2x - 5) = 6x - 5"
+        },
+        {
+          "type": "text",
+          "text": ", which multiplies only the first term."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-05-k-example",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: using a known solution to find a number",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) The equation "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + k = 15"
+        },
+        {
+          "type": "text",
+          "text": " has the solution "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) The equation "
+        },
+        {
+          "type": "inline_math",
+          "latex": "kx - 3 = 2x + 9"
+        },
+        {
+          "type": "text",
+          "text": " has the solution "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) \""
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 4"
+            },
+            {
+              "type": "text",
+              "text": " is a solution\" means the equation is true when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 4"
+            },
+            {
+              "type": "text",
+              "text": ". Substitute it."
+            },
+            {
+              "type": "display_math",
+              "latex": "2(4) + k = 15 \\quad\\Rightarrow\\quad 8 + k = 15 \\quad\\Rightarrow\\quad k = 7"
+            },
+            {
+              "type": "text",
+              "text": "Why this works: once "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " is known, the only unknown left is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": ", so we get a new, easy equation."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 3"
+            },
+            {
+              "type": "text",
+              "text": " into both sides."
+            },
+            {
+              "type": "display_math",
+              "latex": "3k - 3 = 6 + 9 \\quad\\Rightarrow\\quad 3k - 3 = 15 \\quad\\Rightarrow\\quad 3k = 18 \\quad\\Rightarrow\\quad k = 6"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Now solve the equation with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = 6"
+            },
+            {
+              "type": "text",
+              "text": " to check that "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 3"
+            },
+            {
+              "type": "text",
+              "text": " comes out."
+            },
+            {
+              "type": "display_math",
+              "latex": "6x - 3 = 2x + 9 \\quad\\Rightarrow\\quad 4x = 12 \\quad\\Rightarrow\\quad x = 3"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) With k = 7: 2x + 7 = 15 gives 2x = 8 and x = 4, the solution in the question. (b) Solving with k = 6 gives x = 3, as shown in the last step."
+    },
+    {
+      "stable_key": "n7-05-example-2",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 4: one solution, no solution or every number",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Answer each part.\n(a) Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + 1 = 2x + 3"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(x + 1) = 2x + 2"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " so that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2k + 1)x - 4 = 7x - 4"
+        },
+        {
+          "type": "text",
+          "text": " is true for every value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\n(d) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " so that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax + 5 = 3x + 1"
+        },
+        {
+          "type": "text",
+          "text": " has no solution."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Subtract "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x"
+            },
+            {
+              "type": "text",
+              "text": " from both sides."
+            },
+            {
+              "type": "display_math",
+              "latex": "1 = 3"
+            },
+            {
+              "type": "text",
+              "text": "This is false, and it does not depend on "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ". So no value of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " works: the equation has no solution."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Expand the left side: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x + 2 = 2x + 2"
+            },
+            {
+              "type": "text",
+              "text": ". The two sides are the same expression, so every value of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " works. It is an identity."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) For an identity, both sides must be the same expression. The number terms are already "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4"
+            },
+            {
+              "type": "text",
+              "text": " on both sides. So the numbers in front of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " must be equal too."
+            },
+            {
+              "type": "display_math",
+              "latex": "2k + 1 = 7 \\quad\\Rightarrow\\quad 2k = 6 \\quad\\Rightarrow\\quad k = 3"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) There is no solution when the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " terms cancel and a false statement is left. That happens when the numbers in front of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " are the same, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "3x + 5 = 3x + 1 \\quad\\Rightarrow\\quad 5 = 1"
+            },
+            {
+              "type": "text",
+              "text": "This is false, so with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 3"
+            },
+            {
+              "type": "text",
+              "text": " there is no solution. Why the number terms matter: if they were also equal, the equation would be an identity instead."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Try any value, such as x = 0: 1 = 3 is false. (b) Try x = 5: 12 = 12. (c) With k = 3, both sides are 7x − 4. (d) With a = 4 instead, 4x + 5 = 3x + 1 gives x = −4, one solution, so a must be 3."
+    },
+    {
+      "stable_key": "n7-05-recall-identity",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: an identity",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The statement "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4(x + k) = 4x + 20"
+        },
+        {
+          "type": "text",
+          "text": " is true for every value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Expand: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x + 4k = 4x + 20"
+        },
+        {
+          "type": "text",
+          "text": ". The "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " terms are the same, so the number terms must be the same too: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4k = 20"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 5"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4(x + 5) = 4x + 20"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-05-errors",
+      "position": 12,
+      "type": "explanation",
+      "title": "Common mistakes (1): solving equations",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: changing one side only.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x = 2x + 9"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x + 2x = 9"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{9}{7}"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: to remove "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x"
+        },
+        {
+          "type": "text",
+          "text": " from the right, subtract "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x"
+        },
+        {
+          "type": "text",
+          "text": " from both sides: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x = 9"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: write the change you make next to each line, such as \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "- 2x"
+        },
+        {
+          "type": "text",
+          "text": " both sides\". Then check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 \\times 3 = 15"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 + 9 = 15"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: multiplying only the first term in a bracket.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(x - 3) = 8"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x - 3 = 8"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the 2 multiplies both terms: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x - 6 = 8"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 7"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: draw an arrow from the number outside to every term inside the bracket."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: dividing the wrong way round.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x = 2"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": "\" or \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{4}{2}"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: divide both sides by 4: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{2}{4} = \\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 2 = 8"
+        },
+        {
+          "type": "text",
+          "text": ", not 2. The number in front of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " always goes on the bottom."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: testing only one side.\nWrong working: \"Is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": " a solution of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 4 = 5x"
+        },
+        {
+          "type": "text",
+          "text": "? The left side is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 3 + 4 = 13"
+        },
+        {
+          "type": "text",
+          "text": ", so yes\".\nWhy it is wrong: the right side is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 \\times 3 = 15"
+        },
+        {
+          "type": "text",
+          "text": ", and 13 is not 15, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": " is not a solution. (The solution is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ": both sides are 10.)\nHow to spot it: always write \"left = …\" and \"right = …\" on two lines, then compare."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-05-inequality",
+      "position": 13,
+      "type": "explanation",
+      "title": "Inequalities: a range of answers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Solving an inequality gives a range, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x > 2"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x \\le 5"
+        },
+        {
+          "type": "text",
+          "text": ". Read it carefully:"
+        },
+        {
+          "type": "text",
+          "text": "\n\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x > 2"
+        },
+        {
+          "type": "text",
+          "text": ": every number greater than 2, such as 2.1, 3 and 50. Not 2 itself.\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x \\ge 2"
+        },
+        {
+          "type": "text",
+          "text": ": 2 and every number greater than 2.\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 > n"
+        },
+        {
+          "type": "text",
+          "text": " means the same as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n < 9"
+        },
+        {
+          "type": "text",
+          "text": ". Reading from the letter is usually easier."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhole-number solutions. Some questions ask only for whole numbers, or for positive whole numbers. Then you list them. For example, the positive whole numbers with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x < 4"
+        },
+        {
+          "type": "text",
+          "text": " are 1, 2 and 3."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTwo inequalities together. When "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " must make two inequalities true, solve each one, then keep only the numbers that are in both solution sets. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x > 2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x < 4"
+        },
+        {
+          "type": "text",
+          "text": " together give "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 < x < 4"
+        },
+        {
+          "type": "text",
+          "text": ", and the only whole number is 3."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy check with a number: pick a value inside your answer and one outside it, and put both into the original inequality. The inside value should make it true, and the outside value false."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-05-example-inequality",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 5: testing and solving inequalities",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Which of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 1"
+        },
+        {
+          "type": "text",
+          "text": ", 2 and 3 are in the solution set of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + 3 < 9"
+        },
+        {
+          "type": "text",
+          "text": "?\n(b) Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x - 4 \\ge 11"
+        },
+        {
+          "type": "text",
+          "text": ", and write down the smallest whole number that satisfies it.\n(c) List all the positive whole numbers that satisfy "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x + 1 \\le 18"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Substitute each value into the left side."
+            },
+            {
+              "type": "display_math",
+              "latex": "2(1) + 3 = 5, \\qquad 2(2) + 3 = 7, \\qquad 2(3) + 3 = 9"
+            },
+            {
+              "type": "inline_math",
+              "latex": "5 < 9"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7 < 9"
+            },
+            {
+              "type": "text",
+              "text": " are true, but "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9 < 9"
+            },
+            {
+              "type": "text",
+              "text": " is false. So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 1"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 2"
+            },
+            {
+              "type": "text",
+              "text": " are in the solution set, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 3"
+            },
+            {
+              "type": "text",
+              "text": " is not."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Add 4 to both sides, then divide both sides by 3. Dividing by a positive number keeps the sign."
+            },
+            {
+              "type": "display_math",
+              "latex": "3x \\ge 15 \\quad\\Rightarrow\\quad x \\ge 5"
+            },
+            {
+              "type": "text",
+              "text": "The sign is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\ge"
+            },
+            {
+              "type": "text",
+              "text": ", so 5 itself is included. The smallest whole number is 5."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Subtract 1, then divide by 4."
+            },
+            {
+              "type": "display_math",
+              "latex": "4x \\le 17 \\quad\\Rightarrow\\quad x \\le \\frac{17}{4} = 4.25"
+            },
+            {
+              "type": "text",
+              "text": "The positive whole numbers up to 4.25 are 1, 2, 3 and 4. Why not 5: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5 > 4.25"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Solving gives 2x < 6, so x < 3, which agrees: 1 and 2 are less than 3, and 3 is not. (b) x = 5 gives 15 − 4 = 11 ≥ 11, true; x = 4 gives 8 ≥ 11, false. (c) x = 4 gives 17 ≤ 18, true; x = 5 gives 21 ≤ 18, false."
+    },
+    {
+      "stable_key": "n7-05-recall",
+      "position": 15,
+      "type": "active_recall",
+      "title": "Quick check: two inequalities together",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Which whole number "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " satisfies both "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x - 2 > 4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x < 4"
+        },
+        {
+          "type": "text",
+          "text": "? Enter the number only."
         }
       ],
       "response": {
@@ -215,24 +1872,752 @@
       },
       "feedback": [
         {
+          "type": "inline_math",
+          "latex": "3x - 2 > 4"
+        },
+        {
           "type": "text",
-          "text": "3x − 2 > 4 gives 3x > 6, so x > 2. The only whole number greater than 2 and less than 4 is 3."
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x > 6"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x > 2"
+        },
+        {
+          "type": "text",
+          "text": ". The only whole number greater than 2 and less than 4 is 3. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 3 - 2 = 7 > 4"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 < 4"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-05-scholarship-example",
+      "position": 16,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): two conditions and a word problem",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Find all the whole numbers "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " that satisfy both "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2n + 5 > 3n - 4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5n - 1 \\ge 3(n + 4)"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) A taxi charges Rp 8000 to start, plus Rp 4500 for each kilometre. Ana has Rp 60000. Find the greatest whole number of kilometres she can travel."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) First inequality. Subtract "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2n"
+            },
+            {
+              "type": "text",
+              "text": " from both sides, so the letter stays positive. Then add 4."
+            },
+            {
+              "type": "display_math",
+              "latex": "5 > n - 4 \\quad\\Rightarrow\\quad 9 > n, \\quad\\text{that is}\\quad n < 9"
+            },
+            {
+              "type": "text",
+              "text": "Why subtract "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2n"
+            },
+            {
+              "type": "text",
+              "text": ": subtracting "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3n"
+            },
+            {
+              "type": "text",
+              "text": " would leave "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-n"
+            },
+            {
+              "type": "text",
+              "text": ", and then we would have to divide by a negative number."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Second inequality. Expand, subtract "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3n"
+            },
+            {
+              "type": "text",
+              "text": ", add 1, then divide by 2."
+            },
+            {
+              "type": "display_math",
+              "latex": "5n - 1 \\ge 3n + 12 \\quad\\Rightarrow\\quad 2n \\ge 13 \\quad\\Rightarrow\\quad n \\ge 6.5"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Keep the whole numbers that are in both: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n \\ge 6.5"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n < 9"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "n = 7 \\text{ or } n = 8"
+            },
+            {
+              "type": "text",
+              "text": "Why not 9: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n < 9"
+            },
+            {
+              "type": "text",
+              "text": " does not include 9. Why not 6: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6 < 6.5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Let "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " be the number of kilometres. The cost must be at most Rp 60000."
+            },
+            {
+              "type": "display_math",
+              "latex": "8000 + 4500d \\le 60000 \\quad\\Rightarrow\\quad 4500d \\le 52000"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide by 4500 by hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4500 \\times 11 = 49500"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4500 \\times 12 = 54000"
+            },
+            {
+              "type": "text",
+              "text": ". So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " is between 11 and 12."
+            },
+            {
+              "type": "display_math",
+              "latex": "d \\le 11.5\\ldots \\quad\\Rightarrow\\quad \\text{the greatest whole number is } 11"
+            },
+            {
+              "type": "text",
+              "text": "Why round down: 12 km would cost more than Ana has. In a \"greatest\" question, never round up."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) n = 7: 19 > 17 and 34 ≥ 33, both true. n = 9: 23 > 23 is false. n = 6: 29 ≥ 30 is false. (b) 11 km costs 8000 + 49500 = 57500, which is at most 60000. 12 km costs 8000 + 54000 = 62000, which is too much."
+    },
+    {
+      "stable_key": "n7-05-mistakes-2",
+      "position": 17,
+      "type": "explanation",
+      "title": "Common mistakes (2): inequalities",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: including the boundary with < or >.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x < 3"
+        },
+        {
+          "type": "text",
+          "text": ", so the greatest whole number is 3\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x < 3"
+        },
+        {
+          "type": "text",
+          "text": " does not include 3. The greatest whole number is 2.\nHow to spot it: test the boundary: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 < 3"
+        },
+        {
+          "type": "text",
+          "text": " is false."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: giving all numbers when the question asks for whole numbers.\nWrong working: \"List the positive whole numbers with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x + 1 \\le 18"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x \\le 4.25"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x \\le 4.25"
+        },
+        {
+          "type": "text",
+          "text": " is the solution set, but the question asks for a list of positive whole numbers: 1, 2, 3 and 4.\nHow to spot it: underline the words \"whole numbers\", \"positive\" or \"integers\" in the question."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: dividing by a negative number without reversing the sign.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2x < 6"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x < -3"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: dividing by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": " reverses the order, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x > -3"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: test a number. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " makes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2x < 6"
+        },
+        {
+          "type": "text",
+          "text": " true ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "0 < 6"
+        },
+        {
+          "type": "text",
+          "text": "), but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0 < -3"
+        },
+        {
+          "type": "text",
+          "text": " is false. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x < -3"
+        },
+        {
+          "type": "text",
+          "text": " cannot be right. Better: avoid the negative, as in Example 6."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: rounding up in a \"greatest\" question.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "d \\le 11.5\\ldots"
+        },
+        {
+          "type": "text",
+          "text": ", so Ana can travel 12 km\".\nWhy it is wrong: 12 is greater than 11.5…, so it does not satisfy "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d \\le 11.5\\ldots"
+        },
+        {
+          "type": "text",
+          "text": ". The greatest whole number is 11.\nHow to spot it: put the answer back into the story: 12 km costs Rp 62000, more than Rp 60000."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-05-exam-tips",
+      "position": 18,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Solve\", \"find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "\" and \"what value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " makes it true\" all ask for the solution.\n• \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": " is a solution\" or \"satisfies the equation\" means the statement is true when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"At least\" means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\ge"
+        },
+        {
+          "type": "text",
+          "text": ". \"At most\" and \"no more than\" mean "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\le"
+        },
+        {
+          "type": "text",
+          "text": ". \"More than\" means "
+        },
+        {
+          "type": "inline_math",
+          "latex": ">"
+        },
+        {
+          "type": "text",
+          "text": ". \"Less than\" means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "<"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"Whole numbers\", \"integers\" and \"positive\" change which numbers you list."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. Write one step on each line, with the same change made to both sides. Keep the equals signs (or inequality signs) in a column."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Equations: substitute your answer into both sides of the original equation.\n2. Inequalities: test one number inside your answer (true) and one outside it (false).\n3. Word problems: put your answer back into the story and check that it makes sense."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTyping answers. Type a negative answer with the minus sign first, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3"
+        },
+        {
+          "type": "text",
+          "text": ". Type a fraction as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1/4"
+        },
+        {
+          "type": "text",
+          "text": " or a decimal as 0.25. Type large numbers without spaces or commas, for example 60000."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-05-recall-challenge",
+      "position": 19,
+      "type": "active_recall",
+      "title": "Challenge check: count the whole numbers",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many whole numbers "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " satisfy both "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3n + 2 > 14"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2n - 7 \\le 15"
+        },
+        {
+          "type": "text",
+          "text": "? Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "7",
+        "canonical_latex": "7",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "3n + 2 > 14"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3n > 12"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n > 4"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2n - 7 \\le 15"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2n \\le 22"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n \\le 11"
+        },
+        {
+          "type": "text",
+          "text": ". The whole numbers are 5, 6, 7, 8, 9, 10 and 11, which is 7 numbers. A common wrong answer is 8, which includes 4, but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n > 4"
+        },
+        {
+          "type": "text",
+          "text": " does not include 4."
         }
       ]
     },
     {
       "stable_key": "n7-05-summary",
-      "position": 9,
+      "position": 20,
       "type": "summary",
-      "title": "Lesson checklist",
+      "title": "Summary: equations and inequalities on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "An equation is true for particular values; an inequality is usually true for a range of values. The solution set is every value that makes the original statement true."
+          "text": "An equation says two expressions are equal; it usually has one solution. An inequality uses "
+        },
+        {
+          "type": "inline_math",
+          "latex": "<"
         },
         {
           "type": "text",
-          "text": "Test a value by substituting it into both sides and comparing. Keep a statement equivalent by doing the same to both sides, and reverse an inequality sign when multiplying or dividing by a negative number."
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": ">"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\le"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\ge"
+        },
+        {
+          "type": "text",
+          "text": "; it usually has a range of solutions. The solution set is every value that makes the statement true."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTest a value: substitute it into both sides of the original statement and compare. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\le"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\ge"
+        },
+        {
+          "type": "text",
+          "text": " include the boundary; "
+        },
+        {
+          "type": "inline_math",
+          "latex": "<"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": ">"
+        },
+        {
+          "type": "text",
+          "text": " do not."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSolve by keeping the balance: do the same to both sides. Expand brackets first, collect the letter on the side where it stays positive, then divide."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSpecial cases: if the letter cancels and a false statement is left, there is no solution. If both sides are the same expression, it is an identity, true for every value. A known solution lets you find an unknown number such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nInequalities: adding, subtracting, and multiplying or dividing by a positive number keep the sign. Multiplying or dividing by a negative number reverses it. For \"greatest whole number\", round down."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWatch out for: changing one side only, multiplying only the first term of a bracket, dividing the wrong way round, including the boundary with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "<"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": ">"
+        },
+        {
+          "type": "text",
+          "text": ", and rounding up."
         }
       ]
     }

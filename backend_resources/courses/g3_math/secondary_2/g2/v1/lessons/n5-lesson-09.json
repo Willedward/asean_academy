@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-n5",
   "status": "draft",
@@ -8,91 +8,711 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-14T21:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Awaiting Mathematics and editorial review."
+    "review_notes": "Revision 3: full lesson notes rewritten to the pilot standard (December 2026); grid diagram generated with nextscholar-data-chart-svg-v1. Awaiting founder approval and Mathematics and editorial review."
   },
   "stable_key": "n5-lesson-09",
   "position": 1,
   "title": "Expanding products of algebraic expressions",
-  "summary": "Use the distributive law accurately with two or more brackets, then collect like terms and verify the expansion.",
+  "summary": "Expand one or more brackets, including negative terms, squared brackets and three brackets, collect like terms, and check every expansion by substituting a number.",
   "outcomes": [
     "5.9"
   ],
   "prerequisite_lessons": [],
-  "estimated_minutes": 55,
+  "estimated_minutes": 70,
   "objectives": [
-    "Expand a term across a bracket, including negative terms.",
-    "Expand the product of two binomials and collect like terms.",
-    "Check an expansion by substitution or reverse factorisation."
+    "Expand a term across a bracket, including negative terms and a minus sign in front of a bracket.",
+    "Expand the product of two brackets, a squared bracket and three brackets, and collect like terms.",
+    "Subtract one expanded product from another, use expansions to work out number calculations, and check answers by substitution."
   ],
   "sections": [
     {
       "stable_key": "n5-09-explanation-1",
       "position": 1,
       "type": "explanation",
-      "title": "The distributive law controls every expansion",
+      "title": "Key ideas: what expanding means",
       "blocks": [
         {
           "type": "text",
-          "text": "Expanding removes brackets without changing the value of an expression. The distributive law says that a factor outside a bracket multiplies every term inside it. Write each product before simplifying; this makes missed terms visible and keeps negative signs attached to the terms they affect."
-        },
-        {
-          "type": "display_math",
-          "latex": "k(a+b)=ka+kb"
+          "text": "To expand means to remove the brackets by multiplying. The new expression has the same value as the old one for every value of the letters. Only its form changes."
         },
         {
           "type": "text",
-          "text": "A negative multiplier changes the sign of every term in the bracket. For example, -3(x-4) becomes -3x+12, because (-3)(-4)=12. Treat subtraction before a bracket as multiplication by -1 rather than changing only the first term."
+          "text": "\n\nThe distributive law. A number or term outside a bracket multiplies every term inside it:"
+        },
+        {
+          "type": "display_math",
+          "latex": "a(b + c) = ab + ac \\qquad\\qquad a(b - c) = ab - ac"
+        },
+        {
+          "type": "text",
+          "text": "Why it is true, with numbers: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7 \\times 13 = 7 \\times (10 + 3) = 70 + 21 = 91"
+        },
+        {
+          "type": "text",
+          "text": ". We split 13 into 10 and 3, multiply each part by 7, and add the results. Expanding does the same thing with letters."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy it is true, with areas: a rectangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " wide and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b + c"
+        },
+        {
+          "type": "text",
+          "text": " long can be cut into two rectangles, one "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " and one "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ". The total area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a(b + c)"
+        },
+        {
+          "type": "text",
+          "text": ", and it is also "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ab + ac"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSigns. Every term keeps the sign in front of it. When you multiply, use the sign rules:"
+        },
+        {
+          "type": "display_math",
+          "latex": "(+) \\times (+) = +, \\qquad (+) \\times (-) = -, \\qquad (-) \\times (+) = -, \\qquad (-) \\times (-) = +"
+        },
+        {
+          "type": "text",
+          "text": "So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3(x - 4) = -3x + 12"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-3) \\times (-4) = +12"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nA minus sign in front of a bracket means \"multiply by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": "\". It changes the sign of every term inside the bracket: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-(2x - 5) = -2x + 5"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nPowers. When you multiply terms, multiply the numbers and then the letters. Letters that are the same add their powers: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x \\times x = x^2"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x \\times 3x = 6x^2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x \\times x^2 = x^3"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-09-method",
+      "position": 2,
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Use these steps for every expansion, from one bracket to three brackets."
+        },
+        {
+          "type": "text",
+          "text": "\n\nStep 1. Write each term with its own sign. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x - 3)"
+        },
+        {
+          "type": "text",
+          "text": " has the two terms "
+        },
+        {
+          "type": "inline_math",
+          "latex": "+2x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 2. Multiply every term in one bracket by every term in the other. Write all the products in one line before you simplify anything.\nStep 3. Simplify each product: multiply the numbers, then the letters, and use the sign rules.\nStep 4. Collect like terms. Write the answer from the highest power down to the number.\nStep 5. Check by putting a small number, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ", into the question and into your answer. The two values must be equal."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy count the products: if two brackets each have two terms, there must be "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 2 = 4"
+        },
+        {
+          "type": "text",
+          "text": " products before you collect. A bracket with three terms times a bracket with two terms gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 2 = 6"
+        },
+        {
+          "type": "text",
+          "text": " products. If you have fewer, one is missing."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-09-single-example",
+      "position": 3,
+      "type": "worked_example",
+      "title": "Example 1 (basic): one bracket, with negatives",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Expand and simplify:\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(2x - 5)"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4(x - 3)"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x(3x - 4)"
+        },
+        {
+          "type": "text",
+          "text": "\n(d) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5(x + 2) - 3(x - 4)"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Multiply both terms by 3."
+            },
+            {
+              "type": "display_math",
+              "latex": "3 \\times 2x = 6x, \\qquad 3 \\times (-5) = -15 \\qquad\\Rightarrow\\qquad 6x - 15"
+            },
+            {
+              "type": "text",
+              "text": "Why: the 3 multiplies every term inside the bracket, not only the first one."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Multiply both terms by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "(-4) \\times x = -4x, \\qquad (-4) \\times (-3) = +12 \\qquad\\Rightarrow\\qquad -4x + 12"
+            },
+            {
+              "type": "text",
+              "text": "Why the last term is positive: a negative times a negative is positive."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Multiply both terms by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "2x \\times 3x = 6x^2, \\qquad 2x \\times (-4) = -8x \\qquad\\Rightarrow\\qquad 6x^2 - 8x"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x \\times x = x^2"
+            },
+            {
+              "type": "text",
+              "text": ". Multiply the numbers "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 3 = 6"
+            },
+            {
+              "type": "text",
+              "text": " and the letters separately."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) Expand each bracket. The second bracket is multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3"
+            },
+            {
+              "type": "text",
+              "text": ", not by 3."
+            },
+            {
+              "type": "display_math",
+              "latex": "5x + 10 - 3x + 12"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+12"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-3) \\times (-4) = +12"
+            },
+            {
+              "type": "text",
+              "text": ". Keep the minus sign with the 3."
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "Collect the like terms."
+            },
+            {
+              "type": "display_math",
+              "latex": "5x - 3x + 10 + 12 = 2x + 22"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Put x = 2 in each part. (a) 3(4 − 5) = −3 and 12 − 15 = −3. (b) −4(2 − 3) = 4 and −8 + 12 = 4. (c) 4(6 − 4) = 8 and 24 − 16 = 8. (d) 5 × 4 − 3 × (−2) = 26 and 4 + 22 = 26."
+    },
+    {
+      "stable_key": "n5-09-recall-single",
+      "position": 4,
+      "type": "active_recall",
+      "title": "Quick check: one bracket each",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Expand and simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4(x - 3) - 2(x - 5)"
+        },
+        {
+          "type": "text",
+          "text": ". Enter your answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "2*x-2",
+        "canonical_latex": "2x-2",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "expanded"
+        }
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "4(x - 3) = 4x - 12"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2(x - 5) = -2x + 10"
+        },
+        {
+          "type": "text",
+          "text": ". Together: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x - 12 - 2x + 10 = 2x - 2"
+        },
+        {
+          "type": "text",
+          "text": ". Watch the last term: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-2) \\times (-5) = +10"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4(-1) - 2(-3) = -4 + 6 = 2"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(2) - 2 = 2"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
       "stable_key": "n5-09-explanation-2",
-      "position": 2,
+      "position": 5,
       "type": "explanation",
-      "title": "Multiply every term by every term",
+      "title": "Two brackets: every term times every term",
       "blocks": [
         {
           "type": "text",
-          "text": "For two binomials, each term in the first bracket must multiply each term in the second. A small multiplication grid or four clearly written products is safer than relying on memory. Only after all products are present should like terms be collected."
+          "text": "When two brackets are multiplied, every term in the first bracket must multiply every term in the second bracket."
         },
         {
           "type": "display_math",
-          "latex": "(a+b)(c+d)=ac+ad+bc+bd"
+          "latex": "(a + b)(c + d) = ac + ad + bc + bd"
         },
         {
           "type": "text",
-          "text": "The leading term comes from multiplying the variable terms; the constant term comes from multiplying the constants. The two middle products often combine. If the brackets contain unlike variables, combine only terms with exactly the same variable part and powers."
-        }
-      ]
-    },
-    {
-      "stable_key": "n5-09-explanation-3",
-      "position": 3,
-      "type": "explanation",
-      "title": "Collect terms and verify the result",
-      "blocks": [
+          "text": "Why: treat "
+        },
         {
-          "type": "text",
-          "text": "Like terms have identical variable factors and powers. For example, 10x and -3x combine, while 10x and -3x² do not. Arrange a polynomial in descending powers so that omitted or duplicated terms are easier to detect."
+          "type": "inline_math",
+          "latex": "(c + d)"
         },
         {
           "type": "text",
-          "text": "A quick check is to substitute a convenient value such as x=1 or x=2 into both the original factored form and the expanded form. Matching values do not prove every step, but a mismatch immediately reveals an error. You can also factor the final expression when the original brackets are obvious."
+          "text": " as one block first. The distributive law gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a(c + d) + b(c + d)"
+        },
+        {
+          "type": "text",
+          "text": ". Expanding each part again gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ac + ad + bc + bd"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe grid method. Write the terms of one bracket along the top and the terms of the other bracket down the side, each with its sign. Each box is the product of its row and its column. Then add all the boxes."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n5-lesson-09-grid"
+        },
+        {
+          "type": "text",
+          "text": "In the grid, the four boxes are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x^2"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10x"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-15"
+        },
+        {
+          "type": "text",
+          "text": ". The two boxes with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " are like terms: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10x - 3x = 7x"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x - 3)(x + 5) = 2x^2 + 7x - 15"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhere each term comes from. The "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " term comes from the two "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " terms. The number term comes from the two numbers. The middle term comes from the two cross products, which usually collect into one term."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFOIL. Some students remember the four products as First, Outer, Inner, Last. FOIL only works for two terms times two terms. The grid works for any number of terms, so it is the safer habit."
         }
       ]
     },
     {
       "stable_key": "n5-09-example-1",
-      "position": 4,
+      "position": 6,
       "type": "worked_example",
-      "title": "Expand a pair of binomials",
+      "title": "Example 2 (basic): two brackets",
       "prompt": [
         {
           "type": "text",
-          "text": "Expand and simplify (2x-3)(x+5)."
+          "text": "Expand and simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x - 3)(x + 5)"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "steps": [
@@ -101,11 +721,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Write all four products."
+              "text": "Write all four products, keeping each sign."
             },
             {
               "type": "display_math",
-              "latex": "(2x)(x)+(2x)(5)+(-3)(x)+(-3)(5)"
+              "latex": "(2x)(x) + (2x)(5) + (-3)(x) + (-3)(5)"
+            },
+            {
+              "type": "text",
+              "text": "Why four: each of the 2 terms in the first bracket multiplies each of the 2 terms in the second."
             }
           ]
         },
@@ -114,67 +738,104 @@
           "content": [
             {
               "type": "text",
-              "text": "Simplify each product and collect the x-terms."
+              "text": "Simplify each product."
             },
             {
               "type": "display_math",
-              "latex": "2x^2+10x-3x-15=2x^2+7x-15"
-            }
-          ]
-        }
-      ],
-      "verification_note": "At x=1, the original expression is (-1)(6)=-6 and the expansion gives 2+7-15=-6."
-    },
-    {
-      "stable_key": "n5-09-example-2",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Expand with two variables",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Expand and simplify (3a+2b)(a-4b)."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
+              "latex": "2x^2 + 10x - 3x - 15"
+            },
             {
               "type": "text",
-              "text": "Multiply every term in the first bracket by every term in the second."
+              "text": "Why "
             },
             {
-              "type": "display_math",
-              "latex": "3a^2-12ab+2ab-8b^2"
+              "type": "inline_math",
+              "latex": "-15"
+            },
+            {
+              "type": "text",
+              "text": ": a negative times a positive is negative."
             }
           ]
         },
         {
-          "position": 2,
+          "position": 3,
           "content": [
             {
               "type": "text",
-              "text": "Combine the two ab terms."
+              "text": "Collect the like terms "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10x"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3x"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "3a^2-10ab-8b^2"
+              "latex": "2x^2 + 7x - 15"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Check with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "(2 \\times 2 - 3)(2 + 5) = 1 \\times 7 = 7, \\qquad 2(4) + 7(2) - 15 = 8 + 14 - 15 = 7"
             }
           ]
         }
       ],
-      "verification_note": "Substituting a=2 and b=1 gives (8)(-2)=-16 in the original and 12-20-8=-16 after expansion."
+      "verification_note": "At x = 2 both forms give 7. At x = 3 both give 3 × 8 = 24 and 18 + 21 − 15 = 24. The grid in the explanation gives the same four boxes."
     },
     {
       "stable_key": "n5-09-recall",
-      "position": 6,
+      "position": 7,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: two brackets",
       "prompt": [
         {
           "type": "text",
-          "text": "Expand and simplify (x-4)(x+3)."
+          "text": "Expand and simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 4)(x + 3)"
+        },
+        {
+          "type": "text",
+          "text": ". Enter your answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "response": {
@@ -194,26 +855,1985 @@
       "feedback": [
         {
           "type": "text",
-          "text": "The four products are x²+3x-4x-12. Combining the middle terms gives x²-x-12."
+          "text": "The four products are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 3x - 4x - 12"
+        },
+        {
+          "type": "text",
+          "text": ". Collecting the middle terms, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x - 4x = -x"
+        },
+        {
+          "type": "text",
+          "text": ", gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - x - 12"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-2)(5) = -10"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 - 2 - 12 = -10"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-09-explanation-3",
+      "position": 8,
+      "type": "explanation",
+      "title": "Like terms, order and checking by substitution",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Like terms have exactly the same letters with the same powers. Only the numbers in front of them (the coefficients) can be different."
+        },
+        {
+          "type": "text",
+          "text": "\n\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3x"
+        },
+        {
+          "type": "text",
+          "text": " are like terms: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10x - 3x = 7x"
+        },
+        {
+          "type": "text",
+          "text": ".\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x^2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " are like terms: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x^2 + x^2 = 5x^2"
+        },
+        {
+          "type": "text",
+          "text": ".\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x^2"
+        },
+        {
+          "type": "text",
+          "text": " are not like terms, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x^2 + 3x"
+        },
+        {
+          "type": "text",
+          "text": " cannot be simplified.\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2ab"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5ba"
+        },
+        {
+          "type": "text",
+          "text": " are like terms, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ba = ab"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2ab - 5ab = -3ab"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nOrder. Write the answer from the highest power down: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x^2 + 7x - 15"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-15 + 7x + 2x^2"
+        },
+        {
+          "type": "text",
+          "text": ". Both are correct, but the usual order makes a missing or repeated term easy to see. With two letters, write the letters in each term in alphabetical order, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ab"
+        },
+        {
+          "type": "text",
+          "text": " and not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ba"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nChecking by substitution. Choose a value for each letter, then work out the value of the question and of your answer. If the two values are different, there is a mistake. If they are equal, the answer is almost certainly right."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy not use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 1"
+        },
+        {
+          "type": "text",
+          "text": ": when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 1"
+        },
+        {
+          "type": "text",
+          "text": ", the terms "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^3"
+        },
+        {
+          "type": "text",
+          "text": " are all equal to 1, so the check cannot tell "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x"
+        },
+        {
+          "type": "text",
+          "text": " from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x^2"
+        },
+        {
+          "type": "text",
+          "text": ". When "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ", every term with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is 0. Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": " instead. For two letters, use two different values, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 1"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-09-example-2",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: two letters",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Expand and simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3a + 2b)(a - 4b)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write all four products."
+            },
+            {
+              "type": "display_math",
+              "latex": "(3a)(a) + (3a)(-4b) + (2b)(a) + (2b)(-4b)"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Simplify each product."
+            },
+            {
+              "type": "display_math",
+              "latex": "3a^2 - 12ab + 2ab - 8b^2"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2ab"
+            },
+            {
+              "type": "text",
+              "text": " and not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2ba"
+            },
+            {
+              "type": "text",
+              "text": ": writing the letters in alphabetical order shows clearly that it is a like term of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-12ab"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Collect the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ab"
+            },
+            {
+              "type": "text",
+              "text": " terms: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-12ab + 2ab = -10ab"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "3a^2 - 10ab - 8b^2"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Check with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = 1"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "(6 + 2)(2 - 4) = 8 \\times (-2) = -16, \\qquad 3(4) - 10(2) - 8(1) = 12 - 20 - 8 = -16"
+            }
+          ]
+        }
+      ],
+      "verification_note": "With a = 2 and b = 1 both forms give −16. With a = 1 and b = 2, both give (3 + 4)(1 − 8) = −49 and 3 − 20 − 32 = −49."
+    },
+    {
+      "stable_key": "n5-09-square-example",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 4: a squared bracket, a number in front and three terms",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Expand and simplify:\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 6)^2"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(x + 3)(x - 1)"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 2)(x^2 - 3x + 1)"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) A square means the bracket times itself."
+            },
+            {
+              "type": "display_math",
+              "latex": "(x - 6)^2 = (x - 6)(x - 6) = x^2 - 6x - 6x + 36"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+36"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-6) \\times (-6) = +36"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Collect the middle terms."
+            },
+            {
+              "type": "display_math",
+              "latex": "x^2 - 12x + 36"
+            },
+            {
+              "type": "text",
+              "text": "Why it is not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2 + 36"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2 - 36"
+            },
+            {
+              "type": "text",
+              "text": ": there are four products, and the two middle products "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-6x"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-6x"
+            },
+            {
+              "type": "text",
+              "text": " do not disappear."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Expand the two brackets first."
+            },
+            {
+              "type": "display_math",
+              "latex": "(x + 3)(x - 1) = x^2 - x + 3x - 3 = x^2 + 2x - 3"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Then multiply every term by 2."
+            },
+            {
+              "type": "display_math",
+              "latex": "2(x^2 + 2x - 3) = 2x^2 + 4x - 6"
+            },
+            {
+              "type": "text",
+              "text": "Why keep the bracket: the 2 must multiply all three terms. Putting the 2 into both brackets, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(2x + 6)(2x - 2)"
+            },
+            {
+              "type": "text",
+              "text": ", would multiply by 4 by mistake."
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The second bracket has three terms, so there are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 3 = 6"
+            },
+            {
+              "type": "text",
+              "text": " products."
+            },
+            {
+              "type": "display_math",
+              "latex": "x^3 - 3x^2 + x + 2x^2 - 6x + 2"
+            },
+            {
+              "type": "text",
+              "text": "Why: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " multiplies "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3x"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1"
+            },
+            {
+              "type": "text",
+              "text": "; then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2"
+            },
+            {
+              "type": "text",
+              "text": " multiplies "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3x"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "content": [
+            {
+              "type": "text",
+              "text": "Collect the like terms."
+            },
+            {
+              "type": "display_math",
+              "latex": "x^3 - x^2 - 5x + 2"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Put x = 2. (a) (−4)² = 16 and 4 − 24 + 36 = 16. (b) 2 × 5 × 1 = 10 and 8 + 8 − 6 = 10. (c) 4 × (4 − 6 + 1) = −4 and 8 − 4 − 10 + 2 = −4."
+    },
+    {
+      "stable_key": "n5-09-recall-product",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: two brackets with numbers in front of x",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Expand and simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x + 1)(3x - 4)"
+        },
+        {
+          "type": "text",
+          "text": ". Enter your answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "6*x^2-5*x-4",
+        "canonical_latex": "6x^2-5x-4",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "expanded"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The four products are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x^2 - 8x + 3x - 4"
+        },
+        {
+          "type": "text",
+          "text": ". Collecting "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-8x + 3x = -5x"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x^2 - 5x - 4"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 \\times 2 = 10"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "24 - 10 - 4 = 10"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-09-subtract-example",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 5: subtracting one product from another",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Expand and simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x + 3)(x - 4) - (x - 5)(x + 2)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Expand the first product."
+            },
+            {
+              "type": "display_math",
+              "latex": "(2x + 3)(x - 4) = 2x^2 - 8x + 3x - 12 = 2x^2 - 5x - 12"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Expand the second product."
+            },
+            {
+              "type": "display_math",
+              "latex": "(x - 5)(x + 2) = x^2 + 2x - 5x - 10 = x^2 - 3x - 10"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Keep the second answer inside a bracket, then subtract."
+            },
+            {
+              "type": "display_math",
+              "latex": "(2x^2 - 5x - 12) - (x^2 - 3x - 10)"
+            },
+            {
+              "type": "text",
+              "text": "Why the bracket: the minus sign is in front of the whole second product, so it must change the sign of every one of its terms."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Remove the brackets. Every sign in the second bracket changes."
+            },
+            {
+              "type": "display_math",
+              "latex": "2x^2 - 5x - 12 - x^2 + 3x + 10"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "Collect the like terms."
+            },
+            {
+              "type": "display_math",
+              "latex": "x^2 - 2x - 2"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Put x = 2: (7)(−2) − (−3)(4) = −14 + 12 = −2, and 4 − 4 − 2 = −2. Put x = 3: (9)(−1) − (−2)(5) = −9 + 10 = 1, and 9 − 6 − 2 = 1."
+    },
+    {
+      "stable_key": "n5-09-recall-subtract",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: subtracting a product",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Expand and simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 3)(x - 2) - (x + 1)(x - 4)"
+        },
+        {
+          "type": "text",
+          "text": ". Enter your answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "4*x-2",
+        "canonical_latex": "4x-2",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "expanded"
+        }
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "(x + 3)(x - 2) = x^2 + x - 6"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 1)(x - 4) = x^2 - 3x - 4"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x^2 + x - 6) - (x^2 - 3x - 4) = x^2 + x - 6 - x^2 + 3x + 4 = 4x - 2"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 \\times 0 - 3 \\times (-2) = 6"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4(2) - 2 = 6"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-09-mistakes-signs",
+      "position": 14,
+      "type": "explanation",
+      "title": "Common mistakes (1): signs and missing terms",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: multiplying only the first term.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(x + 4) = 3x + 4"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the 3 multiplies every term in the bracket, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(x + 4) = 3x + 12"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(2 + 4) = 18"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(2) + 4 = 10"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: losing a negative sign.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2(x - 5) = -2x - 10"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-2) \\times (-5) = +10"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2(x - 5) = -2x + 10"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: for each product, say the sign rule aloud: \"negative times negative is positive\"."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: changing only the first sign after a minus.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x - (2x - 3) = 5x - 2x - 3 = 3x - 3"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the minus in front of the bracket changes the sign of every term inside: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x - 2x + 3 = 3x + 3"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 - (4 - 3) = 9"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(2) - 3 = 3"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: missing the middle terms.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 3)(x + 4) = x^2 + 12"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: there must be four products: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 4x + 3x + 12 = x^2 + 7x + 12"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: count the products before you collect. Two terms times two terms always gives 4 products."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-09-three-example",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): three brackets and number shortcuts",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Expand and simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 1)(x + 2)(x + 3)"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Use your answer to (a) with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 10"
+        },
+        {
+          "type": "text",
+          "text": " to find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "11 \\times 12 \\times 13"
+        },
+        {
+          "type": "text",
+          "text": " without a calculator.\n(c) Expand and simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(n + 1)(n + 2) - n(n + 3)"
+        },
+        {
+          "type": "text",
+          "text": ". Hence find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1001 \\times 1002 - 1000 \\times 1003"
+        },
+        {
+          "type": "text",
+          "text": " without a calculator."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Multiply two of the brackets first."
+            },
+            {
+              "type": "display_math",
+              "latex": "(x + 1)(x + 2) = x^2 + 2x + x + 2 = x^2 + 3x + 2"
+            },
+            {
+              "type": "text",
+              "text": "Why: we can only multiply two things at a time. Expand two brackets, then multiply the answer by the third."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiply by the third bracket. There are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 2 = 6"
+            },
+            {
+              "type": "text",
+              "text": " products."
+            },
+            {
+              "type": "display_math",
+              "latex": "(x^2 + 3x + 2)(x + 3) = x^3 + 3x^2 + 3x^2 + 9x + 2x + 6"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Collect the like terms."
+            },
+            {
+              "type": "display_math",
+              "latex": "x^3 + 6x^2 + 11x + 6"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 10"
+            },
+            {
+              "type": "text",
+              "text": ". Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x + 1 = 11"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x + 2 = 12"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x + 3 = 13"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "10^3 + 6(10^2) + 11(10) + 6 = 1000 + 600 + 110 + 6 = 1716"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 10"
+            },
+            {
+              "type": "text",
+              "text": ": powers of 10 are easy to work out by hand, so the expanded form turns a hard product into an easy sum."
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Expand each product."
+            },
+            {
+              "type": "display_math",
+              "latex": "(n + 1)(n + 2) = n^2 + 3n + 2, \\qquad n(n + 3) = n^2 + 3n"
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract, keeping the second product in a bracket."
+            },
+            {
+              "type": "display_math",
+              "latex": "(n^2 + 3n + 2) - (n^2 + 3n) = 2"
+            },
+            {
+              "type": "text",
+              "text": "Why this helps: the answer is 2 for every value of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": ". With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n = 1000"
+            },
+            {
+              "type": "text",
+              "text": ", the brackets become 1001, 1002, 1000 and 1003, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1001 \\times 1002 - 1000 \\times 1003 = 2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(b) By hand, 11 × 12 = 132 and 132 × 13 = 1716. (c) With n = 1, (2)(3) − (1)(4) = 6 − 4 = 2. The expansion shows the answer is 2 for every n, so it is 2 for n = 1000 too."
+    },
+    {
+      "stable_key": "n5-09-mistakes-terms",
+      "position": 16,
+      "type": "explanation",
+      "title": "Common mistakes (2): squares, powers and like terms",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: squaring each term of a bracket.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 3)^2 = x^2 + 9"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 3)^2 = (x + 3)(x + 3) = x^2 + 3x + 3x + 9 = x^2 + 6x + 9"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2 + 3)^2 = 25"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 + 9 = 13"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: adding terms that are not like terms.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x^2 + 3x = 5x^2"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x^2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x"
+        },
+        {
+          "type": "text",
+          "text": " have different powers of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", so they cannot be added. The answer stays "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x^2 + 3x"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(4) + 3(2) = 14"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5(4) = 20"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: getting the power wrong when multiplying.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x \\times x = 2x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x \\times 3x = 6x"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x \\times x = x^2"
+        },
+        {
+          "type": "text",
+          "text": ", just as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 \\times 5 = 25"
+        },
+        {
+          "type": "text",
+          "text": " and not 10. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x \\times 3x = 6x^2"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: adding gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x + x = 2x"
+        },
+        {
+          "type": "text",
+          "text": "; multiplying gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x \\times x = x^2"
+        },
+        {
+          "type": "text",
+          "text": ". Ask yourself which one the question is doing."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: subtracting a product without a bracket.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 1)(x + 2) - (x - 1)(x + 3) = x^2 + 3x + 2 - x^2 + 2x - 3"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the minus sign must change every term of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 2x - 3"
+        },
+        {
+          "type": "text",
+          "text": ", so it becomes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-x^2 - 2x + 3"
+        },
+        {
+          "type": "text",
+          "text": ". The answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x + 5"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: always write the second expansion inside a bracket first. Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 - 5 = 7"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 + 5 = 7"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-09-exam-tips",
+      "position": 17,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Expand\" means remove the brackets by multiplying.\n• \"Simplify\" means collect like terms.\n• \"Expand and simplify\" means do both, so the answer has no brackets and no like terms left.\n• \"Show that\" means the answer is given. Write every line of working, and your last line must match the given answer exactly."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. Write all the products in one line before you collect them. A grid can help when a bracket has three terms, so that you do not miss a product. Keep the sign in front of each term, and put brackets around any product that is subtracted."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Count: the number of products must be (terms in the first bracket) × (terms in the second bracket).\n2. Ends: the highest power comes from the first terms, and the number comes from the last terms. For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x - 3)(x + 5)"
+        },
+        {
+          "type": "text",
+          "text": ", they are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x^2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-15"
+        },
+        {
+          "type": "text",
+          "text": ".\n3. Substitute: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": " (not 0 or 1) into the question and into the answer.\n4. For \"every value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "\" questions, check two different values."
+        },
+        {
+          "type": "text",
+          "text": "\n\nExpanding makes some number work easy. For example:"
+        },
+        {
+          "type": "display_math",
+          "latex": "21 \\times 19 = (20 + 1)(20 - 1) = 400 - 20 + 20 - 1 = 399"
+        },
+        {
+          "type": "text",
+          "text": "Look out for questions that ask you to use an expansion \"without a calculator\". They usually want you to put a round number such as 10, 100 or 1000 in place of the letter."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-09-recall-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: a number shortcut",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Expand and simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(n + 1)(n + 3) - n(n + 4)"
+        },
+        {
+          "type": "text",
+          "text": ". Use your answer to find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2001 \\times 2003 - 2000 \\times 2004"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "(n + 1)(n + 3) = n^2 + 4n + 3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n(n + 4) = n^2 + 4n"
+        },
+        {
+          "type": "text",
+          "text": ". Subtracting gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(n^2 + 4n + 3) - (n^2 + 4n) = 3"
+        },
+        {
+          "type": "text",
+          "text": " for every value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": ". With "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 2000"
+        },
+        {
+          "type": "text",
+          "text": ", the value is 3. Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 1"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 4 - 1 \\times 5 = 3"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
       "stable_key": "n5-09-summary",
-      "position": 7,
+      "position": 19,
       "type": "summary",
-      "title": "Method checklist",
+      "title": "Summary: expanding brackets on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Multiply every outside term by every inside term, preserve signs, and write all products before collecting like terms."
+          "text": "The distributive law: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a(b + c) = ab + ac"
         },
         {
           "type": "text",
-          "text": "Order the simplified polynomial by descending powers and verify with a small substitution when the signs are easy to confuse."
+          "text": ". A term outside a bracket multiplies every term inside it. A minus sign in front of a bracket changes the sign of every term inside."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSigns: a negative times a negative is positive; a negative times a positive is negative. Powers: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x \\times x = x^2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x \\times x^2 = x^3"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTwo brackets: every term times every term, so two terms times two terms gives 4 products. Use a grid, then collect the like terms in the middle: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x - 3)(x + 5) = 2x^2 + 7x - 15"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nA squared bracket is the bracket times itself: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 6)^2 = x^2 - 12x + 36"
+        },
+        {
+          "type": "text",
+          "text": ". For three brackets, expand two first, then multiply by the third. When you subtract a product, keep it in a bracket until every sign has changed."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck: count the products, look at the first and last terms, and substitute "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": " into the question and the answer."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWatch out for: multiplying only the first term, losing a negative sign, missing the middle terms, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 3)^2 \\ne x^2 + 9"
+        },
+        {
+          "type": "text",
+          "text": ", adding unlike terms, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x \\times x = x^2"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     }
   ],
-  "assets": []
+  "assets": [
+    {
+      "asset_key": "n5-lesson-09-grid",
+      "kind": "table",
+      "format": "svg",
+      "path": "assets/n5-lesson-09-grid-r3.svg",
+      "alt_text": "A grid for multiplying (2x − 3)(x + 5). The terms x and +5 are along the top, and the terms 2x and −3 are down the side. The four boxes are 2x², 10x, −3x and −15, and they add up to 2x² + 7x − 15.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "data_table",
+        "lesson_key": "n5-lesson-09",
+        "template": "data_table",
+        "inputs": {
+          "columns": [
+            "x",
+            "+5"
+          ],
+          "rows": [
+            "2x",
+            "−3"
+          ],
+          "cells": [
+            [
+              "2x²",
+              "10x"
+            ],
+            [
+              "−3x",
+              "−15"
+            ]
+          ],
+          "corner": "×",
+          "compact": true,
+          "title": "Grid method for (2x − 3)(x + 5)",
+          "alt_text": "A grid for multiplying (2x − 3)(x + 5). The terms x and +5 are along the top, and the terms 2x and −3 are down the side. The four boxes are 2x², 10x, −3x and −15, and they add up to 2x² + 7x − 15."
+        },
+        "viewbox": [
+          720,
+          339
+        ],
+        "chart_marks": [
+          {
+            "key": "cell-0-0",
+            "kind": "table-cell",
+            "value": "2x²",
+            "tag": "text",
+            "geometry": {
+              "x": "360",
+              "y": "209.24"
+            }
+          },
+          {
+            "key": "cell-0-1",
+            "kind": "table-cell",
+            "value": "10x",
+            "tag": "text",
+            "geometry": {
+              "x": "543.333333",
+              "y": "209.24"
+            }
+          },
+          {
+            "key": "cell-1-0",
+            "kind": "table-cell",
+            "value": "−3x",
+            "tag": "text",
+            "geometry": {
+              "x": "360",
+              "y": "277.24"
+            }
+          },
+          {
+            "key": "cell-1-1",
+            "kind": "table-cell",
+            "value": "−15",
+            "tag": "text",
+            "geometry": {
+              "x": "543.333333",
+              "y": "277.24"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "2ebb2da281dc6ef20320aa16578d7c53e5c374923400000f2026f72de5461239",
+      "width": 720,
+      "height": 339
+    }
+  ]
 }

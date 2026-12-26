@@ -1,24 +1,24 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "g2-lesson-05",
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-g2",
   "position": 5,
   "status": "draft",
   "title": "Problems involving congruence and similarity",
-  "summary": "Model maps, plans, photographs, shadows and indirect measurements using congruence or similarity.",
+  "summary": "Solve real problems with similar and congruent figures: plans, maps and models with a scale 1 : n, including areas, heights from shadows and mirrors, river surveys with congruent or similar triangles, and moving shadows under a lamp, checking every answer by hand.",
   "outcomes": [
     "2.5"
   ],
   "prerequisite_lessons": [
     "g2-lesson-04"
   ],
-  "estimated_minutes": 55,
+  "estimated_minutes": 65,
   "objectives": [
-    "Translate a real context into a scale or proportion.",
-    "Convert units before using a map or model scale.",
-    "Check whether length or area is being scaled."
+    "Use a scale 1 : n to change between plan, map or model lengths and real lengths, and use n² for areas, with the right units.",
+    "Find heights and widths that cannot be measured directly, using similar triangles from shadows, mirrors and surveys, and explain why the triangles are similar or congruent.",
+    "Solve problems where a length is unknown on both sides, such as a shadow under a lamp, by forming and solving an equation from equal ratios."
   ],
   "mastery_policy_key": "g2-default-v1",
   "sections": [
@@ -26,15 +26,31 @@
       "stable_key": "g2-25-method",
       "position": 1,
       "type": "explanation",
-      "title": "Core method",
+      "title": "Key ideas: similar figures in real life",
       "blocks": [
         {
           "type": "text",
-          "text": "Identify which measurements correspond, convert them to compatible units, and write a proportion. For shadows and indirect measurement, equal angles create similar triangles."
+          "text": "Many real problems are similar-figure problems in disguise. Once you see the two similar figures, you can use one scale factor for every length, as in the last lessons."
         },
         {
-          "type": "display_math",
-          "latex": "\\frac{\\text{height}_1}{\\text{shadow}_1}=\\frac{\\text{height}_2}{\\text{shadow}_2}"
+          "type": "text",
+          "text": "\n\n• Plans, maps and models. A plan of a house, a map of a town and a model car are similar to the real object. Every length is reduced by the same scale factor.\n• Photographs. An enlarged photo is similar to the original. Every length is multiplied by the same number.\n• Shadows. At the same moment, the sun's rays are parallel. So a stick and a tree, with their shadows, make two similar right-angled triangles.\n• Mirrors. Light leaves a mirror at the same angle as it arrives. This gives two similar triangles, one on each side of the mirror.\n• Surveys. To measure across a river, you can mark a smaller triangle on land with the same angles, or an equal triangle, and measure that instead."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy this helps. You cannot put a ruler across a river or up a tall tree. But you can measure a small similar triangle on the ground, and multiply by the scale factor."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCongruent or similar? If the two triangles have the same size (scale factor 1), they are congruent, and the length you want is equal to a length you can measure. If not, they are similar, and you multiply by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
@@ -42,15 +58,87 @@
       "stable_key": "g2-lesson-05-visual",
       "position": 2,
       "type": "explanation",
-      "title": "Read the diagram",
+      "title": "Scales: 1 : n on plans, maps and models",
       "blocks": [
         {
           "type": "text",
-          "text": "Scale drawings, maps, models and shadows are applications of similarity. The diagram shows a pole and a tree on level ground at the same time of day. The sun's rays make equal angles with the ground, and both uprights are at right angles to it, so the two triangles are similar: height ÷ shadow is the same for both. A scale 1 : n means that one unit on a plan or model corresponds to n of the same units in reality."
+          "text": "A scale such as "
         },
         {
-          "type": "asset_ref",
-          "asset_key": "g2-lesson-05-diagram"
+          "type": "inline_math",
+          "latex": "1 : 200"
+        },
+        {
+          "type": "text",
+          "text": " means that 1 cm on the plan stands for 200 cm in real life. Every real length is 200 times the plan length. Both numbers in the scale have the same unit."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{real length} = \\text{plan length} \\times n, \\qquad \\text{plan length} = \\text{real length} \\div n"
+        },
+        {
+          "type": "text",
+          "text": "Why the same unit: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 200"
+        },
+        {
+          "type": "text",
+          "text": " is a ratio of two lengths. 1 cm stands for 200 cm, and 1 m stands for 200 m. So work in one unit, then change the answer to the unit asked for."
+        },
+        {
+          "type": "text",
+          "text": "\n\nUnits you will need:\n• 100 cm = 1 m and 1000 m = 1 km, so 100000 cm = 1 km.\n• 1 m² = 100 cm × 100 cm = 10000 cm².\n• 1 km² = 1000 m × 1000 m = 1000000 m²."
+        },
+        {
+          "type": "text",
+          "text": "\n\nAreas on a plan. Lengths are multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": ", so areas are multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n^2"
+        },
+        {
+          "type": "text",
+          "text": ". On a "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 200"
+        },
+        {
+          "type": "text",
+          "text": " plan, 1 cm² stands for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "200 \\times 200 = 40000"
+        },
+        {
+          "type": "text",
+          "text": " cm², which is 4 m². Why: a 1 cm by 1 cm square on the plan is a 2 m by 2 m square in real life."
+        },
+        {
+          "type": "text",
+          "text": "\n\nEasy way for big scales: change the scale first. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 50000"
+        },
+        {
+          "type": "text",
+          "text": " means 1 cm stands for 50000 cm, which is 500 m, or 0.5 km."
         }
       ]
     },
@@ -58,60 +146,83 @@
       "stable_key": "g2-lesson-05-reasoning",
       "position": 3,
       "type": "explanation",
-      "title": "Reasoning method",
+      "title": "Shadows and mirrors: finding the similar triangles",
       "blocks": [
         {
           "type": "text",
-          "text": "Decide the direction: actual length=plan length×n, while plan length=actual length÷n. Areas use n². In nested scale problems, multiply successive linear factors first, then square only if the requested quantity is an area."
+          "text": "Shadows. A girl 1.6 m tall casts a 2 m shadow. At the same time a tree casts a 15 m shadow."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g2-lesson-05-diagram"
+        },
+        {
+          "type": "text",
+          "text": "Why the triangles are similar: the girl and the tree are both upright, so each makes a right angle with the level ground. The sun's rays are parallel, so they make the same angle with the ground (one arc in each triangle). Two pairs of equal angles, so the triangles are similar by AA. The shadows match, and the heights match."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMirrors. A mirror lies flat on the ground between a student and a flagpole. The student moves until she sees the top of the flagpole in the mirror."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g2-lesson-05-mirror"
+        },
+        {
+          "type": "text",
+          "text": "Why the triangles are similar: the student and the flagpole are both upright, so there is a right angle at each foot. Light leaves the mirror at the same angle as it arrives, so the two angles at the mirror are equal. AA again. The student's distance to the mirror matches the flagpole's distance to the mirror, and the eye height matches the flagpole's height."
+        },
+        {
+          "type": "text",
+          "text": "\n\nIn both pictures, write the ratios in the same order: height over ground distance for each triangle."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-25-method-steps",
+      "position": 4,
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Step 1. Draw a sketch and mark what you know and what you want.\nStep 2. Find the two similar (or congruent) figures. Give the reason: a scale, parallel sun rays, equal angles at a mirror, or equal angles in a survey.\nStep 3. Match the parts: plan with real, short shadow with long shadow, small triangle with big triangle.\nStep 4. Put matching lengths in the same unit.\nStep 5. Find the scale factor, or write two equal ratios, and solve.\nStep 6. For an area, use the square of the scale factor. Change the answer to the unit asked for.\nStep 7. Check: is the answer sensible? A real length must be longer than its plan length, and a taller object casts a longer shadow at the same time."
         }
       ]
     },
     {
       "stable_key": "g2-25-example",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: shadows",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "In the diagram, a 1.8 m pole casts a 2.4 m shadow, and at the same time a tree casts a 14 m shadow. Find the height h of the tree."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The triangles are similar, so height ÷ shadow is equal."
-            },
-            {
-              "type": "display_math",
-              "latex": "\\frac{1.8}{2.4}=\\frac{h}{14}"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "h=14\\times\\frac{1.8}{2.4}=14\\times0.75=10.5\\text{ m}"
-            }
-          ]
-        }
-      ],
-      "verification_note": "The tree's shadow is 14 ÷ 2.4 ≈ 5.8 times the pole's, and 10.5 ÷ 1.8 ≈ 5.8 too."
-    },
-    {
-      "stable_key": "g2-lesson-05-example-2",
       "position": 5,
       "type": "worked_example",
-      "title": "Worked example: a plan at scale 1 : 600",
+      "title": "Example 1 (basic): plans and maps",
       "prompt": [
         {
           "type": "text",
-          "text": "A rectangular garden measures 36 m by 24 m. It is drawn at scale 1 : 600. Find the plan dimensions in centimetres and the plan area."
+          "text": "(a) A plan is drawn at scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 250"
+        },
+        {
+          "type": "text",
+          "text": ". A room is 4.8 cm long on the plan. Find its real length in metres.\n(b) A map has scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 50000"
+        },
+        {
+          "type": "text",
+          "text": ". Two villages are 7 cm apart on the map. Find the real distance in km.\n(c) A wall is 18 m long. Find its length on a plan with scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 300"
+        },
+        {
+          "type": "text",
+          "text": ", in cm."
         }
       ],
       "steps": [
@@ -120,11 +231,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Convert the real lengths to centimetres first."
+              "text": "(a) Real length = plan length "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\times"
+            },
+            {
+              "type": "text",
+              "text": " 250, in the same unit."
             },
             {
               "type": "display_math",
-              "latex": "36\\text{ m}=3600\\text{ cm},\\qquad24\\text{ m}=2400\\text{ cm}"
+              "latex": "4.8 \\times 250 = 1200 \\text{ cm} = 12 \\text{ m}"
+            },
+            {
+              "type": "text",
+              "text": "By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4.8 \\times 250 = 4.8 \\times 1000 \\div 4 = 4800 \\div 4 = 1200"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -133,11 +264,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide by 600 for the plan."
+              "text": "(b) First change the scale: 1 cm stands for 50000 cm "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 500"
+            },
+            {
+              "type": "text",
+              "text": " m "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 0.5"
+            },
+            {
+              "type": "text",
+              "text": " km."
             },
             {
               "type": "display_math",
-              "latex": "3600\\div600=6\\text{ cm},\\qquad2400\\div600=4\\text{ cm}"
+              "latex": "7 \\times 0.5 = 3.5 \\text{ km}"
+            },
+            {
+              "type": "text",
+              "text": "Why change the scale first: it keeps the numbers small, and you do not have to divide 350000 by 100000 at the end."
             }
           ]
         },
@@ -145,42 +296,50 @@
           "position": 3,
           "content": [
             {
+              "type": "text",
+              "text": "(c) Going from real to plan, divide by 300. Change to cm first: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "18 \\text{ m} = 1800"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            },
+            {
               "type": "display_math",
-              "latex": "\\text{plan area}=6\\times4=24\\text{ cm}^2"
+              "latex": "1800 \\div 300 = 6 \\text{ cm}"
             }
           ]
         }
       ],
-      "verification_note": "Check with the area factor 600²: the real area is 36 × 24 = 864 m² = 8 640 000 cm², and 8 640 000 ÷ 360 000 = 24 cm²."
-    },
-    {
-      "stable_key": "g2-lesson-05-pitfalls",
-      "position": 6,
-      "type": "explanation",
-      "title": "Common errors and checks",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Do not use metres on one side of a ratio and centimetres on the other. A 1:600 scale is a linear ratio; area changes by 600². Label whether each quantity belongs to the plan, model or real object."
-        }
-      ]
+      "verification_note": "(a) 1200 ÷ 250 = 4.8, back to the plan length. (b) 3.5 km = 350000 cm, and 350000 ÷ 50000 = 7 cm. (c) 6 × 300 = 1800 cm = 18 m. Every real length is longer than its plan length, as it must be."
     },
     {
       "stable_key": "g2-25-recall",
-      "position": 7,
+      "position": 6,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: a distance on a map",
       "prompt": [
         {
           "type": "text",
-          "text": "A 1:100 plan shows a wall as 6 cm. Find the real wall length in metres."
+          "text": "A map has scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 25000"
+        },
+        {
+          "type": "text",
+          "text": ". A road is 6 cm long on the map. Find the real length of the road, in km. Enter the number only. For a decimal, you can type a point or a comma, for example 2.5 or 2,5."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "6",
-        "canonical_latex": "6",
+        "canonical_answer": "1.5",
+        "canonical_latex": "1.5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -189,23 +348,1706 @@
       "feedback": [
         {
           "type": "text",
-          "text": "The real length is 600 cm, which is 6 m."
+          "text": "1 cm on the map stands for 25000 cm "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 250"
+        },
+        {
+          "type": "text",
+          "text": " m "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 0.25"
+        },
+        {
+          "type": "text",
+          "text": " km. So 6 cm stands for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\times 0.25 = 1.5"
+        },
+        {
+          "type": "text",
+          "text": " km. A common wrong answer is 150000: that is the length in cm, not km. Another is 15, which divides 150000 by 10000 instead of by 100000."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-lesson-05-example-2",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 2: shadows",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) In the diagram in the third section, a girl 1.6 m tall casts a 2 m shadow. At the same time, a tree casts a 15 m shadow. Find the height "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " of the tree.\n(b) At the same time, a flagpole 9 m tall stands nearby. Find the length of its shadow."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The triangles are similar (right angles at the feet, equal angles from the parallel sun rays). Write height over shadow for each."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{h}{15} = \\frac{1.6}{2}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiply both sides by 15."
+            },
+            {
+              "type": "display_math",
+              "latex": "h = 15 \\times \\frac{1.6}{2} = 15 \\times 0.8 = 12 \\text{ m}"
+            },
+            {
+              "type": "text",
+              "text": "Another way: the tree's shadow is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15 \\div 2 = 7.5"
+            },
+            {
+              "type": "text",
+              "text": " times as long, so the tree is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.6 \\times 7.5 = 12"
+            },
+            {
+              "type": "text",
+              "text": " m tall."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The unknown is now a shadow "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s"
+            },
+            {
+              "type": "text",
+              "text": ". Keep height over shadow."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{9}{s} = \\frac{1.6}{2} = 0.8 \\quad\\Rightarrow\\quad 0.8s = 9 \\quad\\Rightarrow\\quad s = \\frac{9}{0.8} = \\frac{90}{8} = 11.25 \\text{ m}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 12 ÷ 15 = 0.8 and 1.6 ÷ 2 = 0.8, the same height-to-shadow ratio. The tree's shadow is 15 ÷ 2 = 7.5 times the girl's, and the tree is 12 ÷ 1.6 = 7.5 times as tall as the girl too. (b) 9 ÷ 11.25 = 0.8 too. The 9 m flagpole is shorter than the 12 m tree, and its shadow, 11.25 m, is shorter than 15 m, as it should be."
+    },
+    {
+      "stable_key": "g2-25-recall-shadow",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: a building's shadow",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "At the same time of day, a pole 2.4 m tall casts a shadow 1.8 m long, and a building casts a shadow 15 m long. Find the height of the building, in metres. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "20",
+        "canonical_latex": "20",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Height over shadow is the same: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{h}{15} = \\frac{2.4}{1.8} = \\frac{4}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 15 \\times \\frac{4}{3} = 20"
+        },
+        {
+          "type": "text",
+          "text": " m. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20 \\div 15 = \\frac{4}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.4 \\div 1.8 = \\frac{4}{3}"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 11.25, which puts the ratio the wrong way up ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 \\times \\frac{1.8}{2.4}"
+        },
+        {
+          "type": "text",
+          "text": ")."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-lesson-05-pitfalls",
+      "position": 9,
+      "type": "explanation",
+      "title": "Common mistakes (1): scales and units",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: mixing units in a ratio.\nWrong working: \"Scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 250"
+        },
+        {
+          "type": "text",
+          "text": ", the room is 4.8 cm, so it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4.8 \\times 250 = 1200"
+        },
+        {
+          "type": "text",
+          "text": " m\".\nWhy it is wrong: 1 cm stands for 250 cm, not 250 m. The answer is 1200 cm, which is 12 m.\nHow to spot it: write the unit next to every number. Both parts of a scale have the same unit."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: dividing when you should multiply.\nWrong working: \"Scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 300"
+        },
+        {
+          "type": "text",
+          "text": ", the plan shows 6 cm, so the wall is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\div 300 = 0.02"
+        },
+        {
+          "type": "text",
+          "text": " cm\".\nWhy it is wrong: from plan to real, lengths get bigger, so multiply: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\times 300 = 1800"
+        },
+        {
+          "type": "text",
+          "text": " cm = 18 m.\nHow to spot it: a real wall cannot be shorter than its drawing. Check the size of your answer."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: adding instead of multiplying.\nWrong working: \"The tree's shadow is 13 m longer than the girl's, so the tree is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.6 + 13 = 14.6"
+        },
+        {
+          "type": "text",
+          "text": " m tall\".\nWhy it is wrong: similar triangles multiply every length by the same number. They do not add the same amount.\nHow to spot it: find the scale factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 \\div 2 = 7.5"
+        },
+        {
+          "type": "text",
+          "text": ", and multiply the height by it."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: changing area units like length units.\nWrong working: \"1 m = 100 cm, so 30000 cm² = 300 m²\".\nWhy it is wrong: 1 m² is 100 cm by 100 cm, which is 10000 cm². So 30000 cm² = 3 m².\nHow to spot it: for areas, the conversion number is squared, just like the scale factor."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-25-example-3",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 3: the mirror method",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In the diagram in the third section, Dewi's eye is 1.5 m above the ground. She stands 3 m from a mirror on the ground. The mirror is 18 m from the foot of a flagpole. She sees the top of the flagpole in the mirror. Find the height "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " of the flagpole."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Show the triangles are similar. Dewi and the flagpole are upright, so each triangle has a right angle at the foot. The angles at the mirror are equal, because light leaves a mirror at the same angle as it arrives. So the triangles are similar by AA."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Match the parts. Dewi's eye height matches the flagpole's height. Her distance to the mirror, 3 m, matches the flagpole's distance to the mirror, 18 m."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{h}{18} = \\frac{1.5}{3}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Solve."
+            },
+            {
+              "type": "display_math",
+              "latex": "h = 18 \\times \\frac{1.5}{3} = 18 \\times \\frac{1}{2} = 9 \\text{ m}"
+            },
+            {
+              "type": "text",
+              "text": "By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1.5}{3} = \\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": ", because 1.5 is half of 3."
+            }
+          ]
+        }
+      ],
+      "verification_note": "The scale factor is 18 ÷ 3 = 6, and 1.5 × 6 = 9 m, the same answer. The flagpole is 6 times as far from the mirror as Dewi, so it is 6 times as tall as her eye height."
+    },
+    {
+      "stable_key": "g2-25-example-4",
+      "position": 11,
+      "type": "worked_example",
+      "title": "Example 4: areas on models and maps",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) A model car is made to scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 50"
+        },
+        {
+          "type": "text",
+          "text": ". A window on the model has area 12 cm². Find the area of the real window in m².\n(b) A map has scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 20000"
+        },
+        {
+          "type": "text",
+          "text": ". A park has area 6 cm² on the map. Find the real area of the park in km²."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Lengths are multiplied by 50, so areas are multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "50^2 = 2500"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "12 \\times 2500 = 30000 \\text{ cm}^2"
+            },
+            {
+              "type": "text",
+              "text": "Change to m². 1 m² = 10000 cm², so divide by 10000."
+            },
+            {
+              "type": "display_math",
+              "latex": "30000 \\div 10000 = 3 \\text{ m}^2"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Change the scale first: 1 cm on the map stands for 20000 cm "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 200"
+            },
+            {
+              "type": "text",
+              "text": " m. So 1 cm² on the map stands for a square 200 m by 200 m."
+            },
+            {
+              "type": "display_math",
+              "latex": "200 \\times 200 = 40000 \\text{ m}^2"
+            },
+            {
+              "type": "display_math",
+              "latex": "6 \\times 40000 = 240000 \\text{ m}^2"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Change to km². 1 km² = 1000000 m², so divide by 1000000."
+            },
+            {
+              "type": "display_math",
+              "latex": "240000 \\div 1000000 = 0.24 \\text{ km}^2"
+            },
+            {
+              "type": "text",
+              "text": "Why square the 200: the 1 cm square on the map is 200 m long and 200 m wide in real life."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Check with lengths: a model window 4 cm by 3 cm (12 cm²) is 200 cm by 150 cm in real life, which is 2 m × 1.5 m = 3 m². (b) A map rectangle 3 cm by 2 cm (6 cm²) is 600 m by 400 m in real life, which is 240000 m² = 0.24 km²."
+    },
+    {
+      "stable_key": "g2-25-recall-area",
+      "position": 12,
+      "type": "active_recall",
+      "title": "Quick check: the area of a real floor",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A model house is made to scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 100"
+        },
+        {
+          "type": "text",
+          "text": ". The model's floor has area 24 cm². Find the area of the real floor, in m². Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "24",
+        "canonical_latex": "24",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Areas are multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100^2 = 10000"
+        },
+        {
+          "type": "text",
+          "text": ", so the real floor is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "24 \\times 10000 = 240000"
+        },
+        {
+          "type": "text",
+          "text": " cm². Since 1 m² = 10000 cm², this is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "240000 \\div 10000 = 24"
+        },
+        {
+          "type": "text",
+          "text": " m². Quick way: on a "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 100"
+        },
+        {
+          "type": "text",
+          "text": " model, 1 cm stands for 1 m, so 1 cm² stands for 1 m². A common wrong answer is 0.24, which multiplies by 100 instead of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100^2"
+        },
+        {
+          "type": "text",
+          "text": " ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "24 \\times 100 = 2400"
+        },
+        {
+          "type": "text",
+          "text": " cm², which is 0.24 m²). Another is 2400, which uses "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100"
+        },
+        {
+          "type": "text",
+          "text": " cm² for 1 m² ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "240000 \\div 100 = 2400"
+        },
+        {
+          "type": "text",
+          "text": ")."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-25-mistakes-2",
+      "position": 13,
+      "type": "explanation",
+      "title": "Common mistakes (2): areas, mirrors and surveys",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: using "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " instead of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n^2"
+        },
+        {
+          "type": "text",
+          "text": " for an area.\nWrong working: \"Scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 50"
+        },
+        {
+          "type": "text",
+          "text": ", the model window is 12 cm², so the real one is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 \\times 50 = 600"
+        },
+        {
+          "type": "text",
+          "text": " cm²\".\nWhy it is wrong: an area grows in two directions, so multiply by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50^2 = 2500"
+        },
+        {
+          "type": "text",
+          "text": ". The real window is 30000 cm² = 3 m².\nHow to spot it: ask: is this a length or an area? Areas use the square."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: matching the wrong sides at a mirror.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{h}{3} = \\frac{1.5}{18}"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: this puts the flagpole with Dewi's distance. Each height must go with its own distance to the mirror: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{h}{18} = \\frac{1.5}{3}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the tall flagpole must give a big answer. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 0.25"
+        },
+        {
+          "type": "text",
+          "text": " m is not sensible."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: using shadows from different times.\nWrong working: \"In the morning a stick casts a 3 m shadow; at noon a tree casts a 4 m shadow\".\nWhy it is wrong: the sun's angle changes during the day, so the triangles are not similar.\nHow to spot it: shadow problems must say \"at the same time\"."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: turning one ratio upside down in a survey.\nWrong working: \"In the river survey, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{AB}{DE} = \\frac{CD}{AC}"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: each ratio must compare matching sides, the same way up. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " matches "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DE"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC"
+        },
+        {
+          "type": "text",
+          "text": " matches "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DC"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{AB}{DE} = \\frac{AC}{DC}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: write the similarity statement first, with the vertices in matching order."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-25-example-5",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 5: measuring across a river",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) In the diagram, Ali wants the width "
+        },
+        {
+          "type": "inline_math",
+          "latex": "w"
+        },
+        {
+          "type": "text",
+          "text": " of a river. He marks out a small triangle on land with the same angles as the big triangle across the river. The small triangle has a baseline of 8 m and, at the far end of the baseline, a side of 5 m at right angles to it. This side is called the offset. The big triangle has a baseline of 24 m along the bank. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "w"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g2-lesson-05-river"
+        },
+        {
+          "type": "text",
+          "text": "(b) Siti stands at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": ", on one bank, opposite a tree "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " on the other bank, so that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " is at right angles to the bank. She walks 30 m along the bank to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " and puts a stick there. She walks another 30 m in the same direction to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "D"
+        },
+        {
+          "type": "text",
+          "text": ". Then she turns at right angles, away from the river, and walks until she sees the stick "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " and the tree "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " in a straight line. This point is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DE = 26"
+        },
+        {
+          "type": "text",
+          "text": " m. Explain why "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = 26"
+        },
+        {
+          "type": "text",
+          "text": " m."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The triangles have the same angles, so they are similar. The baselines match, and the offsets, 5 m and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "w"
+            },
+            {
+              "type": "text",
+              "text": ", match."
+            },
+            {
+              "type": "display_math",
+              "latex": "k = \\frac{24}{8} = 3, \\qquad w = 3 \\times 5 = 15 \\text{ m}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Draw a sketch: the bank is a straight line through "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " is across the river from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "E"
+            },
+            {
+              "type": "text",
+              "text": " is on the land side, across from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D"
+            },
+            {
+              "type": "text",
+              "text": ". The line "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BE"
+            },
+            {
+              "type": "text",
+              "text": " crosses the bank at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\nCompare "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle BAC"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle EDC"
+            },
+            {
+              "type": "text",
+              "text": ":"
+            },
+            {
+              "type": "text",
+              "text": "\n\n• "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BAC = \\angle EDC = 90^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " (both are at right angles to the bank).\n• "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC = DC = 30"
+            },
+            {
+              "type": "text",
+              "text": " m (she walked the same distance).\n• "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BCA = \\angle ECD"
+            },
+            {
+              "type": "text",
+              "text": " (vertically opposite angles, because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BE"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD"
+            },
+            {
+              "type": "text",
+              "text": " are straight lines crossing at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": ")."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Two angles and the side between them are equal, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle BAC \\equiv \\triangle EDC"
+            },
+            {
+              "type": "text",
+              "text": " by ASA, with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B \\leftrightarrow E"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A \\leftrightarrow D"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C \\leftrightarrow C"
+            },
+            {
+              "type": "text",
+              "text": ". So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": " matches "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DE"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB = DE = 26"
+            },
+            {
+              "type": "text",
+              "text": " m."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy this is clever: Siti measured "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DE"
+            },
+            {
+              "type": "text",
+              "text": " on dry land, but it is equal to the width across the river."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 15 ÷ 5 = 3 = 24 ÷ 8, so the ratios agree. (b) If Siti walked 40 m to C and only 10 m more to D, the triangles would be similar with k = 40 ÷ 10 = 4, not congruent, and AB would be 4 × DE. With equal walks, k = 1."
+    },
+    {
+      "stable_key": "g2-25-recall-river",
+      "position": 15,
+      "type": "active_recall",
+      "title": "Quick check: a river survey",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "As in Example 5(b), Rina stands at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": ", opposite a tree "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " on the other bank. She walks 36 m along the bank to a stick "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": ", then 12 m more in the same direction to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "D"
+        },
+        {
+          "type": "text",
+          "text": ". She turns at right angles, away from the river, and walks 7 m to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E"
+        },
+        {
+          "type": "text",
+          "text": ", where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " are in a straight line. Find the width "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " of the river, in m. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "21",
+        "canonical_latex": "21",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "\\triangle BAC \\sim \\triangle EDC"
+        },
+        {
+          "type": "text",
+          "text": " by AA (right angles at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "D"
+        },
+        {
+          "type": "text",
+          "text": ", and vertically opposite angles at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": "). So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{AB}{DE} = \\frac{AC}{DC} = \\frac{36}{12} = 3"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = 3 \\times 7 = 21"
+        },
+        {
+          "type": "text",
+          "text": " m. A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{7}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", which uses "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{DC}{AC}"
+        },
+        {
+          "type": "text",
+          "text": " the wrong way up. Another is 28, which uses "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AD = 48"
+        },
+        {
+          "type": "text",
+          "text": " instead of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC = 36"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-25-scholarship-example",
+      "position": 16,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): a lamp post and a moving shadow",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A lamp post stands on level ground. Budi is 1.5 m tall. When he stands 4 m from the foot of the lamp post, his shadow is 2 m long.\n(a) Find the height of the lamp.\n(b) Budi walks 2 m further away from the lamp post, in a straight line. Find the length of his new shadow.\n(c) How far from the lamp post must Budi stand so that his shadow is 4 m long?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Draw a sketch. Let "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L"
+            },
+            {
+              "type": "text",
+              "text": " be the top of the lamp, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " the foot of the post, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " Budi's feet, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "H"
+            },
+            {
+              "type": "text",
+              "text": " the top of his head and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "T"
+            },
+            {
+              "type": "text",
+              "text": " the tip of his shadow. The light ray goes from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L"
+            },
+            {
+              "type": "text",
+              "text": " over "
+            },
+            {
+              "type": "inline_math",
+              "latex": "H"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "T"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\n"
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle THB \\sim \\triangle TLP"
+            },
+            {
+              "type": "text",
+              "text": ": the angle at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "T"
+            },
+            {
+              "type": "text",
+              "text": " is shared, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle TBH = \\angle TPL = 90^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". So AA."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy this is a triangle inside a triangle: Budi is like "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DE"
+            },
+            {
+              "type": "text",
+              "text": " parallel to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC"
+            },
+            {
+              "type": "text",
+              "text": " in the lesson on similar triangles (a triangle inside a triangle). Use whole sides: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "TP = 4 + 2 = 6"
+            },
+            {
+              "type": "text",
+              "text": " m, not 4 m."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Let the lamp be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": " m tall. Height over distance from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "T"
+            },
+            {
+              "type": "text",
+              "text": ":"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{h}{6} = \\frac{1.5}{2} \\quad\\Rightarrow\\quad h = 6 \\times 0.75 = 4.5 \\text{ m}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Now Budi is 6 m from the post. Let the new shadow be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s"
+            },
+            {
+              "type": "text",
+              "text": " m. Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "TP = 6 + s"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{1.5}{s} = \\frac{4.5}{6 + s}"
+            },
+            {
+              "type": "text",
+              "text": "Cross-multiply and solve."
+            },
+            {
+              "type": "display_math",
+              "latex": "1.5(6 + s) = 4.5s \\quad\\Rightarrow\\quad 9 + 1.5s = 4.5s \\quad\\Rightarrow\\quad 9 = 3s \\quad\\Rightarrow\\quad s = 3 \\text{ m}"
+            },
+            {
+              "type": "text",
+              "text": "Why the shadow grows: further from the lamp, the light ray is lower, so it reaches the ground further away."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Let the distance be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " m. The shadow is 4 m, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "TP = d + 4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{1.5}{4} = \\frac{4.5}{d + 4}"
+            },
+            {
+              "type": "text",
+              "text": "4.5 is 3 times 1.5, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d + 4"
+            },
+            {
+              "type": "text",
+              "text": " is 3 times 4: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d + 4 = 12"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d = 8"
+            },
+            {
+              "type": "text",
+              "text": " m."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 4.5 ÷ 6 = 0.75 = 1.5 ÷ 2. (b) 4.5 ÷ (6 + 3) = 0.5 = 1.5 ÷ 3. (c) 4.5 ÷ 12 = 0.375 = 1.5 ÷ 4. The lamp, 4.5 m, is taller than Budi, and his shadow gets longer as he walks away (2 m, then 3 m, then 4 m), so the answers make sense."
+    },
+    {
+      "stable_key": "g2-25-exam-tips",
+      "position": 17,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Scale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : n"
+        },
+        {
+          "type": "text",
+          "text": "\": both parts have the same unit. Real = plan "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\times n"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"Give your answer in m\" or \"in km\": change the unit at the end, and write the unit you used.\n• \"At the same time\": the sun's rays are parallel, so the shadow triangles are similar.\n• \"Explain why\": name the two triangles, give the equal angles or sides with reasons, and name the test (AA, SAS, ASA or SSS)."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. Draw a sketch with letters, even if the question has a diagram. Write the similarity statement, then the ratio equation, then the answer with its unit."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Put your answer back: the two ratios must be equal.\n2. Size check: real lengths are longer than plan lengths; a taller object has a longer shadow at the same time.\n3. Unit check: for areas, use 10000 cm² = 1 m² and 1000000 m² = 1 km²."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTyping answers. Type the number only, without units. Do not put dots, commas or spaces inside big numbers: type 240000, not 240.000. For a decimal, you can type a point or a comma, such as 1.5 or 1,5."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-25-recall-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: a shadow under a lamp",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A lamp is 6 m above level ground. A girl 1.5 m tall stands 9 m from the foot of the lamp post. Find the length of her shadow, in m. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Let the shadow be "
+        },
+        {
+          "type": "inline_math",
+          "latex": "s"
+        },
+        {
+          "type": "text",
+          "text": " m. The small triangle (girl and shadow) is similar to the big triangle (lamp post and the ground from its foot to the shadow tip), so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1.5}{s} = \\frac{6}{9 + s}"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.5(9 + s) = 6s"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "13.5 + 1.5s = 6s"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "13.5 = 4.5s"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "s = 3"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\div 12 = 0.5 = 1.5 \\div 3"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 2.25, which uses "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1.5}{s} = \\frac{6}{9}"
+        },
+        {
+          "type": "text",
+          "text": " and forgets that the big triangle's base is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 + s"
+        },
+        {
+          "type": "text",
+          "text": ", not 9."
         }
       ]
     },
     {
       "stable_key": "g2-lesson-05-summary",
-      "position": 8,
+      "position": 19,
       "type": "summary",
-      "title": "Lesson checklist",
+      "title": "Summary: problems with congruence and similarity on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Shadows at the same time, plans, maps and models are similar figures. Write a proportion between corresponding measurements, or use the scale 1 : n."
+          "text": "Plans, maps, models, photos, shadows, mirrors and surveys all give similar (or congruent) figures. Find the two figures and match their parts."
         },
         {
           "type": "text",
-          "text": "Convert to the same unit before using a scale, multiply by n for real lengths and divide by n for plan lengths, and use n² only for areas."
+          "text": "\n\nScale "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : n"
+        },
+        {
+          "type": "text",
+          "text": ": real = plan "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\times n"
+        },
+        {
+          "type": "text",
+          "text": ", plan = real "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\div n"
+        },
+        {
+          "type": "text",
+          "text": ", in the same unit. Areas use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n^2"
+        },
+        {
+          "type": "text",
+          "text": ". Remember 1 m² = 10000 cm² and 1 km² = 1000000 m²."
+        },
+        {
+          "type": "text",
+          "text": "\n\nShadows at the same time and objects seen in a mirror make similar right-angled triangles (AA). Write height over ground distance for each."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSurveys: equal walks give congruent triangles (ASA), so the width equals the length you measure. Unequal walks give similar triangles, so multiply by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nA lamp and a shadow: a triangle inside a triangle. Use the whole base, distance plus shadow, and solve the equation."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck: the ratios agree, the sizes are sensible and the units are the ones asked for."
         }
       ]
     }
@@ -215,8 +2057,8 @@
       "asset_key": "g2-lesson-05-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g2-lesson-05-scale-r3.svg",
-      "alt_text": "Two triangles, each with an upright, its shadow along level ground and a dashed sun ray. The pole is marked 1.8 m and its shadow 2.4 m. The tree is marked h. The second shadow is marked 14 m. A right angle is shown with a corner mark at the foot of the tree. Not drawn to scale.",
+      "path": "assets/g2-lesson-05-diagram-r4.svg",
+      "alt_text": "Two triangles, each with an upright, its shadow along level ground and a dashed sun ray. The girl is marked 1.6 m and her shadow 2 m. The tree is marked h. The second shadow is marked 15 m. A right angle is shown with a corner mark at each foot. One arc in each triangle marks the equal angle of the sun ray with the ground. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-similarity-svg-v1",
         "diagram_kind": "shadow",
@@ -224,43 +2066,43 @@
         "template": "shadow_pair",
         "inputs": {
           "height": {
-            "value": 1.8,
+            "value": 1.6,
             "unit": "m"
           },
           "shadow": {
-            "value": 2.4,
+            "value": 2,
             "unit": "m"
           },
           "other_shadow": {
-            "value": 14,
+            "value": 15,
             "unit": "m"
           },
           "names": [
-            "pole",
+            "girl",
             "tree"
-          ]
+          ],
+          "possessive": "her"
         },
         "not_to_scale": true,
         "dimensions": {
           "height": {
-            "value": 1.8,
+            "value": 1.6,
             "unit": "m"
           },
           "shadow": {
-            "value": 2.4,
+            "value": 2,
             "unit": "m"
           },
-          "other_shadow": 14.0
+          "other_shadow": 15.0
         },
         "forbidden_visible_labels": [
-          "10.5",
-          "10.50",
-          "5.8",
-          "5.83"
+          "12",
+          "7.5",
+          "7.50"
         ],
         "forbidden_label_exemptions": [
           {
-            "value": "14",
+            "value": "15",
             "reason": "equals a stated value shown on the diagram"
           }
         ],
@@ -284,36 +2126,36 @@
         },
         "viewbox": [
           600.0,
-          394.0
+          510.0
         ],
         "points": {
           "S1": [
-            50.0,
-            270.3
+            91.69,
+            221.0
           ],
           "F1": [
-            98.98,
-            270.3
+            146.69,
+            221.0
           ],
           "T1": [
-            98.98,
-            233.56
+            146.69,
+            177.0
           ],
           "S2": [
-            206.74,
-            270.3
+            66.94,
+            386.0
           ],
           "F2": [
-            492.48,
-            270.3
+            479.44,
+            386.0
           ],
           "T2": [
-            492.48,
+            479.44,
             56.0
           ],
           "PadR": [
-            550.0,
-            270.3
+            533.06,
+            386.0
           ]
         },
         "segments": [
@@ -368,11 +2210,77 @@
               "T2"
             ],
             "marker_size": 16
+          },
+          {
+            "vertex": "F1",
+            "arms": [
+              "S1",
+              "T1"
+            ],
+            "marker_size": 14.08
+          }
+        ],
+        "angles": [
+          {
+            "vertex": "S1",
+            "arms": [
+              "F1",
+              "T1"
+            ],
+            "marker_key": "sun-first",
+            "drawn_degrees": 38.66
+          },
+          {
+            "vertex": "S2",
+            "arms": [
+              "F2",
+              "T2"
+            ],
+            "marker_key": "sun-second",
+            "drawn_degrees": 38.66
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "sun-first",
+            "center": [
+              91.69,
+              221.0
+            ],
+            "radius": 27.5,
+            "start_ray_point": [
+              146.69,
+              221.0
+            ],
+            "end_ray_point": [
+              146.69,
+              177.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "sun-second",
+            "center": [
+              66.94,
+              386.0
+            ],
+            "radius": 38.0,
+            "start_ray_point": [
+              479.44,
+              386.0
+            ],
+            "end_ray_point": [
+              479.44,
+              56.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
           }
         ],
         "labels": [
           {
-            "text": "1.8 m",
+            "text": "1.6 m",
             "target": "segment:F1T1"
           },
           {
@@ -380,15 +2288,15 @@
             "target": "segment:F2T2"
           },
           {
-            "text": "2.4 m",
+            "text": "2 m",
             "target": "segment:S1F1"
           },
           {
-            "text": "14 m",
+            "text": "15 m",
             "target": "segment:S2F2"
           },
           {
-            "text": "pole",
+            "text": "girl",
             "target": "caption:first-name"
           },
           {
@@ -403,7 +2311,7 @@
               "first",
               "second"
             ],
-            "value": 5.8333
+            "value": 7.5
           },
           {
             "type": "to_scale",
@@ -413,45 +2321,664 @@
                   "F1",
                   "T1"
                 ],
-                1.8
+                1.6
               ],
               [
                 [
                   "S1",
                   "F1"
                 ],
-                2.4
+                2.0
               ],
               [
                 [
                   "S2",
                   "F2"
                 ],
-                14.0
+                15.0
               ],
               [
                 [
                   "F2",
                   "T2"
                 ],
-                10.500000000000002
+                12.0
               ]
+            ]
+          },
+          {
+            "type": "matching_angles",
+            "angles": [
+              "sun-first",
+              "sun-second"
+            ],
+            "figures": [
+              "first",
+              "second"
             ]
           }
         ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "33d5f6ac75e79b093a088cae65b8689672864b43a96d831d7c942152c074ff92",
+      "sha256": "77b243683bc83391832194a60f9e30628d69ec5f641f67483c593cf11b0cf567",
       "width": 600,
-      "height": 394
+      "height": 510
+    },
+    {
+      "asset_key": "g2-lesson-05-mirror",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g2-lesson-05-mirror-r4.svg",
+      "alt_text": "A mirror on level ground between a student and a flagpole, with a right angle shown by a corner mark at the student's feet and at the foot of the flagpole. The student's eye is marked 1.5 m above the ground. Along the ground, the distance from the student to the mirror is marked 3 m and the distance from the mirror to the flagpole is marked 18 m. The flagpole height is marked h. Dashed lines join the eye to the mirror and the mirror to the top of the flagpole, and one arc on each side of the mirror marks equal angles. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-similarity-svg-v1",
+        "diagram_kind": "mirror",
+        "lesson_key": "g2-lesson-05",
+        "template": "mirror_method",
+        "inputs": {
+          "eye": {
+            "value": 1.5,
+            "unit": "m"
+          },
+          "near": {
+            "value": 3,
+            "unit": "m"
+          },
+          "far": {
+            "value": 18,
+            "unit": "m"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "eye": {
+            "value": 1.5,
+            "unit": "m"
+          },
+          "near": {
+            "value": 3,
+            "unit": "m"
+          },
+          "far": {
+            "value": 18,
+            "unit": "m"
+          }
+        },
+        "forbidden_visible_labels": [
+          "9",
+          "6"
+        ],
+        "unknowns": [
+          {
+            "target": "segment:BT",
+            "label": "h"
+          }
+        ],
+        "figures": {
+          "student": [
+            "F",
+            "E",
+            "M"
+          ],
+          "pole": [
+            "B",
+            "T",
+            "M"
+          ]
+        },
+        "viewbox": [
+          600.0,
+          329.0
+        ],
+        "points": {
+          "F": [
+            126.67,
+            224.83
+          ],
+          "E": [
+            126.67,
+            196.69
+          ],
+          "M": [
+            182.94,
+            224.83
+          ],
+          "B": [
+            520.61,
+            224.83
+          ],
+          "T": [
+            520.61,
+            56.0
+          ],
+          "PadL": [
+            40.0,
+            224.83
+          ],
+          "PadR": [
+            560.0,
+            224.83
+          ]
+        },
+        "segments": [
+          {
+            "key": "FE",
+            "from": "F",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "FM",
+            "from": "F",
+            "to": "M",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "MB",
+            "from": "M",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BT",
+            "from": "B",
+            "to": "T",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "EM",
+            "from": "E",
+            "to": "M",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "MT",
+            "from": "M",
+            "to": "T",
+            "hidden": true,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [
+          {
+            "vertex": "F",
+            "arms": [
+              "E",
+              "M"
+            ],
+            "marker_size": 14
+          },
+          {
+            "vertex": "B",
+            "arms": [
+              "M",
+              "T"
+            ],
+            "marker_size": 16
+          }
+        ],
+        "angles": [
+          {
+            "vertex": "M",
+            "arms": [
+              "F",
+              "E"
+            ],
+            "marker_key": "mirror-near",
+            "drawn_degrees": 26.57
+          },
+          {
+            "vertex": "M",
+            "arms": [
+              "B",
+              "T"
+            ],
+            "marker_key": "mirror-far",
+            "drawn_degrees": 26.56
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "mirror-near",
+            "center": [
+              182.94,
+              224.83
+            ],
+            "radius": 30.0,
+            "start_ray_point": [
+              126.67,
+              224.83
+            ],
+            "end_ray_point": [
+              126.67,
+              196.69
+            ],
+            "large_arc": 0,
+            "sweep": 1
+          },
+          {
+            "marker_key": "mirror-far",
+            "center": [
+              182.94,
+              224.83
+            ],
+            "radius": 30.0,
+            "start_ray_point": [
+              520.61,
+              224.83
+            ],
+            "end_ray_point": [
+              520.61,
+              56.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "1.5 m",
+            "target": "segment:FE"
+          },
+          {
+            "text": "h",
+            "target": "segment:BT"
+          },
+          {
+            "text": "3 m",
+            "target": "segment:FM"
+          },
+          {
+            "text": "18 m",
+            "target": "segment:MB"
+          },
+          {
+            "text": "eye",
+            "target": "caption:eye"
+          },
+          {
+            "text": "flagpole",
+            "target": "caption:pole"
+          },
+          {
+            "text": "mirror",
+            "target": "caption:mirror"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "similar",
+            "figures": [
+              "student",
+              "pole"
+            ],
+            "value": 6.0
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "F",
+              "M",
+              "B"
+            ]
+          },
+          {
+            "type": "to_scale",
+            "lengths": [
+              [
+                [
+                  "F",
+                  "E"
+                ],
+                1.5
+              ],
+              [
+                [
+                  "F",
+                  "M"
+                ],
+                3.0
+              ],
+              [
+                [
+                  "M",
+                  "B"
+                ],
+                18.0
+              ],
+              [
+                [
+                  "B",
+                  "T"
+                ],
+                9.0
+              ]
+            ]
+          },
+          {
+            "type": "matching_angles",
+            "angles": [
+              "mirror-near",
+              "mirror-far"
+            ],
+            "figures": [
+              "student",
+              "pole"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "47921d1f2a7ba7c5441cd284c56232b7f905460bd27c79b02d6afe8af7be58e5",
+      "width": 600,
+      "height": 329
+    },
+    {
+      "asset_key": "g2-lesson-05-river",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g2-lesson-05-river-r4.svg",
+      "alt_text": "Two similar triangles with their bases level. The smaller has a baseline marked 8 m and an offset marked 5 m. The larger lies across a shaded river, with a baseline marked 24 m along one bank, and its corresponding side across the river is marked w. One arc in each triangle marks the equal angles at the left end of the baselines. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-similarity-svg-v1",
+        "diagram_kind": "survey",
+        "lesson_key": "g2-lesson-05",
+        "template": "river_survey",
+        "inputs": {
+          "small_base": {
+            "value": 8,
+            "unit": "m"
+          },
+          "large_base": {
+            "value": 24,
+            "unit": "m"
+          },
+          "offset": {
+            "value": 5,
+            "unit": "m"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "small_base": {
+            "value": 8,
+            "unit": "m"
+          },
+          "large_base": {
+            "value": 24,
+            "unit": "m"
+          },
+          "offset": {
+            "value": 5,
+            "unit": "m"
+          }
+        },
+        "forbidden_visible_labels": [
+          "15",
+          "3"
+        ],
+        "unknowns": [
+          {
+            "target": "segment:T2T3",
+            "label": "w"
+          }
+        ],
+        "forbid_right_angle_marker": true,
+        "figures": {
+          "first": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "second": [
+            "T1",
+            "T2",
+            "T3"
+          ]
+        },
+        "viewbox": [
+          600.0,
+          347.0
+        ],
+        "points": {
+          "S1": [
+            30.0,
+            246.91
+          ],
+          "S2": [
+            138.22,
+            246.91
+          ],
+          "S3": [
+            138.22,
+            179.27
+          ],
+          "T1": [
+            219.38,
+            246.91
+          ],
+          "T2": [
+            544.03,
+            246.91
+          ],
+          "T3": [
+            544.03,
+            44.0
+          ],
+          "BankA": [
+            209.64,
+            246.91
+          ],
+          "BankB": [
+            570.0,
+            246.91
+          ],
+          "BankC": [
+            570.0,
+            44.0
+          ],
+          "BankD": [
+            209.64,
+            44.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "S1S2",
+            "from": "S1",
+            "to": "S2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "S2S3",
+            "from": "S2",
+            "to": "S3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "S3S1",
+            "from": "S3",
+            "to": "S1",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T1T2",
+            "from": "T1",
+            "to": "T2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T2T3",
+            "from": "T2",
+            "to": "T3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T3T1",
+            "from": "T3",
+            "to": "T1",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "angles": [
+          {
+            "vertex": "S1",
+            "arms": [
+              "S2",
+              "S3"
+            ],
+            "marker_key": "base-first",
+            "drawn_degrees": 32.01
+          },
+          {
+            "vertex": "T1",
+            "arms": [
+              "T2",
+              "T3"
+            ],
+            "marker_key": "base-second",
+            "drawn_degrees": 32.01
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "base-first",
+            "center": [
+              30.0,
+              246.91
+            ],
+            "radius": 30.0,
+            "start_ray_point": [
+              138.22,
+              246.91
+            ],
+            "end_ray_point": [
+              138.22,
+              179.27
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "base-second",
+            "center": [
+              219.38,
+              246.91
+            ],
+            "radius": 30.0,
+            "start_ray_point": [
+              544.03,
+              246.91
+            ],
+            "end_ray_point": [
+              544.03,
+              44.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "8 m",
+            "target": "segment:S1S2"
+          },
+          {
+            "text": "5 m",
+            "target": "segment:S2S3"
+          },
+          {
+            "text": "24 m",
+            "target": "segment:T1T2"
+          },
+          {
+            "text": "w",
+            "target": "segment:T2T3"
+          },
+          {
+            "text": "river",
+            "target": "caption:river"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "similar",
+            "figures": [
+              "first",
+              "second"
+            ],
+            "value": 3.0
+          },
+          {
+            "type": "to_scale",
+            "lengths": [
+              [
+                [
+                  "S1",
+                  "S2"
+                ],
+                8.0
+              ],
+              [
+                [
+                  "S2",
+                  "S3"
+                ],
+                5.0
+              ],
+              [
+                [
+                  "T1",
+                  "T2"
+                ],
+                24.0
+              ],
+              [
+                [
+                  "T2",
+                  "T3"
+                ],
+                15.0
+              ]
+            ]
+          },
+          {
+            "type": "matching_angles",
+            "angles": [
+              "base-first",
+              "base-second"
+            ],
+            "figures": [
+              "first",
+              "second"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "f675743b6e199007383c5226abe3dfccf2cb2323ade69ecfe7b84d9f98fe13d7",
+      "width": 600,
+      "height": 347
     }
   ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-13T20:00:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-similarity-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026); three diagrams drawn with nextscholar-similarity-svg-v1. Awaiting founder approval and Mathematics and editorial review."
   }
 }

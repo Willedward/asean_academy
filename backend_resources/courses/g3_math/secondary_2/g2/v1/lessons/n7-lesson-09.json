@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-n7",
   "status": "draft",
@@ -8,37 +8,205 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-15T16:00:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Awaiting Mathematics and editorial review."
+    "review_notes": "Revision 3: full lesson notes rewritten to the pilot standard (December 2026); a graph of the roots added with nextscholar-data-chart-svg-v1. Awaiting founder approval and Mathematics and editorial review."
   },
   "stable_key": "n7-lesson-09",
   "position": 5,
   "title": "Quadratic equations by factorisation",
-  "summary": "Rearrange quadratic equations, factorise them and apply the zero-product rule to obtain and check both roots.",
+  "summary": "Solve quadratic equations by making one side zero, factorising (common factors, special forms and splitting the middle term) and using the zero-product rule, then solve word problems, rejecting roots that make no sense and checking every root by hand.",
   "outcomes": [
     "7.9"
   ],
   "prerequisite_lessons": [
     "n7-lesson-08"
   ],
-  "estimated_minutes": 60,
+  "estimated_minutes": 70,
   "objectives": [
-    "Write a quadratic equation with zero on one side.",
-    "Factorise monic and simple non-monic quadratic expressions.",
-    "Use the zero-product rule and verify both roots."
+    "Explain the zero-product rule, and rearrange a quadratic equation so that one side is zero without losing a root.",
+    "Solve quadratic equations by factorising, including common factors, the difference of two squares, perfect squares and quadratics with a number in front of x².",
+    "Form and solve quadratic equations from areas, integers, heights and sharing or speed problems, reject roots that make no sense and check every root by substitution."
   ],
   "sections": [
     {
       "stable_key": "n7-09-explanation-1",
       "position": 1,
       "type": "explanation",
-      "title": "Prepare the equation",
+      "title": "Key ideas: why factorising solves a quadratic equation",
       "blocks": [
         {
           "type": "text",
-          "text": "Factorisation solves a quadratic equation only after every term has been moved to one side and the other side is zero. Collect like terms and order the expression by descending powers. This prevents factoring an expression that is not equivalent to the original equation."
+          "text": "A quadratic equation has an "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " term and no higher power, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 8x + 15 = 0"
+        },
+        {
+          "type": "text",
+          "text": ". It usually has two solutions. The solutions are also called roots."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe key fact is the zero-product rule:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{if } A \\times B = 0, \\text{ then } A = 0 \\text{ or } B = 0"
+        },
+        {
+          "type": "text",
+          "text": "Why it is true: if neither number were 0, their product could not be 0. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 5 = 15"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2 \\times 4 = -8"
+        },
+        {
+          "type": "text",
+          "text": ". Only a 0 can make the product 0."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSo, if we write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 8x + 15"
+        },
+        {
+          "type": "text",
+          "text": " as a product, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 3)(x - 5)"
+        },
+        {
+          "type": "text",
+          "text": ", the equation "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 3)(x - 5) = 0"
+        },
+        {
+          "type": "text",
+          "text": " tells us that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x - 3 = 0"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x - 5 = 0"
+        },
+        {
+          "type": "text",
+          "text": ". That gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 5"
+        },
+        {
+          "type": "text",
+          "text": ". Two simple linear equations replace one hard quadratic."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy the right side must be 0: the rule only works for 0. If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A \\times B = 6"
+        },
+        {
+          "type": "text",
+          "text": ", then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " could be 2 and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " could be 3, or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " could be 12 and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " could be 0.5, and so on. You learn nothing about each factor. That is why we always make one side 0 first."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck by substituting: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3^2 - 8 \\times 3 + 15 = 9 - 24 + 15 = 0"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5^2 - 8 \\times 5 + 15 = 25 - 40 + 15 = 0"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
@@ -46,11 +214,151 @@
       "stable_key": "n7-09-explanation-2",
       "position": 2,
       "type": "explanation",
-      "title": "Factorise systematically",
+      "title": "Prepare the equation: make one side zero",
       "blocks": [
         {
           "type": "text",
-          "text": "For x²+bx+c, find two numbers whose sum is b and product is c. For a non-monic quadratic, use a suitable splitting or grouping method. Always expand the proposed factors mentally to verify the middle and constant terms."
+          "text": "Before you factorise, move every term to one side, so the other side is 0. Collect like terms and write the powers in order: the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " term, then the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " term, then the number."
+        },
+        {
+          "type": "display_math",
+          "latex": "x^2 + 2x = 15 \\quad\\Rightarrow\\quad x^2 + 2x - 15 = 0"
+        },
+        {
+          "type": "display_math",
+          "latex": "(x + 2)(x - 3) = 14 \\quad\\Rightarrow\\quad x^2 - x - 6 = 14 \\quad\\Rightarrow\\quad x^2 - x - 20 = 0"
+        },
+        {
+          "type": "text",
+          "text": "In the second example, the brackets are not equal to 0, so you must expand them, collect terms, and factorise again."
+        },
+        {
+          "type": "text",
+          "text": "\n\nKeep the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " term positive. If you get "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-x^2 + 5x - 6 = 0"
+        },
+        {
+          "type": "text",
+          "text": ", multiply every term by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 5x + 6 = 0"
+        },
+        {
+          "type": "text",
+          "text": ". This does not change the roots, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0 \\times (-1) = 0"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nYou may divide every term by a number, such as 3, to make it simpler. But never divide by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". In "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 = 7x"
+        },
+        {
+          "type": "text",
+          "text": ", dividing by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 7"
+        },
+        {
+          "type": "text",
+          "text": " and loses the root "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ". Why: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " might be 0, and you cannot divide by 0. Instead, write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 7x = 0"
+        },
+        {
+          "type": "text",
+          "text": " and take out the common factor: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x(x - 7) = 0"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
@@ -58,23 +366,247 @@
       "stable_key": "n7-09-explanation-3",
       "position": 3,
       "type": "explanation",
-      "title": "Apply the zero-product rule",
+      "title": "Factorise, then use the rule",
       "blocks": [
         {
           "type": "text",
-          "text": "If AB = 0, then A = 0 or B = 0. Set each linear factor equal to zero and solve, keeping both roots unless a stated context excludes one. Substitute each root into the original equation, especially when rearrangement occurred."
+          "text": "You learnt how to factorise quadratics in an earlier lesson. Choose the method by looking at the expression:\n• A common factor: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 7x = x(x - 7)"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x^2 - 12x - 36 = 3(x^2 - 4x - 12)"
+        },
+        {
+          "type": "text",
+          "text": ".\n• The difference of two squares: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 49 = (x - 7)(x + 7)"
+        },
+        {
+          "type": "text",
+          "text": ".\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + bx + c"
+        },
+        {
+          "type": "text",
+          "text": ": find two numbers with product "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " and sum "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ". For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 2x - 3"
+        },
+        {
+          "type": "text",
+          "text": ", the numbers are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3"
+        },
+        {
+          "type": "text",
+          "text": " and 1, so it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 3)(x + 1)"
+        },
+        {
+          "type": "text",
+          "text": ".\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax^2 + bx + c"
+        },
+        {
+          "type": "text",
+          "text": " with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a \\ne 1"
+        },
+        {
+          "type": "text",
+          "text": ": split the middle term (see later in this lesson)."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThen set each factor equal to 0. The factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 1)"
+        },
+        {
+          "type": "text",
+          "text": " gives the root "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -1"
+        },
+        {
+          "type": "text",
+          "text": ", not 1. Why: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x + 1 = 0"
+        },
+        {
+          "type": "text",
+          "text": " means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -1"
+        },
+        {
+          "type": "text",
+          "text": ". The sign of the root is the opposite of the sign in the bracket."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n7-lesson-09-roots"
+        },
+        {
+          "type": "text",
+          "text": "You saw in the quadratic graphs lesson that the graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x^2 - 2x - 3"
+        },
+        {
+          "type": "text",
+          "text": " crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": ". So the roots of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 2x - 3 = 0"
+        },
+        {
+          "type": "text",
+          "text": " are the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinates of those points: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -1"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ". Solving the equation finds them exactly, without drawing."
         }
       ]
     },
     {
-      "stable_key": "n7-09-errors",
+      "stable_key": "n7-09-method",
       "position": 4,
       "type": "explanation",
-      "title": "Common errors",
+      "title": "A method that works every time",
       "blocks": [
         {
           "type": "text",
-          "text": "Do not factorise until one side is zero: x² + 2x = 15 cannot be solved as x(x + 2) = 15 by setting each factor to 15. Do not divide both sides by x, because that loses the root x = 0. Remember the signs: the factor (x + 5) gives the root x = −5, not 5."
+          "text": "Step 1. Make one side 0. Expand brackets, collect like terms, and write the terms in order, with a positive "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " term.\nStep 2. Take out any common factor. Divide by a number if it helps, but never by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 3. Factorise into two brackets. Expand them in your head to check.\nStep 4. Set each factor equal to 0 and solve. Write both roots: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\ldots"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\ldots"
+        },
+        {
+          "type": "text",
+          "text": "\".\nStep 5. Check each root by substituting it into the original equation.\nStep 6. In a word problem, reject any root that does not make sense, such as a negative length, and say why."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy check in the original equation: if you made a mistake when rearranging, a check in your own working will not find it."
         }
       ]
     },
@@ -82,11 +614,31 @@
       "stable_key": "n7-09-example-1",
       "position": 5,
       "type": "worked_example",
-      "title": "Worked example: solve a monic quadratic",
+      "title": "Example 1 (basic): solve a factorised or simple quadratic",
       "prompt": [
         {
           "type": "text",
-          "text": "Solve x² − 8x + 15 = 0."
+          "text": "Solve:\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 3)(x + 5) = 0"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 8x + 15 = 0"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x(2x - 7) = 0"
         }
       ],
       "steps": [
@@ -95,53 +647,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Find two numbers with sum −8 and product 15: −3 and −5."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "(x-3)(x-5)=0"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "x-3=0\\ \\text{ or }\\ x-5=0\\quad\\Rightarrow\\quad x=3\\ \\text{ or }\\ x=5"
-            }
-          ]
-        }
-      ],
-      "verification_note": "Both roots work: 9 − 24 + 15 = 0 and 25 − 40 + 15 = 0."
-    },
-    {
-      "stable_key": "n7-09-example-2",
-      "position": 6,
-      "type": "worked_example",
-      "title": "Worked example: rearrange first",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Solve x² + 2x = 15."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Subtract 15 so that one side is zero."
+              "text": "(a) The product is 0, so one of the factors is 0."
             },
             {
               "type": "display_math",
-              "latex": "x^2+2x-15=0"
+              "latex": "x - 3 = 0 \\ \\text{ or } \\ x + 5 = 0 \\quad\\Rightarrow\\quad x = 3 \\ \\text{ or } \\ x = -5"
             }
           ]
         },
@@ -150,11 +660,35 @@
           "content": [
             {
               "type": "text",
-              "text": "Find two numbers with sum 2 and product −15: 5 and −3."
+              "text": "(b) Find two numbers with product 15 and sum "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-8"
+            },
+            {
+              "type": "text",
+              "text": ". The product is positive and the sum is negative, so both numbers are negative: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-5"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "(x+5)(x-3)=0"
+              "latex": "(x - 3)(x - 5) = 0 \\quad\\Rightarrow\\quad x = 3 \\ \\text{ or } \\ x = 5"
             }
           ]
         },
@@ -162,80 +696,86 @@
           "position": 3,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=-5\\ \\text{ or }\\ x=3"
-            }
-          ]
-        }
-      ],
-      "verification_note": "Substitution gives 25 − 10 = 15 and 9 + 6 = 15."
-    },
-    {
-      "stable_key": "n7-09-example-3",
-      "position": 7,
-      "type": "worked_example",
-      "title": "Worked example: a non-monic quadratic",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Solve 2x² + 5x − 3 = 0."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
+              "type": "text",
+              "text": "(c) The factors are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
             {
               "type": "text",
-              "text": "Multiply a and c: 2 × (−3) = −6. Find two numbers with product −6 and sum 5: 6 and −1. Use them to split 5x."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x - 7"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "2x^2+6x-x-3=0"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Factorise in pairs, then take out the common bracket."
+              "latex": "x = 0 \\ \\text{ or } \\ 2x - 7 = 0 \\quad\\Rightarrow\\quad x = 0 \\ \\text{ or } \\ x = \\frac{7}{2} = 3.5"
             },
             {
-              "type": "display_math",
-              "latex": "2x(x+3)-1(x+3)=0\\quad\\Rightarrow\\quad(2x-1)(x+3)=0"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
+              "type": "text",
+              "text": "Why "
+            },
             {
-              "type": "display_math",
-              "latex": "2x-1=0\\ \\text{ or }\\ x+3=0\\quad\\Rightarrow\\quad x=\\tfrac12\\ \\text{ or }\\ x=-3"
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": " counts: the factor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " is 0 when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": ", and then the whole product is 0. It is a real root."
             }
           ]
         }
       ],
-      "verification_note": "Check: 2(½)² + 5(½) − 3 = 0.5 + 2.5 − 3 = 0 and 2(9) − 15 − 3 = 0. Expanding (2x − 1)(x + 3) gives 2x² + 5x − 3."
+      "verification_note": "(a) x = 3: 0 × 8 = 0; x = −5: (−8) × 0 = 0. (b) 9 − 24 + 15 = 0 and 25 − 40 + 15 = 0. (c) x = 3.5: 3.5 × (7 − 7) = 0."
     },
     {
       "stable_key": "n7-09-recall",
-      "position": 8,
+      "position": 6,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: the larger root",
       "prompt": [
         {
           "type": "text",
-          "text": "Solve (x + 1)(x − 9) = 0 and enter the larger root."
+          "text": "Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 2x - 24 = 0"
+        },
+        {
+          "type": "text",
+          "text": " by factorising. Enter the larger root only. Type one number, not both roots."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "9",
-        "canonical_latex": "9",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -244,26 +784,2933 @@
       "feedback": [
         {
           "type": "text",
-          "text": "x + 1 = 0 gives x = −1 and x − 9 = 0 gives x = 9, so the larger root is 9."
+          "text": "Find two numbers with product "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-24"
+        },
+        {
+          "type": "text",
+          "text": " and sum "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6"
+        },
+        {
+          "type": "text",
+          "text": " and 4. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 6)(x + 4) = 0"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 6"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -4"
+        },
+        {
+          "type": "text",
+          "text": ". The larger root is 6. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "36 - 12 - 24 = 0"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 4, which takes the number in the bracket "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 4)"
+        },
+        {
+          "type": "text",
+          "text": " without changing its sign."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-09-example-2",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 2: rearrange first",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Solve:\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 2x = 15"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 = 7x"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 7x + 16 = 4"
+        },
+        {
+          "type": "text",
+          "text": "\n(d) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 2)(x - 3) = 14"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Subtract 15 so that one side is 0. Then find two numbers with product "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-15"
+            },
+            {
+              "type": "text",
+              "text": " and sum 2: 5 and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "x^2 + 2x - 15 = 0 \\quad\\Rightarrow\\quad (x + 5)(x - 3) = 0 \\quad\\Rightarrow\\quad x = -5 \\ \\text{ or } \\ x = 3"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Subtract "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7x"
+            },
+            {
+              "type": "text",
+              "text": ". Do not divide by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ". Take out the common factor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "x^2 - 7x = 0 \\quad\\Rightarrow\\quad x(x - 7) = 0 \\quad\\Rightarrow\\quad x = 0 \\ \\text{ or } \\ x = 7"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Subtract 4. Then find two numbers with product 12 and sum "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-7"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "x^2 - 7x + 12 = 0 \\quad\\Rightarrow\\quad (x - 3)(x - 4) = 0 \\quad\\Rightarrow\\quad x = 3 \\ \\text{ or } \\ x = 4"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) The right side is 14, not 0, so expand the brackets first."
+            },
+            {
+              "type": "display_math",
+              "latex": "x^2 - 3x + 2x - 6 = 14 \\quad\\Rightarrow\\quad x^2 - x - 20 = 0"
+            },
+            {
+              "type": "text",
+              "text": "Why not set each bracket to 14: the zero-product rule works only for 0."
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find two numbers with product "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-20"
+            },
+            {
+              "type": "text",
+              "text": " and sum "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-5"
+            },
+            {
+              "type": "text",
+              "text": " and 4."
+            },
+            {
+              "type": "display_math",
+              "latex": "(x - 5)(x + 4) = 0 \\quad\\Rightarrow\\quad x = 5 \\ \\text{ or } \\ x = -4"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check in the original equations. (a) 25 − 10 = 15 and 9 + 6 = 15. (b) 0 = 0 and 49 = 49. (c) 9 − 21 + 16 = 4 and 16 − 28 + 16 = 4. (d) x = 5: 7 × 2 = 14; x = −4: (−2) × (−7) = 14."
+    },
+    {
+      "stable_key": "n7-09-recall-rearrange",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: make one side zero",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 6x + 11 = 3"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the larger root only. Type one number, not both roots."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Subtract 3: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 6x + 8 = 0"
+        },
+        {
+          "type": "text",
+          "text": ". The numbers with product 8 and sum "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6"
+        },
+        {
+          "type": "text",
+          "text": " are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 2)(x - 4) = 0"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "16 - 24 + 11 = 3"
+        },
+        {
+          "type": "text",
+          "text": ". A common mistake is to factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 6x + 11"
+        },
+        {
+          "type": "text",
+          "text": " before subtracting 3; it does not factorise, so you get stuck."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-09-example-3",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: common factors and special forms",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Solve:\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 49 = 0"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x^2 - 12x - 36 = 0"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 10x + 25 = 0"
+        },
+        {
+          "type": "text",
+          "text": "\n(d) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x^2 = 9"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) This is a difference of two squares: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2 - 7^2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "(x - 7)(x + 7) = 0 \\quad\\Rightarrow\\quad x = 7 \\ \\text{ or } \\ x = -7"
+            },
+            {
+              "type": "text",
+              "text": "Why two roots: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7^2 = 49"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-7)^2 = 49"
+            },
+            {
+              "type": "text",
+              "text": " too."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Every term is a multiple of 3, so divide every term by 3. The right side stays 0, because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0 \\div 3 = 0"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "x^2 - 4x - 12 = 0 \\quad\\Rightarrow\\quad (x - 6)(x + 2) = 0 \\quad\\Rightarrow\\quad x = 6 \\ \\text{ or } \\ x = -2"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) This is a perfect square: the numbers with product 25 and sum "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-10"
+            },
+            {
+              "type": "text",
+              "text": " are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-5"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "(x - 5)^2 = 0 \\quad\\Rightarrow\\quad x = 5"
+            },
+            {
+              "type": "text",
+              "text": "Both factors give the same root, so there is only one answer. It is called a repeated root. On a graph, the curve just touches the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-axis at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) Subtract 9 and use the difference of two squares: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4x^2 - 9 = (2x)^2 - 3^2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "(2x - 3)(2x + 3) = 0 \\quad\\Rightarrow\\quad x = \\frac{3}{2} = 1.5 \\ \\text{ or } \\ x = -\\frac{3}{2} = -1.5"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 49 − 49 = 0 for both. (b) x = 6: 108 − 72 − 36 = 0; x = −2: 12 + 24 − 36 = 0. (c) 25 − 50 + 25 = 0. (d) 4 × 1.5² = 4 × 2.25 = 9, and the same for −1.5."
+    },
+    {
+      "stable_key": "n7-09-recall-repeated",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: a repeated root",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The equation "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 12x + 36 = 0"
+        },
+        {
+          "type": "text",
+          "text": " has only one root. Find it. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The numbers with product 36 and sum "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-12"
+        },
+        {
+          "type": "text",
+          "text": " are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 6)^2 = 0"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 6"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "36 - 72 + 36 = 0"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets that the factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x - 6"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 6"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-09-errors",
+      "position": 11,
+      "type": "explanation",
+      "title": "Common mistakes (1): before and after factorising",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: factorising before one side is 0.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x(x + 2) = 15"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 15"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x + 2 = 15"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the zero-product rule only works when the product is 0. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 15"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 \\times 17 = 255"
+        },
+        {
+          "type": "text",
+          "text": ", not 15. Rearrange first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 2x - 15 = 0"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -5"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: look at the right side before you factorise. If it is not 0, move everything over."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: dividing by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 = 7x"
+        },
+        {
+          "type": "text",
+          "text": ", divide by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 7"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: this loses the root "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0^2 = 7 \\times 0"
+        },
+        {
+          "type": "text",
+          "text": " is true.\nHow to spot it: a quadratic usually has two roots. If you find only one, ask whether you lost one."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: getting the sign of the root wrong.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 5)(x - 3) = 0"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 5"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -3"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x + 5 = 0"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -5"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x - 3 = 0"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: substitute your root into its bracket: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 + 5 = 10"
+        },
+        {
+          "type": "text",
+          "text": ", not 0."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: giving only one root.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 49 = 0"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 7"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-7)^2 = 49"
+        },
+        {
+          "type": "text",
+          "text": " too, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -7"
+        },
+        {
+          "type": "text",
+          "text": " is also a root.\nHow to spot it: write both brackets and solve each one. Give one root only when both brackets are the same, or when the question rejects one."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-09-nonmonic",
+      "position": 12,
+      "type": "explanation",
+      "title": "When x² has a number in front: split the middle term",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax^2 + bx + c = 0"
+        },
+        {
+          "type": "text",
+          "text": " with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a \\ne 1"
+        },
+        {
+          "type": "text",
+          "text": ", use the method from the factorising lesson:"
+        },
+        {
+          "type": "text",
+          "text": "\n\n1. Work out "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a \\times c"
+        },
+        {
+          "type": "text",
+          "text": ".\n2. Find two numbers with product "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ac"
+        },
+        {
+          "type": "text",
+          "text": " and sum "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ".\n3. Use them to split the middle term into two terms.\n4. Factorise the first pair and the second pair, then take out the common bracket."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFor example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x^2 + 5x - 3"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ac = 2 \\times (-3) = -6"
+        },
+        {
+          "type": "text",
+          "text": ", and the numbers with product "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6"
+        },
+        {
+          "type": "text",
+          "text": " and sum 5 are 6 and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "2x^2 + 6x - x - 3 = 2x(x + 3) - 1(x + 3) = (2x - 1)(x + 3)"
+        },
+        {
+          "type": "text",
+          "text": "Why splitting works: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x - x = 5x"
+        },
+        {
+          "type": "text",
+          "text": ", so the expression has not changed. The split makes two pairs with a common bracket."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe roots are often fractions. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x - 1 = 0"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". Do not drop the 2: the root is not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 1"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-09-example-4",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 4: a number in front of x²",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Solve:\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x^2 + 5x - 3 = 0"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x^2 - 10x + 8 = 0"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x^2 = x + 2"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) As in the section above, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x^2 + 5x - 3 = (2x - 1)(x + 3)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "2x - 1 = 0 \\ \\text{ or } \\ x + 3 = 0 \\quad\\Rightarrow\\quad x = \\frac{1}{2} \\ \\text{ or } \\ x = -3"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ac = 3 \\times 8 = 24"
+            },
+            {
+              "type": "text",
+              "text": ". The numbers with product 24 and sum "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-10"
+            },
+            {
+              "type": "text",
+              "text": " are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-6"
+            },
+            {
+              "type": "text",
+              "text": ". Split and group."
+            },
+            {
+              "type": "display_math",
+              "latex": "3x^2 - 4x - 6x + 8 = x(3x - 4) - 2(3x - 4) = (x - 2)(3x - 4)"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2"
+            },
+            {
+              "type": "text",
+              "text": " outside the second bracket: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2 \\times 3x = -6x"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2 \\times (-4) = +8"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Set each factor equal to 0."
+            },
+            {
+              "type": "display_math",
+              "latex": "x = 2 \\ \\text{ or } \\ x = \\frac{4}{3}"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Make one side 0 first: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6x^2 - x - 2 = 0"
+            },
+            {
+              "type": "text",
+              "text": ". Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ac = -12"
+            },
+            {
+              "type": "text",
+              "text": ", and the numbers with product "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-12"
+            },
+            {
+              "type": "text",
+              "text": " and sum "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1"
+            },
+            {
+              "type": "text",
+              "text": " are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4"
+            },
+            {
+              "type": "text",
+              "text": " and 3."
+            },
+            {
+              "type": "display_math",
+              "latex": "6x^2 - 4x + 3x - 2 = 2x(3x - 2) + 1(3x - 2) = (2x + 1)(3x - 2)"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "Set each factor equal to 0."
+            },
+            {
+              "type": "display_math",
+              "latex": "x = -\\frac{1}{2} \\ \\text{ or } \\ x = \\frac{2}{3}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Expand each answer to check the factors: (2x − 1)(x + 3) = 2x² + 5x − 3, (x − 2)(3x − 4) = 3x² − 10x + 8 and (2x + 1)(3x − 2) = 6x² − x − 2. Substitute one root: in (a), 2 × ¼ + 5 × ½ − 3 = 0.5 + 2.5 − 3 = 0; in (b), 12 − 20 + 8 = 0."
+    },
+    {
+      "stable_key": "n7-09-recall-nonmonic",
+      "position": 14,
+      "type": "active_recall",
+      "title": "Quick check: a fraction root",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x^2 - 7x + 3 = 0"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the smaller root only. Type one number, not both roots. For a decimal, you can type a point or a comma, for example 3.5 or 3,5."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "0.5",
+        "canonical_latex": "0.5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "ac = 6"
+        },
+        {
+          "type": "text",
+          "text": ", and the numbers with product 6 and sum "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-7"
+        },
+        {
+          "type": "text",
+          "text": " are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x^2 - x - 6x + 3 = x(2x - 1) - 3(2x - 1) = (x - 3)(2x - 1)"
+        },
+        {
+          "type": "text",
+          "text": ". The roots are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". The smaller root is 0.5. You can also type "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1/2"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 1, which forgets to divide by the 2 in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x - 1"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-09-example-5",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 5 (word problems): which roots make sense?",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) A rectangle has length "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 4)"
+        },
+        {
+          "type": "text",
+          "text": " cm and width "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 1)"
+        },
+        {
+          "type": "text",
+          "text": " cm. Its area is 36 cm². Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and the size of the rectangle.\n(b) The product of two consecutive even positive integers is 168. Find the integers.\n(c) A ball is thrown up. After "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t"
+        },
+        {
+          "type": "text",
+          "text": " seconds its height is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20t - 5t^2"
+        },
+        {
+          "type": "text",
+          "text": " metres. At what times is it 15 m high?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Area is length times width. Expand and make one side 0."
+            },
+            {
+              "type": "display_math",
+              "latex": "(x + 4)(x - 1) = 36 \\quad\\Rightarrow\\quad x^2 + 3x - 4 = 36 \\quad\\Rightarrow\\quad x^2 + 3x - 40 = 0"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The numbers with product "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-40"
+            },
+            {
+              "type": "text",
+              "text": " and sum 3 are 8 and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "(x + 8)(x - 5) = 0 \\quad\\Rightarrow\\quad x = -8 \\ \\text{ or } \\ x = 5"
+            },
+            {
+              "type": "text",
+              "text": "Reject "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = -8"
+            },
+            {
+              "type": "text",
+              "text": ": the width would be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-8 - 1 = -9"
+            },
+            {
+              "type": "text",
+              "text": " cm, and a length cannot be negative. So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 5"
+            },
+            {
+              "type": "text",
+              "text": ", and the rectangle is 9 cm by 4 cm."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Let the smaller integer be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": ". The next even integer is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n + 2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "n(n + 2) = 168 \\quad\\Rightarrow\\quad n^2 + 2n - 168 = 0"
+            },
+            {
+              "type": "text",
+              "text": "Find two numbers with product "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-168"
+            },
+            {
+              "type": "text",
+              "text": " and sum 2. By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "168 = 12 \\times 14"
+            },
+            {
+              "type": "text",
+              "text": ", so the numbers are 14 and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-12"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Factorise and set each factor equal to 0."
+            },
+            {
+              "type": "display_math",
+              "latex": "(n + 14)(n - 12) = 0 \\quad\\Rightarrow\\quad n = -14 \\ \\text{ or } \\ n = 12"
+            },
+            {
+              "type": "text",
+              "text": "The integers must be positive, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n = 12"
+            },
+            {
+              "type": "text",
+              "text": ". The integers are 12 and 14."
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Set the height equal to 15 and make one side 0. Move every term to the right, so the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t^2"
+            },
+            {
+              "type": "text",
+              "text": " term is positive."
+            },
+            {
+              "type": "display_math",
+              "latex": "20t - 5t^2 = 15 \\quad\\Rightarrow\\quad 0 = 5t^2 - 20t + 15 \\quad\\Rightarrow\\quad t^2 - 4t + 3 = 0"
+            },
+            {
+              "type": "text",
+              "text": "We divided every term by 5."
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "content": [
+            {
+              "type": "text",
+              "text": "Factorise: the numbers with product 3 and sum "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4"
+            },
+            {
+              "type": "text",
+              "text": " are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3"
+            },
+            {
+              "type": "text",
+              "text": ". Set each factor equal to 0."
+            },
+            {
+              "type": "display_math",
+              "latex": "(t - 1)(t - 3) = 0 \\quad\\Rightarrow\\quad t = 1 \\ \\text{ or } \\ t = 3"
+            },
+            {
+              "type": "text",
+              "text": "Keep both: the ball is 15 m high after 1 second on the way up, and again after 3 seconds on the way down. Why: here both roots make sense, so we do not reject either."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 9 × 4 = 36. (b) 12 × 14 = 168, and both are even and positive. (c) t = 1: 20 − 5 = 15; t = 3: 60 − 45 = 15."
+    },
+    {
+      "stable_key": "n7-09-recall-integers",
+      "position": 16,
+      "type": "active_recall",
+      "title": "Quick check: consecutive integers",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The product of two consecutive positive integers is 132. Find the larger integer. Type one number, not both integers."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "12",
+        "canonical_latex": "12",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Let the integers be "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n + 1"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n^2 + n - 132 = 0"
+        },
+        {
+          "type": "text",
+          "text": ". Since "
+        },
+        {
+          "type": "inline_math",
+          "latex": "11 \\times 12 = 132"
+        },
+        {
+          "type": "text",
+          "text": ", the numbers with product "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-132"
+        },
+        {
+          "type": "text",
+          "text": " and sum 1 are 12 and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-11"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(n + 12)(n - 11) = 0"
+        },
+        {
+          "type": "text",
+          "text": ", and the positive root is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 11"
+        },
+        {
+          "type": "text",
+          "text": ". The integers are 11 and 12, so the larger is 12. A common wrong answer is 11, which is the smaller integer."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-09-scholarship-example",
+      "position": 17,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): equations from fractions",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) A group of friends share a bill of Rp 240000 equally. If there were 4 more friends, each person would pay Rp 5000 less. How many friends are in the group?\n(b) A car travels 120 km at a steady speed of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v"
+        },
+        {
+          "type": "text",
+          "text": " km/h. If it went 10 km/h faster, the journey would take 1 hour less. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Let "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " be the number of friends. Work in thousands of rupiah to keep the numbers small: the bill is 240 and the difference is 5. Each person pays "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{240}{n}"
+            },
+            {
+              "type": "text",
+              "text": ". With 4 more friends, each pays "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{240}{n + 4}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{240}{n} - \\frac{240}{n + 4} = 5"
+            },
+            {
+              "type": "text",
+              "text": "Why subtract this way round: with more friends, each share is smaller, so the first share minus the second share is the positive difference, 5."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract the fractions first, as in the algebraic fractions lesson. The common denominator is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n(n + 4)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{240(n + 4) - 240n}{n(n + 4)} = 5 \\quad\\Rightarrow\\quad \\frac{960}{n(n + 4)} = 5"
+            },
+            {
+              "type": "text",
+              "text": "Why: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "240(n + 4) - 240n = 240n + 960 - 240n = 960"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Now the left side is one fraction. Multiply both sides by its denominator, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n(n + 4)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "960 = 5n(n + 4) \\quad\\Rightarrow\\quad 960 = 5n^2 + 20n"
+            },
+            {
+              "type": "text",
+              "text": "Why this is allowed: it is like clearing a number denominator. Multiplying both sides by the same amount keeps the balance, as long as that amount is not 0. Here "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n + 4"
+            },
+            {
+              "type": "text",
+              "text": " are numbers of people, so they are not 0."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide every term by 5 and make one side 0."
+            },
+            {
+              "type": "display_math",
+              "latex": "n^2 + 4n - 192 = 0"
+            },
+            {
+              "type": "text",
+              "text": "Find two numbers with product "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-192"
+            },
+            {
+              "type": "text",
+              "text": " and sum 4. By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "192 = 12 \\times 16"
+            },
+            {
+              "type": "text",
+              "text": ", so the numbers are 16 and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-12"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "Factorise and set each factor equal to 0."
+            },
+            {
+              "type": "display_math",
+              "latex": "(n + 16)(n - 12) = 0 \\quad\\Rightarrow\\quad n = -16 \\ \\text{ or } \\ n = 12"
+            },
+            {
+              "type": "text",
+              "text": "The number of friends cannot be negative, so there are 12 friends."
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Time is distance divided by speed. The usual time is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{120}{v}"
+            },
+            {
+              "type": "text",
+              "text": " hours, and the faster time is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{120}{v + 10}"
+            },
+            {
+              "type": "text",
+              "text": " hours. The faster time is 1 hour less."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{120}{v} - \\frac{120}{v + 10} = 1"
+            }
+          ]
+        },
+        {
+          "position": 7,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract the fractions in the same way. The common denominator is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v(v + 10)"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "120(v + 10) - 120v = 1200"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{1200}{v(v + 10)} = 1"
+            }
+          ]
+        },
+        {
+          "position": 8,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiply both sides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v(v + 10)"
+            },
+            {
+              "type": "text",
+              "text": ", which is not 0 because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v"
+            },
+            {
+              "type": "text",
+              "text": " is a speed. Then make one side 0."
+            },
+            {
+              "type": "display_math",
+              "latex": "1200 = v(v + 10) \\quad\\Rightarrow\\quad 1200 = v^2 + 10v \\quad\\Rightarrow\\quad v^2 + 10v - 1200 = 0"
+            }
+          ]
+        },
+        {
+          "position": 9,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find two numbers with product "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1200"
+            },
+            {
+              "type": "text",
+              "text": " and sum 10: 40 and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-30"
+            },
+            {
+              "type": "text",
+              "text": ", since "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30 \\times 40 = 1200"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "(v + 40)(v - 30) = 0 \\quad\\Rightarrow\\quad v = 30"
+            },
+            {
+              "type": "text",
+              "text": "Reject "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v = -40"
+            },
+            {
+              "type": "text",
+              "text": ", because a speed here must be positive."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 12 friends pay 240000 ÷ 12 = Rp 20000 each; 16 friends pay 240000 ÷ 16 = Rp 15000 each, which is Rp 5000 less. (b) At 30 km/h the journey takes 120 ÷ 30 = 4 hours; at 40 km/h it takes 120 ÷ 40 = 3 hours, which is 1 hour less."
+    },
+    {
+      "stable_key": "n7-09-mistakes-2",
+      "position": 18,
+      "type": "explanation",
+      "title": "Common mistakes (2): fractions, splitting and word problems",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: dropping the number in front of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " in a bracket.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x - 1)(x + 3) = 0"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 1"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -3"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x - 1 = 0"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x = 1"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: substitute into the bracket: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 1 - 1 = 1"
+        },
+        {
+          "type": "text",
+          "text": ", not 0."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: a sign error when grouping.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x^2 - 4x - 6x + 8 = x(3x - 4) - 2(3x + 4)"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2 \\times 4 = -8"
+        },
+        {
+          "type": "text",
+          "text": ", but we need "
+        },
+        {
+          "type": "inline_math",
+          "latex": "+8"
+        },
+        {
+          "type": "text",
+          "text": ". The second bracket must be "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x - 4"
+        },
+        {
+          "type": "text",
+          "text": ", the same as the first. Taking out "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": " changes the sign inside.\nHow to spot it: the two brackets must match exactly. If they do not, check the sign of the number you took out."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: keeping a root that makes no sense.\nWrong working: \"The rectangle has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -8"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 5"
+        },
+        {
+          "type": "text",
+          "text": ", so both answers are correct\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -8"
+        },
+        {
+          "type": "text",
+          "text": " gives a width of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-9"
+        },
+        {
+          "type": "text",
+          "text": " cm, which is impossible. Only "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 5"
+        },
+        {
+          "type": "text",
+          "text": " is an answer to the problem.\nHow to spot it: put each root back into the story: lengths, numbers of people and speeds must be positive."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: multiplying only one side.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{960}{n(n + 4)} = 5"
+        },
+        {
+          "type": "text",
+          "text": ", times "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n(n + 4)"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "960 = 5"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: both sides must be multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n(n + 4)"
+        },
+        {
+          "type": "text",
+          "text": ", so the 5 becomes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5n(n + 4)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: after you multiply, both sides should have changed. If one side is still a plain number, check it."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-09-exam-tips",
+      "position": 19,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Solve\" asks for all the roots. \"Hence solve\" means use the factorisation you have just found.\n• \"The larger root\" or \"the positive root\" asks for one root only, but you still need to find both to choose.\n• \"Consecutive integers\" are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n + 1"
+        },
+        {
+          "type": "text",
+          "text": ". \"Consecutive even\" or \"consecutive odd\" integers are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n + 2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nEquations from a proportion. If a problem gives two equal fractions, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{t}{4} = \\frac{9}{t}"
+        },
+        {
+          "type": "text",
+          "text": ", multiply both sides by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4t"
+        },
+        {
+          "type": "text",
+          "text": ". You get "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t^2 = 36"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t^2 - 36 = 0"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(t - 6)(t + 6) = 0"
+        },
+        {
+          "type": "text",
+          "text": ". If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t"
+        },
+        {
+          "type": "text",
+          "text": " is a time, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t = 6"
+        },
+        {
+          "type": "text",
+          "text": ". This idea appears in speed and meeting problems."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. Write each step on a new line: the equation with 0 on one side, the factors, then \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\ldots"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\ldots"
+        },
+        {
+          "type": "text",
+          "text": "\". In a word problem, write a sentence that says which root you reject and why."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Expand your brackets. You must get back the expression you factorised.\n2. Substitute each root into the original equation, not your rearranged one.\n3. In a word problem, put the answer back into the story."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTyping answers. Type a negative root with the minus sign first, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4"
+        },
+        {
+          "type": "text",
+          "text": ". For a fraction root you can type a fraction or a decimal, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1/2"
+        },
+        {
+          "type": "text",
+          "text": " or 0.5. Type large numbers without spaces or commas, for example 240000. When a question asks for one root, type one number only. When a question asks for two values, type them with a comma and a space, such as 2, 4. A comma between digits with no space, such as 2,4, is read as the decimal 2.4."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-09-recall-challenge",
+      "position": 20,
+      "type": "active_recall",
+      "title": "Challenge check: the other root",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The equation "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + kx + 12 = 0"
+        },
+        {
+          "type": "text",
+          "text": " has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": " as one root. Find the other root. Type one number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Substitute "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 + 2k + 12 = 0"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2k = -16"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = -8"
+        },
+        {
+          "type": "text",
+          "text": ". The equation is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 8x + 12 = 0"
+        },
+        {
+          "type": "text",
+          "text": ", which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 2)(x - 6) = 0"
+        },
+        {
+          "type": "text",
+          "text": ". The other root is 6. Another way, from factorising: if the other root is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r"
+        },
+        {
+          "type": "text",
+          "text": ", the factors are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 2)(x - r)"
+        },
+        {
+          "type": "text",
+          "text": ". Their number term is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-2) \\times (-r) = 2r"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2r = 12"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r = 6"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-8"
+        },
+        {
+          "type": "text",
+          "text": ", which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ", not the root."
         }
       ]
     },
     {
       "stable_key": "n7-09-summary",
-      "position": 9,
+      "position": 21,
       "type": "summary",
-      "title": "Lesson checklist",
+      "title": "Summary: quadratic equations by factorisation on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Rearrange so that one side is zero, factorise, then set each factor equal to zero."
+          "text": "Zero-product rule: if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A \\times B = 0"
         },
         {
           "type": "text",
-          "text": "For ax² + bx + c with a ≠ 1, split the middle term using two numbers whose product is ac and sum is b. Check every root in the original equation."
+          "text": ", then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = 0"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B = 0"
+        },
+        {
+          "type": "text",
+          "text": ". It works only when one side is 0."
+        },
+        {
+          "type": "text",
+          "text": "\n\nPrepare: move every term to one side, collect like terms, keep the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " term positive. Divide by a number if it helps, never by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFactorise: common factor first, then the difference of two squares, then two numbers with the right product and sum. If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " has a number in front, split the middle term using "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ac"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSolve: set each factor equal to 0. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 5)"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -5"
+        },
+        {
+          "type": "text",
+          "text": "; "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x - 1)"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". A perfect square gives one repeated root."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWord problems: write the equation, solve it, then reject roots that make no sense, such as negative lengths, and say why."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck: expand your factors, and substitute every root into the original equation."
         }
       ]
     }
   ],
-  "assets": []
+  "assets": [
+    {
+      "asset_key": "n7-lesson-09-roots",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/n7-lesson-09-roots-r3.svg",
+      "alt_text": "Graph of y = x² − 2x − 3 for x from −3 to 5. The curve is a U shape with its lowest point at (1, −4). It crosses the x-axis at the two marked points where x = −1 and x = 3, which are the roots of x² − 2x − 3 = 0. The lowest point is labelled (1, −4).",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "parabola_graph",
+        "lesson_key": "n7-lesson-09",
+        "template": "parabola_graph",
+        "inputs": {
+          "a": 1,
+          "b": -2,
+          "c": -3,
+          "x_min": -3,
+          "x_max": 5,
+          "y_min": -5,
+          "y_max": 6,
+          "skip_y_ticks": [
+            -1,
+            -2
+          ],
+          "points": [
+            {
+              "x": -1
+            },
+            {
+              "x": 3
+            },
+            {
+              "x": 1,
+              "label": 1,
+              "dx": 14,
+              "dy": 26
+            }
+          ],
+          "title": "The roots of x² − 2x − 3 = 0",
+          "alt_text": "Graph of y = x² − 2x − 3 for x from −3 to 5. The curve is a U shape with its lowest point at (1, −4). It crosses the x-axis at the two marked points where x = −1 and x = 3, which are the roots of x² − 2x − 3 = 0. The lowest point is labelled (1, −4)."
+        },
+        "viewbox": [
+          720,
+          535
+        ],
+        "chart_marks": [
+          {
+            "key": "curve",
+            "kind": "quadratic-curve",
+            "value": "1;-2;-3",
+            "tag": "path",
+            "geometry": {
+              "d": "M149.5 97.677273 L153 108.472727 L156.5 119.095455 L160 129.545455 L163.5 139.822727 L167 149.927273 L170.5 159.859091 L174 169.618182 L177.5 179.204545 L181 188.618182 L184.5 197.859091 L188 206.927273 L191.5 215.822727 L195 224.545455 L198.5 233.095455 L202 241.472727 L205.5 249.677273 L209 257.709091 L212.5 265.568182 L216 273.254545 L219.5 280.768182 L223 288.109091 L226.5 295.277273 L230 302.272727 L233.5 309.095455 L237 315.745455 L240.5 322.222727 L244 328.527273 L247.5 334.659091 L251 340.618182 L254.5 346.404545 L258 352.018182 L261.5 357.459091 L265 362.727273 L268.5 367.822727 L272 372.745455 L275.5 377.495455 L279 382.072727 L282.5 386.477273 L286 390.709091 L289.5 394.768182 L293 398.654545 L296.5 402.368182 L300 405.909091 L303.5 409.277273 L307 412.472727 L310.5 415.495455 L314 418.345455 L317.5 421.022727 L321 423.527273 L324.5 425.859091 L328 428.018182 L331.5 430.004545 L335 431.818182 L338.5 433.459091 L342 434.927273 L345.5 436.222727 L349 437.345455 L352.5 438.295455 L356 439.072727 L359.5 439.677273 L363 440.109091 L366.5 440.368182 L370 440.454545 L373.5 440.368182 L377 440.109091 L380.5 439.677273 L384 439.072727 L387.5 438.295455 L391 437.345455 L394.5 436.222727 L398 434.927273 L401.5 433.459091 L405 431.818182 L408.5 430.004545 L412 428.018182 L415.5 425.859091 L419 423.527273 L422.5 421.022727 L426 418.345455 L429.5 415.495455 L433 412.472727 L436.5 409.277273 L440 405.909091 L443.5 402.368182 L447 398.654545 L450.5 394.768182 L454 390.709091 L457.5 386.477273 L461 382.072727 L464.5 377.495455 L468 372.745455 L471.5 367.822727 L475 362.727273 L478.5 357.459091 L482 352.018182 L485.5 346.404545 L489 340.618182 L492.5 334.659091 L496 328.527273 L499.5 322.222727 L503 315.745455 L506.5 309.095455 L510 302.272727 L513.5 295.277273 L517 288.109091 L520.5 280.768182 L524 273.254545 L527.5 265.568182 L531 257.709091 L534.5 249.677273 L538 241.472727 L541.5 233.095455 L545 224.545455 L548.5 215.822727 L552 206.927273 L555.5 197.859091 L559 188.618182 L562.5 179.204545 L566 169.618182 L569.5 159.859091 L573 149.927273 L576.5 139.822727 L580 129.545455 L583.5 119.095455 L587 108.472727 L590.5 97.677273"
+            }
+          },
+          {
+            "key": "point-0",
+            "kind": "point",
+            "value": "-1,0",
+            "tag": "circle",
+            "geometry": {
+              "cx": "230",
+              "cy": "302.272727",
+              "r": "7"
+            }
+          },
+          {
+            "key": "point-1",
+            "kind": "point",
+            "value": "3,0",
+            "tag": "circle",
+            "geometry": {
+              "cx": "510",
+              "cy": "302.272727",
+              "r": "7"
+            }
+          },
+          {
+            "key": "point-2",
+            "kind": "point",
+            "value": "1,-4",
+            "tag": "circle",
+            "geometry": {
+              "cx": "370",
+              "cy": "440.454545",
+              "r": "7"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "x:-3",
+            "axis": "x",
+            "value": "-3",
+            "position": "90",
+            "label": "-3"
+          },
+          {
+            "key": "x:-2",
+            "axis": "x",
+            "value": "-2",
+            "position": "160",
+            "label": "-2"
+          },
+          {
+            "key": "x:-1",
+            "axis": "x",
+            "value": "-1",
+            "position": "230",
+            "label": "-1"
+          },
+          {
+            "key": "x:0",
+            "axis": "x",
+            "value": "0",
+            "position": "300",
+            "label": "0"
+          },
+          {
+            "key": "x:1",
+            "axis": "x",
+            "value": "1",
+            "position": "370",
+            "label": "1"
+          },
+          {
+            "key": "x:2",
+            "axis": "x",
+            "value": "2",
+            "position": "440",
+            "label": "2"
+          },
+          {
+            "key": "x:3",
+            "axis": "x",
+            "value": "3",
+            "position": "510",
+            "label": "3"
+          },
+          {
+            "key": "x:4",
+            "axis": "x",
+            "value": "4",
+            "position": "580",
+            "label": "4"
+          },
+          {
+            "key": "x:5",
+            "axis": "x",
+            "value": "5",
+            "position": "650",
+            "label": "5"
+          },
+          {
+            "key": "y:-5",
+            "axis": "y",
+            "value": "-5",
+            "position": "475",
+            "label": "-5"
+          },
+          {
+            "key": "y:-4",
+            "axis": "y",
+            "value": "-4",
+            "position": "440.454545",
+            "label": "-4"
+          },
+          {
+            "key": "y:-3",
+            "axis": "y",
+            "value": "-3",
+            "position": "405.909091",
+            "label": "-3"
+          },
+          {
+            "key": "y:-2",
+            "axis": "y",
+            "value": "-2",
+            "position": "371.363636",
+            "label": "-2"
+          },
+          {
+            "key": "y:-1",
+            "axis": "y",
+            "value": "-1",
+            "position": "336.818182",
+            "label": "-1"
+          },
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "302.272727",
+            "label": "0"
+          },
+          {
+            "key": "y:1",
+            "axis": "y",
+            "value": "1",
+            "position": "267.727273",
+            "label": "1"
+          },
+          {
+            "key": "y:2",
+            "axis": "y",
+            "value": "2",
+            "position": "233.181818",
+            "label": "2"
+          },
+          {
+            "key": "y:3",
+            "axis": "y",
+            "value": "3",
+            "position": "198.636364",
+            "label": "3"
+          },
+          {
+            "key": "y:4",
+            "axis": "y",
+            "value": "4",
+            "position": "164.090909",
+            "label": "4"
+          },
+          {
+            "key": "y:5",
+            "axis": "y",
+            "value": "5",
+            "position": "129.545455",
+            "label": "5"
+          },
+          {
+            "key": "y:6",
+            "axis": "y",
+            "value": "6",
+            "position": "95",
+            "label": "6"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "x_min": -3.0,
+          "x_max": 5.0,
+          "y_min": -5.0,
+          "y_max": 6.0
+        }
+      },
+      "sha256": "907aa4a044d8680ffa8fa41a1fd40f45283708d61f09f72d987e56c58e381f6d",
+      "width": 720,
+      "height": 535
+    }
+  ]
 }

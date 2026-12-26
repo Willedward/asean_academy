@@ -1,72 +1,157 @@
 {
   "stable_key": "n1-lesson-01",
-  "revision": 2,
+  "revision": 3,
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n1",
   "position": 1,
   "title": "Primes and prime factorisation",
-  "summary": "Identify prime numbers and express positive integers as products of prime factors using index notation.",
+  "summary": "Tell prime numbers from composite numbers, test a number for primes by hand, write any whole number as a product of prime factors in index notation, and use the prime factors to answer questions about factors, perfect squares, perfect cubes and products, checking every answer by hand.",
   "outcomes": [
     "1.1"
   ],
-  "estimated_minutes": 30,
+  "estimated_minutes": 60,
   "objectives": [
-    "Identify whether a positive integer is prime or composite.",
-    "Write a positive integer as a product of prime factors in index notation."
+    "Tell whether a whole number is prime or composite, using divisibility tests and testing primes only up to the square root.",
+    "Write a whole number as a product of prime factors in index notation, using repeated division or a factor tree.",
+    "Use a prime factorisation to find powers, distinct prime factors, the smallest number that makes a perfect square or cube, and numbers with a given product, checking answers by hand."
   ],
   "content_status": "draft",
   "development_preview": true,
   "learning_material_state": "pending",
   "sections": [
     {
-      "stable_key": "prime-numbers",
+      "stable_key": "n1-01-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Prime and composite numbers",
+      "title": "Key ideas: factors, primes and composite numbers",
       "blocks": [
         {
           "type": "text",
-          "text": "A factor of a positive integer divides it exactly, with no remainder. For example, the positive factors of "
+          "text": "A factor of a whole number divides it exactly, with no remainder. For example, the factors of 12 are 1, 2, 3, 4, 6 and 12.\n\nFactors come in pairs. Each pair multiplies to give the number:"
         },
         {
-          "type": "inline_math",
-          "latex": "12"
-        },
-        {
-          "type": "text",
-          "text": " are "
-        },
-        {
-          "type": "inline_math",
-          "latex": "1,2,3,4,6,12"
+          "type": "display_math",
+          "latex": "12 = 1 \\times 12 = 2 \\times 6 = 3 \\times 4"
         },
         {
           "type": "text",
-          "text": ".\n\nA prime number is a whole number greater than 1 with exactly two positive factors: 1 and itself. A composite number is a whole number greater than 1 with more than two positive factors. The number 1 is neither prime nor composite because it has only one positive factor.\n\nThe first few prime numbers are "
+          "text": "A prime number is a whole number greater than 1 with exactly two factors: 1 and itself. For example, 7 is prime, because its only factors are 1 and 7.\n\nA composite number is a whole number greater than 1 with more than two factors. For example, 12 is composite.\n\nThe number 1 is neither prime nor composite. It has only one factor, which is 1.\n\nThe primes less than 50 are:"
         },
         {
-          "type": "inline_math",
-          "latex": "2,3,5,7,11,13,17,19"
+          "type": "display_math",
+          "latex": "2,\\ 3,\\ 5,\\ 7,\\ 11,\\ 13,\\ 17,\\ 19,\\ 23,\\ 29,\\ 31,\\ 37,\\ 41,\\ 43,\\ 47"
         },
         {
           "type": "text",
-          "text": ". The number 2 is the only even prime number."
+          "text": "The number 2 is the only even prime. Every other even number can be divided by 2, so it has at least three factors: 1, 2 and itself.\n\nWhy primes matter: primes are the building blocks of all whole numbers. Every whole number greater than 1 is either a prime or a product of primes. And there is only one way to do this, apart from the order of the factors. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60 = 2 \\times 2 \\times 3 \\times 5"
+        },
+        {
+          "type": "text",
+          "text": ", and nobody can find a different set of primes that multiplies to 60. This is why a prime factorisation tells us so much about a number."
         }
       ]
     },
     {
-      "stable_key": "testing-primality",
+      "stable_key": "n1-01-divisibility",
       "position": 2,
-      "type": "worked_example",
-      "title": "Worked example: test whether numbers are prime",
-      "prompt": [
+      "type": "explanation",
+      "title": "Divisibility tests: find factors quickly by hand",
+      "blocks": [
         {
           "type": "text",
-          "text": "Decide whether "
+          "text": "In the test you have no calculator. These tests tell you quickly whether a prime divides a number.\n\n\u2022 2: the last digit is even (0, 2, 4, 6 or 8). Example: 756 ends in 6.\n\u2022 3: the sum of the digits can be divided by 3. Example: 756 gives "
         },
         {
           "type": "inline_math",
-          "latex": "91"
+          "latex": "7 + 5 + 6 = 18"
+        },
+        {
+          "type": "text",
+          "text": ", and 18 can be divided by 3.\n\u2022 5: the last digit is 0 or 5.\n\u2022 7: there is no easy test. Divide and look at the remainder. Example: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "91 \\div 7 = 13"
+        },
+        {
+          "type": "text",
+          "text": ", so 7 divides 91.\n\u2022 11: start from the left. Add and subtract the digits in turn: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "+ - + - \\ldots"
+        },
+        {
+          "type": "text",
+          "text": " If the answer is 0, or can be divided by 11, then 11 divides the number. Example: 1386 gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 - 3 + 8 - 6 = 0"
+        },
+        {
+          "type": "text",
+          "text": ", so 11 divides 1386. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "11 \\times 126 = 1386"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nTwo more tests are useful. They are not prime tests, but they save time:\n\u2022 4: the last two digits form a number that can be divided by 4. Example: 1316 ends in 16, so 4 divides 1316.\n\u2022 9: the sum of the digits can be divided by 9. Example: 3240 gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 + 2 + 4 + 0 = 9"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWhy the test for 3 works: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 = 9 + 1"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100 = 99 + 1"
+        },
+        {
+          "type": "text",
+          "text": ", and so on. So each digit leaves the same remainder after division by 3 as the digit itself. That means the number and its digit sum leave the same remainder when divided by 3."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-01-testing-primes",
+      "position": 3,
+      "type": "explanation",
+      "title": "Testing whether a number is prime",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To test whether a number is prime, try to divide it by the primes 2, 3, 5, 7, 11, \u2026 in order. You only need to try the primes whose square is not bigger than the number.\n\nWhy you can stop: factors come in pairs. In a pair, the two factors cannot both be bigger than the square root, because their product would then be too big. So if a number has a factor pair (other than 1 and itself), the smaller factor is at most the square root. If no prime up to the square root divides the number, the number is prime.\n\nHow to find the stopping point by hand: use squares you know."
+        },
+        {
+          "type": "display_math",
+          "latex": "7^2 = 49,\\quad 11^2 = 121,\\quad 13^2 = 169,\\quad 17^2 = 289,\\quad 19^2 = 361,\\quad 23^2 = 529"
+        },
+        {
+          "type": "text",
+          "text": "For example, to test 221, note that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "13^2 = 169"
         },
         {
           "type": "text",
@@ -74,11 +159,79 @@
         },
         {
           "type": "inline_math",
-          "latex": "97"
+          "latex": "17^2 = 289"
         },
         {
           "type": "text",
-          "text": " are prime or composite."
+          "text": ". So you try the primes 2, 3, 5, 7, 11 and 13, and stop after 13. In fact "
+        },
+        {
+          "type": "inline_math",
+          "latex": "221 = 13 \\times 17"
+        },
+        {
+          "type": "text",
+          "text": ", so 221 is composite.\n\nNumbers that look prime but are not: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "51 = 3 \\times 17"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "57 = 3 \\times 19"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "87 = 3 \\times 29"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "91 = 7 \\times 13"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "119 = 7 \\times 17"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "133 = 7 \\times 19"
+        },
+        {
+          "type": "text",
+          "text": ". Always test them."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-01-example-1",
+      "position": 4,
+      "type": "worked_example",
+      "title": "Example 1 (basic): is it prime?",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Decide whether each number is prime or composite.\n(a) 91  (b) 97  (c) 143"
         }
       ],
       "steps": [
@@ -87,19 +240,11 @@
           "content": [
             {
               "type": "text",
-              "text": "To test a number, check prime divisors up to its square root. Both square roots are less than "
+              "text": "(a) "
             },
             {
               "type": "inline_math",
-              "latex": "10"
-            },
-            {
-              "type": "text",
-              "text": ", so check "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2,3,5"
+              "latex": "9^2 = 81"
             },
             {
               "type": "text",
@@ -107,7 +252,1014 @@
             },
             {
               "type": "inline_math",
-              "latex": "7"
+              "latex": "10^2 = 100"
+            },
+            {
+              "type": "text",
+              "text": ", so the square root of 91 is between 9 and 10. Try the primes 2, 3, 5 and 7.\n91 is odd, so 2 does not divide it. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9 + 1 = 10"
+            },
+            {
+              "type": "text",
+              "text": ", so 3 does not divide it. It does not end in 0 or 5, so 5 does not divide it."
+            },
+            {
+              "type": "display_math",
+              "latex": "91 \\div 7 = 13, \\quad\\text{so}\\quad 91 = 7 \\times 13"
+            },
+            {
+              "type": "text",
+              "text": "91 is composite."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The square root of 97 is also between 9 and 10. Try 2, 3, 5 and 7.\n97 is odd. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9 + 7 = 16"
+            },
+            {
+              "type": "text",
+              "text": ", which cannot be divided by 3. It does not end in 0 or 5. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7 \\times 13 = 91"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7 \\times 14 = 98"
+            },
+            {
+              "type": "text",
+              "text": ", so 7 does not divide 97.\nNo prime up to the square root divides 97. So 97 is prime.\nWhy we can stop at 7: the next prime is 11, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "11^2 = 121"
+            },
+            {
+              "type": "text",
+              "text": ", which is bigger than 97."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "11^2 = 121"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "13^2 = 169"
+            },
+            {
+              "type": "text",
+              "text": ", so try the primes up to 11.\n2, 3, 5 and 7 do not divide 143. The test for 11 gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1 - 4 + 3 = 0"
+            },
+            {
+              "type": "text",
+              "text": ", so 11 divides 143."
+            },
+            {
+              "type": "display_math",
+              "latex": "143 = 11 \\times 13"
+            },
+            {
+              "type": "text",
+              "text": "143 is composite."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Multiply back: 7 \u00d7 13 = 91 and 11 \u00d7 13 = 143. For 97, every prime whose square is not bigger than 97 (2, 3, 5 and 7) leaves a remainder."
+    },
+    {
+      "stable_key": "n1-01-check-primes",
+      "position": 5,
+      "type": "active_recall",
+      "title": "Quick check: counting primes",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many prime numbers are there between 20 and 40? Enter the number only."
+        }
+      ],
+      "response_type": "numeric",
+      "exact_form": false
+    },
+    {
+      "stable_key": "n1-01-prime-factorisation",
+      "position": 6,
+      "type": "explanation",
+      "title": "Prime factorisation and index notation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A prime factorisation writes a number as a product of primes only. There are two ways to find it.\n\nRepeated division (the ladder). Divide by the smallest prime that works. Keep dividing the answer until you reach 1. The primes on the left are the prime factors."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{r|r} 2 & 360 \\\\ 2 & 180 \\\\ 2 & 90 \\\\ 3 & 45 \\\\ 3 & 15 \\\\ 5 & 5 \\\\ & 1 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "A factor tree. Split the number into any two factors. Keep splitting each factor that is not prime. Stop when every branch ends in a prime."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{rcl} 360 &=& 36 \\times 10 \\\\ 36 &=& 6 \\times 6 = (2 \\times 3) \\times (2 \\times 3) \\\\ 10 &=& 2 \\times 5 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Both ways give the same primes: three 2s, two 3s and one 5."
+        },
+        {
+          "type": "display_math",
+          "latex": "360 = 2 \\times 2 \\times 2 \\times 3 \\times 3 \\times 5"
+        },
+        {
+          "type": "text",
+          "text": "Index notation. Write repeated factors as powers. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 2 \\times 2"
+        },
+        {
+          "type": "text",
+          "text": " is written "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2^3"
+        },
+        {
+          "type": "text",
+          "text": ". Here 2 is the base and 3 is the index (the number of 2s multiplied together)."
+        },
+        {
+          "type": "display_math",
+          "latex": "360 = 2^3 \\times 3^2 \\times 5"
+        },
+        {
+          "type": "text",
+          "text": "Why index notation: it is shorter, and it shows at once how many of each prime there are. We usually write the primes from smallest to largest. A prime that appears once has index 1, and we do not write the 1: we write 5, not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5^1"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWhy the order of splitting does not matter: a number has only one prime factorisation. So you can start with any factor pair you like, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "36 \\times 10"
+        },
+        {
+          "type": "text",
+          "text": ". Choose the easiest one."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-01-method",
+      "position": 7,
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Use these steps to write a number as a product of prime factors.\n\nStep 1. Use the divisibility tests to find a small prime that divides the number. Start with 2, then 3, 5, 7, 11, \u2026\nStep 2. Divide. Write the prime on the left and the answer below, as in the ladder.\nStep 3. Repeat with the new answer. Use the same prime again if it still divides.\nStep 4. Stop when you reach 1. Every number on the left must be prime.\nStep 5. Collect equal primes as powers. Write the primes from smallest to largest.\nStep 6. Check by multiplying back. The product must be the number you started with.\n\nA shortcut for numbers ending in zeros: split off the 10s first. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4500 = 45 \\times 100"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100 = 10 \\times 10 = 2^2 \\times 5^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-01-example-2",
+      "position": 8,
+      "type": "worked_example",
+      "title": "Example 2: a prime factorisation by repeated division",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Express 1260 as a product of prime factors in index notation."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide by 2 while the number is even."
+            },
+            {
+              "type": "display_math",
+              "latex": "1260 \\div 2 = 630, \\qquad 630 \\div 2 = 315"
+            },
+            {
+              "type": "text",
+              "text": "Why stop with 2 here: 315 ends in 5, so it is odd."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Now try 3. The digit sum of 315 is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 + 1 + 5 = 9"
+            },
+            {
+              "type": "text",
+              "text": ", so 3 divides it."
+            },
+            {
+              "type": "display_math",
+              "latex": "315 \\div 3 = 105, \\qquad 105 \\div 3 = 35"
+            },
+            {
+              "type": "text",
+              "text": "Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 + 5 = 8"
+            },
+            {
+              "type": "text",
+              "text": ", so 3 does not divide 35."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Now try 5, then 7."
+            },
+            {
+              "type": "display_math",
+              "latex": "35 \\div 5 = 7, \\qquad 7 \\div 7 = 1"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Collect the primes on the left: two 2s, two 3s, one 5 and one 7."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\begin{array}{r|r} 2 & 1260 \\\\ 2 & 630 \\\\ 3 & 315 \\\\ 3 & 105 \\\\ 5 & 35 \\\\ 7 & 7 \\\\ & 1 \\end{array} \\qquad 1260 = 2^2 \\times 3^2 \\times 5 \\times 7"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Multiply back: 2\u00b2 \u00d7 3\u00b2 = 4 \u00d7 9 = 36, and 5 \u00d7 7 = 35. Then 36 \u00d7 35 = 36 \u00d7 30 + 36 \u00d7 5 = 1080 + 180 = 1260."
+    },
+    {
+      "stable_key": "n1-01-example-3",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: split into easy factors first",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Express each number as a product of prime factors in index notation.\n(a) 4500  (b) 1386"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) 4500 ends in two zeros. Split off 100 first."
+            },
+            {
+              "type": "display_math",
+              "latex": "4500 = 45 \\times 100"
+            },
+            {
+              "type": "text",
+              "text": "Why this is allowed: there is only one prime factorisation, so any first split gives the same answer."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Factorise each part."
+            },
+            {
+              "type": "display_math",
+              "latex": "45 = 3^2 \\times 5, \\qquad 100 = 2^2 \\times 5^2"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Put the parts together. There is one 5 in 45 and two 5s in 100, so there are three 5s."
+            },
+            {
+              "type": "display_math",
+              "latex": "4500 = 2^2 \\times 3^2 \\times 5^3"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) 1386 is even: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1386 \\div 2 = 693"
+            },
+            {
+              "type": "text",
+              "text": ". The digit sum of 693 is 18, so 9 divides it: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "693 = 9 \\times 77"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "1386 = 2 \\times 9 \\times 77 = 2 \\times 3^2 \\times 7 \\times 11"
+            },
+            {
+              "type": "text",
+              "text": "Why 9 is not left in the answer: 9 is not prime, so we write it as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3^2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 2\u00b2 \u00d7 3\u00b2 \u00d7 5\u00b3 = 4 \u00d7 9 \u00d7 125 = 36 \u00d7 125 = 4500. (b) 2 \u00d7 9 = 18, 7 \u00d7 11 = 77, and 18 \u00d7 77 = 1386. Also, the test for 11 on 1386 gives 1 \u2212 3 + 8 \u2212 6 = 0, which agrees with the factor 11."
+    },
+    {
+      "stable_key": "n1-01-check-factorise",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: write a prime factorisation",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Express 600 as a product of prime factors in index notation. Type powers with ^ and multiply with *, for example 2^3*3. Use a power for every prime that appears more than once. Do not use a dot (.) for multiplication."
+        }
+      ],
+      "response_type": "algebraic_expression",
+      "exact_form": false
+    },
+    {
+      "stable_key": "n1-01-reading",
+      "position": 11,
+      "type": "explanation",
+      "title": "Reading information from a prime factorisation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Once you have the prime factorisation, many questions are easy.\n\n\u2022 The distinct prime factors are the different primes. For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1260 = 2^2 \\times 3^2 \\times 5 \\times 7"
+        },
+        {
+          "type": "text",
+          "text": ", they are 2, 3, 5 and 7. Their sum is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 + 3 + 5 + 7 = 17"
+        },
+        {
+          "type": "text",
+          "text": ". Count each prime once, even if its index is bigger than 1.\n\u2022 The largest prime factor of 1260 is 7.\n\u2022 Finding an index. If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1260 = 2^a \\times 3^b \\times 5 \\times 7"
+        },
+        {
+          "type": "text",
+          "text": ", compare with the factorisation: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 2"
+        },
+        {
+          "type": "text",
+          "text": ".\n\u2022 Is a number a factor? A number is a factor of 1260 when all its primes are in 1260 with indices that are not bigger. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 3^2 = 18"
+        },
+        {
+          "type": "text",
+          "text": " is a factor of 1260. But "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2^3 = 8"
+        },
+        {
+          "type": "text",
+          "text": " is not, because 1260 has only two 2s.\n\nWhy the last rule works: when you divide, each prime in the factor must cancel with the same prime in 1260. You cannot cancel three 2s if there are only two."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-01-example-4",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 4: indices and distinct prime factors",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2160 = 2^a \\times 3^b \\times 5"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ", and find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a + b"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Find the sum of the distinct prime factors of 1050.\n(c) Find the largest prime factor of 1430."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Factorise 2160. Split off 10: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2160 = 216 \\times 10"
+            },
+            {
+              "type": "text",
+              "text": ". Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "216 = 6 \\times 6 \\times 6 = 2^3 \\times 3^3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "2160 = 2^3 \\times 3^3 \\times 2 \\times 5 = 2^4 \\times 3^3 \\times 5"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 4"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = 3"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a + b = 7"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy 4 and not 3: the 10 gives one more 2. Always collect all the equal primes."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1050 = 105 \\times 10 = (3 \\times 5 \\times 7) \\times (2 \\times 5)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "1050 = 2 \\times 3 \\times 5^2 \\times 7"
+            },
+            {
+              "type": "text",
+              "text": "The distinct prime factors are 2, 3, 5 and 7. Their sum is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 + 3 + 5 + 7 = 17"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy not 22: the 5 appears twice, but it is one distinct prime. Count it once."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1430 = 143 \\times 10"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "143 = 11 \\times 13"
+            },
+            {
+              "type": "text",
+              "text": " from Example 1."
+            },
+            {
+              "type": "display_math",
+              "latex": "1430 = 2 \\times 5 \\times 11 \\times 13"
+            },
+            {
+              "type": "text",
+              "text": "The largest prime factor is 13."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 2\u2074 \u00d7 3\u00b3 \u00d7 5 = 16 \u00d7 27 \u00d7 5 = 80 \u00d7 27 = 2160. (b) 2 \u00d7 3 \u00d7 25 \u00d7 7 = 6 \u00d7 175 = 1050. (c) 2 \u00d7 5 \u00d7 11 \u00d7 13 = 10 \u00d7 143 = 1430."
+    },
+    {
+      "stable_key": "n1-01-check-distinct",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: distinct prime factors",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the sum of the distinct prime factors of 924. Enter the number only."
+        }
+      ],
+      "response_type": "numeric",
+      "exact_form": false
+    },
+    {
+      "stable_key": "n1-01-squares-cubes",
+      "position": 14,
+      "type": "explanation",
+      "title": "Perfect squares and perfect cubes from prime factors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A perfect square is a whole number times itself, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "36 = 6 \\times 6"
+        },
+        {
+          "type": "text",
+          "text": ". A perfect cube is a whole number multiplied by itself three times, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8 = 2 \\times 2 \\times 2"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nThe prime factors tell you at once:\n\u2022 A number is a perfect square when every index in its prime factorisation is even.\n\u2022 A number is a perfect cube when every index can be divided by 3.\n\nWhy: a perfect square splits into two equal groups of primes. For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3600 = 2^4 \\times 3^2 \\times 5^2"
+        },
+        {
+          "type": "text",
+          "text": ", each group is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2^2 \\times 3 \\times 5 = 60"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60 \\times 60 = 3600"
+        },
+        {
+          "type": "text",
+          "text": ". Two equal groups need an even number of each prime. In the same way, a cube splits into three equal groups.\n\nTo make a number into a perfect square, multiply by the primes that are missing. For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180 = 2^2 \\times 3^2 \\times 5"
+        },
+        {
+          "type": "text",
+          "text": ", the index of 5 is odd. Multiply by one more 5: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180 \\times 5 = 900 = 2^2 \\times 3^2 \\times 5^2 = 30^2"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nThe next lesson uses these ideas to find square roots and cube roots."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-01-example-5",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 5: make a perfect square or a perfect cube",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Find the smallest positive whole number "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " such that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "252k"
+        },
+        {
+          "type": "text",
+          "text": " is a perfect square.\n(b) Find the smallest positive whole number "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m"
+        },
+        {
+          "type": "text",
+          "text": " such that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360m"
+        },
+        {
+          "type": "text",
+          "text": " is a perfect cube."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Factorise: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "252 = 4 \\times 63 = 2^2 \\times 3^2 \\times 7"
+            },
+            {
+              "type": "text",
+              "text": ".\nThe indices of 2 and 3 are even. The index of 7 is 1, which is odd. One more 7 makes it even."
+            },
+            {
+              "type": "display_math",
+              "latex": "k = 7, \\qquad 252 \\times 7 = 1764 = 2^2 \\times 3^2 \\times 7^2 = 42^2"
+            },
+            {
+              "type": "text",
+              "text": "Why the smallest: we multiply only by the primes we need, and by as few as we need."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) From the earlier section, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360 = 2^3 \\times 3^2 \\times 5"
+            },
+            {
+              "type": "text",
+              "text": ".\nFor a cube, each index must be 3, 6, 9, \u2026"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\begin{array}{c|c|c} \\text{prime} & \\text{index now} & \\text{needed for a cube} \\\\ \\hline 2 & 3 & 3 \\text{ (no more 2s)} \\\\ 3 & 2 & 3 \\text{ (one more 3)} \\\\ 5 & 1 & 3 \\text{ (two more 5s)} \\end{array}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m = 3 \\times 5^2 = 75"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "360 \\times 75 = 2^3 \\times 3^3 \\times 5^3 = (2 \\times 3 \\times 5)^3 = 30^3"
+            },
+            {
+              "type": "text",
+              "text": "Why not 15: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360 \\times 15 = 2^3 \\times 3^3 \\times 5^2"
+            },
+            {
+              "type": "text",
+              "text": ". The index of 5 is 2, which cannot be divided by 3."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 42 \u00d7 42 = 1600 + 80 + 80 + 4 = 1764, and 252 \u00d7 7 = 1764. (b) 30\u00b3 = 27000, and 360 \u00d7 75 = 27000."
+    },
+    {
+      "stable_key": "n1-01-check-square",
+      "position": 16,
+      "type": "active_recall",
+      "title": "Quick check: make a perfect square",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the smallest positive whole number "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " such that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150k"
+        },
+        {
+          "type": "text",
+          "text": " is a perfect square. Enter the number only."
+        }
+      ],
+      "response_type": "numeric",
+      "exact_form": false
+    },
+    {
+      "stable_key": "n1-01-example-6",
+      "position": 17,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): finding numbers from their product",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) The ages of three students are different whole numbers from 10 to 19. The product of their ages is 3570. Find the sum of their ages.\n(b) A rectangle has sides that are whole numbers of centimetres, both greater than 1 cm. Its area is 221 cm\u00b2. Find its perimeter."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Factorise 3570. Split off 10: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3570 = 357 \\times 10"
+            },
+            {
+              "type": "text",
+              "text": ". The digit sum of 357 is 15, so 3 divides it: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "357 = 3 \\times 119 = 3 \\times 7 \\times 17"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "3570 = 2 \\times 3 \\times 5 \\times 7 \\times 17"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Look at the big prime first. 17 is a prime factor, so one age must be a multiple of 17. The only multiple of 17 from 10 to 19 is 17 itself. So one student is 17.\nWhy start with the biggest prime: it has the fewest choices, so it fixes one age at once."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "The other two ages multiply to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3570 \\div 17 = 2 \\times 3 \\times 5 \\times 7 = 210"
+            },
+            {
+              "type": "text",
+              "text": ". Group these primes into two numbers from 10 to 19."
+            },
+            {
+              "type": "display_math",
+              "latex": "210 = 14 \\times 15 = (2 \\times 7) \\times (3 \\times 5)"
+            },
+            {
+              "type": "text",
+              "text": "Other groupings fail. For example, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10 \\times 21"
+            },
+            {
+              "type": "text",
+              "text": ": 21 is too old. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6 \\times 35"
+            },
+            {
+              "type": "text",
+              "text": ": both are out of range."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "The ages are 14, 15 and 17. Their sum is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "14 + 15 + 17 = 46"
             },
             {
               "type": "text",
@@ -116,63 +1268,198 @@
           ]
         },
         {
-          "position": 2,
+          "position": 5,
           "content": [
+            {
+              "type": "text",
+              "text": "(b) Test 221 for primes. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "13^2 = 169"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "17^2 = 289"
+            },
+            {
+              "type": "text",
+              "text": ", so try primes up to 13. 2, 3, 5, 7 and 11 do not divide 221, but 13 does."
+            },
             {
               "type": "display_math",
-              "latex": "91=7\\times13"
+              "latex": "221 = 13 \\times 17"
             },
             {
               "type": "text",
-              "text": "Therefore, 91 is composite."
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "The number 97 is not divisible by "
+              "text": "Both 13 and 17 are prime. So the only sides greater than 1 cm are 13 cm and 17 cm."
             },
             {
-              "type": "inline_math",
-              "latex": "2,3,5"
+              "type": "display_math",
+              "latex": "\\text{perimeter} = 2 \\times (13 + 17) = 60 \\text{ cm}"
             },
             {
               "type": "text",
-              "text": " or "
-            },
-            {
-              "type": "inline_math",
-              "latex": "7"
-            },
-            {
-              "type": "text",
-              "text": ". Therefore, 97 is prime."
+              "text": "Why the sides must be 13 and 17: the sides multiply to 221, and 221 has only these two prime factors. Any other pair would use 1 as a side."
             }
           ]
         }
       ],
-      "verification_note": "For 91 we found a factor pair other than 1 and 91. For 97, no prime not exceeding its square root divides it."
+      "verification_note": "(a) 14 \u00d7 15 = 210 and 210 \u00d7 17 = 3570. All three ages are different and between 10 and 19. (b) 13 \u00d7 17 = 130 + 91 = 221, so the area is right, and 13 + 17 + 13 + 17 = 60."
     },
     {
-      "stable_key": "prime-factorisation",
-      "position": 3,
+      "stable_key": "n1-01-mistakes",
+      "position": 18,
       "type": "explanation",
-      "title": "Prime factorisation and index notation",
+      "title": "Common mistakes",
       "blocks": [
         {
           "type": "text",
-          "text": "A prime factorisation writes a composite number as a product containing only prime factors. You may use repeated division or a factor tree. Keep splitting composite factors until every branch ends in a prime number.\n\nRepeated prime factors should be collected using index notation. For example, "
+          "text": "Mistake 1: calling 1 a prime.\nWrong working: \""
         },
         {
           "type": "inline_math",
-          "latex": "2\\times2\\times2"
+          "latex": "12 = 1 \\times 2^2 \\times 3"
         },
         {
           "type": "text",
-          "text": " is written as "
+          "text": ", so the prime factors are 1, 2 and 3.\"\nWhy it is wrong: 1 has only one factor, so it is not prime. The prime factors of 12 are 2 and 3.\nHow to spot it: every prime has exactly two factors. Check 1: it has only one.\n\nMistake 2: stopping before every factor is prime.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "84 = 4 \\times 21"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: this is true, but 4 and 21 are not prime. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "84 = 2^2 \\times 3 \\times 7"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: look at each number in your answer and ask, \"Is this prime?\"\n\nMistake 3: thinking every odd number is prime.\nWrong working: \"91 is odd and not in the 3 or 5 times table, so it is prime.\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "91 = 7 \\times 13"
+        },
+        {
+          "type": "text",
+          "text": ". You must test every prime up to the square root.\nHow to spot it: remember the tricky ones: 51, 57, 87, 91, 119, 133, 143, 221.\n\nMistake 4: reading the index as a multiplication.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "2^3 = 6"
+        },
+        {
+          "type": "text",
+          "text": "\" or \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "2^3 = 2 \\times 3"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2^3 = 2 \\times 2 \\times 2 = 8"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: say it in words: \"three 2s multiplied together\".\n\nMistake 5: swapping the base and the index.\nWrong working: \"360 has three 2s and two 3s, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360 = 2^2 \\times 3^3 \\times 5"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2^2 \\times 3^3 \\times 5 = 4 \\times 27 \\times 5 = 540"
+        },
+        {
+          "type": "text",
+          "text": ", not 360.\nHow to spot it: multiply back. A wrong index gives the wrong product.\n\nMistake 6: losing a prime when you combine parts.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "4500 = 45 \\times 100 = 3^2 \\times 5 \\times 2^2 \\times 5^2 = 2^2 \\times 3^2 \\times 5^2"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: there is one 5 in 45 and two 5s in 100, so there are three 5s: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5^3"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: count each prime in every part before you write the power.\n\nMistake 7: counting a prime twice in \"distinct prime factors\".\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "1050 = 2 \\times 3 \\times 5^2 \\times 7"
+        },
+        {
+          "type": "text",
+          "text": ", so the sum of the distinct prime factors is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 + 3 + 5 + 5 + 7 = 22"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: \"distinct\" means \"different\". 5 is one prime, so the sum is 17.\nHow to spot it: list the different primes first, then add.\n\nMistake 8: multiplying by too much to make a square or a cube.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "150k"
+        },
+        {
+          "type": "text",
+          "text": " is a perfect square when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 150"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: that gives a square, but not the smallest one. The question asks for the smallest "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ", which is 6.\nHow to spot it: multiply only by the primes that make each index even (or a multiple of 3 for a cube)."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-01-exam-tips",
+      "position": 19,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n\u2022 \"Prime factors\" or \"product of prime factors\" means primes only. Do not include 1.\n\u2022 \"In index notation\" means you must use powers, such as "
         },
         {
           "type": "inline_math",
@@ -180,131 +1467,81 @@
         },
         {
           "type": "text",
-          "text": ". The final factorisation is usually written with prime bases in ascending order."
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 2 \\times 2"
+        },
+        {
+          "type": "text",
+          "text": ".\n\u2022 \"Distinct prime factors\" means the different primes, each counted once.\n\u2022 \"Smallest positive whole number "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "\" means multiply only by what is missing.\n\nLayout. Use the ladder. Write each prime on the left and each answer under the number. Then collect the primes and write the powers from smallest to largest.\n\nCheck your answer by hand:\n1. Multiply back. Group the factors to make easy numbers, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 5 = 10"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 25 = 100"
+        },
+        {
+          "type": "text",
+          "text": ".\n2. Check that every base is prime.\n3. Use a divisibility test to check a factor. For example, if 11 is in your answer, the test for 11 should work on the number.\n\nTyping answers. Type powers with ^ and multiplication with *, for example 2^3*3^2*5. You may also use \u00d7 or x, but not a dot (.). The order of the factors does not matter. When the question says index notation, a repeated prime such as 5*5 is marked wrong: write 5^2."
         }
       ]
     },
     {
-      "stable_key": "factorise-360",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: express 360 as prime factors",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Express "
-        },
-        {
-          "type": "inline_math",
-          "latex": "360"
-        },
-        {
-          "type": "text",
-          "text": " as a product of prime factors in index notation."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Divide repeatedly by the smallest available prime:"
-            },
-            {
-              "type": "display_math",
-              "latex": "360=2\\times180=2\\times2\\times90=2\\times2\\times2\\times45"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Continue factorising "
-            },
-            {
-              "type": "inline_math",
-              "latex": "45"
-            },
-            {
-              "type": "text",
-              "text": ":"
-            },
-            {
-              "type": "display_math",
-              "latex": "45=3\\times15=3\\times3\\times5"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "Collect equal factors using powers:"
-            },
-            {
-              "type": "display_math",
-              "latex": "360=2^3\\times3^2\\times5"
-            }
-          ]
-        }
-      ],
-      "verification_note": "All bases are prime, and 2 cubed times 3 squared times 5 equals 360."
-    },
-    {
-      "stable_key": "factorise-84-check",
-      "position": 5,
+      "stable_key": "n1-01-check-challenge",
+      "position": 20,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Challenge check: three numbers in a row",
       "prompt": [
         {
           "type": "text",
-          "text": "Express "
-        },
-        {
-          "type": "inline_math",
-          "latex": "84"
-        },
-        {
-          "type": "text",
-          "text": " as a product of prime factors in index notation."
+          "text": "The product of three whole numbers that follow each other, such as 4, 5 and 6, is 2730. Find the largest of the three numbers. Enter the number only."
         }
       ],
-      "response_type": "algebraic_expression",
+      "response_type": "numeric",
       "exact_form": false
     },
     {
-      "stable_key": "common-mistakes",
-      "position": 6,
-      "type": "explanation",
-      "title": "Common mistakes to avoid",
+      "stable_key": "n1-01-summary",
+      "position": 21,
+      "type": "summary",
+      "title": "Summary: primes and prime factorisation on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Do not include 1 as a prime factor. Do not stop while a factor is still composite. For example, "
+          "text": "A prime has exactly two factors, 1 and itself. A composite number has more than two. 1 is neither. 2 is the only even prime.\n\nTo test for a prime, divide by the primes 2, 3, 5, 7, 11, \u2026 whose square is not bigger than the number. If none divides it, it is prime. Use the divisibility tests for 2, 3, 5 and 11.\n\nTo find a prime factorisation, divide by the smallest prime again and again until you reach 1 (the ladder), or split into factors (a factor tree). Collect equal primes as powers: "
         },
         {
           "type": "inline_math",
-          "latex": "84=4\\times21"
+          "latex": "360 = 2^3 \\times 3^2 \\times 5"
         },
         {
           "type": "text",
-          "text": " is true but is not a prime factorisation because 4 and 21 are composite. Finally, check that multiplying your prime factors reconstructs the original number."
-        }
-      ]
-    },
-    {
-      "stable_key": "lesson-summary",
-      "position": 7,
-      "type": "summary",
-      "title": "Lesson summary",
-      "blocks": [
+          "text": ". There is only one prime factorisation, so you can split in any order.\n\nUse the factorisation: the distinct primes are the different bases. A perfect square has all even indices. A perfect cube has all indices that can be divided by 3. To make one, multiply by the missing primes only.\n\nFor a product puzzle, factorise and place the largest prime first.\n\nWatch out for: 1 is not prime, numbers like 91 that look prime, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2^3"
+        },
         {
           "type": "text",
-          "text": "A prime number has exactly two positive factors. A composite number has more than two, while 1 is neither prime nor composite.\n\nTo obtain a prime factorisation, repeatedly split or divide the number until every factor is prime, collect repeated factors with index notation, and multiply the result to check it."
+          "text": " is 8 and not 6, losing a prime when you combine parts, and counting a prime twice. Always multiply back to check."
         }
       ]
     }

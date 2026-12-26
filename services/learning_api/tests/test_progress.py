@@ -219,8 +219,8 @@ def test_lesson_sections_require_explicit_completion_and_correct_recall(tmp_path
     assert initial.status_code == 200
     assert initial.json() == {
         "lesson_key": "n1-lesson-01",
-        "lesson_revision": 2,
-        "total_sections": 7,
+        "lesson_revision": 3,
+        "total_sections": 21,
         "completed_count": 0,
         "completed_section_keys": [],
     }
@@ -228,16 +228,16 @@ def test_lesson_sections_require_explicit_completion_and_correct_recall(tmp_path
     completed = request(
         app,
         "PUT",
-        "/api/v1/lessons/n1-lesson-01/sections/prime-numbers/completion",
+        "/api/v1/lessons/n1-lesson-01/sections/n1-01-key-ideas/completion",
         json={"completed": True},
     )
     assert completed.status_code == 200
-    assert completed.json()["completed_section_keys"] == ["prime-numbers"]
+    assert completed.json()["completed_section_keys"] == ["n1-01-key-ideas"]
 
     blocked = request(
         app,
         "PUT",
-        "/api/v1/lessons/n1-lesson-01/sections/factorise-84-check/completion",
+        "/api/v1/lessons/n1-lesson-01/sections/n1-01-check-factorise/completion",
         json={"completed": True},
     )
     assert blocked.status_code == 409
@@ -246,8 +246,8 @@ def test_lesson_sections_require_explicit_completion_and_correct_recall(tmp_path
     incorrect = request(
         app,
         "POST",
-        "/api/v1/lessons/n1-lesson-01/sections/factorise-84-check/active-recall",
-        json={"answer": "2^2*3*5"},
+        "/api/v1/lessons/n1-lesson-01/sections/n1-01-check-factorise/active-recall",
+        json={"answer": "2^3*3*5"},
     )
     assert incorrect.status_code == 200
     assert incorrect.json()["correct"] is False
@@ -257,8 +257,8 @@ def test_lesson_sections_require_explicit_completion_and_correct_recall(tmp_path
     correct = request(
         app,
         "POST",
-        "/api/v1/lessons/n1-lesson-01/sections/factorise-84-check/active-recall",
-        json={"answer": "2^2*3*7"},
+        "/api/v1/lessons/n1-lesson-01/sections/n1-01-check-factorise/active-recall",
+        json={"answer": "2^3*3*5^2"},
     )
     assert correct.status_code == 200
     assert correct.json()["correct"] is True
@@ -266,18 +266,18 @@ def test_lesson_sections_require_explicit_completion_and_correct_recall(tmp_path
     assert correct.json()["feedback"]
     assert correct.json()["progress"]["completed_count"] == 2
     assert set(correct.json()["progress"]["completed_section_keys"]) == {
-        "prime-numbers",
-        "factorise-84-check",
+        "n1-01-key-ideas",
+        "n1-01-check-factorise",
     }
 
     reopened = request(
         app,
         "PUT",
-        "/api/v1/lessons/n1-lesson-01/sections/prime-numbers/completion",
+        "/api/v1/lessons/n1-lesson-01/sections/n1-01-key-ideas/completion",
         json={"completed": False},
     )
     assert reopened.status_code == 200
-    assert reopened.json()["completed_section_keys"] == ["factorise-84-check"]
+    assert reopened.json()["completed_section_keys"] == ["n1-01-check-factorise"]
 
 
 def test_unknown_lesson_section_is_not_recorded(tmp_path):

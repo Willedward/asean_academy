@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-n5",
   "status": "draft",
@@ -8,89 +8,189 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-14T21:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Awaiting Mathematics and editorial review."
+    "review_notes": "Revision 3: full lesson notes rewritten to the pilot standard (December 2026). Awaiting founder approval and Mathematics and editorial review."
   },
   "stable_key": "n5-lesson-13",
   "position": 5,
   "title": "Factorising linear expressions by grouping",
-  "summary": "Group four-term linear expressions, expose a common binomial factor, and verify the product by expansion.",
+  "summary": "Factorise four-term expressions by grouping them in pairs, including negative common factors, a change of order and a common factor first, and check every answer by expanding.",
   "outcomes": [
     "5.13"
   ],
   "prerequisite_lessons": [
     "n5-lesson-12"
   ],
-  "estimated_minutes": 55,
+  "estimated_minutes": 70,
   "objectives": [
-    "Choose useful pairs of terms and extract their common factors.",
-    "Recognise and factor a repeated binomial.",
-    "Handle reordered terms and negative common factors accurately."
+    "Take out a common bracket, and group four terms in pairs so that both pairs give the same bracket.",
+    "Use a negative common factor and a change of order to make the brackets match, and factorise completely.",
+    "Use grouping with a difference of two squares, to evaluate expressions and to find whole-number solutions, and check answers by expanding."
   ],
   "sections": [
     {
       "stable_key": "n5-13-explanation-1",
       "position": 1,
       "type": "explanation",
-      "title": "Factorisation reverses expansion",
+      "title": "Key ideas: a bracket can be a common factor",
       "blocks": [
         {
           "type": "text",
-          "text": "Factorising rewrites a sum as a product. In a four-term expression, useful grouping creates the same bracket from two pairs. For ax+bx+kay+kby, group the x-terms and y-terms: x(a+b)+ky(a+b). The repeated bracket can then be factored out."
+          "text": "Factorising is expanding backwards. It changes a sum of terms into a product. In Secondary 1 you took out a common number or letter: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x + 9 = 3(2x + 3)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nA whole bracket can also be a common factor. Look at this expression:"
         },
         {
           "type": "display_math",
-          "latex": "ax+bx+kay+kby=(a+b)(x+ky)"
+          "latex": "3(x + 2) + y(x + 2)"
         },
         {
           "type": "text",
-          "text": "The final product is (a+b)(x+ky). Expanding it reproduces all four original terms. This reverse-expansion check is the most reliable way to confirm that no coefficient or sign was lost."
+          "text": "Both terms contain the bracket "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 2)"
+        },
+        {
+          "type": "text",
+          "text": ". So we can take it out, just like a number:"
+        },
+        {
+          "type": "display_math",
+          "latex": "3(x + 2) + y(x + 2) = (x + 2)(3 + y)"
+        },
+        {
+          "type": "text",
+          "text": "Why it is allowed: think of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 2)"
+        },
+        {
+          "type": "text",
+          "text": " as one object, such as a box. \"3 boxes plus "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " boxes\" is \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3 + y)"
+        },
+        {
+          "type": "text",
+          "text": " boxes\". With numbers: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7 \\times 13 + 3 \\times 13 = (7 + 3) \\times 13 = 130"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck by expanding: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 2)(3 + y) = 3x + xy + 6 + 2y"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(x + 2) + y(x + 2) = 3x + 6 + xy + 2y"
+        },
+        {
+          "type": "text",
+          "text": ". They are the same four terms."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy this matters: many expressions with four terms have no factor common to all four terms. But if we put the terms in two pairs, each pair can give the same bracket. This is called factorising by grouping."
         }
       ]
     },
     {
-      "stable_key": "n5-13-explanation-2",
+      "stable_key": "n5-13-method",
       "position": 2,
       "type": "explanation",
-      "title": "Choose groups that reveal a common bracket",
+      "title": "A method that works every time",
       "blocks": [
         {
           "type": "text",
-          "text": "Terms are sometimes presented in an inconvenient order. Reorder them before grouping, keeping each sign attached. Look for coefficient ratios or shared variable patterns that suggest which terms belong together."
+          "text": "Use these steps for every four-term expression."
         },
         {
           "type": "text",
-          "text": "After taking the highest common factor from each group, the bracketed expressions must match exactly. If they differ only by sign, factor a negative number from one group so that both brackets have the same order and signs."
-        }
-      ]
-    },
-    {
-      "stable_key": "n5-13-explanation-3",
-      "position": 3,
-      "type": "explanation",
-      "title": "Check for a complete factorisation",
-      "blocks": [
+          "text": "\n\nStep 1. Look for a factor common to all four terms, and take it out first.\nStep 2. Put the four terms into two pairs. Choose pairs that have a common factor, such as two terms with "
+        },
         {
-          "type": "text",
-          "text": "First remove any common factor shared by all four terms. Then apply grouping to what remains. A response is fully factorised when no factor contains a further common numerical or algebraic factor appropriate to the syllabus."
+          "type": "inline_math",
+          "latex": "x"
         },
         {
           "type": "text",
-          "text": "Expand the final pair of brackets term by term and compare with the original expression. Pay particular attention to a negative factor: multiplying it through must recreate the original signs, not merely the same variables."
+          "text": " or two terms with the same letter pair.\nStep 3. Take out the highest common factor of each pair. If the first term of the second pair is negative, take out a negative factor.\nStep 4. The two brackets must now be exactly the same. If they are, take the bracket out. If they are not, go back to Step 2 and try different pairs.\nStep 5. Check by expanding your answer. You must get all four terms of the question, with the right signs."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy Step 4 is a test: if the brackets are different, there is no common factor yet, so you are not finished. A good pairing always gives two identical brackets."
         }
       ]
     },
     {
       "stable_key": "n5-13-example-1",
-      "position": 4,
+      "position": 3,
       "type": "worked_example",
-      "title": "Factorise by matching coefficient ratios",
+      "title": "Example 1 (basic): grouping in pairs",
       "prompt": [
         {
           "type": "text",
-          "text": "Factorise 6x+9y+4kx+6ky completely."
+          "text": "Factorise:\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x(a + b) + 4(a + b)"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax + ay + bx + by"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2xy + 6x + 5y + 15"
         }
       ],
       "steps": [
@@ -99,11 +199,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Group the terms without k and the terms with k."
+              "text": "(a) The bracket "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(a + b)"
+            },
+            {
+              "type": "text",
+              "text": " is in both terms. Take it out."
             },
             {
               "type": "display_math",
-              "latex": "(6x+9y)+(4kx+6ky)"
+              "latex": "x(a + b) + 4(a + b) = (a + b)(x + 4)"
+            },
+            {
+              "type": "text",
+              "text": "Why: what is left from the first term is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ", and what is left from the second term is 4."
             }
           ]
         },
@@ -112,11 +232,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Factor each group to expose the same bracket."
+              "text": "(b) Pair the first two terms and the last two terms. Take "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " out of the first pair and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " out of the second."
             },
             {
               "type": "display_math",
-              "latex": "3(2x+3y)+2k(2x+3y)"
+              "latex": "ax + ay + bx + by = a(x + y) + b(x + y)"
             }
           ]
         },
@@ -125,67 +261,115 @@
           "content": [
             {
               "type": "text",
-              "text": "Factor the repeated binomial."
+              "text": "The brackets are the same, so take out "
             },
             {
-              "type": "display_math",
-              "latex": "(3+2k)(2x+3y)"
-            }
-          ]
-        }
-      ],
-      "verification_note": "Expansion gives 6x+9y+4kx+6ky, matching all four terms."
-    },
-    {
-      "stable_key": "n5-13-example-2",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Use a negative common factor",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Factorise ax − bx − 3ay + 3by."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
+              "type": "inline_math",
+              "latex": "(x + y)"
+            },
             {
               "type": "text",
-              "text": "Group the x-terms and the y-terms. Take out −3y from the second group, so that both brackets are a − b."
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "x(a-b)-3y(a-b)"
+              "latex": "(x + y)(a + b)"
             }
           ]
         },
         {
-          "position": 2,
+          "position": 4,
           "content": [
             {
               "type": "text",
-              "text": "Factor out the common bracket."
+              "text": "(c) Pair "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2xy + 6x"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5y + 15"
+            },
+            {
+              "type": "text",
+              "text": ". The first pair has the common factor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x"
+            },
+            {
+              "type": "text",
+              "text": ", and the second pair has 5."
             },
             {
               "type": "display_math",
-              "latex": "(a-b)(x-3y)"
+              "latex": "2xy + 6x + 5y + 15 = 2x(y + 3) + 5(y + 3) = (y + 3)(2x + 5)"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x"
+            },
+            {
+              "type": "text",
+              "text": " and not just 2: take out the highest common factor. Both "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2xy"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6x"
+            },
+            {
+              "type": "text",
+              "text": " contain 2 and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
       ],
-      "verification_note": "Expanding (a − b)(x − 3y) gives ax − 3ay − bx + 3by, the original four terms. Taking out +3y instead would give the bracket (−a + b), which does not match a − b."
+      "verification_note": "Expand back. (b) (x + y)(a + b) = ax + bx + ay + by, the same four terms. (c) (y + 3)(2x + 5) = 2xy + 5y + 6x + 15. Number check for (c) with x = 2 and y = 1: 4 + 12 + 5 + 15 = 36, and (1 + 3)(4 + 5) = 36."
     },
     {
       "stable_key": "n5-13-recall",
-      "position": 6,
+      "position": 4,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: factorise by grouping",
       "prompt": [
         {
           "type": "text",
-          "text": "Factorise px+qx+2py+2qy."
+          "text": "Factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "px + qx + 2py + 2qy"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "response": {
@@ -208,23 +392,2083 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Group as x(p+q)+2y(p+q), then factor out the repeated bracket p+q."
+          "text": "Pair "
+        },
+        {
+          "type": "inline_math",
+          "latex": "px + qx"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2py + 2qy"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x(p + q) + 2y(p + q) = (p + q)(x + 2y)"
+        },
+        {
+          "type": "text",
+          "text": ". Check by expanding: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "px + 2py + qx + 2qy"
+        },
+        {
+          "type": "text",
+          "text": ", the same four terms."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-13-explanation-2",
+      "position": 5,
+      "type": "explanation",
+      "title": "Negative signs: take out a negative factor",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When the second pair starts with a minus sign, take out a negative factor. Then every sign inside the bracket changes."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFor example, in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax - bx - 3ay + 3by"
+        },
+        {
+          "type": "text",
+          "text": ", the first pair is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax - bx = x(a - b)"
+        },
+        {
+          "type": "text",
+          "text": ". The second pair is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3ay + 3by"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\n• If we take out "
+        },
+        {
+          "type": "inline_math",
+          "latex": "+3y"
+        },
+        {
+          "type": "text",
+          "text": ", we get "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3y(-a + b)"
+        },
+        {
+          "type": "text",
+          "text": ". This bracket does not match "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a - b)"
+        },
+        {
+          "type": "text",
+          "text": ".\n• If we take out "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3y"
+        },
+        {
+          "type": "text",
+          "text": ", we get "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3y(a - b)"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-3y) \\times a = -3ay"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-3y) \\times (-b) = +3by"
+        },
+        {
+          "type": "text",
+          "text": ". This bracket matches."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSo "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax - bx - 3ay + 3by = x(a - b) - 3y(a - b) = (a - b)(x - 3y)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy the signs change: taking out "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": " is the same as dividing every term by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": ". Dividing by a negative number changes the sign of every term: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3ay \\div (-3y) = a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3by \\div (-3y) = -b"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nA quick test: after you take out the factor, multiply it back into the bracket in your head. You must get the two terms you started with, with the same signs."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-13-example-2",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Example 2: a negative common factor",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Factorise:\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3p - 3q + 4px - 4qx"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x - 5y - 7kx + 7ky"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Pair the terms without "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " and the terms with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ". Take out 3 and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4x"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "3p - 3q + 4px - 4qx = 3(p - q) + 4x(p - q)"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Take out the common bracket "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(p - q)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "(p - q)(3 + 4x)"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The first pair is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5x - 5y = 5(x - y)"
+            },
+            {
+              "type": "text",
+              "text": ". The second pair starts with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-7kx"
+            },
+            {
+              "type": "text",
+              "text": ", so take out "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-7k"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "-7kx + 7ky = -7k(x - y)"
+            },
+            {
+              "type": "text",
+              "text": "Why: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-7k) \\times x = -7kx"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-7k) \\times (-y) = +7ky"
+            },
+            {
+              "type": "text",
+              "text": ". Taking out "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+7k"
+            },
+            {
+              "type": "text",
+              "text": " would give "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7k(-x + y)"
+            },
+            {
+              "type": "text",
+              "text": ", which does not match."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Take out the common bracket "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x - y)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "5(x - y) - 7k(x - y) = (x - y)(5 - 7k)"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Expand back. (a) (p − q)(3 + 4x) = 3p + 4px − 3q − 4qx. (b) (x − y)(5 − 7k) = 5x − 7kx − 5y + 7ky. Number check for (b) with k = 2, x = 3 and y = 2: 15 − 10 − 42 + 28 = −9, and (3 − 2)(5 − 14) = −9."
+    },
+    {
+      "stable_key": "n5-13-recall-negative",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Quick check: a negative factor",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2a - 2b - 5ax + 5bx"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "(a-b)*(2-5*x)",
+        "canonical_latex": "(a-b)(2-5x)",
+        "variables": [
+          "a",
+          "b",
+          "x"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "factorised_completely"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The first pair is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(a - b)"
+        },
+        {
+          "type": "text",
+          "text": ". The second pair starts with a minus, so take out "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5x"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5ax + 5bx = -5x(a - b)"
+        },
+        {
+          "type": "text",
+          "text": ". So the answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a - b)(2 - 5x)"
+        },
+        {
+          "type": "text",
+          "text": ". Check by expanding: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2a - 5ax - 2b + 5bx"
+        },
+        {
+          "type": "text",
+          "text": ", the same four terms."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-13-explanation-3",
+      "position": 8,
+      "type": "explanation",
+      "title": "Choosing pairs, changing the order and factorising completely",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Changing the order. Sometimes the terms are given in an order that does not pair well. You may move terms around, as long as each term keeps its own sign. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy + 6 + 2x + 3y"
+        },
+        {
+          "type": "text",
+          "text": " can be written "
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy + 2x + 3y + 6"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x(y + 2) + 3(y + 2) = (y + 2)(x + 3)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nHow to choose pairs. Look for two terms that share a letter, or whose numbers have a common factor. In "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6ax + 4ay - 9bx - 6by"
+        },
+        {
+          "type": "text",
+          "text": ", the terms "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6ax"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4ay"
+        },
+        {
+          "type": "text",
+          "text": " both contain "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2a"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-9bx"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6by"
+        },
+        {
+          "type": "text",
+          "text": " both contain "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3b"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nOften there is more than one good pairing. In "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax + ay + bx + by"
+        },
+        {
+          "type": "text",
+          "text": ", you can pair "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax"
+        },
+        {
+          "type": "text",
+          "text": " with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "bx"
+        },
+        {
+          "type": "text",
+          "text": " instead: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x(a + b) + y(a + b) = (a + b)(x + y)"
+        },
+        {
+          "type": "text",
+          "text": ". It is the same answer, with the brackets in a different order."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFactorise completely. Take out any factor common to all four terms first. In "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6p - 6q + 9px - 9qx"
+        },
+        {
+          "type": "text",
+          "text": ", all four terms have the factor 3. Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(2p - 2q + 3px - 3qx) = 3\\big[2(p - q) + 3x(p - q)\\big] = 3(p - q)(2 + 3x)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy \"first\": if you leave the 3 inside, you get "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(p - q)(6 + 9x)"
+        },
+        {
+          "type": "text",
+          "text": ". This is equal, but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(6 + 9x)"
+        },
+        {
+          "type": "text",
+          "text": " still has the common factor 3, so it is not factorised completely."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-13-reorder-example",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: changing the order of the terms",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10xy - 15y - 4x + 6"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Pair "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10xy - 15y"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4x + 6"
+            },
+            {
+              "type": "text",
+              "text": ". Take "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5y"
+            },
+            {
+              "type": "text",
+              "text": " out of the first pair."
+            },
+            {
+              "type": "display_math",
+              "latex": "10xy - 15y = 5y(2x - 3)"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The second pair starts with a minus. Take out "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "-4x + 6 = -2(2x - 3)"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-2) \\times 2x = -4x"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-2) \\times (-3) = +6"
+            },
+            {
+              "type": "text",
+              "text": ". Now both brackets are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(2x - 3)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Take out the common bracket."
+            },
+            {
+              "type": "display_math",
+              "latex": "5y(2x - 3) - 2(2x - 3) = (2x - 3)(5y - 2)"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Another pairing gives the same answer. Pair the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " terms, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10xy - 4x = 2x(5y - 2)"
+            },
+            {
+              "type": "text",
+              "text": ", and the others, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-15y + 6 = -3(5y - 2)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "2x(5y - 2) - 3(5y - 2) = (5y - 2)(2x - 3)"
+            },
+            {
+              "type": "text",
+              "text": "Why we show this: if your first pairing does not work, try another one. A correct factorisation is the same, whatever the pairing."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Expand back: (2x − 3)(5y − 2) = 10xy − 4x − 15y + 6, the four terms of the question. Number check with x = 2 and y = 1: 20 − 15 − 8 + 6 = 3, and (4 − 3)(5 − 2) = 3."
+    },
+    {
+      "stable_key": "n5-13-recall-pairs",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: choose the pairs",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6ax + 4ay - 9bx - 6by"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "(2*a-3*b)*(3*x+2*y)",
+        "canonical_latex": "(2a-3b)(3x+2y)",
+        "variables": [
+          "a",
+          "b",
+          "x",
+          "y"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "factorised_completely"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Pair "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6ax + 4ay = 2a(3x + 2y)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-9bx - 6by = -3b(3x + 2y)"
+        },
+        {
+          "type": "text",
+          "text": ". So the answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x + 2y)(2a - 3b)"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 2"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 1"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 1"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 1"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 + 8 - 9 - 6 = 5"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 \\times 1 = 5"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-13-complete-example",
+      "position": 11,
+      "type": "worked_example",
+      "title": "Example 4: factorise completely, then evaluate",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Factorise completely "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6p - 6q + 9px - 9qx"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Hence find the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6p - 6q + 9px - 9qx"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p = 7"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "q = 5"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) All four terms have the factor 3. Take it out first."
+            },
+            {
+              "type": "display_math",
+              "latex": "6p - 6q + 9px - 9qx = 3(2p - 2q + 3px - 3qx)"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Group inside the bracket."
+            },
+            {
+              "type": "display_math",
+              "latex": "3\\big[2(p - q) + 3x(p - q)\\big] = 3(p - q)(2 + 3x)"
+            },
+            {
+              "type": "text",
+              "text": "Why keep the 3 in front: it is a factor of the whole expression, so it stays as part of the product."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) \"Hence\" means use the factors. Substitute into "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3(p - q)(2 + 3x)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "3(7 - 5)(2 + 3 \\times 2) = 3 \\times 2 \\times 8 = 48"
+            },
+            {
+              "type": "text",
+              "text": "Why the factors are easier: we do three small calculations and one product, instead of four products and three additions or subtractions."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Substitute into the original expression: 6(7) − 6(5) + 9(7)(2) − 9(5)(2) = 42 − 30 + 126 − 90 = 48, the same value."
+    },
+    {
+      "stable_key": "n5-13-recall-complete",
+      "position": 12,
+      "type": "active_recall",
+      "title": "Quick check: factorise completely",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Factorise completely "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x + 4y + 6kx + 6ky"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "2*(x+y)*(2+3*k)",
+        "canonical_latex": "2(x+y)(2+3k)",
+        "variables": [
+          "k",
+          "x",
+          "y"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "factorised_completely"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "All four terms have the factor 2: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(2x + 2y + 3kx + 3ky)"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\big[2(x + y) + 3k(x + y)\\big] = 2(x + y)(2 + 3k)"
+        },
+        {
+          "type": "text",
+          "text": ". The answer "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + y)(4 + 6k)"
+        },
+        {
+          "type": "text",
+          "text": " is equal, but it is not complete, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 + 6k"
+        },
+        {
+          "type": "text",
+          "text": " still has the factor 2."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-13-mistakes-brackets",
+      "position": 13,
+      "type": "explanation",
+      "title": "Common mistakes (1): the common bracket",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: stopping too early.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax + ay + bx + by = a(x + y) + b(x + y)"
+        },
+        {
+          "type": "text",
+          "text": "\", and the answer ends there.\nWhy it is wrong: this is still a sum of two terms, not a product. Take out the common bracket: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + y)(a + b)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: a factorised answer is one product. If your last line has a plus or minus sign outside the brackets, you are not finished."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: multiplying what is left instead of adding it.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x(a + b) + 4(a + b) = 4x(a + b)"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: what is left is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " plus 4, so the answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a + b)(x + 4)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: expand back. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x(a + b) = 4ax + 4bx"
+        },
+        {
+          "type": "text",
+          "text": ", which has no "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4a"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4b"
+        },
+        {
+          "type": "text",
+          "text": " term."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: losing a 1.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x(a + b) + (a + b) = (a + b)x"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the second term is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 \\times (a + b)"
+        },
+        {
+          "type": "text",
+          "text": ", so 1 is left. The answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a + b)(x + 1)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: two terms were outside the brackets, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and 1. So the second bracket must have two terms: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 1)"
+        },
+        {
+          "type": "text",
+          "text": ". The same thing happens with a common factor: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5p - 5q + 5px - 5qx = 5\\big[(p - q) + x(p - q)\\big] = 5(p - q)(1 + x)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: brackets that do not match.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax - bx - 3ay + 3by = x(a - b) + 3y(-a + b)"
+        },
+        {
+          "type": "text",
+          "text": ", so the answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a - b)(x + 3y)"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a - b)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-a + b)"
+        },
+        {
+          "type": "text",
+          "text": " are not the same bracket, so you cannot take one out. Take out "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3y"
+        },
+        {
+          "type": "text",
+          "text": " instead: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x(a - b) - 3y(a - b) = (a - b)(x - 3y)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: write the two brackets one above the other. They must match exactly, sign by sign."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-13-squares-example",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 5: grouping with a difference of two squares",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - y^2 + 3x - 3y"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Hence, without a calculator, find the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "28^2 - 22^2 + 3 \\times 28 - 3 \\times 22"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Pair "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2 - y^2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x - 3y"
+            },
+            {
+              "type": "text",
+              "text": ". The first pair is a difference of two squares, from the last lesson."
+            },
+            {
+              "type": "display_math",
+              "latex": "x^2 - y^2 = (x - y)(x + y), \\qquad 3x - 3y = 3(x - y)"
+            },
+            {
+              "type": "text",
+              "text": "Why this pairing: both pairs then contain the bracket "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x - y)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Take out the common bracket "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x - y)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "(x - y)(x + y) + 3(x - y) = (x - y)(x + y + 3)"
+            },
+            {
+              "type": "text",
+              "text": "Why there is no bracket around "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x + y"
+            },
+            {
+              "type": "text",
+              "text": " inside: what is left from the first term is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x + y"
+            },
+            {
+              "type": "text",
+              "text": ", and from the second term it is 3. Together they are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x + y + 3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) This is the expression from (a) with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 28"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 22"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "(28 - 22)(28 + 22 + 3) = 6 \\times 53 = 318"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Long way for (b): 28² = 784 and 22² = 484, so 784 − 484 + 84 − 66 = 300 + 18 = 318. Expand (a) back: (x − y)(x + y + 3) = x² + xy + 3x − xy − y² − 3y = x² − y² + 3x − 3y."
+    },
+    {
+      "stable_key": "n5-13-scholarship-example",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): whole-number solutions",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " are positive whole numbers such that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ab + 4a + 3b = 30"
+        },
+        {
+          "type": "text",
+          "text": ".\nAnswer both parts.\n(a) Show that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a + 3)(b + 4) = 42"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Find all the possible pairs of values of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Try grouping the left side: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ab + 4a = a(b + 4)"
+            },
+            {
+              "type": "text",
+              "text": ". The term "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3b"
+            },
+            {
+              "type": "text",
+              "text": " would need "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+12"
+            },
+            {
+              "type": "text",
+              "text": " to become "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3(b + 4)"
+            },
+            {
+              "type": "text",
+              "text": ". So add 12 to both sides."
+            },
+            {
+              "type": "display_math",
+              "latex": "ab + 4a + 3b + 12 = 42"
+            },
+            {
+              "type": "text",
+              "text": "Why add 12: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3(b + 4) = 3b + 12"
+            },
+            {
+              "type": "text",
+              "text": ". Adding the same number to both sides keeps the equation true."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Now group and take out the common bracket."
+            },
+            {
+              "type": "display_math",
+              "latex": "a(b + 4) + 3(b + 4) = 42 \\quad\\Rightarrow\\quad (a + 3)(b + 4) = 42"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " are positive whole numbers, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a + 3"
+            },
+            {
+              "type": "text",
+              "text": " is at least 4 and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b + 4"
+            },
+            {
+              "type": "text",
+              "text": " is at least 5. List the factor pairs of 42."
+            },
+            {
+              "type": "display_math",
+              "latex": "42 = 1 \\times 42 = 2 \\times 21 = 3 \\times 14 = 6 \\times 7"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Test each order. We need "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a + 3 \\ge 4"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b + 4 \\ge 5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\begin{array}{c|c|c|c} a + 3 & b + 4 & a & b \\\\ \\hline 6 & 7 & 3 & 3 \\\\ 7 & 6 & 4 & 2 \\end{array}"
+            },
+            {
+              "type": "text",
+              "text": "Why the others fail: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 14"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 0"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "14 \\times 3"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = -1"
+            },
+            {
+              "type": "text",
+              "text": ". The pairs with 1 or 2 give a negative or zero value too."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Put each pair back into ab + 4a + 3b. (a, b) = (3, 3): 9 + 12 + 9 = 30. (a, b) = (4, 2): 8 + 16 + 6 = 30. So there are exactly two pairs."
+    },
+    {
+      "stable_key": "n5-13-mistakes-signs",
+      "position": 16,
+      "type": "explanation",
+      "title": "Common mistakes (2): signs, order and common factors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: changing only one sign when taking out a negative.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6x + 9 = -3(2x + 3)"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-3) \\times 3 = -9"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "+9"
+        },
+        {
+          "type": "text",
+          "text": ". The correct bracket is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3(2x - 3)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: multiply back in your head: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3 \\times 2x = -6x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3 \\times (-3) = +9"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: losing a sign when moving a term.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy - 6 + 2x - 3y"
+        },
+        {
+          "type": "text",
+          "text": " is the same as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy + 2x + 3y - 6"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: each term keeps its own sign when it moves. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3y"
+        },
+        {
+          "type": "text",
+          "text": " stays "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3y"
+        },
+        {
+          "type": "text",
+          "text": ", so it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy + 2x - 3y - 6"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: tick each term of the question as you copy it into the new order, sign and all."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: not factorising completely.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x + 4y + 6kx + 6ky = (x + y)(4 + 6k)"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 + 6k"
+        },
+        {
+          "type": "text",
+          "text": " still has the common factor 2. The complete answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(x + y)(2 + 3k)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: look inside every bracket. If all its terms share a factor, take it out."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: giving up when the first pairing fails.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax + by + bx + ay"
+        },
+        {
+          "type": "text",
+          "text": ": the pairs "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax + by"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "bx + ay"
+        },
+        {
+          "type": "text",
+          "text": " have no common factor, so it cannot be factorised\".\nWhy it is wrong: you chose the wrong pairs. Change the order to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax + bx + ay + by = x(a + b) + y(a + b) = (a + b)(x + y)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: if a pair has no common factor, it is the wrong pair. Try pairing each term with a term that shares a letter."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-13-exam-tips",
+      "position": 17,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Factorise\" means write as a product.\n• \"Factorise completely\" means also take out every common factor, including a number common to all four terms.\n• \"Hence evaluate\" means substitute into your factorised answer. It is usually much quicker.\n• \"Show that\" means the answer is given. Write every step, and your last line must match it."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. Write each step on its own line: the two pairs, then the two common factors with their brackets, then the final product. Write the two brackets so that you can see that they match."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Expand your answer. You must get all four terms of the question, with the same signs.\n2. Substitute small numbers, such as 2 and 3, for the letters (avoid 0 and 1). The question and your answer must give the same value.\n3. Look inside each bracket for a common factor that is still there."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhole-number questions. If a question says the letters are positive whole numbers and gives an equation such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ab + 4a + 3b = 30"
+        },
+        {
+          "type": "text",
+          "text": ", try to make the left side into a product by adding a number to both sides. Then list factor pairs, as in Example 6."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-13-recall-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: how many pairs?",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " are positive whole numbers such that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ab + 2a + b = 10"
+        },
+        {
+          "type": "text",
+          "text": ". How many different pairs "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a, b)"
+        },
+        {
+          "type": "text",
+          "text": " are possible? Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Add 2 to both sides: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ab + 2a + b + 2 = 12"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a(b + 2) + (b + 2) = 12"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a + 1)(b + 2) = 12"
+        },
+        {
+          "type": "text",
+          "text": ". Now "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a + 1 \\ge 2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b + 2 \\ge 3"
+        },
+        {
+          "type": "text",
+          "text": ". The factor pairs that fit are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 6"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 3"
+        },
+        {
+          "type": "text",
+          "text": ", giving "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a, b) = (1, 4)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 2)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, 1)"
+        },
+        {
+          "type": "text",
+          "text": ". Check "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 2)"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 + 4 + 2 = 10"
+        },
+        {
+          "type": "text",
+          "text": ". So there are 3 pairs."
         }
       ]
     },
     {
       "stable_key": "n5-13-summary",
-      "position": 7,
+      "position": 19,
       "type": "summary",
-      "title": "Method checklist",
+      "title": "Summary: factorising by grouping on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Remove a common factor from all terms first, reorder if useful, and group terms so both groups produce the same bracket."
+          "text": "A bracket can be a common factor: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x(a + b) + 4(a + b) = (a + b)(x + 4)"
         },
         {
           "type": "text",
-          "text": "Factor the repeated bracket and expand the answer to confirm every coefficient, variable and sign."
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMethod for four terms: (1) take out any factor common to all four terms; (2) make two pairs; (3) take the highest common factor out of each pair, using a negative factor if the pair starts with a minus; (4) the brackets must match, then take the bracket out; (5) expand to check."
+        },
+        {
+          "type": "text",
+          "text": "\n\nNegative factors change every sign in the bracket: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3ay + 3by = -3y(a - b)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nIf the brackets do not match, change the order or the pairs. Every term keeps its own sign when it moves."
+        },
+        {
+          "type": "text",
+          "text": "\n\nGrouping can use a difference of two squares: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - y^2 + 3x - 3y = (x - y)(x + y + 3)"
+        },
+        {
+          "type": "text",
+          "text": ". For whole-number questions, add a number to both sides to make a product, then list factor pairs."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWatch out for: stopping at a sum of two terms, losing a 1, brackets that do not match, wrong signs with a negative factor, and a common factor left inside a bracket."
         }
       ]
     }

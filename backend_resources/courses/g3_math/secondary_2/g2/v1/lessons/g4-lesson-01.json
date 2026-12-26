@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-g4",
   "status": "draft",
@@ -8,71 +8,455 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-14T14:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 3: full lesson notes rewritten to the pilot standard (December 2026); three diagrams drawn with nextscholar-right-triangle-svg-v2. Awaiting founder approval and Mathematics and editorial review."
   },
   "stable_key": "g4-lesson-01",
   "position": 1,
   "title": "Use of Pythagoras’ theorem",
-  "summary": "Use the relationship between the three sides of a right triangle to calculate missing lengths and solve contextual problems.",
+  "summary": "Use Pythagoras' theorem to find the hypotenuse or a shorter side of a right-angled triangle by hand, with known triples and square roots, and solve problems with rectangles, isosceles triangles, ladders, grids, two triangles and shortest paths, checking every answer by hand.",
   "outcomes": [
     "4.1"
   ],
   "prerequisite_lessons": [],
-  "estimated_minutes": 60,
+  "estimated_minutes": 70,
   "objectives": [
-    "Identify the hypotenuse and the two perpendicular sides.",
-    "Calculate a missing hypotenuse or shorter side.",
-    "Model diagonals, heights and straight-line distances with right triangles."
+    "Name the hypotenuse of a right-angled triangle, explain why a² + b² = c², and find squares and square roots by hand.",
+    "Find the hypotenuse or a shorter side of a right-angled triangle, leaving a square root when the answer is not a whole number.",
+    "Find the right-angled triangles in rectangles, isosceles triangles, ladders, grids and shortest-path problems, and solve them."
   ],
   "sections": [
     {
       "stable_key": "g4-41-relationship",
       "position": 1,
       "type": "explanation",
-      "title": "The relationship in a right triangle",
+      "title": "Key ideas: the three sides of a right-angled triangle",
       "blocks": [
         {
           "type": "text",
-          "text": "Pythagoras’ theorem applies only to a right-angled triangle. Label the side opposite the right angle c; it is the hypotenuse and is always the longest side. If the perpendicular sides are a and b, then a² + b² = c²."
+          "text": "In a right-angled triangle, the side opposite the right angle is called the hypotenuse. It is always the longest side. The other two sides meet at the right angle; we call them the shorter sides."
+        },
+        {
+          "type": "text",
+          "text": "\n\nPythagoras' theorem. If the shorter sides are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ", and the hypotenuse is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ", then"
         },
         {
           "type": "display_math",
-          "latex": "a^2+b^2=c^2"
+          "latex": "a^2 + b^2 = c^2"
         },
         {
           "type": "asset_ref",
           "asset_key": "g4-lesson-01-pythagoras"
+        },
+        {
+          "type": "text",
+          "text": "In this triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6^2 + 8^2 = 36 + 64 = 100 = 10^2"
+        },
+        {
+          "type": "text",
+          "text": ". So the hypotenuse is 10."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy it is true. Draw a big square with sides "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a + b"
+        },
+        {
+          "type": "text",
+          "text": ". Inside it, put four copies of the triangle, one in each corner, so that their hypotenuses make a tilted square with sides "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " in the middle. Now move the same four triangles: put them together in pairs to make two rectangles, each "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ", in two corners of the big square. What is left of the big square is now one square "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and one square "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe big square and the four triangles are the same both times. So the space left over is the same both times: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c^2 = a^2 + b^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck it on squared paper with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 4"
+        },
+        {
+          "type": "text",
+          "text": ", like the square inside a square in the congruent figures lesson. The big square is 7 by 7, with area 49. Each corner triangle has area "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} \\times 3 \\times 4 = 6"
+        },
+        {
+          "type": "text",
+          "text": ". So the tilted square has area "
+        },
+        {
+          "type": "inline_math",
+          "latex": "49 - 4 \\times 6 = 25"
+        },
+        {
+          "type": "text",
+          "text": ", and its side is 5, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 \\times 5 = 25"
+        },
+        {
+          "type": "text",
+          "text": ". And "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3^2 + 4^2 = 9 + 16 = 25"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nPythagoras' theorem works only for right-angled triangles. For other triangles, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2"
+        },
+        {
+          "type": "text",
+          "text": " is not equal to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c^2"
+        },
+        {
+          "type": "text",
+          "text": ". You will use this in the next lesson."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-41-squares",
+      "position": 2,
+      "type": "explanation",
+      "title": "Squares and square roots by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You will not use a calculator, so you need to square numbers and find square roots by hand. Learn the squares from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1^2 = 1"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20^2 = 400"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25^2 = 625"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFinding a square root of a big number, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{2304}"
+        },
+        {
+          "type": "text",
+          "text": ":"
+        },
+        {
+          "type": "text",
+          "text": "\n\n1. Find two tens between which it lies: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "40^2 = 1600"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50^2 = 2500"
+        },
+        {
+          "type": "text",
+          "text": ", so the root is between 40 and 50.\n2. Look at the last digit. 2304 ends in 4, and only numbers ending in 2 or 8 have squares ending in 4. So the root is 42 or 48.\n3. Compare with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "45^2 = 2025"
+        },
+        {
+          "type": "text",
+          "text": ". 2304 is more than 2025, so the root is 48.\n4. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "48 \\times 48 = 48 \\times 50 - 48 \\times 2 = 2400 - 96 = 2304"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLast digits of squares: 1 or 9 give 1; 2 or 8 give 4; 3 or 7 give 9; 4 or 6 give 6; 5 gives 5; 0 gives 0. A whole number ending in 2, 3, 7 or 8 is never a perfect square."
+        },
+        {
+          "type": "text",
+          "text": "\n\nIf the answer is not a whole number. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{13}"
+        },
+        {
+          "type": "text",
+          "text": " is not a whole number. Leave it as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{13}"
+        },
+        {
+          "type": "text",
+          "text": ", or say it is between 3 and 4, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3^2 = 9"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4^2 = 16"
+        },
+        {
+          "type": "text",
+          "text": ". Do not try to simplify square roots in this course."
+        },
+        {
+          "type": "text",
+          "text": "\n\nPythagorean triples. Some sets of whole numbers fit "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2 = c^2"
+        },
+        {
+          "type": "text",
+          "text": ". Learn these: 3, 4, 5; 5, 12, 13; 8, 15, 17; 7, 24, 25; 20, 21, 29. Any multiple also works, such as 6, 8, 10 or 9, 12, 15."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy multiples work: a 6, 8, 10 triangle is the 3, 4, 5 triangle enlarged with scale factor 2. Similar triangles have the same angles, so it still has a right angle."
         }
       ]
     },
     {
       "stable_key": "g4-41-hypotenuse",
-      "position": 2,
+      "position": 3,
       "type": "explanation",
-      "title": "Finding the hypotenuse",
+      "title": "A method that works every time",
       "blocks": [
         {
           "type": "text",
-          "text": "When both shorter sides are known, square each length, add, and take the positive square root. Lengths cannot be negative. Keep the exact square-root form during working and round only if the question requests it."
+          "text": "Step 1. Check that the triangle has a right angle. Find the hypotenuse: it is opposite the right angle.\nStep 2. Write "
         },
         {
-          "type": "display_math",
-          "latex": "c=\\sqrt{a^2+b^2}"
+          "type": "inline_math",
+          "latex": "a^2 + b^2 = c^2"
+        },
+        {
+          "type": "text",
+          "text": " with the numbers in the right places.\nStep 3. To find the hypotenuse, add the squares: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c^2 = a^2 + b^2"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 4. To find a shorter side, subtract: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 = c^2 - b^2"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 5. Take the positive square root, because a length is positive.\nStep 6. Check: the hypotenuse must be the longest side, but shorter than the other two sides added together."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy subtract for a shorter side: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2 = c^2"
+        },
+        {
+          "type": "text",
+          "text": ", so take "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b^2"
+        },
+        {
+          "type": "text",
+          "text": " from both sides to get "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 = c^2 - b^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nKeep all lengths in the same unit before you square them."
         }
       ]
     },
     {
       "stable_key": "g4-41-example-hyp",
-      "position": 3,
+      "position": 4,
       "type": "worked_example",
-      "title": "Worked example: diagonal",
+      "title": "Example 1 (basic): find the hypotenuse",
       "prompt": [
         {
           "type": "text",
-          "text": "A rectangular courtyard is 9 m by 12 m. Find its diagonal."
+          "text": "Each triangle has a right angle between the two given sides. Find the hypotenuse.\n(a) The shorter sides are 9 cm and 12 cm.\n(b) The shorter sides are 20 cm and 21 cm.\n(c) The shorter sides are 2 cm and 3 cm."
         }
       ],
       "steps": [
@@ -81,11 +465,31 @@
           "content": [
             {
               "type": "text",
-              "text": "The diagonal is the hypotenuse of a right triangle."
+              "text": "(a) Add the squares."
             },
             {
               "type": "display_math",
-              "latex": "d^2=9^2+12^2"
+              "latex": "c^2 = 9^2 + 12^2 = 81 + 144 = 225"
+            },
+            {
+              "type": "inline_math",
+              "latex": "15 \\times 15 = 225"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c = 15"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            },
+            {
+              "type": "text",
+              "text": "\n\nAnother way: 9, 12, 15 is 3, 4, 5 multiplied by 3."
             }
           ]
         },
@@ -93,39 +497,248 @@
           "position": 2,
           "content": [
             {
+              "type": "text",
+              "text": "(b) Add the squares."
+            },
+            {
               "type": "display_math",
-              "latex": "d=\\sqrt{225}=15\\text{ m}"
+              "latex": "c^2 = 20^2 + 21^2 = 400 + 441 = 841"
+            },
+            {
+              "type": "inline_math",
+              "latex": "30^2 = 900"
+            },
+            {
+              "type": "text",
+              "text": " is too big and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "841"
+            },
+            {
+              "type": "text",
+              "text": " ends in 1, so try 29: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "29 \\times 29 = 29 \\times 30 - 29 = 870 - 29 = 841"
+            },
+            {
+              "type": "text",
+              "text": ". So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c = 29"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Add the squares."
+            },
+            {
+              "type": "display_math",
+              "latex": "c^2 = 2^2 + 3^2 = 4 + 9 = 13, \\qquad c = \\sqrt{13} \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "13 is not a perfect square, so leave the answer as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\sqrt{13}"
+            },
+            {
+              "type": "text",
+              "text": " cm. It is between 3 cm and 4 cm."
             }
           ]
         }
       ],
-      "verification_note": "The diagonal exceeds both side lengths and 9² + 12² = 15²."
+      "verification_note": "In each part the hypotenuse is longer than both shorter sides (15 > 12, 29 > 21, √13 > 3, because 13 > 9) and shorter than their sum (15 < 21, 29 < 41, √13 < 5, because 13 < 25). Check (a): 225 − 81 = 144 = 12²."
+    },
+    {
+      "stable_key": "g4-41-recall",
+      "position": 5,
+      "type": "active_recall",
+      "title": "Quick check: a hypotenuse",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A right-angled triangle has shorter sides 28 cm and 45 cm. Find the length of the hypotenuse, in cm. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "53",
+        "canonical_latex": "53",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "c^2 = 28^2 + 45^2 = 784 + 2025 = 2809"
+        },
+        {
+          "type": "text",
+          "text": ". The root is between 50 and 60, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50^2 = 2500"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60^2 = 3600"
+        },
+        {
+          "type": "text",
+          "text": ". 2809 ends in 9, so try 53 or 57. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "55^2 = 3025"
+        },
+        {
+          "type": "text",
+          "text": " is more than 2809, so the root is 53: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "53 \\times 53 = 2809"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c = 53"
+        },
+        {
+          "type": "text",
+          "text": " cm. Check: 53 is longer than 45 and shorter than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "28 + 45 = 73"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 73, which adds the lengths instead of their squares. Another is 2809, which forgets the square root."
+        }
+      ]
     },
     {
       "stable_key": "g4-41-shorter",
-      "position": 4,
+      "position": 6,
       "type": "explanation",
       "title": "Finding a shorter side",
       "blocks": [
         {
           "type": "text",
-          "text": "If the hypotenuse and one shorter side are known, subtract the known shorter-side square from the hypotenuse square. Adding would produce a result longer than the hypotenuse and cannot be correct."
+          "text": "When you know the hypotenuse and one shorter side, subtract the squares."
         },
         {
           "type": "display_math",
-          "latex": "a=\\sqrt{c^2-b^2}"
+          "latex": "b^2 = c^2 - a^2"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g4-lesson-01-leg"
+        },
+        {
+          "type": "text",
+          "text": "In this triangle the hypotenuse is 25 cm and one shorter side is 15 cm. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b^2 = 25^2 - 15^2 = 625 - 225 = 400"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 20"
+        },
+        {
+          "type": "text",
+          "text": " cm, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20 \\times 20 = 400"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15^2 + 20^2 = 225 + 400 = 625 = 25^2"
+        },
+        {
+          "type": "text",
+          "text": ", and 20 cm is shorter than the 25 cm hypotenuse, as it should be."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy you must subtract: if you add, you get "
+        },
+        {
+          "type": "inline_math",
+          "latex": "625 + 225 = 850"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{850}"
+        },
+        {
+          "type": "text",
+          "text": " is more than 25, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25^2 = 625"
+        },
+        {
+          "type": "text",
+          "text": ". A shorter side cannot be longer than the hypotenuse."
         }
       ]
     },
     {
       "stable_key": "g4-41-example-leg",
-      "position": 5,
+      "position": 7,
       "type": "worked_example",
-      "title": "Worked example: ladder height",
+      "title": "Example 2: find a shorter side",
       "prompt": [
         {
           "type": "text",
-          "text": "A 13 m ladder reaches a wall with its foot 5 m from the wall. Find the vertical height reached."
+          "text": "(a) A right-angled triangle has hypotenuse 61 cm and one shorter side 11 cm. Find the other shorter side.\n(b) A ladder 6.5 m long leans against a vertical wall. Its foot is on level ground, 2.5 m from the wall. How high up the wall does the ladder reach?"
         }
       ],
       "steps": [
@@ -133,8 +746,40 @@
           "position": 1,
           "content": [
             {
+              "type": "text",
+              "text": "(a) Subtract the squares."
+            },
+            {
               "type": "display_math",
-              "latex": "h^2+5^2=13^2"
+              "latex": "b^2 = 61^2 - 11^2 = 3721 - 121 = 3600"
+            },
+            {
+              "type": "inline_math",
+              "latex": "60 \\times 60 = 3600"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = 60"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            },
+            {
+              "type": "text",
+              "text": "\n\nBy hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "61^2 = 60^2 + 60 + 61 = 3600 + 121 = 3721"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -142,46 +787,561 @@
           "position": 2,
           "content": [
             {
+              "type": "text",
+              "text": "(b) Draw a sketch. The wall and the ground meet at a right angle. The ladder is opposite this right angle, so the ladder is the hypotenuse, 6.5 m. The distance along the ground is 2.5 m. Let the height be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": " m."
+            },
+            {
               "type": "display_math",
-              "latex": "h=\\sqrt{169-25}=12\\text{ m}"
+              "latex": "h^2 = 6.5^2 - 2.5^2 = 42.25 - 6.25 = 36"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h = 6"
+            },
+            {
+              "type": "text",
+              "text": " m."
+            },
+            {
+              "type": "text",
+              "text": "\n\nBy hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6.5 \\times 6.5 = 42.25"
+            },
+            {
+              "type": "text",
+              "text": " (because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "65 \\times 65 = 4225"
+            },
+            {
+              "type": "text",
+              "text": ") and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2.5 \\times 2.5 = 6.25"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
       ],
-      "verification_note": "The answer is shorter than the 13 m ladder, and 5² + 12² = 13²."
+      "verification_note": "(a) 11² + 60² = 121 + 3600 = 3721 = 61², and 60 < 61. (b) 2.5² + 6² = 6.25 + 36 = 42.25 = 6.5². Multiply every length by 2: 5, 12, 13, a known triple. The height, 6 m, is less than the ladder, 6.5 m, as it must be."
     },
     {
-      "stable_key": "g4-41-model",
-      "position": 6,
-      "type": "explanation",
-      "title": "Build the right triangle from context",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Draw a simple sketch before substituting. Vertical and horizontal directions are perpendicular, and a rectangle’s diagonal creates two right triangles. Separate any extra cable, border or path length from the Pythagoras calculation."
-        },
-        {
-          "type": "text",
-          "text": "Use consistent units before squaring. Squared centimetres and squared metres cannot be added, even though the final result is a length."
-        }
-      ]
-    },
-    {
-      "stable_key": "g4-41-recall",
-      "position": 7,
+      "stable_key": "g4-41-recall-leg",
+      "position": 8,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: a shorter side",
       "prompt": [
         {
           "type": "text",
-          "text": "A right triangle has shorter sides 8 and 15. Enter the hypotenuse."
+          "text": "A right-angled triangle has hypotenuse 50 cm and one shorter side 14 cm. Find the other shorter side, in cm. Enter the number only."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "17",
-        "canonical_latex": "17",
+        "canonical_answer": "48",
+        "canonical_latex": "48",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "b^2 = 50^2 - 14^2 = 2500 - 196 = 2304"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "48 \\times 48 = 2304"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 48"
+        },
+        {
+          "type": "text",
+          "text": " cm. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "14^2 + 48^2 = 196 + 2304 = 2500 = 50^2"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is about 52, which adds the squares ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "2500 + 196 = 2696"
+        },
+        {
+          "type": "text",
+          "text": "). A shorter side cannot be longer than the 50 cm hypotenuse."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-41-errors",
+      "position": 9,
+      "type": "explanation",
+      "title": "Common mistakes (1): using the theorem",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: adding the lengths instead of the squares.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "c = 9 + 12 = 21"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: Pythagoras' theorem adds the squares: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c^2 = 81 + 144 = 225"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c = 15"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the hypotenuse is always shorter than the other two sides added together. 21 is not."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: forgetting the square root.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "c^2 = 225"
+        },
+        {
+          "type": "text",
+          "text": ", so the hypotenuse is 225 cm\".\nWhy it is wrong: 225 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c^2"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ". The hypotenuse is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{225} = 15"
+        },
+        {
+          "type": "text",
+          "text": " cm.\nHow to spot it: compare with the given sides. A 225 cm side with 9 cm and 12 cm sides is far too long."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: adding when you should subtract.\nWrong working: \"Hypotenuse 25, side 15, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b^2 = 25^2 + 15^2 = 850"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the hypotenuse is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ". Here you want a shorter side, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b^2 = c^2 - a^2 = 625 - 225 = 400"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 20"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: a shorter side must come out less than the hypotenuse."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: squaring by doubling.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "6.5^2 = 13"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: squaring means multiplying a number by itself: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6.5^2 = 6.5 \\times 6.5 = 42.25"
+        },
+        {
+          "type": "text",
+          "text": ". Doubling is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6.5 \\times 2"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: write the square as a product before you work it out."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-41-model",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 3: rectangles and isosceles triangles",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) In the diagram, a rectangle is 48 cm long and 20 cm wide. Find the length "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": " of its diagonal."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g4-lesson-01-rectangle"
+        },
+        {
+          "type": "text",
+          "text": "(b) An isosceles triangle has two sides of 13 cm and a base of 10 cm. Find its height and its area."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The diagonal splits the rectangle into two right-angled triangles. The diagonal is the hypotenuse."
+            },
+            {
+              "type": "display_math",
+              "latex": "d^2 = 48^2 + 20^2 = 2304 + 400 = 2704"
+            },
+            {
+              "type": "inline_math",
+              "latex": "50^2 = 2500"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "55^2 = 3025"
+            },
+            {
+              "type": "text",
+              "text": ", so the root is between 50 and 55. 2704 ends in 4, so the root ends in 2 or 8: 52 or 58. 58 is more than 55, so the root is 52: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "52 \\times 52 = 2704"
+            },
+            {
+              "type": "text",
+              "text": ". So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d = 52"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            },
+            {
+              "type": "text",
+              "text": "\n\nAnother way: 20, 48, 52 is 5, 12, 13 multiplied by 4."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Draw the height from the top vertex to the base. In an isosceles triangle it meets the base at its midpoint, so it cuts the base into two halves of 5 cm. It makes two right-angled triangles with hypotenuse 13 cm."
+            },
+            {
+              "type": "display_math",
+              "latex": "h^2 = 13^2 - 5^2 = 169 - 25 = 144, \\qquad h = 12 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "Why the height meets the midpoint: the two right-angled triangles share the height "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": ", and both have hypotenuse 13 cm. So by Pythagoras both parts of the base are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\sqrt{13^2 - h^2}"
+            },
+            {
+              "type": "text",
+              "text": ". They are equal, so each part is half of 10 cm."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Now the area."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{area} = \\frac{1}{2} \\times 10 \\times 12 = 60 \\text{ cm}^2"
+            },
+            {
+              "type": "text",
+              "text": "Why use 10, not 5: the area formula uses the whole base with the height."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 52 is longer than 48 and shorter than 48 + 20 = 68. (b) 5² + 12² = 25 + 144 = 169 = 13². Area check: the two right-angled halves each have area ½ × 5 × 12 = 30 cm², and 30 + 30 = 60 cm²."
+    },
+    {
+      "stable_key": "g4-41-example-4",
+      "position": 11,
+      "type": "worked_example",
+      "title": "Example 4: short cuts and points on a grid",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) A rectangular field is 60 m long and 45 m wide. Rudi walks from one corner to the opposite corner. How much shorter is it to walk along the diagonal than along two sides?\n(b) Find the distance between the points "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A(1, 2)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B(7, 10)"
+        },
+        {
+          "type": "text",
+          "text": ". The units on both axes are 1 cm."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Along two sides: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "60 + 45 = 105"
+            },
+            {
+              "type": "text",
+              "text": " m."
+            },
+            {
+              "type": "text",
+              "text": "\n\nAlong the diagonal "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": ": the two sides meet at a right angle, so"
+            },
+            {
+              "type": "display_math",
+              "latex": "d^2 = 60^2 + 45^2 = 3600 + 2025 = 5625, \\qquad d = 75 \\text{ m}"
+            },
+            {
+              "type": "text",
+              "text": "By hand: 5625 ends in 25, so try 75: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "75 \\times 75 = 5625"
+            },
+            {
+              "type": "text",
+              "text": ". Or see that 45, 60, 75 is 3, 4, 5 multiplied by 15."
+            },
+            {
+              "type": "text",
+              "text": "\n\nThe diagonal is shorter by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "105 - 75 = 30"
+            },
+            {
+              "type": "text",
+              "text": " m."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Draw a right-angled triangle under "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": ": go across from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": ", then up to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{across} = 7 - 1 = 6, \\qquad \\text{up} = 10 - 2 = 8"
+            },
+            {
+              "type": "display_math",
+              "latex": "AB^2 = 6^2 + 8^2 = 36 + 64 = 100, \\qquad AB = 10 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "Why subtract the coordinates: the across side is the difference of the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-coordinates, and the up side is the difference of the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-coordinates."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 45² + 60² = 75², and 75 < 105, so the diagonal is shorter, as a straight line should be. (b) 6, 8, 10 is 3, 4, 5 doubled. Working from B to A gives −6 and −8, and (−6)² + (−8)² = 100 too."
+    },
+    {
+      "stable_key": "g4-41-recall-shortcut",
+      "position": 12,
+      "type": "active_recall",
+      "title": "Quick check: a short cut across a field",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A rectangular field is 70 m long and 24 m wide. How many metres shorter is it to walk along the diagonal than along two sides of the field? Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "20",
+        "canonical_latex": "20",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -190,23 +1350,1143 @@
       "feedback": [
         {
           "type": "text",
-          "text": "8² + 15² = 64 + 225 = 289 = 17²."
+          "text": "The diagonal: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d^2 = 70^2 + 24^2 = 4900 + 576 = 5476"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "74 \\times 74 = 5476"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d = 74"
+        },
+        {
+          "type": "text",
+          "text": " m. Two sides: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "70 + 24 = 94"
+        },
+        {
+          "type": "text",
+          "text": " m. The short cut saves "
+        },
+        {
+          "type": "inline_math",
+          "latex": "94 - 74 = 20"
+        },
+        {
+          "type": "text",
+          "text": " m. A common wrong answer is 74, which is the diagonal itself, not the difference."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-41-mistakes-2",
+      "position": 13,
+      "type": "explanation",
+      "title": "Common mistakes (2): choosing the sides",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: putting the hypotenuse in the wrong place.\nWrong working: \"The sides are 6.5 m and 2.5 m, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c^2 = 6.5^2 + 2.5^2"
+        },
+        {
+          "type": "text",
+          "text": "\" for the ladder.\nWhy it is wrong: the ladder is opposite the right angle, so it is the hypotenuse. You know "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " and want a shorter side.\nHow to spot it: always find the right angle first. The side opposite it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: using the theorem in a triangle with no right angle.\nWrong working: \"The sides are 5, 6 and 7, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5^2 + 6^2 = 7^2"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25 + 36 = 61"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7^2 = 49"
+        },
+        {
+          "type": "text",
+          "text": ". The theorem is only for right-angled triangles.\nHow to spot it: look for the right-angle mark, or words such as \"vertical wall\", \"level ground\" or \"rectangle\"."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: mixing units.\nWrong working: \"The sides are 0.9 m and 120 cm, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c^2 = 0.9^2 + 120^2"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the lengths must be in the same unit. 0.9 m = 90 cm, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c^2 = 90^2 + 120^2 = 22500"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c = 150"
+        },
+        {
+          "type": "text",
+          "text": " cm.\nHow to spot it: write the unit next to every number before you square."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: subtracting the coordinates the wrong way and getting a minus.\nWrong working: \"From "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A(7, 10)"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B(1, 2)"
+        },
+        {
+          "type": "text",
+          "text": " the across side is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6"
+        },
+        {
+          "type": "text",
+          "text": ", so the length is negative\".\nWhy it is wrong: a length is never negative. Squaring removes the minus: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-6)^2 = 36"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = 10"
+        },
+        {
+          "type": "text",
+          "text": " either way.\nHow to spot it: you can always subtract the smaller coordinate from the larger one."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-41-example-5",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 5: two right-angled triangles",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABC"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "D"
+        },
+        {
+          "type": "text",
+          "text": " is on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AD"
+        },
+        {
+          "type": "text",
+          "text": " is perpendicular to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = 15"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC = 13"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AD = 12"
+        },
+        {
+          "type": "text",
+          "text": " cm. Use this to answer each part.\n(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Find the area of triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABC"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Draw a sketch with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC"
+            },
+            {
+              "type": "text",
+              "text": " at the bottom and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " above it. The line "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD"
+            },
+            {
+              "type": "text",
+              "text": " splits "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABC"
+            },
+            {
+              "type": "text",
+              "text": " into two right-angled triangles, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABD"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ACD"
+            },
+            {
+              "type": "text",
+              "text": ", each with the right angle at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) In "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle ABD"
+            },
+            {
+              "type": "text",
+              "text": ", the hypotenuse is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB = 15"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "BD^2 = 15^2 - 12^2 = 225 - 144 = 81, \\qquad BD = 9 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "In "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle ACD"
+            },
+            {
+              "type": "text",
+              "text": ", the hypotenuse is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC = 13"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "DC^2 = 13^2 - 12^2 = 169 - 144 = 25, \\qquad DC = 5 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC = BD + DC = 9 + 5 = 14"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD"
+            },
+            {
+              "type": "text",
+              "text": " is the height and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC"
+            },
+            {
+              "type": "text",
+              "text": " is the base."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{area} = \\frac{1}{2} \\times 14 \\times 12 = 84 \\text{ cm}^2"
+            },
+            {
+              "type": "text",
+              "text": "Why use two triangles: Pythagoras' theorem needs a right angle. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABC"
+            },
+            {
+              "type": "text",
+              "text": " has no right angle, but each half does."
+            }
+          ]
+        }
+      ],
+      "verification_note": "The sides of ABC are 13, 14 and 15 cm, so the triangle can exist (13 + 14 > 15). Areas: ½ × 9 × 12 = 54 and ½ × 5 × 12 = 30, and 54 + 30 = 84 cm². The longest side, 15 cm, is opposite the largest angle, at C, which is next to the shortest part of the base, DC = 5 cm."
+    },
+    {
+      "stable_key": "g4-41-recall-two",
+      "position": 15,
+      "type": "active_recall",
+      "title": "Quick check: two right-angled triangles",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQR"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "S"
+        },
+        {
+          "type": "text",
+          "text": " is on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QR"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PS"
+        },
+        {
+          "type": "text",
+          "text": " is perpendicular to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QR"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQ = 20"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PR = 15"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PS = 12"
+        },
+        {
+          "type": "text",
+          "text": " cm. Find the length of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QR"
+        },
+        {
+          "type": "text",
+          "text": ", in cm. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "25",
+        "canonical_latex": "25",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "QS^2 = 20^2 - 12^2 = 400 - 144 = 256"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QS = 16"
+        },
+        {
+          "type": "text",
+          "text": " cm. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "SR^2 = 15^2 - 12^2 = 225 - 144 = 81"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "SR = 9"
+        },
+        {
+          "type": "text",
+          "text": " cm. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QR = 16 + 9 = 25"
+        },
+        {
+          "type": "text",
+          "text": " cm. A common wrong answer is 7, which subtracts "
+        },
+        {
+          "type": "inline_math",
+          "latex": "16 - 9"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "S"
+        },
+        {
+          "type": "text",
+          "text": " is between "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "R"
+        },
+        {
+          "type": "text",
+          "text": ", so add the two parts."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-41-scholarship-example",
+      "position": 16,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): the shortest rope",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two vertical poles stand on level ground. One is 4 m tall and the other is 5 m tall, and their feet are 12 m apart. A rope goes from the top of the shorter pole down to a peg "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": " on the ground between the poles, then up to the top of the taller pole. The peg can be anywhere between the feet of the poles.\n(a) Find the shortest possible length of the rope.\n(b) How far from the shorter pole is the peg then?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Draw a sketch. Let the shorter pole be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": ", with top "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " and foot "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": ", and the taller pole be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DC"
+            },
+            {
+              "type": "text",
+              "text": ", with top "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D"
+            },
+            {
+              "type": "text",
+              "text": " and foot "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC = 12"
+            },
+            {
+              "type": "text",
+              "text": " m."
+            },
+            {
+              "type": "text",
+              "text": "\n\nThe trick: reflect the taller pole in the ground. Its top "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D"
+            },
+            {
+              "type": "text",
+              "text": " goes to a point "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D'"
+            },
+            {
+              "type": "text",
+              "text": ", 5 m below "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": ". For any peg "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " on the ground, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PD' = PD"
+            },
+            {
+              "type": "text",
+              "text": ", because the triangles "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PCD"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PCD'"
+            },
+            {
+              "type": "text",
+              "text": " are congruent (SAS: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "CD = CD' = 5"
+            },
+            {
+              "type": "text",
+              "text": ", the right angle at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PC"
+            },
+            {
+              "type": "text",
+              "text": " is shared)."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "So the rope length "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AP + PD"
+            },
+            {
+              "type": "text",
+              "text": " equals "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AP + PD'"
+            },
+            {
+              "type": "text",
+              "text": ". This is a path from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D'"
+            },
+            {
+              "type": "text",
+              "text": ". The shortest path between two points is a straight line, so the shortest rope is when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " is on the straight line "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD'"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\nFor the line "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD'"
+            },
+            {
+              "type": "text",
+              "text": ": across "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 12"
+            },
+            {
+              "type": "text",
+              "text": " m, and down from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D'"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 4 + 5 = 9"
+            },
+            {
+              "type": "text",
+              "text": " m."
+            },
+            {
+              "type": "display_math",
+              "latex": "AD'^2 = 12^2 + 9^2 = 144 + 81 = 225, \\qquad AD' = 15 \\text{ m}"
+            },
+            {
+              "type": "text",
+              "text": "So the shortest rope is 15 m."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The line "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD'"
+            },
+            {
+              "type": "text",
+              "text": " crosses the ground at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": ". Triangles "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABP"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D'CP"
+            },
+            {
+              "type": "text",
+              "text": " are similar (right angles at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": ", and vertically opposite angles at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": "). The scale factor is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{CD'}{BA} = \\frac{5}{4}"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PC = \\frac{5}{4} BP"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "BP + PC = 12 \\quad\\Rightarrow\\quad BP + \\tfrac{5}{4}BP = 12 \\quad\\Rightarrow\\quad \\tfrac{9}{4}BP = 12 \\quad\\Rightarrow\\quad BP = \\tfrac{48}{9} = \\tfrac{16}{3} \\text{ m}"
+            },
+            {
+              "type": "text",
+              "text": "So the peg is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{16}{3} = 5\\frac{1}{3}"
+            },
+            {
+              "type": "text",
+              "text": " m from the shorter pole."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check the two parts of the rope at BP = 16/3: AP² = (16/3)² + 4² = 256/9 + 144/9 = 400/9, so AP = 20/3; PD² = (20/3)² + 5² = 400/9 + 225/9 = 625/9, so PD = 25/3; and 20/3 + 25/3 = 45/3 = 15 m. Try another peg, halfway: √(36 + 16) = √52 is more than 7.2 (7.2² = 51.84) and √(36 + 25) = √61 is more than 7.8 (7.8² = 60.84), so that rope is longer than 15 m."
+    },
+    {
+      "stable_key": "g4-41-exam-tips",
+      "position": 17,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Vertical\", \"level ground\", \"rectangle\", \"perpendicular\": these tell you where the right angle is.\n• \"Leave your answer as a square root\" or \"exact\": write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{13}"
+        },
+        {
+          "type": "text",
+          "text": ", not a decimal.\n• \"How much shorter\" or \"how much further\": find both distances, then subtract."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. Draw a sketch and mark the right angle. Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2 = c^2"
+        },
+        {
+          "type": "text",
+          "text": " with the numbers, then the square, then the root, each on its own line."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. The hypotenuse is the longest side, and it is shorter than the other two sides added together.\n2. Put the answer back: square all three sides and check that the two smaller squares add up to the largest.\n3. Look for a known triple or a multiple of one, such as 9, 12, 15.\n4. Check the last digit: a perfect square never ends in 2, 3, 7 or 8."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTyping answers. Type the number only, without units. For a decimal, you can type a point or a comma, such as 6.5 or 6,5."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-41-recall-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: the shortest rope",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two vertical poles stand on level ground, 24 m apart. One pole is 2 m tall and the other is 5 m tall. A rope goes from the top of one pole to a peg on the ground between them, then to the top of the other pole. Find the shortest possible length of the rope, in m. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "25",
+        "canonical_latex": "25",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Reflect the 5 m pole in the ground. The shortest rope is the straight line from the top of the 2 m pole to the reflected top: across 24 m and down "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 + 5 = 7"
+        },
+        {
+          "type": "text",
+          "text": " m. So the length is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{24^2 + 7^2} = \\sqrt{576 + 49} = \\sqrt{625} = 25"
+        },
+        {
+          "type": "text",
+          "text": " m. A common wrong answer is 31, which adds 24 and 7. Another uses "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 - 2 = 3"
+        },
+        {
+          "type": "text",
+          "text": " m instead of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 + 2"
+        },
+        {
+          "type": "text",
+          "text": "; that is the length of a straight rope between the two tops, not a rope that touches the ground."
         }
       ]
     },
     {
       "stable_key": "g4-lesson-01-summary",
-      "position": 8,
+      "position": 19,
       "type": "summary",
-      "title": "Lesson checklist",
+      "title": "Summary: Pythagoras' theorem on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Mark the right angle, label the hypotenuse opposite it, and decide whether to add squares or subtract one square."
+          "text": "In a right-angled triangle, the hypotenuse "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
         },
         {
           "type": "text",
-          "text": "Check units, take the positive square root, and confirm that the hypotenuse is the longest side."
+          "text": " is opposite the right angle and is the longest side. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2 = c^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFind the hypotenuse: add the squares, then take the square root. Find a shorter side: subtract the squares, then take the square root."
+        },
+        {
+          "type": "text",
+          "text": "\n\nKnown triples: 3, 4, 5; 5, 12, 13; 8, 15, 17; 7, 24, 25; 20, 21, 29, and their multiples. If the answer is not a whole number, leave it as a square root."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLook for hidden right angles: the diagonal of a rectangle, the height of an isosceles triangle, a ladder against a wall, a distance between two points on a grid."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTwo triangles or a reflection: split a figure with a perpendicular line, or reflect a point to turn a bent path into a straight line."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck: the hypotenuse is the longest side but shorter than the other two added together, the squares add up, and the units match."
         }
       ]
     }
@@ -216,7 +2496,7 @@
       "asset_key": "g4-lesson-01-pythagoras",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-lesson-01-pythagoras-r2.svg",
+      "path": "assets/g4-lesson-01-pythagoras-r3.svg",
       "alt_text": "Right-angled triangle with perpendicular sides a = 6 and b = 8 and hypotenuse c = 10 opposite the marked right angle, with 6² + 8² = 10².",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
@@ -322,6 +2602,292 @@
       "sha256": "537846bbadc73553e9e14989f502cf0616a85ca1080eb3000d0caf58ec252931",
       "width": 600,
       "height": 486
+    },
+    {
+      "asset_key": "g4-lesson-01-leg",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g4-lesson-01-leg-r3.svg",
+      "alt_text": "Right-angled triangle with hypotenuse 25 cm and one perpendicular side 15 cm, right angle marked; the other perpendicular side is labelled b. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-right-triangle-svg-v2",
+        "diagram_kind": "right_triangle",
+        "lesson_key": "g4-lesson-01",
+        "template": "missing_leg",
+        "inputs": {
+          "hypotenuse": {
+            "value": 25,
+            "unit": "cm"
+          },
+          "leg": {
+            "value": 15,
+            "unit": "cm"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "hypotenuse": {
+            "value": 25,
+            "unit": "cm"
+          },
+          "perpendicular_side": {
+            "value": 15,
+            "unit": "cm"
+          }
+        },
+        "forbidden_visible_labels": [
+          "20"
+        ],
+        "unknowns": [
+          {
+            "target": "segment:AC",
+            "label": "b"
+          }
+        ],
+        "task": "find_leg",
+        "drawn_to_scale": true,
+        "viewbox": [
+          600.0,
+          446.0
+        ],
+        "points": {
+          "A": [
+            120.0,
+            326.0
+          ],
+          "B": [
+            120.0,
+            56.0
+          ],
+          "C": [
+            480.0,
+            326.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AC",
+            "from": "A",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BC",
+            "from": "B",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [
+          {
+            "vertex": "A",
+            "arms": [
+              "B",
+              "C"
+            ],
+            "marker_size": 22
+          }
+        ],
+        "labels": [
+          {
+            "text": "15 cm",
+            "target": "segment:AB"
+          },
+          {
+            "text": "b",
+            "target": "segment:AC"
+          },
+          {
+            "text": "25 cm",
+            "target": "segment:BC"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "length_ratio",
+            "segments": [
+              "AB",
+              "AC"
+            ],
+            "value": 0.75,
+            "tolerance": 0.02
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "9254e94fc222eea5dba98c986a9d958277a5ff97c76c085c3c2c8ef72bd7a4a7",
+      "width": 600,
+      "height": 446
+    },
+    {
+      "asset_key": "g4-lesson-01-rectangle",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g4-lesson-01-rectangle-r3.svg",
+      "alt_text": "Rectangle 48 cm by 20 cm with a cable along the diagonal from one corner to the opposite corner, labelled d. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-right-triangle-svg-v2",
+        "diagram_kind": "right_triangle",
+        "lesson_key": "g4-lesson-01",
+        "template": "rectangle_diagonal",
+        "inputs": {
+          "sides": [
+            {
+              "value": 20,
+              "unit": "cm"
+            },
+            {
+              "value": 48,
+              "unit": "cm"
+            }
+          ]
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "sides": [
+            {
+              "value": 48,
+              "unit": "cm"
+            },
+            {
+              "value": 20,
+              "unit": "cm"
+            }
+          ]
+        },
+        "forbidden_visible_labels": [
+          "52"
+        ],
+        "unknowns": [
+          {
+            "target": "segment:BC",
+            "label": "d"
+          }
+        ],
+        "task": "find_hypotenuse",
+        "drawn_to_scale": true,
+        "viewbox": [
+          600.0,
+          334.0
+        ],
+        "points": {
+          "A": [
+            110.0,
+            214.33
+          ],
+          "B": [
+            110.0,
+            56.0
+          ],
+          "C": [
+            490.0,
+            214.33
+          ],
+          "D": [
+            490.0,
+            56.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AC",
+            "from": "A",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CD",
+            "from": "C",
+            "to": "D",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BD",
+            "from": "B",
+            "to": "D",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BC",
+            "from": "B",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [
+          {
+            "vertex": "A",
+            "arms": [
+              "B",
+              "C"
+            ],
+            "marker_size": 22
+          }
+        ],
+        "labels": [
+          {
+            "text": "20 cm",
+            "target": "segment:AB"
+          },
+          {
+            "text": "48 cm",
+            "target": "segment:AC"
+          },
+          {
+            "text": "d",
+            "target": "segment:BC"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "parallel",
+            "segments": [
+              "AB",
+              "CD"
+            ]
+          },
+          {
+            "type": "parallel",
+            "segments": [
+              "AC",
+              "BD"
+            ]
+          },
+          {
+            "type": "length_ratio",
+            "segments": [
+              "AB",
+              "AC"
+            ],
+            "value": 0.4167,
+            "tolerance": 0.02
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "ec3d0cec5c4bd5c8c69beb0300a3e23cc322f04078d401efe2426247ea19a046",
+      "width": 600,
+      "height": 334
     }
   ]
 }

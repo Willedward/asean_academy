@@ -216,6 +216,25 @@ def test_the_answer_is_not_plotted_on_a_numbered_grid():
     assert "C" not in spec["points"]
 
 
+def test_the_centre_grid_reaches_a_point_on_either_side_of_the_centre():
+    # A point left of the centre keeps the old range.
+    spec = render("centre_given_ray")[0].generation_spec
+    assert (spec["grid"]["x"], spec["grid"]["y"]) == ([-5, 5], [-4, 8])
+    # A point right of and above the centre is inside the grid, with its image.
+    diagram = sim.centre_given_ray({"centre": [-1, 1], "point": [5, 4], "factor": [2, 3]}, ["6"])
+    grid = diagram.generation_spec["grid"]
+    assert grid["x"][0] < -1 and grid["x"][1] > 5
+    assert grid["y"][0] < 1 and grid["y"][1] > 4
+    assert diagram.content_findings == []
+
+
+def test_the_shadow_alt_text_can_name_a_person_s_shadow():
+    inputs = {"height": m(1.6), "shadow": m(2), "other_shadow": m(15), "names": ["girl", "tree"]}
+    assert "The girl is marked 1.6 m and its shadow 2 m." in sim.shadow_pair(inputs).alt_text
+    diagram = sim.shadow_pair({**inputs, "possessive": "her"})
+    assert "The girl is marked 1.6 m and her shadow 2 m." in diagram.alt_text
+
+
 def test_the_shadow_item_with_a_small_stick_keeps_the_true_factor_without_crowded_marks():
     diagram = sim.shadow_pair(
         {"height": m(1.5), "shadow": m(2), "other_shadow": m(30), "names": ["stick", "building"]},
