@@ -122,18 +122,26 @@ class _Figure:
     def relate(self, kind: str, **fields: Any) -> None:
         self.relationships.append({"type": kind, **fields})
 
-    def parallel(self, first: str, second: str, position: float = 0.88) -> None:
-        """Mark two drawn segments as parallel with one chevron each."""
+    def parallel(
+        self, first: str, second: str, position: float = 0.88, chevrons: int = 1
+    ) -> None:
+        """Mark two drawn segments as parallel with the same number of chevrons on each."""
         for key in (first, second):
             p, r = self.canvas.segment_ends[key]
             direction = unit(sub(r, p))
             normal = (-direction[1], direction[0])
-            tip = add(p, scale(sub(r, p), position))
-            back = add(tip, scale(direction, -12))
-            a, b = add(back, scale(normal, 9)), add(back, scale(normal, -9))
+            parts, polylines = [], []
+            for index in range(chevrons):
+                tip = add(add(p, scale(sub(r, p), position)), scale(direction, -8 * index))
+                back = add(tip, scale(direction, -12))
+                a, b = add(back, scale(normal, 9)), add(back, scale(normal, -9))
+                parts.append(
+                    f"M{fmt(a[0])} {fmt(a[1])} L{fmt(tip[0])} {fmt(tip[1])} L{fmt(b[0])} {fmt(b[1])}"
+                )
+                polylines.append([a, tip, b])
             self.canvas.raw_path(
-                f"M{fmt(a[0])} {fmt(a[1])} L{fmt(tip[0])} {fmt(tip[1])} L{fmt(b[0])} {fmt(b[1])}",
-                [[a, tip, b]],
+                " ".join(parts),
+                polylines,
                 stroke=INK,
                 width=THIN,
                 attrs={"data-parallel-mark": key},
@@ -1409,7 +1417,9 @@ def lesson_figure(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagra
         (a, b), (c, d) = figure.canvas.segment_ends[first], figure.canvas.segment_ends[second]
         u, v = unit(sub(b, a)), unit(sub(d, c))
         _require(abs(u[0] * v[1] - u[1] * v[0]) < 1e-6, f"{first} and {second} are not parallel.")
-        figure.parallel(first, second, float(group.get("position", 0.88)))
+        figure.parallel(
+            first, second, float(group.get("position", 0.88)), int(group.get("chevrons", 1))
+        )
         figure.relate("parallel", segments=[first, second])
     for group in inputs.get("equal", []):
         keys = list(group["segments"])
