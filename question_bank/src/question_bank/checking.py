@@ -148,10 +148,12 @@ _PLAIN_NUMBER = re.compile(_DECIMAL)
 _SCIENTIFIC = re.compile(rf"(?P<mantissa>{_DECIMAL}) ?[eE] ?(?P<exponent>[+-]?\d{{1,4}})")
 _FRACTION = re.compile(r"(?P<numerator>\d+) ?/ ?(?P<denominator>\d+)")
 _MIXED_NUMBER = re.compile(r"(?P<whole>\d+) (?P<numerator>\d+) ?/ ?(?P<denominator>\d+)")
-_GROUPED_NUMBER = re.compile(
-    r"(?P<lead>\d{1,3})(?P<groups>(?P<separator>[, ])\d{3}(?:(?P=separator)\d{3})*)"
-    r"(?P<decimals>\.\d+)?"
-)
+_DECIMAL_COMMA = re.compile(r"\d*,\d+|\d+,")
+"""One comma used as the decimal point (``1,2`` or ``0,75``). Many students write decimals
+this way, so ``,`` and ``.`` are interchangeable. Digits are never grouped: 400 thousand is
+written 400000, so ``400,000`` reads as 400 and ``48 400`` is a format error."""
+_GROUPED_DIGITS = re.compile(r"\d{1,3}(?:[, ]\d{3})+(?:[.,]\d+)?|\d{1,3}(?:\.\d{3}){2,}(?:,\d+)?")
+GROUPING_MESSAGE = "Write the number without spaces or commas between the digits, for example 400000."
 
 
 @dataclass(frozen=True)
@@ -184,13 +186,6 @@ def _unsigned_number(text: str) -> _Number:
     if match := _FRACTION.fullmatch(text):
         value = _proper_fraction(match["numerator"], match["denominator"])
         return _Number(value, f"{match['numerator']}/{match['denominator']}")
-    if match := _GROUPED_NUMBER.fullmatch(text):
-        digits = (
-            match["lead"]
-            + match["groups"].replace(match["separator"], "")
-            + (match["decimals"] or "")
-        )
-        return _Number(_decimal_fraction(digits), digits)
     if match := _SCIENTIFIC.fullmatch(text):
         exponent = int(match["exponent"])
         if abs(exponent) > MAX_SCIENTIFIC_EXPONENT:
@@ -206,8 +201,7 @@ def _read_number(text: str, *, allow_percent: bool = True) -> _Number:
     """Read a learner-typed number.
 
     Accepts integers, decimals, fractions, mixed numbers (``1 3/4``), scientific
-    notation and digits grouped in threes with commas or spaces (``48,400``,
-    ``48 400``). A trailing ``%`` divides by 100 unless the response declares ``%``
+    notation. A comma may be the decimal point (``1,2``); digits are never grouped. A trailing ``%`` divides by 100 unless the response declares ``%``
     as its unit (see ``_check_numeric``).
     """
 
@@ -224,6 +218,10 @@ def _read_number(text: str, *, allow_percent: bool = True) -> _Number:
     if cleaned[:1] in {"+", "-"}:
         sign = -1 if cleaned[0] == "-" else 1
         cleaned = cleaned[1:].lstrip()
+    if _DECIMAL_COMMA.fullmatch(cleaned):
+        cleaned = cleaned.replace(",", ".")
+    elif _GROUPED_DIGITS.fullmatch(cleaned):
+        raise AnswerFormatError(GROUPING_MESSAGE)
     number = _unsigned_number(cleaned)
     return _Number(sign * number.value * scale, number.digits)
 
