@@ -857,7 +857,63 @@
             },
             {
               "type": "text",
-              "text": " of the basic pay: commission is a percentage of the sales."
+              "text": " of the basic pay: commission is a percentage of the sales.\nCommission above a sales level: sometimes the commission is paid only on the sales above a level, for example "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\%"
+            },
+            {
+              "type": "text",
+              "text": " of the sales above Rp10000000. Take the level away first, then find the percentage of what is left. If Ani had this deal:"
+            },
+            {
+              "type": "display_math",
+              "latex": "40000000 - 10000000 = 30000000, \\qquad 1\\% = 300000, \\qquad 2\\% = 600000"
+            },
+            {
+              "type": "text",
+              "text": "Her total pay would be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3000000 + 600000 = 3600000"
+            },
+            {
+              "type": "text",
+              "text": " rupiah. To work back from a total pay of Rp3600000: take away the basic pay to get the commission, 600000. Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\% = 600000"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1\\% = 300000"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100\\% = 30000000"
+            },
+            {
+              "type": "text",
+              "text": ", the sales above the level. Add the level back: the sales are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30000000 + 10000000 = 40000000"
+            },
+            {
+              "type": "text",
+              "text": " rupiah."
             }
           ]
         },
@@ -895,7 +951,7 @@
           ]
         }
       ],
-      "verification_note": "(a) 800000 ÷ 40000000 = 8 ÷ 400 = 0.02 = 2%. (b) The interest each year, 210000, is a little more than 3% of 6000000, which is 180000, as 3.5% should be. Two years of interest is 420000, so the total is 6420000."
+      "verification_note": "(a) 800000 ÷ 40000000 = 8 ÷ 400 = 0.02 = 2%. (b) The interest each year, 210000, is a little more than 3% of 6000000, which is 180000, as 3.5% should be. Two years of interest is 420000, so the total is 6420000. Above a level: 2% of 30000000 is 600000, and 600000 ÷ 30000000 = 0.02 = 2%. Sales of 40000000 are 30000000 above the level of 10000000."
     },
     {
       "stable_key": "n3-06-check-interest",
@@ -973,7 +1029,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Dewi spends "
+          "text": "Sinta spends "
         },
         {
           "type": "inline_math",
@@ -985,11 +1041,11 @@
         },
         {
           "type": "inline_math",
-          "latex": "25\\%"
+          "latex": "40\\%"
         },
         {
           "type": "text",
-          "text": " of the rest on a meal. She has Rp180000 left. Answer all three parts.\n(a) What percentage of her money does she spend on the meal?\n(b) How much money did she have at first?\n(c) How much more does she spend on the books than on the meal?"
+          "text": " of the rest on a meal. She has Rp240000 left. Answer all three parts.\n(a) What percentage of her money does she spend on the meal?\n(b) How much money did she have at first?\n(c) How much more does she spend on the meal than on the books?"
         }
       ],
       "steps": [
@@ -1010,7 +1066,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "25\\%"
+              "latex": "40\\%"
             },
             {
               "type": "text",
@@ -1018,7 +1074,19 @@
             },
             {
               "type": "display_math",
-              "latex": "25\\% \\text{ of } 80\\% = \\frac{1}{4} \\times 80\\% = 20\\%"
+              "latex": "40\\% \\text{ of } 80\\% = \\frac{2}{5} \\times 80\\% = 32\\%"
+            },
+            {
+              "type": "text",
+              "text": "So the meal is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "32\\%"
+            },
+            {
+              "type": "text",
+              "text": " of her money."
             }
           ]
         },
@@ -1031,7 +1099,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "100\\% - 20\\% - 20\\% = 60\\%"
+              "latex": "100\\% - 20\\% - 32\\% = 48\\%"
             },
             {
               "type": "text",
@@ -1039,11 +1107,11 @@
             },
             {
               "type": "display_math",
-              "latex": "60\\% = 180000, \\qquad 10\\% = 30000, \\qquad 100\\% = 300000"
+              "latex": "48\\% = 240000, \\qquad 1\\% = 240000 \\div 48 = 5000, \\qquad 100\\% = 500000"
             },
             {
               "type": "text",
-              "text": "She had Rp300000 at first."
+              "text": "She had Rp500000 at first."
             }
           ]
         },
@@ -1060,11 +1128,19 @@
             },
             {
               "type": "text",
-              "text": " of 300000 "
+              "text": " of 500000 "
             },
             {
               "type": "inline_math",
-              "latex": "= 60000"
+              "latex": "= 100000"
+            },
+            {
+              "type": "text",
+              "text": ". The rest is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "500000 - 100000 = 400000"
             },
             {
               "type": "text",
@@ -1072,23 +1148,15 @@
             },
             {
               "type": "inline_math",
-              "latex": "25\\%"
+              "latex": "40\\%"
             },
             {
               "type": "text",
-              "text": " of the rest, "
+              "text": " of 400000 "
             },
             {
               "type": "inline_math",
-              "latex": "25\\%"
-            },
-            {
-              "type": "text",
-              "text": " of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "240000 = 60000"
+              "latex": "= 160000"
             },
             {
               "type": "text",
@@ -1096,11 +1164,27 @@
             },
             {
               "type": "display_math",
-              "latex": "60000 - 60000 = 0"
+              "latex": "160000 - 100000 = 60000"
             },
             {
               "type": "text",
-              "text": "She spends the same on both, so the difference is Rp0. This matches (a): both are "
+              "text": "She spends Rp60000 more on the meal. This matches (a): "
+            },
+            {
+              "type": "inline_math",
+              "latex": "32\\% - 20\\% = 12\\%"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 500000 is 60000.\nWhy we change to amounts: the "
             },
             {
               "type": "inline_math",
@@ -1108,12 +1192,20 @@
             },
             {
               "type": "text",
-              "text": "."
+              "text": " is of all her money and the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40\\%"
+            },
+            {
+              "type": "text",
+              "text": " is of the rest. They have different references, so change both into amounts (or into percentages of her money) before you compare."
             }
           ]
         }
       ],
-      "verification_note": "Forwards: 300000 − 60000 = 240000 after the books. 240000 − 60000 = 180000 after the meal. This is the money in the question."
+      "verification_note": "Forwards: 500000 − 100000 = 400000 after the books. 400000 − 160000 = 240000 after the meal. This is the money in the question."
     },
     {
       "stable_key": "n3-06-check-rest",
@@ -1736,7 +1828,7 @@
         },
         {
           "type": "text",
-          "text": " salt. How many grams of water were boiled away? Enter the number of grams only."
+          "text": " salt. How many grams of water were boiled away? Enter the number of grams, with or without \"g\"."
         }
       ],
       "response": {
@@ -1747,7 +1839,15 @@
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "g",
+          "accepted": [
+            "g",
+            "gram",
+            "grams"
+          ],
+          "required": false
+        }
       },
       "feedback": [
         {
@@ -1856,11 +1956,19 @@
         },
         {
           "type": "inline_math",
-          "latex": "80\\% = 20\\%"
+          "latex": "80\\%"
         },
         {
           "type": "text",
-          "text": ", and "
+          "text": ", which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " of her money. Then "
         },
         {
           "type": "inline_math",
@@ -1912,7 +2020,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "60\\% = 180000"
+          "latex": "48\\% = 240000"
         },
         {
           "type": "text",
@@ -1920,7 +2028,15 @@
         },
         {
           "type": "inline_math",
-          "latex": "100\\% = 300000"
+          "latex": "1\\% = 5000"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\% = 500000"
         },
         {
           "type": "text",
