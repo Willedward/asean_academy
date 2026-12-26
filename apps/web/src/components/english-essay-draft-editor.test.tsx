@@ -13,9 +13,13 @@ import type {
   EnglishEssaySubmissionResponse,
 } from "@/lib/api/english";
 
+import { EnglishEssayDraftApiError } from "@/lib/api/english";
+import { EssayLearnerViewContext } from "@/components/essay-learner-view";
+
 import {
   countEssayWords,
   EnglishEssayDraftEditor,
+  learnerCheckText,
 } from "./english-essay-draft-editor";
 
 const updateDraft = vi.fn();
@@ -122,7 +126,66 @@ beforeEach(() => {
 
 afterEach(cleanup);
 
+const conflict = () =>
+  new (EnglishEssayDraftApiError as unknown as new (m: string, s: number) => Error)("conflict", 409);
+
 describe("EnglishEssayDraftEditor", () => {
+  it("saves again by itself when the browser is back online", async () => {
+    updateDraft
+      .mockRejectedValueOnce(new Error("Failed to fetch"))
+      .mockResolvedValue({ ...initialDraft, body: "Offline words.", edit_revision: 2 });
+    render(
+      <EssayLearnerViewContext.Provider value={true}>
+        <EnglishEssayDraftEditor initialDraft={initialDraft} />
+      </EssayLearnerViewContext.Provider>,
+    );
+    fireEvent.change(screen.getByLabelText("Your essay"), { target: { value: "Offline words." } });
+    expect(
+      await screen.findByText(/We'll save it online when you're back/, undefined, { timeout: 2000 }),
+    ).toBeInTheDocument();
+    window.dispatchEvent(new Event("online"));
+    expect(await screen.findByText("Saved", undefined, { timeout: 2000 })).toBeInTheDocument();
+    expect(updateDraft).toHaveBeenCalledTimes(2);
+  });
+
+  it("lets the losing tab keep its own words on top of the newer copy", async () => {
+    updateDraft
+      .mockRejectedValueOnce(conflict())
+      .mockResolvedValue({ ...initialDraft, body: "Tab two words.", edit_revision: 4 });
+    getDraft.mockResolvedValue({ ...initialDraft, body: "Tab one words.", edit_revision: 3 });
+    render(<EnglishEssayDraftEditor initialDraft={initialDraft} />);
+    fireEvent.change(screen.getByLabelText("Your essay"), { target: { value: "Tab two words." } });
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Keep this tab's text" }, { timeout: 2000 }),
+    );
+    await waitFor(
+      () => expect(updateDraft).toHaveBeenLastCalledWith(initialDraft.draft_id, "Tab two words.", 3),
+      { timeout: 2000 },
+    );
+    expect(await screen.findByText("Saved remotely")).toBeInTheDocument();
+    expect(screen.getByDisplayValue("Tab two words.")).toBeInTheDocument();
+  });
+
+  it("words the pre-submit checks for learners without staff terms", () => {
+    const review = { word_count: 212, paragraph_count: 4 };
+    const texts = [
+      ["revision_snapshot", "pass"],
+      ["word_count_integrity", "pass"],
+      ["response_length", "info"],
+      ["timing_context", "info"],
+    ].map(([check_key, status]) =>
+      learnerCheckText({ check_key, status, message: "staff text" } as never, review, 30),
+    );
+    expect(texts).toEqual([
+      "We keep a copy of this version. You can keep writing afterwards.",
+      "We counted 212 words.",
+      "This version has 212 words.",
+      "30 minutes is a guide for practice. We don't time your writing.",
+    ]);
+    expect(texts.join(" ")).not.toMatch(/snapshot|immutable|revision|server/i);
+    expect(learnerCheckText({ check_key: "new_check", status: "pass", message: "As sent." } as never, review, 30)).toBe("As sent.");
+  });
+
   it("backs up every change locally and autosaves it using the current edit revision", async () => {
     updateDraft.mockResolvedValue({
       ...initialDraft,

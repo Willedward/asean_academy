@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { requireEnrolledLearner } from "@/lib/auth/learner";
+import { getVerifiedSession } from "@/lib/auth/session";
 import { livingIslandsUiEnabled } from "@/lib/features/living-islands-ui";
+import {
+  getServerEnglishCourseMap,
+  ServerLearningApiError,
+} from "@/lib/server/learning-api";
 
 import { pilotDay } from "../../../../pilot-day";
 import { StartCheckpointApp } from "./start-app";
@@ -23,6 +28,17 @@ export default async function Page({
   if (!learner) return null;
   // The free plan (paywall on only): this part of the course shows its lock, not an error.
   if (onFreePlan(learner.access)) return <PlanLockedPage feature="english" />;
+  /* A stop that is not on the course is not found. A real stop without a
+     checkpoint yet still says "still being written" (start-app.tsx). */
+  const session = await getVerifiedSession();
+  const map = session
+    ? await getServerEnglishCourseMap(session).catch((error: unknown) => {
+        if (error instanceof ServerLearningApiError) return null;
+        throw error;
+      })
+    : null;
+  if (map && !map.modules.some((m) => m.module_code === moduleCode))
+    notFound();
   return (
     <StartCheckpointApp
       studentId={learner.profile.learner_id}

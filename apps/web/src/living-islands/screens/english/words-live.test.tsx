@@ -70,7 +70,7 @@ describe("WordsLive", () => {
     fireEvent.click(screen.getByRole("button", { name: "Finish" }));
 
     expect(screen.getByRole("heading", { name: "Done for today" })).toBeTruthy();
-    expect(screen.getByText("1 word learned · 2 due tomorrow")).toBeTruthy();
+    expect(screen.getByText("1 new word today · 2 due tomorrow")).toBeTruthy();
   });
 
   it("speaks Bahasa Indonesia and switches language", async () => {
@@ -86,7 +86,7 @@ describe("WordsLive", () => {
     const api = fakeApi({ today: vi.fn(async () => ({ ...today(), new_words: [], reviews: [], summary: summary(5, 5) })) });
     render(<WordsLive api={api} />);
     expect(await screen.findByRole("heading", { name: "Nothing to do right now" })).toBeTruthy();
-    expect(screen.getByText("5 words learned · 5 due tomorrow")).toBeTruthy();
+    expect(screen.getByText("5 new words today · 5 due tomorrow")).toBeTruthy();
   });
 
   it("explains the plan lock and reloads", async () => {
@@ -110,8 +110,26 @@ describe("WordsLive", () => {
 
   it("writes the done line in both languages", () => {
     const en = (a: string) => a, id = (_: string, b: string) => b;
-    expect(doneLine(en, 5, 3)).toBe("5 words learned · 3 due tomorrow");
-    expect(doneLine(id, 5, 3)).toBe("5 kata dipelajari · 3 diulang besok");
+    expect(doneLine(en, 5, 3)).toBe("5 new words today · 3 due tomorrow");
+    expect(doneLine(id, 5, 3)).toBe("5 kata baru hari ini · 3 diulang besok");
+  });
+
+  it("keeps counting today's new words after a refresh", async () => {
+    /* 3 of 5 were answered before the refresh: the server now sends the last 2 */
+    const two = { ...today(), new_words: [today().new_words[0]!, { ...today().new_words[0]!, card: card("wl-feel-003", "pride") }], summary: summary(3, 3) };
+    render(<WordsLive api={fakeApi({ today: vi.fn(async () => two) })} />);
+    expect(await screen.findByText("New word 4 of 5")).toBeTruthy();
+  });
+
+  it("remembers the language chosen on this device", async () => {
+    window.localStorage.removeItem("nextscholar:words-lang");
+    const first = render(<WordsLive api={fakeApi()} />);
+    await screen.findByRole("heading", { name: "anxiety" });
+    fireEvent.click(screen.getByRole("button", { name: "ID" }));
+    first.unmount();
+    render(<WordsLive api={fakeApi()} />);
+    expect(await screen.findByText("kata benda")).toBeTruthy();
+    window.localStorage.removeItem("nextscholar:words-lang");
   });
 
   it("is reached from the English area", () => {

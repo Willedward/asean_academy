@@ -40,6 +40,27 @@ export interface EnglishVerdict {
 const filled = (a: string | string[] | undefined) => (Array.isArray(a) ? a.length > 0 : !!a?.trim());
 const SAY = "Could not save. Your answer is still here. Try again.";
 
+/* A wrong answer whose "What went wrong?" is not saved yet stays on this device. The server has already moved on to
+   the next question, so without this a refresh skipped the feedback and the reason. */
+type Pending = { current: EnglishNextQuestionResponse; answers: EnglishAnswers; verdict: EnglishVerdict };
+const pendingKey = (sessionId: string) => `nextscholar:english-practice-pending:${sessionId}`;
+function readPending(sessionId: string): Pending | null {
+  try {
+    const p = JSON.parse(window.localStorage.getItem(pendingKey(sessionId)) ?? "null") as Pending | null;
+    return p?.current?.question && p.verdict?.attemptId && p.verdict.classify ? p : null;
+  } catch {
+    return null;
+  }
+}
+function writePending(sessionId: string, pending: Pending | null) {
+  try {
+    if (pending) window.localStorage.setItem(pendingKey(sessionId), JSON.stringify(pending));
+    else window.localStorage.removeItem(pendingKey(sessionId));
+  } catch {
+    /* private mode: the step just isn't kept over a refresh */
+  }
+}
+
 export function useEnglishPractice(sessionId: string, api: EnglishPracticeApi = DEFAULT_API) {
   const [current, setCurrent] = useState<EnglishNextQuestionResponse | null>(null);
   const [answers, setAnswers] = useState<EnglishAnswers>({});
@@ -76,6 +97,16 @@ export function useEnglishPractice(sessionId: string, api: EnglishPracticeApi = 
 
   useEffect(() => {
     let live = true;
+    const pending = readPending(sessionId);
+    if (pending) {
+      queueMicrotask(() => {
+        if (!live) return;
+        show(pending.current);
+        setAnswers(pending.answers);
+        setVerdict(pending.verdict);
+      });
+      return () => { live = false; };
+    }
     api.next(sessionId).then(
       (r) => { if (live) show(r); },
       (e: unknown) => { if (live) setError(e instanceof Error ? e.message : "Practice could not be loaded."); },
@@ -102,7 +133,7 @@ export function useEnglishPractice(sessionId: string, api: EnglishPracticeApi = 
     if (!question || !ready || verdict) return;
     const r = await api.submit(sessionId, question.stable_key, question.revision, answers);
     const { correct: right } = r;
-    setVerdict({
+    const marked: EnglishVerdict = {
       attemptId: r.attempt_id,
       right,
       got: r.correct_parts,
@@ -110,7 +141,9 @@ export function useEnglishPractice(sessionId: string, api: EnglishPracticeApi = 
       classify: r.needs_error_classification,
       comesBack: r.retry_queued,
       parts: r.parts.map(({ position, correct: ok, error: problem, feedback }) => ({ position, right: ok, text: problem ?? feedback })),
-    });
+    };
+    setVerdict(marked);
+    if (marked.classify && current) writePending(sessionId, { current, answers, verdict: marked });
   }, SAY);
 
   const hint = () => run(async () => {
@@ -122,10 +155,11 @@ export function useEnglishPractice(sessionId: string, api: EnglishPracticeApi = 
     if (!verdict || classified) return;
     await api.classify(verdict.attemptId, category);
     setClassified(true);
+    writePending(sessionId, null);
   }, "Could not save that. Try again.");
 
   /** The next question; also loads the server's current question again after a problem. */
-  const next = () => run(async () => { show(await api.next(sessionId)); }, "The next question could not be loaded.");
+  const next = () => run(async () => { writePending(sessionId, null); show(await api.next(sessionId)); }, "The next question could not be loaded.");
 
   return {
     current, question, answers, verdict, hints, classified, busy, error, ready, canContinue,

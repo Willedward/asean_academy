@@ -130,12 +130,18 @@ describe("GAT adapters", () => {
     const forms: GatForms = { forms: [form("baseline"), form("endline"), form("practice")], release_authorized: false, development_preview: true };
     const taken = (id: string, purpose: "practice" | "baseline", done: boolean, started_at: string) => ({ session_id: id, purpose, status: done ? "submitted" as const : "in_progress" as const, started_at, deadline_at: started_at, result: done ? result : null });
     const progress = (sessions: GatProgress["sessions"]): GatProgress => ({ subject: "GAT", development_preview: true, sessions });
-    const home = gatHomeFromApi(forms, progress([taken("a", "baseline", true, "2026-12-01T18:00:00Z"), taken("b", "practice", false, "2026-12-03T00:00:00Z")]));
+    const sessions = progress([taken("a", "baseline", true, "2026-12-01T18:00:00Z"), taken("b", "practice", false, "2026-12-03T00:00:00Z")]);
+    const before = Date.parse("2026-12-02T23:59:00Z");
+    const home = gatHomeFromApi(forms, sessions, before);
     expect(home.forms.map((f) => f.action)).toEqual(["See result", "Start", "Continue"]);
     expect(home.sessions).toEqual([
-      { id: "b", label: "Practice test", startedOn: "3 December", score: null },
-      { id: "a", label: "First test", startedOn: "2 December", score: "2 of 3" },
+      { id: "b", label: "Practice test", startedOn: "3 December", score: null, timeUp: false },
+      { id: "a", label: "First test", startedOn: "2 December", score: "2 of 3", timeUp: false },
     ]);
+    /* past its deadline the open test is marked when opened: it offers its result, not "Continue" */
+    const late = gatHomeFromApi(forms, sessions, Date.parse("2026-12-03T00:00:01Z"));
+    expect(late.forms.map((f) => f.action)).toEqual(["See result", "Start", "See result"]);
+    expect(late.sessions[0]).toMatchObject({ id: "b", timeUp: true });
     expect(gatHomeFromApi(forms, progress([taken("c", "practice", true, "2026-12-01T00:00:00Z")])).forms[2]!.action).toBe("Start");
   });
 });
@@ -173,6 +179,9 @@ describe("the real GAT", () => {
     expect(home.practice).toEqual([{ key: "gat-type-a", label: "Shapes", questions: 12 }]);
     expect(gatLiveHomeFromApi({ ...offer, next_set: { ...next, is_retake: true } }, { sessions: [] }).forms[0]!.note).toMatch(/retake/);
     const open = { session_id: "s1", title: "Set 1", is_retake: false, status: "in_progress" as const, started_at: "2026-12-03T00:00:00Z", deadline_at: "2026-12-03T00:10:00Z", result: null };
-    expect(gatLiveHomeFromApi(offer, { sessions: [open] }).forms[0]).toMatchObject({ title: "Set 1", action: "Continue" });
+    expect(gatLiveHomeFromApi(offer, { sessions: [open] }, Date.parse("2026-12-03T00:05:00Z")).forms[0]).toMatchObject({ title: "Set 1", action: "Continue" });
+    const late = gatLiveHomeFromApi(offer, { sessions: [open] }, Date.parse("2026-12-03T00:10:00Z"));
+    expect(late.forms[0]).toMatchObject({ title: "Set 1", action: "See result" });
+    expect(late.sessions[0]).toMatchObject({ timeUp: true, score: null });
   });
 });

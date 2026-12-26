@@ -60,7 +60,7 @@ export function GatHomeLive({ home, busy, error, onStart, onPractise, onOpen, on
             {home.sessions.map((s) => (
               <li key={s.id} className="flex flex-wrap items-center gap-3">
                 <span className="flex-1">{s.label}, {s.startedOn}{s.score ? `: ${s.score}` : ""}</span>
-                <button type="button" className={kb("g", true)} onClick={() => onOpen(s.id)}>{s.score ? "See result" : "Continue"}</button>
+                <button type="button" className={kb("g", true)} onClick={() => onOpen(s.id)}>{s.score || s.timeUp ? "See result" : "Continue"}</button>
               </li>
             ))}
           </ul>

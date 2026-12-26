@@ -79,5 +79,6 @@ export interface GatHomeView {
   /** Question types to practise, without a clock. */
   practice: { key: string; label: string; questions: number }[];
   /** This learner's tests, the newest first. */
-  sessions: { id: string; label: string; startedOn: string; score: string | null }[];
+  /** timeUp: still open on the server but its time ran out, so opening it shows the result. */
+  sessions: { id: string; label: string; startedOn: string; score: string | null; timeUp?: boolean }[];
 }
