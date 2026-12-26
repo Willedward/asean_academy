@@ -275,6 +275,16 @@ def test_bar_chart_can_leave_a_bar_unknown_and_label_the_others():
     assert findings(diagram) == []
 
 
+def test_bar_chart_can_title_its_horizontal_axis():
+    bar = {"categories": ["Mon", "Tue"], "values": [4, 5], "y_max": 6, "tick_step": 1}
+    titled = charts.bar_chart({**bar, "x_label": "Day of the week"})
+
+    assert ">Day of the week</text>" in titled.svg
+    assert charts.bar_chart(bar).svg == charts.bar_chart({**bar, "x_label": ""}).svg
+    assert findings(titled) == []
+    assert text_layout_issues(ET.fromstring(titled.svg), check_strokes=True) == []
+
+
 def test_chart_options_default_to_the_existing_rendering():
     bar = {"categories": ["A"], "values": [4], "y_max": 5, "tick_step": 1}
     assert charts.bar_chart(bar).svg == charts.bar_chart({**bar, "show_values": False}).svg
