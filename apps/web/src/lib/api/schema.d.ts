@@ -598,7 +598,8 @@ export interface paths {
         /** Open or close the league for students, without a redeploy */
         put: operations["setLeagueSwitch"];
         post?: never;
-        delete?: never;
+        /** Stop using the staff switch, so the deploy setting decides again */
+        delete: operations["resetLeagueSwitch"];
         options?: never;
         head?: never;
         patch?: never;
@@ -3761,6 +3762,10 @@ export interface components {
             amount_code: number | null;
             /** Amount Idr */
             amount_idr: number;
+            /** Approved At */
+            approved_at: string | null;
+            /** Approved By Email */
+            approved_by_email: string | null;
             /** Birth Month */
             birth_month: string | null;
             /** Child Email */
@@ -4256,7 +4261,7 @@ export interface components {
              * Event Type
              * @enum {string}
              */
-            event_type: "invitation_created" | "invitation_revoked" | "invitation_accepted" | "role_changed" | "course_revision_changed" | "content_review_recorded" | "content_publication_requested" | "content_retirement_requested" | "question_report_created" | "question_report_status_changed" | "account_deletion_completed" | "tutor_evaluation_run_created" | "tutor_evaluation_review_recorded" | "tutor_evaluation_conversation_created" | "tutor_evaluation_conversation_turn_created" | "english_essay_calibration_report_recorded" | "english_essay_privacy_review_recorded" | "english_essay_feedback_released" | "english_essay_feedback_suspended" | "english_essay_consent_recorded";
+            event_type: "invitation_created" | "invitation_revoked" | "invitation_accepted" | "role_changed" | "course_revision_changed" | "content_review_recorded" | "content_publication_requested" | "content_retirement_requested" | "question_report_created" | "question_report_status_changed" | "account_deletion_completed" | "tutor_evaluation_run_created" | "tutor_evaluation_review_recorded" | "tutor_evaluation_conversation_created" | "tutor_evaluation_conversation_turn_created" | "english_essay_calibration_report_recorded" | "english_essay_privacy_review_recorded" | "english_essay_feedback_released" | "english_essay_feedback_suspended" | "english_essay_consent_recorded" | "deletion_request_closed" | "league_switch_changed" | "payment_approve" | "payment_reject" | "payment_mark_paid" | "payment_manual_payment" | "payment_refund" | "payment_email_correct" | "payment_plan_create" | "payment_plan_update" | "payment_settings_update" | "payment_qris_upload";
             /** Invitation Id */
             invitation_id: string | null;
             /** Metadata */
@@ -5624,11 +5629,8 @@ export interface components {
             status: "open" | "done" | "declined";
             /** Student Email */
             student_email: string | null;
-            /**
-             * Student Id
-             * Format: uuid
-             */
-            student_id: string;
+            /** Student Id */
+            student_id: string | null;
             /** Student Name */
             student_name: string | null;
         };
@@ -15073,6 +15075,107 @@ export interface operations {
                 "application/json": components["schemas"]["LeagueSwitchUpdate"];
             };
         };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeagueSwitch"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    resetLeagueSwitch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {

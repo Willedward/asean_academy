@@ -222,14 +222,19 @@ def setup_hosted(args) -> None:
                                 headers={"Authorization": f"Bearer {admin_token}"},
                                 json={"participant": "adult", "email": email, "course_key": COURSE_KEY,
                                       "expires_days": 7, "free_beta": True})
-            if invitation.status_code not in (200, 201):
+            # A learner from an earlier run is already enrolled, so the API refuses a new invitation.
+            joined = invitation.status_code == 409 and (
+                invitation.json().get("error", {}).get("code") == "invitation_already_joined"
+            )
+            if invitation.status_code not in (200, 201) and not joined:
                 raise SystemExit(f"invitation for {email} failed: {invitation.status_code}")
-            accepted = _paced(client, "POST", f"{args.target}/api/v1/onboarding/accept-invitation",
-                              headers={"Authorization": f"Bearer {token}"},
-                              json={"invitation_code": invitation.json()["invitation_code"],
-                                    "display_name": f"Load Test {index:04d}"})
-            if accepted.status_code not in (200, 409):
-                raise SystemExit(f"accept for {email} failed: {accepted.status_code}")
+            if not joined:
+                accepted = _paced(client, "POST", f"{args.target}/api/v1/onboarding/accept-invitation",
+                                  headers={"Authorization": f"Bearer {token}"},
+                                  json={"invitation_code": invitation.json()["invitation_code"],
+                                        "display_name": f"Load Test {index:04d}"})
+                if accepted.status_code not in (200, 409):
+                    raise SystemExit(f"accept for {email} failed: {accepted.status_code}")
             tokens[str(index)] = token
             print(f"ready {index + 1}/{args.students}", file=sys.stderr)
     _write_tokens(args.tokens_file, tokens)

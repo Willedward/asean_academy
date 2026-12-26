@@ -167,5 +167,12 @@
       "match": "execute format('alter table english_diagnostic_sessions drop constraint %I', composition_check);",
       "reason": "Removes no data. Drops only the unnamed composition check from 202612230087; the same transaction adds a wider named check that accepts mocks C and D and every existing saved composition."
     }
+  ],
+  "202612250090_keep_deletion_requests_and_audit_closes.sql": [
+    {
+      "category": "drop_object",
+      "match": "alter table guardian_deletion_requests drop constraint guardian_deletion_requests_student_id_fkey;",
+      "reason": "Removes no data. Replaces the cascading student reference with one that is set to null, in the same transaction, so a deletion request is kept after the account is erased."
+    }
   ]
 }

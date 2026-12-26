@@ -10,6 +10,7 @@ import psycopg
 import pytest
 from test_admin import request
 
+from learning_api.account_deletion_repository import PostgresAccountDeletionRepository
 from learning_api.config import Settings
 from learning_api.dependencies import current_learner
 from learning_api.identity import AuthenticatedLearner
@@ -110,6 +111,43 @@ def test_consent_export_and_deletion_request(family):
     assert mine["note"] == "We are moving abroad." and mine["status"] == "open"
     assert request(app, "POST", f"/api/v1/admin/deletion-requests/{mine['request_id']}",
                    json={"status": "done"}).status_code == 204
+    with psycopg.connect(url) as connection:
+        audit = connection.execute(
+            """select actor_user_id, target_user_id, metadata from beta_audit_events
+               where event_type = 'deletion_request_closed' and metadata->>'deletion_request_id' = %s""",
+            (mine["request_id"],),
+        ).fetchall()
+    assert audit == [(users["staff"], child, {"deletion_request_id": mine["request_id"], "status": "done"})]
+
+
+@pytest.mark.postgres
+def test_deleting_the_account_keeps_the_parents_request_marked_done(family):
+    app, users, as_user, url = family
+    as_user("child")
+    code = request(app, "POST", "/api/v1/me/parent-link-code").json()["code"]
+    as_user("parent")
+    _link(app, code)
+    child = users["child"]
+    note = f"Please delete {child}."
+    request(app, "POST", f"/api/v1/parent/children/{child}/deletion-request", json={"note": note})
+    repository = PostgresAccountDeletionRepository(url, "synthetic-erasure-secret-32-characters")
+    preview = repository.preview(child)
+    repository.execute(
+        AuthenticatedLearner(str(users["staff"]), "academic_admin"), child,
+        preview_token=preview["preview_token"], confirmation_email=preview["email"],
+        reason="The parent asked for deletion.", request_id="parent-asked",
+    )
+    with psycopg.connect(url) as connection:
+        kept = connection.execute(
+            "select student_id, status, closed_at is not null, note from guardian_deletion_requests where guardian_id = %s",
+            (users["parent"],),
+        ).fetchall()
+    assert kept == [(None, "done", True, note)]
+    as_user("staff")
+    listed = request(app, "GET", "/api/v1/admin/deletion-requests").json()["requests"]
+    (closed,) = [item for item in listed if item["note"] == note]
+    assert closed["student_id"] is None
+    assert closed["status"] == "done" and closed["student_email"] is None
 
 
 def _tutor_code(app):

@@ -12,7 +12,11 @@ from pydantic import ValidationError
 
 from learning_api.account_deletion_repository import PostgresAccountDeletionRepository
 from learning_api.admin_contracts import PRIVACY_NOTICE_VERSION, CreateInvitationRequest
-from learning_api.admin_repository import PostgresBetaOperationsRepository
+from learning_api.admin_repository import (
+    BetaOperationsError,
+    PostgresBetaOperationsRepository,
+    check_staff_invitation,
+)
 from learning_api.identity import AuthenticatedLearner
 from learning_api.identity_repository import IdentityError, PostgresIdentityRepository
 
@@ -51,6 +55,20 @@ def test_invitation_rules():
             build()
 
 
+def test_staff_invitations_refuse_impossible_ages_and_emails():
+    check_staff_invitation(student(birth_month=born(17, 11)))
+    check_staff_invitation(student(email=("a" * 64) + "@" + ("b" * 184) + ".test"))  # 254 characters.
+    for body, code in (
+        (student(birth_month=born(18)), "invitation_student_too_old"),
+        (student(birth_month="2001-05"), "invitation_student_too_old"),
+        (student(email=("a" * 65) + "@example.test"), "invitation_email_too_long"),
+        (student(email=("a" * 64) + "@" + ("b" * 185) + ".test"), "invitation_email_too_long"),
+    ):
+        with pytest.raises(BetaOperationsError) as refused:
+            check_staff_invitation(body)
+        assert refused.value.code == code and refused.value.status == 422
+
+
 @pytest.mark.postgres
 def test_agreement_is_required_to_join_and_removed_with_the_account():
     url = os.getenv("TEST_DATABASE_URL")
@@ -84,8 +102,18 @@ def test_agreement_is_required_to_join_and_removed_with_the_account():
         identity.accept_invitation(learner, created["invitation_code"], "Student", "agreement-refused")
     assert refused.value.code == "parent_agreement_required"
 
+    # One active invitation per email: staff revoke the old code before making a new one.
+    with pytest.raises(BetaOperationsError) as duplicate:
+        operations.create_invitation(administrator, student(email=email.upper()), "agreement-duplicate")
+    assert duplicate.value.code == "invitation_already_active"
+    operations.revoke_invitation(administrator, created["invitation_id"], "agreement-revoke")
     valid = operations.create_invitation(administrator, student(email=email), "agreement-create-2")
     assert identity.accept_invitation(learner, valid["invitation_code"], "Student", "agreement-join")["accepted"]
+
+    # Joined already, with the same course: a new invitation would add nothing.
+    with pytest.raises(BetaOperationsError) as joined:
+        operations.create_invitation(administrator, student(email=email), "agreement-joined")
+    assert joined.value.code == "invitation_already_joined"
 
     deletions = PostgresAccountDeletionRepository(url, "synthetic-deletion-secret-for-tests-only")
     preview = deletions.preview(learner_id)

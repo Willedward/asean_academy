@@ -530,6 +530,19 @@ class PostgresAccountDeletionRepository:
             target_reference = self._reference("learner", str(learner_id))
             email_reference = self._reference("email", email)
             completed_at = datetime.now(UTC)
+            # A parent's open request is done once the account is gone. The request itself is kept;
+            # migration 90 clears its student reference instead of deleting it with the account.
+            closed_requests = 0
+            if connection.execute(
+                "select to_regclass('public.guardian_deletion_requests') as name"
+            ).fetchone()["name"]:
+                closed_requests = len(
+                    connection.execute(
+                        """update guardian_deletion_requests set status = 'done', closed_at = now()
+                           where student_id = %s and status = 'open' returning id""",
+                        (learner_id,),
+                    ).fetchall()
+                )
             connection.execute(
                 """
                 insert into account_deletion_records (
@@ -562,6 +575,7 @@ class PostgresAccountDeletionRepository:
                         {
                             "target_reference": target_reference,
                             "record_categories": sorted(counts),
+                            "deletion_requests_closed": closed_requests,
                         }
                     ),
                 ),

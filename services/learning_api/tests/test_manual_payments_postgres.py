@@ -214,9 +214,26 @@ def test_status_transitions(world):
     assert again["status"] == "awaiting_approval" and again["rejection_reason"] is None
     assert request(app, "POST", f"{base}/approve").json()["status"] == "approved"
     assert request(app, "POST", f"{base}/approve").status_code == 409
+    approved_at = request(app, "GET", "/api/v1/admin/payments?status=approved").json()["payments"][0]["decided_at"]
     refunded = request(app, "POST", f"{base}/refund", json={"note": "Paid twice."}).json()
     assert refunded["status"] == "refunded" and refunded["access_revoked_at"]
     assert refunded["invitation_status"] == "revoked"
+    # The refund is now the decision; who approved it, and when, is still shown.
+    staff_email = f"{world['users']['staff'][0]}@example.test"
+    kept = datetime.fromisoformat(refunded["approved_at"])
+    assert abs(kept - datetime.fromisoformat(approved_at)) < timedelta(seconds=5)
+    assert refunded["approved_by_email"] == staff_email
+    assert datetime.fromisoformat(refunded["decided_at"]) >= kept
+    with psycopg.connect(url) as connection:
+        invitation = connection.execute("select invitation_id from payment_requests where id = %s", (pid,)).fetchone()[0]
+        assert connection.execute(
+            "select count(*) from beta_audit_events where event_type = 'invitation_revoked' and invitation_id = %s",
+            (invitation,),
+        ).fetchone()[0] == 1
+    history = request(app, "GET", "/api/v1/admin/audit-events?limit=100").json()["events"]
+    refund_event = next(event for event in history if event["event_type"] == "payment_refund")
+    assert refund_event["metadata"]["payment_reference"] == refunded["reference"]
+    assert refund_event["metadata"]["note"] == "Paid twice."
     assert request(app, "POST", "/api/v1/payments/status/screenshot",
                    json={"token": token, "screenshot": image()}).status_code == 409
 

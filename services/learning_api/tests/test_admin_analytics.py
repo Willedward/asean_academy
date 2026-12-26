@@ -317,3 +317,23 @@ def test_question_analytics_accepts_level_five():
     )
 
     assert response.status_code == 200
+
+
+def test_search_matches_percent_and_underscore_literally():
+    import os
+
+    import psycopg
+    import pytest
+
+    from learning_api.admin_analytics_repository import contains_pattern
+
+    assert contains_pattern("a%b_c\\d") == "%a\\%b\\_c\\\\d%"
+    url = os.getenv("TEST_DATABASE_URL")
+    if not url:
+        pytest.skip("Requires a disposable database")
+    with psycopg.connect(url) as connection:
+        matches = [
+            connection.execute("select %s ilike %s", (text, contains_pattern(typed))).fetchone()[0]
+            for text, typed in (("anyone@example.test", "%"), ("ab@x.test", "_"), ("50%_off@x.test", "%_"))
+        ]
+    assert matches == [False, False, True]

@@ -1175,6 +1175,29 @@
             "title": "Amount Idr",
             "type": "integer"
           },
+          "approved_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approved At"
+          },
+          "approved_by_email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approved By Email"
+          },
           "birth_month": {
             "anyOf": [
               {
@@ -1470,6 +1493,8 @@
           "submitted_at",
           "decided_at",
           "decided_by_email",
+          "approved_at",
+          "approved_by_email",
           "rejection_reason",
           "admin_note",
           "screenshot_count",
@@ -2593,7 +2618,19 @@
               "english_essay_privacy_review_recorded",
               "english_essay_feedback_released",
               "english_essay_feedback_suspended",
-              "english_essay_consent_recorded"
+              "english_essay_consent_recorded",
+              "deletion_request_closed",
+              "league_switch_changed",
+              "payment_approve",
+              "payment_reject",
+              "payment_mark_paid",
+              "payment_manual_payment",
+              "payment_refund",
+              "payment_email_correct",
+              "payment_plan_create",
+              "payment_plan_update",
+              "payment_settings_update",
+              "payment_qris_upload"
             ],
             "title": "Event Type",
             "type": "string"
@@ -6236,9 +6273,16 @@
             "title": "Student Email"
           },
           "student_id": {
-            "format": "uuid",
-            "title": "Student Id",
-            "type": "string"
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Student Id"
           },
           "student_name": {
             "anyOf": [
@@ -26533,6 +26577,120 @@
       }
     },
     "/api/v1/admin/league-switch": {
+      "delete": {
+        "operationId": "resetLeagueSwitch",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeagueSwitch"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Stop using the staff switch, so the deploy setting decides again",
+        "tags": [
+          "admin"
+        ]
+      },
       "get": {
         "operationId": "getLeagueSwitch",
         "responses": {

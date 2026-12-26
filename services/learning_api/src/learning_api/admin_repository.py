@@ -23,6 +23,47 @@ class BetaOperationsError(ValueError):
         self.status = status
 
 
+# Longest address mail servers accept (RFC 5321): 64 before the @, 254 in all.
+MAX_EMAIL_LENGTH = 254
+MAX_EMAIL_LOCAL_PART = 64
+# A student invitation is for a child; an adult joins with an adult invitation.
+STUDENT_AGE_LIMIT_YEARS = 18
+
+
+def check_staff_invitation(body: CreateInvitationRequest) -> None:
+    """Checks on invitations staff type in. Payment approvals reuse the model without them."""
+    if len(body.email) > MAX_EMAIL_LENGTH or len(body.email.rsplit("@", 1)[0]) > MAX_EMAIL_LOCAL_PART:
+        raise BetaOperationsError(
+            "invitation_email_too_long",
+            "That email address is too long to be real. Check it and try again.",
+            422,
+        )
+    agreement = body.parent_agreement
+    if agreement is not None:
+        today = datetime.now(UTC).date()
+        born_year, born_month = int(agreement.birth_month[:4]), int(agreement.birth_month[5:])
+        months = (today.year - born_year) * 12 + today.month - born_month
+        # The day is not stored, so only a birthday month already passed counts as 18.
+        if months > STUDENT_AGE_LIMIT_YEARS * 12:
+            raise BetaOperationsError(
+                "invitation_student_too_old",
+                "This birth month makes the student 18 or older. Check it, or choose an adult invitation.",
+                422,
+            )
+
+
+def audit_event_type_exists(connection, event_type: str) -> bool:
+    """New audit event types arrive by migration; older databases may not have them yet."""
+    row = connection.execute(
+        """
+        select 1 from pg_enum labels join pg_type types on types.oid = labels.enumtypid
+        where types.typname = 'beta_audit_event_type' and labels.enumlabel = %s
+        """,
+        (event_type,),
+    ).fetchone()
+    return row is not None
+
+
 class PostgresBetaOperationsRepository:
     def __init__(self, database_url: str):
         self.database_url = database_url
@@ -102,7 +143,41 @@ class PostgresBetaOperationsRepository:
         body: CreateInvitationRequest,
         request_id: str,
     ) -> dict:
+        check_staff_invitation(body)
         with self._connect() as connection:
+            connection.execute(
+                "select pg_advisory_xact_lock(hashtextextended(%s, 0))",
+                (f"invitation-email:{body.email}",),
+            )
+            if connection.execute(
+                f"""
+                select 1 from beta_invitations
+                where lower(btrim(email)) = %s and ({self._status_sql('beta_invitations')}) = 'active'
+                limit 1
+                """,
+                (body.email,),
+            ).fetchone():
+                raise BetaOperationsError(
+                    "invitation_already_active",
+                    "This email already has an active invitation. Revoke it first to make a new one.",
+                    409,
+                )
+            enrolled = connection.execute(
+                """
+                select count(distinct courses.course_key) as courses
+                from profiles
+                join course_enrolments enrolments on enrolments.student_id = profiles.id
+                join courses on courses.id = enrolments.course_id
+                where lower(btrim(profiles.email)) = %s and courses.course_key = any(%s)
+                """,
+                (body.email, list(body.course_keys)),
+            ).fetchone()["courses"]
+            if enrolled == len(body.course_keys):
+                raise BetaOperationsError(
+                    "invitation_already_joined",
+                    "This email already has an account with these courses, so it needs no invitation.",
+                    409,
+                )
             return self.insert_invitation(connection, administrator, body, request_id)
 
     def insert_invitation(
@@ -362,14 +437,29 @@ class PostgresBetaOperationsRepository:
         }
 
     def audit_events(self, *, limit: int) -> dict:
+        # Payment decisions keep their own append-only table; show them in the same history.
         with self._connect() as connection:
             rows = connection.execute(
                 """
-                select id as event_id, event_type::text as event_type,
-                       actor_user_id, invitation_id, target_user_id,
-                       request_id, metadata, created_at
-                from beta_audit_events
-                order by created_at desc, id desc
+                select * from (
+                    select id as event_id, event_type::text as event_type,
+                           actor_user_id, invitation_id, target_user_id,
+                           request_id, metadata, created_at
+                    from beta_audit_events
+                    union all
+                    select md5('payment-admin-event:' || events.id::text)::uuid,
+                           'payment_' || events.action,
+                           events.actor_id, null::uuid, payments.student_id,
+                           coalesce(events.request_id, 'not recorded'),
+                           jsonb_strip_nulls(jsonb_build_object(
+                               'payment_reference', payments.reference,
+                               'plan_id', events.plan_id
+                           )) || events.details,
+                           events.created_at
+                    from payment_admin_events events
+                    left join payment_requests payments on payments.id = events.payment_request_id
+                ) events
+                order by created_at desc, event_id desc
                 limit %s
                 """,
                 (limit,),
