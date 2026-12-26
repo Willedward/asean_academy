@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "s1-lesson-03",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-s1",
   "position": 3,
   "status": "draft",
   "title": "Purposes, uses, advantages and disadvantages of statistical representations",
-  "summary": "Choose a representation from the data structure, comparison task and audience, and justify the choice using specific strengths and limitations.",
+  "summary": "Choose a table, bar graph, pictogram, line graph or pie chart from the kind of data and the reader's job, and give an advantage and a disadvantage of a display that fit the context.",
   "outcomes": [
     "1.3"
   ],
@@ -16,57 +16,61 @@
   ],
   "estimated_minutes": 50,
   "objectives": [
-    "Match tables, bar graphs, pictograms, line graphs and pie charts to their main purposes.",
-    "Explain a representation’s advantages and disadvantages in the context of a task.",
-    "Recommend a clear display from the data structure and the reader’s needs."
+    "State what each display is best for: exact values, comparing groups, a few groups with pictures, change over time or shares of a whole.",
+    "Choose a display for a given purpose and explain the choice with an advantage that fits the context.",
+    "Explain a disadvantage of a display, such as part symbols, too many sectors, or grouped data that hide the exact values."
   ],
   "mastery_policy_key": "s1-default-v1",
   "sections": [
     {
-      "stable_key": "s1-13-purpose",
+      "stable_key": "s1-03-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Start with the reader’s task",
+      "title": "Key ideas: choose the display for the job",
       "blocks": [
         {
           "type": "text",
-          "text": "A representation is useful when it makes the intended comparison accurate and efficient. First identify whether the data consist of separate categories, ordered measurements, change over time or parts of one total. Then identify what the reader must do: look up exact values, compare groups, follow change or judge composition."
+          "text": "A display is good when it makes the reader's job easy. Ask two questions:\n1. What kind of data is it: separate groups, values in time order, or parts of one whole?\n2. What must the reader do: look up exact values, compare groups, see a change, or see shares?"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l|l} \\text{display} & \\text{best for} & \\text{weak point} \\\\ \\hline \\text{table} & \\text{exact values, many values} & \\text{patterns are slow to see} \\\\ \\text{bar graph} & \\text{comparing separate groups} & \\text{values are read from a scale} \\\\ \\text{pictogram} & \\text{a few groups, young readers} & \\text{part symbols are hard to read} \\\\ \\text{line graph} & \\text{change over time} & \\text{only for data in time order} \\\\ \\text{pie chart} & \\text{shares of one whole} & \\text{no numbers without the total} \\end{array}"
         },
         {
           "type": "text",
-          "text": "The table below gives strong default choices. A table serves exact lookup, a bar graph makes category lengths easy to compare, a pictogram presents a few categories to a general audience, a line graph follows ordered change, and a pie chart highlights a small number of parts within one meaningful whole. These are guidelines rather than automatic rules; the audience and amount of data also matter."
+          "text": "Why a line graph needs time order: the line joins one value to the next, so it says \"the value went from here to there\". Between two separate groups, such as football and swimming, there is nothing in between, so a line means nothing.\n\nWhy a pie chart needs one whole: the sectors must add up to "
         },
         {
-          "type": "asset_ref",
-          "asset_key": "s1-lesson-03-display-choice"
+          "type": "inline_math",
+          "latex": "360°"
+        },
+        {
+          "type": "text",
+          "text": ". That only makes sense when the parts make up one total, such as all the students in a survey."
         }
       ]
     },
     {
-      "stable_key": "s1-13-strengths-limits",
+      "stable_key": "s1-03-method",
       "position": 2,
       "type": "explanation",
-      "title": "Name both the strength and the limitation",
+      "title": "A method that works every time",
       "blocks": [
         {
           "type": "text",
-          "text": "Tables preserve exact values and can handle many entries, but patterns may be slow to notice. Bar graphs make differences between categories visible, but crowded labels or too many categories reduce clarity. Pictograms can be engaging for a small audience, but partial symbols and decorative pictures can make precise comparison difficult."
-        },
-        {
-          "type": "text",
-          "text": "Line graphs reveal direction, turning points and rate of change across an ordered variable, but connecting points may imply values between observations. Pie charts communicate a few shares of one whole, but similar angles are hard to compare and many small sectors become unreadable. A reasoned recommendation should link one of these properties to the stated task."
+          "text": "Step 1. Say what the data are: separate groups, values in time order, or parts of one whole.\nStep 2. Say what the reader must do: look up, compare, see a change or see shares.\nStep 3. Choose the display that fits both answers. Use the table in Key ideas.\nStep 4. Give a reason that uses the context, for example \"the months are in time order, so a line graph shows the rise and fall of the rainfall\".\nStep 5. If asked, give a disadvantage that matters here, for example \"with 15 stops, the pie chart would have 15 thin sectors\"."
         }
       ]
     },
     {
-      "stable_key": "s1-13-exact-comparison-example",
+      "stable_key": "s1-03-example-1",
       "position": 3,
       "type": "worked_example",
-      "title": "Worked example: exact lookup or category comparison",
+      "title": "Example 1 (basic): choose a display",
       "prompt": [
         {
           "type": "text",
-          "text": "A community programme records participant counts for 12 activities. Coordinators need exact counts for room bookings, while a presentation should show which activities are most popular. Recommend a representation for each purpose."
+          "text": "Use code 1 for a table, 2 for a bar graph, 3 for a pictogram, 4 for a line graph and 5 for a pie chart. Choose a code for each job and give a reason.\n(a) A nurse records a patient's temperature every hour for one day.\n(b) A school wants to compare the number of students in five clubs.\n(c) A family shows how its monthly spending is split between food, rent, transport and other costs.\n(d) A teacher needs the exact marks of 40 students to write reports."
         }
       ],
       "steps": [
@@ -75,7 +79,7 @@
           "content": [
             {
               "type": "text",
-              "text": "For room bookings, the reader must retrieve many exact values. Use a labelled table because every activity and count can be read directly without estimating a bar length."
+              "text": "(a) Code 4, a line graph. The temperatures are in time order, and the job is to see the change from hour to hour.\n(b) Code 2, a bar graph. The clubs are separate groups, and bars of the same width make the comparison easy."
             }
           ]
         },
@@ -84,7 +88,7 @@
           "content": [
             {
               "type": "text",
-              "text": "For the presentation, the main task is rapid comparison across separate activities. Use a bar graph with a zero baseline and a common scale."
+              "text": "(c) Code 5, a pie chart. The four costs are parts of one whole, the monthly spending, and the job is to see each share.\n(d) Code 1, a table. The teacher needs exact values, and 40 values are too many to read from a graph."
             }
           ]
         },
@@ -93,87 +97,29 @@
           "content": [
             {
               "type": "text",
-              "text": "If space is limited, sort the bars consistently or show only a clearly stated subset. Do not replace missing categories with an unexplained ‘other’ group."
+              "text": "Why the reason matters: in an exam, \"a bar graph is easy to read\" gets no mark. Name the kind of data and the job: \"the clubs are separate groups, so a bar graph compares them\"."
             }
           ]
         }
       ],
-      "verification_note": "The recommendations change because the tasks change, even though the underlying data are identical: the table preserves exact counts and the bar graph makes relative category sizes visible."
-    },
-    {
-      "stable_key": "s1-13-time-series-example",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: compare two time series",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Monthly rainfall for two towns is recorded for one year. The reader must compare seasonal patterns and identify months when the towns move differently. Choose and design a suitable display."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Months form an ordered time variable, and the task concerns patterns of change. Choose a double line graph, one line for each town."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Use the same vertical scale for both series, plot the months at equal horizontal intervals and include a clear legend. Distinct line styles should remain understandable without relying only on colour."
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "A grouped bar graph could compare individual months, but 24 bars would make the year-long pattern harder to follow. A pie chart is unsuitable because monthly rainfall is not being presented as shares of one fixed total."
-            }
-          ]
-        }
-      ],
-      "verification_note": "The chosen graph matches the ordered structure, permits month-by-month comparison on one scale and makes rises, falls and crossings between the two series visible."
-    },
-    {
-      "stable_key": "s1-13-communication",
-      "position": 5,
-      "type": "explanation",
-      "title": "Design for accurate communication",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "A correct graph still needs a descriptive title, units, readable labels, a sensible scale and a legend when several series appear. Use consistent visual encodings: equal quantities should have equal lengths, areas or angles. Avoid three-dimensional decoration that changes apparent size without adding information."
-        },
-        {
-          "type": "text",
-          "text": "Consider accessibility and the likely reading setting. Patterns or labels can distinguish series that colour alone would hide. A brief source note, sample size and time period help readers judge whether the display supports a broad conclusion. When no single representation serves every purpose, a concise graph can be paired with a small table of exact values."
-        }
-      ]
+      "verification_note": "Check each answer against both questions. (a) time order and change: line graph. (b) separate groups and compare: bar graph. (c) one whole and shares: pie chart. (d) exact values: table."
     },
     {
       "stable_key": "s1-13-recall",
-      "position": 6,
+      "position": 4,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: which display?",
       "prompt": [
         {
           "type": "text",
-          "text": "Use code 1 for table, 2 for bar graph, 3 for pictogram, 4 for line graph and 5 for pie chart. Which code best shows a temperature trend measured each hour?"
+          "text": "Use code 1 for a table, 2 for a bar graph, 3 for a pictogram, 4 for a line graph and 5 for a pie chart. A shop wants to show what share of its sales in one year came from each of its four products. Which display is best? Type the code only, for example 2."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "4",
-        "canonical_latex": "4",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -182,73 +128,745 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Hourly observations are ordered in time and the task is to follow change, so a line graph is the strongest default choice: code 4."
+          "text": "The four products' sales are parts of one whole, the year's sales, and the job is to see each share. So a pie chart is best: code 5. A bar graph, code 2, would compare the amounts, but it does not show the shares of the whole so clearly."
         }
       ]
     },
     {
-      "stable_key": "s1-lesson-03-summary",
-      "position": 7,
-      "type": "summary",
-      "title": "Method checklist",
+      "stable_key": "s1-03-same-data",
+      "position": 5,
+      "type": "explanation",
+      "title": "The same data, two displays",
       "blocks": [
         {
           "type": "text",
-          "text": "Identify the data structure and the reader’s task before choosing a display. Do not choose a graph because it looks decorative."
+          "text": "40 students chose their favourite sport. Here are the same data as a bar graph and as a pie chart.\n\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-03-sport-bar"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-03-sport-pie"
         },
         {
           "type": "text",
-          "text": "Justify the choice with a relevant advantage, then acknowledge a limitation that matters in the same context."
+          "text": "The bar graph is better for comparing amounts. You can read that 14 students chose football and 7 chose swimming, so twice as many chose football.\n\nThe pie chart is better for shares. You can see at once that football is more than a quarter of the whole: its sector, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "126°"
         },
         {
           "type": "text",
-          "text": "Use clear titles, labels, units, scales and legends. Pair a graph with a table when readers need both a visual pattern and exact lookup."
+          "text": ", is bigger than a right angle.\n\nEach angle comes from the frequency: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{14}{40} \\times 360° = 126°"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{10}{40} \\times 360° = 90°"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{9}{40} \\times 360° = 81°"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{7}{40} \\times 360° = 63°"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWhy use both in a report: the bar graph gives the numbers, and the pie chart gives the shares."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-03-example-2",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Example 2: which display answers which question?",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Use the bar graph and the pie chart of favourite sports above.\n(a) Which display shows more easily how many more students chose tennis than swimming? Find the answer.\n(b) Which display shows more easily whether more than a third of the students chose football? Find the answer.\n(c) A pie chart for another class has a larger football sector. Does that class have more students who chose football?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The bar graph: read the two bars on the scale. Tennis 10 and swimming 7, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10 - 7 = 3"
+            },
+            {
+              "type": "text",
+              "text": " more students."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The pie chart. A third of the circle is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360° \\div 3 = 120°"
+            },
+            {
+              "type": "text",
+              "text": ". The football sector is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "126°"
+            },
+            {
+              "type": "text",
+              "text": ", which is more than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "120°"
+            },
+            {
+              "type": "text",
+              "text": ". So more than a third chose football.\nCheck with the numbers: a third of 40 is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "13\\frac{1}{3}"
+            },
+            {
+              "type": "text",
+              "text": ", and 14 is more than that."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Not always. A pie chart shows shares of its own total. If the other class is smaller, a bigger share can be fewer students. You need that class's total."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a) with the pie chart: 90° − 63° = 27°, and each student is 360° ÷ 40 = 9°, so 27° ÷ 9° = 3 students. The two displays agree."
+    },
+    {
+      "stable_key": "s1-03-limits",
+      "position": 7,
+      "type": "explanation",
+      "title": "Advantages and disadvantages",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every display has a weak point. Choose the one whose weak point does not matter for the job.\n\nTable. Exact, and it can hold many values. But a pattern, such as \"sales rise every December\", is slow to see in a long table.\n\nBar graph. Easy to compare groups. But values between grid lines can only be estimated, and too many bars are crowded.\n\nPictogram. Friendly for young readers, and easy to count. But a value such as 37 with a key of 10 needs "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3.7"
+        },
+        {
+          "type": "text",
+          "text": " symbols, which nobody can read. Choose a key that gives whole or half symbols.\n\nLine graph. Shows rises, falls and turning points over time. But it must not be used for separate groups.\n\nPie chart. Shows shares of one whole. But with many sectors, thin sectors are hard to compare, and it shows no change over time. Without the total, it gives no numbers.\n\nGrouped data (S1 Lesson 1). Class intervals make a long list short. But the exact values are lost, so some questions can no longer be answered exactly."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-03-example-3",
+      "position": 8,
+      "type": "worked_example",
+      "title": "Example 3: a line graph for change over time",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The line graph shows the monthly rainfall in a town from January to June.\n\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-03-rainfall-line"
+        },
+        {
+          "type": "text",
+          "text": "(a) Why is a line graph a good choice for these data?\n(b) Why is a pie chart a poor choice for these data?\n(c) In which month was the rainfall greatest, and how much greater was it than in the driest month?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The months are in time order, and the reader wants to see how the rainfall changes. The line shows at once that the rainfall fell from January to March and then rose to June."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) A pie chart would show each month's share of the six months' total. That is not the job, and the order of the months, and so the rise and fall, would be lost."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The axis goes up in steps of 50 mm. The greatest rainfall is 250 mm, in June. The driest month is March, with 100 mm. "
+            },
+            {
+              "type": "display_math",
+              "latex": "250 - 100 = 150 \\text{ mm}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Read the points again: January 200, February 150, March 100, April 125, May 175 and June 250 mm. The lowest is 100 (March) and the highest is 250 (June), so the difference is 150 mm."
+    },
+    {
+      "stable_key": "s1-03-check-reason",
+      "position": 9,
+      "type": "active_recall",
+      "title": "Quick check: why not a pie chart?",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A treasurer wants to draw a pie chart of a club's bank balance on each of 30 days. Use code 1 if a pie chart cannot show large numbers, code 2 if its 30 sectors would show shares of a total and hide how the balance changes from day to day, or code 3 if a pie chart cannot show dates. Type the code only, for example 2."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "2",
+        "canonical_latex": "2",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The balances are in time order, and the job is to see the change. A pie chart shows shares of one whole, so 30 thin sectors would hide the change: code 2. Code 1 is wrong, because a pie chart can show any total. Code 3 is wrong, because a sector can be labelled with a date. A line graph is the right choice."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-03-example-4",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 4: choose a key for a pictogram",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A museum wants a pictogram of the number of visitors to three rooms: 45, 30 and 60 visitors.\n(a) With one symbol for 10 visitors, how many symbols does each room need?\n(b) Why is a key of 20 a poor choice?\n(c) Give one advantage and one disadvantage of a pictogram here."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "45 \\div 10 = 4\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30 \\div 10 = 3"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "60 \\div 10 = 6"
+            },
+            {
+              "type": "text",
+              "text": ". Every room has whole or half symbols, which are easy to read."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) With a key of 20: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "45 \\div 20 = 2\\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": " symbols. A quarter symbol is hard to draw and hard to read."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Advantage: visitors and young children can count the symbols and see at once which room is the busiest.\nDisadvantage: the exact numbers are slower to read than in a table. A count such as 37 would need part of a symbol, which is hard to read exactly."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): 4½ × 10 = 45, 3 × 10 = 30 and 6 × 10 = 60. Check (b): 2¼ × 20 = 45, so a quarter symbol would be needed."
+    },
+    {
+      "stable_key": "s1-03-check-key",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: the best key",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A pictogram must show the counts 45, 30, 60 and 25. Each row must use only whole symbols or half symbols, with as few symbols as possible. Which key is best: 5, 10 or 15? Type the number only, for example 5."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "10",
+        "canonical_latex": "10",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "With a key of 10, the rows need "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", 3, 6 and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " symbols: all whole or half. With a key of 15, the count 25 needs "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": " symbols, which is not allowed. A key of 5 works too, but it needs 9, 6, 12 and 5 symbols: twice as many. So 10 is best. A common wrong answer is 5, which works but uses more symbols. Another is 15, which gives a part symbol that is not a half."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-03-example-5",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 5: a table and a graph together",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A shop records the number of umbrellas it sells each month for a year, in three branches.\n(a) The manager orders new stock and needs the exact number for each branch and month. Which display should she use?\n(b) The owner wants to see which branch sells more in the rainy months. Which display should he use?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) A table, code 1. There are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12 \\times 3 = 36"
+            },
+            {
+              "type": "text",
+              "text": " values, and the manager needs each one exactly. A graph would make her estimate the values from a scale."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) A line graph with one line for each branch, code 4. The months are in time order, and three lines on the same axes show which branch is higher in each month. Use a key for the three lines."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why both: the same data can need different displays for different readers. Many reports give a graph for the pattern and a table for the exact values."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check each choice against the job: (a) exact values for 36 entries, so a table; (b) change over time for three groups, so a line graph with a key."
+    },
+    {
+      "stable_key": "s1-03-check-lookup",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: exact values",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Use code 1 for a table, 2 for a bar graph, 3 for a pictogram, 4 for a line graph and 5 for a pie chart. A coach needs to look up the exact times of 25 runners in a race. Which display is best? Type the code only, for example 2."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "1",
+        "canonical_latex": "1",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The coach needs exact values, and there are many of them, so a table is best: code 1. A bar graph, code 2, would make him read each time from a scale, which is only an estimate."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-03-example-6",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 6 (challenge): what grouped data cannot show",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Only this table of 40 pupils' ages, in completed years, is left from a survey."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|cccc|c} \\text{age (years)} & 10\\text{–}11 & 12\\text{–}13 & 14\\text{–}15 & 16\\text{–}17 & \\text{total} \\\\ \\hline \\text{number of pupils} & 8 & 12 & 10 & 10 & 40 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "(a) A pie chart must show the pupils aged 12 to 15. Find the angle of its sector.\n(b) Another pie chart must show the pupils aged 13 to 15. Find the smallest and the largest possible angle of its sector."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Ages 12 to 15 are the whole of two bands: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12 + 10 = 22"
+            },
+            {
+              "type": "text",
+              "text": " pupils. "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{22}{40} \\times 360° = 22 \\times 9° = 198°"
+            },
+            {
+              "type": "text",
+              "text": "Each pupil is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360° \\div 40 = 9°"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The band 12–13 mixes 12-year-olds and 13-year-olds, and the table does not say how many of each. So we can only find limits.\nSmallest: none of the 12 in that band are 13. Then only the 10 pupils aged 14–15 count: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10 \\times 9° = 90°"
+            },
+            {
+              "type": "text",
+              "text": ".\nLargest: all 12 are 13. Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12 + 10 = 22"
+            },
+            {
+              "type": "text",
+              "text": " pupils count: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "22 \\times 9° = 198°"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "The angle is between "
+            },
+            {
+              "type": "inline_math",
+              "latex": "90°"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "198°"
+            },
+            {
+              "type": "text",
+              "text": ". We cannot find it exactly.\nWhy: grouping the data lost the exact ages. This is a disadvantage of grouped data."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): 198° ÷ 360° = 0.55, and 0.55 × 40 = 22 pupils. Check (b): 90° ÷ 9° = 10 pupils and 198° ÷ 9° = 22 pupils, the two limits."
+    },
+    {
+      "stable_key": "s1-03-mistakes",
+      "position": 15,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: a pie chart for data that are not parts of one whole.\nWrong working: \"A pie chart of the temperature at each hour.\"\nWhy it is wrong: temperatures do not add up to a meaningful whole. The job is to see the change, so use a line graph.\nHow to spot it: ask \"do the parts make one total?\"\n\nMistake 2: a line graph for separate groups.\nWrong working: \"A line graph joining the numbers of students who chose football, tennis and swimming.\"\nWhy it is wrong: there is nothing between football and tennis, so the line means nothing. Use a bar graph.\nHow to spot it: a line graph needs an order, usually time.\n\nMistake 3: a pictogram key that gives awkward part symbols.\nWrong working: \"Key 20 for 45 visitors: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\frac{1}{4}"
+        },
+        {
+          "type": "text",
+          "text": " symbols.\"\nWhy it is wrong: a quarter symbol is hard to read. A key of 10 gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " symbols.\nHow to spot it: divide each count by the key. You want whole or half symbols.\n\nMistake 4: too many sectors.\nWrong working: \"A pie chart of the passengers at 15 bus stops.\"\nWhy it is wrong: 15 thin sectors are hard to compare. A bar graph is clearer.\nHow to spot it: more than about 6 parts makes a pie chart hard to read.\n\nMistake 5: a reason that does not use the context.\nWrong working: \"Use a bar graph because it is easy.\"\nWhy it is wrong: it does not say why it fits these data. Say \"the clubs are separate groups, so a bar graph compares them\".\nHow to spot it: your reason should name the data or the job.\n\nMistake 6: choosing a graph when exact values are needed.\nWrong working: \"Use a bar graph so the teacher can copy each student's exact mark.\"\nWhy it is wrong: values read from a scale are estimates. Use a table.\nHow to spot it: look for the words \"exact\" or \"look up\".\n\nMistake 7: reading numbers from a pie chart with no total.\nWrong working: \"The football sector is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "126°"
+        },
+        {
+          "type": "text",
+          "text": ", so 126 students chose football.\"\nWhy it is wrong: a pie chart shows shares. With 40 students, it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{126}{360} \\times 40 = 14"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: a pie chart gives numbers only when you know the total.\n\nMistake 8: thinking grouped data are exact.\nWrong working: \"The band 12–13 has 12 pupils, so 6 are aged 13.\"\nWhy it is wrong: the table does not say how the 12 pupils are split. Any number from 0 to 12 could be 13 years old.\nHow to spot it: a question that cuts through a class interval can only be answered with limits."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-03-exam-tips",
+      "position": 16,
+      "type": "explanation",
+      "title": "Exam tips",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Exact\", \"look up\", \"record\": a table.\n• \"Compare\" separate groups: a bar graph.\n• \"Trend\", \"change over time\", \"turning points\": a line graph.\n• \"Share\", \"proportion\", \"part of the whole\", \"what fraction\": a pie chart.\n• \"Young children\", \"poster\", \"count the pictures\": a pictogram.\n\nLayout. Give the display, then one reason that names the data and the job. For a disadvantage, say what goes wrong in this context.\n\nCheck your answer by hand:\n1. A line graph must have an order along the bottom, usually time.\n2. A pie chart's parts must add up to one whole.\n3. For a pictogram key, divide each count by the key. You should get whole or half symbols.\n4. If the job needs exact values, a graph is not enough.\n\nTyping answers. For a code question, type the code only, for example 4. For a key or an angle, type the number only, for example 10 or 198."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-03-check-challenge",
+      "position": 17,
+      "type": "active_recall",
+      "title": "Challenge check: the largest possible angle",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Only this table of the marks of 40 students is left: 1–10: 6 students, 11–20: 15 students, 21–30: 12 students and 31–40: 7 students. A pie chart must show the students with marks from 16 to 30. What is the largest possible angle of that sector, in degrees? Type the number only, for example 90."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "243",
+        "canonical_latex": "243",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Each student is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360° \\div 40 = 9°"
+        },
+        {
+          "type": "text",
+          "text": ". The band 11–20 might have all of its 15 students at 16 to 20, so the largest number is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 + 12 = 27"
+        },
+        {
+          "type": "text",
+          "text": " students. The angle is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "27 \\times 9° = 243°"
+        },
+        {
+          "type": "text",
+          "text": ". The smallest is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 \\times 9° = 108°"
+        },
+        {
+          "type": "text",
+          "text": ", if no one in 11–20 scored more than 15. A common wrong answer is 108, which is the smallest angle. Another is about 175.5, from counting half of the 11–20 band, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(7.5 + 12) \\times 9"
+        },
+        {
+          "type": "text",
+          "text": ": the table does not say that half of them scored more than 15."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-03-summary",
+      "position": 18,
+      "type": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Choose a display from the kind of data and the reader's job.\n\nTable: exact values, many values. Bar graph: compare separate groups. Pictogram: a few groups, young readers. Line graph: change over time. Pie chart: shares of one whole.\n\nGive a reason that names the data and the job. Give a disadvantage that matters in the context: part symbols, too many sectors, no total, or values only estimated from a scale.\n\nThe same data can need different displays: a bar graph for amounts, a pie chart for shares, a table for exact values.\n\nGrouped data lose the exact values. A question that cuts through a class interval can only be answered with limits."
         }
       ]
     }
   ],
   "assets": [
     {
-      "asset_key": "s1-lesson-03-display-choice",
+      "asset_key": "s1-lesson-03-sport-bar",
       "kind": "chart",
       "format": "svg",
-      "path": "assets/s1-lesson-03-display-choice-r3.svg",
-      "alt_text": "Table matching the reader’s task to a default display: exact lookup, table; compare groups, bar graph; few categories for a general audience, pictogram; ordered change, line graph; parts of a whole, pie chart.",
+      "path": "assets/s1-lesson-03-sport-bar-r4.svg",
+      "alt_text": "Bar graph of the favourite sport of 40 students. The vertical axis, number of students, goes from 0 to 16 in steps of 2. Football 14, tennis 10, netball 9, swimming 7. Each bar shows its value on top.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
-        "diagram_kind": "data_table",
+        "diagram_kind": "bar_chart",
         "lesson_key": "s1-lesson-03",
-        "template": "data_table",
+        "template": "bar_chart",
         "inputs": {
-          "columns": [
-            "Display"
+          "categories": [
+            "Football",
+            "Tennis",
+            "Netball",
+            "Swimming"
           ],
-          "rows": [
-            "Exact lookup",
-            "Compare groups",
-            "Few categories",
-            "Ordered change",
-            "Parts of a whole"
+          "values": [
+            14,
+            10,
+            9,
+            7
           ],
-          "cells": [
-            [
-              "Table"
-            ],
-            [
-              "Bar graph"
-            ],
-            [
-              "Pictogram"
-            ],
-            [
-              "Line graph"
-            ],
-            [
-              "Pie chart"
-            ]
-          ],
-          "title": "Reader’s task and a default display",
-          "alt_text": "Table matching the reader’s task to a default display: exact lookup, table; compare groups, bar graph; few categories for a general audience, pictogram; ordered change, line graph; parts of a whole, pie chart."
+          "y_max": 16,
+          "tick_step": 2,
+          "show_values": true,
+          "y_label": "Number of students",
+          "x_label": "Favourite sport",
+          "title": "Favourite sport of 40 students",
+          "alt_text": "Bar graph of the favourite sport of 40 students. The vertical axis, number of students, goes from 0 to 16 in steps of 2. Football 14, tennis 10, netball 9, swimming 7. Each bar shows its value on top."
         },
         "viewbox": [
           720,
@@ -256,53 +874,225 @@
         ],
         "chart_marks": [
           {
-            "key": "cell-0-0",
-            "kind": "table-cell",
-            "value": "Table",
-            "tag": "text",
+            "key": "bar-0",
+            "kind": "bar",
+            "value": "14",
+            "tag": "rect",
             "geometry": {
-              "x": "497.5",
-              "y": "179"
+              "x": "119.5",
+              "y": "140",
+              "width": "88.5",
+              "height": "245"
             }
           },
           {
-            "key": "cell-1-0",
-            "kind": "table-cell",
-            "value": "Bar graph",
-            "tag": "text",
+            "key": "bar-1",
+            "kind": "bar",
+            "value": "10",
+            "tag": "rect",
             "geometry": {
-              "x": "497.5",
-              "y": "229"
+              "x": "267",
+              "y": "210",
+              "width": "88.5",
+              "height": "175"
             }
           },
           {
-            "key": "cell-2-0",
-            "kind": "table-cell",
-            "value": "Pictogram",
-            "tag": "text",
+            "key": "bar-2",
+            "kind": "bar",
+            "value": "9",
+            "tag": "rect",
             "geometry": {
-              "x": "497.5",
-              "y": "279"
+              "x": "414.5",
+              "y": "227.5",
+              "width": "88.5",
+              "height": "157.5"
             }
           },
           {
-            "key": "cell-3-0",
-            "kind": "table-cell",
-            "value": "Line graph",
-            "tag": "text",
+            "key": "bar-3",
+            "kind": "bar",
+            "value": "7",
+            "tag": "rect",
             "geometry": {
-              "x": "497.5",
-              "y": "329"
+              "x": "562",
+              "y": "262.5",
+              "width": "88.5",
+              "height": "122.5"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "385",
+            "label": "0"
+          },
+          {
+            "key": "y:2",
+            "axis": "y",
+            "value": "2",
+            "position": "350",
+            "label": "2"
+          },
+          {
+            "key": "y:4",
+            "axis": "y",
+            "value": "4",
+            "position": "315",
+            "label": "4"
+          },
+          {
+            "key": "y:6",
+            "axis": "y",
+            "value": "6",
+            "position": "280",
+            "label": "6"
+          },
+          {
+            "key": "y:8",
+            "axis": "y",
+            "value": "8",
+            "position": "245",
+            "label": "8"
+          },
+          {
+            "key": "y:10",
+            "axis": "y",
+            "value": "10",
+            "position": "210",
+            "label": "10"
+          },
+          {
+            "key": "y:12",
+            "axis": "y",
+            "value": "12",
+            "position": "175",
+            "label": "12"
+          },
+          {
+            "key": "y:14",
+            "axis": "y",
+            "value": "14",
+            "position": "140",
+            "label": "14"
+          },
+          {
+            "key": "y:16",
+            "axis": "y",
+            "value": "16",
+            "position": "105",
+            "label": "16"
+          },
+          {
+            "key": "x:Football",
+            "axis": "x",
+            "value": "Football",
+            "position": "163.75",
+            "label": "Football"
+          },
+          {
+            "key": "x:Tennis",
+            "axis": "x",
+            "value": "Tennis",
+            "position": "311.25",
+            "label": "Tennis"
+          },
+          {
+            "key": "x:Netball",
+            "axis": "x",
+            "value": "Netball",
+            "position": "458.75",
+            "label": "Netball"
+          },
+          {
+            "key": "x:Swimming",
+            "axis": "x",
+            "value": "Swimming",
+            "position": "606.25",
+            "label": "Swimming"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "y_min": 0.0,
+          "y_max": 16.0,
+          "tick_step": 2.0
+        }
+      },
+      "sha256": "fd121ca58b6fb137827711de82255ee7c06b03b9a3dc1626e9d2d082d30e3006",
+      "width": 720,
+      "height": 480
+    },
+    {
+      "asset_key": "s1-lesson-03-sport-pie",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-lesson-03-sport-pie-r4.svg",
+      "alt_text": "Pie chart of the favourite sport of the same 40 students. Football 126°, tennis 90°, netball 81°, swimming 63°. The angles add up to 360°.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "pie_chart",
+        "lesson_key": "s1-lesson-03",
+        "template": "pie_chart",
+        "inputs": {
+          "labels": [
+            "Football 126°",
+            "Tennis 90°",
+            "Netball 81°",
+            "Swimming 63°"
+          ],
+          "values": [
+            126,
+            90,
+            81,
+            63
+          ],
+          "title": "Favourite sport of 40 students: shares",
+          "alt_text": "Pie chart of the favourite sport of the same 40 students. Football 126°, tennis 90°, netball 81°, swimming 63°. The angles add up to 360°."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "sector-0",
+            "kind": "pie-sector",
+            "value": "126",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 262 L360 112 A150 150 0 0 1 481.352549 350.167788 Z"
             }
           },
           {
-            "key": "cell-4-0",
-            "kind": "table-cell",
-            "value": "Pie chart",
-            "tag": "text",
+            "key": "sector-1",
+            "kind": "pie-sector",
+            "value": "90",
+            "tag": "path",
             "geometry": {
-              "x": "497.5",
-              "y": "379"
+              "d": "M360 262 L481.352549 350.167788 A150 150 0 0 1 271.832212 383.352549 Z"
+            }
+          },
+          {
+            "key": "sector-2",
+            "kind": "pie-sector",
+            "value": "81",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 262 L271.832212 383.352549 A150 150 0 0 1 226.349021 193.901425 Z"
+            }
+          },
+          {
+            "key": "sector-3",
+            "kind": "pie-sector",
+            "value": "63",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 262 L226.349021 193.901425 A150 150 0 0 1 360 112 Z"
             }
           }
         ],
@@ -310,17 +1100,230 @@
         "forbidden_visible_labels": [],
         "min_phone_font_px": 12.43
       },
-      "sha256": "1f4219b939fd7a01837e6efa77d7b7142d373c6538c4966c6ae86e13d1b968f0",
+      "sha256": "6ec7a917b6ce7734a05b5ba4b0b204010372e6d10e2d98ac0ed6e58bd43ea110",
+      "width": 720,
+      "height": 480
+    },
+    {
+      "asset_key": "s1-lesson-03-rainfall-line",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-lesson-03-rainfall-line-r4.svg",
+      "alt_text": "Line graph of the monthly rainfall in a town from January to June. Month is along the bottom and rainfall in mm is up the side, from 0 to 300 in steps of 50. January 200 mm, February 150 mm, March 100 mm, April 125 mm, May 175 mm, June 250 mm.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "line_chart",
+        "lesson_key": "s1-lesson-03",
+        "template": "line_chart",
+        "inputs": {
+          "categories": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun"
+          ],
+          "values": [
+            200,
+            150,
+            100,
+            125,
+            175,
+            250
+          ],
+          "y_min": 0,
+          "y_max": 300,
+          "tick_step": 50,
+          "y_label": "Rainfall (mm)",
+          "x_label": "Month",
+          "title": "Monthly rainfall in a town, January to June",
+          "alt_text": "Line graph of the monthly rainfall in a town from January to June. Month is along the bottom and rainfall in mm is up the side, from 0 to 300 in steps of 50. January 200 mm, February 150 mm, March 100 mm, April 125 mm, May 175 mm, June 250 mm."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "point-0",
+            "kind": "point",
+            "value": "200",
+            "tag": "circle",
+            "geometry": {
+              "cx": "139.166667",
+              "cy": "198.333333",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-1",
+            "kind": "point",
+            "value": "150",
+            "tag": "circle",
+            "geometry": {
+              "cx": "237.5",
+              "cy": "245",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-2",
+            "kind": "point",
+            "value": "100",
+            "tag": "circle",
+            "geometry": {
+              "cx": "335.833333",
+              "cy": "291.666667",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-3",
+            "kind": "point",
+            "value": "125",
+            "tag": "circle",
+            "geometry": {
+              "cx": "434.166667",
+              "cy": "268.333333",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-4",
+            "kind": "point",
+            "value": "175",
+            "tag": "circle",
+            "geometry": {
+              "cx": "532.5",
+              "cy": "221.666667",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-5",
+            "kind": "point",
+            "value": "250",
+            "tag": "circle",
+            "geometry": {
+              "cx": "630.833333",
+              "cy": "151.666667",
+              "r": "6"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "385",
+            "label": "0"
+          },
+          {
+            "key": "y:50",
+            "axis": "y",
+            "value": "50",
+            "position": "338.333333",
+            "label": "50"
+          },
+          {
+            "key": "y:100",
+            "axis": "y",
+            "value": "100",
+            "position": "291.666667",
+            "label": "100"
+          },
+          {
+            "key": "y:150",
+            "axis": "y",
+            "value": "150",
+            "position": "245",
+            "label": "150"
+          },
+          {
+            "key": "y:200",
+            "axis": "y",
+            "value": "200",
+            "position": "198.333333",
+            "label": "200"
+          },
+          {
+            "key": "y:250",
+            "axis": "y",
+            "value": "250",
+            "position": "151.666667",
+            "label": "250"
+          },
+          {
+            "key": "y:300",
+            "axis": "y",
+            "value": "300",
+            "position": "105",
+            "label": "300"
+          },
+          {
+            "key": "x:Jan",
+            "axis": "x",
+            "value": "Jan",
+            "position": "139.166667",
+            "label": "Jan"
+          },
+          {
+            "key": "x:Feb",
+            "axis": "x",
+            "value": "Feb",
+            "position": "237.5",
+            "label": "Feb"
+          },
+          {
+            "key": "x:Mar",
+            "axis": "x",
+            "value": "Mar",
+            "position": "335.833333",
+            "label": "Mar"
+          },
+          {
+            "key": "x:Apr",
+            "axis": "x",
+            "value": "Apr",
+            "position": "434.166667",
+            "label": "Apr"
+          },
+          {
+            "key": "x:May",
+            "axis": "x",
+            "value": "May",
+            "position": "532.5",
+            "label": "May"
+          },
+          {
+            "key": "x:Jun",
+            "axis": "x",
+            "value": "Jun",
+            "position": "630.833333",
+            "label": "Jun"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "y_min": 0.0,
+          "y_max": 300.0,
+          "tick_step": 50.0
+        }
+      },
+      "sha256": "4087763804e6bb8de40af199e35961e25195896eeaea725afa4410415f529774",
       "width": 720,
       "height": 480
     }
   ],
   "provenance": {
     "authoring_method": "original_authored",
-    "created_at": "2026-10-14T10:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "created_at": "2026-10-12T02:00:00+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026), building on S1 Lessons 1 and 2. The checks use the same display codes as the practice pool (1 table, 2 bar graph, 3 pictogram, 4 line graph, 5 pie chart). The check s1-13-recall keeps its stable key with a new question. Three diagrams, each with a specific title and axis titles with units: the same sports data as a bar graph and as a pie chart, and a line graph of monthly rainfall, drawn with the checked chart renderer. The display table is a KaTeX array. Awaiting founder approval and Mathematics and editorial review."
   }
 }
