@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { focusRing } from "@/beta-kit/components/ui";
 import { AdminAccountDeletion } from "@/components/admin-account-deletion";
+import { HeadlineTile, StatGroup } from "@/components/admin-ui";
 import {
   AdminBulkCourseMove,
   type BulkCourseMoveResult,
@@ -187,16 +188,139 @@ function Search({ onSearch }: { onSearch: (value: string) => void }) {
     </form>
   );
 }
+function count(value: number) {
+  return value.toLocaleString("en-SG");
+}
+/* The overview's groups. A field the API adds later still shows, under "More". */
+const OVERVIEW_GROUPS: { title: string; rows: [keyof Overview, string][] }[] = [
+  {
+    title: "Students",
+    rows: [
+      ["total_students", "Students"],
+      ["active_enrolments", "Active enrolments"],
+      ["active_students_last_30_days", "Active in the last 30 days"],
+      ["students_with_retries", "With questions to try again"],
+    ],
+  },
+  {
+    title: "Practice",
+    rows: [
+      ["attempts", "Answers submitted"],
+      ["practice_sessions", "Practice sessions started"],
+      ["completed_practice_sessions", "Practice sessions finished"],
+      ["hint_reveals", "Hints opened"],
+      ["give_ups", "Give-ups"],
+    ],
+  },
+  {
+    title: "Lessons and checkpoints",
+    rows: [
+      ["lessons_started", "Lessons started"],
+      ["lessons_mastered", "Lessons mastered"],
+      ["checkpoint_attempts", "Checkpoint attempts"],
+      ["checkpoint_passes", "Checkpoints passed"],
+    ],
+  },
+  {
+    title: "Readiness checks",
+    rows: [
+      ["diagnostic_sessions_started", "Started"],
+      ["diagnostic_sessions_in_progress", "In progress"],
+      ["diagnostic_sessions_submitted", "Submitted"],
+      ["diagnostic_resets", "Reset by an administrator"],
+    ],
+  },
+  {
+    title: "Question reports",
+    rows: [
+      ["question_reports_total", "All reports"],
+      ["question_reports_resolved", "Resolved"],
+      ["question_reports_dismissed", "Dismissed"],
+    ],
+  },
+  {
+    title: "Service",
+    rows: [
+      [
+        "rate_limit_rejections_last_24_hours",
+        "Requests blocked by rate limits, last 24 hours",
+      ],
+    ],
+  },
+];
+const OVERVIEW_HEADLINES: (keyof Overview)[] = [
+  "active_students_last_7_days",
+  "overall_accuracy_percentage",
+  "correct_attempts",
+  "question_reports_open",
+  "question_reports_in_review",
+];
 export function OverviewPanel() {
   const { data, error, reload } = useResource<Overview>("analytics/overview");
   if (!data) return <State error={error} reload={reload} />;
+  const shown = new Set<string>([
+    ...OVERVIEW_HEADLINES,
+    ...OVERVIEW_GROUPS.flatMap((group) => group.rows.map(([key]) => key)),
+  ]);
+  const more = Object.entries(data).filter(([key]) => !shown.has(key));
   return (
     <div className="space-y-6">
-      <p>
-        Aggregate student activity. An attempt is one submitted answer; accuracy
-        is not a mastery score.
-      </p>
-      <Metrics values={data} />
+      <div className="grid gap-4 lg:grid-cols-3">
+        <HeadlineTile
+          label="Active this week"
+          note={`of ${count(data.total_students)} students, in the last 7 days`}
+          percentage={
+            data.total_students
+              ? (data.active_students_last_7_days / data.total_students) * 100
+              : 0
+          }
+          tone="sea"
+          value={count(data.active_students_last_7_days)}
+        />
+        <HeadlineTile
+          label="Accuracy"
+          note={
+            data.attempts
+              ? `${count(data.correct_attempts)} of ${count(data.attempts)} answers correct. This is not a mastery score.`
+              : "No answers submitted yet."
+          }
+          percentage={data.overall_accuracy_percentage}
+          value={data.attempts ? `${data.overall_accuracy_percentage}%` : "–"}
+        />
+        <HeadlineTile
+          label="Open question reports"
+          note={`${count(data.question_reports_in_review)} more in review`}
+          tone="dark"
+          value={count(data.question_reports_open)}
+        >
+          <Button asChild className="mt-auto self-start" variant="outline">
+            <Link className="no-underline" href="/admin/reports">
+              Open the reports inbox
+            </Link>
+          </Button>
+        </HeadlineTile>
+      </div>
+      <div className="grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {OVERVIEW_GROUPS.map((group) => (
+          <StatGroup
+            key={group.title}
+            rows={group.rows.map(([key, label]) => ({
+              label,
+              value: count(data[key]),
+            }))}
+            title={group.title}
+          />
+        ))}
+        {more.length ? (
+          <StatGroup
+            rows={more.map(([key, value]) => ({
+              label: pretty(key),
+              value: String(value),
+            }))}
+            title="More"
+          />
+        ) : null}
+      </div>
       <Button variant="outline" onClick={reload}>
         Refresh metrics
       </Button>
@@ -319,7 +443,7 @@ export function StudentPanel({
                 className="rounded-2xl border border-slate-200 bg-white p-5"
                 key={purpose}
               >
-                <p className="mb-1 text-sm font-bold uppercase tracking-wide text-teal-700">
+                <p className="mb-1 text-sm font-bold text-teal-700 first-letter:uppercase">
                   {purpose}
                 </p>
                 {result ? (
@@ -1000,7 +1124,7 @@ export function ReportsPanel() {
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="m-0 text-xs font-bold uppercase text-teal-700">
+                    <p className="m-0 text-xs font-bold text-teal-700">
                       {pretty(report.category)} · {report.question_key} r
                       {report.question_revision}
                     </p>

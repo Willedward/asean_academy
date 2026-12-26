@@ -37,7 +37,7 @@ export function AdminLeagueSwitch({ api = defaultApi }: { api?: Api }) {
   }
 
   return (
-    <section aria-labelledby="league-switch-title" className="max-w-xl rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section aria-labelledby="league-switch-title" className="max-w-xl rounded-3xl border border-slate-200 bg-white p-6">
       {error && (
         <p className="mb-4 flex gap-2 rounded-2xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-950" role="alert">
           <CircleAlert aria-hidden className="size-4 shrink-0" />{error}

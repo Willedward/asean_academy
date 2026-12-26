@@ -15,6 +15,7 @@ import {
 } from "@/lib/api/words";
 
 import { ENGLISH_HOME } from "../../api/english";
+import { RS } from "../../components/route-shell-styles";
 
 export type WordsLang = "en" | "id";
 
@@ -68,21 +69,21 @@ function CardView({ card, t }: { card: WordCard; t: Say }) {
   return (
     <div className="flex flex-col gap-3">
       <div>
-        <p className="m-0 text-sm font-black uppercase tracking-wider text-[#17796f]">{card.theme_title}</p>
-        <h2 className="m-0 text-3xl font-black break-words">{card.word}</h2>
+        <p className="m-0 text-[13px] font-bold text-[#17796f]">{card.theme_title}</p>
+        <h2 className="m-0 li-display text-[30px] font-semibold leading-tight break-words">{card.word}</h2>
         <p className="m-0 text-base italic text-[#4e6667]">{pos ? t(pos[0], pos[1]) : card.part_of_speech}</p>
       </div>
       <dl className="m-0 grid gap-2">
-        <div><dt className="text-sm font-black text-[#4e6667]">{t("Meaning", "Arti")}</dt><dd className="m-0 text-lg">{card.meaning}</dd></div>
-        <div><dt className="text-sm font-black text-[#4e6667]">{t("Example", "Contoh")}</dt><dd className="m-0 text-lg">“{card.example}”</dd></div>
-        <div><dt className="text-sm font-black text-[#4e6667]">{t("Goes with", "Sering dipakai dengan")}</dt><dd className="m-0 text-lg">{card.collocation}</dd></div>
+        <div><dt className="text-sm font-bold text-[#4e6667]">{t("Meaning", "Arti")}</dt><dd className="m-0 text-lg">{card.meaning}</dd></div>
+        <div><dt className="text-sm font-bold text-[#4e6667]">{t("Example", "Contoh")}</dt><dd className="m-0 text-lg">“{card.example}”</dd></div>
+        <div><dt className="text-sm font-bold text-[#4e6667]">{t("Goes with", "Sering dipakai dengan")}</dt><dd className="m-0 text-lg">{card.collocation}</dd></div>
         {card.word_family.length > 0 && (
-          <div><dt className="text-sm font-black text-[#4e6667]">{t("Word family", "Keluarga kata")}</dt><dd className="m-0 text-lg">{card.word_family.join(", ")}</dd></div>
+          <div><dt className="text-sm font-bold text-[#4e6667]">{t("Word family", "Keluarga kata")}</dt><dd className="m-0 text-lg">{card.word_family.join(", ")}</dd></div>
         )}
       </dl>
       {card.note_for_indonesian_speakers && (
-        <aside className="rounded-xl border-2 border-[#f2a93b] bg-[#fff1d6] p-3">
-          <p className="m-0 text-sm font-black">{t("Note for Indonesian speakers", "Catatan untuk penutur bahasa Indonesia")}</p>
+        <aside className="rounded-[16px] bg-[#fdf0d5] p-3">
+          <p className="m-0 text-sm font-bold">{t("Note for Indonesian speakers", "Catatan untuk penutur bahasa Indonesia")}</p>
           <p className="m-0">{card.note_for_indonesian_speakers}</p>
         </aside>
       )}
@@ -101,26 +102,26 @@ function QuestionView({ q, t, picked, result, busy, onPick }: {
 }) {
   return (
     <fieldset className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
-      <legend className="mb-1 p-0 text-xl font-black">{prompt(t, q)}</legend>
-      {q.text && <p className="m-0 rounded-xl bg-[#f6efe0] p-3 text-lg">{q.text}</p>}
+      <legend className="mb-1 p-0 text-xl font-bold">{prompt(t, q)}</legend>
+      {q.text && <p className="m-0 rounded-[16px] bg-[#f3f1ea] p-3 text-lg">{q.text}</p>}
       {q.form_may_change && <p className="m-0 text-sm text-[#4e6667]">{t("The word may change form in the sentence.", "Bentuk kata bisa berubah di dalam kalimat.")}</p>}
       <div className="grid gap-2">
         {q.options.map((option) => {
           const chosen = picked === option;
           const isAnswer = result !== null && option === result.correct_answer;
           const tone = result === null
-            ? chosen ? "border-[#0f3d40] bg-[#e8f4f0]" : "border-[#e2d5b8] bg-white"
-            : isAnswer ? "border-[#1f9d6b] bg-[#dff5ec]" : chosen ? "border-[#c2412d] bg-[#ffece6]" : "border-[#e2d5b8] bg-white opacity-70";
+            ? chosen ? "border-[#1b7f88] bg-[#e6f0ef]" : "border-[#e4e1d8] bg-white"
+            : isAnswer ? "border-[#1f9d6b] bg-[#dff5ec]" : chosen ? "border-[#c2412d] bg-[#ffece6]" : "border-[#e4e1d8] bg-white opacity-70";
           return (
             <button key={option} type="button" disabled={busy || result !== null} aria-pressed={chosen} onClick={() => onPick(option)}
-              className={`min-h-12 rounded-xl border-2 px-4 py-2 text-left text-base font-bold ${tone} focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#0f3d40]`}>
+              className={`min-h-12 rounded-[14px] border px-4 py-2 text-left text-base font-semibold ${tone} focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#0f3d40]`}>
               {option}
             </button>
           );
         })}
       </div>
       {result && (
-        <p role="status" className={`m-0 text-lg font-black ${result.correct ? "text-[#1f7a55]" : "text-[#b5462d]"}`}>
+        <p role="status" className={`m-0 text-lg font-bold ${result.correct ? "text-[#1f7a55]" : "text-[#b5462d]"}`}>
           {result.correct ? t("Right!", "Benar!") : t(`Not quite. The answer is “${result.correct_answer}”.`, `Belum tepat. Jawabannya “${result.correct_answer}”.`)}
         </p>
       )}
@@ -176,23 +177,23 @@ export function WordsLive({ lang: lang0 = "en", api = LIVE_API }: { lang?: Words
 
   return (
     <div className="absolute inset-0 overflow-y-auto bg-[#fffaf0] px-4 py-5 text-[#0f3d40] sm:px-10" lang={lang}>
-      <div className="mx-auto flex max-w-[640px] flex-col gap-4">
+      <div className="mx-auto flex max-w-[720px] flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <Link href={ENGLISH_HOME} className="w-fit rounded-lg border border-[#0f3d40] px-4 py-2 font-bold">‹ {t("Back to harbour", "Kembali ke pelabuhan")}</Link>
+          <Link href={ENGLISH_HOME} className={RS.back}>‹ {t("Back to harbour", "Kembali ke pelabuhan")}</Link>
           <span role="group" aria-label={t("Language", "Bahasa")} className="flex gap-1">
             {(["en", "id"] as const).map((l) => (
               <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)}
-                className={`min-h-10 min-w-11 rounded-lg border-2 px-2 font-black ${lang === l ? "border-[#0f3d40] bg-[#0f3d40] text-white" : "border-[#e2d5b8] bg-white"}`}>{l.toUpperCase()}</button>
+                className={`min-h-10 min-w-11 rounded-[12px] border px-2 font-bold ${lang === l ? "border-[#1b7f88] bg-[#e6f0ef] text-[#0f3d40]" : "border-[#e4e1d8] bg-white"}`}>{l.toUpperCase()}</button>
             ))}
           </span>
         </div>
         <div>
-          <p className="mb-1 text-sm font-black uppercase tracking-wider text-[#17796f]">{t("English · Daily words", "Bahasa Inggris · Kata harian")}</p>
-          <h1 className="m-0 text-3xl font-black sm:text-4xl">{t("Words", "Kata")}</h1>
+          <p className={`${RS.small} mb-1 font-bold`}>{t("English · Daily words", "Bahasa Inggris · Kata harian")}</p>
+          <h1 className={RS.title}>{t("Words", "Kata")}</h1>
         </div>
 
         {error !== null && (
-          <div role="alert" className="rounded-xl border border-[#b5462d] bg-[#ffece6] p-4">
+          <div role="alert" className="rounded-[16px] border border-[#f0c4b4] bg-[#fbe4dc] p-4 text-[#8a3418]">
             {errorText(t, error)}
             <button type="button" onClick={() => setReload((n) => n + 1)} className="ml-3 underline">{t("Reload", "Muat ulang")}</button>
           </div>
@@ -200,8 +201,8 @@ export function WordsLive({ lang: lang0 = "en", api = LIVE_API }: { lang?: Words
         {today === null && error === null && <p role="status">{t("Loading Words…", "Memuat Kata…")}</p>}
 
         {item && (
-          <section className="flex flex-col gap-4 rounded-2xl border-2 border-b-[5px] border-[#0f3d40] bg-white p-4 sm:p-6" aria-live="polite">
-            <p className="m-0 text-sm font-black text-[#4e6667]">
+          <section className={`${RS.card} gap-4! sm:px-6 sm:py-5`} aria-live="polite">
+            <p className={`${RS.small} font-bold`}>
               {item.kind === "new"
                 ? t(`New word ${index + 1} of ${newCount}`, `Kata baru ${index + 1} dari ${newCount}`)
                 : t(`Review ${index - newCount + 1} of ${reviewCount}`, `Ulangan ${index - newCount + 1} dari ${reviewCount}`)}
@@ -209,20 +210,20 @@ export function WordsLive({ lang: lang0 = "en", api = LIVE_API }: { lang?: Words
             {item.kind === "new" && !showCheck && (
               <>
                 <CardView card={item.card} t={t} />
-                <button type="button" onClick={() => setShowCheck(true)} className="min-h-12 rounded-xl bg-[#007f77] px-5 py-2 font-black text-white">{t("Got it, check me", "Paham, uji saya")}</button>
+                <button type="button" onClick={() => setShowCheck(true)} className={RS.primary}>{t("Got it, check me", "Paham, uji saya")}</button>
               </>
             )}
             {(item.kind === "review" || showCheck) && (
               <QuestionView q={item.question} t={t} picked={picked} result={result} busy={busy} onPick={(o) => void pick(o)} />
             )}
             {result && item.kind === "review" && (
-              <div className="rounded-xl bg-[#f6efe0] p-3">
-                <p className="m-0 font-black">{result.card.word} — {result.card.meaning}</p>
+              <div className="rounded-[16px] bg-[#f3f1ea] p-3">
+                <p className="m-0 font-bold">{result.card.word}: {result.card.meaning}</p>
                 <p className="m-0">“{result.card.example}”</p>
               </div>
             )}
             {result && (
-              <button type="button" onClick={next} className="min-h-12 rounded-xl bg-[#007f77] px-5 py-2 font-black text-white">
+              <button type="button" onClick={next} className={RS.primary}>
                 {index + 1 < items.length ? t("Next", "Lanjut") : t("Finish", "Selesai")}
               </button>
             )}
@@ -230,12 +231,12 @@ export function WordsLive({ lang: lang0 = "en", api = LIVE_API }: { lang?: Words
         )}
 
         {done && summary && (
-          <section className="flex flex-col gap-2 rounded-2xl border-2 border-b-[5px] border-[#0f3d40] bg-white p-5" aria-label={t("Done for today", "Selesai untuk hari ini")}>
-            <h2 className="m-0 text-2xl font-black">{items.length ? t("Done for today", "Selesai untuk hari ini") : t("Nothing to do right now", "Belum ada tugas sekarang")}</h2>
+          <section className={RS.card} aria-label={t("Done for today", "Selesai untuk hari ini")}>
+            <h2 className={RS.h2}>{items.length ? t("Done for today", "Selesai untuk hari ini") : t("Nothing to do right now", "Belum ada tugas sekarang")}</h2>
             {!items.length && <p className="m-0">{t("No new words or reviews right now. Come back tomorrow.", "Belum ada kata baru atau ulangan sekarang. Kembali lagi besok.")}</p>}
             <p className="m-0 text-lg font-bold">{doneLine(t, summary.learned_today, summary.due_tomorrow)}</p>
             <p className="m-0 text-sm text-[#4e6667]">{t(`${summary.learned_total} of ${summary.words_in_list} words met so far.`, `${summary.learned_total} dari ${summary.words_in_list} kata sudah dipelajari.`)}</p>
-            <Link href={ENGLISH_HOME} className="mt-2 w-fit rounded-xl border border-[#0f3d40] px-5 py-2 font-black">{t("Back to harbour", "Kembali ke pelabuhan")}</Link>
+            <Link href={ENGLISH_HOME} className={`${RS.quiet} mt-2`}>{t("Back to harbour", "Kembali ke pelabuhan")}</Link>
           </section>
         )}
       </div>

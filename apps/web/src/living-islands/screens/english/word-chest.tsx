@@ -58,7 +58,7 @@ export function WordChest({ words, stage, onClose, onAction }: WordChestProps) {
   const pick = (word: string) => { setSel(word); if (compact) window.setTimeout(() => cardRef.current?.scrollIntoView({ block: "start", behavior: "smooth" }), 0); };
 
   return (
-    <div className={compact ? EC.harbour : E.harbour} role="dialog" aria-label="Word chest" data-li-learn={compact || undefined}>
+    <div className={compact ? EC.harbour : E.harbour} role="dialog" aria-label="Word chest" data-li-learn={compact || undefined} data-ui="study" data-calm>
       <div className={compact ? "mx-auto box-border flex w-full max-w-[760px] flex-col gap-4 px-3 pt-3 pb-6" : "absolute inset-0 box-border grid grid-cols-[1fr_400px] gap-6 px-8 pt-5 pb-6"}>
         {/* ---------- left: the lists ---------- */}
         <div className={compact ? "contents" : "flex min-h-0 flex-col gap-3"}>

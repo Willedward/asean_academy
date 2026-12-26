@@ -251,7 +251,7 @@ export function AdminInvitationsPanel({ api = defaultApi }: { api?: AdminApi }) 
 
       <section aria-label="Beta operations summary" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {summaryCards.map(({ label, value, icon: Icon }) => (
-          <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" key={label}>
+          <article className="rounded-2xl border border-slate-200 bg-white p-5" key={label}>
             <Icon aria-hidden="true" className="mb-3 size-5 text-teal-700" />
             <strong className="block text-3xl font-black">{loading ? "—" : String(value ?? 0)}</strong>
             <span className="text-sm text-slate-500">{label}</span>
@@ -260,7 +260,7 @@ export function AdminInvitationsPanel({ api = defaultApi }: { api?: AdminApi }) 
       </section>
 
       <section className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]" aria-labelledby="issue-invitation-title">
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="rounded-3xl border border-slate-200 bg-white p-6">
           <h2 className="mt-0 text-2xl font-extrabold" id="issue-invitation-title">Issue an invitation</h2>
           <form className="space-y-4" onSubmit={(event) => void submit(event)}>
             <div>
@@ -327,7 +327,7 @@ export function AdminInvitationsPanel({ api = defaultApi }: { api?: AdminApi }) 
           </form>
         </div>
 
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="rounded-3xl border border-slate-200 bg-white p-6">
           <h2 className="mt-0 text-2xl font-extrabold">New invitation handoff</h2>
           {created ? (
             <div className="space-y-4">
@@ -351,7 +351,7 @@ export function AdminInvitationsPanel({ api = defaultApi }: { api?: AdminApi }) 
         </div>
       </section>
 
-      <section className="rounded-3xl border border-slate-200 bg-white shadow-sm" aria-labelledby="invitations-title">
+      <section className="rounded-3xl border border-slate-200 bg-white" aria-labelledby="invitations-title">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-6">
           <div><h2 className="m-0 text-2xl font-extrabold" id="invitations-title">Recent invitations</h2><p className="mb-0 mt-1 text-sm text-slate-500">Codes are deliberately excluded from this list.</p></div>
           <Button disabled={loading} onClick={() => void load()} type="button" variant="outline"><RefreshCw aria-hidden="true" className={`mr-2 size-4 ${loading ? "animate-spin" : ""}`} />Refresh</Button>
@@ -363,7 +363,7 @@ export function AdminInvitationsPanel({ api = defaultApi }: { api?: AdminApi }) 
           tabIndex={0}
         >
           <table className="w-full min-w-3xl border-collapse text-left text-sm">
-            <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr><th className="px-6 py-3">Student</th><th className="px-6 py-3">Course</th><th className="px-6 py-3">Joining as</th><th className="px-6 py-3">Status</th><th className="px-6 py-3">Usage</th><th className="px-6 py-3">Expires</th><th className="px-6 py-3"><span className="sr-only">Actions</span></th></tr></thead>
+            <thead className="bg-slate-50 text-xs font-semibold text-slate-500"><tr><th className="px-6 py-3">Student</th><th className="px-6 py-3">Course</th><th className="px-6 py-3">Joining as</th><th className="px-6 py-3">Status</th><th className="px-6 py-3">Usage</th><th className="px-6 py-3">Expires</th><th className="px-6 py-3"><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {invitations.map((invitation) => (
                 <tr className="border-t border-slate-100" key={invitation.invitation_id}>
@@ -382,7 +382,7 @@ export function AdminInvitationsPanel({ api = defaultApi }: { api?: AdminApi }) 
         </div>
       </section>
 
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm" aria-labelledby="audit-title">
+      <section className="rounded-3xl border border-slate-200 bg-white p-6" aria-labelledby="audit-title">
         <h2 className="mt-0 text-2xl font-extrabold" id="audit-title">Recent audit trail</h2>
         <ol className="m-0 grid list-none gap-3 p-0">
           {audit.map((event) => (

@@ -162,7 +162,7 @@ export function AdminAiUsage({ api = defaultApi, studentId }: { api?: Api; stude
                 `${report.totals.failed_calls} failed · ${report.totals.unrecorded_calls} not recorded`],
               ["People using it", tokens(report.totals.students), studentId ? "This student" : "Students and staff"],
             ].map(([label, value, note]) => (
-              <div key={label} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+              <div key={label} className="rounded-2xl border border-slate-200 bg-white p-4">
                 <p className="text-sm text-slate-600">{label}</p>
                 <p className="text-2xl font-extrabold" data-testid={`usage-${label}`}>{value}</p>
                 <p className="text-xs text-slate-500">{note}</p>
@@ -170,7 +170,7 @@ export function AdminAiUsage({ api = defaultApi, studentId }: { api?: Api; stude
             ))}
           </section>
 
-          <section aria-labelledby="usage-chart-title" className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section aria-labelledby="usage-chart-title" className="rounded-3xl border border-slate-200 bg-white p-5">
             <h2 id="usage-chart-title" className="mb-3 text-lg font-bold">Tokens per {grain}</h2>
             <div className="flex h-40 items-end gap-[2px]" role="img"
               aria-label={`Bar chart of tokens per ${grain}; the table below has the same numbers.`}>
@@ -209,7 +209,7 @@ export function AdminAiUsage({ api = defaultApi, studentId }: { api?: Api; stude
           </section>
 
           {!studentId && (
-            <section aria-labelledby="usage-students-title" className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+            <section aria-labelledby="usage-students-title" className="rounded-3xl border border-slate-200 bg-white p-5">
               <h2 id="usage-students-title" className="mb-3 text-lg font-bold">By person, heaviest first</h2>
               {report.students.length === 0 ? (
                 <p className="text-sm text-slate-600">Nobody used AI features in this period.</p>

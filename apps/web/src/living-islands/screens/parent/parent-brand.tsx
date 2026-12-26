@@ -10,6 +10,7 @@
 import type { ReactNode } from "react";
 
 import { FOCUS, btn } from "../../components/brand-ui";
+import { DISPLAY } from "../../components/calm/calm";
 import type { Lang, Words } from "./parent-data";
 
 /** The page root inside the reviewer frame: font, ink and the off-white page. */
@@ -20,7 +21,7 @@ export const BP = {
   card: `flex flex-col gap-3 rounded-[20px] border border-[#e4e1d8] bg-white p-5 in-[.pv-desk]:p-6 ${P}`,
   /** A quieter panel: sand, no border. */
   soft: `flex flex-col gap-2 rounded-[20px] bg-[#f2f0e9] px-4 py-3 ${P}`,
-  h1: "m-0 text-[28px] font-extrabold leading-[1.15] tracking-[-0.02em] text-balance text-[#0f3d40] in-[.pv-desk]:text-[34px]",
+  h1: `m-0 ${DISPLAY} text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] text-balance text-[#0f3d40] in-[.pv-desk]:text-[34px]`,
   h2: "m-0 text-[20px] font-bold leading-[1.3] tracking-[-0.01em] text-[#0f3d40]",
   h3: "m-0 text-[17px] font-bold leading-[1.3] text-[#0f3d40]",
   /** A small label over a heading, sentence case. */
