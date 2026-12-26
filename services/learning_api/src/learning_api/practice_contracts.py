@@ -11,14 +11,16 @@ from question_bank.models import QUESTION_KEY_PATTERN
 
 from .contracts import ApiModel
 
-PracticeMode = Literal["guided_practice", "retry_review", "checkpoint"]
+# What createPracticeSession starts. Question bank sets start at /api/v1/question-bank/practice-sets.
+StartablePracticeMode = Literal["guided_practice", "retry_review", "checkpoint"]
+PracticeMode = Literal["guided_practice", "retry_review", "checkpoint", "question_bank"]
 PracticeStage = Literal["guided", "independent", "challenge", "checkpoint", "adaptive"]
 
 
 class CreatePracticeSessionRequest(ApiModel):
     lesson_key: str | None = Field(default=None, pattern=LESSON_KEY_PATTERN)
     unit_key: str | None = Field(default=None, pattern=r"^[a-z0-9-]+$")
-    mode: PracticeMode = "guided_practice"
+    mode: StartablePracticeMode = "guided_practice"
     question_count: int | None = Field(default=None, ge=1, le=20)
 
     @model_validator(mode="after")

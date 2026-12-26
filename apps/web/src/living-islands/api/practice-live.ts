@@ -15,7 +15,7 @@ export interface PracticeLive {
   /** 1-based position of the current question, and the paper's length. */
   position: number;
   total: number;
-  mode: "guided_practice" | "retry_review" | "checkpoint" | "mixed_practice";
+  mode: "guided_practice" | "retry_review" | "checkpoint" | "mixed_practice" | "question_bank";
   busy: boolean;
   error: string | null;
   /** The last Check's result for the current question, or null before the first Check (or after a reload). */

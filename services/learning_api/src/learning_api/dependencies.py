@@ -72,6 +72,11 @@ from .paid_access import (
 from .practice_service import PracticeService
 from .progress_repository import PostgresProgressRepository, SQLiteProgressRepository
 from .progress_service import ProgressService
+from .question_bank_browse import (
+    LocalQuestionBankRepository,
+    PostgresQuestionBankRepository,
+    QuestionBankService,
+)
 from .question_report_repository import PostgresQuestionReportRepository
 from .review_queue import ReviewQueueService
 from .review_queue_repository import PostgresReviewQueueRepository
@@ -600,6 +605,40 @@ def practice_service(
 
 
 PracticeServiceDependency = Annotated[PracticeService, Depends(practice_service)]
+
+
+def question_bank_repository(request: Request):
+    repository = getattr(request.app.state, "question_bank_repository", None)
+    if repository is None:
+        settings = request.app.state.settings
+        if settings.database_url:
+            repository = PostgresQuestionBankRepository(settings.database_url)
+        else:
+            repository = LocalQuestionBankRepository(
+                settings.practice_database
+                or settings.repository_root / ".local" / "practice.sqlite3"
+            )
+        request.app.state.question_bank_repository = repository
+    return repository
+
+
+def question_bank_service(
+    request: Request,
+    learner: EnrolledLearnerDependency,
+    practice: PracticeServiceDependency,
+) -> QuestionBankService:
+    return QuestionBankService(
+        request.app.state.course_catalogue,
+        question_bank_repository(request),
+        learner.learner_id,
+        servable_keys=set(practice.engine.questions),
+        active_course_keys=practice.progress.repository.active_course_keys(learner.learner_id),
+        all_lessons=plan_allows(request, learner, "all_lessons"),
+    )
+
+
+QuestionBankServiceDependency = Annotated[QuestionBankService, Depends(question_bank_service)]
+
 
 
 def english_learning_repository(request: Request):

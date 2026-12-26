@@ -117,11 +117,13 @@ function LivePractice({
     }).catch(() => { /* The saved result still works if the review queue is temporarily unavailable. */ });
     return () => { active = false; };
   }, [live.completed]);
+  /* a question bank set goes back to the bank; the bank's questions have no lesson for the tutor to ground on */
+  const fromBank = live.mode === "question_bank";
   const back = useCallback(() => {
     const year = /^mixed([12])-/.exec(live.lessonKey ?? "")?.[1];
-    router.push(year ? `/home/mixed/${year}` : "/home");
+    router.push(fromBank ? "/home/question-bank" : year ? `/home/mixed/${year}` : "/home");
     router.refresh();
-  }, [router, live.lessonKey]);
+  }, [router, live.lessonKey, fromBank]);
   if (live.loading)
     return (
       <p role="status" className="p-8 text-center">
@@ -135,7 +137,7 @@ function LivePractice({
         <PracticePaper
           questions={[]}
           mode="lesson"
-          pill={live.mode === "retry_review" ? "Review" : "Practice"}
+          pill={live.mode === "retry_review" ? "Review" : fromBank ? "Question bank" : "Practice"}
           stage={0}
           xp={0}
           onClose={back}
@@ -154,7 +156,7 @@ function LivePractice({
               : undefined
           }
           tutor={
-            question && revision !== undefined
+            question && revision !== undefined && !fromBank
               ? (panel) => (
                   <QuestionTutor
                     key={`${question.key}:${revision}`}

@@ -2976,6 +2976,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/question-bank/practice-sets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start an idempotent practice session on questions chosen from the bank */
+        post: operations["createBankPracticeSet"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/question-bank/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Browse the learner's Mathematics question bank by topic, difficulty and progress */
+        get: operations["browseQuestionBank"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/question-bank/saved/{question_key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save (star) a question in the learner's question bank */
+        put: operations["saveBankQuestion"];
+        post?: never;
+        /** Remove a question from the learner's saved questions */
+        delete: operations["unsaveBankQuestion"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/question-reports": {
         parameters: {
             query?: never;
@@ -5289,6 +5341,11 @@ export interface components {
             stable_key: string;
             /** Title */
             title: string;
+        };
+        /** CreateBankPracticeSetRequest */
+        CreateBankPracticeSetRequest: {
+            /** Question Keys */
+            question_keys: string[];
         };
         /** CreateDiagnosticSessionRequest */
         CreateDiagnosticSessionRequest: {
@@ -9248,7 +9305,7 @@ export interface components {
              * Mode
              * @enum {string}
              */
-            mode: "guided_practice" | "retry_review" | "checkpoint";
+            mode: "guided_practice" | "retry_review" | "checkpoint" | "question_bank";
             /** Question Count */
             question_count: number;
             /** Session Id */
@@ -9282,7 +9339,7 @@ export interface components {
              * Mode
              * @enum {string}
              */
-            mode: "guided_practice" | "retry_review" | "checkpoint";
+            mode: "guided_practice" | "retry_review" | "checkpoint" | "question_bank";
             /** Question Count */
             question_count: number;
             /** Resolved Count */
@@ -9592,6 +9649,143 @@ export interface components {
             path: string;
             /** Width */
             width: number | null;
+        };
+        /** QuestionBankCounts */
+        QuestionBankCounts: {
+            /** All */
+            all: number;
+            /** Missed */
+            missed: number;
+            /** Not Tried */
+            not_tried: number;
+            /** Saved */
+            saved: number;
+        };
+        /** QuestionBankItem */
+        QuestionBankItem: {
+            /** Calculator Allowed */
+            calculator_allowed: boolean;
+            /** Course Key */
+            course_key: string;
+            /** Difficulty */
+            difficulty: number;
+            /**
+             * Difficulty Band
+             * @enum {string}
+             */
+            difficulty_band: "easy" | "medium" | "hard";
+            /** Lesson Key */
+            lesson_key: string;
+            /** Lesson Title */
+            lesson_title: string;
+            /**
+             * Level
+             * @description 1 for Level 1 (Secondary 1), 2 for Level 2.
+             */
+            level: number;
+            /**
+             * Locked
+             * @description True on the free plan when the question's lesson is not one of the free first lessons.
+             */
+            locked: boolean;
+            /**
+             * Progress
+             * @enum {string}
+             */
+            progress: "not_tried" | "tried" | "correct" | "missed";
+            /** Question Key */
+            question_key: string;
+            /** Revision */
+            revision: number;
+            /** Saved */
+            saved: boolean;
+            /** Title */
+            title: string;
+            /** Topic Title */
+            topic_title: string;
+            /** Total Marks */
+            total_marks: number;
+            /** Unit Key */
+            unit_key: string;
+        };
+        /** QuestionBankLesson */
+        QuestionBankLesson: {
+            /** Lesson Key */
+            lesson_key: string;
+            /** Question Count */
+            question_count: number;
+            /** Title */
+            title: string;
+        };
+        /** QuestionBankLevel */
+        QuestionBankLevel: {
+            /** Course Key */
+            course_key: string;
+            /** Level */
+            level: number;
+            /** Question Count */
+            question_count: number;
+            /** Title */
+            title: string;
+        };
+        /** QuestionBankResponse */
+        QuestionBankResponse: {
+            /** @description Questions per tab for the current topic, difficulty, calculator and search filters. */
+            counts: components["schemas"]["QuestionBankCounts"];
+            /** Items */
+            items: components["schemas"]["QuestionBankItem"][];
+            /** Levels */
+            levels: components["schemas"]["QuestionBankLevel"][];
+            /**
+             * Locked Count
+             * @description Questions in this result that the free plan locks (0 on a paid plan).
+             */
+            locked_count: number;
+            /** Next Cursor */
+            next_cursor: string | null;
+            /**
+             * Practice Set Limit
+             * @default 10
+             */
+            practice_set_limit: number;
+            /** Subjects */
+            subjects: components["schemas"]["QuestionBankSubject"][];
+            /** Topics */
+            topics: components["schemas"]["QuestionBankTopic"][];
+            /**
+             * Total
+             * @description Questions matching every filter, including the tab.
+             */
+            total: number;
+        };
+        /** QuestionBankSubject */
+        QuestionBankSubject: {
+            /** Available */
+            available: boolean;
+            /**
+             * Key
+             * @enum {string}
+             */
+            key: "maths" | "english" | "gat";
+            /** Title */
+            title: string;
+        };
+        /** QuestionBankTopic */
+        QuestionBankTopic: {
+            /** Course Key */
+            course_key: string;
+            /** Lessons */
+            lessons: components["schemas"]["QuestionBankLesson"][];
+            /** Level */
+            level: number;
+            /** Question Count */
+            question_count: number;
+            /** Title */
+            title: string;
+            /** Tried Count */
+            tried_count: number;
+            /** Unit Key */
+            unit_key: string;
         };
         /** QuestionPartResponse */
         QuestionPartResponse: {
@@ -10233,6 +10427,13 @@ export interface components {
             recognised_case_tags?: ("off_topic" | "memorised")[];
             /** Safety Passed */
             safety_passed: boolean;
+        };
+        /** SavedQuestionResponse */
+        SavedQuestionResponse: {
+            /** Question Key */
+            question_key: string;
+            /** Saved */
+            saved: boolean;
         };
         /** SendTutorMessageRequest */
         SendTutorMessageRequest: {
@@ -30106,6 +30307,430 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PracticeDaysResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    createBankPracticeSet: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateBankPracticeSetRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeSessionResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    browseQuestionBank: {
+        parameters: {
+            query?: {
+                course_key?: string | null;
+                unit_key?: string | null;
+                lesson_key?: string | null;
+                difficulty?: ("easy" | "medium" | "hard")[] | null;
+                calculator?: ("allowed" | "not_allowed") | null;
+                tab?: "all" | "not_tried" | "missed" | "saved";
+                q?: string | null;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionBankResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    saveBankQuestion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                question_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedQuestionResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    unsaveBankQuestion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                question_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedQuestionResponse"];
                 };
             };
             /** @description Bad Request */
