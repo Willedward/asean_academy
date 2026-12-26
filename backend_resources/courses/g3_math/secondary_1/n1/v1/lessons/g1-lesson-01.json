@@ -1,115 +1,206 @@
 {
   "schema_version": "1.0.0",
-  "revision": 5,
+  "revision": 6,
   "stable_key": "g1-lesson-01",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-g1",
   "position": 1,
   "status": "draft",
   "title": "Right, acute, obtuse and reflex angles",
-  "summary": "Classify and calculate angles using quarter, half and complete turns.",
+  "summary": "Measure an angle as an amount of turn, name it acute, right, obtuse, straight or reflex from its size, and find unknown angles from the totals 90°, 180° and 360°, with bisectors, expressions and the hands of a clock.",
   "outcomes": [
     "1.1"
   ],
   "prerequisite_lessons": [],
   "estimated_minutes": 55,
   "objectives": [
-    "Classify angles as acute, right, obtuse or reflex from their measures.",
-    "Use complements, supplements and complete turns to calculate unknown angles.",
-    "Solve simple angle problems involving bisectors and related expressions."
+    "Classify an angle as acute, right, obtuse, straight or reflex from its size in degrees, and explain why the names depend on the turns 90°, 180° and 360°.",
+    "Use complements (total 90°), supplements (total 180°) and a complete turn (total 360°) to find unknown angles, including the reflex angle between two rays.",
+    "Solve angle problems with bisectors, expressions in x and the hands of a clock, and check each answer by adding the angles again."
   ],
   "mastery_policy_key": "g1-default-v1",
   "sections": [
     {
-      "stable_key": "g1-11-method",
+      "stable_key": "g1-01-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Angle size and classification",
+      "title": "Key ideas: an angle is an amount of turn",
       "blocks": [
         {
           "type": "text",
-          "text": "Acute angles lie between 0° and 90°, a right angle is 90°, obtuse angles lie between 90° and 180°, and reflex angles lie between 180° and 360°. An angle of exactly 180° is a straight angle (half a turn), and 360° is a complete turn."
+          "text": "An angle measures how far one ray turns about a point to reach another ray. The point is the vertex. The two rays are the arms. The length of the arms does not change the angle: only the amount of turn counts.\n\nWe measure turn in degrees (°). One complete turn is 360°.\n• A quarter turn is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360^\\circ \\div 4 = 90^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". This is a right angle, marked with a small square.\n• A half turn is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360^\\circ \\div 2 = 180^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". This is a straight angle: the two arms make one straight line.\n\nWhy 360: it can be divided exactly by 2, 3, 4, 5, 6, 8, 9, 10, 12 and many more numbers. So a half, a third, a quarter, a sixth and an eighth of a turn are all whole numbers of degrees.\n\nThe name of an angle depends only on its size:"
         },
         {
           "type": "display_math",
-          "latex": "0^\\circ<\\text{acute}<90^\\circ<\\text{obtuse}<180^\\circ<\\text{reflex}<360^\\circ"
-        }
-      ]
-    },
-    {
-      "stable_key": "g1-lesson-01-visual",
-      "position": 2,
-      "type": "explanation",
-      "title": "Read the diagram",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "An angle is the amount of turn from one ray to another, measured at the vertex. Read the smaller turn unless a reflex angle is explicitly marked. Acute angles lie between 0° and 90°, a right angle is exactly 90°, obtuse angles lie between 90° and 180°, and reflex angles lie between 180° and 360°."
+          "latex": "\\begin{array}{l|l} \\text{name} & \\text{size} \\\\ \\hline \\text{acute} & \\text{more than } 0^\\circ \\text{ and less than } 90^\\circ \\\\ \\text{right} & \\text{exactly } 90^\\circ \\\\ \\text{obtuse} & \\text{more than } 90^\\circ \\text{ and less than } 180^\\circ \\\\ \\text{straight} & \\text{exactly } 180^\\circ \\\\ \\text{reflex} & \\text{more than } 180^\\circ \\text{ and less than } 360^\\circ \\end{array}"
         },
         {
           "type": "asset_ref",
           "asset_key": "g1-lesson-01-diagram"
+        },
+        {
+          "type": "text",
+          "text": "The diagram shows one angle of each kind, drawn to size: 60° (acute), 90° (right), 120° (obtuse) and 240° (reflex).\n\nTwo rays from one point make two angles: the short way round and the long way round. Together they make one complete turn, so they add up to 360°. The long way round is the reflex angle. When a question says \"the angle between two rays\", it means the smaller one, unless it says reflex."
         }
       ]
     },
     {
-      "stable_key": "g1-lesson-01-reasoning",
-      "position": 3,
+      "stable_key": "g1-01-totals",
+      "position": 2,
       "type": "explanation",
-      "title": "Reasoning method",
+      "title": "Angles that make 90°, 180° and 360°",
       "blocks": [
         {
           "type": "text",
-          "text": "Complementary angles total 90°, supplementary angles total 180°, and angles in a complete turn total 360°. Translate the geometry into one of these totals before forming an equation. An angle bisector divides one angle into two equal angles, so represent both parts by the same expression."
+          "text": "Three totals do most of the work in this topic.\n\nComplementary angles add up to 90°. Each one is the complement of the other."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{complement of } a = 90^\\circ - a"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g1-lesson-01-complement"
+        },
+        {
+          "type": "text",
+          "text": "In the diagram, a right angle is split into two parts. One part is 35°, so the other part is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 90^\\circ - 35^\\circ = 55^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Why we take away: the two parts fill the right angle exactly, so together they make 90°.\n\nSupplementary angles add up to 180°. Each one is the supplement of the other."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{supplement of } a = 180^\\circ - a"
+        },
+        {
+          "type": "text",
+          "text": "The reflex partner. The two angles between the same two rays add up to 360°."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{reflex angle} = 360^\\circ - \\text{smaller angle}"
+        },
+        {
+          "type": "text",
+          "text": "A bisector is a ray that cuts an angle into two equal halves. Each half is half of the whole angle. So if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OB"
+        },
+        {
+          "type": "text",
+          "text": " bisects "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AOC"
+        },
+        {
+          "type": "text",
+          "text": ", then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AOB = \\angle BOC"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AOC = 2 \\times \\angle AOB"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWhy an obtuse angle has no complement: its complement would be "
+        },
+        {
+          "type": "inline_math",
+          "latex": "90^\\circ - 110^\\circ = -20^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", and an angle cannot be negative. In the same way, only angles less than 180° have a supplement."
         }
       ]
     },
     {
-      "stable_key": "g1-11-example",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: find a reflex angle",
-      "prompt": [
+      "stable_key": "g1-01-method",
+      "position": 3,
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
         {
           "type": "text",
-          "text": "Two rays from a point make a smaller angle of 128°. Find the reflex angle between the same two rays."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The smaller angle and the reflex angle together make a complete turn of 360°. Call the reflex angle r."
-            },
-            {
-              "type": "display_math",
-              "latex": "128^\\circ+r=360^\\circ"
-            }
-          ]
+          "text": "Step 1. Read the question and decide which total you need: 90° (complement or right angle), 180° (supplement or straight angle) or 360° (complete turn, or an angle and its reflex angle).\nStep 2. Write the angles that make the total. Use a letter, such as "
         },
         {
-          "position": 2,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "r=360^\\circ-128^\\circ=232^\\circ"
-            }
-          ]
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", for an unknown angle. If two angles are equal (for example the two halves of a bisected angle), use the same expression for both.\nStep 3. Write an equation: the angles add up to the total. Solve it (N7).\nStep 4. Answer the question that was asked. If it asks for an angle, put the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " back into the expression.\nStep 5. Check: add the angles again to get the total, and make sure each angle has the right type. A reflex angle must be more than 180°.\n\nExample: an angle is 64°. Its complement is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "90^\\circ - 64^\\circ = 26^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "64 + 26 = 90"
+        },
+        {
+          "type": "text",
+          "text": ", and 26° is acute."
         }
-      ],
-      "verification_note": "232° lies between 180° and 360°, so it is reflex, and 128° + 232° = 360°."
+      ]
     },
     {
-      "stable_key": "g1-lesson-01-example-2",
-      "position": 5,
+      "stable_key": "g1-01-example-1",
+      "position": 4,
       "type": "worked_example",
-      "title": "Worked example: angles around a point",
+      "title": "Example 1 (basic): name each angle",
       "prompt": [
         {
           "type": "text",
-          "text": "A reflex angle is three times its smaller angle around the same point. Find both angles."
+          "text": "Name each angle as acute, right, obtuse, straight or reflex.\n(a) 35°  (b) 90°  (c) 127°  (d) 180°  (e) 245°\n(f) one third of a complete turn  (g) five eighths of a complete turn"
         }
       ],
       "steps": [
@@ -118,7 +209,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the smaller angle be x°. The reflex angle is 3x°."
+              "text": "Compare each size with 90°, 180° and 360°.\n(a) 35° is less than 90°, so it is acute.\n(b) 90° exactly is a right angle. It is not acute and not obtuse.\n(c) 127° is between 90° and 180°, so it is obtuse.\n(d) 180° exactly is a straight angle.\n(e) 245° is between 180° and 360°, so it is reflex."
             }
           ]
         },
@@ -127,11 +218,129 @@
           "content": [
             {
               "type": "text",
-              "text": "Angles around a point total 360°."
+              "text": "(f) One third of a turn:"
             },
             {
               "type": "display_math",
-              "latex": "x+3x=360"
+              "latex": "\\frac{1}{3} \\times 360^\\circ = 120^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "120° is between 90° and 180°, so it is obtuse.\n(g) Five eighths of a turn:"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{5}{8} \\times 360^\\circ = 5 \\times 45^\\circ = 225^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "225° is between 180° and 360°, so it is reflex.\nWhy we multiply: a fraction of a turn means that fraction of 360° (N1)."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (f) and (g) with simpler turns: one third of a turn is more than a quarter (90°) and less than a half (180°), so obtuse is right. Five eighths is more than a half, so the angle must be more than 180°, and 225° is."
+    },
+    {
+      "stable_key": "g1-11-recall",
+      "position": 5,
+      "type": "active_recall",
+      "title": "Quick check: a complement",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "What is the complement of 34°? Type the number of degrees only, for example 56."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "56",
+        "canonical_latex": "56^\\circ",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°",
+            "degrees",
+            "degree",
+            "deg"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Complements add up to 90°, so the complement is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "90^\\circ - 34^\\circ = 56^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "34 + 56 = 90"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 146, which is the supplement: it uses 180° instead of 90°. Another is 326, which uses 360°."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-01-example-2",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Example 2: complements, supplements and reflex angles",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Find the complement of 38°.\n(b) Find the supplement of 127°.\n(c) Two rays from a point make a smaller angle of 142°. Find the reflex angle between them.\n(d) An angle of 86° is bisected. Find each half."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Complements add up to 90°."
+            },
+            {
+              "type": "display_math",
+              "latex": "90^\\circ - 38^\\circ = 52^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "(b) Supplements add up to 180°."
+            },
+            {
+              "type": "display_math",
+              "latex": "180^\\circ - 127^\\circ = 53^\\circ"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The smaller angle and the reflex angle make one complete turn."
+            },
+            {
+              "type": "display_math",
+              "latex": "360^\\circ - 142^\\circ = 218^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "Why 360 and not 180: the two angles go all the way round the point, not just along a straight line."
             }
           ]
         },
@@ -139,71 +348,1346 @@
           "position": 3,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4x=360\\quad\\Rightarrow\\quad x=90"
+              "type": "text",
+              "text": "(d) A bisector makes two equal halves."
             },
             {
-              "type": "text",
-              "text": "The two angles are 90° and 270°."
+              "type": "display_math",
+              "latex": "86^\\circ \\div 2 = 43^\\circ"
             }
           ]
         }
       ],
-      "verification_note": "The two results total 360°, and 270° is between 180° and 360°."
+      "verification_note": "Add each pair back: 38 + 52 = 90, 127 + 53 = 180, 142 + 218 = 360 and 43 + 43 = 86. Also 218° is more than 180°, as a reflex angle must be."
     },
     {
-      "stable_key": "g1-lesson-01-pitfalls",
-      "position": 6,
-      "type": "explanation",
-      "title": "Common errors and checks",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Do not classify an angle from the way a sketch looks. Use its stated or calculated measure. Do not call 90° acute or 180° obtuse: boundary values have their own names. For a reflex angle, confirm that the answer exceeds 180°."
-        }
-      ]
-    },
-    {
-      "stable_key": "g1-11-recall",
+      "stable_key": "g1-01-check-reflex",
       "position": 7,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: a reflex angle",
       "prompt": [
         {
           "type": "text",
-          "text": "What is the complement of 34°?"
+          "text": "Two rays from a point make a smaller angle of 76°. Find the reflex angle between them. Type the number of degrees only, for example 56."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "56",
-        "canonical_latex": "56",
+        "canonical_answer": "284",
+        "canonical_latex": "284^\\circ",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°",
+            "degrees",
+            "degree",
+            "deg"
+          ],
+          "required": false
+        }
       },
       "feedback": [
         {
           "type": "text",
-          "text": "Complements total 90°, so 90 - 34 = 56."
+          "text": "The two angles make a complete turn, so the reflex angle is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360^\\circ - 76^\\circ = 284^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "76 + 284 = 360"
+        },
+        {
+          "type": "text",
+          "text": ", and 284° is more than 180°. A common wrong answer is 104, which uses 180° and gives the supplement. Another is 14, which uses 90°."
         }
       ]
     },
     {
-      "stable_key": "g1-lesson-01-summary",
+      "stable_key": "g1-01-example-3",
       "position": 8,
-      "type": "summary",
-      "title": "Method checklist",
-      "blocks": [
+      "type": "worked_example",
+      "title": "Example 3: angles written with x",
+      "prompt": [
         {
           "type": "text",
-          "text": "Classify an angle by its size: acute (less than 90°), right (90°), obtuse (between 90° and 180°), straight (180°), reflex (between 180° and 360°)."
+          "text": "(a) An angle and its complement are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x + 15)^\\circ"
         },
         {
           "type": "text",
-          "text": "Use the totals 90° (complementary), 180° (supplementary or a straight line) and 360° (a complete turn) to write an equation, and check that each answer has the right type."
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 21)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and both angles.\n(b) An angle is 4 times its supplement. Find the angle.\n(c) Two rays make a smaller angle and a reflex angle. The reflex angle is 40° more than 3 times the smaller angle. Find both angles."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Complements add up to 90°."
+            },
+            {
+              "type": "display_math",
+              "latex": "(2x + 15) + (x + 21) = 90"
+            },
+            {
+              "type": "display_math",
+              "latex": "3x + 36 = 90, \\qquad 3x = 54, \\qquad x = 18"
+            },
+            {
+              "type": "text",
+              "text": "The angles are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 18 + 15 = 51^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "18 + 21 = 39^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Let the supplement be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". Then the angle is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4s^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", and the two add up to 180°."
+            },
+            {
+              "type": "display_math",
+              "latex": "s + 4s = 180, \\qquad 5s = 180, \\qquad s = 36"
+            },
+            {
+              "type": "text",
+              "text": "The angle is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4 \\times 36^\\circ = 144^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy we call the smaller one "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s"
+            },
+            {
+              "type": "text",
+              "text": ": \"4 times its supplement\" tells us the angle in terms of the supplement, so the supplement is the natural unknown. This avoids fractions."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Let the smaller angle be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". The reflex angle is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3a + 40)^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". Together they make 360°."
+            },
+            {
+              "type": "display_math",
+              "latex": "a + 3a + 40 = 360, \\qquad 4a = 320, \\qquad a = 80"
+            },
+            {
+              "type": "text",
+              "text": "The angles are 80° and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 80^\\circ + 40^\\circ = 280^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Add each pair: (a) 51 + 39 = 90. (b) 144 + 36 = 180, and 144 = 4 × 36. (c) 80 + 280 = 360, and 280 = 3 × 80 + 40. Each type is right too: 144° is obtuse, 280° is reflex."
+    },
+    {
+      "stable_key": "g1-01-turns",
+      "position": 9,
+      "type": "explanation",
+      "title": "Turning and the hands of a clock",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A clock face is a complete turn of 360° split into 12 equal hour spaces."
+        },
+        {
+          "type": "display_math",
+          "latex": "360^\\circ \\div 12 = 30^\\circ \\text{ for each hour space}"
+        },
+        {
+          "type": "text",
+          "text": "Each hand turns at a steady rate (N4):\n• The minute hand goes all the way round, 360°, in 60 minutes: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360 \\div 60 = 6^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " per minute.\n• The hour hand goes one hour space, 30°, in 60 minutes: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30 \\div 60 = 0.5^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " per minute.\n\nTo find the angle between the hands at a time:\nStep 1. Find how far each hand has turned from 12, going clockwise.\nStep 2. Take the smaller turn from the larger. This is one of the two angles between the hands.\nStep 3. If it is more than 180°, it is the reflex angle, and the smaller angle is 360° minus it.\n\nWhy the hour hand is not exactly on a number at 2:30: in 30 minutes it moves "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30 \\times 0.5^\\circ = 15^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", half way from the 2 to the 3."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-01-example-4",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 4: the angle between the hands",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the smaller angle between the hands of a clock at\n(a) 3:00  (b) 8:00  (c) 2:30.\nName each angle, and give the reflex angle in (b)."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) At 3:00 the minute hand is at 12 (0°) and the hour hand is at 3: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 30^\\circ = 90^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". The angle is 90°, a right angle."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) At 8:00 the hour hand has turned "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8 \\times 30^\\circ = 240^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " from 12. The minute hand is at 0°. The difference is 240°. This is more than 180°, so it is the reflex angle. The smaller angle is"
+            },
+            {
+              "type": "display_math",
+              "latex": "360^\\circ - 240^\\circ = 120^\\circ \\text{ (obtuse)}"
+            },
+            {
+              "type": "text",
+              "text": "Check by counting spaces the short way, from 8 to 12: 4 spaces, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4 \\times 30^\\circ = 120^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) At 2:30 the minute hand has turned "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30 \\times 6^\\circ = 180^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " (it points at 6). The hour hand has turned "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 30^\\circ + 30 \\times 0.5^\\circ = 60^\\circ + 15^\\circ = 75^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "180^\\circ - 75^\\circ = 105^\\circ \\text{ (obtuse)}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (c) by counting: from the hour hand (half way between 2 and 3) to the 6 is three and a half hour spaces, and 3.5 × 30 = 105°. The smaller angle and the reflex angle in (b) add up to 360: 120 + 240 = 360."
+    },
+    {
+      "stable_key": "g1-01-check-clock",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: a clock at 4:30",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the smaller angle between the hands of a clock at 4:30. Type the number of degrees only, for example 56."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "45",
+        "canonical_latex": "45^\\circ",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°",
+            "degrees",
+            "degree",
+            "deg"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The minute hand points at 6: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30 \\times 6^\\circ = 180^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". The hour hand is half way between 4 and 5: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 30^\\circ + 30 \\times 0.5^\\circ = 135^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". The angle is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180^\\circ - 135^\\circ = 45^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Check: from half past 4 to the 6 is one and a half hour spaces, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.5 \\times 30^\\circ = 45^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 60, which forgets that the hour hand has moved past the 4. Another is 315, the reflex angle."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-01-example-5",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 5: bisectors",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OB"
+        },
+        {
+          "type": "text",
+          "text": " bisects "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AOC"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AOB = (2x + 9)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle BOC = (4x - 13)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AOC"
+        },
+        {
+          "type": "text",
+          "text": " and the complement of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AOC"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle POQ = 140^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OR"
+        },
+        {
+          "type": "text",
+          "text": " bisects "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle POQ"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OS"
+        },
+        {
+          "type": "text",
+          "text": " bisects "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle ROQ"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle POS"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) A bisector makes two equal halves, so the two expressions are equal."
+            },
+            {
+              "type": "display_math",
+              "latex": "2x + 9 = 4x - 13, \\qquad 22 = 2x, \\qquad x = 11"
+            },
+            {
+              "type": "text",
+              "text": "Each half is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 11 + 9 = 31^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle AOC = 2 \\times 31^\\circ = 62^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". Its complement is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "90^\\circ - 62^\\circ = 28^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy equal and not \"add to 180\": the word bisects tells us the two parts are the same size. Nothing here says they lie on a straight line."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "OR"
+            },
+            {
+              "type": "text",
+              "text": " bisects "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle POQ"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle POR = \\angle ROQ = 140^\\circ \\div 2 = 70^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ".\n"
+            },
+            {
+              "type": "inline_math",
+              "latex": "OS"
+            },
+            {
+              "type": "text",
+              "text": " bisects "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle ROQ"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle ROS = 70^\\circ \\div 2 = 35^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ".\n"
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle POS"
+            },
+            {
+              "type": "text",
+              "text": " is made of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle POR"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle ROS"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\angle POS = 70^\\circ + 35^\\circ = 105^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "Sketch the rays in order, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "R"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "S"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": ", so you can see which angles make "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle POS"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): the second half is 4 × 11 − 13 = 31°, the same as the first, and 62 + 28 = 90. Check (b): ∠SOQ = 35°, and 105 + 35 = 140 = ∠POQ."
+    },
+    {
+      "stable_key": "g1-01-check-bisector",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: a bisected angle",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "OR"
+        },
+        {
+          "type": "text",
+          "text": " bisects "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle POQ"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle POR = (3y - 8)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle ROQ = (y + 20)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle POQ"
+        },
+        {
+          "type": "text",
+          "text": ". Type the number of degrees only, for example 56."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "68",
+        "canonical_latex": "68^\\circ",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°",
+            "degrees",
+            "degree",
+            "deg"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The halves are equal: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3y - 8 = y + 20"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2y = 28"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 14"
+        },
+        {
+          "type": "text",
+          "text": ". Each half is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "14 + 20 = 34^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle POQ = 2 \\times 34^\\circ = 68^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 14 - 8 = 34"
+        },
+        {
+          "type": "text",
+          "text": " too. A common wrong answer is 34, which is only one half. Another is 14, the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ", not an angle."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-01-example-6",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): the hands of a clock",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Find the smaller angle and the reflex angle between the hands of a clock at 7:20.\n(b) At 4:00 the hour hand is 120° ahead of the minute hand. Find the first time after 4:00 when the angle between the hands is 10°.\n(c) The angle is 10° again a little later, after the minute hand has passed the hour hand. How many minutes after 4:00 is this? Give your answer as a mixed number."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) At 7:20 the minute hand has turned "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20 \\times 6^\\circ = 120^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " (it points at 4). The hour hand has turned "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7 \\times 30^\\circ + 20 \\times 0.5^\\circ = 210^\\circ + 10^\\circ = 220^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "220^\\circ - 120^\\circ = 100^\\circ \\text{ (obtuse)}, \\qquad \\text{reflex angle} = 360^\\circ - 100^\\circ = 260^\\circ"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Each minute the minute hand turns 6° and the hour hand turns 0.5°. So the minute hand gains "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6^\\circ - 0.5^\\circ = 5.5^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " on the hour hand every minute.\nWhy this works: it is like a fast runner catching up with a slow one (N4). The gap closes at the difference of the two speeds.\nAt 4:00 the gap is 120°. The angle is first 10° when the gap has closed by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "120^\\circ - 10^\\circ = 110^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". Let this be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": " minutes after 4:00."
+            },
+            {
+              "type": "display_math",
+              "latex": "5.5t = 110, \\qquad t = 110 \\div 5.5 = 1100 \\div 55 = 20"
+            },
+            {
+              "type": "text",
+              "text": "The time is 4:20."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Now the minute hand is 10° ahead of the hour hand. It has gained "
+            },
+            {
+              "type": "inline_math",
+              "latex": "120^\\circ + 10^\\circ = 130^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "5.5t = 130, \\qquad t = \\frac{130}{5.5} = \\frac{260}{11} = 23\\tfrac{7}{11}"
+            },
+            {
+              "type": "text",
+              "text": "So it is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "23\\frac{7}{11}"
+            },
+            {
+              "type": "text",
+              "text": " minutes after 4:00, between 4:23 and 4:24.\nWhy the answer is not a whole number: the gap grows by 5.5° each minute, and 130 is not a whole number of 5.5s."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (b) directly: at 4:20 the minute hand is at 20 × 6 = 120° and the hour hand at 120 + 20 × 0.5 = 130°, so the angle is 10°. Check (c): at t = 260/11, the minute hand is at 6 × 260/11 = 1560/11° and the hour hand at 120 + 130/11 = 1450/11°. The difference is 110/11 = 10°."
+    },
+    {
+      "stable_key": "g1-01-mistakes",
+      "position": 15,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: naming an angle from the look of the sketch.\nWrong working: \"The angle looks small, so it is acute\", when it is marked 95°.\nWhy it is wrong: sketches are often not drawn to scale. 95° is more than 90°, so it is obtuse.\nHow to spot it: always use the number, never the picture.\n\nMistake 2: giving a boundary angle the wrong name.\nWrong working: \"90° is acute\" or \"180° is obtuse\".\nWhy it is wrong: acute means less than 90°, and obtuse means less than 180°. 90° is a right angle and 180° is a straight angle.\nHow to spot it: check whether the angle is exactly 90°, 180° or 360°.\n\nMistake 3: mixing up complement and supplement.\nWrong working: \"The complement of 34° is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180^\\circ - 34^\\circ = 146^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: complements add up to 90°. The answer is 56°.\nHow to spot it: Complement and Corner (a right angle) both start with C. Supplement and Straight both start with S.\n\nMistake 4: using 180° for the reflex angle.\nWrong working: \"The smaller angle is 76°, so the reflex angle is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180^\\circ - 76^\\circ = 104^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the two angles between two rays make a complete turn, 360°. The reflex angle is 284°.\nHow to spot it: a reflex angle must be more than 180°. 104° is not.\n\nMistake 5: doubling instead of halving, or the other way round.\nWrong working: \"86° is bisected, so each part is 172°.\"\nWhy it is wrong: bisecting cuts the angle into two halves: 43° each.\nHow to spot it: each part must be smaller than the whole angle.\n\nMistake 6: forgetting that the hour hand moves.\nWrong working: \"At 4:30 the hands point at 4 and 6, so the angle is 60°.\"\nWhy it is wrong: by 4:30 the hour hand has moved 15° past the 4. The angle is 45°.\nHow to spot it: at any time that is not \"o'clock\", the hour hand is between two numbers.\n\nMistake 7: stopping at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "OR"
+        },
+        {
+          "type": "text",
+          "text": " bisects "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle POQ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3y - 8 = y + 20"
+        },
+        {
+          "type": "text",
+          "text": ", so the answer is 14.\"\nWhy it is wrong: 14 is the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". The question asked for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle POQ"
+        },
+        {
+          "type": "text",
+          "text": ", which is 68°.\nHow to spot it: read the question again after you solve the equation.\n\nMistake 8: finding a complement that cannot exist.\nWrong working: \"The complement of 110° is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-20^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: an angle cannot be negative. Only acute angles have a complement.\nHow to spot it: a complement must be between 0° and 90°, and a supplement between 0° and 180°."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-01-exam-tips",
+      "position": 16,
+      "type": "explanation",
+      "title": "Exam tips: wording, typing and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Complement\" or \"complementary\" means the two angles add up to 90°.\n• \"Supplement\" or \"supplementary\" means they add up to 180°.\n• \"Reflex angle\" means the angle the long way round, more than 180°.\n• \"Bisects\" means cuts into two equal angles.\n• \"Angle between the hands\" means the smaller angle, unless the question says reflex.\n\nLayout. Write the total first, for example \"complements add up to 90°\". Then write the equation, solve it, and put the value back into each expression.\n\nCheck your answer by hand:\n1. Add the angles again. They must make 90°, 180° or 360°.\n2. Check the type. A complement is acute. A reflex angle is more than 180°.\n3. For a bisector, check that both expressions give the same value.\n4. For a clock, count hour spaces: each space is 30°, and each minute moves the hour hand 0.5°.\n\nTyping answers. Type the number of degrees only, for example 284. You may add the ° sign or the word degrees. Do not type "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x ="
+        },
+        {
+          "type": "text",
+          "text": " or other words. Give the angle the question asks for, not the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-01-check-challenge",
+      "position": 17,
+      "type": "active_recall",
+      "title": "Challenge check: around a point",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Three rays "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OA"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OB"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OC"
+        },
+        {
+          "type": "text",
+          "text": " start at the point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AOB = 3x^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle BOC = (2x + 10)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". The reflex angle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AOC"
+        },
+        {
+          "type": "text",
+          "text": ", the one that does not contain "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OB"
+        },
+        {
+          "type": "text",
+          "text": ", is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(7x + 50)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find the smaller angle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AOC"
+        },
+        {
+          "type": "text",
+          "text": ". Type the number of degrees only, for example 56."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "135",
+        "canonical_latex": "135^\\circ",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°",
+            "degrees",
+            "degree",
+            "deg"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The three angles go all the way round "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 2x + 10 + 7x + 50 = 360"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12x + 60 = 360"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12x = 300"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 25"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AOB = 75^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle BOC = 60^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", so the smaller angle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AOC"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "75^\\circ + 60^\\circ = 135^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Check: the reflex angle is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7 \\times 25 + 50 = 225^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "135 + 225 = 360"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 225, the reflex angle. Another is 25, the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-01-summary",
+      "position": 18,
+      "type": "summary",
+      "title": "Summary: angles on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An angle is an amount of turn. One complete turn is 360°, a half turn 180°, a quarter turn 90°.\n\nNames by size: acute (less than 90°), right (90°), obtuse (between 90° and 180°), straight (180°), reflex (between 180° and 360°).\n\nTotals:\n• complementary angles: 90°, so the complement of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "90^\\circ - a"
+        },
+        {
+          "type": "text",
+          "text": ";\n• supplementary angles: 180°, so the supplement of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180^\\circ - a"
+        },
+        {
+          "type": "text",
+          "text": ";\n• an angle and its reflex angle: 360°.\n\nA bisector cuts an angle into two equal halves: give both halves the same expression.\n\nClocks: 30° for each hour space; the minute hand turns 6° and the hour hand 0.5° per minute; the minute hand gains 5.5° per minute.\n\nMethod: choose the total, write an equation, solve, answer the question asked, then add the angles again to check."
         }
       ]
     }
@@ -213,7 +1697,7 @@
       "asset_key": "g1-lesson-01-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g1-lesson-01-angle_types-r5.svg",
+      "path": "assets/g1-lesson-01-angle_types-r6.svg",
       "alt_text": "Four angles drawn to size, each between two rays from one point: an acute angle of 60°, a right angle of 90° with a corner mark, an obtuse angle of 120° and a reflex angle of 240°, measured the long way round.",
       "generation_spec": {
         "renderer": "nextscholar-plane-geometry-svg-v1",
@@ -478,14 +1962,203 @@
       "sha256": "efdeabd9cca6b4c31df5798ed67b27ad5b293b4c54a67b484b19e943bbd4cde1",
       "width": 600,
       "height": 560
+    },
+    {
+      "asset_key": "g1-lesson-01-complement",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g1-lesson-01-complement-r6.svg",
+      "alt_text": "A right angle, shown with a corner mark, split in two by a ray. One part is marked 35° and the other part is marked x. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-plane-geometry-svg-v1",
+        "diagram_kind": "right_angle_split",
+        "lesson_key": "g1-lesson-01",
+        "template": "complement_split",
+        "inputs": {
+          "given": 35
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "angles": {
+            "given": 35,
+            "whole": 90
+          }
+        },
+        "forbidden_visible_labels": [
+          "55"
+        ],
+        "unknowns": [
+          {
+            "target": "angle:angle-x",
+            "label": "x"
+          }
+        ],
+        "viewbox": [
+          600.0,
+          402.0
+        ],
+        "points": {
+          "V": [
+            160.0,
+            328.0
+          ],
+          "O": [
+            160.0,
+            328.0
+          ],
+          "A": [
+            440.0,
+            328.0
+          ],
+          "B": [
+            160.0,
+            48.0
+          ],
+          "R": [
+            389.36,
+            167.4
+          ]
+        },
+        "segments": [
+          {
+            "key": "VA",
+            "from": "V",
+            "to": "A",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "VB",
+            "from": "V",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "VR",
+            "from": "V",
+            "to": "R",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [
+          {
+            "vertex": "V",
+            "arms": [
+              "A",
+              "B"
+            ],
+            "marker_size": 20
+          }
+        ],
+        "angles": [
+          {
+            "vertex": "O",
+            "arms": [
+              "A",
+              "R"
+            ],
+            "marker_key": "angle-given",
+            "drawn_degrees": 35.0,
+            "degrees": 35.0
+          },
+          {
+            "vertex": "O",
+            "arms": [
+              "R",
+              "B"
+            ],
+            "marker_key": "angle-x",
+            "drawn_degrees": 55.0,
+            "degrees": 55.0
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-given",
+            "center": [
+              160.0,
+              328.0
+            ],
+            "radius": 70.0,
+            "start_ray_point": [
+              440.0,
+              328.0
+            ],
+            "end_ray_point": [
+              389.36,
+              167.4
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-x",
+            "center": [
+              160.0,
+              328.0
+            ],
+            "radius": 54.0,
+            "start_ray_point": [
+              389.36,
+              167.4
+            ],
+            "end_ray_point": [
+              160.0,
+              48.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "35°",
+            "target": "angle:angle-given"
+          },
+          {
+            "text": "x",
+            "target": "angle:angle-x"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "same_point",
+            "points": [
+              "V",
+              "O"
+            ]
+          },
+          {
+            "type": "perpendicular",
+            "segments": [
+              "VA",
+              "VB"
+            ]
+          },
+          {
+            "type": "angle_sum",
+            "angles": [
+              "angle-given",
+              "angle-x"
+            ],
+            "value": 90
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "c104034ee3bd4ee49689c6cf1626eef986852cbb3801185a70a39fe0fcadabd2",
+      "width": 600,
+      "height": 402
     }
   ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-13T10:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-plane-geometry-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 6: full lesson notes rewritten to the pilot standard (December 2026). Uses primary-school angle work, N1 (fractions), N4 (rates: the hands of a clock turn at 6° and 0.5° per minute, and the gap closes at 5.5° per minute) and N7 (linear equations). Angles on a straight line and at a point as named facts with reasons are left to G1 Lesson 2. Two checked plane-geometry diagrams: the four angle types (kept, drawn again) and a right angle split into 35° and x (complement_split, new). The check g1-11-recall keeps its stable key and question. Awaiting founder approval and Mathematics and editorial review."
   }
 }
