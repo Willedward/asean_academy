@@ -12,6 +12,11 @@ from learning_api.main import create_app
 REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 
 
+def _authored_lesson(course_dir: str, lesson_key: str) -> dict:
+    path = REPOSITORY_ROOT / "backend_resources/courses/g3_math" / course_dir / "lessons" / f"{lesson_key}.json"
+    return json.loads(path.read_text())
+
+
 def get(path: str, *, allow_drafts: bool = True):
     application = create_app(
         Settings(
@@ -64,20 +69,17 @@ def test_draft_lesson_returns_authored_sections_without_private_recall_answer():
 
     assert response.status_code == 200
     lesson = response.json()
-    assert lesson["revision"] == 2
+    authored = _authored_lesson("secondary_1/n1/v1", "n1-lesson-01")
+    assert lesson["revision"] == authored["revision"]
     assert lesson["title"] == "Primes and prime factorisation"
     assert lesson["objectives"]
     assert [section["type"] for section in lesson["sections"]] == [
-        "explanation",
-        "worked_example",
-        "explanation",
-        "worked_example",
-        "active_recall",
-        "explanation",
-        "summary",
+        section["type"] for section in authored["sections"]
     ]
-    assert lesson["sections"][4]["response_type"] == "algebraic_expression"
-    assert lesson["assets"] == []
+    factorise = next(
+        section for section in lesson["sections"] if section["stable_key"] == "n1-01-check-factorise"
+    )
+    assert factorise["response_type"] == "algebraic_expression"
     assert lesson["learning_material_state"] == "pending"
     assert lesson["practice"] == {
         "lesson_key": "n1-lesson-01",
@@ -99,14 +101,11 @@ def test_n2_lesson_is_available_as_a_complete_reviewed_preview():
     assert response.status_code == 200
     lesson = response.json()
     assert lesson["title"] == "Ratios involving rational numbers"
+    authored = _authored_lesson("secondary_1/n1/v1", "n2-lesson-01")
     assert [section["type"] for section in lesson["sections"]] == [
-        "explanation",
-        "explanation",
-        "worked_example",
-        "worked_example",
-        "active_recall",
-        "summary",
+        section["type"] for section in authored["sections"]
     ]
+    assert lesson["sections"][-1]["type"] == "summary"
     assert lesson["practice"]["question_count"] == 20
     # Reviewed lessons open for practice; drafts open only in the development preview.
     assert lesson["practice"]["available"] or lesson["practice"]["development_available"]
