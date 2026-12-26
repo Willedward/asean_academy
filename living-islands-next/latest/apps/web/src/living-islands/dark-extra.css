@@ -1,0 +1,37 @@
+/* Dark mode for the app screens: the hand-written part (22 Dec 2026). look-dark.css (generated, npm run dark) carries every
+ * class and rule; this file says which parts keep their light-mode colours and fixes what a class can't say.
+ * Loads last. Everything here needs <html data-theme="dark">, so light mode never sees it.
+ *
+ *   --dk: 0%     "this part keeps its light-mode colours" (see preview/scripts/build-dark-css.mjs)
+ *   --dk-out     the focus ring's colour; "initial" gives the ring its light-mode colour back
+ */
+
+/* 1. Drawings keep their colours: the maps, islands, hornbills, phone mockups, the landing (it has its own dark rules) */
+:root[data-theme=dark] :is(.li-scene, .li-phmap section:has(> .relative[style]), .li-hb, .li-island-art, .ns-art, .ns-land, .phone, .li-own) {
+  --dk: 0%;
+  --dk-out: initial;
+}
+:root[data-theme=dark] :is(.li-scene, .li-phmap section:has(> .relative[style]), .li-own) { color: #0f3d40; }
+
+/* GAT pictures are drawn in black, so they keep a white sheet behind them, as on the test paper */
+:root[data-theme=dark] svg.li-fig { background-color: #fff; border-radius: 8px; }
+/* an answer tile (letter + picture) is a whole white card, with its light-mode chosen, right and wrong colours */
+:root[data-theme=dark] :has(> b + svg.li-fig) { --dk: 0%; color: #0f3d40; }
+:root[data-theme=dark] b + svg.li-fig { background-color: transparent; }
+
+/* 2. Small icons: colours written as SVG attributes. Only icon-sized viewBoxes, so drawings are left alone. */
+:root[data-theme=dark] svg:is([viewBox="0 0 24 24"], [viewBox="0 0 16 16"], [viewBox="0 0 20 20"], [viewBox="0 0 26 26"], [viewBox="0 0 28 18"], [viewBox="0 0 12 12"]) {
+  & [stroke="#0f3d40"], &[stroke="#0f3d40"], & [stroke="#0a2a2c"], &[stroke="#0a2a2c"] { stroke: color-mix(in srgb, #eaf2f1 var(--dk), #0f3d40); }
+  & [fill="#0f3d40"], &[fill="#0f3d40"], & [fill="#0a2a2c"], &[fill="#0a2a2c"] { fill: color-mix(in srgb, #eaf2f1 var(--dk), #0f3d40); }
+  & [stroke="#1b7f88"], &[stroke="#1b7f88"], & [stroke="#17796f"], &[stroke="#17796f"] { stroke: color-mix(in srgb, #7fd0c6 var(--dk), #17796f); }
+  & [stroke="#4e6667"], &[stroke="#4e6667"] { stroke: color-mix(in srgb, #a9c3c2 var(--dk), #4e6667); }
+  & [stroke="#b5462d"], &[stroke="#b5462d"] { stroke: color-mix(in srgb, #f0a58f var(--dk), #b5462d); }
+}
+
+/* 3. Odds and ends */
+/* the celebration card is a big dark band: closer to its light-mode ink than a small pill, so the gold words read (4.5:1) */
+:root[data-theme=dark] [data-celebrate] { background-color: #0f4044; }
+/* the progress ring in a subject tab: the bright accent, not the deep fill */
+:root[data-theme=dark] [role=tab][aria-selected=false] [class*="text-[var(--accf)]"] { color: var(--acc); }
+/* a soft light ring, so a dark hornbill stands off a dark card (not on the maps, where the sea is light) */
+:root[data-theme=dark] svg:is([viewBox="0 0 200 210"], [viewBox="40 20 140 140"], [viewBox="40 20 140 150"]):not(.li-scene *, .li-phmap section *, .ns-land *) { filter: drop-shadow(0 0 1.5px rgb(207 224 222 / 0.75)); }
