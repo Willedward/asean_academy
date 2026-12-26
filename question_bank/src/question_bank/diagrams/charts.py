@@ -650,10 +650,15 @@ def dot_plot(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
     left, right, baseline = 80.0, 680.0, 385.0
     builder.line(left, baseline, right, baseline, width=3)
     counts: dict[float, int] = {}
+    # Optional: number only every label_step-th tick, so long scales stay readable.
+    label_step = int(inputs.get("label_step", 1))
+    if label_step < 1:
+        raise ValueError("label_step must be at least 1")
     for tick in range(low, high + 1):
         x = left + (tick - low) / max(1, high - low) * (right - left)
         builder.line(x, baseline - 8, x, baseline + 8, width=2)
-        builder.text(tick, x, baseline + 38, size=25)
+        if (tick - low) % label_step == 0:
+            builder.text(tick, x, baseline + 38, size=25)
         builder.tick("x", tick, x)
     # An optional axis title, centred under the tick numbers as in the histogram.
     if inputs.get("x_label"):

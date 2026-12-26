@@ -335,6 +335,16 @@ def test_bar_and_line_charts_can_name_the_category_axis_without_moving_marks():
         assert named.generation_spec["chart_ticks"] == plain.generation_spec["chart_ticks"]
 
 
+def test_dot_plot_can_number_every_fifth_tick_on_a_long_scale():
+    inputs = {"values": [12, 15, 37], "x_min": 10, "x_max": 40}
+    plain = charts.dot_plot(inputs)
+    sparse = charts.dot_plot({**inputs, "label_step": 5})
+    assert ">11<" in plain.svg and ">11<" not in sparse.svg
+    assert ">15<" in sparse.svg and ">40<" in sparse.svg
+    assert sparse.generation_spec["chart_marks"] == plain.generation_spec["chart_marks"]
+    assert sparse.generation_spec["chart_ticks"] == plain.generation_spec["chart_ticks"]
+
+
 def test_histogram_can_show_an_unknown_bin_as_a_question_mark_only():
     bins = [{"start": 0, "end": 5, "height": 2}, {"start": 5, "end": 15, "height": None}]
     base = {"bins": bins, "y_max": 6, "tick_step": 1, "y_label": "Frequency density"}
