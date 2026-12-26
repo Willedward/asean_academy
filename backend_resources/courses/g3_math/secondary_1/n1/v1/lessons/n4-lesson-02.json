@@ -1,88 +1,120 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "n4-lesson-02",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n4",
   "position": 2,
   "status": "draft",
   "title": "Conversion of units such as kilometres per hour to metres per second",
-  "summary": "Convert speed and other rates by changing the numerator and denominator units systematically, including compound and volume rates.",
+  "summary": "Change the units of a speed or another rate by changing the top unit and the bottom unit one at a time, use the 3.6 link between kilometres per hour and metres per second, and solve problems that mix units, including a train passing a tunnel, all by hand.",
   "outcomes": [
     "4.2"
   ],
   "prerequisite_lessons": [
     "n4-lesson-01"
   ],
-  "estimated_minutes": 35,
+  "estimated_minutes": 55,
   "objectives": [
-    "Convert between kilometres per hour and metres per second.",
-    "Use unit factors to convert rates involving minutes, seconds, litres and cubic metres.",
-    "Check a converted rate by predicting whether its numerical value should increase or decrease."
+    "Change a rate into new units by changing the top unit and the bottom unit, and check that the new number is bigger or smaller as it should be.",
+    "Change between kilometres per hour and metres per second by multiplying or dividing by 3.6, worked by hand.",
+    "Use converted rates to find a distance or a time, compare speeds given in different units, and solve train-length problems."
   ],
   "mastery_policy_key": "n4-default-v1",
   "sections": [
     {
-      "stable_key": "rate-unit-factors",
+      "stable_key": "n4-02-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Convert the numerator and denominator",
+      "title": "Key ideas: a rate has two units",
       "blocks": [
         {
           "type": "text",
-          "text": "A rate contains at least two units. Convert each one without changing the physical rate. For speed, use "
+          "text": "A speed such as 72 km/h has two units: kilometres on top and hours on the bottom. To change the units of a rate, change the top unit and the bottom unit, one at a time. The speed itself does not change. Only the way we write it changes.\n\nThe links you need:"
         },
         {
-          "type": "inline_math",
-          "latex": "1\\text{ km}=1000\\text{ m}"
-        },
-        {
-          "type": "text",
-          "text": " and "
-        },
-        {
-          "type": "inline_math",
-          "latex": "1\\text{ h}=3600\\text{ s}"
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l} \\text{bigger unit} & \\text{in smaller units} \\\\ \\hline 1 \\text{ km} & 1000 \\text{ m} \\\\ 1 \\text{ m} & 100 \\text{ cm} \\\\ 1 \\text{ litre} & 1000 \\text{ ml} \\\\ 1 \\text{ h} & 60 \\text{ min} \\\\ 1 \\text{ min} & 60 \\text{ s} \\\\ 1 \\text{ h} & 3600 \\text{ s} \\end{array}"
         },
         {
           "type": "text",
-          "text": ". Keep units beside every conversion so that unwanted units cancel."
+          "text": "Why 3600: 1 hour is 60 minutes, and each minute is 60 seconds, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60 \\times 60 = 3600"
+        },
+        {
+          "type": "text",
+          "text": " seconds.\n\nThe link between m/s and km/h. A speed of 1 m/s means 1 m in each second. In 1 hour (3600 seconds) that is 3600 m, which is 3.6 km."
+        },
+        {
+          "type": "display_math",
+          "latex": "1 \\text{ m/s} = 3.6 \\text{ km/h}"
+        },
+        {
+          "type": "text",
+          "text": "So:\n• m/s to km/h: multiply by 3.6.\n• km/h to m/s: divide by 3.6."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{c|c|c|c|c|c} \\text{km/h} & 18 & 36 & 45 & 90 & 108 \\\\ \\hline \\text{m/s} & 5 & 10 & 12.5 & 25 & 30 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Check the size: a second is much shorter than an hour. So the same speed is a much smaller number in m/s than in km/h."
         }
       ]
     },
     {
-      "stable_key": "speed-conversion-shortcut",
+      "stable_key": "n4-02-method",
       "position": 2,
       "type": "explanation",
-      "title": "The 3.6 speed conversion",
+      "title": "A method that works every time: change one unit at a time",
       "blocks": [
         {
           "type": "text",
-          "text": "Because 1000 \u00f7 3600 = 1 \u00f7 3.6, divide kilometres per hour by 3.6 to obtain metres per second. Multiply metres per second by 3.6 to return to kilometres per hour. For other rates, rebuild the conversion from unit factors instead of applying this shortcut blindly."
+          "text": "Step 1. Write the rate with its units, as \"top unit per bottom unit\".\nStep 2. Change the top unit. For example, km to m: multiply by 1000.\nStep 3. Change the bottom unit. \"Per hour\" to \"per minute\": the distance in 1 minute is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{60}"
+        },
+        {
+          "type": "text",
+          "text": " of the distance in 1 hour, so divide by 60.\nStep 4. Simplify by hand.\nStep 5. Check the size, using the two rules below.\n\nRule for the top unit: a smaller top unit gives a bigger number. 2 km is 2000 m.\nRule for the bottom unit: a smaller bottom unit gives a smaller number. 120 m per minute is only 2 m per second, because a second is shorter than a minute.\n\nDividing by 3.6 by hand. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3.6 = \\frac{36}{10}"
+        },
+        {
+          "type": "text",
+          "text": ", so dividing by 3.6 is the same as multiplying by 10 and dividing by 36. Or use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1000}{3600} = \\frac{5}{18}"
+        },
+        {
+          "type": "text",
+          "text": ": multiply by 5 and divide by 18."
+        },
+        {
+          "type": "display_math",
+          "latex": "90 \\div 3.6 = 900 \\div 36 = 25, \\qquad 90 \\times \\frac{5}{18} = 5 \\times 5 = 25"
         }
       ]
     },
     {
-      "stable_key": "rate-conversion-errors",
+      "stable_key": "n4-02-example-1",
       "position": 3,
-      "type": "explanation",
-      "title": "Common errors",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "A frequent error is converting only one unit: changing kilometres to metres but leaving hours unchanged gives 54 000 m/h, not a speed in metres per second. Another is using 3.6 the wrong way round. A quick check helps: a speed in metres per second is a smaller number than the same speed in kilometres per hour, so divide by 3.6 when going from km/h to m/s. For a volume rate, remember that 1 cubic metre = 1000 litres and 1 minute = 60 seconds, and convert each unit separately."
-        }
-      ]
-    },
-    {
-      "stable_key": "kilometres-hour-example",
-      "position": 4,
       "type": "worked_example",
-      "title": "Worked example: kilometres per hour to metres per second",
+      "title": "Example 1 (basic): km/h and m/s",
       "prompt": [
         {
           "type": "text",
-          "text": "Express 54 km/h in metres per second."
+          "text": "Answer both parts.\n(a) Express 90 km/h in m/s.\n(b) Express 12 m/s in km/h."
         }
       ],
       "steps": [
@@ -91,11 +123,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Replace kilometres by metres and hours by seconds."
+              "text": "(a) Change the top unit: 90 km is 90000 m. Change the bottom unit: 1 h is 3600 s."
             },
             {
               "type": "display_math",
-              "latex": "54\\times\\frac{1000}{3600}\\text{ m/s}"
+              "latex": "90 \\text{ km/h} = \\frac{90000 \\text{ m}}{3600 \\text{ s}} = \\frac{900}{36} = 25 \\text{ m/s}"
+            },
+            {
+              "type": "text",
+              "text": "Or divide by 3.6: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "90 \\div 3.6 = 900 \\div 36 = 25"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -104,74 +148,194 @@
           "content": [
             {
               "type": "text",
-              "text": "Simplify, or divide 54 by 3.6."
+              "text": "(b) m/s to km/h: multiply by 3.6."
             },
             {
               "type": "display_math",
-              "latex": "54\\div3.6=15\\text{ m/s}"
-            }
-          ]
-        }
-      ],
-      "verification_note": "Multiplying 15 m/s by 3.6 returns 54 km/h. In one hour, 15 m/s covers 15 \u00d7 3600 = 54 000 m = 54 km."
-    },
-    {
-      "stable_key": "flow-rate-example",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Worked example: convert a volume rate",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Water flows at 0.018 cubic metres per second. Express the rate in litres per minute. Use 1 cubic metre = 1000 litres."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
+              "latex": "12 \\times 3.6 = 12 \\times 3 + 12 \\times 0.6 = 36 + 7.2 = 43.2 \\text{ km/h}"
+            },
             {
               "type": "text",
-              "text": "Convert cubic metres to litres."
+              "text": "Why: in 1 hour, 12 m/s gives "
             },
             {
-              "type": "display_math",
-              "latex": "0.018\\times1000=18\\text{ L/s}"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
+              "type": "inline_math",
+              "latex": "12 \\times 3600 = 43200"
+            },
             {
               "type": "text",
-              "text": "Convert the per-second rate to a per-minute rate."
-            },
-            {
-              "type": "display_math",
-              "latex": "18\\times60=1080\\text{ L/min}"
+              "text": " m, which is 43.2 km."
             }
           ]
         }
       ],
-      "verification_note": "Dividing 1080 L/min by 60 gives 18 L/s, which is 0.018 cubic metres per second."
+      "verification_note": "(a) 25 m/s × 3.6 = 90 km/h, back to the start. (b) 43.2 ÷ 3.6 = 432 ÷ 36 = 12 m/s. In both parts the km/h number is the bigger one, as it must be."
     },
     {
       "stable_key": "speed-conversion-recall",
-      "position": 6,
+      "position": 4,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: km/h to m/s",
       "prompt": [
         {
           "type": "text",
-          "text": "Express 12.5 m/s in kilometres per hour."
+          "text": "A fast train travels at 162 km/h. Express this speed in m/s. You may type the unit m/s or leave it out, for example 20 or 20 m/s."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
         "canonical_answer": "45",
-        "canonical_latex": "45\\text{ km/h}",
+        "canonical_latex": "45\\text{ m/s}",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "m/s",
+          "accepted": [
+            "m/s",
+            "metres per second"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Divide by 3.6: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "162 \\div 3.6 = 1620 \\div 36 = 45"
+        },
+        {
+          "type": "text",
+          "text": " m/s. Or: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "162 \\times \\frac{5}{18} = 9 \\times 5 = 45"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "45 \\times 3.6 = 162"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 583.2, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "162 \\times 3.6"
+        },
+        {
+          "type": "text",
+          "text": ", which goes the wrong way. A speed in m/s must be the smaller number. Another is 2.7, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "162 \\div 60"
+        },
+        {
+          "type": "text",
+          "text": ", which changes hours to minutes but leaves the kilometres."
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-02-example-2",
+      "position": 5,
+      "type": "worked_example",
+      "title": "Example 2: per minute and per second",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Answer all three parts.\n(a) A robot moves at 4.5 m/s. Express its speed in metres per minute.\n(b) A cart moves at 960 m/min. Express its speed in m/s.\n(c) A drone flies at 2.1 km/min. Express its speed in m/s."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Only the bottom unit changes. One minute is 60 seconds, so in a minute the robot goes 60 times as far."
+            },
+            {
+              "type": "display_math",
+              "latex": "4.5 \\times 60 = 270 \\text{ m/min}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Only the bottom unit changes. In one second the cart goes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{60}"
+            },
+            {
+              "type": "text",
+              "text": " of its distance in a minute."
+            },
+            {
+              "type": "display_math",
+              "latex": "960 \\div 60 = 16 \\text{ m/s}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Both units change. Top: 2.1 km is 2100 m. Bottom: per minute to per second, divide by 60."
+            },
+            {
+              "type": "display_math",
+              "latex": "2.1 \\text{ km/min} = 2100 \\text{ m/min} = 2100 \\div 60 = 35 \\text{ m/s}"
+            },
+            {
+              "type": "text",
+              "text": "By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2100 \\div 60 = 210 \\div 6 = 35"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 270 ÷ 60 = 4.5 m/s. (b) 16 × 60 = 960 m/min. (c) 35 m/s × 60 = 2100 m in a minute, which is 2.1 km. Per minute is always the bigger number, because a minute is longer than a second."
+    },
+    {
+      "stable_key": "n4-02-check-minute",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Quick check: metres per minute to km/h",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A delivery trolley moves at 350 m/min. Express its speed in km/h. You may type the unit km/h or leave it out, for example 50 or 50 km/h."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "21",
+        "canonical_latex": "21\\text{ km/h}",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -181,25 +345,661 @@
             "km/h",
             "kilometres per hour"
           ],
-          "required": true
+          "required": false
         }
       },
       "feedback": [
         {
           "type": "text",
-          "text": "Multiply 12.5 by 3.6. The converted speed is 45 km/h."
+          "text": "Bottom unit: per minute to per hour, multiply by 60. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "350 \\times 60 = 21000"
+        },
+        {
+          "type": "text",
+          "text": " m/h. Top unit: 21000 m is 21 km. So the speed is 21 km/h. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "21000 \\div 60 = 350"
+        },
+        {
+          "type": "text",
+          "text": " m in each minute. A common wrong answer is 21000, which leaves the metres. Another is 5.83, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "350 \\div 60"
+        },
+        {
+          "type": "text",
+          "text": ", which divides when it should multiply."
         }
       ]
     },
     {
-      "stable_key": "rate-conversion-summary",
+      "stable_key": "n4-02-other-rates",
       "position": 7,
-      "type": "summary",
-      "title": "Method checklist",
+      "type": "explanation",
+      "title": "Other rates: litres, centimetres and hours",
       "blocks": [
         {
           "type": "text",
-          "text": "Write the original rate with units, convert every numerator and denominator unit, cancel units explicitly, and reverse the conversion as a check. Use \u00d73.6 from m/s to km/h and \u00f73.6 in the opposite direction."
+          "text": "The same method works for every rate. Change the top unit, then the bottom unit.\n\nLitres and millilitres: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 \\text{ litre} = 1000 \\text{ ml}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "2400 \\text{ ml/min} = 2.4 \\text{ litres per minute}, \\qquad 0.6 \\text{ litres per second} = 600 \\text{ ml/s}"
+        },
+        {
+          "type": "text",
+          "text": "Centimetres and metres: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 \\text{ m} = 100 \\text{ cm}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "350 \\text{ cm/s} = 3.5 \\text{ m/s}"
+        },
+        {
+          "type": "text",
+          "text": "Per second to per hour: multiply by 3600. Per hour to per second: divide by 3600.\n\nA large answer. Some answers are big numbers, such as 12600. Type them with no spaces, commas or dots between the digits.\n\nIf a question uses a unit you do not know, it must give you the link, for example \"1 cubic metre = 1000 litres\". Use the link in the same way."
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-02-example-3",
+      "position": 8,
+      "type": "worked_example",
+      "title": "Example 3: flow rates and other units",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Answer all three parts.\n(a) A tap gives 1.5 litres per second. Express this rate in litres per minute.\n(b) A belt moves at 750 cm/s. Express this speed in m/s.\n(c) A drip gives 36 ml of water each second. Express this rate in litres per hour."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Bottom unit only: per second to per minute, multiply by 60."
+            },
+            {
+              "type": "display_math",
+              "latex": "1.5 \\times 60 = 90 \\text{ litres per minute}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Top unit only: 100 cm is 1 m, so divide by 100."
+            },
+            {
+              "type": "display_math",
+              "latex": "750 \\div 100 = 7.5 \\text{ m/s}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Bottom unit: per second to per hour, multiply by 3600."
+            },
+            {
+              "type": "display_math",
+              "latex": "36 \\times 3600 = 129600 \\text{ ml per hour}"
+            },
+            {
+              "type": "text",
+              "text": "Top unit: 1000 ml is 1 litre, so divide by 1000."
+            },
+            {
+              "type": "display_math",
+              "latex": "129600 \\div 1000 = 129.6 \\text{ litres per hour}"
+            },
+            {
+              "type": "text",
+              "text": "By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "36 \\times 3600 = 36 \\times 36 \\times 100 = 1296 \\times 100 = 129600"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 90 litres in 60 seconds is 90 ÷ 60 = 1.5 litres each second. (b) 7.5 m = 750 cm. (c) 129.6 litres = 129600 ml, and 129600 ÷ 3600 = 36 ml each second."
+    },
+    {
+      "stable_key": "n4-02-check-flow",
+      "position": 9,
+      "type": "active_recall",
+      "title": "Quick check: litres per hour",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A pump moves 3.5 litres of water per second. Express this rate in litres per hour. Type the number only, with no spaces, commas or dots between the digits, for example 7200."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "12600",
+        "canonical_latex": "12600",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Per second to per hour: multiply by 3600. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3.5 \\times 3600 = 3 \\times 3600 + 0.5 \\times 3600 = 10800 + 1800 = 12600"
+        },
+        {
+          "type": "text",
+          "text": " litres per hour. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12600 \\div 3600 = 3.5"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 210, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3.5 \\times 60"
+        },
+        {
+          "type": "text",
+          "text": ", which gives litres per minute. Another is 0.00097, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3.5 \\div 3600"
+        },
+        {
+          "type": "text",
+          "text": ", which divides when it should multiply."
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-02-example-4",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 4: change the units, then find a distance or a time",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Answer both parts.\n(a) A cyclist rides at 4 m/s for 25 minutes. Find the distance in km.\n(b) A belt moves at 600 m/min. How many seconds does it take to move a box 2.5 km?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The speed is per second, so change the time to seconds: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "25 \\times 60 = 1500"
+            },
+            {
+              "type": "text",
+              "text": " s."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{distance} = 4 \\times 1500 = 6000 \\text{ m} = 6 \\text{ km}"
+            },
+            {
+              "type": "text",
+              "text": "Why change the time, not the speed: either way works, but the units must match. m/s needs seconds."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Change the distance to metres: 2.5 km is 2500 m. The speed is per minute, so find the time in minutes first."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{time} = \\frac{2500}{600} = \\frac{25}{6} \\text{ min}"
+            },
+            {
+              "type": "text",
+              "text": "Change minutes to seconds: multiply by 60."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{25}{6} \\times 60 = 25 \\times 10 = 250 \\text{ s}"
+            },
+            {
+              "type": "text",
+              "text": "Or change the speed first: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "600 \\div 60 = 10"
+            },
+            {
+              "type": "text",
+              "text": " m/s, so the time is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2500 \\div 10 = 250"
+            },
+            {
+              "type": "text",
+              "text": " s."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 6000 m in 1500 s is 6000 ÷ 1500 = 4 m/s. (b) In 250 s the belt moves 10 × 250 = 2500 m = 2.5 km."
+    },
+    {
+      "stable_key": "n4-02-example-5",
+      "position": 11,
+      "type": "worked_example",
+      "title": "Example 5: compare speeds in different units",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Answer both parts.\n(a) Car A travels at 81 km/h. Car B travels at 24 m/s. Which car is faster, and by how many m/s?\n(b) A go-kart covers 1.5 km in 75 seconds. Find its average speed in km/h."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Write both speeds in the same unit. Change Car A to m/s."
+            },
+            {
+              "type": "display_math",
+              "latex": "81 \\div 3.6 = 810 \\div 36 = 22.5 \\text{ m/s}"
+            },
+            {
+              "type": "text",
+              "text": "Car B is faster, by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "24 - 22.5 = 1.5"
+            },
+            {
+              "type": "text",
+              "text": " m/s.\nWhy change first: 81 is bigger than 24, but the units are different. You can only compare numbers in the same unit."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Find the speed in m/s first, then change it to km/h."
+            },
+            {
+              "type": "display_math",
+              "latex": "1.5 \\text{ km} = 1500 \\text{ m}, \\qquad \\frac{1500}{75} = 20 \\text{ m/s}, \\qquad 20 \\times 3.6 = 72 \\text{ km/h}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 24 m/s × 3.6 = 86.4 km/h, which is more than 81 km/h, so Car B is faster. (b) At 72 km/h the kart goes 72 km in 3600 s, so in 75 s it goes 72 × 75 ÷ 3600 = 1.5 km."
+    },
+    {
+      "stable_key": "n4-02-check-bird",
+      "position": 12,
+      "type": "active_recall",
+      "title": "Quick check: a speed from km and minutes",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A bird flies 1.8 km in 2 minutes. Find its average speed in m/s. You may type the unit m/s or leave it out, for example 20 or 20 m/s."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "15",
+        "canonical_latex": "15\\text{ m/s}",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "m/s",
+          "accepted": [
+            "m/s",
+            "metres per second"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Change both units first. 1.8 km is 1800 m, and 2 minutes is 120 s. Speed "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 1800 \\div 120 = 15"
+        },
+        {
+          "type": "text",
+          "text": " m/s. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 \\times 120 = 1800"
+        },
+        {
+          "type": "text",
+          "text": " m. A common wrong answer is 0.9, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.8 \\div 2"
+        },
+        {
+          "type": "text",
+          "text": ", which gives km per minute. Another is 900, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1800 \\div 2"
+        },
+        {
+          "type": "text",
+          "text": ", which gives metres per minute."
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-02-example-6",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): the length of a train",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A train goes past a man who stands next to the track. It takes 9 seconds to pass him, from the moment the front reaches him to the moment the back passes him. The same train passes completely through a tunnel 360 m long in 33 seconds, from the moment its front enters to the moment its back leaves. The speed of the train does not change.\n(a) Find the speed of the train in km/h.\n(b) Find the length of the train."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Think about the front of the train.\nTo pass the man, the front must move the length of the train.\nTo pass through the tunnel, the front must move the length of the tunnel and then the length of the train, so the back can leave."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The tunnel takes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "33 - 9 = 24"
+            },
+            {
+              "type": "text",
+              "text": " seconds longer than the man. In those 24 seconds the front moves the extra 360 m of the tunnel."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{speed} = \\frac{360}{24} = 15 \\text{ m/s}, \\qquad 15 \\times 3.6 = 54 \\text{ km/h}"
+            },
+            {
+              "type": "text",
+              "text": "Why subtract: both times include one train length. The difference is only the tunnel."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) In 9 seconds the front moves one train length."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{length} = 15 \\times 9 = 135 \\text{ m}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Through the tunnel the front moves 360 + 135 = 495 m, and 495 ÷ 15 = 33 seconds, as in the question. Passing the man: 135 ÷ 15 = 9 seconds."
+    },
+    {
+      "stable_key": "n4-02-mistakes",
+      "position": 14,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: changing only one unit.\nWrong working: \"54 km/h = 54000 m/s.\"\nWhy it is wrong: the kilometres became metres, but the hours are still hours. 54000 m/h is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "54000 \\div 3600 = 15"
+        },
+        {
+          "type": "text",
+          "text": " m/s.\nHow to spot it: write both units after every step.\n\nMistake 2: using 3.6 the wrong way.\nWrong working: \"162 km/h = "
+        },
+        {
+          "type": "inline_math",
+          "latex": "162 \\times 3.6 = 583.2"
+        },
+        {
+          "type": "text",
+          "text": " m/s.\"\nWhy it is wrong: a second is shorter than an hour, so the m/s number must be smaller. Divide: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "162 \\div 3.6 = 45"
+        },
+        {
+          "type": "text",
+          "text": " m/s.\nHow to spot it: km/h is always the bigger number.\n\nMistake 3: multiplying instead of dividing by 60.\nWrong working: \"960 m/min = "
+        },
+        {
+          "type": "inline_math",
+          "latex": "960 \\times 60"
+        },
+        {
+          "type": "text",
+          "text": " m/s.\"\nWhy it is wrong: in one second the cart goes less than in one minute. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "960 \\div 60 = 16"
+        },
+        {
+          "type": "text",
+          "text": " m/s.\nHow to spot it: a smaller bottom unit gives a smaller number.\n\nMistake 4: the wrong number of seconds in an hour.\nWrong working: \"1 h = 360 s\" or \"1 h = 100 min\".\nWhy it is wrong: 1 h = 60 min, and 1 min = 60 s, so 1 h = 3600 s.\nHow to spot it: 3600 = 60 × 60.\n\nMistake 5: the wrong link between units.\nWrong working: \"1 km = 100 m\" or \"1 m = 1000 cm\".\nWhy it is wrong: 1 km = 1000 m, 1 m = 100 cm and 1 litre = 1000 ml.\nHow to spot it: \"kilo\" means 1000 and \"centi\" means one hundredth.\n\nMistake 6: comparing numbers with different units.\nWrong working: \"81 km/h is faster than 24 m/s, because 81 is bigger.\"\nWhy it is wrong: 24 m/s is 86.4 km/h. Change to the same unit first.\nHow to spot it: never compare two numbers until their units match.\n\nMistake 7: mixing units in distance = speed × time.\nWrong working: \"4 m/s for 25 minutes is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 25 = 100"
+        },
+        {
+          "type": "text",
+          "text": " m.\"\nWhy it is wrong: m/s needs the time in seconds. 25 minutes is 1500 s, so the distance is 6000 m.\nHow to spot it: the time unit must match the bottom unit of the speed.\n\nMistake 8: forgetting the length of the train.\nWrong working: \"A train passes through a 360 m tunnel at 15 m/s, so it takes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360 \\div 15 = 24"
+        },
+        {
+          "type": "text",
+          "text": " s.\"\nWhy it is wrong: the back of the train must leave the tunnel too. The front moves the tunnel length and the train length.\nHow to spot it: follow one point of the train, such as the front, from start to end."
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-02-exam-tips",
+      "position": 15,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Express in\" or \"convert to\": the speed stays the same, only the units change.\n• \"Passes a pole\" or \"passes a person\": the front moves one train length.\n• \"Passes completely through\" or \"crosses completely\": the front moves the tunnel (or bridge) length plus the train length.\n• Look at the unit asked for in the answer: km/h, m/s, m/min or km.\n\nLayout. Write the units in every line: \"2.1 km/min = 2100 m/min = 35 m/s\". Change one unit in each step.\n\nCheck your answer by hand:\n1. Do the change backwards. 25 m/s × 3.6 = 90 km/h.\n2. Check the size: a smaller bottom unit gives a smaller number; a smaller top unit gives a bigger number.\n3. Remember the table: 18 km/h = 5 m/s, 36 km/h = 10 m/s, 72 km/h = 20 m/s.\n4. To divide by 3.6, multiply by 10 and divide by 36, or multiply by 5 and divide by 18.\n\nTyping answers. Type a speed with or without its unit, for example 45 or 45 m/s. Do not type a different unit from the one asked for. Type a big number with no spaces, commas or dots, for example 12600. For a decimal, type a point, for example 7.5."
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-02-check-challenge",
+      "position": 16,
+      "type": "active_recall",
+      "title": "Challenge check: a train and a platform",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A train takes 12 seconds to pass a lamp post. It takes 32 seconds to pass completely along a platform 300 m long. Its speed does not change. Find the length of the train, in metres. You may type the unit m or leave it out, for example 100 or 100 m."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "180",
+        "canonical_latex": "180\\text{ m}",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "m",
+          "accepted": [
+            "m",
+            "metres"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Both times include one train length. The platform takes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "32 - 12 = 20"
+        },
+        {
+          "type": "text",
+          "text": " seconds longer, so the train moves 300 m in 20 s. Its speed is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "300 \\div 20 = 15"
+        },
+        {
+          "type": "text",
+          "text": " m/s. Passing the lamp post, the front moves one train length in 12 s: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 \\times 12 = 180"
+        },
+        {
+          "type": "text",
+          "text": " m. Check: along the platform the front moves "
+        },
+        {
+          "type": "inline_math",
+          "latex": "300 + 180 = 480"
+        },
+        {
+          "type": "text",
+          "text": " m, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "480 \\div 15 = 32"
+        },
+        {
+          "type": "text",
+          "text": " s. A common wrong answer is 300, the length of the platform. Another is 112.5, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{300}{32} \\times 12"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets that the 32 seconds include the train length."
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-02-summary",
+      "position": 17,
+      "type": "summary",
+      "title": "Summary: changing the units of a rate on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A rate has a top unit and a bottom unit. Change them one at a time. The speed stays the same.\n\nLinks: 1 km = 1000 m, 1 m = 100 cm, 1 litre = 1000 ml, 1 h = 60 min, 1 min = 60 s, 1 h = 3600 s."
+        },
+        {
+          "type": "display_math",
+          "latex": "1 \\text{ m/s} = 3.6 \\text{ km/h}"
+        },
+        {
+          "type": "text",
+          "text": "m/s to km/h: multiply by 3.6. km/h to m/s: divide by 3.6, which is the same as multiplying by 10 and dividing by 36.\n\nSize check: a smaller top unit gives a bigger number. A smaller bottom unit gives a smaller number.\n\nBefore you use distance = speed × time, make the units match: m/s with seconds, km/h with hours.\n\nCompare speeds only in the same unit.\n\nTrains: passing a pole, the front moves one train length. Passing through a tunnel, it moves the tunnel length plus the train length.\n\nCheck by changing back, for example 45 m/s × 3.6 = 162 km/h."
         }
       ]
     }
@@ -208,9 +1008,9 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-12T13:00:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Awaiting Mathematics and editorial review."
+    "review_notes": "Revision 3: full lesson notes rewritten to the pilot standard (December 2026), building on N4 Lesson 1 and N1 (decimals by hand). Every conversion changes the top unit and the bottom unit one at a time; the 3.6 link is explained, and dividing by 3.6 is done by hand as multiplying by 10 and dividing by 36, or as multiplying by 5 and dividing by 18. Cubic metres are not used, because volume comes in G5. The check speed-conversion-recall keeps its stable key with a new question. No diagram: the conversion tables are KaTeX arrays, and the chart templates do not draw a train in a tunnel, so the text describes it step by step. Awaiting founder approval and Mathematics and editorial review."
   }
 }
