@@ -384,7 +384,8 @@ def validate_english_foundation(root: Path, *, publish: bool = False) -> English
                 _issue(report, "error", "passage_pin_checksum", path, ref.stable_key)
             _validate_cloze_markers(question, passage, path, report)
         _validate_short_text_determinism(question, path, report)
-        if publish and question.status not in {"reviewed", "published"}:
+        # A retired question is never served, so it needs no review before a publish.
+        if publish and question.status not in {"reviewed", "published", "retired"}:
             _issue(report, "error", "question_review_required", path, question.stable_key)
         report.questions.append(question)
 

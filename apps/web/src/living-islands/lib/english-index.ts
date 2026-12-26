@@ -12,19 +12,19 @@ const I = index as unknown as EnglishIndex;
 const WRITTEN: ReadonlySet<string> = new Set(I.written);
 
 export const ENGLISH_INDEX_SOURCE = I.source;
-/** The catalogue's modules (E0 to E9) with their lessons, as in lib/english-course.ts ENGLISH_MODULES. */
+/** The catalogue's modules (E0 to E6 and E8) with their lessons, as in lib/english-course.ts ENGLISH_MODULES. */
 export const ENGLISH_MODULES: CatalogueModule[] = I.modules;
 
 export function englishModule(code: string): CatalogueModule | undefined {
   return ENGLISH_MODULES.find((m) => m.module_code === code);
 }
 
-/** True when the lesson is written (15 of 51 on 2 Nov); the rest are still being written by William's team. */
+/** True when the lesson is written in the static copy; the rest come from the English API. */
 export const lessonWritten = (stableKey: string) => WRITTEN.has(stableKey);
 
 /** Short subtitles for the harbour stops (decided 3 Nov 2026: a small subtitle under the code and title,
  * tested with students). DRAFT wording by Claude, for William to check (W75). */
 export const MODULE_NICKNAME: Record<string, string> = {
   E0: "Know the Paper", E1: "Word Detective", E2: "Sentence Builder", E3: "Story Gaps", E4: "Missing Words",
-  E5: "Passage Map", E6: "Plan It", E7: "Build Paragraphs", E8: "Sharpen Language", E9: "Write Under Time",
+  E5: "Passage Map", E6: "Essay Writing", E8: "Sharpen Language",
 };

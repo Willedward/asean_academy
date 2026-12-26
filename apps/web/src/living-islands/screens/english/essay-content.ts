@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------------------------------------
- * Essay writing content for E6 to E9.
+ * Essay writing content for E6 (Essay Writing) and E8.
  *   PROMPTS      William's own practice prompts, word for word, from his E6.1 and E9.1 questions
  *                (content/english-course.json: ex-l1-001, ex-l1-004, ex-l1-007, ex-l1-010, ex-l1-011).
  *   CRITERIA     the five criteria of the draft rubric (English plan v2, section 6.2), with short student labels.
@@ -84,9 +84,7 @@ export const CHECKPOINT_PROMPTS: [string, string] = ["connection", "community"];
  * Only the three practice prompts are used here (the checkpoint's two are kept back), so stops share them for now. */
 export const MODULE_PROMPTS: Record<string, [string, string]> = {
   E6: ["blog", "newsletter"],
-  E7: ["groupHabit", "blog"],
   E8: ["newsletter", "groupHabit"],
-  E9: ["groupHabit", "newsletter"],
 };
 export const ESSAY_MODULES = Object.keys(MODULE_PROMPTS);
 export function promptsFor(code: string): EssayPrompt[] {

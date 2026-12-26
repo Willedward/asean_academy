@@ -43,22 +43,28 @@ def changed(catalogue):
     return clone
 
 
-def test_all_596_english_records_are_reviewable_and_still_require_humans(catalogue):
+def test_all_743_english_records_are_reviewable_and_still_require_humans(catalogue):
     items = english(catalogue)
     assert Counter(item.kind for item in items) == {
-        "english_lesson": 51,
-        "english_question": 450,
+        "english_lesson": 44,
+        "english_question": 490,  # includes 27 retired E6/E7/E9 items (Essay Writing island)
         "english_passage": 142,
-        "english_checkpoint_form": 20,
+        "english_checkpoint_form": 16,
         "english_assessment_form": 7,  # baseline, endline, reserve, mocks A–D
-        "english_essay_prompt": 33,  # 25 practice + 8 mock-only
+        "english_essay_prompt": 43,  # 35 practice + 8 mock-only
         "english_essay_rubric": 1,
     }
+    retired = 0
     for item in items:
         row = ContentReviewItemResponse.model_validate(_serialize_item(item, {}, {}))
-        assert row.source_status == "draft"
-        assert row.review_state == "unreviewed"
+        if row.source_status == "retired":
+            retired += 1
+            assert row.review_state == "retired"
+        else:
+            assert row.source_status == "draft"
+            assert row.review_state == "unreviewed"
         assert not row.can_request_publication
+    assert retired == 27
 
 
 @pytest.mark.parametrize("dependency", ["question", "passage", "profile", "revision"])
