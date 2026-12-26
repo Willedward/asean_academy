@@ -298,8 +298,9 @@ def test_all_sec2_g4_g5_questions_and_lessons_regenerate_and_validate(repository
             assert _findings_from_memory(diagram, None) == []
             rendered += 1
     # g4-lesson-01 also draws a shorter side and a rectangle diagonal, g4-lesson-02 a triangle
-    # from its sides, and g4-lesson-03 its sine and cosine worked examples, from stored inputs.
-    assert rendered == 11
+    # from its sides, and g4-lesson-03 its sine and cosine worked examples, an angle of elevation
+    # and two points of observation, from stored inputs.
+    assert rendered == 13
 
 
 def _findings_from_memory(diagram, context):
