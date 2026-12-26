@@ -127,7 +127,7 @@ export const sampleLessons: LessonSummary[] = [
   { key: "n1-lesson-01", position: 1, title: "Primes and prime factorisation", minutes: 25, questionCount: 3, state: "proficient", stars: 2, href: lessonHref },
   { key: "n1-lesson-02", position: 2, title: "HCF, LCM, squares, cubes and roots", minutes: 35, questionCount: 4, state: "practising", stars: 1, href: lessonHref },
   { key: "n1-lesson-03", position: 3, title: "Number sets and operations", minutes: 35, questionCount: 4, state: "ready", stars: 0, xpAvailable: 60, href: preview("lesson-in-review") },
-  { key: "n1-lesson-04", position: 4, title: "Calculator calculations", minutes: 20, questionCount: 2, state: "locked", stars: 0, href: lessonHref, lockedReason: "Finish Lesson 3 to open" },
+  { key: "n1-lesson-04", position: 4, title: "Calculations by hand", minutes: 20, questionCount: 2, state: "locked", stars: 0, href: lessonHref, lockedReason: "Finish Lesson 3 to open" },
   { key: "n1-lesson-05", position: 5, title: "Number lines and ordering", minutes: 25, questionCount: 2, state: "locked", stars: 0, href: lessonHref, lockedReason: "Finish Lesson 3 to open" },
   { key: "n1-lesson-06", position: 6, title: "Inequalities", minutes: 20, questionCount: 1, state: "locked", stars: 0, href: lessonHref, lockedReason: "Finish Lesson 3 to open" },
   { key: "n1-lesson-07", position: 7, title: "Approximation and estimation", minutes: 30, questionCount: 3, state: "locked", stars: 0, href: lessonHref, lockedReason: "Finish Lesson 3 to open" },

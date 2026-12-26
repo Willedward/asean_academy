@@ -4,7 +4,7 @@ import { GAT_LESSONS } from "./lib/gat-curriculum-data";
 import type { EnglishModule, GatRule, MathsIsland } from "./types";
 
 export const ISLANDS: Omit<MathsIsland, "state" | "lessonsDone">[] = [
-  { key: "n1", n: 1, level: 1, code: "N1", title: "Numbers and their operations", lessons: ["Primes and prime factorisation", "HCF, LCM, squares, cubes and roots", "Number sets and operations", "Calculator calculations", "Number lines and ordering", "Inequalities", "Approximation and estimation"] },
+  { key: "n1", n: 1, level: 1, code: "N1", title: "Numbers and their operations", lessons: ["Primes and prime factorisation", "HCF, LCM, squares, cubes and roots", "Number sets and operations", "Calculations by hand", "Number lines and ordering", "Inequalities", "Approximation and estimation"] },
   { key: "n2", n: 2, level: 1, code: "N2", title: "Ratio and proportion", lessons: ["Ratios involving rational numbers", "Writing a ratio in its simplest form", "Problems involving ratio"] },
   { key: "n3", n: 3, level: 1, code: "N3", title: "Percentage", lessons: ["Expressing one quantity as a percentage of another", "Comparing two quantities by percentage", "Percentages greater than 100%", "Increasing or decreasing a quantity by a given percentage, including the concept of percentage point", "Reverse percentages", "Problems involving percentages"] },
   { key: "n4", n: 4, level: 1, code: "N4", title: "Rate and speed", lessons: ["Concepts of average rate, speed, constant speed and average speed", "Conversion of units such as kilometres per hour to metres per second", "Problems involving rate and speed"] },

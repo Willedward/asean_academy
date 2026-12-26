@@ -53,7 +53,7 @@ const recheckUnitLessons: OutcomeResult[] = outcomeTitles.map((row, i) => ({
 const recheck: RecheckInfo = {
   lessons: [
     { position: 3, title: "Number sets and operations" },
-    { position: 4, title: "Calculator calculations" },
+    { position: 4, title: "Calculations by hand" },
   ],
   questionCount: 5,
   minutes: 8,
