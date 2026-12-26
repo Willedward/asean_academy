@@ -1696,7 +1696,7 @@
             },
             {
               "type": "text",
-              "text": "Why it is only 6 cm: a cylinder is three times a cone with the same base and height. So the water fills one third of the 18 cm."
+              "text": "Why it is only 6 cm: the cylinder's radius, 6 cm, is the same as the radius of the water surface, so the cylinder and the water cone have the same base. A cylinder holds three times as much as a cone with the same base and height, so the water reaches one third of the 18 cm."
             }
           ]
         },
@@ -2068,7 +2068,7 @@
         },
         {
           "type": "text",
-          "text": ". A common wrong answer is 72, which forgets the "
+          "text": ". A common wrong answer is 8, which forgets the "
         },
         {
           "type": "inline_math",
@@ -2076,7 +2076,47 @@
         },
         {
           "type": "text",
-          "text": " in the cone ("
+          "text": " in the cone: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi \\times 9 \\times 4 = 36\\pi"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "288 \\div 36 = 8"
+        },
+        {
+          "type": "text",
+          "text": ". Another is 72, which uses "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r"
+        },
+        {
+          "type": "text",
+          "text": " instead of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r^2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{3} \\times \\pi \\times 3 \\times 4 = 4\\pi"
+        },
+        {
+          "type": "text",
+          "text": ", and "
         },
         {
           "type": "inline_math",
@@ -2084,23 +2124,7 @@
         },
         {
           "type": "text",
-          "text": "). Another is 8, which compares only the radii ("
-        },
-        {
-          "type": "inline_math",
-          "latex": "6 \\div 3 = 2"
-        },
-        {
-          "type": "text",
-          "text": ", "
-        },
-        {
-          "type": "inline_math",
-          "latex": "2^3 = 8"
-        },
-        {
-          "type": "text",
-          "text": "): the cones are not similar to the sphere."
+          "text": "."
         }
       ]
     },
@@ -3273,7 +3297,7 @@
       "kind": "geometry",
       "format": "svg",
       "path": "assets/g5-lesson-06-liquid-r5.svg",
-      "alt_text": "Conical container held with its vertex pointing down, height h = 24 cm. Liquid fills 0.421875 of the volume and forms a smaller cone at the tip; its depth is marked but not given. Not drawn to scale.",
+      "alt_text": "Conical container held with its vertex pointing down, height h = 24 cm, rim radius r = 8 cm. Liquid fills 27/64 of the volume and forms a smaller cone at the tip; its depth is marked but not given. The cone and the depth are drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-mensuration-svg-v2",
         "diagram_kind": "inverted_cone_liquid",
@@ -3284,9 +3308,15 @@
             "value": 24,
             "unit": "cm"
           },
-          "volume_fraction": 0.421875
+          "radius": {
+            "value": 8,
+            "unit": "cm"
+          },
+          "volume_fraction": 0.421875,
+          "volume_fraction_text": "27/64",
+          "draw_true_depth": true
         },
-        "not_to_scale": true,
+        "not_to_scale": false,
         "dimensions": {
           "height": {
             "value": 24,
@@ -3322,52 +3352,60 @@
         ],
         "viewbox": [
           600.0,
-          477.0
+          526.0
         ],
         "points": {
           "O": [
             270.0,
-            86.8
+            136.0
           ],
           "V": [
             270.0,
-            386.8
+            436.0
           ],
           "L": [
-            150.0,
-            86.8
+            170.0,
+            136.0
           ],
           "R": [
-            390.0,
-            86.8
+            370.0,
+            136.0
+          ],
+          "dim-OR-1": [
+            270.0,
+            86.0
+          ],
+          "dim-OR-2": [
+            370.0,
+            86.0
           ],
           "W": [
             270.0,
-            200.8
+            211.0
           ],
           "WL": [
-            195.6,
-            200.8
+            195.0,
+            211.0
           ],
           "WR": [
-            344.4,
-            200.8
+            345.0,
+            211.0
           ],
           "dim-OV-1": [
-            418.0,
-            86.8
+            398.0,
+            136.0
           ],
           "dim-OV-2": [
-            418.0,
-            386.8
+            398.0,
+            436.0
           ],
           "dim-WV-1": [
-            155.6,
-            200.8
+            155.0,
+            211.0
           ],
           "dim-WV-2": [
-            155.6,
-            386.8
+            155.0,
+            436.0
           ]
         },
         "segments": [
@@ -3393,6 +3431,20 @@
             "role": "edge"
           },
           {
+            "key": "OR",
+            "from": "O",
+            "to": "R",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "dim-OR",
+            "from": "dim-OR-1",
+            "to": "dim-OR-2",
+            "hidden": false,
+            "role": "dimension"
+          },
+          {
             "key": "dim-OV",
             "from": "dim-OV-1",
             "to": "dim-OV-2",
@@ -3410,17 +3462,30 @@
         "ellipses": {
           "base": {
             "center": "O",
-            "rx": 120.0,
-            "ry": 40.8
+            "rx": 100.0,
+            "ry": 34.0
           },
           "liquid": {
             "center": "W",
-            "rx": 74.4,
-            "ry": 25.3
+            "rx": 75.0,
+            "ry": 25.5
           }
         },
-        "right_angles": [],
+        "right_angles": [
+          {
+            "vertex": "O",
+            "arms": [
+              "V",
+              "R"
+            ],
+            "marker_size": 16
+          }
+        ],
         "dimension_lines": [
+          {
+            "segment": "dim-OR",
+            "measures": "OR"
+          },
           {
             "segment": "dim-OV",
             "measures": "OV"
@@ -3431,6 +3496,10 @@
           }
         ],
         "labels": [
+          {
+            "text": "r = 8 cm",
+            "target": "segment:OR"
+          },
           {
             "text": "h = 24 cm",
             "target": "segment:OV"
@@ -3500,12 +3569,12 @@
         ],
         "min_phone_font_px": 13.13,
         "drawn_to_scale": {
-          "liquid_depth": false
+          "liquid_depth": true
         }
       },
-      "sha256": "ed6fe8ee1c29d120bdec44b6763d0271d0ba4c2a66213e293cc05d0cebfbeb14",
+      "sha256": "586030dcb2aee2b395d8a2003b76d23941465f02149a8ccc1bf99b99b26668c6",
       "width": 600,
-      "height": 477
+      "height": 526
     }
   ]
 }

@@ -777,6 +777,19 @@ def histogram(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
         builder.text(str(inputs["x_label"]), (left + right) / 2, bottom + 78, size=25)
     for index, (start, end, height) in enumerate(zip(starts, ends, heights, strict=True)):
         x, x2 = x_scale(start), x_scale(end)
+        if height is None and inputs.get("unknown_style") == "question_mark":
+            # Opt-in: no outline at all, so the empty class cannot be read as a height on the
+            # scale. The mark sits flat on the axis and only a "?" shows the missing bar.
+            builder.mark(
+                f"bin-{index}",
+                "missing-histogram-bin",
+                "unknown",
+                "rect",
+                {"x": x, "y": bottom, "width": x2 - x, "height": 0},
+                style={"fill": "none", "stroke": "none"},
+            )
+            builder.text("?", (x + x2) / 2, bottom - 24, size=36)
+            continue
         if height is None:
             builder.mark(
                 f"bin-{index}",

@@ -324,6 +324,19 @@ def test_dot_plot_can_name_its_axis_without_moving_the_dots():
     assert named.generation_spec["chart_ticks"] == plain.generation_spec["chart_ticks"]
 
 
+def test_histogram_can_show_an_unknown_bin_as_a_question_mark_only():
+    bins = [{"start": 0, "end": 5, "height": 2}, {"start": 5, "end": 15, "height": None}]
+    base = {"bins": bins, "y_max": 6, "tick_step": 1, "y_label": "Frequency density"}
+    outlined = charts.histogram(base)
+    plain = charts.histogram({**base, "unknown_style": "question_mark"})
+    assert "stroke-dasharray" in outlined.svg
+    assert "stroke-dasharray" not in plain.svg
+    missing = plain.generation_spec["chart_marks"][-1]
+    assert missing["kind"] == "missing-histogram-bin"
+    assert float(missing["geometry"]["height"]) == 0
+    assert findings(plain) == []
+
+
 def test_horizontal_scale_declares_x_ticks():
     diagram = charts.vertical_scale({"ticks": [2019, 2020, 2023], "orientation": "horizontal"})
 
