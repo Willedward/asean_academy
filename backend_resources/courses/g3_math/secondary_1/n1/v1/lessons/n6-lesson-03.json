@@ -1,40 +1,260 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "n6-lesson-03",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n6",
   "position": 3,
   "status": "draft",
   "title": "Linear functions y = ax + b",
-  "summary": "Interpret, evaluate and determine linear functions using their rate of change and constant term.",
+  "summary": "Read the rate a and the starting value b in y = ax + b, use a linear function forwards and backwards with negative and fraction values, find the function from two pairs, and explain what a and b mean in a real situation.",
   "outcomes": [
     "6.3"
   ],
   "prerequisite_lessons": [
     "n6-lesson-02"
   ],
-  "estimated_minutes": 50,
+  "estimated_minutes": 55,
   "objectives": [
-    "Interpret a and b in a linear function y = ax + b.",
-    "Evaluate a function for a given input and solve for an input from an output.",
-    "Determine a linear function from two input-output pairs."
+    "Explain why a is the change in y for each increase of 1 in x and b is the value of y when x = 0, and read a and b from forms such as y = 6 − 2x, y = x/3 + 1 and y = 2(x − 5).",
+    "Find an output from an input, and an input from an output by working backwards, including negative and fraction values.",
+    "Find a linear function from two input-output pairs, check it with both pairs, and explain the meaning and units of a and b in a context."
   ],
   "mastery_policy_key": "n6-default-v1",
   "sections": [
     {
-      "stable_key": "n6-functions-method",
+      "stable_key": "n6-03-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Interpret the rate of change and starting value",
+      "title": "Key ideas: what a and b mean in y = ax + b",
       "blocks": [
         {
           "type": "text",
-          "text": "In y = ax + b, the coefficient a is the change in y for each increase of 1 in x, and b is the output when x = 0. The value b is therefore the y-intercept. Substitute input values using brackets, especially when x or a is negative."
+          "text": "A function is a rule that gives exactly one output for each input. A linear function has the form"
         },
         {
           "type": "display_math",
-          "latex": "a=\\frac{\\text{change in }y}{\\text{change in }x},\\qquad b=y\\text{ when }x=0"
+          "latex": "y = ax + b"
+        },
+        {
+          "type": "text",
+          "text": "where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " are fixed numbers.\n\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " is the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ". Why: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " in the rule. Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax = 0"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = b"
+        },
+        {
+          "type": "text",
+          "text": ".\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " is the change in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " for each increase of 1 in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". Why: going from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x + 1"
+        },
+        {
+          "type": "text",
+          "text": " adds one more "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a(x + 1) = ax + a"
+        },
+        {
+          "type": "text",
+          "text": " (N5 Lesson 7).\n\nThis is the step and the start from N6 Lesson 2. The step is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and the start is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nThe sign of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " tells you the direction.\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a > 0"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " goes up as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " goes up. The graph rises from left to right.\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a < 0"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " goes down as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " goes up. The graph falls.\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 0"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = b"
+        },
+        {
+          "type": "text",
+          "text": " for every "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". The graph is flat.\n\n"
         },
         {
           "type": "asset_ref",
@@ -42,59 +262,463 @@
         },
         {
           "type": "text",
-          "text": "A positive a produces a line that rises from left to right; a negative a produces a line that falls; a = 0 gives a horizontal line. Increasing |a| makes the line steeper when both axes use fixed scales."
+          "text": "In the diagram, both lines have "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 1"
+        },
+        {
+          "type": "text",
+          "text": ", so both cross the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, 1)"
+        },
+        {
+          "type": "text",
+          "text": ". The line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2x + 1"
+        },
+        {
+          "type": "text",
+          "text": " has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 2"
+        },
+        {
+          "type": "text",
+          "text": " and rises 2 for each 1 across. The line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -x + 1"
+        },
+        {
+          "type": "text",
+          "text": " has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = -1"
+        },
+        {
+          "type": "text",
+          "text": " and falls 1 for each 1 across."
         }
       ]
     },
     {
-      "stable_key": "n6-functions-evaluate-invert",
+      "stable_key": "n6-03-reading-a-b",
       "position": 2,
       "type": "explanation",
-      "title": "Evaluate an output or work backwards to an input",
+      "title": "Reading a and b from other forms",
       "blocks": [
         {
           "type": "text",
-          "text": "To evaluate a function, replace x with the given input and follow the order of operations. To find an input from a known output, replace y and solve the resulting linear equation. Keep the equation balanced at every step."
+          "text": "A linear function is not always written as "
         },
         {
-          "type": "display_math",
-          "latex": "y=-3x+11,\\ x=-2\\Rightarrow y=-3(-2)+11=17"
+          "type": "inline_math",
+          "latex": "ax + b"
         },
         {
           "type": "text",
-          "text": "A common error is to ignore the sign of the substituted value. Writing the substitution line before calculating makes the multiplication of two negative numbers visible."
+          "text": ". Rewrite it first, then read "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l|c|c} \\text{written as} & \\text{rewritten} & a & b \\\\ \\hline y = 6 - 2x & y = -2x + 6 & -2 & 6 \\\\ y = \\frac{x}{3} + 1 & y = \\frac{1}{3}x + 1 & \\frac{1}{3} & 1 \\\\ y = 2(x - 5) & y = 2x - 10 & 2 & -10 \\\\ y = 7 & y = 0x + 7 & 0 & 7 \\\\ y = 4x & y = 4x + 0 & 4 & 0 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Why "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": " in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 - 2x"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " is the number multiplying "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", with its sign. The term is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2x"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWhy "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-10"
+        },
+        {
+          "type": "text",
+          "text": " in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(x - 5)"
+        },
+        {
+          "type": "text",
+          "text": ": expand first. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " is the value at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(0 - 5) = -10"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nNot linear: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x^2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = \\frac{1}{x}"
+        },
+        {
+          "type": "text",
+          "text": ". Their steps are not equal, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is squared or on the bottom."
         }
       ]
     },
     {
-      "stable_key": "n6-functions-from-values",
+      "stable_key": "n6-03-method",
       "position": 3,
       "type": "explanation",
-      "title": "Determine a linear function from values",
+      "title": "A method that works every time",
       "blocks": [
         {
           "type": "text",
-          "text": "Given two input-output pairs, first divide the change in output by the matching change in input to find a. Then substitute either complete pair into y = ax + b to find b. Never assume b from the first listed output unless that pair has x = 0."
+          "text": "To find an output: put the input in brackets in place of "
         },
         {
-          "type": "display_math",
-          "latex": "a=\\frac{y_2-y_1}{x_2-x_1},\\qquad b=y_1-ax_1"
+          "type": "inline_math",
+          "latex": "x"
         },
         {
           "type": "text",
-          "text": "Verify the finished rule using the other pair. If it fails, recheck the subtraction order and signs. Swapping both subtraction orders leaves the ratio unchanged, but swapping only one reverses the sign incorrectly."
+          "text": ", then follow the order of operations."
+        },
+        {
+          "type": "display_math",
+          "latex": "y = -3x + 11, \\; x = -2: \\quad y = -3(-2) + 11 = 6 + 11 = 17"
+        },
+        {
+          "type": "text",
+          "text": "To find an input from an output: undo the steps in reverse order (N6 Lesson 2). The rule "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = ax + b"
+        },
+        {
+          "type": "text",
+          "text": " is \"times "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ", then add "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": "\". So take away "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " first, then divide by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nTo find the function from two pairs "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x_1, y_1)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x_2, y_2)"
+        },
+        {
+          "type": "text",
+          "text": ":\nStep 1. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = \\dfrac{\\text{change in } y}{\\text{change in } x} = \\dfrac{y_2 - y_1}{x_2 - x_1}"
+        },
+        {
+          "type": "text",
+          "text": ". Take both changes in the same order.\nStep 2. Step back to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " to find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = y_1 - a \\times x_1"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 3. Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = ax + b"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 4. Check with both pairs.\n\nWhy "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = y_1 - ax_1"
+        },
+        {
+          "type": "text",
+          "text": ": going from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = x_1"
+        },
+        {
+          "type": "text",
+          "text": " adds "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a \\times x_1"
+        },
+        {
+          "type": "text",
+          "text": ". So to go back to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ", take it away."
         }
       ]
     },
     {
-      "stable_key": "n6-functions-example",
+      "stable_key": "n6-03-example-1",
       "position": 4,
       "type": "worked_example",
-      "title": "Worked example: determine a function from two points",
+      "title": "Example 1 (basic): read a and b",
       "prompt": [
         {
           "type": "text",
-          "text": "A linear function has y = 7 when x = 2 and y = 19 when x = 5. Find its rule and then find the output when x = −2."
+          "text": "State "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " for each function, and say whether "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " goes up or down as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " goes up.\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 4x - 9"
+        },
+        {
+          "type": "text",
+          "text": " (b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 5 - 3x"
+        },
+        {
+          "type": "text",
+          "text": " (c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = \\frac{x}{2} + 6"
+        },
+        {
+          "type": "text",
+          "text": " (d) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3(x + 4)"
         }
       ],
       "steps": [
@@ -103,11 +727,79 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the rate of change from the two pairs."
+              "text": "(a) "
             },
             {
-              "type": "display_math",
-              "latex": "a=\\frac{19-7}{5-2}=\\frac{12}{3}=4"
+              "type": "inline_math",
+              "latex": "a = 4"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = -9"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a > 0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " goes up.\n(b) Rewrite as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = -3x + 5"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = -3"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = 5"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a < 0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " goes down."
             }
           ]
         },
@@ -116,11 +808,95 @@
           "content": [
             {
               "type": "text",
-              "text": "Use (2, 7) to find b."
+              "text": "(c) "
             },
             {
-              "type": "display_math",
-              "latex": "7=4(2)+b\\Rightarrow b=-1"
+              "type": "inline_math",
+              "latex": "\\frac{x}{2}"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}x"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = \\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = 6"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " goes up, by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": " for each 1 in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ".\n(d) Expand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 3x + 12"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 3"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = 12"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " goes up."
             }
           ]
         },
@@ -129,26 +905,210 @@
           "content": [
             {
               "type": "text",
-              "text": "Write the rule and substitute x = −2."
+              "text": "Why expand in (d): the 4 inside the bracket is multiplied by 3 too. The value at "
             },
             {
-              "type": "display_math",
-              "latex": "y=4x-1,\\qquad y=4(-2)-1=-9"
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3(0 + 4) = 12"
+            },
+            {
+              "type": "text",
+              "text": ", not 4."
             }
           ]
         }
       ],
-      "verification_note": "The second original pair checks the rule because 4(5) − 1 = 19; the new output follows from the same constant rate."
+      "verification_note": "Check each b by putting x = 0 in the original form: (a) 0 − 9 = −9, (b) 5 − 0 = 5, (c) 0 + 6 = 6, (d) 3 × 4 = 12. Check (b) with x = 1: 5 − 3 = 2, which is 3 less than 5, so a = −3."
     },
     {
-      "stable_key": "n6-function-context-example",
+      "stable_key": "n6-03-check-a",
       "position": 5,
-      "type": "worked_example",
-      "title": "Worked example: interpret a decreasing function",
+      "type": "active_recall",
+      "title": "Quick check: the value of a",
       "prompt": [
         {
           "type": "text",
-          "text": "A phone battery is 90% charged and loses 4 percentage points of charge per hour while a video plays. Let B be the charge, in %, after t hours. Write B as a function of t, find B after 6 hours, find when 30% remains, and state the domain."
+          "text": "For the linear function "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 8 - 5x"
+        },
+        {
+          "type": "text",
+          "text": ", state the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = ax + b"
+        },
+        {
+          "type": "text",
+          "text": ". Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "-5",
+        "canonical_latex": "-5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Rewrite as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -5x + 8"
+        },
+        {
+          "type": "text",
+          "text": ". The number multiplying "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", with its sign, is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5"
+        },
+        {
+          "type": "text",
+          "text": ". Check: from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 1"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " goes from 8 to 3, a change of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 8, which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ", the value at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ". Another is 5, which loses the minus sign."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-03-example-2",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Example 2: forwards and backwards",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -3x + 11"
+        },
+        {
+          "type": "text",
+          "text": ":\n(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -2"
+        },
+        {
+          "type": "text",
+          "text": ", and when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 29"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "steps": [
@@ -157,11 +1117,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The starting value is 90 and the rate is negative because the charge decreases."
+              "text": "(a) Put each input in brackets."
             },
             {
               "type": "display_math",
-              "latex": "B=-4t+90"
+              "latex": "x = -2: \\; y = -3(-2) + 11 = 6 + 11 = 17"
+            },
+            {
+              "type": "display_math",
+              "latex": "x = \\tfrac{1}{3}: \\; y = -3 \\times \\tfrac{1}{3} + 11 = -1 + 11 = 10"
             }
           ]
         },
@@ -170,11 +1134,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Substitute t = 6."
+              "text": "(b) The rule is \"times "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3"
+            },
+            {
+              "type": "text",
+              "text": ", then add 11\". Undo it: take away 11, then divide by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "B=-4(6)+90=66"
+              "latex": "29 - 11 = 18, \\qquad 18 \\div (-3) = -6, \\qquad \\text{so } x = -6"
             }
           ]
         },
@@ -183,39 +1163,70 @@
           "content": [
             {
               "type": "text",
-              "text": "Set B = 30 and solve."
+              "text": "Why the answer is negative: "
             },
             {
-              "type": "display_math",
-              "latex": "30=-4t+90\\Rightarrow4t=60\\Rightarrow t=15\\text{ hours}"
-            }
-          ]
-        },
-        {
-          "position": 4,
-          "content": [
+              "type": "inline_math",
+              "latex": "a < 0"
+            },
             {
               "type": "text",
-              "text": "The battery is empty when B = 0, that is when t = 90 ÷ 4 = 22.5. The rule only makes sense for this time, so the domain is"
+              "text": ", so big outputs come from inputs on the left. 29 is bigger than "
             },
             {
-              "type": "display_math",
-              "latex": "0\\le t\\le22.5"
+              "type": "inline_math",
+              "latex": "b = 11"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " must be less than 0."
             }
           ]
         }
       ],
-      "verification_note": "After 15 hours the charge used is 4 × 15 = 60 percentage points, leaving 90 − 60 = 30%. Outside 0 ≤ t ≤ 22.5 the rule would give a negative charge or describe a time before the video started."
+      "verification_note": "Check (b) forwards: −3(−6) + 11 = 18 + 11 = 29. Check (a): from x = −2 to x = 1/3 the input goes up, so the output must go down, and 10 < 17."
     },
     {
       "stable_key": "n6-functions-recall",
-      "position": 6,
+      "position": 7,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: find the output",
       "prompt": [
         {
           "type": "text",
-          "text": "For y = -2x + 7, find y when x = 4."
+          "text": "For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -2x + 7"
+        },
+        {
+          "type": "text",
+          "text": ", find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4"
+        },
+        {
+          "type": "text",
+          "text": ". Type the number only."
         }
       ],
       "response": {
@@ -231,23 +1242,2144 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Substitute x = 4: y = -2(4) + 7 = -1."
+          "text": "Put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4"
+        },
+        {
+          "type": "text",
+          "text": " in brackets: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -2(4) + 7 = -8 + 7 = -1"
+        },
+        {
+          "type": "text",
+          "text": ". Check: from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 7"
+        },
+        {
+          "type": "text",
+          "text": ") to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4"
+        },
+        {
+          "type": "text",
+          "text": " is 4 steps of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7 - 8 = -1"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 15, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(4) + 7"
+        },
+        {
+          "type": "text",
+          "text": ", which loses the minus sign. Another is 1, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8 - 7"
+        },
+        {
+          "type": "text",
+          "text": ", which takes the numbers the wrong way round."
         }
       ]
     },
     {
-      "stable_key": "n6-lesson-03-summary",
-      "position": 7,
-      "type": "summary",
-      "title": "Method checklist",
-      "blocks": [
+      "stable_key": "n6-03-example-3",
+      "position": 8,
+      "type": "worked_example",
+      "title": "Example 3: the function from two pairs",
+      "prompt": [
         {
           "type": "text",
-          "text": "Read a as the change in output per unit input and b as the output at x = 0. Substitute with brackets, and solve a linear equation when the output is given instead."
+          "text": "A linear function has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2"
         },
         {
           "type": "text",
-          "text": "From two pairs, find a using matched changes, then find b from one whole pair. Verify the final function with the unused pair and interpret the sign and domain in context."
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -1"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 14"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Find the function.\n(b) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 10"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Step 1: find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": ". Take both changes from the first pair to the second."
+            },
+            {
+              "type": "display_math",
+              "latex": "a = \\frac{14 - 2}{3 - (-1)} = \\frac{12}{4} = 3"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Step 2: step back to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": " from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-1, 2)"
+            },
+            {
+              "type": "text",
+              "text": ". Going from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = -1"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": " is one step of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "b = 2 - 3 \\times (-1) = 2 + 3 = 5, \\qquad \\text{so } y = 3x + 5"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 3(10) + 5 = 35"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = 2"
+            },
+            {
+              "type": "text",
+              "text": ": 2 is the output at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = -1"
+            },
+            {
+              "type": "text",
+              "text": ". Only the output at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check with both pairs: 3(−1) + 5 = 2 and 3(3) + 5 = 14. Both fit, so the function is right."
+    },
+    {
+      "stable_key": "n6-03-check-two-pairs",
+      "position": 9,
+      "type": "active_recall",
+      "title": "Quick check: find b from two pairs",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A linear function "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = ax + b"
+        },
+        {
+          "type": "text",
+          "text": " has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 1"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -2"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 19"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ". Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "7",
+        "canonical_latex": "7",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "a = \\frac{19 - 1}{4 - (-2)} = \\frac{18}{6} = 3"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 1 - 3 \\times (-2) = 1 + 6 = 7"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3x + 7"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(4) + 7 = 19"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 1, the output at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -2"
+        },
+        {
+          "type": "text",
+          "text": ", not at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ". Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5"
+        },
+        {
+          "type": "text",
+          "text": ", from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 - 6"
+        },
+        {
+          "type": "text",
+          "text": ", which loses the sign of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-03-example-4",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 4: a fraction and a negative a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A linear function has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 9"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 6"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 8"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Find the function.\n(b) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = \\dfrac{6 - 9}{8 - 2} = \\dfrac{-3}{6} = -\\dfrac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": ".\nThen "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = 9 - \\left(-\\frac{1}{2}\\right) \\times 2 = 9 + 1 = 10"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "y = -\\frac{1}{2}x + 10"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Undo \"times "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": ", then add 10\". Take away 10: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0 - 10 = -10"
+            },
+            {
+              "type": "text",
+              "text": ". Divide by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": ", which is the same as multiplying by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2"
+            },
+            {
+              "type": "text",
+              "text": ":"
+            },
+            {
+              "type": "display_math",
+              "latex": "-10 \\div \\left(-\\tfrac{1}{2}\\right) = -10 \\times (-2) = 20, \\qquad \\text{so } x = 20"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " is a fraction: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " goes down by 3 while "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " goes up by 6, so it goes down by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": " for each 1. A fraction "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " is fine."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): −½ × 2 + 10 = 9 and −½ × 8 + 10 = 6. Check (b): −½ × 20 + 10 = −10 + 10 = 0. Also, from x = 8 the output 6 must fall to 0: that is 12 more steps of ½, so x = 8 + 12 = 20."
+    },
+    {
+      "stable_key": "n6-03-check-backwards",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: find the input",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 4x - 9"
+        },
+        {
+          "type": "text",
+          "text": ", find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 15"
+        },
+        {
+          "type": "text",
+          "text": ". Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The rule is \"times 4, then take away 9\". Undo it: add 9, then divide by 4. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 + 9 = 24"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "24 \\div 4 = 6"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4(6) - 9 = 15"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 51, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4(15) - 9"
+        },
+        {
+          "type": "text",
+          "text": ", which uses the rule forwards. Another is 1.5, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(15 - 9) \\div 4"
+        },
+        {
+          "type": "text",
+          "text": ", which undoes \"take away 9\" by taking away again."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-03-example-5",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 5: a taxi fare",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A taxi charges a fixed amount plus an amount for each kilometre. A 4 km ride costs $13. A 10 km ride costs $28. Let "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " be the fare in dollars for a ride of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": " km.\n(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Say what "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " mean here.\n(c) Find the fare for 15 km.\n(d) A ride costs $53. How long is it?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = \\dfrac{28 - 13}{10 - 4} = \\dfrac{15}{6} = 2.5"
+            },
+            {
+              "type": "text",
+              "text": ". Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = 13 - 2.5 \\times 4 = 13 - 10 = 3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "C = 2.5d + 3"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 2.5"
+            },
+            {
+              "type": "text",
+              "text": " is the cost of each extra kilometre: $2.50 per km. Its units are dollars per km, because it is a change in dollars divided by a change in km (N4 rates).\n"
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = 3"
+            },
+            {
+              "type": "text",
+              "text": " is the fare for 0 km: the fixed charge of $3 when you get in."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C = 2.5(15) + 3 = 37.5 + 3 = 40.5"
+            },
+            {
+              "type": "text",
+              "text": ", so $40.50.\n(d) Undo the steps: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "53 - 3 = 50"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "50 \\div 2.5 = 20"
+            },
+            {
+              "type": "text",
+              "text": " km."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a) with both rides: 2.5 × 4 + 3 = 13 and 2.5 × 10 + 3 = 28. Check (d) forwards: 2.5 × 20 + 3 = 53. A longer ride costs more, so a > 0 makes sense."
+    },
+    {
+      "stable_key": "n6-03-example-6",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): filling a tank",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A tank is filled at a steady rate. At 9:10 it holds 260 litres. At 9:25 it holds 380 litres. Let "
+        },
+        {
+          "type": "inline_math",
+          "latex": "V"
+        },
+        {
+          "type": "text",
+          "text": " litres be the volume "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t"
+        },
+        {
+          "type": "text",
+          "text": " minutes after 9:00.\n(a) Find the rate, and write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "V"
+        },
+        {
+          "type": "text",
+          "text": " in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) How much water was in the tank at 9:00?\n(c) The tank is full at 600 litres. At what time is it full?\n(d) The tank was empty when the filling started. At what time did it start?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) 9:10 is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t = 10"
+            },
+            {
+              "type": "text",
+              "text": " and 9:25 is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t = 25"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "a = \\frac{380 - 260}{25 - 10} = \\frac{120}{15} = 8 \\text{ litres per minute}"
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = 260 - 8 \\times 10 = 180"
+            },
+            {
+              "type": "text",
+              "text": ", so"
+            },
+            {
+              "type": "display_math",
+              "latex": "V = 8t + 180"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) At 9:00, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t = 0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "V = b = 180"
+            },
+            {
+              "type": "text",
+              "text": " litres.\nWhy "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " is not 260: the first reading was at 9:10, not at 9:00. 10 minutes of filling, 80 litres, came before it."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Undo: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "600 - 180 = 420"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "420 \\div 8 = 52.5"
+            },
+            {
+              "type": "text",
+              "text": " minutes. So the tank is full at 52 minutes 30 seconds after 9:00, which is 9:52 and 30 seconds."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) Empty means "
+            },
+            {
+              "type": "inline_math",
+              "latex": "V = 0"
+            },
+            {
+              "type": "text",
+              "text": ". Undo: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0 - 180 = -180"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-180 \\div 8 = -22.5"
+            },
+            {
+              "type": "text",
+              "text": ". So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t = -22.5"
+            },
+            {
+              "type": "text",
+              "text": ": 22.5 minutes before 9:00. That is 8:37 and 30 seconds.\nWhy a negative "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": " is fine here: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": " counts minutes from 9:00, so a negative value just means before 9:00. The sensible values are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-22.5 \\le t \\le 52.5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a) with both readings: 8 × 10 + 180 = 260 and 8 × 25 + 180 = 380. Check (c): 8 × 52.5 = 420 and 420 + 180 = 600. Check (d): from 8:37:30 to 9:52:30 is 75 minutes, and 75 × 8 = 600 litres, a full tank from empty."
+    },
+    {
+      "stable_key": "n6-03-mistakes",
+      "position": 14,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: reading "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " in the order they are written.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 5 - 3x"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 5"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = -3"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " multiplies "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". Here "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = -3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 5"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " term first. Its number, with its sign, is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 2: losing the minus sign of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 8 - 5x"
+        },
+        {
+          "type": "text",
+          "text": " has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 5"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the term is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5x"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = -5"
+        },
+        {
+          "type": "text",
+          "text": ". With "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 5"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " would go up, but it goes from 8 to 3.\nHow to spot it: put in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 1"
+        },
+        {
+          "type": "text",
+          "text": " and see which way "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " goes.\n\nMistake 3: not expanding the bracket.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2(x - 5)"
+        },
+        {
+          "type": "text",
+          "text": " has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = -5"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2(-5) = -10"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = -10"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " is always the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ". Work it out.\n\nMistake 4: taking "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " from a pair that is not at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \"The pairs are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-1, 2)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, 14)"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 2"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: 2 is the output at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -1"
+        },
+        {
+          "type": "text",
+          "text": ". Step back: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 2 - 3 \\times (-1) = 5"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: check the rule with both pairs. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(3) + 2 = 11"
+        },
+        {
+          "type": "text",
+          "text": ", not 14.\n\nMistake 5: changes in different orders.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = \\dfrac{14 - 2}{-1 - 3} = -3"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the top goes from the first pair to the second, but the bottom goes the other way. Use the same order: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{14 - 2}{3 - (-1)} = 3"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " goes up as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " goes up, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " must be positive.\n\nMistake 6: no brackets for a negative input.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -3x + 11"
+        },
+        {
+          "type": "text",
+          "text": " at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -2"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3 - 2 + 11 = 6"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3x"
+        },
+        {
+          "type": "text",
+          "text": " means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3 \\times x"
+        },
+        {
+          "type": "text",
+          "text": ". With brackets: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3(-2) + 11 = 17"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: always write the bracket, then multiply.\n\nMistake 7: undoing in the wrong order.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 4x - 9"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 15"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 \\div 4 = 3.75"
+        },
+        {
+          "type": "text",
+          "text": ", then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3.75 + 9 = 12.75"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the last step of the rule was \"take away 9\", so undo it first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(15 + 9) \\div 4 = 6"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: put the answer back in. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4(12.75) - 9 = 42"
+        },
+        {
+          "type": "text",
+          "text": ", not 15.\n\nMistake 8: reading "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x}{3}"
+        },
+        {
+          "type": "text",
+          "text": " as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 3"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = \\frac{x}{3} + 1"
+        },
+        {
+          "type": "text",
+          "text": " has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 3"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x}{3}"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": " of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = \\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " goes up by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": " for each 1 in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: try "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2"
+        },
+        {
+          "type": "text",
+          "text": ", only 1 more than at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ", over 3 steps."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-03-exam-tips",
+      "position": 15,
+      "type": "explanation",
+      "title": "Exam tips: wording, typing and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Linear function\" means a rule "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = ax + b"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"Rate of change\" means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ", the change in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " for each 1 in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"Initial value\" or \"fixed charge\" usually means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ", the value at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"Express "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "\" means write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = \\dots"
+        },
+        {
+          "type": "text",
+          "text": ", with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " in it.\n• \"Interpret\" means say what the number means in the situation, with units.\n\nLayout. For two pairs, write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " as a fraction with both changes, then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = y_1 - ax_1"
+        },
+        {
+          "type": "text",
+          "text": ", then the rule, then the check with both pairs.\n\nCheck your answer by hand:\n1. Put both given pairs into your rule.\n2. The sign of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " must match the direction: up or down.\n3. For a backwards answer, put it back in forwards.\n4. In a context, check that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " makes sense as a starting amount.\n\nTyping answers. Type the number only, for example -5 or 2.5. A fraction can be typed as -1/2. Money answers in dollars are typed without the $ sign, for example 40.5."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-03-check-challenge",
+      "position": 16,
+      "type": "active_recall",
+      "title": "Challenge check: a far output",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A linear function has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -2"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 9"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -6"
+        },
+        {
+          "type": "text",
+          "text": ". Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "a = \\frac{-2 - 2}{9 - 3} = \\frac{-4}{6} = -\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 2 - \\left(-\\frac{2}{3}\\right) \\times 3 = 2 + 2 = 4"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -\\frac{2}{3}x + 4"
+        },
+        {
+          "type": "text",
+          "text": ". At "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -6"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{2}{3} \\times (-6) + 4 = 4 + 4 = 8"
+        },
+        {
+          "type": "text",
+          "text": ". Check: from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -6"
+        },
+        {
+          "type": "text",
+          "text": " is 9 steps back, and each step back adds "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 + 6 = 8"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 0, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4 + 4"
+        },
+        {
+          "type": "text",
+          "text": ", which loses the sign of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -6"
+        },
+        {
+          "type": "text",
+          "text": ". Another is 4, which finds "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{2}{3} \\times (-6) = 4"
+        },
+        {
+          "type": "text",
+          "text": " but forgets to add "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-03-summary",
+      "position": 17,
+      "type": "summary",
+      "title": "Summary: linear functions on one screen",
+      "blocks": [
+        {
+          "type": "inline_math",
+          "latex": "y = ax + b"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " is the change in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " for each 1 in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ".\n\n"
+        },
+        {
+          "type": "inline_math",
+          "latex": "a > 0"
+        },
+        {
+          "type": "text",
+          "text": ": up. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a < 0"
+        },
+        {
+          "type": "text",
+          "text": ": down. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 0"
+        },
+        {
+          "type": "text",
+          "text": ": flat.\n\nRewrite first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 5 - 3x"
+        },
+        {
+          "type": "text",
+          "text": " has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = -3"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 5"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2(x - 5)"
+        },
+        {
+          "type": "text",
+          "text": " has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 2"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = -10"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = \\frac{x}{3} + 1"
+        },
+        {
+          "type": "text",
+          "text": " has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = \\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nForwards: put the input in brackets. Backwards: take away "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ", then divide by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nFrom two pairs:"
+        },
+        {
+          "type": "display_math",
+          "latex": "a = \\frac{y_2 - y_1}{x_2 - x_1}, \\qquad b = y_1 - ax_1"
+        },
+        {
+          "type": "text",
+          "text": "Example: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-1, 2)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, 14)"
+        },
+        {
+          "type": "text",
+          "text": " give "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 3"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 5"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3x + 5"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nIn a context, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " is a rate with units (dollars per km) and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " is the starting amount.\n\nCheck with both pairs, and check the sign of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     }
@@ -257,7 +3389,7 @@
       "asset_key": "n6-lesson-03-function-parts",
       "kind": "chart",
       "format": "svg",
-      "path": "assets/n6-lesson-03-function-parts-r4.svg",
+      "path": "assets/n6-lesson-03-function-parts-r5.svg",
       "alt_text": "Two straight lines with equal unit scales, both crossing the y-axis at (0, 1): y = 2x + 1 rises from left to right and y = −x + 1 falls.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
@@ -472,9 +3604,9 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-14T01:02:52+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 5: full lesson notes rewritten to the pilot standard (December 2026). Uses N1 to N5 (negative numbers, fractions, rates from N4, substitution and expanding brackets from N5) and N6 Lessons 1 and 2. No equations (N7): an input is found from an output by working backwards. Money is in dollars. The existing checked line_graph diagram (y = 2x + 1 and y = −x + 1, both through (0, 1)) is kept unchanged. The check n6-functions-recall keeps its stable key and question. Awaiting founder approval and Mathematics and editorial review."
   }
 }
