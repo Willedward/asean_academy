@@ -265,6 +265,23 @@ def test_audit_history_hides_payment_rows_from_content_admins():
     assert repository.audit_included_payments is True
 
 
+def test_only_academic_admins_change_the_league_switch():
+    app, repository = application()
+    path = "/api/v1/admin/league-switch"
+    for method, body in (("PUT", {"enabled": True}), ("DELETE", None)):
+        denied = request(app, method, path, "admin-token", json=body)
+        assert denied.status_code == 403, (method, denied.text)
+        assert denied.json()["error"]["code"] == "academic_administrator_required"
+
+    repository.role_for = lambda learner_id: (
+        "academic_admin" if learner_id == ADMIN_ID else "student"
+    )
+    # Past the role check; this test app has no database, so the switch itself is unavailable.
+    for method, body in (("PUT", {"enabled": True}), ("DELETE", None)):
+        allowed = request(app, method, path, "admin-token", json=body)
+        assert allowed.status_code == 503, (method, allowed.text)
+
+
 def test_only_academic_admin_can_view_deployment_status():
     app, repository = application()
 

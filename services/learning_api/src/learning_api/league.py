@@ -22,6 +22,7 @@ from .contracts import ApiModel
 from .conventions import current_request_id
 from .db import connect
 from .dependencies import (
+    AcademicAdminLearnerDependency,
     AdminLearnerDependency,
     AdminWriteRateLimitDependency,
     EnrolledLearnerDependency,
@@ -254,7 +255,8 @@ def get_switch(request: Request, administrator: AdminLearnerDependency):
 def set_switch(
     body: LeagueSwitchUpdate,
     request: Request,
-    administrator: AdminLearnerDependency,
+    # A founder decision: academic admins only (security review L6).
+    administrator: AcademicAdminLearnerDependency,
     _limit: AdminWriteRateLimitDependency,
 ):
     settings = request.app.state.settings
@@ -280,7 +282,8 @@ def set_switch(
 )
 def reset_switch(
     request: Request,
-    administrator: AdminLearnerDependency,
+    # A founder decision: academic admins only (security review L6).
+    administrator: AcademicAdminLearnerDependency,
     _limit: AdminWriteRateLimitDependency,
 ):
     settings = request.app.state.settings
