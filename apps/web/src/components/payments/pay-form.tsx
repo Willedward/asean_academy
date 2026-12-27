@@ -194,6 +194,7 @@ export function PayForm({ onSubmitted, choice, lang: initialLang = "en" }: {
     if (childEmail.toLowerCase() !== String(form.get("child_email_confirm") ?? "").trim().toLowerCase()) {
       return setError("The two email addresses do not match.");
     }
+    if (!String(form.get("parent_name") ?? "").trim()) return setError("Type your name.");
     if (!hold) return setError("Wait for the amount to pay to show, then try again.");
     if (!file?.size) return setError("Add the screenshot of your payment.");
     setBusy(true);
@@ -323,10 +324,13 @@ export function PayForm({ onSubmitted, choice, lang: initialLang = "en" }: {
                     <input className="mt-1 size-5 flex-none" name="agreed_privacy" required type="checkbox" />
                     <span>I have read the privacy notice, and I agree that my child may use the NextScholar beta and that NextScholar may use their data as described.</span>
                   </label>
-                  <label className="flex items-start gap-3 text-[15px] leading-[1.45]">
-                    <input className="mt-1 size-5 flex-none" name="agreed_tutor" required type="checkbox" />
-                    <span>I understand that the beta includes an AI tutor, that it can make mistakes, and that my child&apos;s messages to it are sent to Google (Gemini).</span>
-                  </label>
+                  {/* Only plans with the AI tutor ask about it (William, 3 Dec: the tutor needs no other parent consent). */}
+                  {plan?.tier === "practice_tutor" && (
+                    <label className="flex items-start gap-3 text-[15px] leading-[1.45]">
+                      <input className="mt-1 size-5 flex-none" name="agreed_tutor" required type="checkbox" />
+                      <span>I understand that the beta includes an AI tutor, that it can make mistakes, and that my child&apos;s messages to it are sent to Google (Gemini).</span>
+                    </label>
+                  )}
                   <p className={B.fine}>Students must be at least 12.</p>
                 </fieldset>
                 <label className={B.fld}>Screenshot or receipt of your payment (JPEG, PNG or WebP, up to 2 MB)

@@ -34,6 +34,17 @@ describe("live entry screens", () => {
     expect(screen.queryByText(/streak/i)).not.toBeInTheDocument();
   });
 
+  it("speaks to parents, not invited students, when they come from the parent page", () => {
+    const { container } = render(
+      <LiveSignInScreen configured error={null} googleAction={vi.fn()} next="/parent?lang=id" />,
+    );
+
+    expect(screen.getByText(/Sign in with your own Google account to see your child's progress/)).toBeInTheDocument();
+    expect(screen.queryByText(/received your invitation/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/No invitation yet/)).not.toBeInTheDocument();
+    expect(container.querySelector('input[name="next"]')).toHaveValue("/parent?lang=id");
+  });
+
   it("shows an honest unavailable state when hosted authentication is absent", () => {
     render(
       <LiveSignInScreen

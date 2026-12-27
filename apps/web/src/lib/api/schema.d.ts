@@ -2551,6 +2551,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/parent-link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** When this student's unused parent code ends, and which parents are linked */
+        get: operations["getParentLinkStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/parent-link-code": {
         parameters: {
             query?: never;
@@ -4754,8 +4771,15 @@ export interface components {
         };
         /** ChildrenResponse */
         ChildrenResponse: {
+            /**
+             * Can Link
+             * @default true
+             */
+            can_link: boolean;
             /** Children */
             children: components["schemas"]["ChildSummary"][];
+            /** Signed In Email */
+            signed_in_email?: string | null;
         };
         /** ClassifyEnglishErrorRequest */
         ClassifyEnglishErrorRequest: {
@@ -8715,6 +8739,16 @@ export interface components {
             /** Display Name */
             display_name: string;
         };
+        /** LinkedParent */
+        LinkedParent: {
+            /** Display Name */
+            display_name: string | null;
+            /**
+             * Linked At
+             * Format: date-time
+             */
+            linked_at: string;
+        };
         /** ManualPayment */
         ManualPayment: {
             /** Child Email */
@@ -9016,6 +9050,17 @@ export interface components {
             /** Birth Month */
             birth_month: string;
         };
+        /**
+         * ParentLinkStatus
+         * @description For the child: when their unused code ends (codes are kept only as hashes, so not the code itself), and
+         *     which parents are linked.
+         */
+        ParentLinkStatus: {
+            /** Code Expires At */
+            code_expires_at: string | null;
+            /** Parents */
+            parents: components["schemas"]["LinkedParent"][];
+        };
         /** PaymentOptions */
         PaymentOptions: {
             bank: components["schemas"]["BankDetails"] | null;
@@ -9123,9 +9168,9 @@ export interface components {
             agreed_privacy: true;
             /**
              * Agreed Tutor
-             * @constant
+             * @default false
              */
-            agreed_tutor: true;
+            agreed_tutor: boolean;
             /** Amount Hold Token */
             amount_hold_token?: string | null;
             /** Child Email */
@@ -27504,6 +27549,107 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CurrentLearnerResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    getParentLinkStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ParentLinkStatus"];
                 };
             };
             /** @description Bad Request */

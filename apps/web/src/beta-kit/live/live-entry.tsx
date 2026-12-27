@@ -53,6 +53,8 @@ export function LiveSignInScreen({
   next: string;
   configured: boolean;
 }) {
+  // Parents sign in with their own account and never get an invitation, so the invitation words would stop them.
+  const parent = next === "/parent" || next.startsWith("/parent?");
   return (
     <BareShell className="lg:flex lg:items-center lg:justify-center lg:bg-ns-sunken lg:p-16">
       <div className="lg:hidden">
@@ -70,12 +72,14 @@ export function LiveSignInScreen({
           />
         </div>
         <div className="flex flex-col gap-2">
-          <Eyebrow>INVITATION-ONLY BETA</Eyebrow>
+          <Eyebrow>{parent ? "FOR PARENTS" : "INVITATION-ONLY BETA"}</Eyebrow>
           <H1 className="text-[28px] leading-9 lg:text-[28px] lg:leading-9">
             Sign in to NextScholar
           </H1>
           <Muted className="text-base leading-6">
-            Use the Google account that received your invitation.
+            {parent
+              ? "Sign in with your own Google account to see your child's progress. You don't need an invitation."
+              : "Use the Google account that received your invitation."}
           </Muted>
         </div>
 
@@ -104,22 +108,28 @@ export function LiveSignInScreen({
           </Callout>
         )}
 
-        <Callout tone="brand" icon={ShieldCheck}>
-          <strong>Invitation-bound access</strong>
-          <span>
-            Your Google identity and invitation email are verified before a
-            learner profile or course enrolment is created.
-          </span>
-        </Callout>
+        {!parent && (
+          <Callout tone="brand" icon={ShieldCheck}>
+            <strong>Invitation-bound access</strong>
+            <span>
+              Your Google identity and invitation email are verified before a
+              learner profile or course enrolment is created.
+            </span>
+          </Callout>
+        )}
         <Muted>
           Google handles your password. NextScholar receives only the account
-          information needed to identify your learner profile.
+          information needed to identify your {parent ? "account" : "learner profile"}.
         </Muted>
-        <Divider />
-        <Muted>
-          No invitation yet? Access is currently limited to invited beta
-          students.
-        </Muted>
+        {!parent && (
+          <>
+            <Divider />
+            <Muted>
+              No invitation yet? Access is currently limited to invited beta
+              students.
+            </Muted>
+          </>
+        )}
       </main>
     </BareShell>
   );
