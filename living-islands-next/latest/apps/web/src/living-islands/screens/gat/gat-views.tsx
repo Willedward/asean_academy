@@ -9,6 +9,7 @@ import { GAT_SECONDS_PER_QUESTION, paceSummary } from "../../lib/pacing";
 import { clock, mockTimes, type GatState } from "./gat-state";
 import { TITLE_F, H2, MUTED, P, SMALL, kb, useGat } from "./gat-ui";
 import { GatReviewNote } from "./gat-review-note";
+import { CheckIcon, CrossIcon } from "../../components/icons";
 import { Svg } from "./puzzle";
 /* audit F-015: the two notes come from mock-cards (text only). maths-mock-rules imports the whole maths bank (3.2 MB). */
 import { MOCK_FORMAT_NOTE, MOCK_RESULTS_NOTE } from "../mocks/mock-cards";
@@ -196,7 +197,8 @@ export function Results({ st, act, onWork }: { st: GatState; act: Act; /** phase
         </div>
         <h2 className={`m-0 ${TITLE_F} text-[18px]`}>Review every question</h2>
         <div className={compact ? "grid grid-cols-[repeat(6,1fr)] gap-1.5 @min-[600px]:grid-cols-[repeat(12,1fr)] [&>button]:min-h-[44px] [&>button]:text-[14px]" : "grid grid-cols-[repeat(12,1fr)] gap-[5px]"}>
-          {st.qs.map((q, i) => { const p = st.picked[i] ?? -1; return <button key={i} type="button" aria-label={`Question ${i + 1}, ${p < 0 ? "left blank" : p === q.answerIndex ? "right" : "wrong"}`} className={`cursor-pointer rounded-lg border-2 border-ns-dark py-1 text-[13px] font-black ${p < 0 ? "bg-[#eee]" : p === q.answerIndex ? "bg-[#bfe8d8]" : "bg-[#ffd9cc]"}`} onClick={() => act("review", i)}>{i + 1}</button>; })}
+          {/* 25 Dec look check (LESB-14): a tick or cross beside each number, so right and wrong don't rely on colour alone */}
+          {st.qs.map((q, i) => { const p = st.picked[i] ?? -1, ok = p === q.answerIndex; return <button key={i} type="button" aria-label={`Question ${i + 1}, ${p < 0 ? "left blank" : ok ? "right" : "wrong"}`} className={`inline-flex cursor-pointer items-center justify-center gap-0.5 rounded-lg border-2 border-ns-dark py-1 text-[13px] font-black ${p < 0 ? "bg-[#eee]" : ok ? "bg-[#bfe8d8]" : "bg-[#ffd9cc]"}`} onClick={() => act("review", i)}>{i + 1}{p < 0 ? null : ok ? <CheckIcon size={11} className="flex-none text-[#0e6b47]" /> : <CrossIcon size={11} className="flex-none text-[#9a3a24]" />}</button>; })}
         </div>
       </div>
     </div>
@@ -248,7 +250,7 @@ export function DailyDone({ st, stage, act }: { st: GatState; stage: Stage; act:
           { label: "Time", ...clockOf(secs) },
         ]} />
         <WeekIslands days={week} compact={compact} className="w-full text-left" />
-        <p className={P}>+{st.xp.toLocaleString("en-US")} XP · your streak is safe for today.</p>
+        <p className={P}>{st.practice ? "A practice round: no XP this time. Today's XP came from your first go." : `+${st.xp.toLocaleString("en-US")} XP · your streak is safe for today.`}</p>
         <p className={SMALL}>{got >= 4 ? "Sharp eyes! Try a drill on a hard rule to stretch yourself." : "Each miss comes back in a few days as a fresh puzzle on the same rule."}</p>
         <div className="flex flex-wrap items-center justify-center gap-[10px]">
           <button className={kb("g")} type="button" onClick={() => act("close")}>Back to the map</button>

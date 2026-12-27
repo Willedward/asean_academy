@@ -35,3 +35,10 @@
 :root[data-theme=dark] [role=tab][aria-selected=false] [class*="text-[var(--accf)]"] { color: var(--acc); }
 /* a soft light ring, so a dark hornbill stands off a dark card (not on the maps, where the sea is light) */
 :root[data-theme=dark] svg:is([viewBox="0 0 200 210"], [viewBox="40 20 140 140"], [viewBox="40 20 140 150"]):not(.li-scene *, .li-phmap section *, .ns-land *) { filter: drop-shadow(0 0 1.5px rgb(207 224 222 / 0.75)); }
+
+/* 4. Look check 25 Dec (MAP-1): the cloud bank of the subject switch (components/clouds.tsx) is drawn in white SVG
+ *    attributes, so at night it washed the GAT map (and its labels) in big pale circles. Night clouds instead, in the
+ *    slate of the night map's own clouds (night-map.css .cloud #5f7488), a step darker for the shade and drift. */
+:root[data-theme=dark] .li-clouds :is(.li-puff, .li-drift) circle[fill="#ffffff"] { fill: #4d6577; }
+:root[data-theme=dark] .li-clouds .li-puff circle[fill="#d7efeb"] { fill: #33495a; }
+:root[data-theme=dark] .li-clouds .li-drift circle[fill="#d4ece8"] { fill: #3f5768; }

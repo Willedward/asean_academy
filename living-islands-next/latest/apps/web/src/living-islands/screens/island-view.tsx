@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
+import { forwardRef, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 import { type Stage } from "../art/hornbill-art";
 import { FERRY_GOLD, FERRY_TEAL, ISLAND_ARRIVE, ISLAND_SCENES } from "../art/island-art";
@@ -347,6 +347,17 @@ export const IslandView = forwardRef<HTMLDivElement, IslandViewProps>(function I
   );
 });
 
+/** Look check 25 Dec (MAP-3): the phone lesson list's Focus buttons. One plain gold pill for the main action, white
+ *  outline pills for the rest; 1px lines and no lip. */
+function PhoneBtn({ children, ghost, small, onClick }: { children: ReactNode; ghost?: boolean; small?: boolean; onClick?: () => void }) {
+  return (
+    <button type="button" onClick={onClick}
+      className={`min-h-[44px] self-start rounded-full border ${small ? "px-3.5 text-[14px]" : "px-[18px] text-[15px]"} font-bold text-ns-ink focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-ns-ink transition-[transform,background-color] duration-100 active:scale-[0.98] motion-reduce:transition-none ${ghost ? "border-[#e4e1d8] bg-white hover:bg-[#f6f4ee]" : "border-transparent bg-[#f2a93b] hover:brightness-95"}`}>
+      {children}
+    </button>
+  );
+}
+
 /** What the hornbill says when you land on an island (prototype zoomIn). */
 export function arrivalLine(isl: MathsIsland): string {
   const { done, allDone } = islandProgress(isl);
@@ -391,8 +402,8 @@ export function PhoneIslandView({ island, index, stage, onBack, onAction, checkp
     <div className="li-sea-bg absolute inset-0 z-[20] flex flex-col bg-[#a8e0d7]" aria-label={`Island ${island.n}: ${islandName}`} role="region">
       <div ref={scroller} className="flex-1 overflow-x-hidden overflow-y-auto overscroll-contain">
         <div ref={topBar} className="li-sea-bg sticky top-0 z-[3] flex items-center gap-2 bg-[#a8e0d7] px-3 py-2 shadow-[0_4px_10px_rgb(10_42_44/0.08)]">
-          <button type="button" onClick={onBack} className="min-h-[44px] rounded-[12px] border-2 border-b-4 border-ns-dark bg-white px-3 text-[14px] font-black text-ns-ink focus-visible:outline-[3px] focus-visible:outline-ns-ink">‹ World map</button>
-          <span className="truncate text-[13px] font-black uppercase tracking-[0.06em] text-ns-ink">Island {island.n} of 19 · {island.code}</span>
+          <button type="button" onClick={onBack} className="min-h-[44px] flex-none rounded-full border border-[#e4e1d8] bg-white px-3.5 text-[14px] font-bold text-ns-ink hover:bg-[#f6f4ee] focus-visible:outline-[3px] focus-visible:outline-ns-ink">‹ World map</button>
+          <span className="truncate text-[14px] font-bold text-ns-ink">Island {island.n} of 19 · {island.code}</span>
         </div>
         <div className="mx-auto flex w-full max-w-[720px] flex-col gap-3 px-3 pb-24">
           {/* the island picture, cut to the stops */}
@@ -411,7 +422,7 @@ export function PhoneIslandView({ island, index, stage, onBack, onAction, checkp
             </svg>
           </div>
 
-          <section aria-label={islandName} className="flex flex-col gap-1.5 rounded-[20px] border-[3px] border-b-[6px] border-ns-dark bg-[#fffaf0] px-4 py-3">
+          <section aria-label={islandName} className="flex flex-col gap-1.5 rounded-[16px] border border-[#e4e1d8] bg-white px-4 py-3">
             <h1 className="m-0 li-display text-[24px] leading-[1.1] text-ns-ink">{islandName}</h1>
             <span className={meta}>Level {island.level} · Island {island.n} of 19 · {island.code}</span>
             <div className="h-3 overflow-hidden rounded-full bg-[#f1e4c6]" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
@@ -426,11 +437,11 @@ export function PhoneIslandView({ island, index, stage, onBack, onAction, checkp
               const st = stopState(i), m = mastery?.[i], slip = m ? slipLine(m) : null, title = mathsLessonTitle(island.key, i, full);
               return (
                 <li key={i} ref={st === "cur" ? curRef : undefined}
-                  className={`relative flex flex-col gap-1.5 rounded-[20px] border-[3px] px-3 py-2.5 ${st === "cur" ? "border-ns-dark border-b-[6px] bg-[#fff3d6]" : st === "done" ? "border-ns-dark bg-[#fffaf0]" : "border-[#c9d6d1] bg-[#f3f6f2]"}`}>
+                  className={`relative flex flex-col gap-1.5 rounded-[16px] border px-3 py-2.5 ${st === "cur" ? "border-[#e0b65c] bg-[#fdf0d5]" : st === "done" ? "border-[#e4e1d8] bg-white" : "border-[#c9d6d1] bg-[#f3f6f2]"}`}>
                   <div className="flex items-start gap-2.5">
-                    <span aria-hidden className={`flex size-10 flex-none items-center justify-center rounded-full border-[3px] border-ns-dark text-[17px] font-black ${st === "done" ? "bg-ns-mint-strong text-white" : st === "cur" ? "bg-[#f2a93b] text-ns-ink" : "bg-[#d9dcd3] text-[#5d6b68]"}`}>{st === "done" ? "✓" : i + 1}</span>
+                    <span aria-hidden className={`flex size-10 flex-none items-center justify-center rounded-full text-[17px] font-bold ${st === "done" ? "bg-ns-mint-strong text-white" : st === "cur" ? "bg-[#f2a93b] text-ns-ink" : "bg-[#d9dcd3] text-[#5d6b68]"}`}>{st === "done" ? "✓" : i + 1}</span>
                     <div className="flex min-w-0 flex-1 flex-col">
-                      <b className={`text-[16px] leading-snug font-black ${st === "lock" ? "text-[#5d6b68]" : "text-ns-ink"}`}>{title}</b>
+                      <b className={`text-[16px] leading-snug font-bold ${st === "lock" ? "text-[#5d6b68]" : "text-ns-ink"}`}>{title}</b>
                       <span className={meta}>Lesson {i + 1} of {n}{st === "cur" ? " · up next" : st === "lock" ? " · locked" : ""}</span>
                       {!lessonOpen(plan, i) && <LockBadge className="mt-0.5 self-start" />}
                     </div>
@@ -442,8 +453,8 @@ export function PhoneIslandView({ island, index, stage, onBack, onAction, checkp
                     </span>
                   )}
                   {!lessonOpen(plan, i) && st !== "lock" ? <LockLine reason="lesson" /> : <div className={`flex flex-wrap gap-2 ${kb}`}>
-                    {st === "done" && <><KbButton small onClick={() => onAction(`practise:${island.key}:${i}`)}>Practise again</KbButton><KbButton small ghost onClick={() => onAction(`notes:${island.key}:${i}`)}>Read the notes</KbButton></>}
-                    {st === "cur" && <KbButton onClick={() => onAction(`lesson:${island.key}:${i}`)}>Start lesson · about 10 min</KbButton>}
+                    {st === "done" && <><PhoneBtn small ghost onClick={() => onAction(`practise:${island.key}:${i}`)}>Practise again</PhoneBtn><PhoneBtn small ghost onClick={() => onAction(`notes:${island.key}:${i}`)}>Read the notes</PhoneBtn></>}
+                    {st === "cur" && <PhoneBtn onClick={() => onAction(`lesson:${island.key}:${i}`)}>Start lesson · about 10 min</PhoneBtn>}
                     {st === "lock" && <span className="text-[13px] font-bold text-[#5d6b68]">Finish lesson {i} first to open this one.</span>}
                   </div>}
                 </li>
@@ -451,15 +462,15 @@ export function PhoneIslandView({ island, index, stage, onBack, onAction, checkp
             })}
           </ol>
 
-          <section aria-label="Checkpoint" className={`flex flex-col gap-1.5 rounded-[20px] border-[3px] border-b-[6px] px-4 py-3 ${cp === "lock" ? "border-[#c9d6d1] bg-[#f3f6f2]" : "border-ns-dark bg-[#fffaf0]"}`}>
+          <section aria-label="Checkpoint" className={`flex flex-col gap-1.5 rounded-[16px] border px-4 py-3 ${cp === "lock" ? "border-[#c9d6d1] bg-[#f3f6f2]" : "border-[#e4e1d8] bg-white"}`}>
             {cp === "done" ? (
-              <><b className="li-title font-ns text-[20px] font-bold text-ns-ink">Checkpoint passed</b><p className="m-0 text-[14px] text-[#4e6667]">{CP_DONE}</p><div className={kb}><KbButton onClick={() => onAction(`checkpoint-answers:${island.key}`)}>See my answers</KbButton></div></>
+              <><b className="li-title font-ns text-[20px] font-bold text-ns-ink">Checkpoint passed</b><p className="m-0 text-[14px] text-[#4e6667]">{CP_DONE}</p><div className={kb}><PhoneBtn onClick={() => onAction(`checkpoint-answers:${island.key}`)}>See my answers</PhoneBtn></div></>
             ) : free ? (
               <><b className="flex items-center gap-1.5 li-title font-ns text-[20px] font-bold text-ns-ink"><LockIcon size={16} />{island.code} checkpoint</b><LockedCard reason="checkpoint" /></>
             ) : cp === "lock" ? (
               <><b className="li-title font-ns text-[20px] font-bold text-[#5d6b68]">{island.code} checkpoint</b><p className="m-0 text-[14px] text-[#4e6667]">Finish all {n} lessons on this island to open it.</p></>
             ) : (
-              <><b className="li-title font-ns text-[20px] font-bold text-ns-ink">{island.code} checkpoint</b><p className="m-0 text-[14px] text-[#4e6667]">{checkpointNote?.text ?? checkpointLine(index)}</p><div className={kb}><KbButton onClick={() => onAction(`checkpoint:${island.key}`)}>{checkpointNote?.button ?? "Start checkpoint"}</KbButton></div></>
+              <><b className="li-title font-ns text-[20px] font-bold text-ns-ink">{island.code} checkpoint</b><p className="m-0 text-[14px] text-[#4e6667]">{checkpointNote?.text ?? checkpointLine(index)}</p><div className={kb}><PhoneBtn onClick={() => onAction(`checkpoint:${island.key}`)}>{checkpointNote?.button ?? "Start checkpoint"}</PhoneBtn></div></>
             )}
           </section>
         </div>

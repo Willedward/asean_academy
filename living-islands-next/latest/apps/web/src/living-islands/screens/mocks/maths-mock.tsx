@@ -19,6 +19,8 @@ import { MATHS_MOCKS, MOCK_DEVICE_NOTE, MOCK_FORMAT_NOTE, MOCK_RESULTS_NOTE, sho
 import { mathsRun } from "../after-mock/after-mock-rules";
 import { afterMockStore } from "../after-mock/after-mock-store";
 import { MistakeTap } from "../review/mistake-tap";
+import { LeaveAsk } from "../../preview/layer-shell";
+import { mockResume, resumeLine } from "./mock-resume";
 
 /* ------------------------------------------------------------------------------------------------
  * The maths mock (phase 18): a full paper shaped like the real test (maths-mock-rules.ts).
@@ -50,6 +52,8 @@ export interface MathsMockProps {
 const XICON = <svg viewBox="0 0 24 24" aria-hidden><path d="M6 6 L18 18 M18 6 L6 18" stroke="#4e6667" strokeWidth={3} strokeLinecap="round" /></svg>;
 const FLAG = <svg viewBox="0 0 24 24" width={14} height={14} fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 21V4" /><path d="M5 4h11l-2 4 2 4H5" /></svg>;
 const check = (q: Question, j: number, v: string) => checkAnswer(q.parts[j]!.response, v);
+/** What "Save and leave" keeps (mock-resume.ts). */
+type Saved = { seed: number; ans: string[][]; flags: boolean[]; times: number[]; n: number; left: number };
 const rightTex = (q: Question, j: number) => { const r = q.parts[j]!.response; return String(r.canonical_latex ?? r.canonical_answer ?? r.canonical_expression ?? ""); };
 
 export function MathsMock({ version, seed: seed0 = 1, sample = false, stage, onClose, onAction }: MathsMockProps) {
@@ -57,20 +61,23 @@ export function MathsMock({ version, seed: seed0 = 1, sample = false, stage, onC
    * scrolls sideways, Back / Flag / Next stick to the bottom; results stack and the chart scrolls inside its box */
   const P = usePaper(), compact = useCompact(), still = useStill();
   const spec = MATHS_MOCKS[version];
-  const [seed, setSeed] = useState(seed0);
+  const KEY = `maths:${version}`;
+  const [saved, setSaved] = useState(() => (sample ? undefined : mockResume.get<Saved>(KEY)));
+  const [seed, setSeed] = useState(saved?.seed ?? seed0);
   const qs: MockQuestion[] = useMemo(() => pickMathsMock(version, seed), [version, seed]);
   const total = useMemo(() => qs.reduce((a, q) => a + questionMarks(q), 0), [qs]);
   const limit = spec.minutes * 60;
   const start = () => {
+    if (saved) return { view: "intro" as View, ans: saved.ans, times: saved.times, left: saved.left };
     if (!sample) return { view: "intro" as View, ans: qs.map((q) => q.parts.map(() => "")), times: qs.map(() => 0), left: limit };
     const run = sampleMathsRun(qs, (q, j) => sampleAnswer(q.parts[j]!.response));
     return { view: "results" as View, ans: run.answers, times: run.times, left: limit - run.times.reduce((a, x) => a + x, 0) };
   };
   const [init] = useState(start);
   const [view, setView] = useState<View>(init.view);
-  const [n, setN] = useState(0);
+  const [n, setN] = useState(saved?.n ?? 0);
   const [ans, setAns] = useState<string[][]>(init.ans);
-  const [flags, setFlags] = useState<boolean[]>(() => qs.map(() => false));
+  const [flags, setFlags] = useState<boolean[]>(() => saved?.flags ?? qs.map(() => false));
   const [times, setTimes] = useState<number[]>(init.times);
   const [left, setLeft] = useState(init.left);
   const [timeUp, setTimeUp] = useState(false);
@@ -81,12 +88,28 @@ export function MathsMock({ version, seed: seed0 = 1, sample = false, stage, onC
     const now = Date.now(), s = (now - t0.current) / 1000; t0.current = now;
     setTimes((ts) => ts.map((x, i) => (i === n ? x + s : x)));
   };
+  /* glitch check 25 Dec: the X asks first while the paper is open, and Save and leave keeps the answers */
+  const [ask, setAsk] = useState(false);
+  const running = view === "q" || view === "confirm";
+  const leave = () => (running ? setAsk(true) : onClose());
+  const saveAndLeave = () => {
+    const s = view === "q" ? (Date.now() - t0.current) / 1000 : 0;
+    mockResume.save(KEY, { seed, ans, flags, times: times.map((x, i) => (i === n ? x + s : x)), n, left: Math.max(0, left) } satisfies Saved);
+    onClose();
+  };
+  useEffect(() => {
+    if (!running || ask) return;
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setAsk(true); };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [running, ask]);
   const go = (i: number) => { stampNow(); setN(Math.max(0, Math.min(qs.length - 1, i))); };
 
   /* audit F-14: the time left comes from a deadline (lib/countdown), and time up is handled by the tick that reaches 0 */
   useCountdown({ running: view === "q", left, onTick: setLeft, onEnd: () => { stampNow(); setTimeUp(true); setView("marking"); } });
   useEffect(() => {
     if (view !== "marking") return;
+    mockResume.clear(KEY);
     const t = window.setTimeout(() => setView("results"), still ? 0 : 1000);
     return () => window.clearTimeout(t);
   }, [view]);
@@ -96,13 +119,14 @@ export function MathsMock({ version, seed: seed0 = 1, sample = false, stage, onC
   const blanks = qs.filter((_, i) => !answered(i)).length;
   const shell = (children: React.ReactNode, rows = "grid-rows-[80px_1fr]") => (
     <AssetContext.Provider value={sampleAsset}>
-      <div className={P.root} data-ui="study" data-li-learn={compact || undefined}><div className={cx(P.q3, !compact && rows)} role="dialog" aria-modal="true" aria-label={spec.title}>{children}</div></div>
+      <div className={P.root} data-ui="study" data-li-learn={compact || undefined}><div className={cx(P.q3, !compact && rows)} role="dialog" aria-modal="true" aria-label={spec.title}>{children}</div>
+        {ask && <LeaveAsk text="Your answers are saved and the clock stops. Open this mock again to carry on." leave="Save and leave" onStay={() => setAsk(false)} onLeave={saveAndLeave} />}</div>
     </AssetContext.Provider>
   );
   /* Calm islands: while answering, a thin bar (questions answered) with "4 of 30" sits where the spacer was */
   const top = (eye: string, extra?: React.ReactNode, prog?: { at: number; total: number; done: number }) => (
     <div className={P.top}>
-      <button className={P.xbtn} type="button" aria-label="Leave the mock" onClick={onClose}>{XICON}</button>
+      <button className={P.xbtn} type="button" aria-label="Leave the mock" onClick={leave}>{XICON}</button>
       <h1 className={P.topEye}>{eye}</h1>
       {prog ? <QuizProgress at={prog.at} total={prog.total} value={prog.done / Math.max(1, prog.total)} label={`Question ${prog.at} of ${prog.total}, ${prog.done} answered`} compact={compact} className={compact ? "order-last basis-full px-1" : "max-w-[420px] flex-1"} /> : !compact && <span className="flex-1" />}
       {prog && !compact && <span className="flex-1" />}
@@ -133,8 +157,9 @@ export function MathsMock({ version, seed: seed0 = 1, sample = false, stage, onC
             <li><b>Marked at the end.</b> Finish early, or the paper is marked when the time is up.</li>
           </ul>
           <p className="m-0 text-[14px] text-[#4e6667]">Questions are {version === "sec1" ? "mostly Secondary 1 topics, some Secondary 2" : "mostly Secondary 2 topics, some Secondary 1"}. {MOCK_FORMAT_NOTE}</p>
+          {saved && <p className="m-0 text-[15px] font-bold">{resumeLine(n, qs.length, clock(left))}</p>}
           <div className={P.trow}>
-            <button className={kb()} type="button" onClick={() => { t0.current = Date.now(); setView("q"); }}>Start the timer</button>
+            <button className={kb()} type="button" onClick={() => { t0.current = Date.now(); setView("q"); }}>{saved ? "Resume the mock" : "Start the timer"}</button>
             <button className={P.ghost} type="button" onClick={onClose}>Not now</button>
           </div>
         </div>
@@ -248,7 +273,7 @@ export function MathsMock({ version, seed: seed0 = 1, sample = false, stage, onC
   return shell(<>
     {top(`${spec.title} · results`, <button className={kb("g", true)} type="button" onClick={onClose}>Done</button>)}
     <Results compact={compact} qs={qs} ans={ans} times={times} used={limit - Math.max(0, left)} limit={limit} total={total} minutes={spec.minutes} sample={sample} title={spec.title} onAction={onAction}
-      onAnother={() => { setSeed((s) => s + 1); setAns(qs.map((q) => q.parts.map(() => ""))); setFlags(qs.map(() => false)); setTimes(qs.map(() => 0)); setLeft(limit); setTimeUp(false); setN(0); setView("intro"); }} />
+      onAnother={() => { setSaved(undefined); setSeed((s) => s + 1); setAns(qs.map((q) => q.parts.map(() => ""))); setFlags(qs.map(() => false)); setTimes(qs.map(() => 0)); setLeft(limit); setTimeUp(false); setN(0); setView("intro"); }} />
   </>);
 }
 

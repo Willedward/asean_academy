@@ -50,7 +50,7 @@ export function TopBar({ player, stage, onChip, onMe, streakLabel, streakDim, mu
       <span className="flex-1" />
       {music !== undefined && (
         <button type="button" aria-pressed={music} aria-label={music ? "Music on" : "Music off"} onClick={onMusic}
-          className={`inline-flex size-11 flex-none items-center justify-center rounded-full border text-[18px] font-black text-ns-ink ${music ? "border-[#e0b65c] bg-[#fdf0d5]" : "border-[#e4e1d8] bg-white"}`}>
+          className={`inline-flex size-11 flex-none items-center justify-center rounded-full border text-[18px] text-ns-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ns-ink ${music ? "border-[#e0b65c] bg-[#fdf0d5]" : "border-[#e4e1d8] bg-white hover:bg-[#f6f4ee]"}`}>
           <span aria-hidden className={music ? "" : "opacity-45"}><MusicIcon /></span>
         </button>
       )}

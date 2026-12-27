@@ -8,7 +8,6 @@ import { ENGLISH_STOP_ART, GAT_ISLET_ART, MATHS_ISLAND_ART, OUTLINE as D, PAL as
 import { PopupBody, placeLabel } from "../components/map-places";
 import { Sheet } from "../components/sheet";
 import { AfterThis, QuickLink } from "../components/region-cards";
-import { GOLD_BTN } from "../components/game-ui";
 import { ThinBar, WeekIslands, useWeek } from "../components/calm-app/calm-ui";
 import { SubjectTabs } from "../components/subject-tabs";
 import { nodeSub, nodeTitle, phonePath, placeState, type PathNode } from "../lib/phone-path";
@@ -37,11 +36,12 @@ import type { MapPlace, MapState, RegionHud, Subject } from "../types";
 /** G39: the laptop map's calm HUD card (components/region-cards.tsx), in the flow of the phone path. */
 const CALM_CARD = "rounded-[1.25rem] border-[1.5px] border-[#0f3d40]/70 bg-white shadow-[0_12px_32px_rgba(15,61,64,.12)] [font-family:var(--font-figtree,Figtree),system-ui,sans-serif]";
 const DISPLAY_T: React.CSSProperties = { fontFamily: "var(--font-display, Fraunces, Georgia, serif)", fontWeight: 560, letterSpacing: "-0.02em" };
-/** F-060: the map's one gold game button keeps its lip (it is on the map), in sentence case. */
+/** F-060: sentence case. Look check 25 Dec (MAP-2): the plain gold pill of the laptop Up next card, with no dark
+ *  outline or lip; the ghost one is the white outline pill. */
 function MapButton({ children, ghost, onClick }: { children: ReactNode; ghost?: boolean; onClick?: () => void }) {
   return (
     <button type="button" onClick={onClick}
-      className={`min-h-[44px] self-start rounded-[16px] px-[18px] py-[9px] text-[15px] font-extrabold text-ns-ink focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-ns-ink transition-transform duration-100 active:not-disabled:translate-y-[2px] motion-reduce:transition-none ${ghost ? "border-[1.5px] border-b-[3px] border-[#d6d2c6] bg-white" : GOLD_BTN.md}`}>
+      className={`min-h-[44px] self-start rounded-full border px-[18px] py-[9px] text-[15px] font-bold text-ns-ink focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-ns-ink transition-[transform,background-color] duration-100 active:scale-[0.98] motion-reduce:transition-none ${ghost ? "border-[#e4e1d8] bg-white hover:bg-[#f6f4ee]" : "border-transparent bg-[#f2a93b] hover:brightness-95"}`}>
       {children}
     </button>
   );

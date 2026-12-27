@@ -1,5 +1,6 @@
-/* Me > Settings (prototype settingsTab, sw() and the delete-account box from wirePages). Switches and fields are local
- * state for now; saving them is backend work. */
+/* Me > Settings (prototype settingsTab, sw() and the delete-account box from wirePages). Every switch and the display
+ * name are kept in a store (glitch check 25 Dec: they used to be local state and were lost on leaving the tab);
+ * saving them to the student's profile is backend work. */
 import { useContext, useEffect, useRef, useState } from "react";
 
 import type { Player } from "../../../types";
@@ -10,9 +11,9 @@ import { ThemeSwitch } from "../../../components/theme-switch";
 import { celebrateStore, useCelebrateSetting } from "../../misc/celebrate-store";
 import { useCompact } from "../../../components/compact";
 import { LiteContext } from "../../../lib/viewport";
-import { audioContext, soundsStore, useSoundsSetting } from "../../../lib/audio";
+import { audioContext, soundsStore, useMusicSetting, useSoundsSetting } from "../../../lib/audio";
 import { playSfx } from "../../../lib/sfx";
-import { studentStore, useTestMonth } from "../../../student-store";
+import { studentStore, useStudentSelector, useTestMonth } from "../../../student-store";
 import { leagueStore, useLeague, useLeagueAccess } from "../../league/league-store";
 import { accessLine, showsMe } from "../../league/league-rules";
 import { Avatar, NameSheet } from "../../league/league-screen";
@@ -34,7 +35,10 @@ const SWITCHES: { key: SwitchKey; label: string; sub: string }[] = [
 ];
 
 export function SettingsTab({ player, act }: { player: Player; act: (target: string) => void }) {
-  const [sw0, setSw] = useState<Record<SwitchKey, boolean>>(() => ({ sounds: false, music: false, celebrate: true, reminder: true, league: false, pause: false }));
+  /* the streak reminder and Holiday pause live with the student (student-store) */
+  const reminder = useStudentSelector((s) => s.profile.reminder ?? true), pause = useStudentSelector((s) => s.profile.holidayPause ?? false);
+  /* Music is the shell's (the map's music button and the Demo menu share it) */
+  const music = useMusicSetting();
   /* Celebrations is the one switch that already does something (G30): it lives in celebrate-store */
   const celebrate = useCelebrateSetting();
   /* phase 22: "Show me in the league" lives in league-store; it is off (and can't be turned on) while the parent's
@@ -43,10 +47,13 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
   const [naming, setNaming] = useState(false);
   /* Sounds is shared with the Demo menu and the music button (lib/audio.ts soundsStore); turning it on plays "pop" */
   const sounds = useSoundsSetting();
-  const sw = { ...sw0, sounds, celebrate, league: showsMe(access, league.showMe) };
+  const sw: Record<SwitchKey, boolean> = { sounds, music, celebrate, reminder, pause, league: showsMe(access, league.showMe) };
   const turnSounds = () => { audioContext(); soundsStore.set(!sounds); if (!sounds) playSfx("pop"); };
-  const flip = (k: SwitchKey) => (k === "sounds" ? turnSounds() : k === "celebrate" ? celebrateStore.set(!celebrate) : k === "league" ? leagueStore.setShowMe(!sw.league) : setSw((o) => ({ ...o, [k]: !o[k] })));
+  const flip = (k: SwitchKey) => (k === "sounds" ? turnSounds() : k === "celebrate" ? celebrateStore.set(!celebrate) : k === "league" ? leagueStore.setShowMe(!sw.league)
+    : k === "music" ? act(`music:${music ? "off" : "on"}`) : studentStore.setSwitch(k === "pause" ? "holidayPause" : "reminder", !sw[k]));
+  /* the name is saved when the field is left (or on Enter); a blank name goes back to the saved one */
   const [name, setName] = useState(player.displayName);
+  const saveName = () => { studentStore.setName(name); setName(studentStore.get().profile.fullName); };
   /* the test month lives with the student, so Plan, Try again and the parent's report count to the same day (QA T2-05) */
   const test = useTestMonth() || SELECTION_TEST;
   const setTest = (m: string) => studentStore.setTestMonth(m);
@@ -66,7 +73,7 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
       <ThemeSwitch className={compact ? "order-first flex justify-between" : "absolute right-10 top-[74px] z-[2] flex"} />
       <div className={card("left-10 top-[156px] h-[458px] w-[560px]")}>
         <h2 className={h2()}>Account</h2>
-        <label className={FLD}><span>Display name</span><input className={INPUT} type="text" value={name} maxLength={30} onChange={(e) => setName(e.target.value)} /></label>
+        <label className={FLD}><span>Display name</span><input className={INPUT} type="text" value={name} maxLength={30} onChange={(e) => setName(e.target.value)} onBlur={saveName} onKeyDown={(e) => { if (e.key === "Enter") saveName(); }} /></label>
         <label className={FLD}><span>Google account</span><input className={INPUT} type="text" value={GOOGLE_EMAIL} readOnly /><em className={NOTE}>You sign in with this account. It cannot be changed here.</em></label>
         <label className={FLD}><span>Intake</span><input className={INPUT} type="text" value={player.intake} readOnly /><em className={NOTE}>To change your intake, message the NextScholar team. Your progress stays with this course.</em></label>
         <label className={FLD}>
@@ -109,6 +116,10 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
         <div className={REP}>
           <div><b className="text-[15px] text-ns-ink">Your question reports</b><span className={small("text-[13px]", "block")}>{QUESTION_REPORTS_SENT} sent. See what happened to each one.</span></div>
           <button className={kb("g")} type="button" onClick={() => act("question-reports")}>Open</button>
+        </div>
+        <div className={REP}>
+          <div><b className="text-[15px] text-ns-ink">Talk to us</b><span className={small("text-[13px]", "block")}>Questions, bugs or a wrong answer. A founder reads every message.</span></div>
+          <button className={kb("g")} type="button" onClick={() => act("help")}>Open</button>
         </div>
       </div>
 

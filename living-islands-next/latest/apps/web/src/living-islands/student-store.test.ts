@@ -4,6 +4,16 @@ import { practiceCount } from "./content/sample-course";
 import { SAMPLE_PROFILE, daysToTest, nextBackLine, playerFor, questsDone, questsWith, rankFor, studentStore, testDayFor } from "./student-store";
 
 describe("student store", () => {
+  it("Me > Settings keeps the display name (not a blank one) and the reminder and Holiday pause switches", () => {
+    studentStore.setName("  Budi   Santoso ");
+    expect(studentStore.get().profile).toMatchObject({ fullName: "Budi Santoso", firstName: "Budi" });
+    studentStore.setName("   ");
+    expect(studentStore.get().profile.fullName).toBe("Budi Santoso");
+    studentStore.setSwitch("holidayPause", true); studentStore.setSwitch("reminder", false);
+    expect(studentStore.get().profile).toMatchObject({ holidayPause: true, reminder: false });
+    studentStore.reset();
+    expect(studentStore.get().profile.fullName).toBe(SAMPLE_PROFILE.fullName);
+  });
   it("the test day is 3 April for April 2027 (else the 10th), and Plan and Try again count the same days", () => {
     expect(testDayFor("April 2027")).toEqual(new Date(2027, 3, 3));
     expect(testDayFor("Not sure yet")).toEqual(new Date(2027, 3, 3));

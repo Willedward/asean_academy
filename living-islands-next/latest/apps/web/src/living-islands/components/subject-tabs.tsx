@@ -118,14 +118,15 @@ export function SubjectTabs({
       aria-label="Choose subject"
       onKeyDown={onKeyDown}
       className={inline
-        ? "relative flex w-full max-w-[460px] gap-1 rounded-[20px] border-[3px] border-b-[5px] border-ns-dark bg-[#fffaf0] p-1 isolate"
-        : "absolute left-1/2 top-[22px] z-[8] flex -translate-x-1/2 gap-1.5 rounded-[20px] border-[3px] border-b-[5px] border-ns-dark bg-[#fffaf0] p-[5px] isolate"}
+        /* look check 25 Dec (MAP-2): a Focus 1px line and a light shadow instead of the thick game border and lip */
+        ? "relative flex w-full min-w-0 max-w-[460px] gap-0.5 rounded-[18px] border border-[#e4e1d8] bg-white p-1 shadow-[0_1px_3px_rgba(20,40,40,0.08)] isolate"
+        : "absolute left-1/2 top-[22px] z-[8] flex -translate-x-1/2 gap-1 rounded-[18px] border border-[#e4e1d8] bg-white p-[5px] shadow-[0_2px_8px_rgba(20,40,40,0.10)] isolate"}
     >
       {pill && (
         <span
           ref={pillRef}
           aria-hidden
-          className="absolute bottom-[5px] top-[5px] -z-10 origin-left rounded-[12px] shadow-[inset_0_-3px_0_rgb(0_0_0/0.18)]"
+          className={`absolute -z-10 origin-left rounded-[13px] ${inline ? "bottom-1 top-1" : "bottom-[5px] top-[5px]"}`}
           style={{
             left: pill.left,
             width: pill.width,
@@ -147,13 +148,14 @@ export function SubjectTabs({
             disabled={disabled && !on}
             onClick={() => { setAnimate(true); onPick(s); }}
             style={{ ["--acc" as string]: SUBJECTS[s].accent, ["--accf" as string]: SUBJECTS[s].fill }}
-            className={`group inline-flex items-center gap-[7px] rounded-[12px] ${inline ? "min-h-[44px] flex-1 justify-center px-1.5" : "px-3 py-[7px]"} text-[15px] font-black transition-colors duration-300 ${
-              on ? "text-[#fffaf0]" : "text-ns-ink hover:bg-[#fdebc8]"
+            /* MAP-6: on phone the tabs may shrink (min-w-0), the label truncates and the ring stays inside the tab */
+            className={`group inline-flex items-center rounded-[13px] ${inline ? "min-h-[44px] min-w-0 flex-auto justify-center gap-[5px] overflow-hidden px-1 text-[14px]" : "gap-[7px] px-3 py-[7px] text-[15px]"} font-bold transition-colors duration-300 ${
+              on ? "text-[#fffaf0]" : "text-ns-ink hover:bg-[#f6f4ee]"
             } focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-ns-ink ${pill ? "" : on ? "bg-[var(--accf)]" : ""}`}
           >
-            <span className={on ? "text-[#fffaf0]" : "text-ns-ink"}><SubjectIcon subject={s} /></span>
-            <span>{SUBJECTS[s].label}</span>
-            <Ring progress={progress[s]} />
+            <span className={`flex-none ${on ? "text-[#fffaf0]" : "text-ns-ink"}`}><SubjectIcon subject={s} /></span>
+            <span className="min-w-0 truncate">{SUBJECTS[s].label}</span>
+            <span className="flex flex-none"><Ring progress={progress[s]} /></span>
           </button>
         );
       })}

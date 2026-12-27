@@ -1,6 +1,5 @@
 import type { Stage } from "../art/hornbill-art";
 import type { RegionHud, UpNext } from "../types";
-import { GOLD_BTN } from "./game-ui";
 import { HornbillPortrait } from "./hornbills";
 import { ThinBar, WeekIslands, useWeek } from "./calm-app/calm-ui";
 
@@ -27,14 +26,16 @@ const meta = "text-[13px] font-bold text-[#4e6667]";
 
 /** F-060 (2 Dec 2026): the card buttons keep the gold game look (outline and lip) but read in sentence case, Figtree
  *  800 ("Continue ›", not "CONTINUE"), like the phone map. Only buttons drawn on the map itself stay uppercase. */
+/** Look check 25 Dec (MAP-2): the plain gold pill (no dark outline or lip), the same as the phone map's button; the
+ *  ghost one is the white outline pill. */
 export function KbButton({ children, ghost, small, disabled, onClick }: { children: React.ReactNode; ghost?: boolean; small?: boolean; disabled?: boolean; onClick?: () => void }) {
   return (
     <button
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`self-start disabled:cursor-not-allowed disabled:opacity-50 rounded-[16px] ${small ? "px-3.5 py-[7px] text-[13px]" : "px-[18px] py-[9px] text-sm"} font-extrabold text-ns-ink focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-ns-ink transition-transform duration-100 active:not-disabled:translate-y-[2px] active:not-disabled:border-b-2 motion-reduce:transition-none motion-reduce:active:not-disabled:translate-y-0 ${
-        ghost ? "border-[1.5px] border-b-[3px] border-[#d6d2c6] bg-white" : GOLD_BTN.md
+      className={`self-start rounded-full border disabled:cursor-not-allowed disabled:opacity-50 ${small ? "px-3.5 py-[7px] text-[13px]" : "min-h-[44px] px-[18px] py-[9px] text-[15px]"} font-bold text-ns-ink focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-ns-ink transition-[transform,background-color] duration-100 active:not-disabled:scale-[0.98] motion-reduce:transition-none ${
+        ghost ? "border-[#e4e1d8] bg-white hover:bg-[#f6f4ee]" : "border-transparent bg-[#f2a93b] hover:brightness-95"
       }`}
     >
       {children}

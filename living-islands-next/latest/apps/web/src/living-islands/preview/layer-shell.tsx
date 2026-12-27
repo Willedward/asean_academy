@@ -83,8 +83,12 @@ export function useEscapeBack(app: RefObject<HTMLElement | null>, scope: () => H
   }, [app]);
 }
 
-/** The wrapper around an open layer: focus goes in when it opens (keyed by `openKey`), Tab stays inside. */
-export function LayerShell({ openKey, className, children }: { openKey: string; className?: string; children: ReactNode }) {
+/** The wrapper around an open layer: focus goes in when it opens (keyed by `openKey`), Tab stays inside. When it
+ *  closes, focus goes back to what had it, once the screen behind is no longer inert; if that button is gone (the Demo
+ *  menu's pop-up), to the first button in `fallback()` (glitch check 25 Dec: focus used to drop to the page body). */
+export function LayerShell({ openKey, className, children, fallback }: { openKey: string; className?: string; children: ReactNode; fallback?: () => HTMLElement | null }) {
+  const fall = useRef(fallback);
+  fall.current = fallback;
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const el = ref.current; if (!el) return;
@@ -93,7 +97,15 @@ export function LayerShell({ openKey, className, children }: { openKey: string; 
     const t = window.setTimeout(() => { if (!el.contains(document.activeElement)) el.focus({ preventScroll: true }); }, 30);
     return () => {
       window.clearTimeout(t);
-      if (prev && prev.isConnected && !prev.closest("[inert]") && prev !== document.body) prev.focus({ preventScroll: true });
+      /* after this commit, so the screen behind has lost its inert */
+      window.setTimeout(() => {
+        const a = document.activeElement;
+        if (a && a !== document.body && a.isConnected) return; /* something else already took focus */
+        if (prev && prev.isConnected && !prev.closest("[inert]") && prev !== document.body) prev.focus({ preventScroll: true });
+        if (prev && prev !== document.body && document.activeElement === prev) return;
+        const scope = fall.current?.();
+        if (scope) focusables(scope)[0]?.focus({ preventScroll: true });
+      }, 0);
     };
   }, [openKey]);
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -111,8 +123,9 @@ export function LayerShell({ openKey, className, children }: { openKey: string; 
   );
 }
 
-/** "Leave the mock?" after Escape in a running timed mock. Escape here means "keep going". */
-export function LeaveAsk({ onLeave, onStay }: { onLeave: () => void; onStay: () => void }) {
+/** "Leave the mock?" after Escape in a running timed mock. Escape here means "keep going". A mock that saves its
+ *  answers passes its own `text` and `leave` label ("Save and leave"). */
+export function LeaveAsk({ onLeave, onStay, text = "The timer is still running. If you leave now, this paper isn't marked.", leave = "Leave" }: { onLeave: () => void; onStay: () => void; text?: string; leave?: string }) {
   const stay = useRef<HTMLButtonElement>(null);
   useEffect(() => { stay.current?.focus({ preventScroll: true }); }, []);
   return (
@@ -120,10 +133,10 @@ export function LeaveAsk({ onLeave, onStay }: { onLeave: () => void; onStay: () 
       onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); onStay(); } }}>
       <div className="flex w-full max-w-[420px] flex-col gap-3 rounded-[20px] border-[3px] border-b-[6px] border-ns-dark bg-[#fffaf0] px-6 py-5 font-ns text-ns-ink">
         <h2 id="li-leave-h" className="m-0 li-title font-ns text-[24px] font-bold">Leave the mock?</h2>
-        <p className="m-0 text-[15px] font-bold text-[#4e6667]">The timer is still running. If you leave now, this paper isn&apos;t marked.</p>
+        <p className="m-0 text-[15px] font-bold text-[#4e6667]">{text}</p>
         <div className="flex flex-wrap gap-2.5">
           <button ref={stay} type="button" onClick={onStay} className={`min-h-11 cursor-pointer rounded-[16px] ${GOLD_BTN.md} px-5 text-[14px] font-black uppercase tracking-[0.04em] text-ns-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ns-ink ${GAME_PRESS}`}>Keep going</button>
-          <button type="button" onClick={onLeave} className="min-h-11 cursor-pointer rounded-[16px] border-2 border-[#e2d5b8] bg-white px-5 text-[14px] font-black uppercase tracking-[0.04em] text-ns-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ns-ink">Leave</button>
+          <button type="button" onClick={onLeave} className="min-h-11 cursor-pointer rounded-[16px] border-2 border-[#e2d5b8] bg-white px-5 text-[14px] font-black uppercase tracking-[0.04em] text-ns-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ns-ink">{leave}</button>
         </div>
       </div>
     </div>

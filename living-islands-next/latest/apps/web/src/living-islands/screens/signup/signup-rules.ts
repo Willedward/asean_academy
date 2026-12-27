@@ -5,6 +5,8 @@
  * In the app: POST /onboarding/accept-invitation takes `invitation_code` (William's onboarding); the consent record
  * and the child account are // NEW (backend still to build). */
 
+import { MIN_AGE } from "../../billing/pay-rules";
+
 /* ---------------- invites ---------------- */
 
 export type InviteStatus = "active" | "expired" | "revoked";
@@ -72,6 +74,9 @@ export function ageBand(month: number, year: number, today: Date): AgeBand {
   const age = ageFrom(month, year, today);
   return age >= 18 ? "18plus" : age >= 13 ? "13to17" : "under13";
 }
+/** Younger than the pay form allows (MIN_AGE, 12): sign-up refuses the same children, so no family gets through
+ *  sign-up and is then refused at payment (glitch check 25 Dec). */
+export const tooYoung = (month: number, year: number, today: Date) => ageFrom(month, year, today) < MIN_AGE;
 export const needsParentConsent = (b: AgeBand) => b === "under13" || b === "13to17";
 
 /* ---------------- consent ---------------- */

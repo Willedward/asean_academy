@@ -49,6 +49,9 @@ export interface StudentProfile {
   look?: Look;
   /** Phase 35: in Focus the hornbill's outfits are hidden unless the student turns them on (A115, provisional). */
   focusOutfits?: boolean;
+  /** Me > Settings: the 7 pm streak reminder (on unless turned off) and Holiday pause. NEW: profile fields in the API. */
+  reminder?: boolean;
+  holidayPause?: boolean;
 }
 export interface SavedPlan {
   days: boolean[]; mix: string; set: boolean;
@@ -145,6 +148,12 @@ export const studentStore = {
   /** Phase 35: Me > Settings > Look and the Demo menu. `undefined` goes back to the track's default. */
   setLook(look: Look | undefined) { set({ ...state, profile: { ...state.profile, look } }); },
   setFocusOutfits(on: boolean) { set({ ...state, profile: { ...state.profile, focusOutfits: on } }); },
+  /** Me > Settings: the display name (blank is ignored), the streak reminder and Holiday pause. */
+  setName(name: string) {
+    const fullName = name.trim().replace(/\s+/g, " ");
+    if (fullName) set({ ...state, profile: { ...state.profile, fullName, firstName: fullName.split(" ")[0]! } });
+  },
+  setSwitch(key: "reminder" | "holidayPause", on: boolean) { set({ ...state, profile: { ...state.profile, [key]: on } }); },
   /** Demo menu only: switch the sample student's track (the look follows unless one was picked). */
   setTrack(track: Track) { set({ ...state, profile: { ...state.profile, track } }); },
   setPlan(plan: SavedPlan | null) { set({ ...state, plan }); },

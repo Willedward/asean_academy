@@ -29,7 +29,7 @@ import { shortCheckStore, useShortCheck } from "../start/short-check-store";
 import { PrivacyNotice } from "./privacy-notice";
 import { B, ConsentSwitch, Frame, Head, RecordCard, monthNames, type Dev } from "./signup-parts";
 import {
-  CONSENTS, ageBand, defaultChoices, inviteState, isEmail, isSixDigits, isWhatsApp, maskEmail, normalizeCode, setChoice,
+  CONSENTS, ageBand, tooYoung, defaultChoices, inviteState, isEmail, isSixDigits, isWhatsApp, maskEmail, normalizeCode, setChoice,
   type ChildSignIn, type Choices, type ConsentRecord, type InviteState,
 } from "./signup-rules";
 import {
@@ -37,6 +37,8 @@ import {
 } from "./signup-store";
 import { useInitialDev } from "../misc/stage-layer";
 import { now, today as appToday } from "../../lib/dates";
+import { MIN_AGE } from "../../billing/pay-rules";
+import { planStore } from "../../billing/plan-store";
 
 export type SignupStart =
   | "welcome" | "google" | "email" | "code" | "invite" | "not-invited" | "expired" | "revoked" | "wrong-account" | "error"
@@ -341,9 +343,10 @@ function Flow({ start, lang: lang0, onClose, onChildStart, onAction, today: toda
           </label>
           {tried && !waOk && <p id="su-wa-err" className={B.err} role="alert">{w.t("That number doesn't look right. Try 0812... or +62...", "Nomor itu sepertinya salah. Coba 0812... atau +62...")}</p>}
           <label className={`flex min-h-11 cursor-pointer items-start gap-[10px] rounded-[12px] px-1 py-1 text-[15px] font-bold leading-[1.4] ${tried && !guardian ? "bg-[#fff1ea] px-[10px]! py-2! text-[#8a3418]" : "text-[#0f3d40]"}`}>
-            <input type="checkbox" className="mt-[2px] h-5 w-5 flex-none accent-[#1b7f88] in-[[data-compact]]:h-6 in-[[data-compact]]:w-6" checked={guardian} onChange={(e) => setGuardian(e.target.checked)} />
+            <input type="checkbox" className="mt-[2px] h-5 w-5 flex-none accent-[#1b7f88] in-[[data-compact]]:h-6 in-[[data-compact]]:w-6" checked={guardian} aria-invalid={(tried && !guardian) || undefined} aria-describedby={tried && !guardian ? "su-guardian-err" : undefined} onChange={(e) => setGuardian(e.target.checked)} />
             {w.t("I am the parent or legal guardian of the child I will add.", "Saya orang tua atau wali sah dari anak yang akan saya tambahkan.")}
           </label>
+          {tried && !guardian && <p id="su-guardian-err" className={B.err} role="alert">{w.t("Please tick this box to go on. Only a parent or legal guardian can add a child.", "Mohon centang kotak ini untuk lanjut. Hanya orang tua atau wali sah yang bisa menambahkan anak.")}</p>}
           <div className={B.row}><button className={B.btn} type="button" onClick={next}>{w.t("Next", "Berikutnya")}</button></div>
         </section>
       </main>
@@ -393,11 +396,13 @@ function Flow({ start, lang: lang0, onClose, onChildStart, onAction, today: toda
     const years = Array.from({ length: 16 }, (_, i) => yNow - 5 - i);
     const nameOk = cName.trim().length > 0;
     const loginOk = signIn === "code" || (isEmail(login) && login.trim().toLowerCase() !== parentEmail.toLowerCase());
-    const ageOk = band === "under13" || band === "13to17";
+    const young = band === "under13" && tooYoung(month, year, today);
+    const ageOk = (band === "under13" || band === "13to17") && !young;
     const finish = () => {
       if (!nameOk || !ageOk || !loginOk) { setTried(true); return; }
       const parent = { name: pName.trim() || SAMPLE_PARENT.name, email: parentEmail, whatsapp: pWa.trim(), verifiedWith: acct?.via ?? "google" };
       setRec(familyStore.finishSignup(parent, { name: cName.trim(), month, year, track, signIn, login: childLogin }, choices, lang, now()));
+      planStore.newFamily();
       go("done");
     };
     const sel = `${B.input} cursor-pointer`;
@@ -429,6 +434,7 @@ function Flow({ start, lang: lang0, onClose, onChildStart, onAction, today: toda
               <p>{w.t("It looks like your child is 18 or older. NextScholar prepares students in primary and lower secondary school for the Sec 1 and Sec 3 entry, so we can't add this account. If the date is wrong, please change it.", "Sepertinya anak Anda berusia 18 tahun atau lebih. NextScholar menyiapkan pelajar SD dan SMP untuk masuk Sec 1 dan Sec 3, jadi akun ini tidak bisa kami tambahkan. Jika tanggalnya salah, silakan ubah.")}</p>
             </div>
           )}
+          {young && <p className={B.err} role="alert">{w.t(`Students must be at least ${MIN_AGE}, so we can't add this child yet. If the date is wrong, please change it.`, `Siswa minimal berusia ${MIN_AGE} tahun, jadi anak ini belum bisa kami tambahkan. Jika tanggalnya salah, silakan ubah.`)}</p>}
           {band === "future" && <p className={B.err} role="alert">{w.t("That date is in the future. Please check the month and year.", "Tanggal itu belum terjadi. Mohon periksa bulan dan tahunnya.")}</p>}
           {tried && !band && <p className={B.err} role="alert">{w.t("Please choose the birth month and year.", "Mohon pilih bulan dan tahun lahir.")}</p>}
           {/* T4-34: an 18+ date leaves nothing else to fill in, so the rest of the form greys out until the date changes */}
@@ -459,7 +465,7 @@ function Flow({ start, lang: lang0, onClose, onChildStart, onAction, today: toda
           </fieldset>
           {/* T2-26: the button says what is missing right beside it, so a parent on a phone sees why nothing happened */}
           {/* (the email message already sits just above the button; name and birth date are further up) */}
-          {tried && band !== "18plus" && (!nameOk || !ageOk) && (
+          {tried && band !== "18plus" && (!nameOk || (!ageOk && !young)) && (
             <p className={B.err} role="alert">{!nameOk ? w.t("Please add your child's first name (at the top).", "Mohon isi nama depan anak (di atas).")
               : w.t("Please choose the birth month and year (at the top).", "Mohon pilih bulan dan tahun lahir (di atas).")}</p>
           )}

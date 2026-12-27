@@ -67,6 +67,25 @@ export function useSoundsSetting(): boolean {
   return useSyncExternalStore(soundsStore.subscribe, soundsStore.get, soundsStore.get);
 }
 
+/* ---------- the Music switch, shared by Settings, the Demo menu and the map's music button ----------
+ * The shell turns music on and off (it knows which track to play) and keeps this in step; Settings reads it and asks
+ * the shell with the "music:on" / "music:off" target (glitch check 25 Dec: Settings had its own copy). */
+const musicSubs = new Set<() => void>();
+export const musicStore = {
+  get: () => musicWanted,
+  set(next: boolean) {
+    if (next === musicWanted) return;
+    setAudioSwitches(next, soundsWanted);
+    musicSubs.forEach((f) => f());
+  },
+  subscribe(f: () => void) { musicSubs.add(f); return () => { musicSubs.delete(f); }; },
+};
+
+/** The Music switch, for components (Settings, the preview shell). */
+export function useMusicSetting(): boolean {
+  return useSyncExternalStore(musicStore.subscribe, musicStore.get, musicStore.get);
+}
+
 /** The wind whoosh used when zooming in and out (and for the cloud switch). Same recipe as the prototype:
  * band-passed noise sweeping up (inward) or down, through a low-pass, plus a soft low air tone underneath. */
 export function playWhoosh(inward: boolean) {
@@ -102,6 +121,9 @@ async function readBytes(url: string): Promise<ArrayBuffer> {
     for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
     return u.buffer;
   }
+  /* a page opened from a file can't fetch the files beside it (the browser blocks it): fail quietly, and setMusic
+   * reports it, instead of a console error per track (glitch check 25 Dec) */
+  if (typeof location !== "undefined" && location.protocol === "file:" && !/^[a-z]+:/i.test(url)) throw new Error("file page");
   return (await fetch(url)).arrayBuffer();
 }
 
@@ -149,12 +171,13 @@ export function preloadMusic(next: TrackKey) {
   void load(next);
 }
 
-/** Fade to `want` (or to silence with null). Other tracks fade out, stop, and remember where they were. */
-export async function setMusic(want: TrackKey | null, duck = 1) {
-  const c = audioContext(); if (!c || !musicBus) return;
+/** Fade to `want` (or to silence with null). Other tracks fade out, stop, and remember where they were.
+ *  Resolves to false when the wanted track could not be loaded (for example a preview opened from a file). */
+export async function setMusic(want: TrackKey | null, duck = 1): Promise<boolean> {
+  const c = audioContext(); if (!c || !musicBus) return false;
   wanted = want;
-  if (want) await load(want);
-  if (wanted !== want) return; /* a newer call took over while this track was decoding */
+  if (want && !(await load(want))) return false;
+  if (wanted !== want) return true; /* a newer call took over while this track was decoding */
   const now = c.currentTime;
   (Object.keys(MUSIC_FILES) as TrackKey[]).forEach((k) => {
     const t = tracks[k]; if (!t?.buf) return;
@@ -175,4 +198,5 @@ export async function setMusic(want: TrackKey | null, duck = 1) {
       window.setTimeout(() => { try { s.stop(); s.disconnect(); } catch { /* already stopped */ } trim(); }, 1300);
     }
   });
+  return true;
 }

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   CONSENTS, ageBand, ageFrom, buildConsentRecord, changedKeys, defaultChoices, inviteState, isEmail, isSixDigits, isWhatsApp,
-  makeSignInCode, maskEmail, missingRequired, needsParentConsent, normalizeCode, requiredConsents, setChoice, type Invite,
+  makeSignInCode, maskEmail, missingRequired, needsParentConsent, normalizeCode, requiredConsents, setChoice, tooYoung, type Invite,
 } from "./signup-rules";
 
 const TODAY = new Date(2026, 10, 3); // 3 Nov 2026
@@ -68,6 +68,11 @@ describe("age band", () => {
     expect(ageBand(12, 2008, TODAY)).toBe("13to17");
     expect(ageBand(12, 2026, TODAY)).toBe("future");
     expect(ageBand(1, 2027, TODAY)).toBe("future");
+  });
+  it("under 12 is too young, the same rule as the pay form", () => {
+    expect(tooYoung(11, 2014, TODAY)).toBe(false);
+    expect(tooYoung(12, 2014, TODAY)).toBe(true);
+    expect(tooYoung(3, 2021, TODAY)).toBe(true);
   });
   it("under 13 and 13 to 17 take the same parent-consent path", () => {
     expect(needsParentConsent("under13")).toBe(true);

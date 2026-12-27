@@ -13,6 +13,11 @@ import { GAME_BACK } from "../../components/game-ui";
 import { CheckIcon } from "../../components/icons";
 import { playSfx } from "../../lib/sfx";
 
+/* 25 Dec look check (LESB-2): on phone the A/B/C/D letter gets its own strip above the figure (no longer laid over it),
+ * so it never covers lines or dots. Desktop keeps the corner letter on its larger tiles. */
+const stripOpt = (cls: string) => `${cls.replace("aspect-square ", "").replace("items-center justify-center", "flex-col items-center justify-start")} gap-0.5 pt-1 pb-1.5`;
+const STRIP_LETTER = "self-start pl-1.5 text-[13px] font-extrabold leading-4 text-[#4e6667]";
+
 /* ------------------------------------------------------------------------------------------------
  * A GAT lesson (study plan of 2 Nov 2026, rebuilt 4 Dec 2026). Same shape for the 3 toolkit lessons and the 5 groups:
  *   1 How it works (how to spot it, the steps, the usual traps, and a small thing to touch: gat-demos), 2 Worked example
@@ -158,9 +163,9 @@ export function GatLessonView({ id, seed, learned, onDone, onDrill, onHome, onXp
         else if (k === picked) s = "sel";
         const state = checked || workedDone ? (k === q.answerIndex ? (k === picked ? ", your answer, correct" : ", correct answer") : k === picked ? ", your answer, wrong" : "") : "";
         return (
-          <button key={k} type="button" className={opt(nSize, s)} aria-label={`Choice ${L[k]}: ${describe(o, q.colour)}${state}`} aria-pressed={k === picked} disabled={step.t === "worked"}
+          <button key={k} type="button" className={compact ? stripOpt(opt(nSize, s)) : opt(nSize, s)} aria-label={`Choice ${L[k]}: ${describe(o, q.colour)}${state}`} aria-pressed={k === picked} disabled={step.t === "worked"}
             onClick={() => { if (checked) setWhy(k); else setPicked(k); }}>
-            <b className={OPT_LETTER}>{L[k]}</b><OptionPic q={q} o={o} size={optPic(nSize)} />
+            <b className={compact ? STRIP_LETTER : OPT_LETTER}>{L[k]}</b><OptionPic q={q} o={o} size={optPic(nSize)} />
             {checked && k === q.answerIndex ? <span className={`${OPT_TICK} text-[#0e9f6e]`}><CheckIcon /></span> : null}
           </button>
         );

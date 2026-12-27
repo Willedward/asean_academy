@@ -5,7 +5,7 @@ import { emptyLog } from "./retry-rules";
 import { codeOf, samplePool, siblingFor } from "./review-data";
 import { isProtected } from "../../content/protected";
 import {
-  LADDER_DAYS, SAMPLE_TODAY, dayNum, isLadderRow, gapFor, ladderLaterSample, ladderNext, ladderOutcome, ladderSummary, ladderToday, logLadder, pickSibling, squeeze, stepLabel,
+  LADDER_DAYS, SAMPLE_TODAY, dayNum, isLadderRow, gapFor, ladderLaterSample, ladderLeft, ladderNext, ladderOutcome, ladderSummary, ladderToday, logLadder, pickSibling, squeeze, stepLabel,
 } from "./spaced-ladder";
 
 const q = (key: string, difficulty: number, outcome = "1.1"): Question => ({ key, title: key, difficulty, calc: false, marks: 1, outcome, stem: [], parts: [] });
@@ -98,6 +98,17 @@ describe("spaced ladder: today's review and the list", () => {
     const log = logLadder(emptyLog(), items, [ladderOutcome(items[0]!, false, true, T), ladderOutcome(items[1]!, true, false, T)]);
     expect(log.later.map((r) => (isLadderRow(r) ? r.step : 0))).toEqual([2, 1]);
     expect(log.later[0]).toMatchObject({ right: "In 3 days", days: 3 });
+  });
+  it("Save and leave keeps the answered questions, and the review resumes after them", () => {
+    const all = ladderToday(spot, samplePool, codeOf, siblingFor);
+    const part = logLadder(emptyLog(), all.slice(0, 1), [ladderOutcome(all[0]!, false, true, T)], false);
+    expect(part.done).toBe(false);
+    expect(ladderLeft(all, part).map((x) => x.q.key)).toEqual(all.slice(1).map((x) => x.q.key));
+    const rest = ladderLeft(all, part);
+    const full = logLadder(part, rest, rest.map((x) => ladderOutcome(x, false, true, T)));
+    expect(full.done).toBe(true);
+    expect(full.ran).toHaveLength(all.length);
+    expect(ladderLeft(all, full)).toEqual([]);
   });
   it("the sample list has one question on each step, squeezed when the test is near", () => {
     const far = ladderLaterSample(spot, samplePool, SAMPLE_TODAY);

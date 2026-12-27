@@ -12,11 +12,11 @@ import {
   type ListRow, type TryAgainLog,
 } from "./retry-rules";
 import { codeOf, samplePool, siblingFor } from "./review-data";
-import { LADDER_DAYS, LADDER_STEPS, SAMPLE_TEST_DAY, SAMPLE_TODAY, isLadderRow, ladderLaterSample, ladderToday, type LadderItem } from "./spaced-ladder";
+import { LADDER_DAYS, LADDER_STEPS, SAMPLE_TEST_DAY, SAMPLE_TODAY, isLadderRow, ladderLaterSample, ladderLeft, ladderToday, type LadderItem } from "./spaced-ladder";
 import { TaDots } from "./ta-dots";
 import { CheckIcon } from "../../components/icons";
 import { useLookCopy } from "../../lib/look";
-import { GAME_BACK, GAME_PRESS, GOLD_BTN } from "../../components/game-ui";
+import { GAME_BACK, GOLD_BTN } from "../../components/game-ui";
 
 /* ------------------------------------------------------------------------------------------------
  * The Try again list page (prototype tamod.js taPage, taRow, wireTa), opened from "See the whole list" on the
@@ -63,7 +63,7 @@ function Row({ title, when, st, onGo }: { title: string; when: string; st: numbe
   const cleared = st >= LADDER_STEPS + 1;
   const step = <span className="inline-flex items-center gap-2 whitespace-nowrap text-[13px] font-extrabold text-[#4e6667]"><TaDots st={st} all={cleared} of={LADDER_STEPS} /><span aria-hidden="true">{cleared ? "All 5" : `Step ${Math.min(st, LADDER_STEPS)}`}</span></span>;
   const whenEl = <span className="whitespace-nowrap rounded-[10px] bg-[#f3ead6] px-[9px] py-[3px] text-[14px] font-black text-ns-ink">{when}</span>;
-  const go = onGo ? <button type="button" onClick={onGo} aria-label={`Go: ${title}`} className={`min-h-11 cursor-pointer rounded-[12px] ${GOLD_BTN.sm} px-4 text-[14px] font-black uppercase tracking-[.04em] ${FOCUS} ${GAME_PRESS}`}>Go</button> : null;
+  const go = onGo ? <button type="button" onClick={onGo} aria-label={`Go: ${title}`} className={`min-h-11 cursor-pointer rounded-full border border-[#7f9292] bg-white px-5 text-[14px] font-semibold text-ns-ink hover:border-[#1b7f88] hover:bg-[#e6f0ef] ${FOCUS}`}>Go</button> : null;
   if (useCompact()) return (
     <li className="flex flex-none flex-col gap-2 rounded-[16px] border-2 border-[#efe4cc] bg-white px-3 py-2.5">
       <b className="text-[16px] leading-tight text-ns-ink">{title}</b>
@@ -88,7 +88,7 @@ export function TryAgainPage(props: TryAgainPageProps) {
   const first = m.island === 0 && m.lessonsDone === 0;
 
   const today = SAMPLE_TODAY, testDay = props.testInDays ? today + props.testInDays : SAMPLE_TEST_DAY;
-  const ready: LadderItem[] = useMemo(() => (log.done ? [] : ladderToday(m, samplePool, codeOf, siblingFor)), [log.done, m]);
+  const ready: LadderItem[] = useMemo(() => ladderLeft(ladderToday(m, samplePool, codeOf, siblingFor), log), [log, m]);
   const later: ListRow[] = useMemo(() => [...log.later, ...ladderLaterSample(m, samplePool, today, testDay)], [log.later, m, today, testDay]);
   const testLeft = testDay - today;
   const cleared: ListRow[] = useMemo(() => [...log.cleared, ...clearedSample(m, samplePool)], [log.cleared, m]);

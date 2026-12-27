@@ -475,9 +475,12 @@ export function SubjectMap({
     if (typeof reply === "string") { if (zoom) islandSays(reply); else say(reply, 3200); }
   }, [content, cpRuns, current, islandSays, map.regions.maths.places, onAction, openCheckpoint, openElsewhere, say, zoom, zoomIn]);
 
+  /* glitch check 25 Dec: a tap on the new map while the bird is still landing is kept and acted on once it lands
+   * (it used to be dropped for about 3 seconds after a subject switch) */
+  const queued = useRef<{ p: MapPlace; s: Subject } | null>(null);
   const tap = useCallback((p: MapPlace) => {
     setTip(null);
-    if (busy || legMoving) return;
+    if (busy || legMoving) { queued.current = map.regions[current].places.includes(p) ? { p, s: current } : null; return; }
     if (p.kind === "island") {
       const isl = p.island;
       if (isl.state === "locked") {
@@ -491,7 +494,13 @@ export function SubjectMap({
     if (p.kind === "tidepools") return act("gat-daily");
     setBubble(null);
     setPopup({ place: p, at: popupPosition(p, p.hit) });
-  }, [act, busy, legMoving, map.regions.maths.places, say, zoomIn]);
+  }, [act, busy, current, legMoving, map.regions, say, zoomIn]);
+  useEffect(() => {
+    if (busy || legMoving || !queued.current) return;
+    const q = queued.current;
+    queued.current = null;
+    if (q.s === current) tap(q.p);
+  }, [busy, current, legMoving, tap]);
 
   const hover = useCallback((p: MapPlace | null) => {
     if (!p || p.kind !== "island" || busy) return setTip(null);

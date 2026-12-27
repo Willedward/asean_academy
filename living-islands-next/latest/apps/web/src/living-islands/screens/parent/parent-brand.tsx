@@ -58,7 +58,7 @@ const LANG_BTN = `min-h-8 cursor-pointer rounded-full px-[10px] text-[13px] font
 /** EN / ID, as a small pill. */
 export function BrandLangSwitch({ w, setLang, auto = true }: { w: Words; setLang: (l: Lang) => void; auto?: boolean }) {
   return (
-    <span className={`${auto ? "ml-auto" : ""} inline-flex flex-none gap-[2px] rounded-full border border-[#e4e1d8] bg-white p-[2px]`} role="group" aria-label={w.t("Language", "Bahasa")}>
+    <span className={`${auto ? "ml-auto" : "in-[.pv-phone]:ml-auto"} inline-flex flex-none gap-[2px] rounded-full border border-[#e4e1d8] bg-white p-[2px]`} role="group" aria-label={w.t("Language", "Bahasa")}>
       <button type="button" className={LANG_BTN} aria-pressed={w.lang === "en"} onClick={() => setLang("en")}>EN</button>
       <button type="button" className={LANG_BTN} aria-pressed={w.lang === "id"} onClick={() => setLang("id")}>ID</button>
     </span>
@@ -70,7 +70,8 @@ export function BrandHead({ w, tag, setLang }: { w?: Words; tag?: ReactNode; set
   return (
     <header className="sticky top-0 z-[2] flex items-center gap-[10px] border-b border-[#e4e1d8] bg-[#fbfaf7] px-4 py-3 in-[.pv-desk]:px-6 in-[.pv-phone]:gap-2 in-[.pv-phone]:px-[14px] in-[.pv-phone]:py-[10px]">
       <BrandLogo />
-      {tag && <span className="ml-auto inline-flex items-center gap-[5px] whitespace-nowrap rounded-full bg-[#e6f0ef] px-[10px] py-1 text-[13px] font-semibold text-[#176f77] in-[.pv-phone]:px-2 in-[.pv-phone]:py-[3px] in-[.pv-phone]:text-[12px]">{tag}</span>}
+      {/* look check 25 Dec: on a phone with the EN/ID switch the page tag pushed the switch off the screen, so it hides there (the page title says the same) */}
+      {tag && <span className={`ml-auto inline-flex items-center gap-[5px] whitespace-nowrap rounded-full bg-[#e6f0ef] px-[10px] py-1 text-[13px] font-semibold text-[#176f77] in-[.pv-phone]:px-2 in-[.pv-phone]:py-[3px] in-[.pv-phone]:text-[12px]${setLang ? " in-[.pv-phone]:hidden" : ""}`}>{tag}</span>}
       {w && setLang && <BrandLangSwitch w={w} setLang={setLang} auto={!tag} />}
     </header>
   );

@@ -18,6 +18,8 @@ import { MOCK_FORMAT_NOTE, MOCK_RESULTS_NOTE } from "./mock-cards";
 import { englishRun, sampleEnglishAnswer } from "../after-mock/after-mock-rules";
 import { afterMockStore } from "../after-mock/after-mock-store";
 import { MistakeTap } from "../review/mistake-tap";
+import { LeaveAsk } from "../../preview/layer-shell";
+import { mockResume, resumeLine } from "./mock-resume";
 
 /* ------------------------------------------------------------------------------------------------
  * English Paper 1 mock (phase 18): 90 minutes, about 50 marks in sections A to E (english-mock-rules.ts).
@@ -42,6 +44,9 @@ export interface EnglishMockProps {
 }
 
 const ALL = Object.values((raw as unknown as { questions: Record<string, EnglishQuestion> }).questions);
+/** What "Save and leave" keeps (mock-resume.ts). */
+type Saved = { st: Record<string, EnglishQState>; n: number; left: number };
+const KEY = "english";
 
 export function EnglishMock({ sample = false, stage, onClose, onAction }: EnglishMockProps) {
   /* phase 19: one column on phone and tablet (learn-ui PC): sections and the question map scroll sideways, the timer
@@ -54,17 +59,30 @@ export function EnglishMock({ sample = false, stage, onClose, onAction }: Englis
   const totalParts = qs.reduce((a, q) => a + q.parts.length, 0);
   const limit = ENGLISH_MOCK_MINUTES * 60;
   const [init] = useState(() => {
-    if (!sample) return { view: "intro" as View, st: {} as Record<string, EnglishQState>, left: limit };
+    const saved = sample ? undefined : mockResume.get<Saved>(KEY);
+    if (saved) return { view: "intro" as View, st: saved.st, left: saved.left, n: saved.n, resumed: true };
+    if (!sample) return { view: "intro" as View, st: {} as Record<string, EnglishQState>, left: limit, n: 0, resumed: false };
     let c = 0;
     const st: Record<string, EnglishQState> = {};
     qs.forEach((q) => { st[q.stable_key] = { ...emptyQState(), answers: Object.fromEntries(q.parts.map((p) => [p.position, sampleEnglishAnswer(p, c++)])) }; });
-    return { view: "results" as View, st, left: 7 * 60 + 12 };
+    return { view: "results" as View, st, left: 7 * 60 + 12, n: 0, resumed: false };
   });
   const [view, setView] = useState<View>(init.view);
-  const [n, setN] = useState(0);
+  const [n, setN] = useState(init.n);
   const [st, setSt] = useState<Record<string, EnglishQState>>(init.st);
   const [left, setLeft] = useState(init.left);
   const [timeUp, setTimeUp] = useState(false);
+  /* glitch check 25 Dec: the X asks first while the paper is open, and Save and leave keeps the answers */
+  const [ask, setAsk] = useState(false);
+  const running = view === "q" || view === "confirm";
+  const leave = () => (running ? setAsk(true) : onClose());
+  const saveAndLeave = () => { mockResume.save(KEY, { st, n, left: Math.max(0, left) } satisfies Saved); onClose(); };
+  useEffect(() => {
+    if (!running || ask) return;
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setAsk(true); };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [running, ask]);
   const stOf = (q: EnglishQuestion) => st[q.stable_key] ?? emptyQState();
   const blanks = qs.reduce((a, q) => a + q.parts.length - answeredCount(q, stOf(q).answers), 0);
   const scores = qs.map((q) => markQuestion(q, stOf(q).answers));
@@ -78,12 +96,14 @@ export function EnglishMock({ sample = false, stage, onClose, onAction }: Englis
   useEffect(() => { if (view === "q" && left <= 0) { setTimeUp(true); setView("marking"); } }, [left, view]);
   useEffect(() => {
     if (view !== "marking") return;
+    mockResume.clear(KEY);
     const t = window.setTimeout(() => setView("results"), still ? 0 : 900);
     return () => window.clearTimeout(t);
   }, [view]);
 
   const shell = (children: React.ReactNode, rows = "grid-rows-[80px_1fr]") => (
-    <div className={P.root} data-ui="study" data-li-learn={compact || undefined}><div className={cx(P.q3, !compact && rows)} role="dialog" aria-modal="true" aria-label="English Paper 1 mock">{children}</div></div>
+    <div className={P.root} data-ui="study" data-li-learn={compact || undefined}><div className={cx(P.q3, !compact && rows)} role="dialog" aria-modal="true" aria-label="English Paper 1 mock">{children}</div>
+      {ask && <LeaveAsk text="Your answers are saved and the clock stops. Open English Paper 1 again to carry on." leave="Save and leave" onStay={() => setAsk(false)} onLeave={saveAndLeave} />}</div>
   );
   const buddy = (text: string) => (
     <div className={P.buddy}><div className={P.bird}><HornbillPortrait stage={stage} size={170} mood="calm" /></div><div className={P.say} role="status">{text}</div></div>
@@ -91,7 +111,7 @@ export function EnglishMock({ sample = false, stage, onClose, onAction }: Englis
   /* Calm islands: while answering, a thin bar (questions answered) with "4 of 11" */
   const topBar = (eye: string, extra?: React.ReactNode, prog?: { at: number; total: number; done: number }) => (
     <div className={P.top}>
-      <button className={P.xbtn} type="button" aria-label="Leave the mock" onClick={onClose}>{XICON}</button>
+      <button className={P.xbtn} type="button" aria-label="Leave the mock" onClick={leave}>{XICON}</button>
       <h1 className={P.topEye}>{eye}</h1>
       {prog ? <QuizProgress at={prog.at} total={prog.total} value={prog.done / Math.max(1, prog.total)} label={`Question ${prog.at} of ${prog.total}`} compact={compact} className={compact ? "order-last basis-full px-1" : "max-w-[360px] flex-1"} /> : !compact && <span className="flex-1" />}
       {prog && !compact && <span className="flex-1" />}
@@ -116,7 +136,8 @@ export function EnglishMock({ sample = false, stage, onClose, onAction }: Englis
             <li><b>Marked at the end.</b> Finish early, or it is marked when the time is up. That is about {Math.round(limit / totalParts)} seconds a mark; keep a good 25 minutes for the two reading passages.</li>
           </ul>
           <p className="m-0 text-[14px] text-[#4e6667]">The essay is a separate 30-minute checkpoint. {MOCK_FORMAT_NOTE}</p>
-          <div className={P.trow}><button className={kb()} type="button" onClick={() => setView("q")}>Start the timer</button><button className={P.ghost} type="button" onClick={onClose}>Not now</button></div>
+          {init.resumed && <p className="m-0 text-[15px] font-bold">{resumeLine(n, qs.length, clock(left))}</p>}
+          <div className={P.trow}><button className={kb()} type="button" onClick={() => setView("q")}>{init.resumed ? "Resume the mock" : "Start the timer"}</button><button className={P.ghost} type="button" onClick={onClose}>Not now</button></div>
         </div>
       </div>
     </>);

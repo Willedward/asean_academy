@@ -25,7 +25,7 @@ import {
 } from "./retry-rules";
 import { codeOf, dailyMixed, lessonTitle, sampleReviewAsset, samplePool, siblingFor } from "./review-data";
 import { nextBackLine, useTryAgainCounts } from "../../student-store";
-import { LADDER_STEPS, SAMPLE_TEST_DAY, SAMPLE_TODAY, ladderOutcome, ladderSummary, ladderToday, logLadder, logMisses, type LadderItem } from "./spaced-ladder";
+import { LADDER_STEPS, SAMPLE_TEST_DAY, SAMPLE_TODAY, ladderLeft, ladderOutcome, ladderSummary, ladderToday, logLadder, logMisses, type LadderItem } from "./spaced-ladder";
 import { RvSim, TaDots, XpLine } from "./ta-dots";
 import { RetryIcon } from "../../components/icons";
 import { MistakeTap } from "./mistake-tap";
@@ -68,6 +68,9 @@ export interface ReviewSessionProps {
   /** XP before the session (shown top right, counts up). */
   xp: number;
   onClose: () => void;
+  /** "Save and leave" (the X or Escape) part way through: the questions answered so far, as a ReviewFinish whose log
+   *  is not done yet, so the next session starts at the first question not answered. Without it, leaving saves nothing. */
+  onSave?: (r: ReviewFinish) => void;
   /** `next` is "list" when the student pressed "See the whole list" on the result. */
   onFinish: (r: ReviewFinish, next?: "list") => void;
   /** Where the student is on the maths map. Defaults to the sample progress. */
@@ -100,11 +103,11 @@ const mixedOutcome = (gave: boolean, clean: boolean): Outcome =>
     : clean ? { days: 0, st: 0, kind: "up", txt: "Right first try", sub: "It doesn't need to come back" }
     : { days: 1, st: 1, kind: "help", txt: "Back tomorrow", sub: "Full marks. A new version comes back to check it stuck" };
 
-export function ReviewSession({ mode, stage, xp: xp0, onClose, onFinish, progress, log, onReport, testDay = SAMPLE_TEST_DAY, set }: ReviewSessionProps) {
+export function ReviewSession({ mode, stage, xp: xp0, onClose, onSave, onFinish, progress, log, onReport, testDay = SAMPLE_TEST_DAY, set }: ReviewSessionProps) {
   const tryAgainNow = useTryAgainCounts();
   const spot = progress ?? sampleProgress.maths;
   const review = mode === "review";
-  const items = useMemo(() => (set ? set.items : review ? (log?.done ? [] : ladderToday(spot, samplePool, codeOf, siblingFor)) : mixedItems(spot)), [set, review, log?.done, spot]);
+  const items = useMemo(() => (set ? set.items : review ? ladderLeft(ladderToday(spot, samplePool, codeOf, siblingFor), log) : mixedItems(spot)), [set, review, log, spot]);
   const questions = items.map((x) => x.q);
   const perMark = review ? REVIEW_XP_PER_MARK : PRACTICE_XP_PER_MARK;
   /* phase 19: the one-column paper on phone and tablet (learn-ui PC), sticky Check bar, tutor as a bottom sheet */
@@ -128,11 +131,13 @@ export function ReviewSession({ mode, stage, xp: xp0, onClose, onFinish, progres
   const [shake, setShake] = useState<number | null>(null);
   const paperRef = useRef<HTMLDivElement>(null);
 
+  /* the X and Escape: "Save and leave" keeps what was answered (leave is set below, once the session's state is known) */
+  const leaveRef = useRef<() => void>(onClose);
   useEffect(() => {
-    const key = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") leaveRef.current(); };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, [onClose]);
+  }, []);
   /* pacing (W81, T3-26): when this question appeared, and whether its first wrong answer was too quick to be a real try */
   const t0 = useRef(Date.now());
   const quick = useRef(false);
@@ -147,7 +152,7 @@ export function ReviewSession({ mode, stage, xp: xp0, onClose, onFinish, progres
   );
   const top = (labelText: string, doneQ: boolean) => (
     <div className={P.top}>
-      <button className={P.xbtn} type="button" aria-label="Save and leave" onClick={onClose}>{XICON}</button>
+      <button className={P.xbtn} type="button" aria-label="Save and leave" onClick={() => leaveRef.current()}>{XICON}</button>
       <h1 className={P.topEye}>{labelText}</h1>
       <div className={P.dots} style={{ gridTemplateColumns: `repeat(${Math.max(1, questions.length)},1fr)` }} aria-hidden>
         {questions.map((_, i) => <i key={i} className={P.dot(i < n || (i === n && doneQ) || result ? "on" : i === n ? "now" : "")} />)}
@@ -166,6 +171,7 @@ export function ReviewSession({ mode, stage, xp: xp0, onClose, onFinish, progres
 
   /* nothing due (or today's review already done) */
   if (!items.length) {
+    leaveRef.current = onClose;
     return shell("Review", <>
       {top(review ? "Review" : "Mixed review", false)}
       <div className={P.body()}>
@@ -248,14 +254,23 @@ export function ReviewSession({ mode, stage, xp: xp0, onClose, onFinish, progres
       setSay({ text: review ? (gv ? "Good work. The tricky ones come back soon, and that's the point." : "Every one of these is sticking!") : set ? "Done. These were the topics that cost you the most." : "Mixed review done. Older topics stay fresh this way.", happy: true, anim: "dance" });
     }
   };
-  const finish = (next?: "list") => {
+  const report = (finished: boolean): ReviewFinish => {
     const cleared = items.filter((_, k) => res[k]?.kind === "clear").map((x) => x.q.key);
     const later = items.filter((_, k) => res[k] && res[k]!.days > 0).map((x) => x.q.key);
     const done = items.flatMap((it, k) => (res[k] ? [{ it, out: res[k]! }] : []));
-    const nextLog = review ? logLadder(log ?? emptyLog(), items, res)
+    const nextLog = review ? logLadder(log ?? emptyLog(), items, res, finished)
       : logMisses(log ?? emptyLog(), done.map(({ it, out }) => ({ i: it.i, k: it.k, q: it.q, gaveUp: out.kind === "gave", clean: out.kind === "up" })), "practice", SAMPLE_TODAY, testDay);
     const spaced = review ? done.map(({ it, out }) => ({ i: it.i, k: it.k, clean: out.kind === "up" || out.kind === "clear" })) : [];
-    onFinish({ cleared, later, xp, gained: xp - xp0, log: nextLog, spaced }, next);
+    /* leaving part way: XP from a question not finished yet is left out, as it starts again next time */
+    const open = finished || res[n] ? 0 : q.parts.reduce((a, p, k) => a + (ps[k]?.st === "right" ? perMark * maxOf(p) : 0), 0);
+    return { cleared, later, xp: xp - open, gained: xp - open - xp0, log: nextLog, spaced };
+  };
+  const finish = (next?: "list") => onFinish(report(true), next);
+  /* Save and leave: on the result it is the same as Done; part way through, the answered questions are kept */
+  leaveRef.current = () => {
+    if (result) return finish();
+    if (onSave && res.length) onSave(report(false));
+    onClose();
   };
 
   const pill = (it: ReviewItem) => set ? `${codeOf(it.i)} · ${ISLANDS[it.i]?.title ?? ""}` : `${codeOf(it.i)} · ${lessonAt(it.i, it.k)?.title ?? lessonTitle(it.i, it.k)}`;

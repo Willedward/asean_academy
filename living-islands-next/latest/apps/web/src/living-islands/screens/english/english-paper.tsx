@@ -155,8 +155,10 @@ export function EnglishPaper({ title, questionKeys, mode, stage, onClose, onFini
       : null;
     if (compact) {
       /* phone and tablet: the tutor is a bottom sheet over the paper (TutorPanel), so it just follows the question */
-      if (passageOf(x)) return <>{<div className={cx("min-h-0 flex-1 px-3 pb-3 pt-3", device === "phone" ? "overflow-y-auto" : "overflow-hidden")}><div className="mx-auto h-full max-w-[760px]">{el}</div></div>}{tutor}</>;
-      return <div className={P.body()}>{buddy(say, happy)}<div className={P.paper()}>{el}</div>{tutor}</div>;
+      /* 25 Dec look check (LESA-12): the sticky answer tray (Check, Hint) sits at the bottom of the scroll area on phone;
+       * scroll padding the height of the tray keeps a focused gap or answer row from hiding under it */
+      if (passageOf(x)) return <>{<div className={cx("min-h-0 flex-1 px-3 pb-3 pt-3 scroll-pb-[96px]", device === "phone" ? "overflow-y-auto" : "overflow-hidden")}><div className="mx-auto h-full max-w-[760px]">{el}</div></div>}{tutor}</>;
+      return <div className={P.body()}>{buddy(say, happy)}<div className={cx(P.paper(), "scroll-pb-[96px]")}>{el}</div>{tutor}</div>;
     }
     if (passageOf(x)) {
       return tutor

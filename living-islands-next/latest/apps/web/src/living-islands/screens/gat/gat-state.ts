@@ -43,6 +43,8 @@ export interface GatState {
   /** XP earned in this set, and on the last question. */
   xp: number;
   lastXp: number;
+  /** Today's 5 played again after it was done today: a practice round with no XP or league points. */
+  practice?: boolean;
   /** Mock: seconds left. */
   left: number;
   res: MockResult | null;
@@ -110,7 +112,7 @@ export function startSet(st: GatState, mode: "daily" | "drill" | "mock", fam?: s
   return {
     ...st, mode, view: "q", fam: mode === "drill" ? fam ?? st.fam : st.fam, qs: list, n: 0, seed,
     picked: fill(-1), checked: fill(false), hints: fill(0), times: fill(0), flags: fill(false),
-    xp: 0, lastXp: 0, why: -1, show: false, map: false, endAsk: false, res: null,
+    xp: 0, lastXp: 0, why: -1, show: false, map: false, endAsk: false, res: null, practice: mode === "daily" && st.daily.done,
     left: mode === "mock" ? MODES[st.mock].minutes * 60 : 0,
   };
 }

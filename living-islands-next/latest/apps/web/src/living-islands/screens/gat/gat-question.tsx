@@ -23,6 +23,11 @@ export type Act = (a: string, k?: number, f?: string) => void;
 
 const L = "ABCDEFGH";
 
+/* 25 Dec look check (LESB-2): on phone the A/B/C/D letter gets its own strip above the figure (no longer laid over it),
+ * so it never covers lines or dots. Desktop keeps the corner letter on its larger tiles. */
+const stripOpt = (cls: string) => `${cls.replace("aspect-square ", "").replace("items-center justify-center", "flex-col items-center justify-start")} gap-0.5 pt-1 pb-1.5`;
+const STRIP_LETTER = "self-start pl-1.5 text-[13px] font-extrabold leading-4 text-[#4e6667]";
+
 /** Hints 1 and 2 come from the question (maths-bank style: what to look at, then the next step); 3 is the explanation. */
 export function hintText(q: Question, lvl: number): string {
   if (lvl === 1) return q.hints[0];
@@ -74,8 +79,8 @@ export function QuestionScreen({ st, act }: { st: GatState; act: Act }) {
               else if (k === p) s = "sel";
               const state = shown ? (k === q.answerIndex ? (k === p ? ", your answer, correct" : ", correct answer") : k === p ? ", your answer, wrong" : "") : "";
               return (
-                <button key={k} type="button" className={opt(no, s)} aria-label={`Choice ${L[k]}: ${describe(o, q.colour)}${state}`} role="radio" aria-checked={k === p} tabIndex={k === tabStop ? 0 : -1} ref={(el) => { choiceRefs.current[k] = el; }} onClick={() => act("pick", k)}>
-                  <b className={OPT_LETTER}>{L[k]}</b><OptionPic q={q} o={o} size={optPic(no)} />
+                <button key={k} type="button" className={compact ? stripOpt(opt(no, s)) : opt(no, s)} aria-label={`Choice ${L[k]}: ${describe(o, q.colour)}${state}`} role="radio" aria-checked={k === p} tabIndex={k === tabStop ? 0 : -1} ref={(el) => { choiceRefs.current[k] = el; }} onClick={() => act("pick", k)}>
+                  <b className={compact ? STRIP_LETTER : OPT_LETTER}>{L[k]}</b><OptionPic q={q} o={o} size={optPic(no)} />
                   {shown ? (k === q.answerIndex ? <span className={`${OPT_TICK} text-[#0e9f6e]`}><CheckIcon /></span> : k === p ? <span className={`${OPT_TICK} text-[#c0391b]`}><CrossIcon /></span> : null) : null}
                 </button>
               );

@@ -2,7 +2,7 @@
 
 import { planGate, planStore, usePlan, useSolutionsLeft } from "../billing/plan-store";
 import { LockedCard, SolutionsNote, TutorLockLabel, showLock } from "../components/plan-lock";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Lock } from "lucide-react";
 
 import { type Stage } from "../art/hornbill-art";
@@ -98,6 +98,21 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
   const [chat, setChat] = useState<{ open: boolean; log: number[] }>({ open: false, log: [] });
   const [shake, setShake] = useState<number | null>(null);
   const paperRef = useRef<HTMLDivElement>(null);
+  /* 25 Dec look check (LESA-12): on phone the Check tray (Check, Hint, keypad) is sticky at the bottom of the paper. The
+   * paper's scroll padding follows the tray's height, so a focused answer box or a scrolled-to part is never hidden
+   * under it. */
+  const dockRO = useRef<ResizeObserver | null>(null);
+  const dockRef = useCallback((el: HTMLDivElement | null) => {
+    dockRO.current?.disconnect();
+    dockRO.current = null;
+    const set = (px: string) => { if (paperRef.current) paperRef.current.style.scrollPaddingBottom = px; };
+    if (!el) { set(""); return; }
+    const fit = () => set(`${el.offsetHeight + 12}px`);
+    fit();
+    if (typeof ResizeObserver === "undefined") return;
+    dockRO.current = new ResizeObserver(fit);
+    dockRO.current.observe(el);
+  }, []);
   /* pacing (W81): when this question appeared, and whether its first wrong answer was too quick to be a real try */
   const t0 = useRef(Date.now());
   const quick = useRef(false);
@@ -289,7 +304,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
               /* phone and tablet (critique 8 Nov 2026): the first open part's Check row and keypad dock at the bottom of the
                * paper, in thumb reach, with the keypad under Check */
               if (!done && compact && k === dockK) dock = (
-                <div className={cx(P.bar, "mt-auto")}>
+                <div className={cx(P.bar, "mt-auto")} ref={dockRef}>
                   <div className="flex w-full flex-wrap items-center gap-2">{btns}</div>
                   <div className="w-full [&>*]:w-full">{keys}</div>
                 </div>
@@ -303,7 +318,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
                     {done
                       ? <div className={P.ans(st.st === "right" ? "ok" : "shown", true)} id={id} aria-label="Your answer" dangerouslySetInnerHTML={{ __html: st.val ? readsAs(st.val) : "&nbsp;" }} />
                       : <input className={cx(P.ans(st.st === "wrong" ? "no" : ""), shake === k && ANIM.shake)} id={id} aria-label={`Answer${p.label ? ` to part ${p.label}` : ""}`} aria-invalid={st.st === "wrong" || undefined} aria-describedby={`${id}-reads ${id}-msg`} placeholder="Your answer" value={st.val} autoComplete="off" spellCheck={false}
-                          onFocus={() => setActive(k)} onChange={(e) => setVal(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); check(k); } }} />}
+                          onFocus={(e) => { setActive(k); if (compact) e.currentTarget.scrollIntoView({ block: "nearest" }); }} onChange={(e) => setVal(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); check(k); } }} />}
                     {!done && !compact && btns}
                   </div>
                   {!done && !compact && keys}

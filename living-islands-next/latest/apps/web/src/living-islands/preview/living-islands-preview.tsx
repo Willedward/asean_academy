@@ -9,7 +9,7 @@ import { Rail } from "../components/rail";
 import { BottomBar, TopBar } from "../components/app-bars";
 import { STAGE_INFO } from "../art/hornbill-art";
 import { ISLANDS, MODULES, RULES } from "../course";
-import { audioContext, playWhoosh, setAudioSwitches, setMusic, soundsStore, useSoundsSetting, type TrackKey } from "../lib/audio";
+import { audioContext, musicStore, playWhoosh, setAudioSwitches, setMusic, soundsStore, useMusicSetting, useSoundsSetting, type TrackKey } from "../lib/audio";
 import { playSfx } from "../lib/sfx";
 import { buildMap } from "../map-builder";
 import { sampleSource } from "../content/sample-course";
@@ -56,7 +56,7 @@ import { DeviceContext, LiteContext, PHONE_MAX, deviceAsksForLite, isCompact, us
 import { SAMPLE_QUESTS } from "../screens/pages/quests-page";
 import { WARDROBE } from "../screens/pages/me/data";
 import { familyStore, useFamilySelector } from "../screens/signup/signup-store";
-import { isLadderRow, ladderLaterSample, ladderToday } from "../screens/review/spaced-ladder";
+import { isLadderRow, ladderLaterSample, ladderLeft, ladderToday } from "../screens/review/spaced-ladder";
 import { dayOf, now, today } from "../lib/dates";
 import { codeOf, samplePool, siblingFor } from "../screens/review/review-data";
 import { TryAgainCountsContext, daysToTest, emptySession, playerFor, questsDone, questsWith, studentStore, trackLabel, tryAgainCounts, useStudent, type Session } from "../student-store";
@@ -79,7 +79,6 @@ import type { WeekResult } from "../screens/league/league-rules";
 import { GroupPage } from "../screens/group/group-page";
 import { groupStore, myStatus as groupStatus, useGroupWork } from "../screens/group/group-store";
 import { MusicIcon } from "../components/icons";
-import { GAME_FOCUS, GAME_PRESS } from "../components/game-ui";
 import { LookContext, STUDY_LOOK, WORLD_LOOK } from "../lib/look";
 import { liveHref, type LiveLearner } from "../live/live-learner";
 import { newPlayer } from "../sample-player";
@@ -225,7 +224,7 @@ export function LivingIslandsPreview({ live }: { live?: LiveLearner } = {}) {
      Two selectors, so a worked solution used on the free plan doesn't re-render the shell (audit F-12). */
   const planKind = usePlanKind(), planLock = usePlanLock();
   const [subject, setSubject] = useState<Subject>(sampleMap.current);
-  const [music, setMusicOn] = useState(false);
+  const music = useMusicSetting();
   /* the Sounds switch lives in lib/audio.ts (soundsStore) so Settings, the Demo menu and the music button share it */
   const sounds = useSoundsSetting();
   const [progress, setProgress] = useState<MapProgress>(() => (live ? { maths: live.maths, english: FRESH_ENGLISH, gat: { practised: [], dailyDone: false } } : sampleProgress));
@@ -391,6 +390,7 @@ export function LivingIslandsPreview({ live }: { live?: LiveLearner } = {}) {
         } else setOverlay((o) => ({ kind: "short-check", n: (o?.kind === "short-check" ? o.n : 0) + 1 }));
         return;
       case "sign-out": case "delete-account": return "In the preview nobody is signed in, so there is nothing to sign out of.";
+      case "music": turnMusic(arg === "on" && !liteValue.lite); return; /* Me > Settings > Music */
       case "tutoring": setOverlay((o) => ({ kind: "tutoring", side: "family", view: (arg as FamilyView) || "home", n: (o?.kind === "tutoring" ? o.n : 0) + 1 })); return;
       case "tutor-dashboard": setOverlay((o) => ({ kind: "tutoring", side: "tutor", view: (arg as TutorView) || "home", n: (o?.kind === "tutoring" ? o.n : 0) + 1 })); return;
       case "essay-monitor": setOverlay((o) => ({ kind: "essay-monitor", view: (arg as MonitorView) || "overview", n: (o?.kind === "essay-monitor" ? o.n : 0) + 1 })); return;
@@ -455,7 +455,7 @@ export function LivingIslandsPreview({ live }: { live?: LiveLearner } = {}) {
   const todayNum = dayOf(today());
   const testDay = todayNum + daysToTest(student.profile.testMonth);
   /* Try again: the questions due today, from the same list the Try again page shows */
-  const tryAgainDue = useMemo(() => (live ? live.tryAgain.due : taLog.done ? 0 : ladderToday(progress.maths, samplePool, codeOf, siblingFor).length), [live, taLog.done, progress.maths]);
+  const tryAgainDue = useMemo(() => (live ? live.tryAgain.due : ladderLeft(ladderToday(progress.maths, samplePool, codeOf, siblingFor), taLog).length), [live, taLog, progress.maths]);
   /* audit F-04: the counts for Me > Progress, Practise and Try again (QA T2-10) are worked out here, from the one Try
      again log, and handed down with TryAgainCountsContext. No second copy in a store to fall out of step. */
   const taCounts = useMemo(() => {
@@ -497,9 +497,12 @@ export function LivingIslandsPreview({ live }: { live?: LiveLearner } = {}) {
 
   const turnMusic = (on: boolean) => {
     audioContext();
-    setMusicOn(on);
+    musicStore.set(on);
     if (on && !sounds) soundsStore.set(true); /* music button also turns the sound effects on (prototype v25.23) */
-    void setMusic(on ? (islandOpen ? "village" : TRACK[subject]) : null);
+    void setMusic(on ? (islandOpen ? "village" : TRACK[subject]) : null).then((ok) => {
+      /* the music files can't load (a preview opened as a file): say so and put the switch back off */
+      if (on && !ok && musicStore.get()) { musicStore.set(false); toast("Music can't play when the preview is opened as a file. Open it from a web server to hear it."); }
+    });
   };
   /* the AudioContext sleeps while the tab is hidden or both switches are off (perf P-06) */
   useEffect(() => setAudioSwitches(music, sounds), [music, sounds]);
@@ -527,7 +530,7 @@ export function LivingIslandsPreview({ live }: { live?: LiveLearner } = {}) {
     if (!studentStore.get().profile.fresh) return;
     studentStore.reset(); familyStore.reset(); familyStore.ensureSample(); shortCheckStore.reset(); leagueStore.reset();
     setLevel(sampleMap.player.level); setXpGained(0); setSession(emptySession()); setTaLog(emptyLog()); setMLog({}); readinessStore.reset(); setSeenTest(false);
-    chestStore.reset(); essayStore.reset(); groupStore.reset();
+    chestStore.reset(); essayStore.reset(); groupStore.reset(); planStore.reset();
   };
   /** "Back to the sample" for one subject also clears what this session did in it (the logs, the word chest, essays). */
   const clearSubject = (k: "maths" | "english" | "gat") => {
@@ -548,7 +551,29 @@ export function LivingIslandsPreview({ live }: { live?: LiveLearner } = {}) {
      (GAT, English, mocks, parent's view ...) hide both so they get the whole screen */
   const compact = isCompact(device);
   const focus = learning || !!overlay;
-  const railActive = page.key === "me" && page.tab === "league" ? "league" : page.key === "try-again" ? "practise" : page.key === "reports" || page.key === "shared-links" || page.key === "streak" || page.key === "quests" ? "me" : page.key;
+  const pageRail = page.key === "me" && page.tab === "league" ? "league" : page.key === "try-again" ? "practise" : page.key === "reports" || page.key === "shared-links" || page.key === "streak" || page.key === "quests" ? "me" : page.key;
+  /* look check 25 Dec (TEAM-03, MOCK-05): the rail follows the open layer too, so mocks and essays light up Practise,
+     test season lights up Plan, and live hour, interview, help and the readiness report light up Me. Anything not
+     listed (errors, lessons, GAT islands) keeps the page it came from. */
+  const overlayRail = ((): "practise" | "plan" | "me" | undefined => {
+    if (!overlay) return undefined;
+    switch (overlay.kind) {
+      case "mock": case "review": case "recheck": return "practise";
+      case "gat": return overlay.view === "mintro" || overlay.view === "mock" || overlay.view === "results" ? "practise" : undefined;
+      case "english": return /^english-(essay|practice)/.test(overlay.start) ? "practise" : undefined;
+      case "readiness": return "me";
+      case "misc": return overlay.demo.kind === "state" && overlay.demo.state === "session-closed" ? "practise" : undefined;
+      case "extra": {
+        const id = overlay.id;
+        if (id === "after-mock" || id === "mistakes" || id === "mock-day" || id === "short-test" || id === "tryout") return "practise";
+        if (id.startsWith("season-")) return "plan";
+        if (id === "live-hour" || id === "interview" || id === "help" || id === "messages" || id === "reminders" || id === "more-settings") return "me";
+        return undefined;
+      }
+      default: return undefined;
+    }
+  })();
+  const railActive = overlayRail ?? pageRail;
   const streakLabel = { normal: undefined, first: "Day 1", back: "Best: 12 days", done: "13 days" }[home] ?? (fresh ? "Day 1" : undefined);
   const fill = (el: ReactNode) => (compact ? <div className="absolute inset-0">{el}</div> : el);
 
@@ -655,7 +680,8 @@ export function LivingIslandsPreview({ live }: { live?: LiveLearner } = {}) {
       type="button"
       aria-pressed={music}
       onClick={() => turnMusic(!music)}
-      className={`absolute bottom-4 left-4 z-10 inline-flex items-center gap-2 rounded-[16px] border-[3px] border-b-[5px] border-ns-dark px-4 py-2 text-sm font-black uppercase tracking-[0.04em] text-ns-ink ${GAME_FOCUS} ${GAME_PRESS} ${music ? "bg-[#f2a93b]" : "bg-[#fffaf0]"}`}
+      /* look check 25 Dec (MAP-2): a Focus outline pill, sentence case, 1px line, no game lip */
+      className={`absolute bottom-4 left-4 z-10 inline-flex h-10 items-center gap-2 rounded-full border px-4 text-[14px] font-semibold text-ns-ink shadow-[0_1px_2px_rgba(20,40,40,0.08)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ns-ink ${music ? "border-[#e0b65c] bg-[#fdf0d5]" : "border-[#e4e1d8] bg-white hover:bg-[#f6f4ee]"}`}
     >
       <MusicIcon /> {music ? "Music on" : "Music off"}
     </button>
@@ -694,7 +720,7 @@ export function LivingIslandsPreview({ live }: { live?: LiveLearner } = {}) {
           {page.key === "quests" && fill(<QuestsPage key={`qu-${page.n}`} {...pageProps} home={fresh ? "first" : home} quests={quests} />)}
           </div>
           {overlay && (
-            <LayerShell openKey={overlay.kind} className={`absolute z-30 ${compact ? "inset-0" : `inset-3 overflow-hidden rounded-[20px] ${backdrop(overlay).band}`}`}>
+            <LayerShell openKey={overlay.kind} fallback={() => mainRef.current} className={`absolute z-30 ${compact ? "inset-0" : `inset-3 overflow-hidden rounded-[20px] ${backdrop(overlay).band}`}`}>
               <div ref={layerRef} role="dialog" aria-modal="true" aria-label={layerTitle(overlay)} data-ui={STUDY_LAYERS.has(overlay.kind) ? "study" : undefined} className="absolute inset-0">
               <ScaledStage fit="contain" align="top">
                 {!compact && backdrop(overlay).base && <div className={`absolute inset-0 ${backdrop(overlay).base}`} />}
@@ -712,6 +738,7 @@ export function LivingIslandsPreview({ live }: { live?: LiveLearner } = {}) {
                 {overlay.kind === "review" && (
                   <ReviewSession mode={overlay.mode} stage={stage} xp={player.xpTotal} progress={progress.maths} log={taLog} testDay={testDay}
                     onClose={() => setOverlay(null)}
+                    onSave={(r) => { addXp(r.gained); earnLeague({ correct: r.cleared.length }); did({ answered: r.cleared.length + r.later.length, cleared: r.cleared.length }); groupWork({ correct: r.cleared.length }); setTaLog(r.log); setMLog((m) => r.spaced.reduce((a, x) => logSpaced(a, x.i, x.k, x.clean), m)); }}
                     onReport={(key) => setOverlay({ kind: "report", questionKey: key })}
                     onFinish={(r, next) => { addXp(r.gained); earnLeague({ correct: r.cleared.length }); did({ answered: r.cleared.length + r.later.length, cleared: r.cleared.length }); groupWork({ tryAgain: 1, correct: r.cleared.length }); setTaLog(r.log); setMLog((m) => r.spaced.reduce((a, x) => logSpaced(a, x.i, x.k, x.clean), m)); setOverlay(null); if (next === "list") navigate("try-again"); }} />
                 )}

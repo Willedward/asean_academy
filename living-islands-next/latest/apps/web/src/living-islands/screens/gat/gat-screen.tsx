@@ -115,11 +115,11 @@ export function GatScreen(props: GatScreenProps) {
     if (a === "check") {
       const p = s.picked[s.n] ?? -1;
       if (!q || p < 0 || s.checked[s.n]) return;
-      const ok = p === q.answerIndex, x = ok ? [10, 8, 5, 3][s.hints[s.n] ?? 0] ?? 3 : 2;
+      const ok = p === q.answerIndex, x = s.practice ? 0 : ok ? [10, 8, 5, 3][s.hints[s.n] ?? 0] ?? 3 : 2;
       const checked = s.checked.slice(); checked[s.n] = true;
       if (s.mode !== "mock") playSfx(ok ? "right" : "wrong"); /* mocks mark at the end: no sound */
       go({ ...s, times: stamp(s, since()), checked, why: -1, xp: s.xp + x, lastXp: x, gained: s.gained + x }, ok);
-      onProgress?.({ xp: x, correct: ok ? 1 : 0, right: ok });
+      if (!s.practice) onProgress?.({ xp: x, correct: ok ? 1 : 0, right: ok });
       return;
     }
     if (a === "next") {
@@ -127,7 +127,7 @@ export function GatScreen(props: GatScreenProps) {
       const base = { ...s, why: -1, show: false, lastXp: 0 };
       if (s.n < s.qs.length - 1) return at({ ...base, n: s.n + 1 });
       const got = s.qs.filter((qq, i) => s.picked[i] === qq.answerIndex).length;
-      if (s.mode === "daily") { go({ ...base, daily: { done: true, got }, view: "ddone" }); onProgress?.({ dailyDone: true, dailyScore: got }); return; }
+      if (s.mode === "daily") { go({ ...base, daily: { done: true, got }, view: "ddone" }); if (!s.practice) onProgress?.({ dailyDone: true, dailyScore: got }); return; }
       if (s.mode === "drill") {
         // a lesson counts as learned at 10 of 12 in its drill (study plan); every drill ends on a short result (QA T2-16)
         const isLesson = GAT_LESSONS.some((l) => l.id === s.fam), pass = got >= drillPass(s.qs.length);
@@ -226,7 +226,9 @@ function Bar({ st, stage, xp, act }: { st: GatState; stage: Stage; xp: number; a
     <div className={compact ? "flex flex-none flex-wrap items-center gap-x-2 gap-y-1.5 border-b border-[#e4e1d8] bg-[#fffaf0] px-2 py-1.5" : "flex items-center gap-[14px] border-b border-[#e4e1d8] bg-[#fffaf0] px-[22px]"}>
       <button className={inMock ? btn : GAME_BACK} type="button" onClick={() => act(back)}>{st.view === "home" ? "‹ Back to map" : inMock ? "Leave" : "‹ Back to GAT home"}</button>
       {!(focus && st.view !== "home") && <span key={st.nod ? `nod-${st.n}` : "calm"} className={`h-10 w-10 flex-none ${compact ? "@max-[420px]:hidden " : ""}${st.nod ? "animate-[li-ptnod_.5s_ease-in-out_2]" : ""}`}><HornbillPortrait stage={stage} size={38} mood={st.nod ? "happy" : "calm"} /></span>}
-      <div className={compact ? "flex min-w-0 flex-1 flex-col leading-[1.15]" : "flex min-w-0 flex-col leading-[1.15]"}>{bodyH1 ? <b className={`${TITLE_F} ${compact ? "truncate text-[17px]" : "text-[20px]"}`}>{t[0]}</b> : <h1 className={`m-0 ${TITLE_F} ${compact ? "truncate text-[17px]" : "text-[20px]"} leading-[1.15]`}>{t[0]}</h1>}</div>
+      {/* 25 Dec look check (LESA-02, LESA-05): the bar title is the page title, so Fraunces (.li-display); on phone it wraps to
+          2 lines instead of truncating, and keeps at least ~40% of the row so the back button can't squeeze it */}
+      <div className={compact ? `flex ${inMock ? "min-w-0" : "min-w-[40%]"} flex-1 flex-col leading-[1.15]` : "flex min-w-0 flex-col leading-[1.15]"}>{bodyH1 ? <b className={`${TITLE_F} li-display ${compact ? "line-clamp-2 text-[17px]" : "text-[22px]"}`}>{t[0]}</b> : <h1 className={`m-0 ${TITLE_F} li-display ${compact ? "line-clamp-2 text-[17px]" : "text-[22px]"} leading-[1.15]`}>{t[0]}</h1>}</div>
       {st.view === "q" ? (
         <>
           {/* Calm islands (Dec 2026): a thin bar plus "3 of 9" (Talkie grammar). Practice: one segment a question, mint
@@ -245,10 +247,10 @@ function Bar({ st, stage, xp, act }: { st: GatState; stage: Stage; xp: number; a
               <button className={btn} type="button" onClick={() => act("end")}>Finish</button>
               <span className={`min-w-[72px] flex-none rounded-full border px-3 py-1 text-center text-[18px] font-extrabold tabular-nums ${st.left <= 300 ? "border-[#e0b65c] bg-[#fdf0d5] text-[#6b4a10]" : "border-[#e4e1d8] bg-white"}`} aria-label="Time left">{clock(st.left)}</span>
             </>
-          ) : st.mode !== "review" && st.xp > 0 ? <span className={CHIP_XP} title="XP this round" aria-label={`${st.xp.toLocaleString("en-US")} XP this round`}>+{st.xp.toLocaleString("en-US")} XP</span> : null}
+          ) : st.mode !== "review" && st.xp > 0 ? <span className={`${CHIP_XP} ${compact ? "@max-[480px]:hidden" : ""}`} title="XP this round" aria-label={`${st.xp.toLocaleString("en-US")} XP this round`}>+{st.xp.toLocaleString("en-US")} XP</span> : null}
         </>
       ) : (
-        <>{!compact && <span className="flex-1" />}<span className={CHIP_XP}>{xp.toLocaleString("en-US")} XP</span></>
+        <>{!compact && <span className="flex-1" />}<span className={`${CHIP_XP} ${compact ? "@max-[480px]:hidden" : ""}`}>{xp.toLocaleString("en-US")} XP</span></>
       )}
     </div>
   );

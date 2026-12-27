@@ -130,7 +130,7 @@ export function ladderSummary(res: Outcome[]): string {
 export interface LadderRow extends ListRow { step: number; days: number; squeezed: boolean; sib: boolean }
 
 /** After a review: like logReview, with each row's step and days. */
-export function logLadder(log: TryAgainLog, items: LadderItem[], res: Outcome[]): TryAgainLog {
+export function logLadder(log: TryAgainLog, items: LadderItem[], res: Outcome[], finished = true): TryAgainLog {
   const cleared: ListRow[] = [], later: LadderRow[] = [];
   items.forEach((it, k) => {
     const x = res[k];
@@ -139,8 +139,13 @@ export function logLadder(log: TryAgainLog, items: LadderItem[], res: Outcome[])
     if (x.kind === "clear") cleared.push({ ...row, right: "Cleared today", why: "Off your list for good", st: LADDER_STEPS });
     else later.push({ ...row, right: duePill(x.days), why: x.sub, st: x.st, step: x.st, days: x.days, squeezed: /fits before your test/.test(x.sub), sib: true });
   });
-  return { done: true, ran: items.map((item, k) => ({ item, out: res[k]! })).filter((x) => x.out), cleared: [...log.cleared, ...cleared], later: [...log.later, ...later] };
+  return { done: finished, ran: [...log.ran, ...items.map((item, k) => ({ item, out: res[k]! })).filter((x) => x.out)], cleared: [...log.cleared, ...cleared], later: [...log.later, ...later] };
 }
+
+/** Today's questions still to answer: a review left with "Save and leave" keeps its answers in `log.ran`, so it
+ *  resumes at the first question not answered yet. */
+export const ladderLeft = <T extends ReviewItem>(items: T[], log?: TryAgainLog): T[] =>
+  log?.done ? [] : items.filter((it) => !log?.ran.some((r) => r.item.q.key === it.q.key));
 
 /** Sample Coming back later list on the ladder: one question on each step, just answered, so each is back after its
  *  step's gap (squeezed when the test is near). */

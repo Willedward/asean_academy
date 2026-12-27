@@ -37,7 +37,7 @@ export const SAMPLE_ACCOUNTS = [ // NEW
   { name: "Rahma Sari (work)", email: "rahma.sari@kantor.co.id" },
 ];
 export const SAMPLE_PARENT: ParentAccount = { name: "Rahma Sari", email: "ibu.rahma@gmail.com", whatsapp: "0812 3456 7890", verifiedWith: "google" }; // NEW
-export const SAMPLE_CHILD: ChildAccount = { name: "Dimas", month: 5, year: 2014, track: "sec1", signIn: "google", login: "dimas.pratama@gmail.com" }; // NEW
+export const SAMPLE_CHILD: ChildAccount = { name: "Dimas", month: 5, year: 2014, track: "sec1", signIn: "google", login: "dimas.saputra@gmail.com" }; // NEW
 /** When the sample family signed up: 3 Nov 2026, 09:12 in Jakarta. */
 export const SAMPLE_SIGNUP_AT = new Date(Date.UTC(2026, 10, 3, 2, 12)); // NEW
 /** When Rahma turned the League on: 3 Nov 2026, 09:20 in Jakarta (phase 22). */

@@ -239,7 +239,7 @@ export function EnglishLessonScreen({ lessonKey, plannedTitle, moduleLabel, stag
             <span className="min-w-0 flex-1 truncate text-right text-[13px] text-[#4e6667] @max-[559px]:hidden">{lesson.lesson_code} · about {lesson.estimated_minutes} min</span>
           </div>
           {/* U-24: on a phone the code moves into the title ("E5.2 Track reference chains") and only the current step shows */}
-          <h1 className={`m-0 ${TITLE_FONT} text-[20px] leading-[1.15]`}><span className="hidden @max-[559px]:inline">{lesson.lesson_code} </span>{title}</h1>
+          <h1 className={`m-0 ${TITLE_FONT} li-display text-[22px] leading-[1.15]`}><span className="hidden @max-[559px]:inline">{lesson.lesson_code} </span>{title}</h1>
           {syllabus}
           <div className="flex items-center gap-2">
             <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#f1e4c6]"><i className="block h-full rounded-full bg-[#e07a5f] transition-[width] duration-400" style={{ width: `${Math.round((doneCount / sections.length) * 100)}%` }} /></div>
@@ -263,7 +263,7 @@ export function EnglishLessonScreen({ lessonKey, plannedTitle, moduleLabel, stag
       )}
       {!tutorQ && !compact && <nav className={cx(L.card, "left-6 top-6 h-[752px] w-[292px]")} aria-label="Lesson steps">
         {back}
-        <h1 className={`m-0 ${TITLE_FONT} text-[22px] leading-[1.15]`}>{title}</h1>
+        <h1 className={`m-0 ${TITLE_FONT} li-display text-[24px] leading-[1.15]`}>{title}</h1>
         <span className={E.small}>Lesson {lesson.lesson_code} · about {lesson.estimated_minutes} min</span>
         {syllabus}
         <div className="flex flex-col gap-1">

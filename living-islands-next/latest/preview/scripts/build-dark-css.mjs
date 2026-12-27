@@ -46,7 +46,11 @@ const hexRgb = (h) => { h = h.slice(1); if (h.length < 6) h = [...h].map((x) => 
 /* ---------- the dark palette (same values as the landing, landing-dark.ts) ---------- */
 export const P = { page: "#0b2b2d", card: "#12393b", field: "#0d3033", raise: "#1a4447", pill: "#1f5f64", line: "#2a5658", outline: "#8fb1b0", shade: "#020d0e", ink: "#eaf2f1", muted: "#a9c3c2", link: "#7fd0c6", coral: "#f0a58f", gold: "#f6d79a" };
 const FIXED = {
-  surface: { "#ffffff": P.card, "#fffaf0": P.page, "#fbfaf7": P.page, "#fdfcf8": P.raise, "#f3f1ea": P.raise, "#ece9e0": "#204a4c", "#e6f0ef": "#1a4648", "#718484": "#08211f", "#93a2a0": "#0a2527" },
+  surface: { "#ffffff": P.card, "#fffaf0": P.page, "#fbfaf7": P.page, "#fdfcf8": P.raise, "#f3f1ea": P.raise, "#ece9e0": "#204a4c", "#e6f0ef": "#1a4648", "#718484": "#08211f", "#93a2a0": "#0a2527",
+    /* look check 25 Dec 2026 (PARB-01): status tints keep their colour at night, so "being checked" (amber) and
+     * "not approved" or an error (red) still look different from each other and from a plain card */
+    "#fdf0d5": "#3a3120", "#fdebc8": "#3a3120", "#fdecc4": "#3a3120", "#fff6dc": "#3a3120", "#fdf1de": "#3a3120", "#fff3d6": "#3a3120",
+    "#fbecea": "#3d2624", "#fdecea": "#3d2624", "#fde4dc": "#3d2624", "#fbe9e3": "#3d2624", "#fbeeec": "#3d2624" },
   text: { "#0f3d40": P.ink, "#0a2a2c": P.ink, "#4e6667": P.muted, "#1b7f88": P.link, "#17796f": P.link, "#b5462d": P.coral },
   line: { "#e4e1d8": P.line, "#efe4cc": P.line, "#0f3d40": P.outline, "#0a2a2c": P.outline },
 };
