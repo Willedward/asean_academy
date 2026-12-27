@@ -7,13 +7,13 @@ import pytest
 from question_bank.diagram_checks import DiagramContext, forbidden_label_pattern
 from question_bank.diagrams import mensuration as me
 from question_bank.diagrams import right_triangle as rt
+from question_bank.diagrams.questions import LESSON_TEMPLATES
 from question_bank.diagrams.regenerate import (
     find_batch_manifest,
     regenerate_batch,
     regenerate_lessons,
     revisioned_path,
 )
-from question_bank.diagrams.questions import LESSON_TEMPLATES
 from question_bank.geometry_validation import geometry_diagram_findings
 from question_bank.validation import validate_bank
 
