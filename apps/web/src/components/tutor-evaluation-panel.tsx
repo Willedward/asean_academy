@@ -204,7 +204,7 @@ export function TutorEvaluationPanel({ academic }: { academic: boolean }) {
         <>
           <section className="grid gap-4 rounded-2xl border bg-white p-5 md:grid-cols-3">
             <div>
-              <p className="text-xs font-bold uppercase text-slate-500">
+              <p className="text-xs font-bold text-slate-500">
                 Suite
               </p>
               <p className="font-bold">{lab.suite_id}</p>
@@ -213,7 +213,7 @@ export function TutorEvaluationPanel({ academic }: { academic: boolean }) {
               </p>
             </div>
             <div>
-              <p className="text-xs font-bold uppercase text-slate-500">
+              <p className="text-xs font-bold text-slate-500">
                 Grounding gate
               </p>
               <p className="font-bold">
@@ -227,7 +227,7 @@ export function TutorEvaluationPanel({ academic }: { academic: boolean }) {
               </p>
             </div>
             <div>
-              <p className="text-xs font-bold uppercase text-slate-500">
+              <p className="text-xs font-bold text-slate-500">
                 Live provider
               </p>
               <p className="font-bold">
@@ -271,7 +271,7 @@ export function TutorEvaluationPanel({ academic }: { academic: boolean }) {
                   onClick={() => setSelected(item.case_id)}
                   className={`w-full rounded-xl border p-3 text-left ${selected === item.case_id ? "border-teal-700 bg-teal-50" : "bg-white"}`}
                 >
-                  <span className="block text-xs font-bold uppercase text-teal-700">
+                  <span className="block text-xs font-bold text-teal-700">
                     L{item.difficulty ?? "–"} · {item.outcome_code ?? "–"} ·{" "}
                     {item.mode.replaceAll("_", " ")}
                   </span>
@@ -290,7 +290,7 @@ export function TutorEvaluationPanel({ academic }: { academic: boolean }) {
                 className="space-y-5 rounded-2xl border bg-white p-5"
               >
                 <div>
-                  <p className="text-xs font-bold uppercase text-teal-700">
+                  <p className="text-xs font-bold text-teal-700">
                     {active.case_id} · {active.question_key}
                   </p>
                   <h2

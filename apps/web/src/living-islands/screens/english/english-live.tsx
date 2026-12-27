@@ -18,10 +18,10 @@ const STAGE_NAME: Record<string, string> = { orientation: "Orientation", toolkit
 const CARD = "flex flex-col gap-2 rounded-[20px] border-[3px] border-b-[6px] border-ns-dark bg-[#fffaf0] px-4 py-4";
 
 /** The scrolling page all three screens sit on. */
-function Page({ label, children }: { label: string; children: ReactNode }) {
+function Page({ label, calm, children }: { label: string; calm?: boolean; children: ReactNode }) {
   const e = useE(), compact = useCompact();
   return (
-    <div className={e.harbour} role="region" aria-label={label} data-li-learn={compact || undefined}>
+    <div className={e.harbour} role="region" aria-label={label} data-li-learn={compact || undefined} data-ui={calm ? "study" : undefined} data-calm={calm || undefined}>
       <div className={compact ? "mx-auto box-border flex w-full max-w-[760px] flex-col gap-4 px-3 pb-8 pt-3" : "absolute inset-0 box-border flex flex-col gap-4 overflow-y-auto px-8 pb-8 pt-5"}>{children}</div>
     </div>
   );
@@ -39,7 +39,7 @@ export function EnglishModuleLive({ module: m, onBack, onLesson, checkpointHref 
   const next = m.lessons.find((l) => l.ready && !l.done);
   const done = m.lessons.filter((l) => l.done).length;
   return (
-    <Page label={`${m.code} ${m.title}`}>
+    <Page label={`${m.code} ${m.title}`} calm>
       <div className="flex flex-wrap items-center gap-3">
         <button type="button" className={GAME_BACK} onClick={onBack}>‹ Back to harbour</button>
         <span className={E.pill()}>{m.code}</span>
