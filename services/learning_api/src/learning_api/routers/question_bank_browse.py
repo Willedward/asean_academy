@@ -11,6 +11,7 @@ from question_bank.practice import PracticeError
 from ..course_catalogue import CatalogueError
 from ..dependencies import (
     EnrolledLearnerDependency,
+    LearnerPageReadRateLimitDependency,
     LearnerProgressWriteRateLimitDependency,
     PracticeServiceDependency,
     PracticeSessionRateLimitDependency,
@@ -61,6 +62,7 @@ def _safe(call):
 )
 def browse_questions(
     service: QuestionBankServiceDependency,
+    _rate_limit: LearnerPageReadRateLimitDependency,
     course_key: SlugQuery = None,
     unit_key: SlugQuery = None,
     lesson_key: SlugQuery = None,

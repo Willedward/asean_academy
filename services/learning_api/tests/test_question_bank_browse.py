@@ -136,6 +136,35 @@ def test_bank_leaves_out_checkpoints_mixed_and_unservable_questions():
     assert {e.question_key for e in bank_entries(CATALOGUE, published)} <= published
 
 
+def test_bank_leaves_out_adaptive_reserve_questions():
+    reports = CATALOGUE.reports.values()
+    lesson_practice = {
+        item.question_key
+        for report in reports
+        for pool in report.pools.pools
+        if pool.type == "lesson_practice"
+        for item in pool.items
+    }
+    reserve_only = {
+        item.question_key
+        for report in reports
+        for pool in report.pools.pools
+        if pool.type == "adaptive_reserve"
+        for item in pool.items
+    } - lesson_practice
+    assert reserve_only, "the catalogue has adaptive reserve questions"
+    bank = service()
+    assert not {entry.question_key for entry in bank.entries} & reserve_only
+    listed = {item["question_key"] for item in bank.browse(limit=50)["items"]}
+    assert not listed & reserve_only
+    reserve_key = sorted(reserve_only)[0]
+    with pytest.raises(QuestionBankError) as refused:
+        bank.practice_set([reserve_key])
+    assert refused.value.code == "question_not_in_bank"
+    with pytest.raises(QuestionBankError):
+        bank.set_saved(reserve_key, True)
+
+
 def test_filters_search_and_tabs():
     bank = service()
     everything = bank.browse(limit=50)
@@ -241,6 +270,20 @@ def test_list_endpoint_never_sends_question_content(tmp_path):
     )
     for part in solution_for(question)["parts"]:
         assert f'"{part["canonical_latex"]}"' not in text or not part["canonical_latex"]
+
+
+def test_list_endpoint_uses_the_learner_page_read_limit(tmp_path, monkeypatch):
+    from dataclasses import replace
+
+    from learning_api.abuse import POLICIES
+
+    monkeypatch.setitem(
+        POLICIES, "learner_page_read", replace(POLICIES["learner_page_read"], limit=1)
+    )
+    app = application(tmp_path)
+    assert request(app, "GET", "/api/v1/question-bank/questions").status_code == 200
+    blocked = request(app, "GET", "/api/v1/question-bank/questions")
+    assert blocked.status_code == 429
 
 
 def test_endpoints_validate_input(tmp_path):

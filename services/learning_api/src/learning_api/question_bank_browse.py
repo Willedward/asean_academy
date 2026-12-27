@@ -5,9 +5,10 @@ placement rule, so a question sits under the same topic and lesson everywhere); 
 repository supplies the learner's own state: how each question went and which they saved.
 
 What is in the bank: questions of the learner's active courses that sit in a lesson
-practice pool or an adaptive reserve, and that the practice engine can serve. Unit
-checkpoint questions stay out, so a checkpoint is never seen in advance, and so do the
-Mixed problems islands, which unlock only at the end of a level.
+practice pool, and that the practice engine can serve. Unit checkpoint questions stay
+out, so a checkpoint is never seen in advance, and so do the Mixed problems islands,
+which unlock only at the end of a level. Adaptive reserve questions stay out too: they
+are kept unseen for adaptive practice and for mocks to borrow.
 
 The free plan follows paid_access: questions of a lesson that is not a free first lesson
 are listed but locked, and a practice set that holds one is refused with the usual
@@ -156,7 +157,8 @@ def _build_entries(reports: list, servable_keys: set[str]) -> list[BankEntry]:
         in_checkpoints: set[str] = set()
         for pool in report.pools.pools:
             keys = {item.question_key for item in pool.items}
-            if pool.type in {"lesson_practice", "adaptive_reserve"}:
+            # adaptive_reserve pools stay out: kept unseen for adaptive practice and mocks.
+            if pool.type == "lesson_practice":
                 in_lesson_pools |= keys
             elif pool.type == "unit_checkpoint":
                 in_checkpoints |= keys
