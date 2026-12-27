@@ -1,130 +1,356 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "n5-lesson-08",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n5",
   "position": 8,
   "status": "draft",
   "title": "Use of brackets and extraction of common factors",
-  "summary": "Expand brackets and reverse the process by extracting the greatest common numerical and variable factor from every term.",
+  "summary": "Factorise expressions by taking out the highest common factor of the numbers and letters, including a negative factor, check by expanding, and use brackets and factors to work out sums by hand and to show facts about numbers.",
   "outcomes": [
     "5.8"
   ],
   "prerequisite_lessons": [
     "n5-lesson-07"
   ],
-  "estimated_minutes": 45,
+  "estimated_minutes": 55,
   "objectives": [
-    "Expand a factor across every term and track signs accurately.",
-    "Identify and extract the greatest common factor of coefficients and variable parts.",
-    "Verify complete factorisation by re-expanding and checking that no common factor remains inside."
+    "Find the highest common factor of the terms of an expression, from the HCF of the numbers and the lowest power of each letter that is in every term.",
+    "Factorise completely by writing the HCF outside a bracket, including a negative HCF, and check by expanding and by making sure nothing common is left inside.",
+    "Expand and simplify, then factorise, and use brackets and factors to work out sums by hand and to show facts about consecutive and odd numbers."
   ],
   "mastery_policy_key": "n5-default-v1",
   "sections": [
     {
-      "stable_key": "factorisation-check",
+      "stable_key": "n5-08-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Factorisation reverses expansion",
+      "title": "Key ideas: factorising is expanding backwards",
       "blocks": [
         {
           "type": "text",
-          "text": "Expansion multiplies an outside factor into every bracket term. Factorisation reverses that process: identify a factor shared by every term, write it outside a bracket, and divide each original term by it to obtain the bracket contents. The equality must preserve both coefficients and signs."
+          "text": "Expanding (N5 Lesson 7) multiplies a number into a bracket. Factorising goes the other way: it finds a factor that is in every term and writes it outside a bracket."
         },
         {
           "type": "display_math",
-          "latex": "6k^2+9k=3k(2k+3)"
+          "latex": "\\text{expand: } 5(2x + 3) = 10x + 15, \\qquad \\text{factorise: } 10x + 15 = 5(2x + 3)"
         },
         {
           "type": "text",
-          "text": "The highest common factor (HCF, also called the greatest common factor) gives a complete single-factor extraction. For the numerical part, use the HCF of the coefficients. For each variable, use the lowest exponent that appears in every term. A variable missing from one term is not common to all terms."
+          "text": "Why it works: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10x = 5 \\times 2x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 = 5 \\times 3"
+        },
+        {
+          "type": "text",
+          "text": ". Both terms have a factor 5, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10x + 15"
+        },
+        {
+          "type": "text",
+          "text": " is 5 lots of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x + 3)"
+        },
+        {
+          "type": "text",
+          "text": ". It works for numbers too: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\times 7 + 6 \\times 3 = 6 \\times (7 + 3) = 60"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nTo factorise completely, take out the highest common factor (HCF) of the terms (N1 Lesson 2). Then nothing common is left inside the bracket."
+        },
+        {
+          "type": "display_math",
+          "latex": "12y + 18 = 2(6y + 9) \\text{ is not complete, because } 6y + 9 \\text{ still has a factor 3}"
+        },
+        {
+          "type": "display_math",
+          "latex": "12y + 18 = 6(2y + 3) \\text{ is complete}"
+        },
+        {
+          "type": "text",
+          "text": "Letters can be common factors too. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 = x \\times x"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x"
+        },
+        {
+          "type": "text",
+          "text": " both have a factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "x^2 + 5x = x(x + 5)"
+        },
+        {
+          "type": "text",
+          "text": "A term may become 1 inside the bracket. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3c + 3 = 3(c + 1)"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 = 3 \\times 1"
+        },
+        {
+          "type": "text",
+          "text": ". The 1 must not be left out."
         }
       ]
     },
     {
-      "stable_key": "common-factor-example",
+      "stable_key": "n5-08-method",
       "position": 2,
-      "type": "worked_example",
-      "title": "Worked example: extract a common factor",
-      "prompt": [
+      "type": "explanation",
+      "title": "A method that works every time: find the HCF, divide, check",
+      "blocks": [
         {
           "type": "text",
-          "text": "Factorise 15pq + 25p completely."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The highest common numerical factor of 15 and 25 is 5, and both terms contain p."
-            },
-            {
-              "type": "display_math",
-              "latex": "\\operatorname{HCF}=5p"
-            }
-          ]
+          "text": "Step 1. Find the HCF of the numbers (the coefficients), ignoring their signs.\nStep 2. For each letter that is in every term, take the lowest power that appears. A letter that is missing from one term is not common.\nStep 3. The HCF is the number from Step 1 times the letters from Step 2.\nStep 4. Divide each term by the HCF. Write the HCF outside a bracket and the results inside.\nStep 5. Check by expanding. You must get the question back exactly, with the same signs.\nStep 6. Check that the terms inside the bracket have no common factor left.\n\nExample: "
         },
         {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Divide each term by 5p."
-            },
-            {
-              "type": "display_math",
-              "latex": "15pq\\div5p=3q,\\qquad 25p\\div5p=5"
-            }
-          ]
+          "type": "inline_math",
+          "latex": "12x^2y + 18xy^2"
         },
         {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "Write the HCF outside the bracket."
-            },
-            {
-              "type": "display_math",
-              "latex": "15pq+25p=5p(3q+5)"
-            }
-          ]
+          "type": "text",
+          "text": ".\nStep 1: the HCF of 12 and 18 is 6.\nStep 2: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is in both terms; the lowest power is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " (from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy^2"
+        },
+        {
+          "type": "text",
+          "text": "). "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is in both; the lowest power is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " (from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2y"
+        },
+        {
+          "type": "text",
+          "text": ").\nStep 3: the HCF is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6xy"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 4: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12x^2y \\div 6xy = 2x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "18xy^2 \\div 6xy = 3y"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12x^2y + 18xy^2 = 6xy(2x + 3y)"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 5: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6xy \\times 2x = 12x^2y"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6xy \\times 3y = 18xy^2"
+        },
+        {
+          "type": "text",
+          "text": ". Correct.\nStep 6: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3y"
+        },
+        {
+          "type": "text",
+          "text": " have no common factor. Complete.\n\nWhy divide: if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6xy"
+        },
+        {
+          "type": "text",
+          "text": " times something gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12x^2y"
+        },
+        {
+          "type": "text",
+          "text": ", then that something is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12x^2y \\div 6xy"
+        },
+        {
+          "type": "text",
+          "text": ". Write it out to see it: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{12 \\times x \\times x \\times y}{6 \\times x \\times y} = 2x"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
-      ],
-      "verification_note": "Expanding 5p(3q + 5) gives 15pq + 25p, and 3q and 5 have no further common factor."
+      ]
     },
     {
-      "stable_key": "greatest-variable-factor",
+      "stable_key": "n5-08-example-1",
       "position": 3,
-      "type": "explanation",
-      "title": "Choose numerical and variable factors",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Consider coefficients and variables separately. For 18x³y and 24x²y², the highest common numerical factor is 6. The lowest shared power of x is x² and the lowest shared power of y is y. Therefore the HCF is 6x²y."
-        },
-        {
-          "type": "display_math",
-          "latex": "\\operatorname{HCF}(18,24)=6,\\qquad \\min(x^3,x^2)=x^2,\\qquad \\min(y,y^2)=y"
-        },
-        {
-          "type": "text",
-          "text": "A negative common factor may be useful when the leading term is negative, because it leaves a positive first term inside the bracket. Either sign can produce an equivalent factorisation, but the chosen factor must divide every term and the re-expanded signs must match exactly."
-        }
-      ]
-    },
-    {
-      "stable_key": "negative-common-factor-example",
-      "position": 4,
       "type": "worked_example",
-      "title": "Worked example: factorise with a negative leading term",
+      "title": "Example 1 (basic): take out the HCF",
       "prompt": [
         {
           "type": "text",
-          "text": "Factorise −18x²y + 24xy² completely, leaving a positive first term inside the bracket."
+          "text": "Factorise completely.\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "14t + 21"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9k - 12"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8a + 20b - 4"
+        },
+        {
+          "type": "text",
+          "text": "\n(d) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y^2 + 5y"
         }
       ],
       "steps": [
@@ -133,11 +359,35 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the greatest shared magnitude and variable part."
+              "text": "(a) The HCF of 14 and 21 is 7. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "14t \\div 7 = 2t"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "21 \\div 7 = 3"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "6xy"
+              "latex": "14t + 21 = 7(2t + 3)"
+            },
+            {
+              "type": "text",
+              "text": "(b) The HCF of 9 and 12 is 3. Keep the minus sign with its term."
+            },
+            {
+              "type": "display_math",
+              "latex": "9k - 12 = 3(3k - 4)"
             }
           ]
         },
@@ -146,11 +396,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Choose −6xy so the first bracket term will be positive."
+              "text": "(c) The HCF of 8, 20 and 4 is 4. The last term becomes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4 \\div 4 = -1"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "(-18x^2y)\\div(-6xy)=3x,\\quad (24xy^2)\\div(-6xy)=-4y"
+              "latex": "8a + 20b - 4 = 4(2a + 5b - 1)"
+            },
+            {
+              "type": "text",
+              "text": "Why the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1"
+            },
+            {
+              "type": "text",
+              "text": ": without it, the bracket expands to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8a + 20b"
+            },
+            {
+              "type": "text",
+              "text": " only."
             }
           ]
         },
@@ -159,46 +437,50 @@
           "content": [
             {
               "type": "text",
-              "text": "Write the complete factorisation."
+              "text": "(d) There is no common number other than 1, but "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " is in both terms: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y^2 = y \\times y"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "-6xy(3x-4y)"
+              "latex": "y^2 + 5y = y(y + 5)"
             }
           ]
         }
       ],
-      "verification_note": "Expanding gives −18x²y + 24xy², and 3x and −4y share no numerical or variable factor."
-    },
-    {
-      "stable_key": "factorisation-verification",
-      "position": 5,
-      "type": "explanation",
-      "title": "Verify completeness by expanding",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Always multiply the proposed outside factor back through the bracket. Each reconstructed term must match the original coefficient, variables, exponents and sign. This check catches division mistakes immediately and confirms that factorisation has not changed the expression."
-        },
-        {
-          "type": "display_math",
-          "latex": "k(A+B)=kA+kB"
-        },
-        {
-          "type": "text",
-          "text": "Then inspect the bracket for any factor common to every term. If one remains, the factor you took out was not the highest common factor. Factorisation is especially useful for revealing a shared structure, solving later equations and rewriting area expressions as products of possible side lengths."
-        }
-      ]
+      "verification_note": "Expand each answer. (a) 7 × 2t + 7 × 3 = 14t + 21. (b) 9k − 12. (c) 8a + 20b − 4. (d) y × y + 5 × y = y² + 5y. Inside each bracket, the terms have no common factor left."
     },
     {
       "stable_key": "factorisation-recall",
-      "position": 6,
+      "position": 4,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: factorise completely",
       "prompt": [
         {
           "type": "text",
-          "text": "Factorise 10x + 15 completely."
+          "text": "Factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10x + 15"
+        },
+        {
+          "type": "text",
+          "text": " completely. Type the factorised expression, for example 3(2n+5), with no equals sign."
         }
       ],
       "response": {
@@ -218,19 +500,1911 @@
       "feedback": [
         {
           "type": "text",
-          "text": "The highest common factor is 5, so divide both terms by 5 inside the bracket."
+          "text": "The HCF of 10 and 15 is 5. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10x \\div 5 = 2x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 \\div 5 = 3"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10x + 15 = 5(2x + 3)"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 \\times 2x + 5 \\times 3 = 10x + 15"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10(x + 15)"
+        },
+        {
+          "type": "text",
+          "text": ", which expands to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10x + 150"
+        },
+        {
+          "type": "text",
+          "text": ". Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5(2x + 15)"
+        },
+        {
+          "type": "text",
+          "text": ", which divides only the first term by 5."
         }
       ]
     },
     {
-      "stable_key": "n5-lesson-08-summary",
-      "position": 7,
-      "type": "summary",
-      "title": "Method checklist",
+      "stable_key": "n5-08-letters",
+      "position": 5,
+      "type": "explanation",
+      "title": "Letters and powers in the HCF",
       "blocks": [
         {
           "type": "text",
-          "text": "For expansion, multiply the outside factor by every term. For factorisation, find the HCF of the coefficients and the lowest shared power of each variable, divide every term, and place the common factor outside. Re-expand to verify all signs and confirm that no common factor remains inside."
+          "text": "Look at the numbers and each letter on their own."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l|l|l} \\text{terms} & \\text{HCF of numbers} & \\text{letters in every term} & \\text{HCF} \\\\ \\hline 16m^2 \\text{ and } 24m & 8 & m & 8m \\\\ 10p^2q \\text{ and } 15pq^2 & 5 & p \\text{ and } q & 5pq \\\\ 7xy \\text{ and } 21x & 7 & x \\text{ (not } y\\text{)} & 7x \\\\ 4a^2 \\text{ and } 6b & 2 & \\text{none} & 2 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Why the lowest power: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "16m^2 = 16 \\times m \\times m"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "24m = 24 \\times m"
+        },
+        {
+          "type": "text",
+          "text": ". Only one "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m"
+        },
+        {
+          "type": "text",
+          "text": " is in both terms, so only one "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m"
+        },
+        {
+          "type": "text",
+          "text": " can come out.\n\nWhy "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is not common in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7xy"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "21x"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "21x"
+        },
+        {
+          "type": "text",
+          "text": " has no "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". A factor must be in every term.\n\nWhen a term is exactly the HCF, it becomes 1 inside the bracket: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7xy - 7x = 7x(y - 1)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-08-example-2",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Example 2: numbers and letters",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Factorise completely.\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "16m^2 - 24m"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10p^2q + 15pq^2"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7xy - 7x"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The HCF is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8m"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "16m^2 \\div 8m = 2m"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "24m \\div 8m = 3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "16m^2 - 24m = 8m(2m - 3)"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The HCF is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5pq"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10p^2q \\div 5pq = 2p"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15pq^2 \\div 5pq = 3q"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "10p^2q + 15pq^2 = 5pq(2p + 3q)"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The HCF is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7x"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7xy \\div 7x = y"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7x \\div 7x = 1"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "7xy - 7x = 7x(y - 1)"
+            },
+            {
+              "type": "text",
+              "text": "Why not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7(xy - x)"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "xy"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " still have a common factor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ", so that is not complete."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Expand each answer: (a) 8m × 2m = 16m² and 8m × 3 = 24m. (b) 5pq × 2p = 10p²q and 5pq × 3q = 15pq². (c) 7x × y − 7x × 1 = 7xy − 7x. With m = 2: 16 × 4 − 48 = 16 and 16 × 1 = 16."
+    },
+    {
+      "stable_key": "n5-08-check-letters",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Quick check: a letter in the HCF",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6a^2 + 9ab"
+        },
+        {
+          "type": "text",
+          "text": " completely. Type the factorised expression, for example 3(2n+5), with no equals sign."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "3a(2a+3b)",
+        "canonical_latex": "3a(2a+3b)",
+        "variables": [
+          "a",
+          "b"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "factorised_completely"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The HCF of 6 and 9 is 3, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " is in both terms, so the HCF is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3a"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6a^2 \\div 3a = 2a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9ab \\div 3a = 3b"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6a^2 + 9ab = 3a(2a + 3b)"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(2a^2 + 3ab)"
+        },
+        {
+          "type": "text",
+          "text": ", which leaves the common "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " inside. Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a(6a + 9b)"
+        },
+        {
+          "type": "text",
+          "text": ", which leaves the common 3 inside."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-08-negative",
+      "position": 8,
+      "type": "explanation",
+      "title": "Taking out a negative factor",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "If the first term is negative, it is often neater to take out a negative HCF. Then every sign inside the bracket changes."
+        },
+        {
+          "type": "display_math",
+          "latex": "-12n - 8 = -4(3n + 2)"
+        },
+        {
+          "type": "text",
+          "text": "Why the signs change: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-12n \\div (-4) = 3n"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-8 \\div (-4) = 2"
+        },
+        {
+          "type": "text",
+          "text": ". Dividing by a negative number changes the sign (N1 Lesson 3).\n\nBoth "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4(3n + 2)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4(-3n - 2)"
+        },
+        {
+          "type": "text",
+          "text": " are correct, but a positive first term inside the bracket is easier to read.\n\nAlways check by expanding. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4 \\times 3n = -12n"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4 \\times 2 = -8"
+        },
+        {
+          "type": "text",
+          "text": ". Correct.\n\nFor example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6x^2 + 9x = -3x(2x - 3)"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6x^2 \\div (-3x) = 2x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9x \\div (-3x) = -3"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-08-example-3",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: a negative HCF",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Factorise completely, so that the first term inside the bracket is positive.\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-15n - 10"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6x^2 + 9x"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The HCF of 15 and 10 is 5. The first term is negative, so take out "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "-15n \\div (-5) = 3n, \\qquad -10 \\div (-5) = 2"
+            },
+            {
+              "type": "display_math",
+              "latex": "-15n - 10 = -5(3n + 2)"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The HCF of 6 and 9 is 3, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " is in both terms. Take out "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3x"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "-6x^2 \\div (-3x) = 2x, \\qquad 9x \\div (-3x) = -3"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "-6x^2 + 9x = -3x(2x - 3)"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3"
+            },
+            {
+              "type": "text",
+              "text": " inside: a positive term divided by a negative number is negative."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Expand: (a) −5 × 3n = −15n and −5 × 2 = −10. (b) −3x × 2x = −6x² and −3x × (−3) = 9x. With x = 2: −24 + 18 = −6 and −6 × 1 = −6."
+    },
+    {
+      "stable_key": "n5-08-check-negative",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: take out a negative factor",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-10k + 25"
+        },
+        {
+          "type": "text",
+          "text": " by taking out the negative factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5"
+        },
+        {
+          "type": "text",
+          "text": ", so that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-10k + 25 = -5(\\;\\dots\\;)"
+        },
+        {
+          "type": "text",
+          "text": ". What goes inside the bracket? Type the inside only, without brackets, for example 3k-4."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "2k-5",
+        "canonical_latex": "2k-5",
+        "variables": [
+          "k"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "expanded"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Divide each term by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-10k \\div (-5) = 2k"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25 \\div (-5) = -5"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-10k + 25 = -5(2k - 5)"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5 \\times 2k = -10k"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5 \\times (-5) = +25"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2k + 5"
+        },
+        {
+          "type": "text",
+          "text": ", which gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5(2k + 5) = -10k - 25"
+        },
+        {
+          "type": "text",
+          "text": ". Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 - 2k"
+        },
+        {
+          "type": "text",
+          "text": ": that goes with the positive factor 5, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5(5 - 2k)"
+        },
+        {
+          "type": "text",
+          "text": " is also "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-10k + 25"
+        },
+        {
+          "type": "text",
+          "text": ", but this question takes out "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-08-uses",
+      "position": 11,
+      "type": "explanation",
+      "title": "Why factorise? Sums by hand and facts about numbers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Factorising and expanding help you work out sums by hand."
+        },
+        {
+          "type": "display_math",
+          "latex": "23 \\times 17 + 23 \\times 3 = 23 \\times (17 + 3) = 23 \\times 20 = 460"
+        },
+        {
+          "type": "display_math",
+          "latex": "99 \\times 14 = (100 - 1) \\times 14 = 1400 - 14 = 1386"
+        },
+        {
+          "type": "text",
+          "text": "They also show facts about numbers. An expression with a factor 2 outside is always even. An expression with a factor 6 outside is always a multiple of 6."
+        },
+        {
+          "type": "display_math",
+          "latex": "2a + 2b + 2 = 2(a + b + 1) \\text{ is even for every whole number } a \\text{ and } b"
+        },
+        {
+          "type": "text",
+          "text": "Before you factorise, simplify: expand any brackets and collect like terms first (N5 Lesson 7). Then take out the HCF of what is left."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-08-example-4",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 4: sums by hand",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Work out each one without a calculator, using brackets.\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "23 \\times 17 + 23 \\times 3"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8.5 \\times 46 - 8.5 \\times 36"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "99 \\times 14"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) 23 is a common factor."
+            },
+            {
+              "type": "display_math",
+              "latex": "23 \\times (17 + 3) = 23 \\times 20 = 460"
+            },
+            {
+              "type": "text",
+              "text": "(b) 8.5 is a common factor."
+            },
+            {
+              "type": "display_math",
+              "latex": "8.5 \\times (46 - 36) = 8.5 \\times 10 = 85"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Write 99 as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100 - 1"
+            },
+            {
+              "type": "text",
+              "text": " and expand."
+            },
+            {
+              "type": "display_math",
+              "latex": "(100 - 1) \\times 14 = 100 \\times 14 - 1 \\times 14 = 1400 - 14 = 1386"
+            },
+            {
+              "type": "text",
+              "text": "Why this helps: multiplying by 100 and by 1 is easy, and taking away 14 is easy."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Work them out the long way. (a) 23 × 17 = 391 and 23 × 3 = 69, and 391 + 69 = 460. (b) 8.5 × 46 = 391 and 8.5 × 36 = 306, and 391 − 306 = 85. (c) 14 × 99 = 14 × 9 × 11 = 126 × 11 = 1386."
+    },
+    {
+      "stable_key": "n5-08-example-5",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 5: simplify, then factorise",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Expand and simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(4x + 2) + 2(3x - 6)"
+        },
+        {
+          "type": "text",
+          "text": ". Then factorise your answer completely.\n(b) A shop sells notebooks at $"
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " each and pens at $2 each. Mei buys 4 notebooks and 6 pens. Lina buys 2 notebooks and 3 pens. Write each total, and show that Mei pays exactly twice as much as Lina."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Expand and collect."
+            },
+            {
+              "type": "display_math",
+              "latex": "12x + 6 + 6x - 12 = 18x - 6"
+            },
+            {
+              "type": "text",
+              "text": "The HCF of 18 and 6 is 6, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-6 \\div 6 = -1"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "18x - 6 = 6(3x - 1)"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Mei pays "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4n + 6 \\times 2 = 4n + 12"
+            },
+            {
+              "type": "text",
+              "text": " dollars. Lina pays "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2n + 3 \\times 2 = 2n + 6"
+            },
+            {
+              "type": "text",
+              "text": " dollars.\nFactorise Mei's total: the HCF of 4 and 12 is 4, but we want to compare with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2n + 6"
+            },
+            {
+              "type": "text",
+              "text": ", so take out 2."
+            },
+            {
+              "type": "display_math",
+              "latex": "4n + 12 = 2(2n + 6)"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "So Mei's total is 2 lots of Lina's total, whatever the price "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy take out 2, not 4: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4(n + 3)"
+            },
+            {
+              "type": "text",
+              "text": " is also correct and is the complete factorisation, but "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2(2n + 6)"
+            },
+            {
+              "type": "text",
+              "text": " shows Lina's total inside the bracket, which is what the question asks about."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) With x = 2: 3 × 10 + 2 × 0 = 30 and 6 × 5 = 30. (b) With n = 3: Mei pays 12 + 12 = $24 and Lina pays 6 + 6 = $12, and 24 is twice 12."
+    },
+    {
+      "stable_key": "n5-08-check-simplify",
+      "position": 14,
+      "type": "active_recall",
+      "title": "Quick check: simplify, then factorise",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Expand and simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4(2y - 3) - 2(y - 9)"
+        },
+        {
+          "type": "text",
+          "text": ". Then factorise your answer completely. Type the factorised expression, for example 3(2n+5), with no equals sign."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "6(y+1)",
+        "canonical_latex": "6(y+1)",
+        "variables": [
+          "y"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "factorised_completely"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Expand: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8y - 12 - 2y + 18"
+        },
+        {
+          "type": "text",
+          "text": ". Collect: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6y + 6"
+        },
+        {
+          "type": "text",
+          "text": ". The HCF of 6 and 6 is 6, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\div 6 = 1"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6y + 6 = 6(y + 1)"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 1 - 2 \\times (-7) = 18"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\times 3 = 18"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6y"
+        },
+        {
+          "type": "text",
+          "text": ", which leaves out the 1 inside the bracket: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6y"
+        },
+        {
+          "type": "text",
+          "text": " is not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6y + 6"
+        },
+        {
+          "type": "text",
+          "text": ". Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6(y - 5)"
+        },
+        {
+          "type": "text",
+          "text": ", from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8y - 12 - 2y - 18 = 6y - 30"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-2)(-9) = +18"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-08-example-6",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): sums of consecutive even numbers",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " is a whole number. Three consecutive even numbers are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2k"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2k + 2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2k + 4"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Find their sum and factorise it completely.\n(b) Explain why the sum of any three consecutive even numbers is a multiple of 6.\n(c) Three consecutive even numbers add up to 222. Find them.\n(d) Can three consecutive even numbers add up to 200?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Add and collect."
+            },
+            {
+              "type": "display_math",
+              "latex": "2k + (2k + 2) + (2k + 4) = 6k + 6"
+            },
+            {
+              "type": "text",
+              "text": "The HCF of 6 and 6 is 6."
+            },
+            {
+              "type": "display_math",
+              "latex": "6k + 6 = 6(k + 1)"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The sum is 6 times the whole number "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k + 1"
+            },
+            {
+              "type": "text",
+              "text": ". So it is always a multiple of 6.\nNotice that "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2(k + 1) = 2k + 2"
+            },
+            {
+              "type": "text",
+              "text": " is the middle number. So the sum is 3 times the middle number, and the middle number is even, so the sum is 3 times an even number."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Work backwards: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6(k + 1) = 222"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k + 1 = 222 \\div 6 = 37"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = 36"
+            },
+            {
+              "type": "text",
+              "text": ".\nThe numbers are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2k = 72"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "74"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "76"
+            },
+            {
+              "type": "text",
+              "text": ".\nQuicker: the sum is 3 times the middle number, so the middle number is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "222 \\div 3 = 74"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) 200 is not a multiple of 6: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6 \\times 33 = 198"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6 \\times 34 = 204"
+            },
+            {
+              "type": "text",
+              "text": ". So no three consecutive even numbers add up to 200."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (c): 72 + 74 + 76 = 222, and they are consecutive even numbers. Check (b) with 10, 12 and 14: the sum is 36 = 6 × 6, and 3 × 12 = 36. In (d), 198 = 64 + 66 + 68 and 204 = 66 + 68 + 70, and 200 lies between them."
+    },
+    {
+      "stable_key": "n5-08-mistakes",
+      "position": 16,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: not taking out the highest common factor.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "12y + 18 = 2(6y + 9)"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6y + 9"
+        },
+        {
+          "type": "text",
+          "text": " still has a common factor 3. The complete answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6(2y + 3)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: look inside the bracket. If the terms share a factor, take it out too.\n\nMistake 2: leaving out the 1.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "3c + 3 = 3(c)"
+        },
+        {
+          "type": "text",
+          "text": "\" or \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "7xy - 7x = 7x(y)"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\div 3 = 1"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3c + 3 = 3(c + 1)"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7xy - 7x = 7x(y - 1)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: expand. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(c) = 3c"
+        },
+        {
+          "type": "text",
+          "text": " only, so a term is missing.\n\nMistake 3: taking out a letter that is not in every term.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "7xy + 21x = 7xy(1 + 3)"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "21x"
+        },
+        {
+          "type": "text",
+          "text": " has no "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". The HCF is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7x"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7x(y + 3)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: expand. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7xy \\times 3 = 21xy"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "21x"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 4: taking out too high a power.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "16m^2 - 24m = 8m^2(2 - 3m)"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "24m"
+        },
+        {
+          "type": "text",
+          "text": " has only one "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m"
+        },
+        {
+          "type": "text",
+          "text": ", so only "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m"
+        },
+        {
+          "type": "text",
+          "text": " can come out: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8m(2m - 3)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: expand. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8m^2 \\times 3m"
+        },
+        {
+          "type": "text",
+          "text": " is not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "24m"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 5: wrong signs with a negative HCF.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "-15n - 10 = -5(3n - 2)"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-10 \\div (-5) = +2"
+        },
+        {
+          "type": "text",
+          "text": ", so it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5(3n + 2)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: expand. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5 \\times (-2) = +10"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-10"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 6: dividing only some of the terms.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "10x + 15 = 5(2x + 15)"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: every term must be divided by 5: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5(2x + 3)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: expand. You get "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10x + 75"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 7: factorising before simplifying.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(4x + 2) + 2(3x - 6)"
+        },
+        {
+          "type": "text",
+          "text": " is already factorised.\"\nWhy it is wrong: it has two brackets added. Simplify first, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "18x - 6"
+        },
+        {
+          "type": "text",
+          "text": ", then factorise: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6(3x - 1)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: a complete factorisation is one product, not a sum of products.\n\nMistake 8: cancelling instead of factorising.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{6x + 9}{3} = 6x + 3"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: factorise the top first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3(2x + 3)}{3} = 2x + 3"
+        },
+        {
+          "type": "text",
+          "text": ". Every term on top is divided by 3.\nHow to spot it: try "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 1"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{15}{3} = 5"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 + 3 = 9"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-08-exam-tips",
+      "position": 17,
+      "type": "explanation",
+      "title": "Exam tips: wording, typing and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Factorise\" means write as a product, with a common factor outside a bracket.\n• \"Factorise completely\" means take out the highest common factor, so nothing common is left inside.\n• \"Expand\" means the opposite: multiply out the bracket.\n• \"Show that ... is a multiple of 6\" means factorise so that 6 is outside, and explain that the bracket is a whole number.\n\nLayout. Write the HCF first. Then write each term divided by the HCF. Then write the answer.\n\nCheck your answer by hand:\n1. Expand your answer. You must get the question back, with every sign the same.\n2. Look inside the bracket. If the terms still share a number or a letter, take it out.\n3. Count the terms: the bracket has as many terms as the question.\n4. Try a number, such as 2, in the question and in your answer.\n\nTyping answers. Type the HCF, then the bracket, for example 3a(2a+3b) or -2(x-4). You do not need a × sign between the HCF and the bracket. An expanded answer, or a factor that is not the highest, is marked wrong. Do not type an equals sign."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-08-check-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: three terms",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "14x^2y - 21xy + 35y"
+        },
+        {
+          "type": "text",
+          "text": " completely. Type the factorised expression, for example 3(2n+5), with no equals sign."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "7y(2x^2-3x+5)",
+        "canonical_latex": "7y(2x^2-3x+5)",
+        "variables": [
+          "x",
+          "y"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "factorised_completely"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The HCF of 14, 21 and 35 is 7. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is in every term, but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is not in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "35y"
+        },
+        {
+          "type": "text",
+          "text": ". So the HCF is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7y"
+        },
+        {
+          "type": "text",
+          "text": ". Divide: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "14x^2y \\div 7y = 2x^2"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-21xy \\div 7y = -3x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "35y \\div 7y = 5"
+        },
+        {
+          "type": "text",
+          "text": ". So the answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7y(2x^2 - 3x + 5)"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7xy(2x - 3 + 5)"
+        },
+        {
+          "type": "text",
+          "text": ", which takes out an "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " that is not in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "35y"
+        },
+        {
+          "type": "text",
+          "text": ". Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7(2x^2y - 3xy + 5y)"
+        },
+        {
+          "type": "text",
+          "text": ", which leaves the common "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " inside."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-08-summary",
+      "position": 19,
+      "type": "summary",
+      "title": "Summary: factorising on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Factorising is expanding backwards: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10x + 15 = 5(2x + 3)"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nFind the HCF: the HCF of the numbers, times each letter that is in every term, with its lowest power."
+        },
+        {
+          "type": "display_math",
+          "latex": "12x^2y + 18xy^2 = 6xy(2x + 3y)"
+        },
+        {
+          "type": "text",
+          "text": "Divide every term by the HCF. A term equal to the HCF becomes 1: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3c + 3 = 3(c + 1)"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nNegative first term: take out a negative HCF, and every sign inside changes: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-15n - 10 = -5(3n + 2)"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nSimplify first, then factorise: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(4x + 2) + 2(3x - 6) = 18x - 6 = 6(3x - 1)"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nUses: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "23 \\times 17 + 23 \\times 3 = 23 \\times 20 = 460"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6(k + 1)"
+        },
+        {
+          "type": "text",
+          "text": " is always a multiple of 6.\n\nCheck: expand your answer to get the question back, and make sure nothing common is left inside."
         }
       ]
     }
@@ -239,9 +2413,9 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-12T17:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Expanded to the full lesson-note standard; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026). Uses N1 to N4 number skills (HCF from N1 Lesson 2) and N5 Lessons 1 to 7. Factorising is taught as expanding backwards and always checked by expanding. Powers of letters are explained with x² = x × x, without index laws. No equations (N7): in Example 6 the numbers are found by working backwards from 6(k + 1) = 222. Money is in dollars. The check factorisation-recall keeps its stable key and question. No diagram: the tables are KaTeX arrays. Awaiting founder approval and Mathematics and editorial review."
   }
 }

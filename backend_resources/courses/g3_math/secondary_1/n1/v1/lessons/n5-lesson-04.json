@@ -1,130 +1,208 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "n5-lesson-04",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n5",
   "position": 4,
   "status": "draft",
   "title": "Translation of simple real-world situations into algebraic expressions",
-  "summary": "Translate real-world descriptions into algebraic expressions by separating fixed and variable parts and preserving the order of events.",
+  "summary": "Write expressions for real situations by naming each letter with its unit and trying a number first, with a fixed part and a rate, brackets when sharing, a discount or GST acts on a whole total, and units such as cents and minutes changed inside the expression, checking with easy numbers.",
   "outcomes": [
     "5.4"
   ],
   "prerequisite_lessons": [
     "n5-lesson-03"
   ],
-  "estimated_minutes": 45,
+  "estimated_minutes": 55,
   "objectives": [
-    "Define variables and separate fixed amounts from rates or repeated quantities.",
-    "Use brackets when a later operation acts on a complete total.",
-    "Check that an expression has sensible units and reproduces a sample case."
+    "Say what each letter stands for, with its unit, and write expressions for real situations by trying a number first.",
+    "Write totals with a fixed part and a rate, and use brackets when sharing, a discount or GST acts on a whole total.",
+    "Change units such as cents to dollars and minutes to hours inside an expression, and check an expression with easy numbers, including 0 and 1."
   ],
   "mastery_policy_key": "n5-default-v1",
   "sections": [
     {
-      "stable_key": "modelling-order",
+      "stable_key": "n5-04-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Build a model in stages",
+      "title": "Key ideas: from a situation to an expression",
       "blocks": [
         {
           "type": "text",
-          "text": "Begin by naming the unknown or changing quantity and its unit. Then identify fixed amounts, rates per item, totals and equal sharing. A fixed charge is added once; a rate is multiplied by the number of units. Building the expression in the same stages as the situation makes the structure visible."
+          "text": "Many real problems have a number that can change: a number of hours, a price, a distance. We call it by a letter and write an expression for the answer.\n\nAlways say what the letter stands for, with its unit. For example: \""
         },
         {
-          "type": "display_math",
-          "latex": "\\text{total}=\\text{fixed charge}+(\\text{rate per unit})(\\text{number of units})"
+          "type": "inline_math",
+          "latex": "h"
         },
         {
           "type": "text",
-          "text": "If a later action applies to the complete total, use brackets. A discount on the whole bill, tax on the whole subtotal or equal sharing of the whole cost must occur after the internal additions. Brackets communicate that order even before any values are known."
+          "text": " is the number of hours\" or \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "p"
+        },
+        {
+          "type": "text",
+          "text": " is the price of a pen in dollars\".\nWhy: the same letter can mean many things. \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "p = 3"
+        },
+        {
+          "type": "text",
+          "text": "\" could be 3 dollars or 3 cents. The unit tells you which.\n\nMost real expressions are built from three kinds of parts:\n• a fixed part, added once, such as a $4 delivery fee;\n• a rate times a number, such as $3 a kilogram for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " kilograms, which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3k"
+        },
+        {
+          "type": "text",
+          "text": " dollars;\n• a later step on the whole total, such as sharing it, or taking 10% off it. This needs brackets."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{total} = \\text{fixed part} + \\text{rate} \\times \\text{number}"
+        },
+        {
+          "type": "text",
+          "text": "Why the rate is multiplied: $3 a kilogram for 5 kg is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 + 3 + 3 + 3 + 3 = 3 \\times 5 = 15"
+        },
+        {
+          "type": "text",
+          "text": " dollars. For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " kg it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times k = 3k"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWhy the fixed part is added only once: a delivery fee is paid once, however many kilograms you buy.\n\nUnits must match. You cannot add dollars to cents, or hours to minutes. Change one of them first (N4 Lesson 2)."
         }
       ]
     },
     {
-      "stable_key": "shared-cost-example",
+      "stable_key": "n5-04-method",
       "position": 2,
-      "type": "worked_example",
-      "title": "Worked example: model a shared cost",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "A group hires a boat for S$c, and a S$15 cleaning fee is added. The whole total is shared equally by n people. Write each person’s share. (S$ means Singapore dollars.)"
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Add the one-time cleaning fee to the hire cost."
-            },
-            {
-              "type": "display_math",
-              "latex": "c+15"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Treat the total as one quantity, using brackets or a fraction bar."
-            },
-            {
-              "type": "display_math",
-              "latex": "(c+15)"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "Divide the complete total by the number of people."
-            },
-            {
-              "type": "display_math",
-              "latex": "\\frac{c+15}{n}"
-            }
-          ]
-        }
-      ],
-      "verification_note": "Multiplying one person’s share by n gives back c + 15, the complete bill. For c = 105 and n = 6, each person pays 120 ÷ 6 = S$20."
-    },
-    {
-      "stable_key": "language-to-operations",
-      "position": 3,
       "type": "explanation",
-      "title": "Translate comparison words carefully",
+      "title": "A method that works every time: try a number first",
       "blocks": [
         {
           "type": "text",
-          "text": "Words such as more than, less than, times and shared by indicate operations, but their order matters. “Five less than x” means x − 5, whereas “x less than five” means 5 − x. “Three times the sum of a and b” is 3(a + b), not 3a + b."
+          "text": "Step 1. Say what each letter stands for, with its unit.\nStep 2. Pretend the letter is an easy number, such as 2 or 10. Work out the answer with that number. Write the working, not only the answer.\nStep 3. Write the same working with the letter in place of the number.\nStep 4. Add brackets if a later step acts on the whole of a total.\nStep 5. Check with a different number, and with 0 or 1 if they make sense.\n\nExample: a taxi charges $3.50 to start and $0.60 for each kilometre. Write the fare for "
         },
         {
-          "type": "display_math",
-          "latex": "5\\text{ less than }x=x-5,\\qquad 3\\text{ times }(a+b)=3(a+b)"
+          "type": "inline_math",
+          "latex": "d"
         },
         {
           "type": "text",
-          "text": "Units help separate valid operations. A fixed fare in dollars can be added to a distance charge measured in dollars, but kilometres cannot be added directly to dollars. Track how a rate such as dollars per kilometre becomes dollars after multiplication by a distance."
+          "text": " km.\nStep 2: for 10 km, the fare is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3.50 + 0.60 \\times 10 = 3.50 + 6 = 9.50"
+        },
+        {
+          "type": "text",
+          "text": " dollars.\nStep 3: for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": " km, the fare is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3.50 + 0.60 \\times d"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "3.50 + 0.6d \\text{ dollars}"
+        },
+        {
+          "type": "text",
+          "text": "Step 5: for 0 km, the fare is $3.50, the starting charge. That makes sense.\n\nWords and operations:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l} \\text{words} & \\text{operation} \\\\ \\hline \\text{more than, older, longer, increased by, a fee is added} & + \\\\ \\text{less than, younger, cut off, spent, decreased by} & - \\\\ \\text{each, per (a rate times an amount), for every, times as much} & \\times \\\\ \\text{shared equally, split into, per person (a total shared out)} & \\div \\\\ x\\% \\text{ off} & \\times \\frac{100 - x}{100} \\end{array}"
         }
       ]
     },
     {
-      "stable_key": "discounted-journey-example",
-      "position": 4,
+      "stable_key": "n5-04-example-1",
+      "position": 3,
       "type": "worked_example",
-      "title": "Worked example: apply a discount to a total",
+      "title": "Example 1 (basic): everyday expressions",
       "prompt": [
         {
           "type": "text",
-          "text": "A delivery costs S$4.50 plus S$1.20 per kilometre for d kilometres. A voucher reduces the whole charge by 10%. Write the final charge."
+          "text": "Write an expression for each one.\n(a) A bag of rice has a mass of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " kg. Find the mass of 3 bags.\n(b) Siti has $"
+        },
+        {
+          "type": "inline_math",
+          "latex": "w"
+        },
+        {
+          "type": "text",
+          "text": ". She spends $12. How much does she have left?\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " students are split into 4 equal groups. How many are in each group?\n(d) A plant is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " cm tall. It grows 2 cm each week. How tall is it after 6 weeks?"
         }
       ],
       "steps": [
@@ -133,11 +211,59 @@
           "content": [
             {
               "type": "text",
-              "text": "Model the fixed and distance-dependent parts."
+              "text": "(a) Try "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = 10"
+            },
+            {
+              "type": "text",
+              "text": ": 3 bags of 10 kg is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 10 = 30"
+            },
+            {
+              "type": "text",
+              "text": " kg. So 3 bags of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " kg is"
             },
             {
               "type": "display_math",
-              "latex": "4.50+1.20d"
+              "latex": "3k \\text{ kg}"
+            },
+            {
+              "type": "text",
+              "text": "(b) Try "
+            },
+            {
+              "type": "inline_math",
+              "latex": "w = 50"
+            },
+            {
+              "type": "text",
+              "text": ": she has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "50 - 12 = 38"
+            },
+            {
+              "type": "text",
+              "text": " dollars left. So she has"
+            },
+            {
+              "type": "display_math",
+              "latex": "w - 12 \\text{ dollars}"
             }
           ]
         },
@@ -146,11 +272,39 @@
           "content": [
             {
               "type": "text",
-              "text": "A 10% reduction leaves 90% of the whole charge."
+              "text": "(c) Try "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n = 40"
+            },
+            {
+              "type": "text",
+              "text": ": each group has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40 \\div 4 = 10"
+            },
+            {
+              "type": "text",
+              "text": " students. So each group has"
             },
             {
               "type": "display_math",
-              "latex": "0.90(4.50+1.20d)"
+              "latex": "\\frac{n}{4} \\text{ students}"
+            },
+            {
+              "type": "text",
+              "text": "Which values make sense: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " must be a multiple of 4, so that the groups are equal."
             }
           ]
         },
@@ -159,46 +313,366 @@
           "content": [
             {
               "type": "text",
-              "text": "Expand only if a simplified linear form is useful."
+              "text": "(d) In 6 weeks the plant grows "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6 \\times 2 = 12"
+            },
+            {
+              "type": "text",
+              "text": " cm. So its height is"
             },
             {
               "type": "display_math",
-              "latex": "4.05+1.08d"
+              "latex": "h + 12 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "Why not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h + 2"
+            },
+            {
+              "type": "text",
+              "text": ": the plant grows 2 cm every week, for 6 weeks."
             }
           ]
         }
       ],
-      "verification_note": "For d = 5, the original charge is S$10.50; 90% is S$9.45, and 4.05 + 1.08(5) also gives S$9.45."
+      "verification_note": "Try other numbers. (a) k = 5: three 5 kg bags make 15 kg, and 3 × 5 = 15. (b) w = 20: 20 − 12 = 8 dollars left. (c) n = 28: 28 ÷ 4 = 7 in each group. (d) h = 30: after 6 weeks the plant is 30 + 2 + 2 + 2 + 2 + 2 + 2 = 42 cm, and 30 + 12 = 42."
     },
     {
-      "stable_key": "model-validation",
+      "stable_key": "n5-04-check-money-left",
+      "position": 4,
+      "type": "active_recall",
+      "title": "Quick check: money left",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Amir has $50. He buys "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p"
+        },
+        {
+          "type": "text",
+          "text": " pens at $3 each. Write an expression for the money he has left, in dollars. Type the expression, for example 3n+4, with no equals sign."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "50-3p",
+        "canonical_latex": "50-3p",
+        "variables": [
+          "p"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Try "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p = 4"
+        },
+        {
+          "type": "text",
+          "text": ": 4 pens cost "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 4 = 12"
+        },
+        {
+          "type": "text",
+          "text": " dollars, so he has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50 - 12 = 38"
+        },
+        {
+          "type": "text",
+          "text": " dollars left. So with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p"
+        },
+        {
+          "type": "text",
+          "text": " pens he has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50 - 3p"
+        },
+        {
+          "type": "text",
+          "text": " dollars left. A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3p - 50"
+        },
+        {
+          "type": "text",
+          "text": ", which has the order the wrong way round: with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p = 4"
+        },
+        {
+          "type": "text",
+          "text": " it gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-38"
+        },
+        {
+          "type": "text",
+          "text": ". Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50 - p"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets that each pen costs $3."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-04-fixed-and-rate",
       "position": 5,
       "type": "explanation",
-      "title": "Test the model at meaningful values",
+      "title": "A fixed part and a rate",
       "blocks": [
         {
           "type": "text",
-          "text": "Use a boundary or simple input to test an expression. Setting the number of items to 0 should usually leave only a fixed charge. Setting the number of people to 1 should leave the full shared total. These checks reveal missing brackets and rates that were added instead of multiplied."
+          "text": "Many prices have a fixed part and a part that grows."
         },
         {
           "type": "display_math",
-          "latex": "F(d)=4.50+1.20d\\quad\\Rightarrow\\quad F(0)=4.50"
+          "latex": "\\text{cost} = \\text{fixed fee} + \\text{rate} \\times \\text{number of units}"
         },
         {
           "type": "text",
-          "text": "Also state domain restrictions from the context. A number of tickets is a non-negative whole number, while distance may be any non-negative measurement. A model can be algebraically meaningful outside that domain but irrelevant to the real situation."
+          "text": "Examples:\n• A plumber charges a $45 call-out fee and $30 an hour. For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " hours: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "45 + 30h"
+        },
+        {
+          "type": "text",
+          "text": " dollars.\n• A phone plan costs $15 a month and $0.10 a minute for calls. For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m"
+        },
+        {
+          "type": "text",
+          "text": " minutes: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 + 0.1m"
+        },
+        {
+          "type": "text",
+          "text": " dollars.\n\nWhy we test with 0: if the number of units is 0, only the fixed fee is left. For the plumber, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 0"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "45 + 0 = 45"
+        },
+        {
+          "type": "text",
+          "text": ", the call-out fee. If your expression gives something else at 0, it is wrong.\n\nWhy we test with 1: one unit should give the fixed fee plus one lot of the rate. For the plumber, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 1"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "45 + 30 = 75"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nSay which values make sense. A number of tickets is a whole number, 0 or more. A distance can be any number, 0 or more, such as 2.5 km."
         }
       ]
+    },
+    {
+      "stable_key": "n5-04-example-2",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Example 2: a call-out fee and a rate",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A plumber charges a $45 call-out fee and $30 for each hour of work.\n(a) Write an expression for the charge, in dollars, for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " hours of work.\n(b) The plumber also fits a new part that costs $"
+        },
+        {
+          "type": "inline_math",
+          "latex": "p"
+        },
+        {
+          "type": "text",
+          "text": ". Write an expression for the whole bill.\n(c) Find the whole bill when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p = 18"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Try "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h = 3"
+            },
+            {
+              "type": "text",
+              "text": ": the charge is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "45 + 30 \\times 3 = 45 + 90 = 135"
+            },
+            {
+              "type": "text",
+              "text": " dollars. So for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": " hours it is"
+            },
+            {
+              "type": "display_math",
+              "latex": "45 + 30h \\text{ dollars}"
+            },
+            {
+              "type": "text",
+              "text": "Why the 45 is not multiplied: the call-out fee is paid once, not once for each hour."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The part is paid once, so add it."
+            },
+            {
+              "type": "display_math",
+              "latex": "45 + 30h + p \\text{ dollars}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Substitute with brackets (N5 Lesson 3)."
+            },
+            {
+              "type": "display_math",
+              "latex": "45 + 30(2) + 18 = 45 + 60 + 18 = 123"
+            },
+            {
+              "type": "text",
+              "text": "The whole bill is $123."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check with h = 0 and p = 0: the bill is $45, only the call-out fee. Check (c) in words: 2 hours at $30 is $60; $45 + $60 = $105; and the part makes $105 + $18 = $123."
     },
     {
       "stable_key": "modelling-recall",
-      "position": 6,
+      "position": 7,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: a bus fare",
       "prompt": [
         {
           "type": "text",
-          "text": "A bus fare is S$2.50 plus S$0.80 per kilometre. Write the fare for d kilometres."
+          "text": "A bus fare is $2.50 plus $0.80 for each kilometre. Write the fare in dollars for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": " kilometres. Type the expression, for example 3n+4, with no equals sign."
         }
       ],
       "response": {
@@ -216,19 +690,1658 @@
       "feedback": [
         {
           "type": "text",
-          "text": "The fixed fare is S$2.50, added once, and the distance charge is 0.80d, so the fare is 2.50 + 0.80d (or 2.5 + 0.8d) dollars."
+          "text": "Try "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d = 10"
+        },
+        {
+          "type": "text",
+          "text": ": the fare is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.50 + 0.80 \\times 10 = 2.50 + 8 = 10.50"
+        },
+        {
+          "type": "text",
+          "text": " dollars. The $2.50 is added once, and the $0.80 is multiplied by the number of kilometres. So the fare is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.50 + 0.80d"
+        },
+        {
+          "type": "text",
+          "text": " dollars, which you can type as 2.5+0.8d. A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.5d + 0.8"
+        },
+        {
+          "type": "text",
+          "text": ", which swaps the fixed part and the rate: with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d = 10"
+        },
+        {
+          "type": "text",
+          "text": " it gives 25.80. Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.5 + 0.8 + d"
+        },
+        {
+          "type": "text",
+          "text": ", which adds the distance instead of multiplying."
         }
       ]
     },
     {
-      "stable_key": "n5-lesson-04-summary",
-      "position": 7,
-      "type": "summary",
-      "title": "Method checklist",
+      "stable_key": "n5-04-brackets",
+      "position": 8,
+      "type": "explanation",
+      "title": "Brackets for a whole total: sharing, discounts and GST",
       "blocks": [
         {
           "type": "text",
-          "text": "Define variables with units, separate fixed and variable contributions, and follow events in order. Multiply rates by quantities, bracket a subtotal before discounts or sharing, and translate “less than” in the correct order. Check a zero, one or other simple case and state any practical domain restrictions."
+          "text": "Sometimes a step acts on a whole total. Then the total goes in brackets, or on top of a fraction bar.\n\nSharing. A $360 bus and a $8 ticket for each of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " students are paid for by the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " students equally. The whole cost is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360 + 8n"
+        },
+        {
+          "type": "text",
+          "text": " dollars, so each pays"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{360 + 8n}{n} \\text{ dollars}"
+        },
+        {
+          "type": "text",
+          "text": "The fraction bar groups the whole top (N5 Lesson 2).\n\nA discount on the whole bill. \"10% off\" means you pay 90% of the price, which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{90}{100} = 0.9"
+        },
+        {
+          "type": "text",
+          "text": " times the price (N3 Lesson 4). If the bill is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a + b"
+        },
+        {
+          "type": "text",
+          "text": " dollars, you pay"
+        },
+        {
+          "type": "display_math",
+          "latex": "0.9(a + b) \\text{ dollars}"
+        },
+        {
+          "type": "text",
+          "text": "GST means goods and services tax. A GST of 9% is added to the price, so you pay 109% of it, which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.09"
+        },
+        {
+          "type": "text",
+          "text": " times the price. If the bill is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a + b"
+        },
+        {
+          "type": "text",
+          "text": " dollars, with GST you pay "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.09(a + b)"
+        },
+        {
+          "type": "text",
+          "text": " dollars.\n\nWhy the brackets: the discount and the GST act on the whole bill, not only on its last part. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.9a + b"
+        },
+        {
+          "type": "text",
+          "text": " would take 10% off "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " only.\n\nOrder matters. Write the steps in the order they happen. A bill that has 20% taken off and then GST added is"
+        },
+        {
+          "type": "display_math",
+          "latex": "1.09 \\times 0.8 \\times (\\text{bill})"
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-04-example-3",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: sharing a cost",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A class hires a bus for $360. Each student also pays $8 for a museum ticket. The "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " students share the whole cost equally.\n(a) Write an expression for the amount each student pays, in dollars, in two different ways.\n(b) Find the amount when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 30"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) First way: find the whole cost, then share it. Try "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n = 10"
+            },
+            {
+              "type": "text",
+              "text": ": the whole cost is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360 + 8 \\times 10 = 440"
+            },
+            {
+              "type": "text",
+              "text": " dollars, and each pays "
+            },
+            {
+              "type": "inline_math",
+              "latex": "440 \\div 10 = 44"
+            },
+            {
+              "type": "text",
+              "text": " dollars. So each pays"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{360 + 8n}{n} \\text{ dollars}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Second way: share the bus, then add the ticket. Each student pays "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{360}{n}"
+            },
+            {
+              "type": "text",
+              "text": " for the bus and $8 for their own ticket."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{360}{n} + 8 \\text{ dollars}"
+            },
+            {
+              "type": "text",
+              "text": "Why the 8 is not divided by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " here: each student pays for their own ticket. Only the bus is shared."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Use either expression."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{360 + 8(30)}{30} = \\frac{360 + 240}{30} = \\frac{600}{30} = 20, \\qquad \\frac{360}{30} + 8 = 12 + 8 = 20"
+            },
+            {
+              "type": "text",
+              "text": "Each student pays $20."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Both ways give $20 when n = 30, and both give $44 when n = 10. Check in words: 30 students paying $20 each pay $600. The bus is $360 and 30 tickets are 30 × $8 = $240, and $360 + $240 = $600."
+    },
+    {
+      "stable_key": "n5-04-example-4",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 4: a discount, then GST",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A shop sells shirts at $"
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " each and caps at $"
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " each. Lina buys 2 shirts and 3 caps. She gets 20% off the whole bill.\n(a) Write an expression for the amount she pays.\n(b) GST of 9% is then added to the amount in (a). Write an expression for the final amount.\n(c) Find both amounts when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 15"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 10"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The bill before the discount is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x + 3y"
+            },
+            {
+              "type": "text",
+              "text": " dollars. 20% off means she pays 80%, which is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.8"
+            },
+            {
+              "type": "text",
+              "text": " times the bill."
+            },
+            {
+              "type": "display_math",
+              "latex": "0.8(2x + 3y) \\text{ dollars}"
+            },
+            {
+              "type": "text",
+              "text": "Why the brackets: the 20% comes off the whole bill, shirts and caps."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Adding 9% GST means she pays 109% of the amount in (a), which is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.09"
+            },
+            {
+              "type": "text",
+              "text": " times it."
+            },
+            {
+              "type": "display_math",
+              "latex": "1.09 \\times 0.8(2x + 3y) \\text{ dollars}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The bill before the discount is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2(15) + 3(10) = 30 + 30 = 60"
+            },
+            {
+              "type": "text",
+              "text": " dollars."
+            },
+            {
+              "type": "display_math",
+              "latex": "0.8 \\times 60 = 48, \\qquad 1.09 \\times 48 = 48 + 0.09 \\times 48 = 48 + 4.32 = 52.32"
+            },
+            {
+              "type": "text",
+              "text": "She pays $48 after the discount, and $52.32 with GST.\nBy hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.09 \\times 48 = \\frac{9 \\times 48}{100} = \\frac{432}{100} = 4.32"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check with percentages. 20% of $60 is $12, and $60 − $12 = $48. 10% of $48 is $4.80 and 1% is $0.48, so 9% is $4.80 − $0.48 = $4.32. $48 + $4.32 = $52.32."
+    },
+    {
+      "stable_key": "n5-04-check-discount",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: a discount on the whole bill",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A cinema ticket costs $"
+        },
+        {
+          "type": "inline_math",
+          "latex": "t"
+        },
+        {
+          "type": "text",
+          "text": " and a box of popcorn costs $6. Ravi buys 4 tickets and one box of popcorn. He gets 10% off the whole bill. Write an expression for the amount he pays, in dollars. Type the expression, for example 3n+4, with no equals sign."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "0.9(4t+6)",
+        "canonical_latex": "0.9(4t+6)",
+        "variables": [
+          "t"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The bill is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4t + 6"
+        },
+        {
+          "type": "text",
+          "text": " dollars. 10% off means he pays 90% of it, which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.9(4t + 6)"
+        },
+        {
+          "type": "text",
+          "text": " dollars. Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t = 10"
+        },
+        {
+          "type": "text",
+          "text": ": the bill is $46, 10% of it is $4.60, so he pays $41.40; and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.9 \\times 46 = 41.4"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.9 \\times 4t + 6"
+        },
+        {
+          "type": "text",
+          "text": ", which takes 10% off the tickets only: it gives 42. Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.1(4t + 6)"
+        },
+        {
+          "type": "text",
+          "text": ", which is the discount, not the amount he pays."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-04-example-5",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 5: change the units inside the expression",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) A pen costs "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " cents. Write an expression for the cost of 8 pens in dollars.\n(b) A car travels at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v"
+        },
+        {
+          "type": "text",
+          "text": " km/h for 45 minutes, then goes 20 km more. Write an expression for the whole distance in km.\n(c) A tap fills a tank at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r"
+        },
+        {
+          "type": "text",
+          "text": " litres per minute. Write an expression for the number of litres it fills in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " hours."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) 8 pens cost "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8c"
+            },
+            {
+              "type": "text",
+              "text": " cents. There are 100 cents in a dollar, so divide by 100."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{8c}{100} \\text{ dollars}"
+            },
+            {
+              "type": "text",
+              "text": "Try "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c = 50"
+            },
+            {
+              "type": "text",
+              "text": ": 8 pens cost 400 cents, which is $4, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{8 \\times 50}{100} = 4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The speed is per hour, so change the time to hours: 45 minutes is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{45}{60} = \\frac{3}{4}"
+            },
+            {
+              "type": "text",
+              "text": " hour. Distance = speed × time (N4 Lesson 1)."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{3}{4}v + 20 \\text{ km}"
+            },
+            {
+              "type": "text",
+              "text": "Why not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "45v + 20"
+            },
+            {
+              "type": "text",
+              "text": ": that uses 45 hours, not 45 minutes."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The rate is per minute, so change the time to minutes: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": " hours is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "60h"
+            },
+            {
+              "type": "text",
+              "text": " minutes. In each minute the tap fills "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r"
+            },
+            {
+              "type": "text",
+              "text": " litres."
+            },
+            {
+              "type": "display_math",
+              "latex": "r \\times 60h = 60rh \\text{ litres}"
+            },
+            {
+              "type": "text",
+              "text": "Try "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r = 5"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h = 2"
+            },
+            {
+              "type": "text",
+              "text": ": 2 hours is 120 minutes, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5 \\times 120 = 600"
+            },
+            {
+              "type": "text",
+              "text": " litres. Also "
+            },
+            {
+              "type": "inline_math",
+              "latex": "60 \\times 5 \\times 2 = 600"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(b) Try v = 80: in 45 minutes the car goes three quarters of 80 km, which is 60 km, and 60 + 20 = 80 km. The expression gives 3/4 × 80 + 20 = 60 + 20 = 80. Each answer also has the unit asked for: dollars, km and litres."
+    },
+    {
+      "stable_key": "n5-04-check-units",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: metres per minute to kilometres",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Mei walks at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "w"
+        },
+        {
+          "type": "text",
+          "text": " metres per minute for 1.5 hours. Write an expression for the distance she walks, in kilometres. Type the expression, for example 3n+4, with no equals sign."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "90w/1000",
+        "canonical_latex": "\\frac{90w}{1000}",
+        "variables": [
+          "w"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "1.5 hours is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.5 \\times 60 = 90"
+        },
+        {
+          "type": "text",
+          "text": " minutes, so she walks "
+        },
+        {
+          "type": "inline_math",
+          "latex": "90w"
+        },
+        {
+          "type": "text",
+          "text": " metres. There are 1000 m in 1 km, so the distance is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{90w}{1000}"
+        },
+        {
+          "type": "text",
+          "text": " km, which is the same as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.09w"
+        },
+        {
+          "type": "text",
+          "text": " km. Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "w = 100"
+        },
+        {
+          "type": "text",
+          "text": ": she walks 9000 m, which is 9 km; "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.09 \\times 100 = 9"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "90w"
+        },
+        {
+          "type": "text",
+          "text": ", which is the distance in metres. Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.5w"
+        },
+        {
+          "type": "text",
+          "text": ", which uses 1.5 minutes instead of 1.5 hours."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-04-example-6",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): a water tank",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A water tank holds "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T"
+        },
+        {
+          "type": "text",
+          "text": " litres when it is full. At the start it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": " full. Each day a family uses "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " litres. Each night a pump adds 40 litres.\n(a) Write an expression for the amount of water in the tank after "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": " days and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": " nights.\n(b) Find the amount when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T = 2000"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 150"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d = 6"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) With "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T = 2000"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 150"
+        },
+        {
+          "type": "text",
+          "text": ", on which day does the family first find that the tank cannot give them all the water they need?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Try "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d = 2"
+            },
+            {
+              "type": "text",
+              "text": ": the tank starts with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{4}T"
+            },
+            {
+              "type": "text",
+              "text": " litres. In 2 days the family uses "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2k"
+            },
+            {
+              "type": "text",
+              "text": " litres, and in 2 nights the pump adds "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 40 = 80"
+            },
+            {
+              "type": "text",
+              "text": " litres. So after "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " days and nights"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{3}{4}T - dk + 40d \\text{ litres}"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "dk"
+            },
+            {
+              "type": "text",
+              "text": ": the family uses "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " litres on each of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " days. Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40d"
+            },
+            {
+              "type": "text",
+              "text": ": 40 litres on each of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " nights."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The start is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{4} \\times 2000 = 1500"
+            },
+            {
+              "type": "text",
+              "text": " litres."
+            },
+            {
+              "type": "display_math",
+              "latex": "1500 - 6(150) + 40(6) = 1500 - 900 + 240 = 840 \\text{ litres}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Each full day and night the tank loses 150 litres and gains 40, so it goes down by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "150 - 40 = 110"
+            },
+            {
+              "type": "text",
+              "text": " litres.\nAfter 12 days and nights: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1500 - 12 \\times 110 = 1500 - 1320 = 180"
+            },
+            {
+              "type": "text",
+              "text": " litres. On day 13 the family uses 150, leaving 30, and the pump adds 40 that night: 70 litres."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "On day 14 the family needs 150 litres, but only 70 litres are in the tank. So day 14 is the first day the tank runs out.\nWhy not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1500 \\div 110 \\approx 13.6"
+            },
+            {
+              "type": "text",
+              "text": ", \"day 14\" by rounding: the water is used in the day and added at night, so you must check the morning of each day. Here the rounding happens to give the same day, but the check is what proves it."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (b) day by day for the first two days: 1500 − 150 + 40 = 1390, then 1390 − 150 + 40 = 1280. The expression with d = 2 gives 1500 − 300 + 80 = 1280. For (c), the tank has 180 litres on the morning of day 13 (enough) and 70 litres on the morning of day 14 (not enough)."
+    },
+    {
+      "stable_key": "n5-04-mistakes",
+      "position": 15,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: the wrong order for \"less than\".\nWrong working: \"A book costs $5 less than a bag that costs $"
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ", so the book costs "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 - b"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: try "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 20"
+        },
+        {
+          "type": "text",
+          "text": ". The book costs "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20 - 5 = 15"
+        },
+        {
+          "type": "text",
+          "text": " dollars. So it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b - 5"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: try a number and see if the answer makes sense.\n\nMistake 2: adding a rate instead of multiplying.\nWrong working: \"$2 per km for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": " km is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 + d"
+        },
+        {
+          "type": "text",
+          "text": " dollars.\"\nWhy it is wrong: $2 for each of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": " km is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times d = 2d"
+        },
+        {
+          "type": "text",
+          "text": " dollars.\nHow to spot it: try "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d = 10"
+        },
+        {
+          "type": "text",
+          "text": ". 10 km at $2 is $20, not $12.\n\nMistake 3: multiplying the fixed fee.\nWrong working: \"A $4 fee plus $3 an hour for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " hours is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4h + 3"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the fee is paid once, so it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 + 3h"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 0"
+        },
+        {
+          "type": "text",
+          "text": ". You should get the fee, $4.\n\nMistake 4: no brackets for a discount on the whole bill.\nWrong working: \"10% off a bill of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4t + 6"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.9 \\times 4t + 6"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the 10% comes off the whole bill, so it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.9(4t + 6)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: try "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t = 10"
+        },
+        {
+          "type": "text",
+          "text": ". 90% of $46 is $41.40, but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.9 \\times 40 + 6 = 42"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 5: sharing the wrong part.\nWrong working: \"A $360 bus and $8 tickets for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " students, shared equally, is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{360 + 8}{n}"
+        },
+        {
+          "type": "text",
+          "text": " each.\"\nWhy it is wrong: there are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " tickets, not one. The whole cost is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360 + 8n"
+        },
+        {
+          "type": "text",
+          "text": ", so each pays "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{360 + 8n}{n}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: try "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 30"
+        },
+        {
+          "type": "text",
+          "text": ". The whole cost is $600, so each pays $20, not about $12.27.\n\nMistake 6: mixing cents and dollars.\nWrong working: \"8 pens at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " cents each cost "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8c"
+        },
+        {
+          "type": "text",
+          "text": " dollars.\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8c"
+        },
+        {
+          "type": "text",
+          "text": " is in cents. In dollars it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{8c}{100}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: try "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c = 50"
+        },
+        {
+          "type": "text",
+          "text": ". 8 pens at 50 cents cost $4, not $400.\n\nMistake 7: using minutes with a speed per hour.\nWrong working: \"At "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v"
+        },
+        {
+          "type": "text",
+          "text": " km/h for 45 minutes, the distance is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "45v"
+        },
+        {
+          "type": "text",
+          "text": " km.\"\nWhy it is wrong: 45 minutes is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": " hour, so the distance is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}v"
+        },
+        {
+          "type": "text",
+          "text": " km.\nHow to spot it: try "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = 80"
+        },
+        {
+          "type": "text",
+          "text": ". In 45 minutes a car at 80 km/h goes 60 km, not 3600 km.\n\nMistake 8: only one person gets older.\nWrong working: \"Ali is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and Ben is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ". In 4 years their total age is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a + b + 4"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: both of them are 4 years older, so it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a + 4) + (b + 4)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: try "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 10"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 12"
+        },
+        {
+          "type": "text",
+          "text": ". In 4 years they are 14 and 16, a total of 30, not 26."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-04-exam-tips",
+      "position": 16,
+      "type": "explanation",
+      "title": "Exam tips: wording, typing and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Each\", \"per\" and \"for every\" mean multiply by the number of units.\n• \"Shared equally\" means divide the whole total. Put the total on top of a fraction bar.\n• \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "% off\" means pay "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(100 - x)"
+        },
+        {
+          "type": "text",
+          "text": "%. \"Increased by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "%\" means pay "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(100 + x)"
+        },
+        {
+          "type": "text",
+          "text": "%. GST of 9% means multiply by 1.09.\n• \"In 4 years' time\" means add 4 to every age. \"3 years ago\" means take 3 from every age.\n• Look at the unit asked for: dollars or cents, km or m, hours or minutes.\n\nLayout. Write \"Let "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " be the number of hours\" (or similar) first. Then write the working with an easy number, and then with the letter.\n\nCheck your answer by hand:\n1. Try an easy number, such as 10, in the words, with no algebra.\n2. Put the same number into your expression. The two answers must be equal.\n3. Try 0 or 1 if they make sense. 0 is a good test here because it leaves only the fixed part. Still use a second number, such as 10, as in N5 Lesson 2.\n4. Check the unit of every part. You can only add parts with the same unit.\n\nTyping answers. Type a decimal coefficient with a dot, for example 2.5+0.8d. Type brackets for a discount on the whole bill, for example 0.9(4t+6). If you use a fraction in front of a bracket, put it in its own bracket: (9/10)(4t+6). Type a fraction with /, with brackets around the whole top, for example (360+8n)/n. You may type the parts in any order. Do not type the unit or an equals sign."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-04-check-challenge",
+      "position": 17,
+      "type": "active_recall",
+      "title": "Challenge check: a father's age",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Ben is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " years old. His sister is 3 years younger than Ben. In 4 years' time, their father will be twice the sum of their ages then. Write an expression for the father's age now. Type the expression, for example 3n+4, with no equals sign."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "2((b+4)+(b+1))-4",
+        "canonical_latex": "2((b+4)+(b+1))-4",
+        "variables": [
+          "b"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "In 4 years Ben will be "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b + 4"
+        },
+        {
+          "type": "text",
+          "text": ". His sister is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b - 3"
+        },
+        {
+          "type": "text",
+          "text": " now, so she will be "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b - 3 + 4 = b + 1"
+        },
+        {
+          "type": "text",
+          "text": ". Then their father will be "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\big((b + 4) + (b + 1)\\big)"
+        },
+        {
+          "type": "text",
+          "text": ". His age now is 4 years less: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\big((b + 4) + (b + 1)\\big) - 4"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 10"
+        },
+        {
+          "type": "text",
+          "text": ": in 4 years Ben is 14 and his sister is 11, so the father will be "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 25 = 50"
+        },
+        {
+          "type": "text",
+          "text": ", and he is 46 now. A common wrong answer is 2((b+4)+(b+1)), which is the father's age in 4 years, not now: it gives 50. Another is 2(b+(b-3)), which doubles their ages now: it gives 34."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-04-summary",
+      "position": 18,
+      "type": "summary",
+      "title": "Summary: writing expressions for real situations on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Say what each letter stands for, with its unit: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " is the number of hours\".\n\nTry a number first, write the working, then put the letter in its place. Check with another number, and with 0 or 1.\n\nTotal = fixed part + rate × number. A $45 fee and $30 an hour for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " hours is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "45 + 30h"
+        },
+        {
+          "type": "text",
+          "text": " dollars. At "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 0"
+        },
+        {
+          "type": "text",
+          "text": " only the fee is left.\n\nBrackets when a step acts on the whole total:\n• shared by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{360 + 8n}{n}"
+        },
+        {
+          "type": "text",
+          "text": ";\n• 20% off: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.8(2x + 3y)"
+        },
+        {
+          "type": "text",
+          "text": ";\n• then 9% GST: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.09 \\times 0.8(2x + 3y)"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nUnits must match: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " cents is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{c}{100}"
+        },
+        {
+          "type": "text",
+          "text": " dollars; 45 minutes is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": " hour; "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " hours is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60h"
+        },
+        {
+          "type": "text",
+          "text": " minutes.\n\nAges: in 4 years, everyone is 4 years older."
         }
       ]
     }
@@ -237,9 +2350,9 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-12T17:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Expanded to the full lesson-note standard; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026). Uses only N1 to N4 number skills (percentages, speed, units) and N5 Lessons 1 to 3. Expressions are built by \"try a number first\". Collecting like terms (N5 Lessons 6 and 7) and expanding brackets (N5 Lesson 8) are not used: the old step 0.90(4.50 + 1.20d) = 4.05 + 1.08d is gone, and answers such as 1500 − 150d + 40d are left as they are. Money is in dollars ($), not S$. GST is 9%. The check modelling-recall keeps its stable key and question, in $. No diagram: the tables are KaTeX arrays. Awaiting founder approval and Mathematics and editorial review."
   }
 }

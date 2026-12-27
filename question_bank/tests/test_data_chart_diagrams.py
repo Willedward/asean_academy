@@ -296,6 +296,25 @@ def test_bar_chart_can_leave_a_bar_unknown_and_label_the_others():
     assert findings(diagram) == []
 
 
+def test_bar_chart_can_title_its_horizontal_axis():
+    bar = {"categories": ["Mon", "Tue"], "values": [4, 5], "y_max": 6, "tick_step": 1}
+    titled = charts.bar_chart({**bar, "x_label": "Day of the week"})
+
+    assert ">Day of the week</text>" in titled.svg
+    assert charts.bar_chart(bar).svg == charts.bar_chart({**bar, "x_label": ""}).svg
+    assert findings(titled) == []
+    assert text_layout_issues(ET.fromstring(titled.svg), check_strokes=True) == []
+
+
+def test_pictogram_key_can_name_its_unit():
+    rows = {"rows": [{"label": "May", "count": 2.5}], "key": 8}
+    with_unit = charts.pictogram({**rows, "unit": "bicycles"})
+
+    assert "Key: ★ represents 8 bicycles</text>" in with_unit.svg
+    assert charts.pictogram(rows).svg == charts.pictogram({**rows, "unit": ""}).svg
+    assert findings(with_unit) == []
+
+
 def test_chart_options_default_to_the_existing_rendering():
     bar = {"categories": ["A"], "values": [4], "y_max": 5, "tick_step": 1}
     assert charts.bar_chart(bar).svg == charts.bar_chart({**bar, "show_values": False}).svg
@@ -546,6 +565,49 @@ def test_coordinate_points_numbers_both_axes_and_keeps_points_off_the_edge():
     assert [mark["value"] for mark in diagram.generation_spec["chart_marks"]] == ["-4,3", "4,3"]
     with pytest.raises(ValueError, match="edge"):
         charts.coordinate_points({**inputs, "points": [{"x": 6, "y": 3}]})
+
+
+def test_coordinate_points_draws_optional_shapes_and_notes_in_grid_units():
+    inputs = {
+        **SAMPLES["coordinate_points"],
+        "polygons": [
+            {"points": [[-4, -2], [3, -2], [3, 4], [-4, 4]], "dashed": True},
+            {"points": [[-4, 1], [3, -2], [1, 4]], "shaded": True},
+        ],
+        "segments": [{"from": [-6, -3], "to": [6, 3], "accent": True}],
+        "notes": [{"x": 0, "y": -3, "text": "4 across"}],
+    }
+    plain = charts.coordinate_points(SAMPLES["coordinate_points"])
+    diagram = charts.coordinate_points(inputs)
+    root = ET.fromstring(diagram.svg)
+    roles = {node.attrib.get("data-role") for node in root.iter()}
+    texts = [node.text for node in root.iter() if node.tag.endswith("text")]
+
+    assert {"polygon-0", "polygon-1", "segment-0"} <= roles
+    assert "4 across" in texts
+    assert "polygon-0" not in plain.svg and "segment-0" not in plain.svg
+    with pytest.raises(ValueError, match="corner"):
+        charts.coordinate_points({**inputs, "segments": [{"from": [-7, 0], "to": [0, 0]}]})
+
+
+def test_line_graph_fixed_axis_numbers_keep_negatives_in_place():
+    inputs = {
+        "lines": [{"a": -2, "b": 1, "c": 1}],
+        "x_min": -3,
+        "x_max": 3,
+        "y_min": -3,
+        "y_max": 5,
+        "points": [{"x": 0, "y": 1, "label": "(0, 1)"}],
+        "alt_text": "The line y = 2x + 1.",
+    }
+    plain = charts.line_graph(inputs)
+    fixed = charts.line_graph({**inputs, "fixed_axis_numbers": True})
+    plain_texts = [n.text for n in ET.fromstring(plain.svg).iter() if n.tag.endswith("text")]
+    fixed_texts = [n.text for n in ET.fromstring(fixed.svg).iter() if n.tag.endswith("text")]
+
+    assert "−3" not in plain_texts and "O" in plain_texts
+    assert {"−3", "−2", "3", "5"} <= set(fixed_texts)
+    assert "O" not in fixed_texts
 
 
 def _labels_crossing_plotted_marks(svg):

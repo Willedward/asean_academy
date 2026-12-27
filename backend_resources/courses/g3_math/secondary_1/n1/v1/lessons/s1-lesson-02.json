@@ -1,76 +1,76 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "s1-lesson-02",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-s1",
   "position": 2,
   "status": "draft",
   "title": "Analysis and interpretation of tables, bar graphs, pictograms, line graphs and pie charts",
-  "summary": "Read scales and keys precisely, calculate comparisons and changes, and connect pie-chart angles to frequencies and percentages.",
+  "summary": "Read and interpret tables, bar graphs, pictograms, line graphs and pie charts: check the title, axes, units, scale and key first, then find values, differences, totals, fractions and percentages, and compare groups fairly.",
   "outcomes": [
     "1.2"
   ],
   "prerequisite_lessons": [
     "s1-lesson-01"
   ],
-  "estimated_minutes": 50,
+  "estimated_minutes": 60,
   "objectives": [
-    "Read exact values and comparisons from common statistical representations.",
-    "Apply pictogram keys and graph scales, including partial symbols and non-unit intervals.",
-    "Convert between pie-chart angles, frequencies, fractions and percentages."
+    "Read values from a table, bar graph, pictogram and line graph, using the scale and the key correctly.",
+    "Use the 360° of a pie chart to change between sector angles, frequencies, fractions and percentages.",
+    "Interpret a display: find differences, changes and totals, and compare groups of different sizes with percentages."
   ],
   "mastery_policy_key": "s1-default-v1",
   "sections": [
     {
-      "stable_key": "s1-12-reading-framework",
+      "stable_key": "s1-02-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Read the frame before the data",
+      "title": "Key ideas: read the display before you calculate",
       "blocks": [
         {
           "type": "text",
-          "text": "Begin with the title: it identifies what was measured and often when or where. Read both axis labels, units, tick intervals, category labels and any legend or key. Do not assume that each grid line represents 1 or that a vertical axis begins at zero. Estimate between ticks only when the scale supports it."
+          "text": "Before you read any value, check five things:\n• the title: what was counted or measured, and when;\n• the axis titles and units: \"Number of books\", \"Temperature (°C)\";\n• the scale: how much one grid step stands for. It is not always 1;\n• the key: in a pictogram, how much one symbol stands for;\n• the total: in a pie chart, how many people the whole circle stands for.\n\nEach display is good for one job:\n• a table gives exact values;\n• a bar graph compares separate groups, such as days or subjects;\n• a pictogram compares a few groups with pictures. Each symbol stands for a fixed number;\n• a line graph shows how one quantity changes over time;\n• a pie chart shows how one whole is split into parts. The whole circle is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360°"
         },
         {
           "type": "text",
-          "text": "Tables support exact lookup. Bar graphs compare separate categories, so bars usually have gaps. Line graphs connect ordered observations and emphasise change, often over time. The line graph below follows club attendance from Monday to Friday, the data in the first worked example. Its vertical axis starts at 30, so it carries a break mark, and each grid interval is 2."
+          "text": ".\n\nWhy check the scale first: if each step on the axis is 2 and you count it as 1, every value you read is wrong."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-02-method",
+      "position": 2,
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Step 1. Read the title, the axis titles, the units and the key.\nStep 2. Work out the scale: the value of one grid step, or of one symbol.\nStep 3. Read the values the question needs. Write them down with their labels.\nStep 4. Do the calculation: a difference, a total, a fraction, a percentage or a change.\nStep 5. Answer in words, with the unit, and check that the size makes sense."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-02-example-1",
+      "position": 3,
+      "type": "worked_example",
+      "title": "Example 1 (basic): a bar graph",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The bar graph shows the number of books borrowed from a school library each day.\n\n"
         },
         {
           "type": "asset_ref",
-          "asset_key": "s1-lesson-02-chart-reading"
-        }
-      ]
-    },
-    {
-      "stable_key": "s1-12-keys-and-parts",
-      "position": 2,
-      "type": "explanation",
-      "title": "Use keys, totals and proportions",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "In a pictogram, multiply the number of symbols by the value represented by one complete symbol. A half-symbol represents half of the key only when the picture is divided proportionally. State the unit in the answer. In a table, use row and column totals to choose the correct comparison rather than adding unrelated entries."
+          "asset_key": "s1-lesson-02-books-bar"
         },
         {
           "type": "text",
-          "text": "A pie chart divides one total into sectors. A category’s fraction of the total equals its fraction of 360°, and multiplying the fraction by 100 gives its percentage. All sector angles should total 360°, allowing for reasonable rounding when angles are estimated from a diagram."
-        },
-        {
-          "type": "display_math",
-          "latex": "\\frac{\\text{sector angle}}{360^\\circ}=\\frac{\\text{category frequency}}{\\text{total frequency}}=\\frac{\\text{percentage}}{100}"
-        }
-      ]
-    },
-    {
-      "stable_key": "s1-12-line-example",
-      "position": 3,
-      "type": "worked_example",
-      "title": "Worked example: interpret ordered change",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "A line graph records attendance from Monday to Friday as 32, 36, 34, 42 and 46. Find the overall increase and the greatest one-day increase."
+          "text": "(a) How many books were borrowed on Thursday?\n(b) How many more books were borrowed on Friday than on Wednesday?\n(c) Find the total number of books borrowed in the week.\n(d) What fraction of the week's books were borrowed on Wednesday?"
         }
       ],
       "steps": [
@@ -79,11 +79,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The overall increase compares the last value with the first."
-            },
-            {
-              "type": "display_math",
-              "latex": "46-32=14"
+              "text": "The vertical axis goes up in steps of 10, and each bar shows its value on top.\n(a) Thursday's bar reaches 38. So 38 books were borrowed on Thursday."
             }
           ]
         },
@@ -92,11 +88,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Calculate consecutive changes, keeping their signs."
+              "text": "(b) Friday 44, Wednesday 20. "
             },
             {
               "type": "display_math",
-              "latex": "36-32=4,\\quad34-36=-2,\\quad42-34=8,\\quad46-42=4"
+              "latex": "44 - 20 = 24 \\text{ more books}"
             }
           ]
         },
@@ -105,22 +101,46 @@
           "content": [
             {
               "type": "text",
-              "text": "The greatest one-day increase is 8, from Wednesday to Thursday. The decrease of 2 from Tuesday to Wednesday should not be described as an increase."
+              "text": "(c) "
+            },
+            {
+              "type": "display_math",
+              "latex": "26 + 32 + 20 + 38 + 44 = 160 \\text{ books}"
+            },
+            {
+              "type": "text",
+              "text": "(d) "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{20}{160} = \\frac{1}{8}"
+            },
+            {
+              "type": "text",
+              "text": "Why divide by 160: the fraction is of the whole week's books."
             }
           ]
         }
       ],
-      "verification_note": "Starting at 32 and applying the four changes gives 32 + 4 − 2 + 8 + 4 = 46, matching Friday’s plotted value."
+      "verification_note": "Check (c) in pairs: 26 + 44 = 70 and 32 + 38 = 70, so 70 + 70 + 20 = 160. Check (d): 1/8 of 160 is 20, the Wednesday bar."
     },
     {
-      "stable_key": "s1-12-pie-example",
+      "stable_key": "s1-02-example-2",
       "position": 4,
       "type": "worked_example",
-      "title": "Worked example: convert a pie-chart sector",
+      "title": "Example 2: a pictogram with half symbols",
       "prompt": [
         {
           "type": "text",
-          "text": "A 72° sector in a survey of 150 learners represents cycling. Find the cycling frequency and percentage."
+          "text": "The pictogram shows the number of bicycles a shop sold in four months.\n\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-02-bicycles-pictogram"
+        },
+        {
+          "type": "text",
+          "text": "(a) How many bicycles were sold in March?\n(b) How many were sold in the four months altogether?\n(c) In May the shop sold 36 bicycles. How many symbols should May's row have?"
         }
       ],
       "steps": [
@@ -129,11 +149,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Write the sector as a fraction of the complete circle and simplify."
+              "text": "Read the key first: each ★ stands for 8 bicycles. So half a symbol stands for 4.\n(a) March has 2 full symbols and a half symbol: "
             },
             {
               "type": "display_math",
-              "latex": "\\frac{72}{360}=\\frac{1}{5}"
+              "latex": "2 \\times 8 + 4 = 20 \\text{ bicycles}"
             }
           ]
         },
@@ -142,11 +162,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Apply this fraction to the total frequency."
+              "text": "(b) Count the symbols: January "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": ", February 5, March "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": " and April 4. That is 15 symbols."
             },
             {
               "type": "display_math",
-              "latex": "\\frac{1}{5}\\times150=30"
+              "latex": "15 \\times 8 = 120 \\text{ bicycles}"
+            },
+            {
+              "type": "text",
+              "text": "Or month by month: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "28 + 40 + 20 + 32 = 120"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -155,62 +203,37 @@
           "content": [
             {
               "type": "text",
-              "text": "Convert the same fraction to a percentage."
+              "text": "(c) "
             },
             {
               "type": "display_math",
-              "latex": "\\frac{1}{5}\\times100\\%=20\\%"
-            }
-          ]
-        },
-        {
-          "position": 4,
-          "content": [
+              "latex": "36 \\div 8 = 4\\frac{1}{2}"
+            },
             {
               "type": "text",
-              "text": "Therefore the sector represents 30 learners, or 20% of the survey."
+              "text": " May's row needs 4 full symbols and a half symbol."
             }
           ]
         }
       ],
-      "verification_note": "Thirty out of 150 is 30 ÷ 150 = 0.2 = 20%, and 20% of 360° is 72°, so all three forms agree."
-    },
-    {
-      "stable_key": "s1-12-comparisons",
-      "position": 5,
-      "type": "explanation",
-      "title": "Separate absolute and relative comparisons",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "An absolute difference subtracts two values. A relative comparison divides by a chosen reference value. Saying that one category has 12 more responses is different from saying it is 30% greater. Name the reference group whenever you calculate a percentage increase or decrease."
-        },
-        {
-          "type": "display_math",
-          "latex": "\\text{percentage change}=\\frac{\\text{new}-\\text{original}}{\\text{original}}\\times100\\%"
-        },
-        {
-          "type": "text",
-          "text": "A graph shows only the observations supplied. A line between two measured points can suggest a trend, but it does not prove what happened at every point between them. Avoid extending a trend beyond the shown interval unless the question supplies a model or additional evidence."
-        }
-      ]
+      "verification_note": "Check (b) month by month: 3½ × 8 = 28, 5 × 8 = 40, 2½ × 8 = 20 and 4 × 8 = 32, which add up to 120. Check (c): 4 × 8 + 4 = 36."
     },
     {
       "stable_key": "s1-12-recall",
-      "position": 6,
+      "position": 5,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: a pictogram row",
       "prompt": [
         {
           "type": "text",
-          "text": "A pie-chart sector is 54°. What percentage of the whole does it represent? Enter the number without the percent sign."
+          "text": "In a pictogram, each symbol stands for 6 cars. One row has 4 full symbols and a half symbol. How many cars does the row show? Type the number only, for example 12."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "15",
-        "canonical_latex": "15",
+        "canonical_answer": "27",
+        "canonical_latex": "27",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -219,43 +242,934 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Calculate 54 ÷ 360 × 100 = 15, so the sector represents 15% of the whole."
+          "text": "4 full symbols stand for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 6 = 24"
+        },
+        {
+          "type": "text",
+          "text": " cars, and half a symbol stands for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\div 2 = 3"
+        },
+        {
+          "type": "text",
+          "text": " cars. So the row shows "
+        },
+        {
+          "type": "inline_math",
+          "latex": "24 + 3 = 27"
+        },
+        {
+          "type": "text",
+          "text": " cars. A common wrong answer is 4.5, which is the number of symbols, not cars. Another is 30, which counts the half symbol as a full one."
         }
       ]
     },
     {
-      "stable_key": "s1-lesson-02-summary",
-      "position": 7,
-      "type": "summary",
-      "title": "Method checklist",
+      "stable_key": "s1-02-line-graphs",
+      "position": 6,
+      "type": "explanation",
+      "title": "Line graphs: change over time",
       "blocks": [
         {
           "type": "text",
-          "text": "Read the title, labels, units, tick interval, baseline, key and legend before extracting a value."
+          "text": "A line graph shows how one quantity changes over time. Time goes along the horizontal axis.\n\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-02-temperature-line"
         },
         {
           "type": "text",
-          "text": "Use tables for exact entries, bars for category comparisons, lines for ordered change, pictogram keys for symbol values and 360° as the pie-chart total."
+          "text": "• Read a value at a plotted point. The points are at 06:00, 09:00, 12:00, 15:00 and 18:00.\n• A change is the later value minus the earlier value. A rise is positive and a fall is negative.\n• The steeper the line, the faster the change.\n• The line between two points shows the trend. The real value between the points was not measured, so it is only an estimate.\n\nThe vertical axis here starts at 20 °C, shown by the break mark. So you cannot compare heights from the bottom of the graph: read the numbers on the axis."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-02-example-3",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 3: a line graph",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Use the line graph of the garden temperature above.\n(a) What was the temperature at 12:00?\n(b) By how much did the temperature rise from 06:00 to 15:00?\n(c) In which 3-hour period did the temperature rise the most?\n(d) Find the percentage fall from 15:00 to 18:00."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The axis goes up in steps of 2 °C.\n(a) The point at 12:00 is at 31 °C, halfway between 30 and 32.\n(b) At 06:00 it was 24 °C and at 15:00 it was 32 °C. "
+            },
+            {
+              "type": "display_math",
+              "latex": "32 - 24 = 8 \\text{ °C}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Find each change in turn:"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{06:00 to 09:00: } 27 - 24 = 3, \\quad \\text{09:00 to 12:00: } 31 - 27 = 4, \\quad \\text{12:00 to 15:00: } 32 - 31 = 1, \\quad \\text{15:00 to 18:00: } 28 - 32 = -4"
+            },
+            {
+              "type": "text",
+              "text": "The biggest rise is 4 °C, from 09:00 to 12:00. It is the steepest part of the line going up."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) The fall is 4 °C, and the reference is the earlier value, 32 °C (N3, Lesson 2). "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{4}{32} = \\frac{1}{8} = 12.5\\%"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (b) with the changes in (c): 3 + 4 + 1 = 8 °C from 06:00 to 15:00. Check (d): 12.5% of 32 is 4, and 32 − 4 = 28, the value at 18:00."
+    },
+    {
+      "stable_key": "s1-02-check-line",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: the greatest increase",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A line graph shows the number of visitors to a museum: Monday 120, Tuesday 135, Wednesday 150, Thursday 110 and Friday 165. Find the greatest increase from one day to the next. Type the number only, for example 12."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "55",
+        "canonical_latex": "55",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The changes are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "135 - 120 = 15"
         },
         {
           "type": "text",
-          "text": "State whether a comparison is an absolute difference, a fraction of a total or a percentage change, and verify calculated values against the display."
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150 - 135 = 15"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "110 - 150 = -40"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "165 - 110 = 55"
+        },
+        {
+          "type": "text",
+          "text": ". The greatest increase is 55, from Thursday to Friday. A common wrong answer is 45, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "165 - 120"
+        },
+        {
+          "type": "text",
+          "text": ", which is the change over the whole week. Another is 40, which is a decrease, not an increase."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-02-pie-charts",
+      "position": 9,
+      "type": "explanation",
+      "title": "Pie charts: parts of one whole",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A pie chart splits one whole into sectors. The angles at the centre add up to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360°"
+        },
+        {
+          "type": "text",
+          "text": " (angles at a point).\n\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-02-travel-pie"
+        },
+        {
+          "type": "text",
+          "text": "A sector's angle is the same fraction of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360°"
+        },
+        {
+          "type": "text",
+          "text": " as its frequency is of the total."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{angle} = \\frac{\\text{frequency}}{\\text{total}} \\times 360°, \\qquad \\text{frequency} = \\frac{\\text{angle}}{360°} \\times \\text{total}"
+        },
+        {
+          "type": "text",
+          "text": "For the percentage, use the same fraction: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{\\text{angle}}{360°} \\times 100\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWhy it works: the whole circle stands for everyone, so each degree stands for the same number of people. Here 120 students share "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360°"
+        },
+        {
+          "type": "text",
+          "text": ", so each student is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360° \\div 120 = 3°"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nA pie chart shows shares. Without the total, it cannot tell you how many people are in each sector."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-02-example-4",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 4: a pie chart",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The pie chart above shows how 120 students travel to school.\n(a) How many students travel by bus?\n(b) What percentage of the students walk?\n(c) How many more students travel by bus than by car?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The bus sector is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "135°"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{135}{360} \\times 120 = \\frac{3}{8} \\times 120 = 45 \\text{ students}"
+            },
+            {
+              "type": "text",
+              "text": "Or: each student is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3°"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "135° \\div 3° = 45"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The walk sector is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "90°"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{90}{360} = \\frac{1}{4} = 25\\%"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The difference in angle is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "135° - 60° = 75°"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "display_math",
+              "latex": "75° \\div 3° = 25 \\text{ more students}"
+            },
+            {
+              "type": "text",
+              "text": "Why we can subtract the angles first: each degree stands for the same number of students."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check every sector: bus 45, walk 30, car 60° ÷ 3° = 20 and MRT 75° ÷ 3° = 25. 45 + 30 + 20 + 25 = 120 students, and 135 + 90 + 60 + 75 = 360°."
+    },
+    {
+      "stable_key": "s1-02-check-pie",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: a sector angle",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In a survey of 60 students, 14 choose drama as their favourite activity. The results are drawn as a pie chart. Find the angle of the drama sector, in degrees. Type the number only, with or without the ° sign, for example 72."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "84",
+        "canonical_latex": "84",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Each student is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360° \\div 60 = 6°"
+        },
+        {
+          "type": "text",
+          "text": ". So the drama sector is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "14 \\times 6° = 84°"
+        },
+        {
+          "type": "text",
+          "text": ". Or: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{14}{60} \\times 360° = 84°"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 14, which is the frequency, not the angle. Another is about 23.3, which is the percentage, not the angle."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-02-example-5",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 5: compare groups of different sizes",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The table shows the results of a mathematics test in two classes."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|c|c|c} & \\text{passed} & \\text{did not pass} & \\text{total} \\\\ \\hline \\text{Class 1A} & 32 & 8 & 40 \\\\ \\text{Class 1B} & 27 & 3 & 30 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Amir says: \"Class 1A did better, because more students passed.\" Is he right?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "More students passed in 1A: 32 against 27. But the classes have different sizes, so compare the percentages."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{1A: } \\frac{32}{40} = \\frac{8}{10} = 80\\%, \\qquad \\text{1B: } \\frac{27}{30} = \\frac{9}{10} = 90\\%"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Class 1B has the higher pass rate. Amir is not right: 1A has more passes only because it has more students.\nWhy: a number of passes depends on the class size. A percentage compares each class with its own total."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check: 80% of 40 is 32 and 90% of 30 is 27, the numbers in the table. The rows also add up: 32 + 8 = 40 and 27 + 3 = 30."
+    },
+    {
+      "stable_key": "s1-02-check-percent",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: a pass rate",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In Class 1C, 21 of the 28 students passed the test. What percentage of the class passed? Type the number, with or without the % sign, for example 25 or 25%."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "75",
+        "canonical_latex": "75\\%",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%",
+            "percent",
+            "per cent"
+          ],
+          "required": true
+        }
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "\\frac{21}{28} = \\frac{3}{4} = 75\\%"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 21%, which is the number of students who passed, not the percentage. Another is 25%, which is the percentage who did not pass."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-02-example-6",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 6 (challenge): a pie chart with an unknown angle",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A pie chart shows how 240 workers travel to work. The bus sector is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "135°"
+        },
+        {
+          "type": "text",
+          "text": " and the MRT sector is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "105°"
+        },
+        {
+          "type": "text",
+          "text": ". The car sector is 3 times the walk sector.\n(a) Find the angle of the walk sector.\n(b) How many workers travel by car?\n(c) How many more workers travel by bus than walk?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Let the walk sector be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x°"
+            },
+            {
+              "type": "text",
+              "text": ". Then the car sector is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x°"
+            },
+            {
+              "type": "text",
+              "text": ". The angles add up to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360°"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "135 + 105 + x + 3x = 360, \\qquad 240 + 4x = 360, \\qquad 4x = 120, \\qquad x = 30"
+            },
+            {
+              "type": "text",
+              "text": "The walk sector is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30°"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The car sector is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 30° = 90°"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{90}{360} \\times 240 = \\frac{1}{4} \\times 240 = 60 \\text{ workers}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Each worker is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360° \\div 240 = 1.5°"
+            },
+            {
+              "type": "text",
+              "text": ". The difference in angle is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "135° - 30° = 105°"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "105 \\div 1.5 = 70 \\text{ more workers}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check the angles: 135 + 105 + 30 + 90 = 360. Check the numbers of workers: bus 135 ÷ 1.5 = 90, MRT 70, walk 20 and car 60, which add up to 240. Bus − walk = 90 − 20 = 70."
+    },
+    {
+      "stable_key": "s1-02-mistakes",
+      "position": 15,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: counting each grid step as 1.\nWrong working: \"The bar is 3 steps above 20, so it shows 23.\"\nWhy it is wrong: on the temperature graph each step is 2, so 3 steps above 20 is 26.\nHow to spot it: read two labelled values on the axis and work out one step first.\n\nMistake 2: counting symbols instead of using the key.\nWrong working: \"March has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " symbols, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " bicycles were sold.\"\nWhy it is wrong: each symbol stands for 8 bicycles. March is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\frac{1}{2} \\times 8 = 20"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: an answer should have the unit of the key: bicycles, not symbols.\n\nMistake 3: counting a half symbol as a whole one.\nWrong working: \"4 symbols and a half symbol at 6 cars each: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 \\times 6 = 30"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the half symbol stands for 3 cars. The answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "24 + 3 = 27"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: count the full symbols and the part symbol separately.\n\nMistake 4: using the angle as the frequency.\nWrong working: \"The bus sector is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "135°"
+        },
+        {
+          "type": "text",
+          "text": ", so 135 students go by bus.\"\nWhy it is wrong: the angle is a share of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360°"
+        },
+        {
+          "type": "text",
+          "text": ". With 120 students, it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{135}{360} \\times 120 = 45"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the frequencies must add up to the total, not to 360.\n\nMistake 5: dividing by 100 instead of 360.\nWrong working: \"The walk sector is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "90°"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{90}{100} = 90\\%"
+        },
+        {
+          "type": "text",
+          "text": " walk.\"\nWhy it is wrong: the whole circle is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360°"
+        },
+        {
+          "type": "text",
+          "text": ", so the fraction is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{90}{360} = 25\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the sector is a quarter of the circle, so it is 25%.\n\nMistake 6: the overall change instead of the biggest step.\nWrong working: \"The greatest daily increase is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "165 - 120 = 45"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: that is the change over the whole week. The biggest one-day increase is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "165 - 110 = 55"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: work out every change from one point to the next.\n\nMistake 7: comparing counts when the groups are different sizes.\nWrong working: \"32 passed in 1A and 27 in 1B, so 1A did better.\"\nWhy it is wrong: 1A has 40 students and 1B has 30. The pass rates are 80% and 90%.\nHow to spot it: when the totals differ, compare percentages.\n\nMistake 8: comparing sectors in two pie charts.\nWrong working: \"The bus sector is bigger in School A's pie chart, so more students in School A take the bus.\"\nWhy it is wrong: each pie chart shows shares of its own total. If School B has many more students, a smaller sector can be more students.\nHow to spot it: find the number in each sector, using each school's total."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-02-exam-tips",
+      "position": 16,
+      "type": "explanation",
+      "title": "Exam tips",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"How many more\": take away the smaller value from the bigger one.\n• \"Increase from ... to ...\": later value minus earlier value. A negative answer is a decrease.\n• \"What fraction\" or \"what percentage\": divide by the total of the whole display.\n• \"Sector angle\": use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360°"
+        },
+        {
+          "type": "text",
+          "text": ". \"Number in the sector\": use the total.\n• \"Estimate\": a value between two points of a line graph is only an estimate.\n\nLayout. Write each value you read with its label, for example \"Wed = 20\". Then write the calculation on its own line.\n\nCheck your answer by hand:\n1. Read the values again from the display. Read the scale carefully between grid lines: on a scale in steps of 10, a bar top at 26 is a little more than halfway from 20 to 30.\n2. The frequencies in a pie chart add up to the total, and the angles add up to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360°"
+        },
+        {
+          "type": "text",
+          "text": ".\n3. A percentage of a part must be less than 100%.\n4. A change in a line graph: add up the step-by-step changes. They must equal the overall change.\n\nTyping answers. Type a number only, for example 24. For an angle, the ° sign is optional, for example 84 or 84°. Type a percentage with or without the % sign, for example 75 or 75%."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-02-check-challenge",
+      "position": 17,
+      "type": "active_recall",
+      "title": "Challenge check: find the total from two sectors",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In a pie chart of a survey, the bus sector is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "160°"
+        },
+        {
+          "type": "text",
+          "text": ". It is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60°"
+        },
+        {
+          "type": "text",
+          "text": " bigger than the walk sector, and it stands for 15 more students than the walk sector. How many students took part in the survey? Type the number only, for example 12."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "90",
+        "canonical_latex": "90",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60°"
+        },
+        {
+          "type": "text",
+          "text": " between the two sectors stands for 15 students, so each student is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60° \\div 15 = 4°"
+        },
+        {
+          "type": "text",
+          "text": ". The whole circle is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360°"
+        },
+        {
+          "type": "text",
+          "text": ", so there are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360 \\div 4 = 90"
+        },
+        {
+          "type": "text",
+          "text": " students. Check: the bus sector is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "160 \\div 4 = 40"
+        },
+        {
+          "type": "text",
+          "text": " students and the walk sector is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100 \\div 4 = 25"
+        },
+        {
+          "type": "text",
+          "text": " students, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "40 - 25 = 15"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 24, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360 \\div 15"
+        },
+        {
+          "type": "text",
+          "text": ", which treats each student as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15°"
+        },
+        {
+          "type": "text",
+          "text": " instead of finding the degrees for one student. Another is 40, which is only the bus sector."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-02-summary",
+      "position": 18,
+      "type": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the title, the axis titles, the units, the scale and the key before you read any value.\n\nBar graph: read the top of each bar on the scale. Pictogram: number of symbols × the key, with a half symbol worth half.\n\nLine graph: change = later value − earlier value. The steepest part is the fastest change. Values between points are estimates.\n\nPie chart: the whole is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360°"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\text{angle} = \\frac{\\text{frequency}}{\\text{total}} \\times 360°"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\text{frequency} = \\frac{\\text{angle}}{360°} \\times \\text{total}"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nFractions and percentages are of the total of the display. When groups have different sizes, compare percentages, not counts."
         }
       ]
     }
   ],
   "assets": [
     {
-      "asset_key": "s1-lesson-02-chart-reading",
+      "asset_key": "s1-lesson-02-books-bar",
       "kind": "chart",
       "format": "svg",
-      "path": "assets/s1-lesson-02-chart-reading-r3.svg",
-      "alt_text": "Line graph of club attendance from Monday to Friday: 32, 36, 34, 42 and 46. The vertical axis starts at 30, shown by a break mark, with ticks every 2 up to 48.",
+      "path": "assets/s1-lesson-02-books-bar-r4.svg",
+      "alt_text": "Bar graph of the number of books borrowed from a school library each day of one week. The vertical axis, number of books, goes from 0 to 50 in steps of 10. Monday 26, Tuesday 32, Wednesday 20, Thursday 38, Friday 44. Each bar shows its value on top.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
-        "diagram_kind": "line_chart",
+        "diagram_kind": "bar_chart",
         "lesson_key": "s1-lesson-02",
-        "template": "line_chart",
+        "template": "bar_chart",
         "inputs": {
           "categories": [
             "Mon",
@@ -265,19 +1179,19 @@
             "Fri"
           ],
           "values": [
+            26,
             32,
-            36,
-            34,
-            42,
-            46
+            20,
+            38,
+            44
           ],
-          "y_min": 30,
-          "y_max": 48,
-          "tick_step": 2,
-          "axis_break": true,
-          "y_label": "Attendance",
-          "title": "Club attendance, Monday to Friday",
-          "alt_text": "Line graph of club attendance from Monday to Friday: 32, 36, 34, 42 and 46. The vertical axis starts at 30, shown by a break mark, with ticks every 2 up to 48."
+          "y_max": 50,
+          "tick_step": 10,
+          "show_values": true,
+          "y_label": "Number of books",
+          "x_label": "Day of the week",
+          "title": "Library books borrowed in one week",
+          "alt_text": "Bar graph of the number of books borrowed from a school library each day of one week. The vertical axis, number of books, goes from 0 to 50 in steps of 10. Monday 26, Tuesday 32, Wednesday 20, Thursday 38, Friday 44. Each bar shows its value on top."
         },
         "viewbox": [
           720,
@@ -285,131 +1199,108 @@
         ],
         "chart_marks": [
           {
-            "key": "point-0",
-            "kind": "point",
+            "key": "bar-0",
+            "kind": "bar",
+            "value": "26",
+            "tag": "rect",
+            "geometry": {
+              "x": "113.6",
+              "y": "239.4",
+              "width": "70.8",
+              "height": "145.6"
+            }
+          },
+          {
+            "key": "bar-1",
+            "kind": "bar",
             "value": "32",
-            "tag": "circle",
+            "tag": "rect",
             "geometry": {
-              "cx": "149",
-              "cy": "353.888889",
-              "r": "6"
+              "x": "231.6",
+              "y": "205.8",
+              "width": "70.8",
+              "height": "179.2"
             }
           },
           {
-            "key": "point-1",
-            "kind": "point",
-            "value": "36",
-            "tag": "circle",
+            "key": "bar-2",
+            "kind": "bar",
+            "value": "20",
+            "tag": "rect",
             "geometry": {
-              "cx": "267",
-              "cy": "291.666667",
-              "r": "6"
+              "x": "349.6",
+              "y": "273",
+              "width": "70.8",
+              "height": "112"
             }
           },
           {
-            "key": "point-2",
-            "kind": "point",
-            "value": "34",
-            "tag": "circle",
+            "key": "bar-3",
+            "kind": "bar",
+            "value": "38",
+            "tag": "rect",
             "geometry": {
-              "cx": "385",
-              "cy": "322.777778",
-              "r": "6"
+              "x": "467.6",
+              "y": "172.2",
+              "width": "70.8",
+              "height": "212.8"
             }
           },
           {
-            "key": "point-3",
-            "kind": "point",
-            "value": "42",
-            "tag": "circle",
+            "key": "bar-4",
+            "kind": "bar",
+            "value": "44",
+            "tag": "rect",
             "geometry": {
-              "cx": "503",
-              "cy": "198.333333",
-              "r": "6"
-            }
-          },
-          {
-            "key": "point-4",
-            "kind": "point",
-            "value": "46",
-            "tag": "circle",
-            "geometry": {
-              "cx": "621",
-              "cy": "136.111111",
-              "r": "6"
+              "x": "585.6",
+              "y": "138.6",
+              "width": "70.8",
+              "height": "246.4"
             }
           }
         ],
         "chart_ticks": [
           {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "385",
+            "label": "0"
+          },
+          {
+            "key": "y:10",
+            "axis": "y",
+            "value": "10",
+            "position": "329",
+            "label": "10"
+          },
+          {
+            "key": "y:20",
+            "axis": "y",
+            "value": "20",
+            "position": "273",
+            "label": "20"
+          },
+          {
             "key": "y:30",
             "axis": "y",
             "value": "30",
-            "position": "385",
+            "position": "217",
             "label": "30"
-          },
-          {
-            "key": "y:32",
-            "axis": "y",
-            "value": "32",
-            "position": "353.888889",
-            "label": "32"
-          },
-          {
-            "key": "y:34",
-            "axis": "y",
-            "value": "34",
-            "position": "322.777778",
-            "label": "34"
-          },
-          {
-            "key": "y:36",
-            "axis": "y",
-            "value": "36",
-            "position": "291.666667",
-            "label": "36"
-          },
-          {
-            "key": "y:38",
-            "axis": "y",
-            "value": "38",
-            "position": "260.555556",
-            "label": "38"
           },
           {
             "key": "y:40",
             "axis": "y",
             "value": "40",
-            "position": "229.444444",
+            "position": "161",
             "label": "40"
           },
           {
-            "key": "y:42",
+            "key": "y:50",
             "axis": "y",
-            "value": "42",
-            "position": "198.333333",
-            "label": "42"
-          },
-          {
-            "key": "y:44",
-            "axis": "y",
-            "value": "44",
-            "position": "167.222222",
-            "label": "44"
-          },
-          {
-            "key": "y:46",
-            "axis": "y",
-            "value": "46",
-            "position": "136.111111",
-            "label": "46"
-          },
-          {
-            "key": "y:48",
-            "axis": "y",
-            "value": "48",
+            "value": "50",
             "position": "105",
-            "label": "48"
+            "label": "50"
           },
           {
             "key": "x:Mon",
@@ -450,22 +1341,510 @@
         "forbidden_visible_labels": [],
         "min_phone_font_px": 12.43,
         "axis": {
-          "y_min": 30.0,
-          "y_max": 48.0,
+          "y_min": 0.0,
+          "y_max": 50.0,
+          "tick_step": 10.0
+        }
+      },
+      "sha256": "aa8bf110b6c570713cf5a99f04311682d5f2ac84e775561548aeca0e82e099c3",
+      "width": 720,
+      "height": 480
+    },
+    {
+      "asset_key": "s1-lesson-02-bicycles-pictogram",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-lesson-02-bicycles-pictogram-r4.svg",
+      "alt_text": "Pictogram of the number of bicycles a shop sold from January to April. Each star stands for 8 bicycles. January has 3 and a half stars, February 5 stars, March 2 and a half stars and April 4 stars.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "pictogram",
+        "lesson_key": "s1-lesson-02",
+        "template": "pictogram",
+        "inputs": {
+          "rows": [
+            {
+              "label": "January",
+              "count": 3.5
+            },
+            {
+              "label": "February",
+              "count": 5
+            },
+            {
+              "label": "March",
+              "count": 2.5
+            },
+            {
+              "label": "April",
+              "count": 4
+            }
+          ],
+          "key": 8,
+          "unit": "bicycles",
+          "symbol": "★",
+          "title": "Bicycles sold by a shop, January to April",
+          "alt_text": "Pictogram of the number of bicycles a shop sold from January to April. Each star stands for 8 bicycles. January has 3 and a half stars, February 5 stars, March 2 and a half stars and April 4 stars."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "icon-0-0",
+            "kind": "icon",
+            "value": "8",
+            "tag": "text",
+            "geometry": {
+              "x": "200",
+              "y": "124"
+            }
+          },
+          {
+            "key": "icon-0-1",
+            "kind": "icon",
+            "value": "8",
+            "tag": "text",
+            "geometry": {
+              "x": "258",
+              "y": "124"
+            }
+          },
+          {
+            "key": "icon-0-2",
+            "kind": "icon",
+            "value": "8",
+            "tag": "text",
+            "geometry": {
+              "x": "316",
+              "y": "124"
+            }
+          },
+          {
+            "key": "icon-0-partial",
+            "kind": "partial-icon",
+            "value": "4",
+            "tag": "text",
+            "geometry": {
+              "x": "374",
+              "y": "124"
+            }
+          },
+          {
+            "key": "icon-1-0",
+            "kind": "icon",
+            "value": "8",
+            "tag": "text",
+            "geometry": {
+              "x": "200",
+              "y": "194"
+            }
+          },
+          {
+            "key": "icon-1-1",
+            "kind": "icon",
+            "value": "8",
+            "tag": "text",
+            "geometry": {
+              "x": "258",
+              "y": "194"
+            }
+          },
+          {
+            "key": "icon-1-2",
+            "kind": "icon",
+            "value": "8",
+            "tag": "text",
+            "geometry": {
+              "x": "316",
+              "y": "194"
+            }
+          },
+          {
+            "key": "icon-1-3",
+            "kind": "icon",
+            "value": "8",
+            "tag": "text",
+            "geometry": {
+              "x": "374",
+              "y": "194"
+            }
+          },
+          {
+            "key": "icon-1-4",
+            "kind": "icon",
+            "value": "8",
+            "tag": "text",
+            "geometry": {
+              "x": "432",
+              "y": "194"
+            }
+          },
+          {
+            "key": "icon-2-0",
+            "kind": "icon",
+            "value": "8",
+            "tag": "text",
+            "geometry": {
+              "x": "200",
+              "y": "264"
+            }
+          },
+          {
+            "key": "icon-2-1",
+            "kind": "icon",
+            "value": "8",
+            "tag": "text",
+            "geometry": {
+              "x": "258",
+              "y": "264"
+            }
+          },
+          {
+            "key": "icon-2-partial",
+            "kind": "partial-icon",
+            "value": "4",
+            "tag": "text",
+            "geometry": {
+              "x": "316",
+              "y": "264"
+            }
+          },
+          {
+            "key": "icon-3-0",
+            "kind": "icon",
+            "value": "8",
+            "tag": "text",
+            "geometry": {
+              "x": "200",
+              "y": "334"
+            }
+          },
+          {
+            "key": "icon-3-1",
+            "kind": "icon",
+            "value": "8",
+            "tag": "text",
+            "geometry": {
+              "x": "258",
+              "y": "334"
+            }
+          },
+          {
+            "key": "icon-3-2",
+            "kind": "icon",
+            "value": "8",
+            "tag": "text",
+            "geometry": {
+              "x": "316",
+              "y": "334"
+            }
+          },
+          {
+            "key": "icon-3-3",
+            "kind": "icon",
+            "value": "8",
+            "tag": "text",
+            "geometry": {
+              "x": "374",
+              "y": "334"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "3eb15aa1125939d000263aa21504e241d296a046bd655abbf21c27fb183732b5",
+      "width": 720,
+      "height": 480
+    },
+    {
+      "asset_key": "s1-lesson-02-temperature-line",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-lesson-02-temperature-line-r4.svg",
+      "alt_text": "Line graph of the temperature in a garden during one day. Time of day is along the bottom and temperature in °C is up the side. The axis starts at 20 °C, shown by a break mark, and goes up in steps of 2 to 34. 06:00 24 °C, 09:00 27 °C, 12:00 31 °C, 15:00 32 °C, 18:00 28 °C.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "line_chart",
+        "lesson_key": "s1-lesson-02",
+        "template": "line_chart",
+        "inputs": {
+          "categories": [
+            "06:00",
+            "09:00",
+            "12:00",
+            "15:00",
+            "18:00"
+          ],
+          "values": [
+            24,
+            27,
+            31,
+            32,
+            28
+          ],
+          "y_min": 20,
+          "y_max": 34,
+          "tick_step": 2,
+          "axis_break": true,
+          "y_label": "Temperature (°C)",
+          "x_label": "Time of day",
+          "title": "Temperature in a garden, 06:00 to 18:00",
+          "alt_text": "Line graph of the temperature in a garden during one day. Time of day is along the bottom and temperature in °C is up the side. The axis starts at 20 °C, shown by a break mark, and goes up in steps of 2 to 34. 06:00 24 °C, 09:00 27 °C, 12:00 31 °C, 15:00 32 °C, 18:00 28 °C."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "point-0",
+            "kind": "point",
+            "value": "24",
+            "tag": "circle",
+            "geometry": {
+              "cx": "149",
+              "cy": "305",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-1",
+            "kind": "point",
+            "value": "27",
+            "tag": "circle",
+            "geometry": {
+              "cx": "267",
+              "cy": "245",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-2",
+            "kind": "point",
+            "value": "31",
+            "tag": "circle",
+            "geometry": {
+              "cx": "385",
+              "cy": "165",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-3",
+            "kind": "point",
+            "value": "32",
+            "tag": "circle",
+            "geometry": {
+              "cx": "503",
+              "cy": "145",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-4",
+            "kind": "point",
+            "value": "28",
+            "tag": "circle",
+            "geometry": {
+              "cx": "621",
+              "cy": "225",
+              "r": "6"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:20",
+            "axis": "y",
+            "value": "20",
+            "position": "385",
+            "label": "20"
+          },
+          {
+            "key": "y:22",
+            "axis": "y",
+            "value": "22",
+            "position": "345",
+            "label": "22"
+          },
+          {
+            "key": "y:24",
+            "axis": "y",
+            "value": "24",
+            "position": "305",
+            "label": "24"
+          },
+          {
+            "key": "y:26",
+            "axis": "y",
+            "value": "26",
+            "position": "265",
+            "label": "26"
+          },
+          {
+            "key": "y:28",
+            "axis": "y",
+            "value": "28",
+            "position": "225",
+            "label": "28"
+          },
+          {
+            "key": "y:30",
+            "axis": "y",
+            "value": "30",
+            "position": "185",
+            "label": "30"
+          },
+          {
+            "key": "y:32",
+            "axis": "y",
+            "value": "32",
+            "position": "145",
+            "label": "32"
+          },
+          {
+            "key": "y:34",
+            "axis": "y",
+            "value": "34",
+            "position": "105",
+            "label": "34"
+          },
+          {
+            "key": "x:06:00",
+            "axis": "x",
+            "value": "06:00",
+            "position": "149",
+            "label": "06:00"
+          },
+          {
+            "key": "x:09:00",
+            "axis": "x",
+            "value": "09:00",
+            "position": "267",
+            "label": "09:00"
+          },
+          {
+            "key": "x:12:00",
+            "axis": "x",
+            "value": "12:00",
+            "position": "385",
+            "label": "12:00"
+          },
+          {
+            "key": "x:15:00",
+            "axis": "x",
+            "value": "15:00",
+            "position": "503",
+            "label": "15:00"
+          },
+          {
+            "key": "x:18:00",
+            "axis": "x",
+            "value": "18:00",
+            "position": "621",
+            "label": "18:00"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "y_min": 20.0,
+          "y_max": 34.0,
           "tick_step": 2.0
         }
       },
-      "sha256": "ca51c323240714ee684c7873985178e0e023474c5ceef5bfeae043f9aac0ac15",
+      "sha256": "7d2b44243ccdab41c478270e44d975bb50f108bd545728b4f18c1dd7a0b76fd9",
+      "width": 720,
+      "height": 480
+    },
+    {
+      "asset_key": "s1-lesson-02-travel-pie",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-lesson-02-travel-pie-r4.svg",
+      "alt_text": "Pie chart of how 120 students travel to school. Bus 135°, walk 90°, car 60°, MRT 75°. The angles add up to 360°.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "pie_chart",
+        "lesson_key": "s1-lesson-02",
+        "template": "pie_chart",
+        "inputs": {
+          "labels": [
+            "Bus 135°",
+            "Walk 90°",
+            "Car 60°",
+            "MRT 75°"
+          ],
+          "values": [
+            135,
+            90,
+            60,
+            75
+          ],
+          "title": "How 120 students travel to school",
+          "alt_text": "Pie chart of how 120 students travel to school. Bus 135°, walk 90°, car 60°, MRT 75°. The angles add up to 360°."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "sector-0",
+            "kind": "pie-sector",
+            "value": "135",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 262 L360 112 A150 150 0 0 1 466.066017 368.066017 Z"
+            }
+          },
+          {
+            "key": "sector-1",
+            "kind": "pie-sector",
+            "value": "90",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 262 L466.066017 368.066017 A150 150 0 0 1 253.933983 368.066017 Z"
+            }
+          },
+          {
+            "key": "sector-2",
+            "kind": "pie-sector",
+            "value": "60",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 262 L253.933983 368.066017 A150 150 0 0 1 215.111126 223.177143 Z"
+            }
+          },
+          {
+            "key": "sector-3",
+            "kind": "pie-sector",
+            "value": "75",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 262 L215.111126 223.177143 A150 150 0 0 1 360 112 Z"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "3f12f4990453e562b7a3b347be65e592d0c1626daca7c5eebab6867cfdd1c3da",
       "width": 720,
       "height": 480
     }
   ],
   "provenance": {
     "authoring_method": "original_authored",
-    "created_at": "2026-10-14T10:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "created_at": "2026-10-12T02:00:00+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026), building on S1 Lesson 1 and on fractions, percentages (N3), angles at a point (360°) and simple equations (N7). The check s1-12-recall keeps its stable key with a new pictogram question. Four diagrams, each with a specific title and axis titles with units: a bar chart of library books by day, a pictogram of bicycles sold, a line graph of garden temperature and a pie chart of travel to school, drawn with the checked chart renderer. Awaiting founder approval and Mathematics and editorial review."
   }
 }

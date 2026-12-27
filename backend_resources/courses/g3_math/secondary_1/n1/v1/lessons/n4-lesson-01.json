@@ -1,90 +1,158 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "n4-lesson-01",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n4",
   "position": 1,
   "status": "draft",
   "title": "Concepts of average rate, speed, constant speed and average speed",
-  "summary": "Interpret rates as comparisons of quantities, calculate average speed from total distance and total elapsed time, and distinguish constant speed from an average.",
+  "summary": "Understand a rate as an amount for each one unit of another quantity, find speed, distance and time, and find the average speed of a journey with several stages or a stop by dividing the total distance by the total time, all by hand.",
   "outcomes": [
     "4.1"
   ],
   "prerequisite_lessons": [],
-  "estimated_minutes": 35,
+  "estimated_minutes": 55,
   "objectives": [
-    "State a rate with both quantities and a meaningful compound unit.",
-    "Calculate average rate or average speed using the relevant totals.",
-    "Explain why average speed is generally not the arithmetic mean of stage speeds."
+    "Explain what a rate means, find an average rate with its unit, and compare two rates such as prices per kilogram.",
+    "Use speed = distance ÷ time, distance = speed × time and time = distance ÷ speed, with times in hours and minutes.",
+    "Find the average speed of a journey with several stages, a stop or a return trip, and explain why it is not the mean of the speeds."
   ],
   "mastery_policy_key": "n4-default-v1",
   "sections": [
     {
-      "stable_key": "rate-as-comparison",
+      "stable_key": "n4-01-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "A rate compares two quantities",
+      "title": "Key ideas: rates, speed and average speed",
       "blocks": [
         {
           "type": "text",
-          "text": "A rate describes how one quantity changes relative to another. Write the comparison as "
+          "text": "A rate tells you how much of one quantity there is for each 1 unit of another quantity. The word \"per\" means \"for each\".\n• A machine packs 270 boxes in 6 hours. Its rate is "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{\\text{amount}}{\\text{time}}"
+          "latex": "270 \\div 6 = 45"
         },
         {
           "type": "text",
-          "text": " and keep both units, such as litres per minute or kilometres per hour. Speed is the rate at which distance changes with time."
+          "text": " boxes per hour.\n• A tap gives 90 litres in 6 minutes. Its rate is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "90 \\div 6 = 15"
+        },
+        {
+          "type": "text",
+          "text": " litres per minute.\n\nWhy we divide: the rate is the amount for one hour (or one minute). We share the total equally between the hours.\n\nSpeed is a rate. It is the distance travelled for each 1 unit of time."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{speed} = \\frac{\\text{distance}}{\\text{time}}"
+        },
+        {
+          "type": "text",
+          "text": "Speed has a unit with \"per\": kilometres per hour (km/h), metres per second (m/s) or metres per minute (m/min).\n\nConstant speed means the speed never changes: the object covers the same distance in every hour (or every minute). Real journeys are not like this. A bus goes fast on an open road, slows down in traffic and stops at a bus stop. So we use one number for the whole journey, the average speed."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{average speed} = \\frac{\\text{total distance}}{\\text{total time}}"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n4-lesson-01-journey"
+        },
+        {
+          "type": "text",
+          "text": "The graph shows a car journey. In the first hour the car goes 60 km. In the second hour the line is flat, because the car stops. In the third hour it goes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150 - 60 = 90"
+        },
+        {
+          "type": "text",
+          "text": " km. A steeper line means a faster speed."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{average speed} = \\frac{150}{3} = 50 \\text{ km/h}"
+        },
+        {
+          "type": "text",
+          "text": "Why not the mean of the speeds: the car moved at 60 km/h and 90 km/h, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{60 + 90}{2} = 75"
+        },
+        {
+          "type": "text",
+          "text": ". But the car did not go 75 km in each hour. In 3 hours it went only 150 km, because it also stopped for 1 hour. The average speed must use the totals."
         }
       ]
     },
     {
-      "stable_key": "average-speed-totals",
+      "stable_key": "n4-01-method",
       "position": 2,
       "type": "explanation",
-      "title": "Average speed uses totals",
+      "title": "A method that works every time: speed, distance and time",
       "blocks": [
         {
           "type": "text",
-          "text": "For a whole journey, add every distance and use the total elapsed time, including a stop when the question says to include it. Then calculate "
+          "text": "Speed, distance and time are linked in three ways. If you know two of them, you can find the third."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{speed} = \\frac{\\text{distance}}{\\text{time}}, \\qquad \\text{distance} = \\text{speed} \\times \\text{time}, \\qquad \\text{time} = \\frac{\\text{distance}}{\\text{speed}}"
+        },
+        {
+          "type": "text",
+          "text": "Why: a speed of 60 km/h means 60 km in each hour. In 3 hours the car goes "
         },
         {
           "type": "inline_math",
-          "latex": "\\text{average speed}=\\frac{\\text{total distance}}{\\text{total time}}"
+          "latex": "3 \\times 60 = 180"
         },
         {
           "type": "text",
-          "text": ". Constant speed stays unchanged; average speed summarises a journey that may contain several different speeds."
+          "text": " km. To go 180 km it needs "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180 \\div 60 = 3"
+        },
+        {
+          "type": "text",
+          "text": " hours.\n\nSteps for an average speed (or any average rate):\nStep 1. Add all the distances (or amounts). This is the total.\nStep 2. Add all the times, including any stop. Write every time in the same unit, usually hours.\nStep 3. Divide the total distance by the total time.\nStep 4. Write the unit, for example km/h.\nStep 5. Check: the average speed multiplied by the total time must give the total distance.\n\nMinutes to hours. There are 60 minutes in 1 hour, so divide the minutes by 60."
+        },
+        {
+          "type": "display_math",
+          "latex": "30 \\text{ min} = \\frac{30}{60} \\text{ h} = \\frac{1}{2} \\text{ h}, \\qquad 45 \\text{ min} = \\frac{3}{4} \\text{ h}, \\qquad 20 \\text{ min} = \\frac{1}{3} \\text{ h}, \\qquad 12 \\text{ min} = \\frac{1}{5} \\text{ h}"
+        },
+        {
+          "type": "text",
+          "text": "So 1 hour 15 minutes is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1\\frac{1}{4}"
+        },
+        {
+          "type": "text",
+          "text": " h, which is 1.25 h. Never write 1 hour 15 minutes as 1.15 h."
         }
       ]
     },
     {
-      "stable_key": "constant-and-average-speed",
+      "stable_key": "n4-01-example-1",
       "position": 3,
-      "type": "explanation",
-      "title": "Constant speed and average speed",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "An object moves at constant speed when it covers equal distances in equal times, so its speed never changes. Average speed describes a whole journey with one number, even when the speed changes. A car that travels 120 km in 2 hours has an average speed of 60 km/h, but it need not have travelled at a constant 60 km/h: it may have gone faster on an open road and stopped at traffic lights."
-        },
-        {
-          "type": "text",
-          "text": "Common errors: averaging the stage speeds instead of dividing total distance by total time; leaving out a stop that the question says to include; and adding times written in different units, such as hours and minutes, without converting them first."
-        }
-      ]
-    },
-    {
-      "stable_key": "production-rate-example",
-      "position": 4,
       "type": "worked_example",
-      "title": "Worked example: average production rate",
+      "title": "Example 1 (basic): a rate and a speed",
       "prompt": [
         {
           "type": "text",
-          "text": "A machine produces 840 components in 12 minutes. Find its average production rate."
+          "text": "Answer all three parts.\n(a) A printer prints 252 pages in 7 minutes. Find its average rate in pages per minute.\n(b) A car travels 195 km in 3 hours. Find its average speed.\n(c) The car keeps the speed in part (b) for another 2 hours. How far does it go in those 2 hours?"
         }
       ],
       "steps": [
@@ -93,11 +161,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide the total output by the total time."
+              "text": "(a) Divide the amount by the time."
             },
             {
               "type": "display_math",
-              "latex": "\\frac{840}{12}=70"
+              "latex": "252 \\div 7 = 36 \\text{ pages per minute}"
+            },
+            {
+              "type": "text",
+              "text": "By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7 \\times 36 = 252"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -106,52 +186,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Attach the compound unit."
+              "text": "(b) Divide the distance by the time."
             },
             {
               "type": "display_math",
-              "latex": "70\\text{ components/min}"
-            }
-          ]
-        }
-      ],
-      "verification_note": "At 70 components per minute, 12 minutes produces 70 \u00d7 12 = 840 components."
-    },
-    {
-      "stable_key": "journey-average-example",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Worked example: average speed including a stop",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "A cyclist travels 30 km in 2 hours, rests for 20 minutes, and then travels another 18 km in 40 minutes. Find the average speed for the entire period."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Add the distances."
-            },
-            {
-              "type": "display_math",
-              "latex": "30+18=48\\text{ km}"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Convert the minutes to hours and add all the elapsed times, including the rest."
-            },
-            {
-              "type": "display_math",
-              "latex": "2+\\frac{20}{60}+\\frac{40}{60}=2+\\frac13+\\frac23=3\\text{ h}"
+              "latex": "\\text{speed} = \\frac{195}{3} = 65 \\text{ km/h}"
             }
           ]
         },
@@ -160,26 +199,30 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide the total distance by the total elapsed time."
+              "text": "(c) Now we know the speed and the time, so multiply."
             },
             {
               "type": "display_math",
-              "latex": "\\frac{48}{3}=16\\text{ km/h}"
+              "latex": "\\text{distance} = 65 \\times 2 = 130 \\text{ km}"
+            },
+            {
+              "type": "text",
+              "text": "Why multiply: 65 km/h means 65 km in each hour. Two hours give two lots of 65 km."
             }
           ]
         }
       ],
-      "verification_note": "16 km/h \u00d7 3 h = 48 km. Without the rest, the time would be 2\u2154 h and the average 18 km/h, so including the stop lowers the average, as it should."
+      "verification_note": "(a) 36 pages per minute for 7 minutes is 36 × 7 = 252 pages. (b) 65 km/h for 3 hours is 65 × 3 = 195 km. (c) 130 km in 2 hours is 130 ÷ 2 = 65 km/h, the same speed."
     },
     {
       "stable_key": "average-speed-recall",
-      "position": 6,
+      "position": 4,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: average speed",
       "prompt": [
         {
           "type": "text",
-          "text": "A car travels 150 km in 2.5 hours. Find its average speed."
+          "text": "A bus travels 210 km in 3.5 hours. Find its average speed in km/h. Type the number only, or the number and km/h, for example 50 or 50 km/h."
         }
       ],
       "response": {
@@ -194,38 +237,1157 @@
           "canonical": "km/h",
           "accepted": [
             "km/h",
-            "kilometres per hour"
+            "kilometres per hour",
+            "kilometers per hour"
           ],
-          "required": true
+          "required": false
         }
       },
       "feedback": [
         {
           "type": "text",
-          "text": "Divide 150 km by 2.5 h. The average speed is 60 km/h."
+          "text": "Average speed "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= \\frac{210}{3.5}"
+        },
+        {
+          "type": "text",
+          "text": ". Multiply the top and the bottom by 2 to clear the decimal: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{420}{7} = 60"
+        },
+        {
+          "type": "text",
+          "text": " km/h. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60 \\times 3.5 = 210"
+        },
+        {
+          "type": "text",
+          "text": " km. A common wrong answer is 735, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "210 \\times 3.5"
+        },
+        {
+          "type": "text",
+          "text": ", which multiplies instead of dividing. A speed is distance divided by time."
         }
       ]
     },
     {
-      "stable_key": "rate-concepts-summary",
+      "stable_key": "n4-01-example-2",
+      "position": 5,
+      "type": "worked_example",
+      "title": "Example 2: times in minutes",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Answer both parts.\n(a) Rina walks 1.4 km in 20 minutes. Find her average speed in km/h.\n(b) She keeps the same speed for another 45 minutes. How far does she walk in those 45 minutes?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Way 1: count the 20 minutes in an hour. 1 hour is 60 minutes, which is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "60 \\div 20 = 3"
+            },
+            {
+              "type": "text",
+              "text": " lots of 20 minutes."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{in 1 hour: } 3 \\times 1.4 = 4.2 \\text{ km, so the speed is } 4.2 \\text{ km/h}"
+            },
+            {
+              "type": "text",
+              "text": "Way 2: change the time to hours. 20 minutes is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{20}{60} = \\frac{1}{3}"
+            },
+            {
+              "type": "text",
+              "text": " h."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{speed} = 1.4 \\div \\frac{1}{3} = 1.4 \\times 3 = 4.2 \\text{ km/h}"
+            },
+            {
+              "type": "text",
+              "text": "Why \"per hour\" needs hours: km/h means kilometres in 1 hour. A time in minutes must become hours first."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) 45 minutes is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{45}{60} = \\frac{3}{4}"
+            },
+            {
+              "type": "text",
+              "text": " h."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{distance} = 4.2 \\times \\frac{3}{4} = \\frac{12.6}{4} = 3.15 \\text{ km}"
+            },
+            {
+              "type": "text",
+              "text": "By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4.2 \\div 4 = 1.05"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 1.05 = 3.15"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) At 4.2 km/h, 20 minutes is one third of an hour, and 4.2 ÷ 3 = 1.4 km. (b) 3.15 km in 45 minutes is 1.05 km in each 15 minutes, so 4 × 1.05 = 4.2 km in an hour."
+    },
+    {
+      "stable_key": "n4-01-check-minutes",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Quick check: a time in minutes",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A boat travels 33 km in 45 minutes. Find its average speed in km/h. Type the number only, or the number and km/h, for example 50 or 50 km/h."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "44",
+        "canonical_latex": "44\\text{ km/h}",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "km/h",
+          "accepted": [
+            "km/h",
+            "kilometres per hour",
+            "kilometers per hour"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "45 minutes is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{45}{60} = \\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": " h. Speed "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 33 \\div \\frac{3}{4} = 33 \\times \\frac{4}{3} = 44"
+        },
+        {
+          "type": "text",
+          "text": " km/h. Or: 33 km in 45 minutes is 11 km in each 15 minutes, and an hour has 4 lots of 15 minutes, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 11 = 44"
+        },
+        {
+          "type": "text",
+          "text": " km. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "44 \\times \\frac{3}{4} = 33"
+        },
+        {
+          "type": "text",
+          "text": " km. A common wrong answer is 0.73, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "33 \\div 45"
+        },
+        {
+          "type": "text",
+          "text": ", which gives kilometres per minute, not per hour. Another is 73.3, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "33 \\div 0.45"
+        },
+        {
+          "type": "text",
+          "text": ", which writes 45 minutes as 0.45 h."
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-01-stages",
       "position": 7,
-      "type": "summary",
-      "title": "Method checklist",
+      "type": "explanation",
+      "title": "Average speed for a journey with stages",
       "blocks": [
         {
           "type": "text",
-          "text": "Name both quantities, align their units, use the relevant totals, divide amount by time, and state the compound unit. For an average speed, do not average the listed speeds unless their time intervals are equal."
+          "text": "Many questions give a journey in parts, called stages. For the average speed of the whole journey:\n• Find the distance of every stage, and add them.\n• Find the time of every stage, and add them. Add the time of any stop too, if the question says \"including the stop\" or \"for the whole time\".\n• Divide the total distance by the total time.\n\nIf a stage gives the distance and the speed, find its time first:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{time} = \\frac{\\text{distance}}{\\text{speed}}"
+        },
+        {
+          "type": "text",
+          "text": "A stop adds time but no distance. So a stop makes the average speed smaller.\n\nWhy you must not find the mean of the speeds: the car spends more time on a slow stage than on a fast stage of the same length. So the slow speed counts for more of the time. The mean of two speeds is correct only when the two stages take the same time.\n\nCheck the size: with no stop, the average speed is always between the slowest and the fastest stage speed."
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-01-example-3",
+      "position": 8,
+      "type": "worked_example",
+      "title": "Example 3: stages and a stop",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A bus travels 90 km in 1 hour 30 minutes. It stops for 30 minutes. Then it travels 110 km in 2 hours. Find the average speed for the whole journey, including the stop."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add the distances."
+            },
+            {
+              "type": "display_math",
+              "latex": "90 + 110 = 200 \\text{ km}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write every time in hours, and add them. Include the stop."
+            },
+            {
+              "type": "display_math",
+              "latex": "1\\tfrac{1}{2} + \\tfrac{1}{2} + 2 = 4 \\text{ h}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide the total distance by the total time."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{average speed} = \\frac{200}{4} = 50 \\text{ km/h}"
+            },
+            {
+              "type": "text",
+              "text": "Why not the mean of the stage speeds: the stage speeds are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "90 \\div 1.5 = 60"
+            },
+            {
+              "type": "text",
+              "text": " km/h and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "110 \\div 2 = 55"
+            },
+            {
+              "type": "text",
+              "text": " km/h. Their mean is 57.5 km/h. That leaves out the stop, and the two stages took different times."
+            }
+          ]
+        }
+      ],
+      "verification_note": "50 km/h for 4 hours is 50 × 4 = 200 km, the total distance. The answer is less than both stage speeds (60 and 55 km/h), which makes sense, because the bus also stopped for half an hour."
+    },
+    {
+      "stable_key": "n4-01-check-tap",
+      "position": 9,
+      "type": "active_recall",
+      "title": "Quick check: an average rate",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A tap fills a tank with 240 litres of water in the first 10 minutes. Then it gives 160 litres in the next 15 minutes. Find the average rate for the whole 25 minutes, in litres per minute. Type the number only, for example 12."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "16",
+        "canonical_latex": "16\\text{ litres per minute}",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "litres per minute",
+          "accepted": [
+            "litres per minute",
+            "liters per minute",
+            "l/min",
+            "litres/min",
+            "litres"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Total amount: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "240 + 160 = 400"
+        },
+        {
+          "type": "text",
+          "text": " litres. Total time: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 + 15 = 25"
+        },
+        {
+          "type": "text",
+          "text": " minutes. Average rate "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 400 \\div 25 = 16"
+        },
+        {
+          "type": "text",
+          "text": " litres per minute. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "16 \\times 25 = 400"
+        },
+        {
+          "type": "text",
+          "text": " litres. A common wrong answer is 17.3, the mean of the two rates, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{24 + 10.67}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", which treats the two stages as if they took the same time. Another is 40, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "400 \\div 10"
+        },
+        {
+          "type": "text",
+          "text": ", which uses only the time of the first stage."
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-01-example-4",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 4: stage speeds, not times",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A car travels 150 km at 50 km/h. Then it travels 60 km at 30 km/h. Find its average speed for the whole journey."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The question gives a distance and a speed for each stage. Find the time of each stage first."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{150}{50} = 3 \\text{ h}, \\qquad \\frac{60}{30} = 2 \\text{ h}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add the distances and the times."
+            },
+            {
+              "type": "display_math",
+              "latex": "150 + 60 = 210 \\text{ km}, \\qquad 3 + 2 = 5 \\text{ h}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{average speed} = \\frac{210}{5} = 42 \\text{ km/h}"
+            },
+            {
+              "type": "text",
+              "text": "Why not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{50 + 30}{2} = 40"
+            },
+            {
+              "type": "text",
+              "text": ": the car spends 3 hours at 50 km/h but only 2 hours at 30 km/h. The faster speed counts for more of the time, so the average is above 40."
+            }
+          ]
+        }
+      ],
+      "verification_note": "At 42 km/h, 5 hours give 42 × 5 = 210 km, the total distance. 42 km/h is between 30 km/h and 50 km/h, as it must be with no stop."
+    },
+    {
+      "stable_key": "n4-01-other-rates",
+      "position": 11,
+      "type": "explanation",
+      "title": "Other rates: per 100 km and best buy",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A rate can compare any two quantities, not only distance and time.\n\nFuel use is often given in litres per 100 km. A car uses 12 litres to travel 150 km."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{per 1 km: } \\frac{12}{150} \\text{ litres}, \\qquad \\text{per 100 km: } \\frac{12}{150} \\times 100 = \\frac{1200}{150} = 8 \\text{ litres}"
+        },
+        {
+          "type": "text",
+          "text": "So the car uses 8 litres per 100 km.\n\nBest buy. To compare prices, find the price for the same amount, for example the price per kilogram.\nBrand A: 2 kg of rice for $7. Brand B: 5 kg of rice for $16."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{A: } \\$7 \\div 2 = \\$3.50 \\text{ per kg}, \\qquad \\text{B: } \\$16 \\div 5 = \\$3.20 \\text{ per kg}"
+        },
+        {
+          "type": "text",
+          "text": "Brand B is the better buy. It is 30 cents cheaper for each kilogram.\n\nWhy this works: the two bags have different sizes. Comparing $7 with $16 does not tell you which is cheaper. Comparing the price for 1 kg does.\n\nYou can also compare \"how much for each dollar\", for example grams per $1. A bigger amount for each dollar is the better buy."
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-01-check-fuel",
+      "position": 12,
+      "type": "active_recall",
+      "title": "Quick check: litres per 100 km",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A car uses 21 litres of fuel to travel 300 km. Find its fuel use in litres per 100 km. Type the number only, for example 5."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "7",
+        "canonical_latex": "7\\text{ litres per 100 km}",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "litres per 100 km",
+          "accepted": [
+            "litres per 100 km",
+            "liters per 100 km",
+            "l/100 km",
+            "l/100km",
+            "litres"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "300 km is 3 lots of 100 km. So the car uses "
+        },
+        {
+          "type": "inline_math",
+          "latex": "21 \\div 3 = 7"
+        },
+        {
+          "type": "text",
+          "text": " litres for each 100 km. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 7 = 21"
+        },
+        {
+          "type": "text",
+          "text": " litres. A common wrong answer is 0.07, which is the fuel for 1 km. Another is 14.3, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "300 \\div 21"
+        },
+        {
+          "type": "text",
+          "text": ", which gives kilometres per litre."
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-01-example-5",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 5: there and back",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Andi drives from town A to town B at an average speed of 45 km/h. He comes back along the same road at an average speed of 90 km/h. Find his average speed for the whole journey."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The question does not give the distance. Choose an easy distance: a number that both 45 and 90 divide into. Choose 90 km."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find each time, then the totals."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{there: } \\frac{90}{45} = 2 \\text{ h}, \\qquad \\text{back: } \\frac{90}{90} = 1 \\text{ h}"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{total distance} = 90 + 90 = 180 \\text{ km}, \\qquad \\text{total time} = 2 + 1 = 3 \\text{ h}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{average speed} = \\frac{180}{3} = 60 \\text{ km/h}"
+            },
+            {
+              "type": "text",
+              "text": "Why not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{45 + 90}{2} = 67.5"
+            },
+            {
+              "type": "text",
+              "text": ": the two stages have the same distance, not the same time. Andi spends 2 hours at the slow speed and only 1 hour at the fast speed."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why any distance gives the same answer: choose 180 km instead. The times are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "180 \\div 45 = 4"
+            },
+            {
+              "type": "text",
+              "text": " h and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "180 \\div 90 = 2"
+            },
+            {
+              "type": "text",
+              "text": " h. Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{360}{6} = 60"
+            },
+            {
+              "type": "text",
+              "text": " km/h again. Doubling the distance doubles every time, so the answer does not change."
+            }
+          ]
+        }
+      ],
+      "verification_note": "At 60 km/h, the 3 hours give 60 × 3 = 180 km, the distance there and back. 60 km/h is between 45 and 90 km/h, and nearer to 45, because more time is spent at 45 km/h."
+    },
+    {
+      "stable_key": "n4-01-example-6",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): a walk up a hill and back",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Joko walks from his house to the top of a hill and straight back along the same path. The path is level at first. Then it goes uphill all the way to the top. Joko walks at 6 km/h on level ground, 4 km/h uphill and 12 km/h downhill. He walks for 5 hours altogether. How far is it from his house to the top of the hill?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "We do not know how long the level part and the hill part are. So look at the time for 1 km of path, there and back.\n1 km of level path: he walks it twice at 6 km/h."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{1}{6} + \\frac{1}{6} = \\frac{2}{6} = \\frac{1}{3} \\text{ h}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "1 km of hill path: he walks it up at 4 km/h and down at 12 km/h."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{1}{4} + \\frac{1}{12} = \\frac{3}{12} + \\frac{1}{12} = \\frac{4}{12} = \\frac{1}{3} \\text{ h}"
+            },
+            {
+              "type": "text",
+              "text": "Why this is the key: every kilometre of the path takes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{3}"
+            },
+            {
+              "type": "text",
+              "text": " h there and back, level or hill. So we do not need to know where the hill starts."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "The whole walk takes 5 hours, and each kilometre from the house to the top uses "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{3}"
+            },
+            {
+              "type": "text",
+              "text": " h of it."
+            },
+            {
+              "type": "display_math",
+              "latex": "5 \\div \\frac{1}{3} = 5 \\times 3 = 15 \\text{ km}"
+            },
+            {
+              "type": "text",
+              "text": "It is 15 km from his house to the top of the hill."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Try any split, for example 9 km level and 6 km uphill. Level: 18 km at 6 km/h takes 3 h. Up: 6 km at 4 km/h takes 1.5 h. Down: 6 km at 12 km/h takes 0.5 h. Total: 3 + 1.5 + 0.5 = 5 hours, as in the question. Another split, 3 km level and 12 km uphill, gives 1 + 3 + 1 = 5 hours too."
+    },
+    {
+      "stable_key": "n4-01-mistakes",
+      "position": 15,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: finding the mean of the speeds.\nWrong working: \"30 km/h there and 60 km/h back, so the average is 45 km/h.\"\nWhy it is wrong: the slow stage takes more time. Use total distance ÷ total time. With 60 km each way: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{120}{2 + 1} = 40"
+        },
+        {
+          "type": "text",
+          "text": " km/h.\nHow to spot it: ask \"did the two stages take the same time?\" If not, do not take the mean.\n\nMistake 2: leaving out a stop.\nWrong working: \"200 km, with 3.5 hours of driving and a 30-minute stop, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "200 \\div 3.5"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the question asks for the whole journey, including the stop. The total time is 4 hours.\nHow to spot it: read the question again. Look for \"including\", \"whole journey\" or \"for the whole time\".\n\nMistake 3: writing minutes as a decimal of an hour.\nWrong working: \"1 hour 15 minutes is 1.15 h.\"\nWhy it is wrong: 15 minutes is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{15}{60} = \\frac{1}{4}"
+        },
+        {
+          "type": "text",
+          "text": " h, so 1 hour 15 minutes is 1.25 h.\nHow to spot it: 0.5 h is 30 minutes, not 50 minutes.\n\nMistake 4: dividing the wrong way round.\nWrong working: \"A car goes 120 km in 2 hours, so the speed is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\div 120"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: speed is distance per hour, so the distance goes on top: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "120 \\div 2 = 60"
+        },
+        {
+          "type": "text",
+          "text": " km/h.\nHow to spot it: the unit km/h means km ÷ h.\n\nMistake 5: using a time in minutes for a speed in km/h.\nWrong working: \"33 km in 45 minutes, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "33 \\div 45 = 0.73"
+        },
+        {
+          "type": "text",
+          "text": " km/h.\"\nWhy it is wrong: that is kilometres per minute. Change 45 minutes to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": " h first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "33 \\div \\frac{3}{4} = 44"
+        },
+        {
+          "type": "text",
+          "text": " km/h.\nHow to spot it: a boat at 0.73 km/h would be slower than a person walking.\n\nMistake 6: dividing when you should multiply.\nWrong working: \"A car goes at 65 km/h for 2 hours, so it goes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "65 \\div 2 = 32.5"
+        },
+        {
+          "type": "text",
+          "text": " km.\"\nWhy it is wrong: 65 km in each hour, for 2 hours, is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "65 \\times 2 = 130"
+        },
+        {
+          "type": "text",
+          "text": " km.\nHow to spot it: more time at the same speed means more distance.\n\nMistake 7: comparing prices for different amounts.\nWrong working: \"$7 is less than $16, so Brand A is cheaper.\"\nWhy it is wrong: the bags have different sizes. Compare the price per kilogram: $3.50 and $3.20.\nHow to spot it: check that both prices are for the same amount.\n\nMistake 8: forgetting or mixing the unit.\nWrong working: \"The tap's rate is 16.\" (16 what?) or \"The speed is 44 km.\"\nWhy it is wrong: a rate needs a unit with \"per\": 16 litres per minute, 44 km/h. A distance (km) is not a speed (km/h).\nHow to spot it: say the answer as a sentence with its unit."
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-01-exam-tips",
+      "position": 16,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Constant speed\" or \"steady speed\": the speed is the same all the time.\n• \"Average speed for the whole journey\": total distance ÷ total time.\n• \"Including the rest\" or \"for the whole period\": add the time of the stop.\n• \"There and back\" or \"returns along the same road\": both stages have the same distance.\n• \"Per\", \"for each\" and \"a\" mean the same thing: 15 litres per minute = 15 litres a minute.\n\nLayout. Make a small table with one row for each stage and the columns distance, speed and time. Fill in the missing box in each row. Then add the distance column and the time column.\n\nCheck your answer by hand:\n1. Multiply your average speed by the total time. You must get the total distance.\n2. With no stop, the average speed is between the slowest and the fastest stage speeds.\n3. Ask if the size makes sense. A person walks at about 4 to 6 km/h. A car on a main road goes about 40 to 100 km/h.\n4. When the distance is not given, choose an easy one. The answer must not depend on your choice.\n\nTyping answers. Type a speed as a number, or as a number and km/h, for example 44 or 44 km/h. Do not type a different unit, such as m/s, when the question asks for km/h. When a check says \"Type the number only\", type just the number, for example 16. For a decimal, type a point, for example 4.5."
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-01-check-challenge",
+      "position": 17,
+      "type": "active_recall",
+      "title": "Challenge check: the speed on the way back",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Dewi rides from her village to a market at an average speed of 42 km/h. She comes back along the same road. Her average speed for the whole journey, there and back, is 56 km/h. Find her average speed on the way back, in km/h. Type the number only, or the number and km/h, for example 50 or 50 km/h."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "84",
+        "canonical_latex": "84\\text{ km/h}",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "km/h",
+          "accepted": [
+            "km/h",
+            "kilometres per hour",
+            "kilometers per hour"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Choose an easy distance that 42 and 56 both divide into, such as 168 km each way. There: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "168 \\div 42 = 4"
+        },
+        {
+          "type": "text",
+          "text": " h. The whole journey is 336 km at an average of 56 km/h, so it takes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "336 \\div 56 = 6"
+        },
+        {
+          "type": "text",
+          "text": " h. The way back takes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 - 4 = 2"
+        },
+        {
+          "type": "text",
+          "text": " h, so her speed back is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "168 \\div 2 = 84"
+        },
+        {
+          "type": "text",
+          "text": " km/h. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{336}{4 + 2} = 56"
+        },
+        {
+          "type": "text",
+          "text": " km/h. A common wrong answer is 70, from making 56 the mean of 42 and 70. But the two stages take different times, so the mean does not work."
+        }
+      ]
+    },
+    {
+      "stable_key": "n4-01-summary",
+      "position": 18,
+      "type": "summary",
+      "title": "Summary: rates and average speed on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A rate is an amount for each 1 unit of another quantity. \"Per\" means \"for each\". 270 boxes in 6 hours is 45 boxes per hour.\n\nSpeed, distance and time:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{speed} = \\frac{\\text{distance}}{\\text{time}}, \\qquad \\text{distance} = \\text{speed} \\times \\text{time}, \\qquad \\text{time} = \\frac{\\text{distance}}{\\text{speed}}"
+        },
+        {
+          "type": "text",
+          "text": "For km/h, the time must be in hours. 45 minutes is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": " h, and 1 hour 15 minutes is 1.25 h.\n\nConstant speed never changes. Average speed is for a whole journey:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{average speed} = \\frac{\\text{total distance}}{\\text{total time}}"
+        },
+        {
+          "type": "text",
+          "text": "Include every stop the question asks for. A stop adds time but no distance.\n\nDo not take the mean of the speeds. 45 km/h there and 90 km/h back gives 60 km/h, not 67.5 km/h. If no distance is given, choose an easy one.\n\nCompare prices or fuel use for the same amount: per kilogram, per 100 km.\n\nCheck: average speed × total time = total distance."
         }
       ]
     }
   ],
-  "assets": [],
+  "assets": [
+    {
+      "asset_key": "n4-lesson-01-journey",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/n4-lesson-01-journey-r3.svg",
+      "alt_text": "Line graph of a car journey. Distance in km is on the up axis and time in hours is along the bottom. At 0 h the distance is 0 km. At 1 h it is 60 km. At 2 h it is still 60 km, because the car stops for an hour and the line is flat. At 3 h it is 150 km. The total is 150 km in 3 hours, an average speed of 50 km/h.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "line_chart",
+        "lesson_key": "n4-lesson-01",
+        "template": "line_chart",
+        "inputs": {
+          "categories": [
+            "0 h",
+            "1 h",
+            "2 h",
+            "3 h"
+          ],
+          "values": [
+            0,
+            60,
+            60,
+            150
+          ],
+          "y_max": 160,
+          "tick_step": 20,
+          "y_label": "Distance (km)",
+          "show_values": true,
+          "title": "150 km in 3 hours, with a stop",
+          "alt_text": "Line graph of a car journey. Distance in km is on the up axis and time in hours is along the bottom. At 0 h the distance is 0 km. At 1 h it is 60 km. At 2 h it is still 60 km, because the car stops for an hour and the line is flat. At 3 h it is 150 km. The total is 150 km in 3 hours, an average speed of 50 km/h.",
+          "x_label": "Time (hours)"
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "point-0",
+            "kind": "point",
+            "value": "0",
+            "tag": "circle",
+            "geometry": {
+              "cx": "163.75",
+              "cy": "385",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-1",
+            "kind": "point",
+            "value": "60",
+            "tag": "circle",
+            "geometry": {
+              "cx": "311.25",
+              "cy": "280",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-2",
+            "kind": "point",
+            "value": "60",
+            "tag": "circle",
+            "geometry": {
+              "cx": "458.75",
+              "cy": "280",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-3",
+            "kind": "point",
+            "value": "150",
+            "tag": "circle",
+            "geometry": {
+              "cx": "606.25",
+              "cy": "122.5",
+              "r": "6"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "385",
+            "label": "0"
+          },
+          {
+            "key": "y:20",
+            "axis": "y",
+            "value": "20",
+            "position": "350",
+            "label": "20"
+          },
+          {
+            "key": "y:40",
+            "axis": "y",
+            "value": "40",
+            "position": "315",
+            "label": "40"
+          },
+          {
+            "key": "y:60",
+            "axis": "y",
+            "value": "60",
+            "position": "280",
+            "label": "60"
+          },
+          {
+            "key": "y:80",
+            "axis": "y",
+            "value": "80",
+            "position": "245",
+            "label": "80"
+          },
+          {
+            "key": "y:100",
+            "axis": "y",
+            "value": "100",
+            "position": "210",
+            "label": "100"
+          },
+          {
+            "key": "y:120",
+            "axis": "y",
+            "value": "120",
+            "position": "175",
+            "label": "120"
+          },
+          {
+            "key": "y:140",
+            "axis": "y",
+            "value": "140",
+            "position": "140",
+            "label": "140"
+          },
+          {
+            "key": "y:160",
+            "axis": "y",
+            "value": "160",
+            "position": "105",
+            "label": "160"
+          },
+          {
+            "key": "x:0 h",
+            "axis": "x",
+            "value": "0 h",
+            "position": "163.75",
+            "label": "0 h"
+          },
+          {
+            "key": "x:1 h",
+            "axis": "x",
+            "value": "1 h",
+            "position": "311.25",
+            "label": "1 h"
+          },
+          {
+            "key": "x:2 h",
+            "axis": "x",
+            "value": "2 h",
+            "position": "458.75",
+            "label": "2 h"
+          },
+          {
+            "key": "x:3 h",
+            "axis": "x",
+            "value": "3 h",
+            "position": "606.25",
+            "label": "3 h"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "y_min": 0.0,
+          "y_max": 160.0,
+          "tick_step": 20.0
+        }
+      },
+      "sha256": "b3c0ab474389792d8d70d64a04930dddadb2245a0d89dcc777d8cde2cc75b491",
+      "width": 720,
+      "height": 480
+    }
+  ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-12T13:00:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Awaiting Mathematics and editorial review."
+    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
   }
 }
