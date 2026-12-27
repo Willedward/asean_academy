@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { spotGeometry } from "../components/hornbills";
 import { flyingHornbillMarkup } from "./flying-hornbill-art";
-import { stageForLevel, standingHornbillMarkup } from "./hornbill-art";
+import { hbcBody, hornbillParts, stageForLevel, standingHornbillMarkup } from "./hornbill-art";
 
 describe("hornbill art", () => {
   it("maps levels to the five growth stages", () => {
@@ -18,5 +18,14 @@ describe("hornbill art", () => {
     const g = spotGeometry({ x: 100, y: 200, size: 64, face: 1 });
     expect(g.cx).toBeCloseTo(132);
     expect(g.feetY).toBeCloseTo(265.28);
+  });
+});
+
+describe("hornbillParts", () => {
+  it("joins back into exactly the same drawing as hbcBody, for every stage and mood", () => {
+    for (const st of [0, 1, 2, 3, 4] as const) for (const mood of ["calm", "happy", "sleep"] as const) {
+      const p = hornbillParts(st, mood);
+      expect(p.body + p.wing + p.front + p.head + p.eye).toBe(hbcBody(st, mood));
+    }
   });
 });
