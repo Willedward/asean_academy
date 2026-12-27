@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-n5",
   "status": "draft",
@@ -8,97 +8,253 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-14T21:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026). Awaiting founder approval and Mathematics and editorial review."
   },
   "stable_key": "n5-lesson-11",
   "position": 3,
   "title": "Finding an unknown quantity in a formula",
-  "summary": "Substitute known values with units, solve the resulting equation, and check that the answer fits the formula and context.",
+  "summary": "Substitute known values into a formula with matching units, solve for the unknown, including squared unknowns and whole-number answers, and check that the answer fits the formula and the context.",
   "outcomes": [
     "5.11"
   ],
   "prerequisite_lessons": [
     "n5-lesson-10"
   ],
-  "estimated_minutes": 55,
+  "estimated_minutes": 70,
   "objectives": [
-    "Substitute known quantities without losing signs or powers.",
-    "Solve the resulting linear or quadratic relationship for the unknown.",
-    "Check units, restrictions and reasonableness of the result."
+    "Substitute known values into a formula, using brackets for negative and squared values and making the units match first.",
+    "Solve the resulting equation, including an unknown that is squared or that appears in a product such as n(n − 1).",
+    "Check the answer by substituting it back, and judge whether its sign, size and unit make sense."
   ],
   "sections": [
     {
       "stable_key": "n5-11-explanation-1",
       "position": 1,
       "type": "explanation",
-      "title": "Substitute first, then solve",
+      "title": "Key ideas: substitute, then solve",
       "blocks": [
         {
           "type": "text",
-          "text": "A formula links several quantities. When all but one are known, replace each known symbol with its value and keep the unknown as a symbol. Use brackets around negative values and values raised to powers. The formula then becomes an equation in one unknown."
+          "text": "A formula connects several quantities. If you know all of them except one, you can find the missing one. Put in the numbers you know, and the formula becomes an equation with only one unknown. Then solve that equation."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFor example, the area of a trapezium is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = \\frac{1}{2}h(a + b)"
+        },
+        {
+          "type": "text",
+          "text": ". If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = 84"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 9"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 15"
+        },
+        {
+          "type": "text",
+          "text": ", then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "84 = \\frac{1}{2}h(9 + 15)"
+        },
+        {
+          "type": "text",
+          "text": ". This is an equation in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " only."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTwo routes. You can substitute first and then solve, or rearrange first (as in the last lesson) and then substitute. Both routes give the same answer:"
         },
         {
           "type": "display_math",
-          "latex": "A=\\frac12h(a+b)"
+          "latex": "\\text{substitute first: } 84 = 12h \\;\\Rightarrow\\; h = 7 \\qquad\\qquad \\text{rearrange first: } h = \\frac{2A}{a + b} = \\frac{168}{24} = 7"
         },
         {
           "type": "text",
-          "text": "Write the substitution line before any arithmetic. This makes it clear which value belongs to each symbol and prevents a unit from being used as though it were a numerical factor. Retain exact values such as π or fractions until the final step unless the question requests an approximation."
+          "text": "Why substituting first is usually easier: the numbers simplify as you go, so there are fewer letters to move. Rearrange first when you must use the formula many times, or when the question asks for the new formula."
+        },
+        {
+          "type": "text",
+          "text": "\n\nBrackets when you substitute. Put a number inside a bracket when it is negative or when it will be squared. For example, if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u = -3"
+        },
+        {
+          "type": "text",
+          "text": ", write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u^2 = (-3)^2 = 9"
+        },
+        {
+          "type": "text",
+          "text": ". Without the bracket it is easy to write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3^2 = -9"
+        },
+        {
+          "type": "text",
+          "text": ", which is wrong."
+        },
+        {
+          "type": "text",
+          "text": "\n\nKeep exact values. Leave "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": ", fractions and square roots as they are until the end. In "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C = 2\\pi r"
+        },
+        {
+          "type": "text",
+          "text": " with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C = 18\\pi"
+        },
+        {
+          "type": "text",
+          "text": ", divide both sides by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\pi"
+        },
+        {
+          "type": "text",
+          "text": " to get "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r = 9"
+        },
+        {
+          "type": "text",
+          "text": " exactly. You never need a value for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": " here, because it cancels."
         }
       ]
     },
     {
-      "stable_key": "n5-11-explanation-2",
+      "stable_key": "n5-11-method",
       "position": 2,
       "type": "explanation",
-      "title": "Choose a route that preserves accuracy",
+      "title": "A method that works every time",
       "blocks": [
         {
           "type": "text",
-          "text": "If the unknown is multiplied by a known factor, divide by the entire factor. If it lies inside a bracket, isolate the bracket before opening it. When the unknown is squared, isolate its square before taking a root and decide which root is meaningful in context."
+          "text": "Use these steps for every \"find the unknown\" question."
         },
         {
           "type": "text",
-          "text": "Do not round an intermediate value that will be used again. Premature rounding can shift the final answer, especially in formulas containing squares, roots or several operations. Keep an exact fraction or surd and round only once to the requested precision."
-        }
-      ]
-    },
-    {
-      "stable_key": "n5-11-explanation-3",
-      "position": 3,
-      "type": "explanation",
-      "title": "Use units and a substitution check",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Units help reveal an incorrect rearrangement. Area formulas should produce square units, speed formulas should produce distance per time, and a calculated length should have a length unit. Convert measurements to consistent units before substitution."
+          "text": "\n\nStep 1. List what you know, with units, and the letter you want. Change units so that they match, for example kilometres into metres or minutes into seconds.\nStep 2. Write the formula, then write it again with the numbers in place. Use brackets for negative numbers and for numbers that are squared.\nStep 3. Work out the number parts: brackets first, then powers, then multiplying.\nStep 4. Solve the equation with inverse operations, doing the same to both sides.\nStep 5. If the unknown is squared, get the square on its own, then take the square root. Decide which root makes sense.\nStep 6. Write the answer with its unit. Check it in the original formula, and ask whether its size and sign make sense."
         },
         {
           "type": "text",
-          "text": "Finally insert the calculated unknown back into the original formula. The left and right sides should agree, allowing for stated rounding. Also check whether the sign and size are possible: a negative physical length or a time longer than the entire journey signals a mistake."
+          "text": "\n\nWhy write the substitution line: it shows which number belongs to which letter. If your answer turns out to be wrong, this line is where you will usually find the mistake."
         }
       ]
     },
     {
       "stable_key": "n5-11-example-1",
-      "position": 4,
+      "position": 3,
       "type": "worked_example",
-      "title": "Find a trapezium height",
+      "title": "Example 1 (basic): a straight-line formula and a trapezium",
       "prompt": [
         {
           "type": "text",
-          "text": "A trapezium (a four-sided shape with exactly one pair of parallel sides) has area 84 cm² and parallel sides 9 cm and 15 cm. Using "
+          "text": "(a) The cost, "
         },
         {
           "type": "inline_math",
-          "latex": "A=\\frac12h(a+b)"
+          "latex": "C"
         },
         {
           "type": "text",
-          "text": ", find h."
+          "text": " rupiah, of hiring a bike for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t"
+        },
+        {
+          "type": "text",
+          "text": " hours is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C = 15000 + 8000t"
+        },
+        {
+          "type": "text",
+          "text": ". Dewi pays Rp 63000. For how many hours did she hire the bike?\n(b) A trapezium has area 84 cm² and parallel sides of 9 cm and 15 cm. Using "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = \\frac{1}{2}h(a + b)"
+        },
+        {
+          "type": "text",
+          "text": ", find its height "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "steps": [
@@ -107,11 +263,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Substitute the known values."
+              "text": "(a) Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C = 63000"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "84=\\frac12h(9+15)"
+              "latex": "63000 = 15000 + 8000t"
             }
           ]
         },
@@ -120,67 +284,146 @@
           "content": [
             {
               "type": "text",
-              "text": "Simplify and solve."
+              "text": "Subtract 15000 from both sides."
             },
             {
               "type": "display_math",
-              "latex": "84=12h\\Longrightarrow h=7\\text{ cm}"
-            }
-          ]
-        }
-      ],
-      "verification_note": "Substitution gives ½×7×24=84 cm², exactly the stated area."
-    },
-    {
-      "stable_key": "n5-11-example-2",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Find acceleration from a motion formula",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Use v²=u²+2as. If v=14 m/s, u=8 m/s and s=22 m, find a."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
+              "latex": "48000 = 8000t"
+            },
             {
               "type": "text",
-              "text": "Substitute with the squared speeds shown explicitly."
-            },
-            {
-              "type": "display_math",
-              "latex": "14^2=8^2+2(a)(22)"
+              "text": "Why first: the fixed charge of Rp 15000 is paid once, so we take it away before dividing by the price per hour."
             }
           ]
         },
         {
-          "position": 2,
+          "position": 3,
           "content": [
             {
               "type": "text",
-              "text": "Isolate a."
+              "text": "Divide both sides by 8000."
             },
             {
               "type": "display_math",
-              "latex": "196-64=44a\\Longrightarrow a=3\\text{ m/s}^2"
+              "latex": "t = 48000 \\div 8000 = 6 \\text{ hours}"
+            },
+            {
+              "type": "text",
+              "text": "By hand: cross off three zeros from both numbers, then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "48 \\div 8 = 6"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A = 84"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 9"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = 15"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "84 = \\frac{1}{2}h(9 + 15)"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "Work out the bracket and the half first."
+            },
+            {
+              "type": "display_math",
+              "latex": "84 = \\frac{1}{2} \\times 24 \\times h = 12h"
+            },
+            {
+              "type": "text",
+              "text": "Why: simplifying the numbers first leaves one simple equation."
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide both sides by 12."
+            },
+            {
+              "type": "display_math",
+              "latex": "h = 84 \\div 12 = 7 \\text{ cm}"
             }
           ]
         }
       ],
-      "verification_note": "The positive acceleration is reasonable because the final speed exceeds the initial speed; 64+2(3)(22)=196."
+      "verification_note": "(a) 15000 + 8000 × 6 = 15000 + 48000 = 63000, the amount Dewi paid. (b) ½ × 7 × 24 = 84 cm², the area in the question, and a height of 7 cm is sensible for these side lengths."
     },
     {
       "stable_key": "n5-11-recall",
-      "position": 6,
+      "position": 4,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: keep pi exact",
       "prompt": [
         {
           "type": "text",
-          "text": "Use C=2πr. If C=18π, enter r."
+          "text": "Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C = 2\\pi r"
+        },
+        {
+          "type": "text",
+          "text": ". If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C = 18\\pi"
+        },
+        {
+          "type": "text",
+          "text": ", find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
         }
       ],
       "response": {
@@ -196,23 +439,2470 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Substitute 18π=2πr and divide by 2π to obtain r=9."
+          "text": "Substitute: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "18\\pi = 2\\pi r"
+        },
+        {
+          "type": "text",
+          "text": ". Divide both sides by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\pi"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r = 9"
+        },
+        {
+          "type": "text",
+          "text": ". You never need a value for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": ", because it cancels. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\pi \\times 9 = 18\\pi"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-11-explanation-2",
+      "position": 5,
+      "type": "explanation",
+      "title": "Squares, square roots and accuracy",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Divide by the whole number in front. If the unknown is multiplied by a number, divide by all of it. In "
+        },
+        {
+          "type": "inline_math",
+          "latex": "84 = \\frac{1}{2} \\times 24 \\times h"
+        },
+        {
+          "type": "text",
+          "text": ", the unknown "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " is multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} \\times 24 = 12"
+        },
+        {
+          "type": "text",
+          "text": ", so we divide by 12, not by 24."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe unknown is squared. Get the square on its own first, then take the square root of both sides:"
+        },
+        {
+          "type": "display_math",
+          "latex": "v^2 = 36 \\quad\\Rightarrow\\quad v = 6 \\;\\text{ or }\\; v = -6"
+        },
+        {
+          "type": "text",
+          "text": "Decide which root makes sense. A length, a mass, a time or a speed must be positive, so we take "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = 6"
+        },
+        {
+          "type": "text",
+          "text": ". But some quantities can be negative. A negative acceleration, for example, means that the object is slowing down."
+        },
+        {
+          "type": "text",
+          "text": "\n\nNever take the square root of each term. If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v^2 = 36 + 64"
+        },
+        {
+          "type": "text",
+          "text": ", add first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v^2 = 100"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = 10"
+        },
+        {
+          "type": "text",
+          "text": ". It is not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 + 8 = 14"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nDo not round in the middle. If a number in the working is not exact, keep it as a fraction or keep "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": " in it. Round only the final answer, to the accuracy the question asks for."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-11-example-2",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Example 2: a motion formula, speeding up and slowing down",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v^2 = u^2 + 2as"
+        },
+        {
+          "type": "text",
+          "text": ", where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u"
+        },
+        {
+          "type": "text",
+          "text": " is the starting speed and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v"
+        },
+        {
+          "type": "text",
+          "text": " is the final speed (both in m/s), "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " is the acceleration in m/s² and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "s"
+        },
+        {
+          "type": "text",
+          "text": " is the distance in m.\n(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = 14"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u = 8"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "s = 22"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) A car slows down steadily from 12 m/s to 4 m/s while it travels 16 m. Find its acceleration."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Substitute, showing the squares."
+            },
+            {
+              "type": "display_math",
+              "latex": "14^2 = 8^2 + 2(a)(22) \\quad\\Rightarrow\\quad 196 = 64 + 44a"
+            },
+            {
+              "type": "text",
+              "text": "Why: working out the squares and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 22"
+            },
+            {
+              "type": "text",
+              "text": " first leaves only one term with the unknown."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract 64 from both sides, then divide by 44."
+            },
+            {
+              "type": "display_math",
+              "latex": "132 = 44a \\quad\\Rightarrow\\quad a = 3 \\text{ m/s}^2"
+            },
+            {
+              "type": "text",
+              "text": "By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "44 \\times 3 = 132"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The starting speed is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "u = 12"
+            },
+            {
+              "type": "text",
+              "text": ", the final speed is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v = 4"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s = 16"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "4^2 = 12^2 + 2(a)(16) \\quad\\Rightarrow\\quad 16 = 144 + 32a"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "u = 12"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "u"
+            },
+            {
+              "type": "text",
+              "text": " is always the starting speed, even when it is the bigger one."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract 144 from both sides, then divide by 32."
+            },
+            {
+              "type": "display_math",
+              "latex": "-128 = 32a \\quad\\Rightarrow\\quad a = -4 \\text{ m/s}^2"
+            },
+            {
+              "type": "text",
+              "text": "Why a negative answer makes sense: the car is slowing down, so its acceleration is negative."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 8² + 2 × 3 × 22 = 64 + 132 = 196 = 14². (b) 12² + 2 × (−4) × 16 = 144 − 128 = 16 = 4². The car slows down, so a negative acceleration is right."
+    },
+    {
+      "stable_key": "n5-11-recall-motion",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Quick check: the motion formula",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v^2 = u^2 + 2as"
+        },
+        {
+          "type": "text",
+          "text": ". If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = 9"
+        },
+        {
+          "type": "text",
+          "text": " m/s, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u = 3"
+        },
+        {
+          "type": "text",
+          "text": " m/s and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "s = 12"
+        },
+        {
+          "type": "text",
+          "text": " m, find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " in m/s². Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Substitute: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9^2 = 3^2 + 2(a)(12)"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "81 = 9 + 24a"
+        },
+        {
+          "type": "text",
+          "text": ". Subtract 9: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "72 = 24a"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 3"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 + 2 \\times 3 \\times 12 = 9 + 72 = 81 = 9^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-11-square-example",
+      "position": 8,
+      "type": "worked_example",
+      "title": "Example 3: when the unknown is squared",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) The total energy, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E"
+        },
+        {
+          "type": "text",
+          "text": " joules, of a moving ball is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E = mgh + \\frac{1}{2}mv^2"
+        },
+        {
+          "type": "text",
+          "text": ". Find the positive value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E = 290"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m = 5"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "g = 10"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 4"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v^2 = u^2 + 2as"
+        },
+        {
+          "type": "text",
+          "text": " to find the starting speed "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u"
+        },
+        {
+          "type": "text",
+          "text": " m/s when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = 10"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "s = 16"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Substitute the known values."
+            },
+            {
+              "type": "display_math",
+              "latex": "290 = 5(10)(4) + \\frac{1}{2}(5)v^2 \\quad\\Rightarrow\\quad 290 = 200 + 2.5v^2"
+            },
+            {
+              "type": "text",
+              "text": "Why: the first term has no unknown, so we can work it out completely."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract 200, then divide by 2.5."
+            },
+            {
+              "type": "display_math",
+              "latex": "90 = 2.5v^2 \\quad\\Rightarrow\\quad v^2 = 36"
+            },
+            {
+              "type": "text",
+              "text": "By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "90 \\div 2.5 = 180 \\div 5 = 36"
+            },
+            {
+              "type": "text",
+              "text": ". Doubling both numbers does not change the answer of a division."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Take the square root."
+            },
+            {
+              "type": "display_math",
+              "latex": "v = 6 \\text{ m/s}"
+            },
+            {
+              "type": "text",
+              "text": "Why only 6: the question asks for the positive value, and a speed is positive."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Substitute, then subtract 64 from both sides."
+            },
+            {
+              "type": "display_math",
+              "latex": "10^2 = u^2 + 2(2)(16) \\quad\\Rightarrow\\quad 100 = u^2 + 64 \\quad\\Rightarrow\\quad u^2 = 36"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "Take the positive square root, because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "u"
+            },
+            {
+              "type": "text",
+              "text": " is a speed."
+            },
+            {
+              "type": "display_math",
+              "latex": "u = 6 \\text{ m/s}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 5 × 10 × 4 + ½ × 5 × 6² = 200 + 90 = 290. (b) 6² + 2 × 2 × 16 = 36 + 64 = 100 = 10². Both speeds are positive, as speeds must be."
+    },
+    {
+      "stable_key": "n5-11-recall-square",
+      "position": 9,
+      "type": "active_recall",
+      "title": "Quick check: a squared radius",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The volume of a cylinder is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "V = \\pi r^2 h"
+        },
+        {
+          "type": "text",
+          "text": ". A cylinder has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "V = 108\\pi"
+        },
+        {
+          "type": "text",
+          "text": " cm³ and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 3"
+        },
+        {
+          "type": "text",
+          "text": " cm. Find its radius "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r"
+        },
+        {
+          "type": "text",
+          "text": " in cm. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Substitute: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "108\\pi = \\pi r^2 \\times 3"
+        },
+        {
+          "type": "text",
+          "text": ". Divide both sides by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3\\pi"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r^2 = 36"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r = 6"
+        },
+        {
+          "type": "text",
+          "text": ", because a radius is positive. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi \\times 36 \\times 3 = 108\\pi"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-11-explanation-3",
+      "position": 10,
+      "type": "explanation",
+      "title": "Units and the substitution check",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Make the units match before you substitute. If a speed is in metres per second, the distance must be in metres and the time in seconds. Change kilometres into metres (multiply by 1000) and minutes into seconds (multiply by 60) first."
+        },
+        {
+          "type": "text",
+          "text": "\n\nUnits can warn you about a mistake. An area should come out in square units, a speed as a distance per time, and a length in a length unit. If the unit of your answer does not make sense, check your working."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe substitution check. Put your answer back into the original formula, not into a rearranged one, together with the given values. Both sides must be equal."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe sense check. Ask whether the size and the sign are possible. A negative length, a time longer than the whole journey, or 2.5 people means that something has gone wrong, or that only one of two answers is the right one."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-11-units-example",
+      "position": 11,
+      "type": "worked_example",
+      "title": "Example 4: changing units first",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A train speeds up steadily. The distance it travels is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "s = \\frac{1}{2}(u + v)t"
+        },
+        {
+          "type": "text",
+          "text": ", where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v"
+        },
+        {
+          "type": "text",
+          "text": " are the starting and final speeds in m/s, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t"
+        },
+        {
+          "type": "text",
+          "text": " is the time in seconds and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "s"
+        },
+        {
+          "type": "text",
+          "text": " is the distance in metres.\n(a) A train speeds up from 8 m/s to 22 m/s while it travels 1.5 km. Find the time taken, in seconds.\n(b) Another train starts at 15 m/s and travels 2.4 km in 2 minutes. Find its final speed "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Change the distance into metres."
+            },
+            {
+              "type": "display_math",
+              "latex": "s = 1.5 \\text{ km} = 1500 \\text{ m}"
+            },
+            {
+              "type": "text",
+              "text": "Why: the speeds are in metres per second, so the distance must be in metres."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute and simplify."
+            },
+            {
+              "type": "display_math",
+              "latex": "1500 = \\frac{1}{2}(8 + 22)t = \\frac{1}{2}(30)t = 15t"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide both sides by 15."
+            },
+            {
+              "type": "display_math",
+              "latex": "t = 1500 \\div 15 = 100 \\text{ s}"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Change both units."
+            },
+            {
+              "type": "display_math",
+              "latex": "s = 2.4 \\text{ km} = 2400 \\text{ m}, \\qquad t = 2 \\times 60 = 120 \\text{ s}"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute, working out "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2} \\times 120 = 60"
+            },
+            {
+              "type": "text",
+              "text": " first."
+            },
+            {
+              "type": "display_math",
+              "latex": "2400 = \\frac{1}{2}(15 + v)(120) = 60(15 + v)"
+            },
+            {
+              "type": "text",
+              "text": "Why keep the bracket: dividing by 60 next leaves "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15 + v"
+            },
+            {
+              "type": "text",
+              "text": " on its own, which is quicker than expanding."
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide both sides by 60, then subtract 15."
+            },
+            {
+              "type": "display_math",
+              "latex": "40 = 15 + v \\quad\\Rightarrow\\quad v = 25 \\text{ m/s}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) ½ × (8 + 22) × 100 = 15 × 100 = 1500 m = 1.5 km. (b) ½ × (15 + 25) × 120 = 20 × 120 = 2400 m = 2.4 km. The final speed of 25 m/s is bigger than 15 m/s, as it should be for a train that speeds up."
+    },
+    {
+      "stable_key": "n5-11-recall-units",
+      "position": 12,
+      "type": "active_recall",
+      "title": "Quick check: minutes into seconds",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "s = \\frac{1}{2}(u + v)t"
+        },
+        {
+          "type": "text",
+          "text": ". A cyclist speeds up steadily from 4 m/s to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v"
+        },
+        {
+          "type": "text",
+          "text": " m/s and travels 420 m in 1 minute. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "10",
+        "canonical_latex": "10",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "1 minute = 60 s. Substitute: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "420 = \\frac{1}{2}(4 + v)(60) = 30(4 + v)"
+        },
+        {
+          "type": "text",
+          "text": ". Divide by 30: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 + v = 14"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = 10"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer comes from using "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t = 1"
+        },
+        {
+          "type": "text",
+          "text": ": then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "420 = \\frac{1}{2}(4 + v)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = 836"
+        },
+        {
+          "type": "text",
+          "text": " m/s, which is far too fast for a bicycle."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-11-mistakes-substitute",
+      "position": 13,
+      "type": "explanation",
+      "title": "Common mistakes (1): substituting",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: squaring a negative number without a bracket.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "u = -3"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u^2 = -3^2 = -9"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the whole of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3"
+        },
+        {
+          "type": "text",
+          "text": " is squared: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u^2 = (-3)^2 = (-3) \\times (-3) = 9"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: a square of a real number is never negative. Always write the bracket when you substitute a negative number."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: mixing units.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "s = 1.5"
+        },
+        {
+          "type": "text",
+          "text": " km, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u = 8"
+        },
+        {
+          "type": "text",
+          "text": " m/s and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = 22"
+        },
+        {
+          "type": "text",
+          "text": " m/s, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.5 = 15t"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t = 0.1"
+        },
+        {
+          "type": "text",
+          "text": " s\".\nWhy it is wrong: the speeds are in metres per second, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "s"
+        },
+        {
+          "type": "text",
+          "text": " must be 1500 m. Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1500 = 15t"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t = 100"
+        },
+        {
+          "type": "text",
+          "text": " s.\nHow to spot it: a train cannot travel 1.5 km in a tenth of a second. Check that every unit matches before you substitute."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: dividing by only part of the number in front.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "84 = \\frac{1}{2}h(24)"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 84 \\div 24 = 3.5"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " is multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} \\times 24 = 12"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 84 \\div 12 = 7"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: do the substitution check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} \\times 3.5 \\times 24 = 42"
+        },
+        {
+          "type": "text",
+          "text": ", not 84."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: ignoring the bracket.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = \\frac{1}{2}h(a + b)"
+        },
+        {
+          "type": "text",
+          "text": " with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 6"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 10"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = \\frac{1}{2} \\times 6 \\times 4 + 10 = 22"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the bracket must be worked out first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = \\frac{1}{2} \\times 6 \\times 14 = 42"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: copy the brackets from the formula into your substitution line, and work them out before anything else."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-11-whole-number",
+      "position": 14,
+      "type": "explanation",
+      "title": "When the answer must be a whole number",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some formulas count things, such as people, games, handshakes or numbers in a list. Then the answer must be a positive whole number. This helps you solve equations that look hard."
+        },
+        {
+          "type": "text",
+          "text": "\n\nProducts of two numbers next to each other. In a group of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " people, if everyone shakes hands with everyone else once, the number of handshakes is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "H = \\frac{n(n - 1)}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". Why: each of the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " people shakes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n - 1"
+        },
+        {
+          "type": "text",
+          "text": " hands, but this counts every handshake twice, once for each of the two people."
+        },
+        {
+          "type": "text",
+          "text": "\n\nIf "
+        },
+        {
+          "type": "inline_math",
+          "latex": "H = 45"
+        },
+        {
+          "type": "text",
+          "text": ", then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n(n - 1) = 90"
+        },
+        {
+          "type": "text",
+          "text": ". We need two whole numbers next to each other whose product is 90. Estimate with squares. Why squares help: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n(n - 1)"
+        },
+        {
+          "type": "text",
+          "text": " is a little less than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n \\times n"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n - 1"
+        },
+        {
+          "type": "text",
+          "text": " is a little less than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n^2"
+        },
+        {
+          "type": "text",
+          "text": " must be a little more than 90. Now "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9^2 = 81"
+        },
+        {
+          "type": "text",
+          "text": " is too small and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10^2 = 100"
+        },
+        {
+          "type": "text",
+          "text": " is just above 90, so try "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 10"
+        },
+        {
+          "type": "text",
+          "text": ":"
+        },
+        {
+          "type": "display_math",
+          "latex": "n(n - 1) = 90 \\quad\\Rightarrow\\quad 10 \\times 9 = 90 \\quad\\Rightarrow\\quad n = 10"
+        },
+        {
+          "type": "text",
+          "text": "Factor pairs. If you know the sum and the product of two whole numbers, list the factor pairs of the product and look for the pair with the right sum. For example, for two whole numbers with product 36 and sum 13, the factor pairs of 36 are 1 and 36, 2 and 18, 3 and 12, 4 and 9, and 6 and 6. Only 4 and 9 add up to 13."
+        },
+        {
+          "type": "text",
+          "text": "\n\nIf "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " is on both sides, as in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n(n - 1) = 14n"
+        },
+        {
+          "type": "text",
+          "text": ", divide both sides by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " first (you may do this because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " is not 0). This gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n - 1 = 14"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 15"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy this works without harder algebra: listing pairs is quick for numbers this size, and the whole-number rule tells you that you have found the only sensible answer."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-11-counting-example",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 5: formulas that count",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) The sum "
+        },
+        {
+          "type": "inline_math",
+          "latex": "S"
+        },
+        {
+          "type": "text",
+          "text": " of the first "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " numbers in a list that starts at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and goes up by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": " each time is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "S = \\frac{n}{2}\\big(2a + (n - 1)d\\big)"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "S = 124"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 8"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 5"
+        },
+        {
+          "type": "text",
+          "text": ". (You do not need to know this formula; the question gives it. Just substitute.)\n(b) In a club, every member shakes hands with every other member once, so there are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "H = \\frac{n(n - 1)}{2}"
+        },
+        {
+          "type": "text",
+          "text": " handshakes for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " members. There were 153 handshakes. How many members are there?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Substitute and simplify the numbers outside the unknown."
+            },
+            {
+              "type": "display_math",
+              "latex": "124 = \\frac{8}{2}\\big(2 \\times 5 + 7d\\big) = 4(10 + 7d)"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide both sides by 4, then solve."
+            },
+            {
+              "type": "display_math",
+              "latex": "31 = 10 + 7d \\quad\\Rightarrow\\quad 21 = 7d \\quad\\Rightarrow\\quad d = 3"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "H = 153"
+            },
+            {
+              "type": "text",
+              "text": " and multiply both sides by 2."
+            },
+            {
+              "type": "display_math",
+              "latex": "153 = \\frac{n(n - 1)}{2} \\quad\\Rightarrow\\quad n(n - 1) = 306"
+            },
+            {
+              "type": "text",
+              "text": "Why: now we need two whole numbers next to each other whose product is 306."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Estimate with squares, then test. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n(n - 1)"
+            },
+            {
+              "type": "text",
+              "text": " is a little less than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n^2"
+            },
+            {
+              "type": "text",
+              "text": ", so look for the first square just above 306."
+            },
+            {
+              "type": "display_math",
+              "latex": "17^2 = 289, \\quad 18^2 = 324 \\quad\\Rightarrow\\quad \\text{try } n = 18: \\; 18 \\times 17 = 306"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n = 18"
+            },
+            {
+              "type": "text",
+              "text": " members. Why not a negative answer: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-17) \\times (-18)"
+            },
+            {
+              "type": "text",
+              "text": " is also 306, but a club cannot have "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-17"
+            },
+            {
+              "type": "text",
+              "text": " members."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) The list is 5, 8, 11, 14, 17, 20, 23, 26, and 5 + 8 + 11 + 14 + 17 + 20 + 23 + 26 = 124. (b) 18 × 17 ÷ 2 = 306 ÷ 2 = 153."
+    },
+    {
+      "stable_key": "n5-11-recall-handshake",
+      "position": 16,
+      "type": "active_recall",
+      "title": "Quick check: how many people?",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "H = \\frac{n(n - 1)}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". A group of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " people makes 78 handshakes. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "13",
+        "canonical_latex": "13",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Multiply by 2: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n(n - 1) = 156"
+        },
+        {
+          "type": "text",
+          "text": ". Since "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12^2 = 144"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "13^2 = 169"
+        },
+        {
+          "type": "text",
+          "text": ", try "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 13"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "13 \\times 12 = 156"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 13"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "13 \\times 12 \\div 2 = 78"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-11-scholarship-example",
+      "position": 17,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): two formulas, two unknowns",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A rectangle has length "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l"
+        },
+        {
+          "type": "text",
+          "text": " cm and width "
+        },
+        {
+          "type": "inline_math",
+          "latex": "w"
+        },
+        {
+          "type": "text",
+          "text": " cm, where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l > w"
+        },
+        {
+          "type": "text",
+          "text": ". Its perimeter is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P = 2(l + w)"
+        },
+        {
+          "type": "text",
+          "text": " and its area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = lw"
+        },
+        {
+          "type": "text",
+          "text": ".\nA rectangle has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P = 34"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = 60"
+        },
+        {
+          "type": "text",
+          "text": ", and its sides are whole numbers of centimetres.\n(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "w"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) The diagonal "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": " cm of the rectangle is given by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d^2 = l^2 + w^2"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P = 34"
+            },
+            {
+              "type": "text",
+              "text": " and divide both sides by 2."
+            },
+            {
+              "type": "display_math",
+              "latex": "34 = 2(l + w) \\quad\\Rightarrow\\quad l + w = 17"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A = 60"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "lw = 60"
+            },
+            {
+              "type": "text",
+              "text": "Why this helps: we now know the sum and the product of the two sides."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "List the factor pairs of 60 and their sums."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\begin{array}{l|cccccc} \\text{pair} & 1, 60 & 2, 30 & 3, 20 & 4, 15 & 5, 12 & 6, 10 \\\\ \\hline \\text{sum} & 61 & 32 & 23 & 19 & 17 & 16 \\end{array}"
+            },
+            {
+              "type": "text",
+              "text": "Only 5 and 12 add up to 17. Since "
+            },
+            {
+              "type": "inline_math",
+              "latex": "l > w"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "l = 12"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "w = 5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "l = 12"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "w = 5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "d^2 = 12^2 + 5^2 = 144 + 25 = 169"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "Take the positive square root, because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " is a length."
+            },
+            {
+              "type": "display_math",
+              "latex": "d = 13 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "13^2 = 169"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "P = 2(12 + 5) = 34 and A = 12 × 5 = 60, both as given. 12² + 5² = 169 = 13². The diagonal (13 cm) is longer than either side but shorter than l + w = 17 cm, as it must be."
+    },
+    {
+      "stable_key": "n5-11-recall-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: sum and product",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A rectangle has perimeter "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P = 2(l + w) = 26"
+        },
+        {
+          "type": "text",
+          "text": " cm and area "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = lw = 40"
+        },
+        {
+          "type": "text",
+          "text": " cm². Its sides are whole numbers of centimetres. Find the length of the longer side, in cm. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "From the perimeter, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l + w = 13"
+        },
+        {
+          "type": "text",
+          "text": ". From the area, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "lw = 40"
+        },
+        {
+          "type": "text",
+          "text": ". The factor pairs of 40 are 1 and 40, 2 and 20, 4 and 10, and 5 and 8. Only 5 and 8 add up to 13, so the longer side is 8 cm. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(8 + 5) = 26"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8 \\times 5 = 40"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-11-mistakes-solve",
+      "position": 19,
+      "type": "explanation",
+      "title": "Common mistakes (2): squares, signs and impossible answers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: taking the square root of each term.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "v^2 = 36 + 64"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = 6 + 8 = 14"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: add first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v^2 = 100"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = 10"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "14^2 = 196"
+        },
+        {
+          "type": "text",
+          "text": ", not 100."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: forgetting to take the square root.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "90 = 2.5v^2"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = 36"
+        },
+        {
+          "type": "text",
+          "text": " m/s\".\nWhy it is wrong: 36 is the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v^2"
+        },
+        {
+          "type": "text",
+          "text": ". The speed is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = \\sqrt{36} = 6"
+        },
+        {
+          "type": "text",
+          "text": " m/s.\nHow to spot it: write the letter on the left of every line, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v^2 = 36"
+        },
+        {
+          "type": "text",
+          "text": " and then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = 6"
+        },
+        {
+          "type": "text",
+          "text": ", so you can see whether the square has gone."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: swapping the starting and final speeds.\nWrong working: \"A car slows from 12 m/s to 4 m/s over 16 m. Put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u = 4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v = 12"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "144 = 16 + 32a"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 4"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u"
+        },
+        {
+          "type": "text",
+          "text": " is the starting speed, 12 m/s, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v"
+        },
+        {
+          "type": "text",
+          "text": " is the final speed, 4 m/s. Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "16 = 144 + 32a"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = -4"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: a car that slows down must have a negative acceleration. A positive answer here is a warning sign."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: keeping an impossible answer.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "n(n - 1) = 90"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-9) \\times (-10) = 90"
+        },
+        {
+          "type": "text",
+          "text": ", so the group has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = -9"
+        },
+        {
+          "type": "text",
+          "text": " people\".\nWhy it is wrong: the equation does have this second solution, but a number of people must be a positive whole number. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 10"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: after solving, always read the question again and ask: can this quantity really be negative, or a fraction?"
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-11-exam-tips",
+      "position": 20,
+      "type": "explanation",
+      "title": "Exam tips: layout, units and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Find the value of\", \"calculate\" and \"work out\" all mean substitute and solve.\n• \"Find the positive value\" tells you which square root to choose.\n• \"Give your answer in metres\" (or another unit) tells you which unit to change into, sometimes before you start."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. Write the formula, then the substitution line with brackets, then one step on each line, and finally the answer with its unit. Examiners give marks for the substitution line even when a later step goes wrong."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Substitute the answer back into the original formula. Both sides must be equal.\n2. Signs: is a negative answer possible here? A length, a time or a number of people cannot be negative, but an acceleration can.\n3. Size: is the answer sensible? A cyclist does not ride at 836 m/s.\n4. Units: did every value use matching units?"
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhen the unknown appears more than once, such as in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n(n - 1)"
+        },
+        {
+          "type": "text",
+          "text": ", you do not need to rearrange. If the answer must be a whole number, estimate with squares and test whole numbers near your estimate."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhich formulas are given? Questions usually give the formula you need, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v^2 = u^2 + 2as"
+        },
+        {
+          "type": "text",
+          "text": ". You should know these by heart: the area of a trapezium, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C = 2\\pi r"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = \\pi r^2"
+        },
+        {
+          "type": "text",
+          "text": " and speed = distance ÷ time."
         }
       ]
     },
     {
       "stable_key": "n5-11-summary",
-      "position": 7,
+      "position": 21,
       "type": "summary",
-      "title": "Method checklist",
+      "title": "Summary: finding an unknown in a formula on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Label every known value, convert units, substitute with brackets where needed, and keep the unknown symbolic."
+          "text": "Substitute the known values, and the formula becomes an equation with one unknown. Then solve it with inverse operations, doing the same to both sides."
         },
         {
           "type": "text",
-          "text": "Solve carefully, attach the correct unit, then substitute the result into the original formula and judge whether its sign and size make sense."
+          "text": "\n\nBefore you substitute: make the units match (km to m, minutes to seconds). When you substitute: use brackets for negative numbers and for numbers that are squared, and keep "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": " and fractions exact."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSolving: work out the number parts first, then divide by the whole number in front of the unknown. If the unknown is squared, get the square on its own, then take the square root and choose the root that makes sense."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhole-number answers: for formulas such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "H = \\frac{n(n - 1)}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", estimate with squares and test. For a known sum and product, list factor pairs."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck: put the answer back into the original formula, and ask whether its sign, size and unit make sense."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWatch out for: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3^2"
+        },
+        {
+          "type": "text",
+          "text": " without a bracket, mixed units, dividing by only part of the number in front, taking the root of each term, forgetting the root, swapping "
+        },
+        {
+          "type": "inline_math",
+          "latex": "u"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v"
+        },
+        {
+          "type": "text",
+          "text": ", and keeping an impossible answer."
         }
       ]
     }

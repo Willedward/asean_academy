@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-n7",
   "status": "draft",
@@ -8,41 +8,205 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-15T16:00:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026); the 2x + y = 6 graph regenerated and a second graph added with nextscholar-data-chart-svg-v1. Awaiting founder approval and Mathematics and editorial review."
   },
   "stable_key": "n7-lesson-07",
   "position": 3,
   "title": "Graphs of linear equations in two variables",
-  "summary": "Build and interpret straight-line graphs for equations of the form ax + by = c using points, intercepts and checks.",
+  "summary": "Find points, intercepts and missing numbers for equations ax + by = c, draw and read their straight-line graphs, find the gradient, the area of the triangle a line makes with the axes and whole-number points on a line, checking every point by substitution.",
   "outcomes": [
     "7.7"
   ],
   "prerequisite_lessons": [
     "n7-lesson-06"
   ],
-  "estimated_minutes": 55,
+  "estimated_minutes": 65,
   "objectives": [
-    "Generate ordered pairs that satisfy a linear equation.",
-    "Find and plot x- and y-intercepts.",
-    "Use a straight-line graph to read values and verify whether points lie on the line."
+    "Find pairs (x, y) that satisfy a linear equation in two variables, find its x- and y-intercepts, and draw its straight-line graph with a checking point.",
+    "Decide by substitution whether a point lies on a line, and find a missing coordinate or a missing number in the equation.",
+    "Find the gradient by making y the subject, read exact points from a graph, and solve problems on the triangle a line makes with the axes and on whole-number points."
   ],
   "sections": [
     {
       "stable_key": "n7-07-explanation-1",
       "position": 1,
       "type": "explanation",
-      "title": "An equation describes a line",
+      "title": "Key ideas: an equation that draws a line",
       "blocks": [
         {
           "type": "text",
-          "text": "A linear equation ax+by=c links two variables. Every ordered pair (x,y) that satisfies it is a point on one straight line. A table of values supplies points, but each row must be checked in the original equation before plotting. The diagram shows 2x + y = 6 drawn through its intercepts (0, 6) and (3, 0), with equal scales on both axes so that the steepness is shown truly."
+          "text": "An equation such as "
         },
         {
-          "type": "asset_ref",
-          "asset_key": "n7-lesson-07-diagram"
+          "type": "inline_math",
+          "latex": "2x + y = 6"
+        },
+        {
+          "type": "text",
+          "text": " has two letters. A solution is a pair of numbers, one for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and one for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ", that makes the equation true. We write it as a point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x, y)"
+        },
+        {
+          "type": "text",
+          "text": ". For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(1, 4)"
+        },
+        {
+          "type": "text",
+          "text": " is a solution, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 1 + 4 = 6"
+        },
+        {
+          "type": "text",
+          "text": ". So is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, 0)"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 + 0 = 6"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThere are many solutions, not just one. When you plot all of them, they lie on one straight line. That line is called the graph of the equation."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy a straight line: make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " the subject. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + y = 6"
+        },
+        {
+          "type": "text",
+          "text": " becomes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -2x + 6"
+        },
+        {
+          "type": "text",
+          "text": ". You met this form in Sec 1: the number in front of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is the gradient, here "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": ", and the number on its own is the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept, here 6. Every equation "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax + by = c"
+        },
+        {
+          "type": "text",
+          "text": " with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b \\ne 0"
+        },
+        {
+          "type": "text",
+          "text": " can be written this way, so its graph is a straight line."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTwo facts link the graph and the equation:\n• Every point on the line satisfies the equation.\n• Every point that satisfies the equation is on the line."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSo \"Is the point on the line?\" and \"Does the point satisfy the equation?\" are the same question. You can answer it exactly by substituting, without drawing."
+        },
+        {
+          "type": "text",
+          "text": "\n\nA table of values gives points to plot. Choose some values of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", work out "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " for each, and check each row in the original equation."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{c|cccc} x & 0 & 1 & 2 & 3 \\\\ \\hline y = 6 - 2x & 6 & 4 & 2 & 0 \\end{array}"
         }
       ]
     },
@@ -50,47 +214,319 @@
       "stable_key": "n7-07-explanation-2",
       "position": 2,
       "type": "explanation",
-      "title": "Intercepts give two efficient points",
+      "title": "Intercepts: two quick points",
       "blocks": [
         {
           "type": "text",
-          "text": "At the x-intercept, y=0. At the y-intercept, x=0. If both intercepts are within the plotting window, they provide two points that determine the line. Label scales consistently and extend the line rather than drawing only the segment between the points."
+          "text": "The line crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis at the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-intercept. Every point on the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": ". So to find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-intercept, put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": " and solve for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe line crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis at the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept. Every point on the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ". So to find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept, put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " and solve for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "2x + y = 6: \\qquad y = 0 \\Rightarrow 2x = 6 \\Rightarrow x = 3, \\qquad x = 0 \\Rightarrow y = 6"
+        },
+        {
+          "type": "text",
+          "text": "So the line meets the axes at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, 0)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, 6)"
+        },
+        {
+          "type": "text",
+          "text": ". Two points are enough to draw a straight line."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n7-lesson-07-diagram"
+        },
+        {
+          "type": "text",
+          "text": "The diagram shows "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + y = 6"
+        },
+        {
+          "type": "text",
+          "text": " drawn through its intercepts. Both axes use the same scale, so the steepness looks right. The line goes on past both points: the graph is the whole line, not just the piece between the axes."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy intercepts are quick: putting "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": " removes one letter, so you only solve a one-step equation. When the intercepts are fractions, or both are at the origin, choose other easy values of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " instead."
         }
       ]
     },
     {
-      "stable_key": "n7-07-explanation-3",
+      "stable_key": "n7-07-method",
       "position": 3,
       "type": "explanation",
-      "title": "Read and verify graph information",
+      "title": "A method that works every time",
       "blocks": [
         {
           "type": "text",
-          "text": "A graph can estimate one variable from the other, while substitution gives an exact check. A point above or below the drawn line does not satisfy the equation. Rearranging to y=mx+c can reveal gradient and y-intercept, but intercept substitution works without rearrangement."
-        }
-      ]
-    },
-    {
-      "stable_key": "n7-07-errors",
-      "position": 4,
-      "type": "explanation",
-      "title": "Common errors",
-      "blocks": [
+          "text": "To draw the graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax + by = c"
+        },
         {
           "type": "text",
-          "text": "Do not swap the coordinates: the x-intercept is the point where y = 0, written (3, 0), not (0, 3). Draw the line through and beyond the plotted points, not just between them, and use the same scale on both axes when the steepness matters. A point that lies near the drawn line is on the line only if it satisfies the equation exactly."
+          "text": ":\nStep 1. Put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " and find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". This gives the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, \\ldots)"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 2. Put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": " and find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". This gives the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-intercept "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(\\ldots, 0)"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 3. Find a third point with another easy value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". It must lie on the same line. If it does not, one of your points is wrong.\nStep 4. Choose a scale that fits all your points. Use the same scale on both axes when the question asks for it or when the steepness matters.\nStep 5. Plot the points, draw one straight line through them with a ruler, extend it to the edges of the grid, and label it with its equation."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTo check whether a point is on the line, substitute both of its coordinates into the equation. If the two sides are equal, the point is on the line. If not, it is above or below the line, even if it looks close on the drawing."
         }
       ]
     },
     {
       "stable_key": "n7-07-example-1",
-      "position": 5,
+      "position": 4,
       "type": "worked_example",
-      "title": "Worked example: plot from intercepts",
+      "title": "Example 1 (basic): plot from intercepts",
       "prompt": [
         {
           "type": "text",
-          "text": "Find the intercepts of 2x + y = 6 and use them to draw the line."
+          "text": "(a) Find the intercepts of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + y = 6"
+        },
+        {
+          "type": "text",
+          "text": " and use them to draw the line.\n(b) Find the intercepts of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 4y = 12"
+        },
+        {
+          "type": "text",
+          "text": ", and find one more point on the line."
         }
       ],
       "steps": [
@@ -99,11 +535,27 @@
           "content": [
             {
               "type": "text",
-              "text": "At the x-intercept, y = 0."
+              "text": "(a) At the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-intercept, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 0"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "2x=6\\quad\\Rightarrow\\quad x=3"
+              "latex": "2x + 0 = 6 \\quad\\Rightarrow\\quad x = 3"
             }
           ]
         },
@@ -112,11 +564,27 @@
           "content": [
             {
               "type": "text",
-              "text": "At the y-intercept, x = 0."
+              "text": "At the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-intercept, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "y=6"
+              "latex": "0 + y = 6 \\quad\\Rightarrow\\quad y = 6"
             }
           ]
         },
@@ -125,66 +593,235 @@
           "content": [
             {
               "type": "text",
-              "text": "Plot (3, 0) and (0, 6) and draw a straight line through them, extending it beyond both points, as in the diagram."
-            }
-          ]
-        }
-      ],
-      "verification_note": "Both points satisfy the equation: 2(3) + 0 = 6 and 2(0) + 6 = 6. A third point, (1, 4), gives 2 + 4 = 6 and lies on the same line."
-    },
-    {
-      "stable_key": "n7-07-example-2",
-      "position": 6,
-      "type": "worked_example",
-      "title": "Worked example: find a missing coordinate",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "The point (4, k) lies on 3x + 2y = 20. Find k."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Substitute x = 4 and y = k."
+              "text": "Plot "
             },
             {
-              "type": "display_math",
-              "latex": "3(4)+2k=20"
+              "type": "inline_math",
+              "latex": "(3, 0)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, 6)"
+            },
+            {
+              "type": "text",
+              "text": ", and draw a straight line through them. Extend it beyond both points, as in the diagram."
+            },
+            {
+              "type": "asset_ref",
+              "asset_key": "n7-lesson-07-diagram"
             }
           ]
         },
         {
-          "position": 2,
+          "position": 4,
           "content": [
             {
+              "type": "text",
+              "text": "(b) Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 0"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x = 12"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 4"
+            },
+            {
+              "type": "text",
+              "text": ". Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4y = 12"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 3"
+            },
+            {
+              "type": "text",
+              "text": ". The intercepts are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(4, 0)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, 3)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "For a third point, choose a value of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " that makes the numbers easy. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 8"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "24 + 4y = 12"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
               "type": "display_math",
-              "latex": "12+2k=20\\quad\\Rightarrow\\quad 2k=8\\quad\\Rightarrow\\quad k=4"
+              "latex": "4y = -12 \\quad\\Rightarrow\\quad y = -3"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(8, -3)"
+            },
+            {
+              "type": "text",
+              "text": " is also on the line. Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 8"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 8 = 24"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12 - 24 = -12"
+            },
+            {
+              "type": "text",
+              "text": " divides exactly by 4."
             }
           ]
         }
       ],
-      "verification_note": "The point (4, 4) gives 12 + 8 = 20."
+      "verification_note": "(a) 2 × 3 + 0 = 6 and 2 × 0 + 6 = 6. A third point, (1, 4), gives 2 + 4 = 6, and it lies on the drawn line. (b) 3 × 4 + 0 = 12, 0 + 4 × 3 = 12 and 3 × 8 + 4 × (−3) = 24 − 12 = 12."
     },
     {
       "stable_key": "n7-07-recall",
-      "position": 7,
+      "position": 5,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: the y-intercept",
       "prompt": [
         {
           "type": "text",
-          "text": "Find the y-intercept of 3x+y=8."
+          "text": "The line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x - 2y = 14"
+        },
+        {
+          "type": "text",
+          "text": " crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, k)"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only. For a negative number, type the minus sign first, for example "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "8",
-        "canonical_latex": "8",
+        "canonical_answer": "-7",
+        "canonical_latex": "-7",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -193,23 +830,2630 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Set x=0, giving y=8."
+          "text": "On the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2y = 14"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 14 \\div (-2) = -7"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 \\times 0 - 2 \\times (-7) = 14"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 7, which forgets that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": " in front of it."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-07-example-2",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Example 2: negative and fraction intercepts",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Find the intercepts of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x - 2y = 12"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Find the intercepts of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x + 6y = 9"
+        },
+        {
+          "type": "text",
+          "text": ". Give them as decimals.\n(c) Explain why the intercepts cannot be used to draw "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x + 2y = 0"
+        },
+        {
+          "type": "text",
+          "text": ", and find two other points on it."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 0"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x = 12"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 4"
+            },
+            {
+              "type": "text",
+              "text": ". Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2y = 12"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = -6"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\nThe intercepts are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(4, 0)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, -6)"
+            },
+            {
+              "type": "text",
+              "text": ". Why negative: the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2"
+            },
+            {
+              "type": "text",
+              "text": " in front of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " makes the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-intercept negative. The line crosses the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-axis below the origin."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 0"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "4x = 9 \\quad\\Rightarrow\\quad x = \\frac{9}{4} = 2.25"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "6y = 9 \\quad\\Rightarrow\\quad y = \\frac{9}{6} = \\frac{3}{2} = 1.5"
+            },
+            {
+              "type": "text",
+              "text": "Why a fraction is fine: an intercept does not have to be a whole number. Simplify the fraction first, then change it to a decimal."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2y = 0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 0"
+            },
+            {
+              "type": "text",
+              "text": ". Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 0"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": ". Both intercepts are the same point, the origin "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, 0)"
+            },
+            {
+              "type": "text",
+              "text": ". One point is not enough to draw a line."
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "So choose other values. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 2"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 + 2y = 0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = -1"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = -4"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4 + 2y = 0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\nThe line passes through "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, 0)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(2, -1)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-4, 2)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 3 × 4 − 0 = 12 and 0 − 2 × (−6) = 12. (b) 4 × 2.25 = 9 and 6 × 1.5 = 9. (c) 2 + 2 × (−1) = 0 and −4 + 2 × 2 = 0."
+    },
+    {
+      "stable_key": "n7-07-recall-decimal",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Quick check: a decimal intercept",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-intercept of the line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x + 5y = 6"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate only. Type one number, not the pair. For a decimal, you can type a point or a comma, for example 3.5 or 3,5."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "1.5",
+        "canonical_latex": "1.5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "On the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x = 6"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{6}{4} = \\frac{3}{2} = 1.5"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 1.5 + 0 = 6"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 1.2, which is the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{6}{5}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-07-explanation-3",
+      "position": 8,
+      "type": "explanation",
+      "title": "Points on the line, missing numbers and the gradient",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Testing a point. Substitute its coordinates. The point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(5, -2)"
+        },
+        {
+          "type": "text",
+          "text": " is on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + 3y = 4"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 - 6 = 4"
+        },
+        {
+          "type": "text",
+          "text": ". The point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(1, 3)"
+        },
+        {
+          "type": "text",
+          "text": " is not, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 + 9 = 11"
+        },
+        {
+          "type": "text",
+          "text": ", not 4."
+        },
+        {
+          "type": "text",
+          "text": "\n\nA missing coordinate. If the point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4, k)"
+        },
+        {
+          "type": "text",
+          "text": " is on the line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 2y = 20"
+        },
+        {
+          "type": "text",
+          "text": ", the equation must be true when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = k"
+        },
+        {
+          "type": "text",
+          "text": ". That gives an equation for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 + 2k = 20"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 4"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nA missing number in the equation. If the line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "kx + y = 11"
+        },
+        {
+          "type": "text",
+          "text": " passes through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 3)"
+        },
+        {
+          "type": "text",
+          "text": ", substitute "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2k + 3 = 11"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 4"
+        },
+        {
+          "type": "text",
+          "text": ". Why this works: the point is on the line, so it must satisfy the equation, whatever "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " is."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe gradient. Make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " the subject. For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 2y = 8"
+        },
+        {
+          "type": "text",
+          "text": ":"
+        },
+        {
+          "type": "display_math",
+          "latex": "2y = -3x + 8 \\quad\\Rightarrow\\quad y = -\\frac{3}{2}x + 4"
+        },
+        {
+          "type": "text",
+          "text": "The gradient is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{3}{2}"
+        },
+        {
+          "type": "text",
+          "text": " and the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept is 4. A negative gradient means the line goes down from left to right. Two lines with the same gradient are parallel, as you learnt in Sec 1. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x + 4y = 5"
+        },
+        {
+          "type": "text",
+          "text": " also has gradient "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{6}{4} = -\\frac{3}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", so it is parallel to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 2y = 8"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nReading from a graph. A graph gives values, but reading from a drawing may be a little off. Use a point where the line crosses grid lines exactly, and check it by substituting."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-07-example-3",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: missing numbers",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) The point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4, k)"
+        },
+        {
+          "type": "text",
+          "text": " lies on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 2y = 20"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) The line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "kx + y = 11"
+        },
+        {
+          "type": "text",
+          "text": " passes through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 3)"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ", then find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-intercept of the line.\n(c) Which of the points "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(5, -2)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-1, 3)"
+        },
+        {
+          "type": "text",
+          "text": " lie on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + 3y = 4"
+        },
+        {
+          "type": "text",
+          "text": "?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 4"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = k"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "3(4) + 2k = 20 \\quad\\Rightarrow\\quad 12 + 2k = 20 \\quad\\Rightarrow\\quad 2k = 8 \\quad\\Rightarrow\\quad k = 4"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "2k + 3 = 11 \\quad\\Rightarrow\\quad 2k = 8 \\quad\\Rightarrow\\quad k = 4"
+            },
+            {
+              "type": "text",
+              "text": "So the line is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4x + y = 11"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Now put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 0"
+            },
+            {
+              "type": "text",
+              "text": " in the full equation."
+            },
+            {
+              "type": "display_math",
+              "latex": "4x = 11 \\quad\\Rightarrow\\quad x = \\frac{11}{4} = 2.75"
+            },
+            {
+              "type": "text",
+              "text": "Why find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " first: you cannot find the intercept until you know the whole equation."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Test each point in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x + 3y"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "(5, -2): \\ 10 - 6 = 4 \\ \\checkmark \\qquad (-1, 3): \\ -2 + 9 = 7 \\ne 4"
+            },
+            {
+              "type": "text",
+              "text": "So only "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(5, -2)"
+            },
+            {
+              "type": "text",
+              "text": " is on the line."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) (4, 4): 12 + 8 = 20. (b) (2, 3) on 4x + y = 11: 8 + 3 = 11, and (2.75, 0): 4 × 2.75 = 11. (c) The test gives exactly 4 only for (5, −2)."
+    },
+    {
+      "stable_key": "n7-07-recall-k",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: a missing number in the equation",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "kx + 2y = 16"
+        },
+        {
+          "type": "text",
+          "text": " passes through the point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 5)"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Substitute "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 5"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2k + 10 = 16"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2k = 6"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 3"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 2 + 2 \\times 5 = 6 + 10 = 16"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 2.4, which swaps the coordinates: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5k + 4 = 16"
+        },
+        {
+          "type": "text",
+          "text": ". The first number of a point is always "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-07-errors",
+      "position": 11,
+      "type": "explanation",
+      "title": "Common mistakes (1): intercepts and points",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: swapping the coordinates of an intercept.\nWrong working: \"The "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-intercept of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + y = 6"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, 3)"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: on the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": ", so the point is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, 0)"
+        },
+        {
+          "type": "text",
+          "text": ". The point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, 3)"
+        },
+        {
+          "type": "text",
+          "text": " is on the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis.\nHow to spot it: the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-intercept always has 0 as its second number; the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept always has 0 as its first number."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: putting the wrong letter equal to 0.\nWrong working: \"For the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-intercept of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 4y = 12"
+        },
+        {
+          "type": "text",
+          "text": ", put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: that is the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept. For the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-intercept, put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: say it in words: \"it crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis, where the height "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is 0\"."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: losing the sign in front of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x - 2y = 14"
+        },
+        {
+          "type": "text",
+          "text": ", put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2y = 14"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 7"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the term is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2y"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2y = 14"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -7"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: substitute your point back: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 \\times 0 - 2 \\times 7 = -14"
+        },
+        {
+          "type": "text",
+          "text": ", not 14."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: trusting a drawing instead of the equation.\nWrong working: \"The point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 2.1)"
+        },
+        {
+          "type": "text",
+          "text": " looks on the line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + y = 6"
+        },
+        {
+          "type": "text",
+          "text": ", so it is on the line\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 2 + 2.1 = 6.1"
+        },
+        {
+          "type": "text",
+          "text": ", not 6. The point is just above the line. Only an exact check decides.\nHow to spot it: whenever the question says \"show\", \"check\" or \"does it lie on\", substitute."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-07-example-4",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 4: reading a graph and the triangle under a line",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The diagram shows the line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + 3y = c"
+        },
+        {
+          "type": "text",
+          "text": " and the line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n7-lesson-07-triangle"
+        },
+        {
+          "type": "text",
+          "text": "(a) Use a point on the line to find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Find the area of the triangle formed by the line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + 3y = c"
+        },
+        {
+          "type": "text",
+          "text": " and the two axes.\n(c) Find the point where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + 3y = c"
+        },
+        {
+          "type": "text",
+          "text": " meets "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x"
+        },
+        {
+          "type": "text",
+          "text": ", and check it with the diagram.\n(d) The point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(k, 4)"
+        },
+        {
+          "type": "text",
+          "text": " lies on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + 3y = c"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The line passes through the grid point "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, 10)"
+            },
+            {
+              "type": "text",
+              "text": ". Substitute it."
+            },
+            {
+              "type": "display_math",
+              "latex": "2(0) + 3(10) = c \\quad\\Rightarrow\\quad c = 30"
+            },
+            {
+              "type": "text",
+              "text": "Check with the other marked point "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(15, 0)"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 15 + 0 = 30"
+            },
+            {
+              "type": "text",
+              "text": ". Why use grid points: they can be read exactly, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": " is exact."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The triangle has its corners at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, 0)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(15, 0)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, 10)"
+            },
+            {
+              "type": "text",
+              "text": ". Its base on the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-axis is 15 and its height on the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-axis is 10. The angle at the origin is a right angle."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{area} = \\frac{1}{2} \\times 15 \\times 10 = 75 \\text{ square units}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) On the line "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = x"
+            },
+            {
+              "type": "text",
+              "text": ", the two coordinates are equal. So put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = x"
+            },
+            {
+              "type": "text",
+              "text": " into "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x + 3y = 30"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "2x + 3x = 30 \\quad\\Rightarrow\\quad 5x = 30 \\quad\\Rightarrow\\quad x = 6"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 6"
+            },
+            {
+              "type": "text",
+              "text": " too, and the point is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(6, 6)"
+            },
+            {
+              "type": "text",
+              "text": ". This is the point marked on the diagram where the two lines cross."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = k"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "2k + 12 = 30 \\quad\\Rightarrow\\quad 2k = 18 \\quad\\Rightarrow\\quad k = 9"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Both intercepts give c = 30. (b) ½ × 15 × 10 = 75. (c) 2 × 6 + 3 × 6 = 12 + 18 = 30, and 6 = 6, so (6, 6) is on both lines. (d) 2 × 9 + 3 × 4 = 18 + 12 = 30."
+    },
+    {
+      "stable_key": "n7-07-recall-area",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: the area under a line",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x + 2y = 20"
+        },
+        {
+          "type": "text",
+          "text": " and the two axes form a triangle. Find its area in square units. Enter the number only, without the units."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "20",
+        "canonical_latex": "20",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x = 20"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2y = 20"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 10"
+        },
+        {
+          "type": "text",
+          "text": ". The triangle has base 4 and height 10, so its area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} \\times 4 \\times 10 = 20"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 40, which forgets the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-07-scholarship-example",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 5 (scholarship level): finding the equation and whole-number points",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) The line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax + by = 24"
+        },
+        {
+          "type": "text",
+          "text": " crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(6, 0)"
+        },
+        {
+          "type": "text",
+          "text": " and passes through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, 2)"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ", and the area of the triangle formed by the line and the axes.\n(b) Pens cost Rp 3000 each and books cost Rp 5000 each. Rani spends exactly Rp 45000 on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " pens and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " books. Write an equation, and find all the possible pairs "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x, y)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(6, 0)"
+            },
+            {
+              "type": "text",
+              "text": ". The "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-term disappears."
+            },
+            {
+              "type": "display_math",
+              "latex": "6a + 0 = 24 \\quad\\Rightarrow\\quad a = 4"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3, 2)"
+            },
+            {
+              "type": "text",
+              "text": ", using "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "4(3) + 2b = 24 \\quad\\Rightarrow\\quad 2b = 12 \\quad\\Rightarrow\\quad b = 6"
+            },
+            {
+              "type": "text",
+              "text": "So the line is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4x + 6y = 24"
+            },
+            {
+              "type": "text",
+              "text": ". Why find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " first: the intercept point has only one unknown, so it is the easy one."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6y = 24"
+            },
+            {
+              "type": "text",
+              "text": ", so the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-intercept is 4. The triangle has base 6 and height 4."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{area} = \\frac{1}{2} \\times 6 \\times 4 = 12 \\text{ square units}"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The cost of the pens plus the cost of the books is 45000. Divide every term by 1000 to make the numbers small."
+            },
+            {
+              "type": "display_math",
+              "latex": "3000x + 5000y = 45000 \\quad\\Rightarrow\\quad 3x + 5y = 45"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " must be whole numbers, 0 or more. Try each value of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " from 0 to 9 (since "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5 \\times 9 = 45"
+            },
+            {
+              "type": "text",
+              "text": "). "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x = 45 - 5y"
+            },
+            {
+              "type": "text",
+              "text": " must divide exactly by 3."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\begin{array}{c|cccc} y & 0 & 3 & 6 & 9 \\\\ \\hline 45 - 5y & 45 & 30 & 15 & 0 \\\\ \\hline x & 15 & 10 & 5 & 0 \\end{array}"
+            },
+            {
+              "type": "text",
+              "text": "For the other values of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "45 - 5y"
+            },
+            {
+              "type": "text",
+              "text": " is not a multiple of 3. So there are 4 pairs: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(15, 0)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(10, 3)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(5, 6)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, 9)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why the pattern: each time "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " goes up by 3, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " goes down by 5. Three more books cost Rp 15000, the same as five pens. On the graph, these 4 points are the only grid points on the line between the axes, and the gradient is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-\\frac{3}{5}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 4 × 6 + 6 × 0 = 24 and 4 × 3 + 6 × 2 = 12 + 12 = 24. (b) 3 × 15 = 45, 30 + 15 = 45, 15 + 30 = 45 and 5 × 9 = 45. In rupiah, 10 pens and 3 books cost 30000 + 15000 = 45000."
+    },
+    {
+      "stable_key": "n7-07-mistakes-2",
+      "position": 15,
+      "type": "explanation",
+      "title": "Common mistakes (2): drawing and reading graphs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: drawing only the piece between the points.\nWrong working: a short segment from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, 6)"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, 0)"
+        },
+        {
+          "type": "text",
+          "text": " for \"the graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + y = 6"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: points such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4, -2)"
+        },
+        {
+          "type": "text",
+          "text": " also satisfy the equation. The graph is the whole line, so extend it to the edge of the grid.\nHow to spot it: check the question's "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-range: your line must cover all of it."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: using different scales without noticing.\nWrong working: 1 cm for 1 unit on the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis but 1 cm for 2 units on the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis, then saying \"the line is not steep\".\nWhy it is wrong: unequal scales change how steep the line looks. The gradient comes from the equation, not from the picture.\nHow to spot it: read the scale on each axis before you read any value."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: forgetting the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " or using a negative length in the triangle area.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x - 2y = 12"
+        },
+        {
+          "type": "text",
+          "text": " meets the axes at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4, 0)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, -6)"
+        },
+        {
+          "type": "text",
+          "text": ", so the area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} \\times 4 \\times (-6) = -12"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: a length is never negative. The height is the distance 6, so the area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} \\times 4 \\times 6 = 12"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: an area must be positive. Use distances from the origin, without signs."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: dividing only some terms when simplifying.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "3000x + 5000y = 45000"
+        },
+        {
+          "type": "text",
+          "text": ", divide by 1000: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 5y = 45000"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: every term must be divided by 1000, so the right side becomes 45.\nHow to spot it: test a point you know. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 15, y = 0"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "45 \\ne 45000"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-07-exam-tips",
+      "position": 16,
+      "type": "explanation",
+      "title": "Exam tips: drawing, wording and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Where does the line cross the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis?\" asks for the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"Cuts the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(k, 0)"
+        },
+        {
+          "type": "text",
+          "text": "\" tells you "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": " and asks for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"Lies on\", \"passes through\" and \"satisfies\" all mean: substitute the point into the equation.\n• \"The triangle formed by the line and the axes\" has its corners at the origin and the two intercepts."
+        },
+        {
+          "type": "text",
+          "text": "\n\nDrawing. Use a sharp pencil and a ruler. Plot three points, not two: if the third point is not on the line through the other two, there is a mistake. Label the line with its equation."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Substitute each intercept back into the equation.\n2. If you found a missing number, put it back and check the given point.\n3. If you read a point from a graph, substitute it to make sure it is exact.\n4. For an area, check that the base and height are the two intercepts, without minus signs."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTyping answers. Type a negative number with the minus sign first, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-7"
+        },
+        {
+          "type": "text",
+          "text": ". For a decimal, you can type a point or a comma, such as 2.25 or 2,25. Type large numbers without spaces or commas, for example 45000."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-07-recall-challenge",
+      "position": 17,
+      "type": "active_recall",
+      "title": "Challenge check: whole-number points on a line",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many pairs of whole numbers "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x, y)"
+        },
+        {
+          "type": "text",
+          "text": ", with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x \\ge 0"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y \\ge 0"
+        },
+        {
+          "type": "text",
+          "text": ", satisfy "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + 3y = 24"
+        },
+        {
+          "type": "text",
+          "text": "? Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " can be from 0 to 8, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x = 24 - 3y"
+        },
+        {
+          "type": "text",
+          "text": " must be even, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " must be even. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0, 2, 4, 6, 8"
+        },
+        {
+          "type": "text",
+          "text": " give "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 12, 9, 6, 3, 0"
+        },
+        {
+          "type": "text",
+          "text": ". That is 5 pairs. A common wrong answer is 3, which leaves out the two intercepts "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(12, 0)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, 8)"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
       "stable_key": "n7-07-summary",
-      "position": 8,
+      "position": 18,
       "type": "summary",
-      "title": "Lesson checklist",
+      "title": "Summary: graphs of linear equations on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Every point (x, y) that satisfies ax + by = c lies on one straight line. Find the x-intercept by setting y = 0 and the y-intercept by setting x = 0."
+          "text": "A solution of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax + by = c"
         },
         {
           "type": "text",
-          "text": "Plot at least two checked points, draw a straight line through and beyond them, and confirm any point exactly by substitution."
+          "text": " is a point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x, y)"
+        },
+        {
+          "type": "text",
+          "text": ". All the solutions lie on one straight line, and every point on the line is a solution."
+        },
+        {
+          "type": "text",
+          "text": "\n\nIntercepts: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": " to find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-intercept "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(\\ldots, 0)"
+        },
+        {
+          "type": "text",
+          "text": "; put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " to find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, \\ldots)"
+        },
+        {
+          "type": "text",
+          "text": ". They can be negative or fractions. If both are at the origin, choose other values of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nDrawing: plot two intercepts and a third checking point, use a ruler, extend the line across the grid and label it."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMissing numbers: substitute the given point and solve. Find any unknown in the equation first, then the intercepts."
+        },
+        {
+          "type": "text",
+          "text": "\n\nGradient: make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " the subject; the number in front of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is the gradient. Same gradient means parallel lines."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTriangle with the axes: area "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= \\frac{1}{2} \\times"
+        },
+        {
+          "type": "text",
+          "text": " (distance to the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-intercept) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\times"
+        },
+        {
+          "type": "text",
+          "text": " (distance to the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept)."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWatch out for: swapped coordinates, the wrong letter set to 0, a lost minus sign, trusting a drawing, and forgetting the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     }
@@ -219,7 +3463,7 @@
       "asset_key": "n7-lesson-07-diagram",
       "kind": "chart",
       "format": "svg",
-      "path": "assets/n7-lesson-07-linear-graph-r3.svg",
+      "path": "assets/n7-lesson-07-diagram-r4.svg",
       "alt_text": "Graph of the straight line 2x + y = 6 on axes from −1 to 5 for x and −1 to 7 for y, with equal unit scales. The line passes through the marked points (0, 6) and (3, 0) and continues beyond them.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
@@ -425,6 +3669,369 @@
       "sha256": "46e583fabb89831efafa1cf0204fe9cf920430ba92cd836cf5224ab1aafa3db4",
       "width": 720,
       "height": 535
+    },
+    {
+      "asset_key": "n7-lesson-07-triangle",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/n7-lesson-07-triangle-r4.svg",
+      "alt_text": "Graph on axes from −1 to 17 for x and −1 to 11 for y, with equal unit scales. A straight line labelled 2x + 3y = c passes through the marked points (0, 10) and (15, 0). The line y = x goes through the origin and crosses the first line at the marked point (6, 6).",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "line_graph",
+        "lesson_key": "n7-lesson-07",
+        "template": "line_graph",
+        "inputs": {
+          "lines": [
+            {
+              "a": 2,
+              "b": 3,
+              "c": 30,
+              "label": "2x + 3y = c",
+              "label_x": 10.5,
+              "label_y": 4.2
+            },
+            {
+              "a": 1,
+              "b": -1,
+              "c": 0,
+              "label": "y = x",
+              "label_x": 9.6,
+              "label_y": 10.4
+            }
+          ],
+          "x_min": -1,
+          "x_max": 17,
+          "y_min": -1,
+          "y_max": 11,
+          "points": [
+            {
+              "x": 0,
+              "y": 10,
+              "label": "(0, 10)"
+            },
+            {
+              "x": 15,
+              "y": 0,
+              "label": "(15, 0)",
+              "dx": 8,
+              "dy": -18,
+              "anchor": "start"
+            },
+            {
+              "x": 6,
+              "y": 6,
+              "label": "(6, 6)",
+              "dx": -14,
+              "dy": -12,
+              "anchor": "end"
+            }
+          ],
+          "title": "The line 2x + 3y = c and the line y = x",
+          "alt_text": "Graph on axes from −1 to 17 for x and −1 to 11 for y, with equal unit scales. A straight line labelled 2x + 3y = c passes through the marked points (0, 10) and (15, 0). The line y = x goes through the origin and crosses the first line at the marked point (6, 6)."
+        },
+        "viewbox": [
+          720,
+          529
+        ],
+        "chart_marks": [
+          {
+            "key": "line-0",
+            "kind": "line",
+            "value": "2,3,30",
+            "tag": "line",
+            "geometry": {
+              "x1": "90",
+              "y1": "105.37037",
+              "x2": "634.444444",
+              "y2": "468.333333"
+            }
+          },
+          {
+            "key": "line-1",
+            "kind": "line",
+            "value": "1,-1,0",
+            "tag": "line",
+            "geometry": {
+              "x1": "90",
+              "y1": "468.333333",
+              "x2": "463.333333",
+              "y2": "95"
+            }
+          },
+          {
+            "key": "point-0",
+            "kind": "point",
+            "value": "0,10",
+            "tag": "circle",
+            "geometry": {
+              "cx": "121.111111",
+              "cy": "126.111111",
+              "r": "8"
+            }
+          },
+          {
+            "key": "point-1",
+            "kind": "point",
+            "value": "15,0",
+            "tag": "circle",
+            "geometry": {
+              "cx": "587.777778",
+              "cy": "437.222222",
+              "r": "8"
+            }
+          },
+          {
+            "key": "point-2",
+            "kind": "point",
+            "value": "6,6",
+            "tag": "circle",
+            "geometry": {
+              "cx": "307.777778",
+              "cy": "250.555556",
+              "r": "8"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "x:-1",
+            "axis": "x",
+            "value": "-1",
+            "position": "90",
+            "label": "-1"
+          },
+          {
+            "key": "x:0",
+            "axis": "x",
+            "value": "0",
+            "position": "121.111111",
+            "label": "0"
+          },
+          {
+            "key": "x:1",
+            "axis": "x",
+            "value": "1",
+            "position": "152.222222",
+            "label": "1"
+          },
+          {
+            "key": "x:2",
+            "axis": "x",
+            "value": "2",
+            "position": "183.333333",
+            "label": "2"
+          },
+          {
+            "key": "x:3",
+            "axis": "x",
+            "value": "3",
+            "position": "214.444444",
+            "label": "3"
+          },
+          {
+            "key": "x:4",
+            "axis": "x",
+            "value": "4",
+            "position": "245.555556",
+            "label": "4"
+          },
+          {
+            "key": "x:5",
+            "axis": "x",
+            "value": "5",
+            "position": "276.666667",
+            "label": "5"
+          },
+          {
+            "key": "x:6",
+            "axis": "x",
+            "value": "6",
+            "position": "307.777778",
+            "label": "6"
+          },
+          {
+            "key": "x:7",
+            "axis": "x",
+            "value": "7",
+            "position": "338.888889",
+            "label": "7"
+          },
+          {
+            "key": "x:8",
+            "axis": "x",
+            "value": "8",
+            "position": "370",
+            "label": "8"
+          },
+          {
+            "key": "x:9",
+            "axis": "x",
+            "value": "9",
+            "position": "401.111111",
+            "label": "9"
+          },
+          {
+            "key": "x:10",
+            "axis": "x",
+            "value": "10",
+            "position": "432.222222",
+            "label": "10"
+          },
+          {
+            "key": "x:11",
+            "axis": "x",
+            "value": "11",
+            "position": "463.333333",
+            "label": "11"
+          },
+          {
+            "key": "x:12",
+            "axis": "x",
+            "value": "12",
+            "position": "494.444444",
+            "label": "12"
+          },
+          {
+            "key": "x:13",
+            "axis": "x",
+            "value": "13",
+            "position": "525.555556",
+            "label": "13"
+          },
+          {
+            "key": "x:14",
+            "axis": "x",
+            "value": "14",
+            "position": "556.666667",
+            "label": "14"
+          },
+          {
+            "key": "x:15",
+            "axis": "x",
+            "value": "15",
+            "position": "587.777778",
+            "label": "15"
+          },
+          {
+            "key": "x:16",
+            "axis": "x",
+            "value": "16",
+            "position": "618.888889",
+            "label": "16"
+          },
+          {
+            "key": "x:17",
+            "axis": "x",
+            "value": "17",
+            "position": "650",
+            "label": "17"
+          },
+          {
+            "key": "y:-1",
+            "axis": "y",
+            "value": "-1",
+            "position": "468.333333",
+            "label": "-1"
+          },
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "437.222222",
+            "label": "0"
+          },
+          {
+            "key": "y:1",
+            "axis": "y",
+            "value": "1",
+            "position": "406.111111",
+            "label": "1"
+          },
+          {
+            "key": "y:2",
+            "axis": "y",
+            "value": "2",
+            "position": "375",
+            "label": "2"
+          },
+          {
+            "key": "y:3",
+            "axis": "y",
+            "value": "3",
+            "position": "343.888889",
+            "label": "3"
+          },
+          {
+            "key": "y:4",
+            "axis": "y",
+            "value": "4",
+            "position": "312.777778",
+            "label": "4"
+          },
+          {
+            "key": "y:5",
+            "axis": "y",
+            "value": "5",
+            "position": "281.666667",
+            "label": "5"
+          },
+          {
+            "key": "y:6",
+            "axis": "y",
+            "value": "6",
+            "position": "250.555556",
+            "label": "6"
+          },
+          {
+            "key": "y:7",
+            "axis": "y",
+            "value": "7",
+            "position": "219.444444",
+            "label": "7"
+          },
+          {
+            "key": "y:8",
+            "axis": "y",
+            "value": "8",
+            "position": "188.333333",
+            "label": "8"
+          },
+          {
+            "key": "y:9",
+            "axis": "y",
+            "value": "9",
+            "position": "157.222222",
+            "label": "9"
+          },
+          {
+            "key": "y:10",
+            "axis": "y",
+            "value": "10",
+            "position": "126.111111",
+            "label": "10"
+          },
+          {
+            "key": "y:11",
+            "axis": "y",
+            "value": "11",
+            "position": "95",
+            "label": "11"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "x_min": -1.0,
+          "x_max": 17.0,
+          "y_min": -1.0,
+          "y_max": 11.0
+        },
+        "unit_px": "31.111111"
+      },
+      "sha256": "46a99de69bacb5e1215ec0d0a86dccd1ab48b658f2bfa1f08fe15dc898f9e430",
+      "width": 720,
+      "height": 529
     }
   ]
 }

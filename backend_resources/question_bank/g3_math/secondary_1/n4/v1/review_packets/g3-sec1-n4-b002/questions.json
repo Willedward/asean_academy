@@ -1015,7 +1015,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "n4-l4-005",
     "bank_key": "g3-sec1-n4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1026,7 +1026,7 @@
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -1049,7 +1049,13 @@
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "km",
+            "accepted": [
+              "km"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -1140,7 +1146,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A map shows the distance in part (a) at 2 cm per kilometre. How many centimetres should represent an outward and return trip over that distance?"
+            "text": "How many minutes did the cyclist spend riding at 24 km/h?"
           }
         ],
         "marks": 2,
@@ -1149,12 +1155,18 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "144",
-          "canonical_latex": "144",
+          "canonical_answer": "120",
+          "canonical_latex": "120",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "minutes",
+            "accepted": [
+              "minutes"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -1162,7 +1174,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Represent both legs of the journey."
+                "text": "Find the distance ridden at 24 km/h first."
               }
             ]
           },
@@ -1171,7 +1183,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Convert the full return distance at two centimetres per kilometre."
+                "text": "Time is distance divided by speed. Change hours to minutes."
               }
             ]
           }
@@ -1181,12 +1193,12 @@
             "position": 1,
             "content": [
               {
-                "type": "text",
-                "text": "Represent both legs of the journey."
+                "type": "inline_math",
+                "latex": "\\frac{84-36}{24}=2"
               },
               {
-                "type": "inline_math",
-                "latex": "2(36)\\times 2"
+                "type": "text",
+                "text": " h"
               }
             ],
             "mark_type": "M",
@@ -1196,8 +1208,8 @@
             "position": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "144"
+                "type": "display_math",
+                "latex": "2\\times60=120"
               }
             ],
             "mark_type": "A",
@@ -1219,14 +1231,14 @@
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
       "authored_by": "Codex",
-      "reviewed_at": "2026-12-14T14:41:37.488831Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Changed on 25 Dec 2026 after the second maths audit: part (b) is now part of the story (time at 24 km/h) instead of a filler map part; units declared. Needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "n4-l5-002",
     "bank_key": "g3-sec1-n4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1260,7 +1272,13 @@
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "km",
+            "accepted": [
+              "km"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -1394,7 +1412,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A map shows the distance in part (a) at 2 cm per kilometre. How many centimetres should represent an outward and return trip over that distance?"
+            "text": "How many minutes did the final stage take?"
           }
         ],
         "marks": 2,
@@ -1403,12 +1421,18 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "144",
-          "canonical_latex": "144",
+          "canonical_answer": "60",
+          "canonical_latex": "60",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "minutes",
+            "accepted": [
+              "minutes"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -1416,7 +1440,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Represent both legs of the journey."
+                "text": "Find the length of the final stage first."
               }
             ]
           },
@@ -1425,7 +1449,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Convert the full return distance at two centimetres per kilometre."
+                "text": "Time is distance divided by speed. Change hours to minutes."
               }
             ]
           }
@@ -1436,11 +1460,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Represent both legs of the journey."
+                "text": "Final stage: "
               },
               {
                 "type": "inline_math",
-                "latex": "2(36)\\times 2"
+                "latex": "180-36-2\\times36=72"
+              },
+              {
+                "type": "text",
+                "text": " km, taking "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{72}{72}=1"
+              },
+              {
+                "type": "text",
+                "text": " h."
               }
             ],
             "mark_type": "M",
@@ -1450,8 +1486,8 @@
             "position": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "144"
+                "type": "display_math",
+                "latex": "1\\times60=60"
               }
             ],
             "mark_type": "A",
@@ -1475,7 +1511,7 @@
       "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
+      "review_notes": "Changed on 25 Dec 2026 after the second maths audit: part (b) is now part of the story (time for the final stage) instead of a filler map part; units declared. Needs re-approval before publishing again."
     }
   },
   {

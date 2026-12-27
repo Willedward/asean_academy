@@ -1,95 +1,244 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "n1-lesson-05",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n1",
   "position": 5,
   "status": "draft",
   "title": "Number lines and ordering",
-  "summary": "Represent, compare and order positive and negative values on a number line.",
+  "summary": "Place integers, fractions and decimals on a number line, compare and order positive and negative values, and use the number line to find moves, distances and midpoints, checking every answer by hand.",
   "outcomes": [
     "1.5"
   ],
   "prerequisite_lessons": [
     "n1-lesson-03"
   ],
-  "estimated_minutes": 25,
+  "estimated_minutes": 55,
   "objectives": [
-    "Locate integers, fractions and decimals on a number line.",
-    "Order mixed positive and negative values accurately."
+    "Place integers, fractions and decimals on a number line, and compare two negative numbers by their distance from zero.",
+    "Order a mix of positive and negative fractions, decimals, powers and roots in ascending or descending order.",
+    "Use the number line to find a position after a move, the distance between two points and the midpoint of two points."
   ],
   "mastery_policy_key": "n1-default-v1",
   "sections": [
     {
-      "stable_key": "number-line-direction",
+      "stable_key": "n1-05-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Position determines order on a number line",
+      "title": "Key ideas: the number line",
       "blocks": [
         {
           "type": "text",
-          "text": "Values increase from left to right on a horizontal number line. Therefore, the value farther left is smaller, even when both values are negative. For example, -8 is less than -3 because -8 lies farther left. Zero separates negative and positive values but is neither positive nor negative."
+          "text": "A number line is a straight line with the numbers marked in order. Zero is a fixed point on the line. Positive numbers are to the right of zero. Negative numbers are to the left.\n\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n1-lesson-05-number-line"
+        },
+        {
+          "type": "text",
+          "text": "Rule 1: a number to the right is bigger. A number to the left is smaller."
         },
         {
           "type": "display_math",
-          "latex": "-8<-3<0<2<5"
-        }
-      ]
-    },
-    {
-      "stable_key": "compare-common-form",
-      "position": 2,
-      "type": "explanation",
-      "title": "Convert mixed representations to a common form",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Fractions and decimals can be placed on the same number line after converting them to a common form. Use exact fractions when denominators are convenient, or decimals when place value makes the comparison clearer. Be particularly careful with negative values: among -0.6 and -0.65, the value -0.65 is smaller because it lies farther left."
-        },
-        {
-          "type": "display_math",
-          "latex": "-\\frac32=-1.5,\\qquad-\\frac75=-1.4,\\qquad\\frac14=0.25"
-        }
-      ]
-    },
-    {
-      "stable_key": "absolute-value-distance",
-      "position": 3,
-      "type": "explanation",
-      "title": "Absolute value measures distance from zero",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "The absolute value of a number is its distance from zero, so it is never negative. Opposite numbers have equal absolute value. The distance between two coordinates a and b is the absolute value of their difference."
-        },
-        {
-          "type": "display_math",
-          "latex": "|-6|=6,\\qquad |2-(-3)|=|5|=5"
+          "latex": "-8 < -3 < 0 < 2 < 5"
         },
         {
           "type": "text",
-          "text": "Absolute value compares distance, while the original signs determine order."
-        }
-      ]
-    },
-    {
-      "stable_key": "order-mixed-values",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: order mixed negative values",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Arrange "
+          "text": "Why: moving right on the line means adding. So every step to the right makes the number bigger. This is true for negative numbers too. "
         },
         {
           "type": "inline_math",
-          "latex": "-1.6,\\ -\\frac32,\\ -1.45,\\ -\\frac75"
+          "latex": "-3"
         },
         {
           "type": "text",
-          "text": " in ascending order."
+          "text": " is to the right of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-8"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3"
+        },
+        {
+          "type": "text",
+          "text": " is bigger.\n\nRule 2: for two negative numbers, the one nearer to zero is bigger.\nWhy: think of money. Owing 3 thousand rupiah is better than owing 8 thousand rupiah. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3 > -8"
+        },
+        {
+          "type": "text",
+          "text": ", even though 8 is bigger than 3.\n\nRule 3: zero is not positive and not negative. Every negative number is smaller than zero, and every positive number is bigger than zero.\n\nWords you need:\n• \"Ascending order\" means from the smallest to the biggest (going up).\n• \"Descending order\" means from the biggest to the smallest (going down).\n• \"Greatest\" means biggest. \"Least\" means smallest."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-05-compare-decimals",
+      "position": 2,
+      "type": "explanation",
+      "title": "Comparing negative decimals and fractions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To compare decimals, give them the same number of decimal places. Then compare them as whole numbers."
+        },
+        {
+          "type": "display_math",
+          "latex": "1.6 = 1.60 \\quad\\text{and}\\quad 1.45, \\qquad 160 > 145, \\quad\\text{so}\\quad 1.6 > 1.45"
+        },
+        {
+          "type": "text",
+          "text": "For negative numbers, the order turns round. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.6"
+        },
+        {
+          "type": "text",
+          "text": " is further from zero than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.45"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1.6"
+        },
+        {
+          "type": "text",
+          "text": " is further to the left."
+        },
+        {
+          "type": "display_math",
+          "latex": "-1.6 < -1.45"
+        },
+        {
+          "type": "text",
+          "text": "To compare fractions with decimals, change each fraction into a decimal. Divide the top by the bottom."
+        },
+        {
+          "type": "display_math",
+          "latex": "-\\frac{7}{4} = -1.75, \\qquad -\\frac{3}{5} = -0.6, \\qquad -\\frac{5}{3} = -1.6666\\ldots"
+        },
+        {
+          "type": "text",
+          "text": "Why we keep enough digits: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{5}{3}"
+        },
+        {
+          "type": "text",
+          "text": " is not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1.6"
+        },
+        {
+          "type": "text",
+          "text": ". It is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1.666\\ldots"
+        },
+        {
+          "type": "text",
+          "text": ", so it is a little to the left of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1.6"
+        },
+        {
+          "type": "text",
+          "text": ". Always work out at least one more decimal place than the numbers you compare with.\n\nAnother way for fractions: give them the same bottom (a common denominator), then compare the tops."
+        },
+        {
+          "type": "display_math",
+          "latex": "-\\frac{2}{3} = -\\frac{8}{12} \\quad\\text{and}\\quad -\\frac{3}{4} = -\\frac{9}{12}, \\qquad\\text{so}\\quad -\\frac{3}{4} < -\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": "Powers and roots: work them out first (Lesson 4). For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-(0.8)^2 = -0.64"
+        },
+        {
+          "type": "text",
+          "text": " (the power is done before the minus sign) and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\sqrt{0.49} = -0.7"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-05-method",
+      "position": 3,
+      "type": "explanation",
+      "title": "A method that works every time: ordering numbers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Step 1. Change every number into a decimal. Use 3 or 4 decimal places for fractions that do not stop.\nStep 2. Put the negative numbers on the left, then zero, then the positive numbers.\nStep 3. Order the negative numbers. The one furthest from zero comes first (smallest).\nStep 4. Order the positive numbers. The smallest comes first.\nStep 5. Write the answer in the form the question used, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{7}{4}"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1.75"
+        },
+        {
+          "type": "text",
+          "text": ". For descending order, write the list the other way round.\nStep 6. Check: count the numbers. Then check each pair of neighbours on the number line."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-05-example-1",
+      "position": 4,
+      "type": "worked_example",
+      "title": "Example 1 (basic): order integers",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Write these numbers in ascending order."
+        },
+        {
+          "type": "display_math",
+          "latex": "4,\\quad -9,\\quad 0,\\quad -2,\\quad 7,\\quad -11"
         }
       ],
       "steps": [
@@ -98,11 +247,55 @@
           "content": [
             {
               "type": "text",
-              "text": "Convert the fractions to decimals."
+              "text": "Ascending means from the smallest to the biggest. Split the numbers into negative numbers, zero and positive numbers.\nNegative: "
             },
             {
-              "type": "display_math",
-              "latex": "-\\frac32=-1.5,\\qquad-\\frac75=-1.4"
+              "type": "inline_math",
+              "latex": "-9"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-11"
+            },
+            {
+              "type": "text",
+              "text": ". Zero: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0"
+            },
+            {
+              "type": "text",
+              "text": ". Positive: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -111,11 +304,47 @@
           "content": [
             {
               "type": "text",
-              "text": "Ascending order runs from the farthest-left value to the farthest-right value."
+              "text": "Order the negative numbers. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-11"
+            },
+            {
+              "type": "text",
+              "text": " is furthest from zero, so it is the smallest. Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-9"
+            },
+            {
+              "type": "text",
+              "text": ", then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "-1.6<-1.5<-1.45<-1.4"
+              "latex": "-11 < -9 < -2"
+            },
+            {
+              "type": "text",
+              "text": "Why: on the number line, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-11"
+            },
+            {
+              "type": "text",
+              "text": " is the furthest to the left."
             }
           ]
         },
@@ -124,26 +353,878 @@
           "content": [
             {
               "type": "text",
-              "text": "Return to the original forms where appropriate."
+              "text": "Write the whole list."
             },
             {
               "type": "display_math",
-              "latex": "-1.6<-\\frac32<-1.45<-\\frac75"
+              "latex": "-11,\\quad -9,\\quad -2,\\quad 0,\\quad 4,\\quad 7"
             }
           ]
         }
       ],
-      "verification_note": "Each successive number is closer to zero, so each is greater than the value before it."
+      "verification_note": "There are 6 numbers in the question and 6 in the answer. Each number is to the left of the next one on the number line: −11 < −9, −9 < −2, −2 < 0, 0 < 4 and 4 < 7."
     },
     {
-      "stable_key": "number-line-distance",
+      "stable_key": "n1-05-check-order",
       "position": 5,
-      "type": "worked_example",
-      "title": "Worked example: find a distance on the number line",
+      "type": "active_recall",
+      "title": "Quick check: ascending order",
       "prompt": [
         {
           "type": "text",
-          "text": "Find the distance between "
+          "text": "Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2.3"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{9}{4}"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2.28"
+        },
+        {
+          "type": "text",
+          "text": " in ascending order. Type the numbers in order, separated by commas, for example -2.5, -9/4, -2. Inside a number, use a decimal point, not a comma: type -2.3, not -2,3. You may type a fraction such as -9/4 or the same value as a decimal."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "ordered_numeric_list",
+        "canonical_expression": "[\"-2.3\",\"-2.28\",\"-9/4\"]",
+        "canonical_latex": "-2.3,\\ -2.28,\\ -\\frac{9}{4}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "order": "ascending",
+          "allow_equivalent_fractions": true
+        }
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{9}{4} = -2.25"
+        },
+        {
+          "type": "text",
+          "text": ". With the same number of decimal places, the numbers are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2.30"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2.25"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2.28"
+        },
+        {
+          "type": "text",
+          "text": ". The one furthest from zero is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2.30"
+        },
+        {
+          "type": "text",
+          "text": ", then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2.28"
+        },
+        {
+          "type": "text",
+          "text": ", then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2.25"
+        },
+        {
+          "type": "text",
+          "text": ". So the order is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2.3"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2.28"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{9}{4}"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{9}{4}, -2.28, -2.3"
+        },
+        {
+          "type": "text",
+          "text": ", which orders the numbers as if they were positive."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-05-example-2",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Example 2: order fractions and decimals",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Write these numbers in ascending order."
+        },
+        {
+          "type": "display_math",
+          "latex": "-1.6,\\quad -\\frac{3}{2},\\quad -1.45,\\quad -\\frac{7}{5},\\quad 0.3,\\quad -\\frac{5}{3}"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Change the fractions into decimals."
+            },
+            {
+              "type": "display_math",
+              "latex": "-\\frac{3}{2} = -1.5, \\qquad -\\frac{7}{5} = -1.4, \\qquad -\\frac{5}{3} = -1.6666\\ldots"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "0.3"
+            },
+            {
+              "type": "text",
+              "text": " is the only positive number, so it is the biggest. It goes last."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the negative numbers with the same number of decimal places, and think about their distance from zero."
+            },
+            {
+              "type": "display_math",
+              "latex": "1.6667, \\quad 1.6000, \\quad 1.5000, \\quad 1.4500, \\quad 1.4000"
+            },
+            {
+              "type": "text",
+              "text": "The biggest distance from zero is the smallest number. So the order is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1.6667"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1.6"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1.5"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1.45"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1.4"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-\\frac{5}{3}"
+            },
+            {
+              "type": "text",
+              "text": " comes before "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1.6"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.6666\\ldots"
+            },
+            {
+              "type": "text",
+              "text": " is more than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.6"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-\\frac{5}{3}"
+            },
+            {
+              "type": "text",
+              "text": " is further to the left."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the answer in the form of the question."
+            },
+            {
+              "type": "display_math",
+              "latex": "-\\frac{5}{3},\\quad -1.6,\\quad -\\frac{3}{2},\\quad -1.45,\\quad -\\frac{7}{5},\\quad 0.3"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Six numbers in, six numbers out. Check two neighbours with fractions: −3/2 = −1.50 and −1.45: 1.50 is further from zero, so −3/2 < −1.45. Also −7/5 = −1.4 < 0.3, because every negative number is less than every positive number."
+    },
+    {
+      "stable_key": "n1-05-check-greatest",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Quick check: the greatest number",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Which of these numbers is the greatest? "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-0.65"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-0.7"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number as a decimal. For a negative number, type the minus sign first, for example -0.5. You can type a decimal point or a comma."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "-0.65",
+        "canonical_latex": "-0.65",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{2}{3} = -0.666\\ldots"
+        },
+        {
+          "type": "text",
+          "text": " The distances from zero are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.65"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.666\\ldots"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.70"
+        },
+        {
+          "type": "text",
+          "text": ". The greatest negative number is the one nearest to zero, so the answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-0.65"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-0.7"
+        },
+        {
+          "type": "text",
+          "text": ", which is the biggest distance from zero. That makes it the least number, not the greatest."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-05-moves-distance",
+      "position": 8,
+      "type": "explanation",
+      "title": "Moves, distance and midpoint on a number line",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Moves. Moving right means adding. Moving left means subtracting. On an upright number line (a lift, or a thermometer), up means adding and down means subtracting."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{start at } -7, \\text{ move 12 right: } \\; -7 + 12 = 5"
+        },
+        {
+          "type": "text",
+          "text": "Distance between two points. The distance is always positive. Take the bigger number minus the smaller number."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{distance from } -2.6 \\text{ to } 1.3 = 1.3 - (-2.6) = 1.3 + 2.6 = 3.9"
+        },
+        {
+          "type": "text",
+          "text": "Why this works: from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2.6"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.6"
+        },
+        {
+          "type": "text",
+          "text": ", and from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.3"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.3"
+        },
+        {
+          "type": "text",
+          "text": ". Together that is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3.9"
+        },
+        {
+          "type": "text",
+          "text": ". Subtracting a negative is adding (Lesson 3).\n\nAbsolute value. The absolute value of a number is its distance from zero. We write it with two lines: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "|-6| = 6"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "|6| = 6"
+        },
+        {
+          "type": "text",
+          "text": ". So the distance between "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "|a - b|"
+        },
+        {
+          "type": "text",
+          "text": ", and the order does not matter."
+        },
+        {
+          "type": "display_math",
+          "latex": "|1.3 - (-2.6)| = |3.9| = 3.9, \\qquad |-2.6 - 1.3| = |-3.9| = 3.9"
+        },
+        {
+          "type": "text",
+          "text": "Midpoint. The midpoint M is halfway between two points. Add the two numbers and divide by 2."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{midpoint of } -4 \\text{ and } 10 = \\frac{-4 + 10}{2} = \\frac{6}{2} = 3"
+        },
+        {
+          "type": "text",
+          "text": "Why: the midpoint is the average of the two numbers. Check: from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7"
+        },
+        {
+          "type": "text",
+          "text": ", and from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7"
+        },
+        {
+          "type": "text",
+          "text": ". The two halves are equal.\n\nThe other end. If M is the midpoint of A and B, then B is as far past M as A is before it. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B = M + (M - A)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-05-example-3",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: moves on a number line",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) A marker starts at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4.8"
+        },
+        {
+          "type": "text",
+          "text": " on a number line. It moves "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7.35"
+        },
+        {
+          "type": "text",
+          "text": " units to the right. Find its new position.\n(b) A lift starts at level "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": ". It goes up 9 levels, then down 12 levels. Find the level where it stops. How many levels apart are the start and the stop?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Moving right means adding."
+            },
+            {
+              "type": "display_math",
+              "latex": "-4.8 + 7.35 = 7.35 - 4.80 = 2.55"
+            },
+            {
+              "type": "text",
+              "text": "Why we can swap the order: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4.8 + 7.35"
+            },
+            {
+              "type": "text",
+              "text": " is the same as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7.35 - 4.8"
+            },
+            {
+              "type": "text",
+              "text": ". Line up the decimal points: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7.35 - 4.80 = 2.55"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Up means adding and down means subtracting."
+            },
+            {
+              "type": "display_math",
+              "latex": "-2 + 9 = 7, \\qquad 7 - 12 = -5"
+            },
+            {
+              "type": "text",
+              "text": "The lift stops at level "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "The start is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2"
+            },
+            {
+              "type": "text",
+              "text": " and the stop is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-5"
+            },
+            {
+              "type": "text",
+              "text": ". The distance is the bigger number minus the smaller number."
+            },
+            {
+              "type": "display_math",
+              "latex": "-2 - (-5) = -2 + 5 = 3 \\text{ levels}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) The marker passes 0 after 4.8 units, and then has 7.35 − 4.8 = 2.55 units left, so it stops at 2.55. (b) One move of +9 and one of −12 is a total move of −3. Start at −2 and move 3 down: −5. The start and the stop are 3 apart, which is the size of the total move."
+    },
+    {
+      "stable_key": "n1-05-check-distance",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: a distance",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Points P and Q are at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3.6"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.9"
+        },
+        {
+          "type": "text",
+          "text": " on a number line. Find the distance PQ. Enter the number only. You can type a decimal point or a comma, for example 4.5 or 4,5."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "6.5",
+        "canonical_latex": "6.5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The distance is the bigger number minus the smaller number: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.9 - (-3.6) = 2.9 + 3.6 = 6.5"
+        },
+        {
+          "type": "text",
+          "text": ". Check: from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3.6"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3.6"
+        },
+        {
+          "type": "text",
+          "text": ", and from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.9"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.9"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.7"
+        },
+        {
+          "type": "text",
+          "text": ", from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3.6 - 2.9"
+        },
+        {
+          "type": "text",
+          "text": ". That forgets that the points are on different sides of zero."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-05-example-4",
+      "position": 11,
+      "type": "worked_example",
+      "title": "Example 4: distance and absolute value",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "|-7.5|"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "|3 - 8|"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Find the distance between "
         },
         {
           "type": "inline_math",
@@ -155,11 +1236,27 @@
         },
         {
           "type": "inline_math",
-          "latex": "1.5"
+          "latex": "1\\frac{1}{2}"
         },
         {
           "type": "text",
-          "text": "."
+          "text": ".\n(c) Which number is further from zero, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{9}{4}"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.2"
+        },
+        {
+          "type": "text",
+          "text": "?"
         }
       ],
       "steps": [
@@ -168,11 +1265,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Subtract the coordinates and take the absolute value."
+              "text": "(a) Absolute value is the distance from zero, so it is never negative."
             },
             {
               "type": "display_math",
-              "latex": "|1.5-(-2.75)|"
+              "latex": "|-7.5| = 7.5, \\qquad |3 - 8| = |-5| = 5"
+            },
+            {
+              "type": "text",
+              "text": "Why work inside first: the lines act like brackets. Work out "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 - 8 = -5"
+            },
+            {
+              "type": "text",
+              "text": " first, then take the distance from zero."
             }
           ]
         },
@@ -181,44 +1290,197 @@
           "content": [
             {
               "type": "text",
-              "text": "Subtracting a negative becomes addition."
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1\\frac{1}{2} = 1.5"
+            },
+            {
+              "type": "text",
+              "text": ". The bigger number is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.5"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "|1.5+2.75|=|4.25|=4.25"
+              "latex": "1.5 - (-2.75) = 1.5 + 2.75 = 4.25"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Compare the distances from zero: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\left|-\\frac{9}{4}\\right| = 2.25"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "|2.2| = 2.2"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2.25 > 2.2"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-\\frac{9}{4}"
+            },
+            {
+              "type": "text",
+              "text": " is further from zero.\nBe careful: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-\\frac{9}{4}"
+            },
+            {
+              "type": "text",
+              "text": " is further from zero, but it is the smaller number, because it is negative."
             }
           ]
         }
       ],
-      "verification_note": "The interval crosses zero: 2.75 units from -2.75 to 0 and another 1.5 units to 1.5, totalling 4.25."
+      "verification_note": "(b) Use the other order: |−2.75 − 1.5| = |−4.25| = 4.25, the same distance. (c) 9/4 = 2.25 and 2.2 = 2.20, and 225 > 220."
     },
     {
-      "stable_key": "number-line-recall",
-      "position": 6,
-      "type": "active_recall",
-      "title": "Check your understanding",
+      "stable_key": "n1-05-example-5",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 5: midpoints",
       "prompt": [
         {
           "type": "text",
-          "text": "Which is the greatest value: "
+          "text": "Points P and Q are at "
         },
         {
           "type": "inline_math",
-          "latex": "-0.65,\\ -\\frac23,\\ -0.7"
+          "latex": "-5.4"
         },
         {
           "type": "text",
-          "text": "? Enter its value as a decimal."
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.6"
+        },
+        {
+          "type": "text",
+          "text": " on a number line.\n(a) M is the midpoint of PQ. Find the number at M.\n(b) N is the midpoint of MQ. Find the number at N.\n(c) Point R is on the number line so that Q is the midpoint of NR. Find the number at R."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Add the two numbers and divide by 2."
+            },
+            {
+              "type": "display_math",
+              "latex": "M = \\frac{-5.4 + 2.6}{2} = \\frac{-2.8}{2} = -1.4"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Use M and Q."
+            },
+            {
+              "type": "display_math",
+              "latex": "N = \\frac{-1.4 + 2.6}{2} = \\frac{1.2}{2} = 0.6"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Q is halfway between N and R. From N to Q is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2.6 - 0.6 = 2"
+            },
+            {
+              "type": "text",
+              "text": ". So R is 2 more past Q."
+            },
+            {
+              "type": "display_math",
+              "latex": "R = 2.6 + 2 = 4.6"
+            },
+            {
+              "type": "text",
+              "text": "Why not the midpoint again: R is not between N and Q. Q is in the middle, so R is on the other side of Q."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) From −5.4 to −1.4 is 4, and from −1.4 to 2.6 is 4: equal halves. (c) The midpoint of N and R is (0.6 + 4.6) ÷ 2 = 5.2 ÷ 2 = 2.6, which is Q."
+    },
+    {
+      "stable_key": "n1-05-check-midpoint",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: a midpoint",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the number halfway between "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-7.5"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.1"
+        },
+        {
+          "type": "text",
+          "text": " on a number line. Enter the number only. For a negative number, type the minus sign first, for example -0.5. You can type a decimal point or a comma."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "-0.65",
-        "canonical_latex": "-0.65",
-        "accepted_answers": [
-          "-0.650"
-        ],
+        "canonical_answer": "-2.7",
+        "canonical_latex": "-2.7",
+        "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": null
@@ -226,43 +1488,909 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Since "
+          "text": "Add and divide by 2: "
         },
         {
           "type": "inline_math",
-          "latex": "-\\frac{2}{3}=-0.666\\ldots"
+          "latex": "\\frac{-7.5 + 2.1}{2} = \\frac{-5.4}{2} = -2.7"
         },
         {
           "type": "text",
-          "text": ", the order is "
+          "text": ". Check: from "
         },
         {
           "type": "inline_math",
-          "latex": "-0.7<-\\frac{2}{3}<-0.65"
+          "latex": "-7.5"
         },
         {
           "type": "text",
-          "text": ". The value closest to zero, -0.65, is greatest."
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2.7"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4.8"
+        },
+        {
+          "type": "text",
+          "text": ", and from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2.7"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.1"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4.8"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4.8"
+        },
+        {
+          "type": "text",
+          "text": ", which is half of the distance, not the midpoint. Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4.8"
+        },
+        {
+          "type": "text",
+          "text": ", from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{-7.5 - 2.1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", which subtracts instead of adding."
         }
       ]
     },
     {
-      "stable_key": "number-line-summary",
-      "position": 7,
-      "type": "summary",
-      "title": "Comparison checklist",
+      "stable_key": "n1-05-example-6",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): order powers, roots and fractions",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Use these six numbers."
+        },
+        {
+          "type": "display_math",
+          "latex": "-0.6,\\quad -\\frac{2}{3},\\quad -0.66,\\quad -(0.8)^2,\\quad -\\sqrt{0.49},\\quad -\\frac{5}{8}"
+        },
+        {
+          "type": "text",
+          "text": "(a) Write them in descending order.\n(b) Find the distance between the greatest and the least of these numbers, and the number halfway between them."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Work out the power and the root first (Lesson 4)."
+            },
+            {
+              "type": "display_math",
+              "latex": "(0.8)^2 = 0.64, \\quad\\text{so}\\quad -(0.8)^2 = -0.64, \\qquad \\sqrt{0.49} = 0.7, \\quad\\text{so}\\quad -\\sqrt{0.49} = -0.7"
+            },
+            {
+              "type": "text",
+              "text": "Why: the minus sign is outside the power and the root. Work out the power or root, then put the minus sign in front."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Change the fractions into decimals."
+            },
+            {
+              "type": "display_math",
+              "latex": "-\\frac{2}{3} = -0.6666\\ldots, \\qquad -\\frac{5}{8} = -0.625"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{8} = 0.625"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5 \\div 8 = 0.625"
+            },
+            {
+              "type": "text",
+              "text": ", because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8 \\times 0.625 = 5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Compare the distances from zero, all with four decimal places:"
+            },
+            {
+              "type": "display_math",
+              "latex": "0.6000, \\quad 0.6667, \\quad 0.6600, \\quad 0.6400, \\quad 0.7000, \\quad 0.6250"
+            },
+            {
+              "type": "text",
+              "text": "Descending order starts with the greatest number, which is the one nearest to zero. From the smallest distance to the biggest: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.6000"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.6250"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.6400"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.6600"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.6667"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.7000"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the answer in the form of the question."
+            },
+            {
+              "type": "display_math",
+              "latex": "-0.6,\\quad -\\frac{5}{8},\\quad -(0.8)^2,\\quad -0.66,\\quad -\\frac{2}{3},\\quad -\\sqrt{0.49}"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-\\frac{2}{3}"
+            },
+            {
+              "type": "text",
+              "text": " comes after "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-0.66"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.6666\\ldots"
+            },
+            {
+              "type": "text",
+              "text": " is more than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.66"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-\\frac{2}{3}"
+            },
+            {
+              "type": "text",
+              "text": " is further left."
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The greatest is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-0.6"
+            },
+            {
+              "type": "text",
+              "text": " and the least is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-0.7"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{distance} = -0.6 - (-0.7) = -0.6 + 0.7 = 0.1"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{halfway} = \\frac{-0.6 + (-0.7)}{2} = \\frac{-1.3}{2} = -0.65"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Six numbers in, six out, and each one is bigger than the one after it: for example −0.66 > −2/3, because 0.6600 < 0.6667. (b) −0.65 is 0.05 from −0.6 and 0.05 from −0.7, so it is halfway. A common trap is to order −0.66 before −0.64 in descending order: 0.66 is further from zero, so −0.66 is smaller."
+    },
+    {
+      "stable_key": "n1-05-mistakes",
+      "position": 15,
+      "type": "explanation",
+      "title": "Common mistakes",
       "blocks": [
         {
           "type": "text",
-          "text": "Values increase from left to right. Convert fractions and decimals to a common form, remember that a more negative value is smaller, use absolute value only for distance, and check an ordered list by confirming that every value is less than the next."
+          "text": "Mistake 1: ordering negative numbers as if they were positive.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "-8 > -3"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8 > 3"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-8"
+        },
+        {
+          "type": "text",
+          "text": " is further left on the number line, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-8 < -3"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: ask which one is nearer to zero. For negative numbers, that one is bigger.\n\nMistake 2: thinking more digits means a bigger number.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.45 > 1.6"
+        },
+        {
+          "type": "text",
+          "text": ", because 145 is more than 16.\"\nWhy it is wrong: write the same number of decimal places: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.60 > 1.45"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: add zeros at the end so the decimals have the same length.\n\nMistake 3: cutting a repeating decimal too short.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{5}{3} = -1.6"
+        },
+        {
+          "type": "text",
+          "text": ", so it is equal to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1.6"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{5}{3} = 1.666\\ldots"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{5}{3} < -1.6"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: divide to one more decimal place than the numbers you compare with.\n\nMistake 4: mixing up ascending and descending.\nWrong working: \"Descending order: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-0.7, -0.66, -0.6"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: descending starts with the greatest: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-0.6, -0.66, -0.7"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the first number in descending order must be the one furthest to the right.\n\nMistake 5: losing the minus sign.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{7}{4} = 1.75"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the minus sign stays: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{7}{4} = -1.75"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: a negative number in the question must still be negative in your list.\n\nMistake 6: a wrong distance across zero.\nWrong working: \"The distance from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2.6"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.3"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.6 - 1.3 = 1.3"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the points are on different sides of zero. The distance is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.6 + 1.3 = 3.9"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: a distance across zero is the two distances to zero added together.\n\nMistake 7: halving the distance instead of finding the midpoint.\nWrong working: \"The midpoint of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-7.5"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.1"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{9.6}{2} = 4.8"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: 4.8 is half the distance. The midpoint is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{-7.5 + 2.1}{2} = -2.7"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the midpoint must be between the two numbers. 4.8 is not between "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-7.5"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2.1"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 8: putting the minus sign on the power.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "-(0.8)^2 = 0.64"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: work out "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0.8)^2 = 0.64"
+        },
+        {
+          "type": "text",
+          "text": " first, then put the minus sign in front: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-0.64"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: a minus sign outside the brackets stays in the answer."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-05-exam-tips",
+      "position": 16,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Ascending\" means smallest first. \"Descending\" means greatest first.\n• \"Greatest\" means furthest to the right. \"Least\" means furthest to the left.\n• \"How far apart\" or \"the distance\" is always a positive number.\n• \"Halfway between\" means the midpoint: add and divide by 2.\n\nLayout. Write every number as a decimal under the question, with the same number of decimal places. Then write the final list in the form the question used.\n\nCheck your answer by hand:\n1. Count the numbers. Your list must have the same number of values as the question.\n2. Check each pair of neighbours: the first one must be to the left of the second one (for ascending order).\n3. For a distance across zero, add the two distances to zero.\n4. For a midpoint, check that the two halves are equal.\n\nTyping answers. For a list, separate the numbers with commas, for example -2.5, -9/4, -2. Inside a number, use a decimal point, not a comma. For a single number, you can type a decimal point or a comma, for example -2.7 or -2,7. For a negative answer, type the minus sign first."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-05-check-challenge",
+      "position": 17,
+      "type": "active_recall",
+      "title": "Challenge check: the other end",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Points P and Q are at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4.2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.8"
+        },
+        {
+          "type": "text",
+          "text": " on a number line. Point R is on the number line so that Q is the midpoint of PR. Find the number at R. Enter the number only. You can type a decimal point or a comma, for example 3.5 or 3,5."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "7.8",
+        "canonical_latex": "7.8",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "From P to Q is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.8 - (-4.2) = 6"
+        },
+        {
+          "type": "text",
+          "text": ". Q is in the middle, so R is 6 more past Q: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "R = 1.8 + 6 = 7.8"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{-4.2 + 7.8}{2} = \\frac{3.6}{2} = 1.8"
+        },
+        {
+          "type": "text",
+          "text": ", which is Q. A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1.2"
+        },
+        {
+          "type": "text",
+          "text": ", which is the midpoint of P and Q, not the other end."
+        }
+      ]
+    },
+    {
+      "stable_key": "n1-05-summary",
+      "position": 18,
+      "type": "summary",
+      "title": "Summary: number lines and ordering on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Order: on a number line, right is bigger and left is smaller. For two negative numbers, the one nearer to zero is bigger: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3 > -8"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nCompare: change fractions into decimals, and give all the decimals the same number of decimal places. For repeating decimals, keep one more digit: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{5}{3} = -1.666\\ldots < -1.6"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nAscending means smallest first. Descending means greatest first. Write the answer in the form of the question.\n\nMoves: right or up is adding, left or down is subtracting.\n\nDistance: bigger number minus smaller number, or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "|a - b|"
+        },
+        {
+          "type": "text",
+          "text": ". Across zero, add the two distances to zero.\n\nMidpoint: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{a + b}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". The other end: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B = M + (M - A)"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWatch out for: ordering negatives as if they were positive, cutting repeating decimals too short, losing minus signs, and halving the distance instead of finding the midpoint."
         }
       ]
     }
   ],
-  "assets": [],
+  "assets": [
+    {
+      "asset_key": "n1-lesson-05-number-line",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/n1-lesson-05-number-line-r4.svg",
+      "alt_text": "Number line from −9 to 6 with dots at −8, −3, 0, 2 and 5. The dots go from the smallest on the left to the biggest on the right.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "dot_plot",
+        "lesson_key": "n1-lesson-05",
+        "template": "dot_plot",
+        "inputs": {
+          "values": [
+            -8,
+            -3,
+            0,
+            2,
+            5
+          ],
+          "x_min": -9,
+          "x_max": 6,
+          "title": "Smaller to the left, bigger to the right",
+          "alt_text": "Number line from −9 to 6 with dots at −8, −3, 0, 2 and 5. The dots go from the smallest on the left to the biggest on the right."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "dot-0",
+            "kind": "dot",
+            "value": "-8",
+            "tag": "circle",
+            "geometry": {
+              "cx": "120",
+              "cy": "357",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-1",
+            "kind": "dot",
+            "value": "-3",
+            "tag": "circle",
+            "geometry": {
+              "cx": "320",
+              "cy": "357",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-2",
+            "kind": "dot",
+            "value": "0",
+            "tag": "circle",
+            "geometry": {
+              "cx": "440",
+              "cy": "357",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-3",
+            "kind": "dot",
+            "value": "2",
+            "tag": "circle",
+            "geometry": {
+              "cx": "520",
+              "cy": "357",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-4",
+            "kind": "dot",
+            "value": "5",
+            "tag": "circle",
+            "geometry": {
+              "cx": "640",
+              "cy": "357",
+              "r": "9"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "x:-9",
+            "axis": "x",
+            "value": "-9",
+            "position": "80",
+            "label": "-9"
+          },
+          {
+            "key": "x:-8",
+            "axis": "x",
+            "value": "-8",
+            "position": "120",
+            "label": "-8"
+          },
+          {
+            "key": "x:-7",
+            "axis": "x",
+            "value": "-7",
+            "position": "160",
+            "label": "-7"
+          },
+          {
+            "key": "x:-6",
+            "axis": "x",
+            "value": "-6",
+            "position": "200",
+            "label": "-6"
+          },
+          {
+            "key": "x:-5",
+            "axis": "x",
+            "value": "-5",
+            "position": "240",
+            "label": "-5"
+          },
+          {
+            "key": "x:-4",
+            "axis": "x",
+            "value": "-4",
+            "position": "280",
+            "label": "-4"
+          },
+          {
+            "key": "x:-3",
+            "axis": "x",
+            "value": "-3",
+            "position": "320",
+            "label": "-3"
+          },
+          {
+            "key": "x:-2",
+            "axis": "x",
+            "value": "-2",
+            "position": "360",
+            "label": "-2"
+          },
+          {
+            "key": "x:-1",
+            "axis": "x",
+            "value": "-1",
+            "position": "400",
+            "label": "-1"
+          },
+          {
+            "key": "x:0",
+            "axis": "x",
+            "value": "0",
+            "position": "440",
+            "label": "0"
+          },
+          {
+            "key": "x:1",
+            "axis": "x",
+            "value": "1",
+            "position": "480",
+            "label": "1"
+          },
+          {
+            "key": "x:2",
+            "axis": "x",
+            "value": "2",
+            "position": "520",
+            "label": "2"
+          },
+          {
+            "key": "x:3",
+            "axis": "x",
+            "value": "3",
+            "position": "560",
+            "label": "3"
+          },
+          {
+            "key": "x:4",
+            "axis": "x",
+            "value": "4",
+            "position": "600",
+            "label": "4"
+          },
+          {
+            "key": "x:5",
+            "axis": "x",
+            "value": "5",
+            "position": "640",
+            "label": "5"
+          },
+          {
+            "key": "x:6",
+            "axis": "x",
+            "value": "6",
+            "position": "680",
+            "label": "6"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "8d4e9675d4db78a5e89f90127454b7fe3703751561589e17c879629ea0c7c009",
+      "width": 720,
+      "height": 480
+    }
+  ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-13T18:22:31+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex"
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026). One diagram: a dot diagram on a number line drawn with the checked chart renderer. Awaiting founder approval and Mathematics and editorial review."
   }
 }

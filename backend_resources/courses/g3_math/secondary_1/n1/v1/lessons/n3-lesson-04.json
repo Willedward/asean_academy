@@ -1,88 +1,292 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "n3-lesson-04",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n3",
   "position": 4,
   "status": "draft",
   "title": "Increasing or decreasing a quantity by a given percentage, including the concept of percentage point",
-  "summary": "Apply percentage multipliers for increases and decreases, handle successive changes, and distinguish percentage change from percentage-point change.",
+  "summary": "Increase or decrease a quantity by a percentage with one multiplier or in two steps, work out successive changes and the overall percentage change, and tell a change in percentage points from a percentage change, all by hand.",
   "outcomes": [
     "3.4"
   ],
   "prerequisite_lessons": [
     "n3-lesson-03"
   ],
-  "estimated_minutes": 35,
+  "estimated_minutes": 55,
   "objectives": [
-    "Use a single multiplier to increase or decrease a quantity by a percentage.",
-    "Apply successive percentage changes in the correct order.",
-    "Distinguish a change in percentage points from a relative percentage change."
+    "Increase or decrease a quantity by a given percentage, by finding the change or by using one multiplier, and check the answer by hand.",
+    "Work out successive percentage changes, where each change uses the new amount as its reference, and state the overall percentage increase or decrease.",
+    "Tell a change in percentage points from a percentage change, and use both in a problem."
   ],
   "mastery_policy_key": "n3-default-v1",
   "sections": [
     {
-      "stable_key": "increase-decrease-multiplier",
+      "stable_key": "n3-04-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "A percentage change has one multiplier",
+      "title": "Key ideas: the original is 100%",
       "blocks": [
         {
           "type": "text",
-          "text": "Increasing by p% multiplies the original quantity by "
+          "text": "When a quantity changes by a percentage, the percentage is of the original quantity. The original is "
         },
         {
           "type": "inline_math",
-          "latex": "1+\\frac{p}{100}"
+          "latex": "100\\%"
         },
         {
           "type": "text",
-          "text": ". Decreasing by p% multiplies it by "
+          "text": ".\n• Increase by "
         },
         {
           "type": "inline_math",
-          "latex": "1-\\frac{p}{100}"
+          "latex": "20\\%"
         },
         {
           "type": "text",
-          "text": ". This combines the original amount and the change in one calculation."
+          "text": ": the new amount is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\% + 20\\% = 120\\%"
         },
         {
           "type": "text",
-          "text": "When changes follow one another, multiply their multipliers. Say clearly whether the overall change is an increase or a decrease: if S$400 rises by 5% and then falls by 10%, it becomes 400 \u00d7 1.05 \u00d7 0.9 = S$378, so the overall change is (378 \u2212 400) \u00f7 400 \u00d7 100% = \u22125.5%, an overall decrease of 5.5%."
+          "text": " of the original.\n• Decrease by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\%"
+        },
+        {
+          "type": "text",
+          "text": ": the new amount is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\% - 15\\% = 85\\%"
+        },
+        {
+          "type": "text",
+          "text": " of the original.\n\nThere are two ways to find the new amount. For example, increase Rp50000 by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nTwo steps: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50000 = 10000"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50000 + 10000 = 60000"
+        },
+        {
+          "type": "text",
+          "text": ".\nOne multiplier: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "120\\% = 1.2"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.2 \\times 50000 = 60000"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWhy the multiplier works: the new amount is the original ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": ") and the change ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": ") together. So it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "120\\%"
+        },
+        {
+          "type": "text",
+          "text": " of the original. \"Of\" means multiply (Lesson 3)."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|c} \\text{change} & \\text{multiplier} \\\\ \\hline \\text{increase by } 20\\% & 1.2 \\\\ \\text{increase by } 5\\% & 1.05 \\\\ \\text{decrease by } 15\\% & 0.85 \\\\ \\text{decrease by } 8\\% & 0.92 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "By hand, build a percentage from easy pieces: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": " is the amount divided by 10, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5\\%"
+        },
+        {
+          "type": "text",
+          "text": " is half of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1\\%"
+        },
+        {
+          "type": "text",
+          "text": " is the amount divided by 100. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\% = 10\\% + 5\\%"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12\\% = 10\\% + 1\\% + 1\\%"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
-      "stable_key": "percentage-points",
+      "stable_key": "n3-04-method",
       "position": 2,
       "type": "explanation",
-      "title": "Percentage points compare two stated rates",
+      "title": "A method that works every time: a percentage change",
       "blocks": [
         {
           "type": "text",
-          "text": "If a rate moves from 48% to 60%, it rises by 12 percentage points. Its relative percentage increase is different: "
+          "text": "Step 1. Find the original amount. It is "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{60-48}{48}\\times100\\%=25\\%"
+          "latex": "100\\%"
         },
         {
           "type": "text",
-          "text": ". Use \u2018percentage points\u2019 only for the direct difference between percentages."
+          "text": ".\nStep 2. Find the percentage of the change, using "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5\\%"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1\\%"
+        },
+        {
+          "type": "text",
+          "text": " pieces.\nStep 3. Add it for an increase. Take it away for a decrease.\nOr, for Steps 2 and 3: write the new percentage ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "100 + p"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100 - p"
+        },
+        {
+          "type": "text",
+          "text": "), change it into a multiplier, and multiply.\nStep 4. Check: an increase gives more than the original, and a decrease gives less. Find the change again and compare it with the original."
         }
       ]
     },
     {
-      "stable_key": "successive-change-example",
+      "stable_key": "n3-04-example-1",
       "position": 3,
       "type": "worked_example",
-      "title": "Worked example: successive percentage changes",
+      "title": "Example 1 (basic): increase and decrease",
       "prompt": [
         {
           "type": "text",
-          "text": "A S$360 price increases by 15% and is then discounted by 10%. Find the final price."
+          "text": "Answer both parts.\n(a) Increase 360 by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Decrease 450 by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12\\%"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "steps": [
@@ -91,11 +295,35 @@
           "content": [
             {
               "type": "text",
-              "text": "Use 1.15 for the increase and 0.90 for the decrease."
+              "text": "(a) Find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 360 from pieces."
             },
             {
               "type": "display_math",
-              "latex": "360\\times1.15\\times0.90"
+              "latex": "10\\% = 36, \\qquad 5\\% = 18, \\qquad 15\\% = 36 + 18 = 54"
+            },
+            {
+              "type": "display_math",
+              "latex": "360 + 54 = 414"
+            },
+            {
+              "type": "text",
+              "text": "Or with one multiplier: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.15 \\times 360 = 360 + 54 = 414"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -104,11 +332,1050 @@
           "content": [
             {
               "type": "text",
-              "text": "Calculate without rounding between steps."
+              "text": "(b) Find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 450."
             },
             {
               "type": "display_math",
-              "latex": "360\\times1.15\\times0.90=372.6"
+              "latex": "10\\% = 45, \\qquad 1\\% = 4.5, \\qquad 12\\% = 45 + 4.5 + 4.5 = 54"
+            },
+            {
+              "type": "display_math",
+              "latex": "450 - 54 = 396"
+            },
+            {
+              "type": "text",
+              "text": "Or: the new amount is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "88\\%"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.88 \\times 450 = 396"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 414 is more than 360, as an increase must be. 414 − 360 = 54, and 54 ÷ 360 = 0.15 = 15%. (b) 396 is less than 450. 450 − 396 = 54, and 54 ÷ 450 = 0.12 = 12%."
+    },
+    {
+      "stable_key": "percentage-change-recall",
+      "position": 4,
+      "type": "active_recall",
+      "title": "Quick check: decrease by a percentage",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Decrease 320 by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "272",
+        "canonical_latex": "272",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": " of 320 is 32 and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5\\%"
+        },
+        {
+          "type": "text",
+          "text": " is 16, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\%"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "32 + 16 = 48"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "320 - 48 = 272"
+        },
+        {
+          "type": "text",
+          "text": ". Or: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.85 \\times 320 = 272"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 368, which increases instead of decreasing. Another is 48, which is only the decrease. Another is 305, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "320 - 15"
+        },
+        {
+          "type": "text",
+          "text": ", which takes away 15 instead of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\%"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-04-example-2",
+      "position": 5,
+      "type": "worked_example",
+      "title": "Example 2: prices and people",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) A bag of rice costs Rp64000. The price goes up by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Find the new price.\n(b) A school had 1250 students. The number falls by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8\\%"
+        },
+        {
+          "type": "text",
+          "text": ". How many students does the school have now?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 64000 is 6400, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5\\%"
+            },
+            {
+              "type": "text",
+              "text": " is 3200."
+            },
+            {
+              "type": "display_math",
+              "latex": "64000 + 3200 = 67200"
+            },
+            {
+              "type": "text",
+              "text": "The new price is Rp67200.\nWhy not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.5 \\times 64000"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5\\%"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.05"
+            },
+            {
+              "type": "text",
+              "text": ", so the multiplier is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.05"
+            },
+            {
+              "type": "text",
+              "text": ", not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 1250 is 12.5, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8\\%"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8 \\times 12.5 = 100"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "1250 - 100 = 1150 \\text{ students}"
+            },
+            {
+              "type": "text",
+              "text": "Or: the new number is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "92\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 1250. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.92 \\times 1250 = 1150"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) The increase is 3200, and 3200 ÷ 64000 = 0.05 = 5%. (b) The decrease is 100, and 100 ÷ 1250 = 0.08 = 8%. Both answers have the right size: a little more and a little less than the original."
+    },
+    {
+      "stable_key": "n3-04-check-money",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Quick check: a sale price",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A phone costs Rp2400000. In a sale, the price is reduced by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Find the sale price, in rupiah. Type the number only, without \"Rp\", spaces, commas or dots, for example 15000."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "2040000",
+        "canonical_latex": "2040000",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": " of 2400000 is 240000, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5\\%"
+        },
+        {
+          "type": "text",
+          "text": " is 120000. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\%"
+        },
+        {
+          "type": "text",
+          "text": " is 360000. The sale price is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2400000 - 360000 = 2040000"
+        },
+        {
+          "type": "text",
+          "text": " rupiah. Or: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.85 \\times 2400000 = 2040000"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 2760000, which adds the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Another is 360000, which is only the reduction."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-04-successive",
+      "position": 7,
+      "type": "explanation",
+      "title": "One change after another",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When there are two changes, the second percentage is of the new amount, not of the original.\n\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n3-lesson-04-up-down"
+        },
+        {
+          "type": "text",
+          "text": "A price of Rp50000 goes up by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " and then comes down by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": ". The chart shows the prices in thousands of rupiah, with the value on each bar: 50, 60 and 48."
+        },
+        {
+          "type": "display_math",
+          "latex": "50000 \\xrightarrow{\\times 1.2} 60000 \\xrightarrow{\\times 0.8} 48000"
+        },
+        {
+          "type": "text",
+          "text": "It does not come back to Rp50000. The decrease is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " of 60000, which is 12000. The increase was only "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " of 50000, which is 10000.\n\nMultiply the multipliers to get one overall multiplier (Lesson 3)."
+        },
+        {
+          "type": "display_math",
+          "latex": "1.2 \\times 0.8 = 0.96"
+        },
+        {
+          "type": "text",
+          "text": "The final price is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "96\\%"
+        },
+        {
+          "type": "text",
+          "text": " of the original. So the overall change is a decrease of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\% - 96\\% = 4\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWhy we do not add the percentages: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "+20\\%"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-20\\%"
+        },
+        {
+          "type": "text",
+          "text": " have different references (50000 and 60000), so they do not cancel.\n\nThe overall percentage change:\n• overall multiplier more than 1: an increase. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.04"
+        },
+        {
+          "type": "text",
+          "text": " means an increase of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n• overall multiplier less than 1: a decrease. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.96"
+        },
+        {
+          "type": "text",
+          "text": " means a decrease of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nThe order of the changes does not matter for the final amount: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.8 \\times 1.2"
+        },
+        {
+          "type": "text",
+          "text": " is also "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.96"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-04-example-3",
+      "position": 8,
+      "type": "worked_example",
+      "title": "Example 3: two changes to a price",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A pair of shoes costs Rp300000. The price goes up by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Later the new price is reduced by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Answer both parts.\n(a) Find the final price.\n(b) Find the overall percentage change from the original price."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) First change: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 300000 is 30000."
+            },
+            {
+              "type": "display_math",
+              "latex": "300000 + 30000 = 330000"
+            },
+            {
+              "type": "text",
+              "text": "Second change: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15\\%"
+            },
+            {
+              "type": "text",
+              "text": " of the new price, 330000. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10\\%"
+            },
+            {
+              "type": "text",
+              "text": " is 33000 and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5\\%"
+            },
+            {
+              "type": "text",
+              "text": " is 16500, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15\\%"
+            },
+            {
+              "type": "text",
+              "text": " is 49500."
+            },
+            {
+              "type": "display_math",
+              "latex": "330000 - 49500 = 280500"
+            },
+            {
+              "type": "text",
+              "text": "The final price is Rp280500."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The final price is less than the original, so this is a decrease."
+            },
+            {
+              "type": "display_math",
+              "latex": "300000 - 280500 = 19500, \\qquad \\frac{19500}{300000} = \\frac{65}{1000} = 6.5\\%"
+            },
+            {
+              "type": "text",
+              "text": "The overall change is a decrease of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6.5\\%"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15\\% - 10\\% = 5\\%"
+            },
+            {
+              "type": "text",
+              "text": ": the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15\\%"
+            },
+            {
+              "type": "text",
+              "text": " is of 330000, which is more than 300000."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Overall multiplier: 1.1 × 0.85 = 0.935. So the final price is 93.5% of the original, and 0.935 × 300000 = 280500. The decrease is 100% − 93.5% = 6.5%, which matches."
+    },
+    {
+      "stable_key": "n3-04-example-4",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 4: unknown amount, choose 100",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A number is decreased by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " and then increased by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Find the overall percentage change.\n(b) Does the answer change if the increase comes first?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The number is unknown, so choose 100 (Lesson 2)."
+            },
+            {
+              "type": "display_math",
+              "latex": "100 \\xrightarrow{-20\\%} 80 \\xrightarrow{+30\\%} 80 + 24 = 104"
+            },
+            {
+              "type": "inline_math",
+              "latex": "30\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 80 is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 8 = 24"
+            },
+            {
+              "type": "text",
+              "text": ". The final number is 104, so the overall change is an increase of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4\\%"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy choose 100: the overall percentage change is the same for any starting number, and 100 makes the percentage easy to read."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Increase first:"
+            },
+            {
+              "type": "display_math",
+              "latex": "100 \\xrightarrow{+30\\%} 130 \\xrightarrow{-20\\%} 130 - 26 = 104"
+            },
+            {
+              "type": "text",
+              "text": "The same answer. Multiplying gives the same result in any order: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.8 \\times 1.3 = 1.3 \\times 0.8 = 1.04"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Overall multiplier: 0.8 × 1.3 = 1.04, which is 104%, an increase of 4%. Try another start, 50: 50 → 40 → 52. And 52 − 50 = 2, which is 4% of 50."
+    },
+    {
+      "stable_key": "n3-04-check-successive",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: two changes",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A number is increased by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " and then decreased by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25\\%"
+        },
+        {
+          "type": "text",
+          "text": ". By what percentage has the number decreased overall? Enter the number. You may type the % sign, for example 25 or 25%."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "10",
+        "canonical_latex": "10\\%",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%",
+            "percent"
+          ],
+          "required": true
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Choose 100. After "
+        },
+        {
+          "type": "inline_math",
+          "latex": "+20\\%"
+        },
+        {
+          "type": "text",
+          "text": " it is 120. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25\\%"
+        },
+        {
+          "type": "text",
+          "text": " of 120 is 30, so after "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-25\\%"
+        },
+        {
+          "type": "text",
+          "text": " it is 90. The number went from 100 to 90, a decrease of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Or: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.2 \\times 0.75 = 0.9"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 5%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25\\% - 20\\%"
+        },
+        {
+          "type": "text",
+          "text": ", which ignores that the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25\\%"
+        },
+        {
+          "type": "text",
+          "text": " is of 120. Another is 90, which is the final number as a percentage of the original, not the decrease."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-04-points",
+      "position": 11,
+      "type": "explanation",
+      "title": "Percentage points",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sometimes the quantity that changes is itself a percentage, such as a pass rate. Then there are two different changes.\n• The change in percentage points is the difference between the two percentages.\n• The percentage change compares that difference with the original percentage (Lesson 2).\n\nFor example, a pass rate goes from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "40\\%"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50\\%"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "50 - 40 = 10 \\text{ percentage points}, \\qquad \\frac{10}{40} = 25\\% \\text{ increase in the pass rate}"
+        },
+        {
+          "type": "text",
+          "text": "Both are correct. They describe the same change in two different ways. \"The pass rate rose by 10 percentage points\" gives the difference. \"The pass rate rose by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25\\%"
+        },
+        {
+          "type": "text",
+          "text": "\" compares the difference with the original rate, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "40\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWhy we need the word \"points\": \"rose by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": "\" would mean "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": " of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "40\\%"
+        },
+        {
+          "type": "text",
+          "text": ", which gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "44\\%"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50\\%"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-04-example-5",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 5: percentage points and real numbers",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In 2024, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30\\%"
+        },
+        {
+          "type": "text",
+          "text": " of the 500 students in a school were in a sports club. In 2025, the school had 600 students, and the percentage in a sports club rose by 5 percentage points.\n(a) What percentage of the students were in a sports club in 2025?\n(b) Find the percentage increase in the number of students in a sports club."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) 5 percentage points more than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30\\%"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30\\% + 5\\% = 35\\%"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30\\% \\times 1.05"
+            },
+            {
+              "type": "text",
+              "text": ": \"percentage points\" means add the points to the rate."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Work out the real numbers."
+            },
+            {
+              "type": "display_math",
+              "latex": "2024: \\ 30\\% \\text{ of } 500 = 150, \\qquad 2025: \\ 35\\% \\text{ of } 600 = 210"
+            },
+            {
+              "type": "inline_math",
+              "latex": "35\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 600: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10\\%"
+            },
+            {
+              "type": "text",
+              "text": " is 60, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "35\\% = 3.5 \\times 60 = 210"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -117,22 +1384,137 @@
           "content": [
             {
               "type": "text",
-              "text": "The final price is S$372.60."
+              "text": "The increase is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "210 - 150 = 60"
+            },
+            {
+              "type": "text",
+              "text": " students. Compare it with 2024."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{60}{150} = \\frac{2}{5} = 40\\%"
+            },
+            {
+              "type": "text",
+              "text": "Why the number rose by more than the rate: the school also grew, from 500 to 600."
             }
           ]
         }
       ],
-      "verification_note": "The overall multiplier is 1.15 \u00d7 0.90 = 1.035, so the final price is 3.5% above S$360: 360 \u00d7 1.035 = 372.6."
+      "verification_note": "40% of 150 is 60, and 150 + 60 = 210. Check (a): 210 ÷ 600 = 0.35 = 35%, which is 5 points more than 150 ÷ 500 = 0.3 = 30%."
     },
     {
-      "stable_key": "percentage-point-example",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: percentage points and relative change",
+      "stable_key": "n3-04-check-points",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: percentage points",
       "prompt": [
         {
           "type": "text",
-          "text": "A success rate rises from 48% to 60%. State the rise in percentage points and as a percentage of the original rate."
+          "text": "The percentage of students who walk to school falls from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "45\\%"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "36\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Find the percentage decrease in this rate. (This is not the change in percentage points.) Enter the number. You may type the % sign, for example 25 or 25%."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "20",
+        "canonical_latex": "20\\%",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%",
+            "percent"
+          ],
+          "required": true
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The change is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "45 - 36 = 9"
+        },
+        {
+          "type": "text",
+          "text": " percentage points. Compare it with the original rate, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "45\\%"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{9}{45} = \\frac{1}{5} = 20\\%"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 9, which is the change in percentage points. Another is 25%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{9}{36}"
+        },
+        {
+          "type": "text",
+          "text": ", which uses the new rate as the reference."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-04-example-6",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): find the second change",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A shop raises the price of a bag by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Later it reduces the new price, and the final price is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": " less than the original price.\n(a) By what percentage did the shop reduce the new price?\n(b) Later the shop wants to raise the final price back to the original price. By what percentage must it raise the final price? Give your answer correct to 1 decimal place."
         }
       ],
       "steps": [
@@ -141,11 +1523,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Subtract the rates for the percentage-point change."
+              "text": "(a) Choose 100 for the original price."
             },
             {
               "type": "display_math",
-              "latex": "60\\%-48\\%=12\\text{ percentage points}"
+              "latex": "\\text{original} = 100, \\qquad \\text{after } +25\\% = 125, \\qquad \\text{final} = 100 - 10 = 90"
+            },
+            {
+              "type": "text",
+              "text": "The reduction is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "125 - 90 = 35"
+            },
+            {
+              "type": "text",
+              "text": ". Its reference is the new price, 125."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{35}{125} = \\frac{7}{25} = \\frac{28}{100} = 28\\%"
+            },
+            {
+              "type": "text",
+              "text": "Why not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "25\\% + 10\\% = 35\\%"
+            },
+            {
+              "type": "text",
+              "text": ": the 35 is compared with 125, not with 100."
             }
           ]
         },
@@ -154,65 +1564,827 @@
           "content": [
             {
               "type": "text",
-              "text": "Compare that difference with the original 48%."
+              "text": "(b) Now the price goes from 90 back to 100. The increase is 10, and its reference is the final price, 90."
             },
             {
               "type": "display_math",
-              "latex": "\\frac{12}{48}\\times100\\%=25\\%"
+              "latex": "\\frac{10}{90} = \\frac{1}{9} = 11.111\\ldots\\% \\approx 11.1\\%"
+            },
+            {
+              "type": "text",
+              "text": "By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100 \\div 9 = 11"
+            },
+            {
+              "type": "text",
+              "text": " remainder 1, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1 \\div 9 = 0.111\\ldots"
+            },
+            {
+              "type": "text",
+              "text": "\nWhy not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10\\%"
+            },
+            {
+              "type": "text",
+              "text": ": the price fell by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10\\%"
+            },
+            {
+              "type": "text",
+              "text": " of the original, 100. Going back up, the reference is the smaller price, 90, so the percentage is bigger."
             }
           ]
         }
       ],
-      "verification_note": "The direct 12-point rise and the 25% relative increase answer different questions: 25% of 48 is 12."
+      "verification_note": "(a) Overall multiplier: 1.25 × 0.72 = 0.9, and 0.9 is 10% less than 1. (b) 90 × (1 + 1/9) = 90 + 10 = 100, the original. With a real price of Rp200000: 250000, then 28% off gives 250000 − 70000 = 180000, which is 10% less than 200000."
     },
     {
-      "stable_key": "percentage-change-recall",
-      "position": 5,
+      "stable_key": "n3-04-mistakes",
+      "position": 15,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: adding the percentage as a number.\nWrong working: \"Increase 360 by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\%"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360 + 15 = 375"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: you must add "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\%"
+        },
+        {
+          "type": "text",
+          "text": " of 360, which is 54. The answer is 414.\nHow to spot it: find the change first and write it down.\n\nMistake 2: the wrong multiplier.\nWrong working: \"Increase by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5\\%"
+        },
+        {
+          "type": "text",
+          "text": ": multiply by 1.5.\" Or \"Decrease by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\%"
+        },
+        {
+          "type": "text",
+          "text": ": multiply by 0.15.\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5\\%"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.05"
+        },
+        {
+          "type": "text",
+          "text": ", so the multiplier is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.05"
+        },
+        {
+          "type": "text",
+          "text": ". Multiplying by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.15"
+        },
+        {
+          "type": "text",
+          "text": " gives only the decrease. The new amount is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "85\\%"
+        },
+        {
+          "type": "text",
+          "text": ", so multiply by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.85"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: a small increase gives a multiplier just above 1. A decrease gives a multiplier below 1.\n\nMistake 3: giving the change instead of the new amount.\nWrong working: \"Decrease 320 by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\%"
+        },
+        {
+          "type": "text",
+          "text": ": the answer is 48.\"\nWhy it is wrong: 48 is the decrease. The new amount is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "320 - 48 = 272"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: read the question again. \"Increase\" or \"decrease\" asks for the new amount.\n\nMistake 4: adding the percentages of two changes.\nWrong working: \"Up "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": ", then down "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": ", so no change.\"\nWhy it is wrong: the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " down is of the bigger amount. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.2 \\times 0.8 = 0.96"
+        },
+        {
+          "type": "text",
+          "text": ", a decrease of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: choose 100 and do each change in turn.\n\nMistake 5: using the original for the second change.\nWrong working: \"Rp300000 up "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": " is 330000. Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\%"
+        },
+        {
+          "type": "text",
+          "text": " of 300000 is 45000, so the final price is 285000.\"\nWhy it is wrong: the second change is of the new price, 330000. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\%"
+        },
+        {
+          "type": "text",
+          "text": " of 330000 is 49500, so the final price is Rp280500.\nHow to spot it: after each change, the new amount becomes the reference.\n\nMistake 6: mixing up percentage points and percentage change.\nWrong working: \"The pass rate went from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "40\\%"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50\\%"
+        },
+        {
+          "type": "text",
+          "text": ", so it rose by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: it rose by 10 percentage points. As a percentage change it rose by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{10}{40} = 25\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: when both numbers are percentages, say \"points\" for the difference.\n\nMistake 7: the wrong sign or size of the overall change.\nWrong working: \"The overall multiplier is 0.935, so the overall change is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "93.5\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.935"
+        },
+        {
+          "type": "text",
+          "text": " means the final amount is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "93.5\\%"
+        },
+        {
+          "type": "text",
+          "text": " of the original. The change is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\% - 93.5\\% = 6.5\\%"
+        },
+        {
+          "type": "text",
+          "text": ", a decrease.\nHow to spot it: the change is the distance from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Say \"increase\" or \"decrease\".\n\nMistake 8: going back with the same percentage.\nWrong working: \"The price fell by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": ", so a rise of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": " brings it back.\"\nWhy it is wrong: 100 falls to 90. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": " of 90 is only 9, so it rises to 99. To get back to 100, it must rise by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{10}{90} \\approx 11.1\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: check with 100 and the real numbers."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-04-exam-tips",
+      "position": 16,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Increase by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p\\%"
+        },
+        {
+          "type": "text",
+          "text": "\" or \"decrease by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p\\%"
+        },
+        {
+          "type": "text",
+          "text": "\": the original is the reference, and the answer is the new amount.\n• \"Increase to\" gives the new amount itself: \"increase to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "120\\%"
+        },
+        {
+          "type": "text",
+          "text": " of the price\".\n• \"Then\" means the next change uses the new amount.\n• \"Overall percentage change\": compare the final amount with the original. Say whether it is an increase or a decrease.\n• \"Percentage points\": the difference between two percentages.\n\nLayout. Write each step on its own line: \"original =\", \"change =\", \"new =\". For two changes, write an arrow for each change, for example "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100 \\to 80 \\to 104"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nCheck your answer by hand:\n1. An increase gives more than the original. A decrease gives less.\n2. Find the change from your answer and divide it by the original. You must get the percentage in the question.\n3. For two changes, multiply the multipliers and compare with your final amount.\n4. For unknown amounts, choose 100. Then the final number is the final percentage.\n\nTyping answers. Type an amount as a number only, for example 67200, without \"Rp\", spaces, commas or dots. Type a percentage with or without the % sign, for example 10 or 10%."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-04-check-challenge",
+      "position": 17,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Challenge check: a change and then an amount",
       "prompt": [
         {
           "type": "text",
-          "text": "Decrease 180 by 15%."
+          "text": "A tank holds 500 litres of water. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " of the water is used. Then 60 litres are added. Find the overall percentage decrease in the water in the tank. Enter the number. You may type the % sign, for example 25 or 25%."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "153",
-        "canonical_latex": "153",
+        "canonical_answer": "8",
+        "canonical_latex": "8\\%",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%",
+            "percent"
+          ],
+          "required": true
+        }
       },
       "feedback": [
         {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
           "type": "text",
-          "text": "A decrease of 15% leaves 85%. Calculate 180 \u00d7 0.85 = 153."
+          "text": " of 500 is 100, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "500 - 100 = 400"
+        },
+        {
+          "type": "text",
+          "text": " litres are left. Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "400 + 60 = 460"
+        },
+        {
+          "type": "text",
+          "text": " litres. The overall decrease is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "500 - 460 = 40"
+        },
+        {
+          "type": "text",
+          "text": " litres, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{40}{500} = \\frac{8}{100} = 8\\%"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 8.7%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{40}{460}"
+        },
+        {
+          "type": "text",
+          "text": ", which uses the final amount as the reference. Another is 12%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{60}{500}"
+        },
+        {
+          "type": "text",
+          "text": ", which only looks at the litres added."
         }
       ]
     },
     {
-      "stable_key": "percentage-change-summary",
-      "position": 6,
+      "stable_key": "n3-04-summary",
+      "position": 18,
       "type": "summary",
-      "title": "Method checklist",
+      "title": "Summary: percentage increase and decrease on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Translate each change into a multiplier, multiply successive changes without early rounding, and distinguish a percentage-point difference from a percentage change relative to the starting rate."
+          "text": "The original is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Increase by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p\\%"
+        },
+        {
+          "type": "text",
+          "text": ": the new amount is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(100 + p)\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Decrease by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p\\%"
+        },
+        {
+          "type": "text",
+          "text": ": it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(100 - p)\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nTwo ways: find the change and add or take it away, or multiply by one multiplier. Increase 360 by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\%"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360 + 54 = 414"
+        },
+        {
+          "type": "text",
+          "text": ", or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.15 \\times 360 = 414"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nBy hand: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5\\%"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1\\%"
+        },
+        {
+          "type": "text",
+          "text": " pieces. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15\\% = 10\\% + 5\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nTwo changes: the second change is of the new amount. Multiply the multipliers. Up "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " then down "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.2 \\times 0.8 = 0.96"
+        },
+        {
+          "type": "text",
+          "text": ", an overall decrease of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nUnknown amounts: choose 100. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100 \\to 80 \\to 104"
+        },
+        {
+          "type": "text",
+          "text": " is an overall increase of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nPercentage points: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "40\\%"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50\\%"
+        },
+        {
+          "type": "text",
+          "text": " is 10 percentage points, but a "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25\\%"
+        },
+        {
+          "type": "text",
+          "text": " increase in the rate.\n\nWatch out for: adding the percentage as a number, wrong multipliers, giving the change instead of the new amount, adding the percentages of two changes, and points mixed up with per cent."
         }
       ]
     }
   ],
-  "assets": [],
+  "assets": [
+    {
+      "asset_key": "n3-lesson-04-up-down",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/n3-lesson-04-up-down-r3.svg",
+      "alt_text": "Bar chart of a price. Prices are in thousands of rupiah, and each bar shows its value. At the start the bar reaches 50, which is Rp50000. After a 20% increase it reaches 60, which is Rp60000. After a 20% decrease of the new price it reaches 48, which is Rp48000. That is less than the start.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "bar_chart",
+        "lesson_key": "n3-lesson-04",
+        "template": "bar_chart",
+        "inputs": {
+          "categories": [
+            "Start",
+            "Up 20%",
+            "Then down 20%"
+          ],
+          "values": [
+            50,
+            60,
+            48
+          ],
+          "y_max": 70,
+          "tick_step": 10,
+          "y_label": "Price (thousand rupiah)",
+          "title": "Up 20%, then down 20%",
+          "alt_text": "Bar chart of a price. Prices are in thousands of rupiah, and each bar shows its value. At the start the bar reaches 50, which is Rp50000. After a 20% increase it reaches 60, which is Rp60000. After a 20% decrease of the new price it reaches 48, which is Rp48000. That is less than the start.",
+          "show_values": true
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "bar-0",
+            "kind": "bar",
+            "value": "50",
+            "tag": "rect",
+            "geometry": {
+              "x": "129.333333",
+              "y": "185",
+              "width": "118",
+              "height": "200"
+            }
+          },
+          {
+            "key": "bar-1",
+            "kind": "bar",
+            "value": "60",
+            "tag": "rect",
+            "geometry": {
+              "x": "326",
+              "y": "145",
+              "width": "118",
+              "height": "240"
+            }
+          },
+          {
+            "key": "bar-2",
+            "kind": "bar",
+            "value": "48",
+            "tag": "rect",
+            "geometry": {
+              "x": "522.666667",
+              "y": "193",
+              "width": "118",
+              "height": "192"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "385",
+            "label": "0"
+          },
+          {
+            "key": "y:10",
+            "axis": "y",
+            "value": "10",
+            "position": "345",
+            "label": "10"
+          },
+          {
+            "key": "y:20",
+            "axis": "y",
+            "value": "20",
+            "position": "305",
+            "label": "20"
+          },
+          {
+            "key": "y:30",
+            "axis": "y",
+            "value": "30",
+            "position": "265",
+            "label": "30"
+          },
+          {
+            "key": "y:40",
+            "axis": "y",
+            "value": "40",
+            "position": "225",
+            "label": "40"
+          },
+          {
+            "key": "y:50",
+            "axis": "y",
+            "value": "50",
+            "position": "185",
+            "label": "50"
+          },
+          {
+            "key": "y:60",
+            "axis": "y",
+            "value": "60",
+            "position": "145",
+            "label": "60"
+          },
+          {
+            "key": "y:70",
+            "axis": "y",
+            "value": "70",
+            "position": "105",
+            "label": "70"
+          },
+          {
+            "key": "x:Start",
+            "axis": "x",
+            "value": "Start",
+            "position": "188.333333",
+            "label": "Start"
+          },
+          {
+            "key": "x:Up 20%",
+            "axis": "x",
+            "value": "Up 20%",
+            "position": "385",
+            "label": "Up 20%"
+          },
+          {
+            "key": "x:Then down 20%",
+            "axis": "x",
+            "value": "Then down 20%",
+            "position": "581.666667",
+            "label": "Then down 20%"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "y_min": 0.0,
+          "y_max": 70.0,
+          "tick_step": 10.0
+        }
+      },
+      "sha256": "2adf448164a8419e0eb421c4c10b351ca44ad471056d13a456ad32de669d5391",
+      "width": 720,
+      "height": 480
+    }
+  ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-12T02:00:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Awaiting Mathematics and editorial review."
+    "review_notes": "Revision 3: full lesson notes rewritten to the pilot standard (December 2026), building on N3 Lessons 1 to 3. Money is in rupiah (the old notes used Singapore dollars). Unknown amounts are handled by choosing 100, with no algebra. The check percentage-change-recall keeps its stable key with a new question. One diagram: a bar chart of a price that goes up by 20% and then down by 20%, drawn with the checked chart renderer. Awaiting founder approval and Mathematics and editorial review."
   }
 }

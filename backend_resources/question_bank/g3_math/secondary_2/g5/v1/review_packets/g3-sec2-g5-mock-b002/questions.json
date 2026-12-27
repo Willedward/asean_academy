@@ -802,7 +802,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "g5-l4-760",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -817,7 +817,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A solid cube has edges of 6 cm. A pyramid is cut out of it. The base of the pyramid is the top face of the cube, and its vertex is the centre of the bottom face."
+        "text": "A solid cuboid has a square top face with sides of 6 cm, and it is 4 cm high. A pyramid is cut out of it. The base of the pyramid is the top face of the cuboid, and its vertex is the centre of the bottom face."
       }
     ],
     "parts": [
@@ -836,8 +836,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "144",
-          "canonical_latex": "144",
+          "canonical_answer": "96",
+          "canonical_latex": "96",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -863,7 +863,7 @@
               },
               {
                 "type": "text",
-                "text": " and height 6 cm."
+                "text": " and height 4 cm."
               }
             ]
           },
@@ -872,7 +872,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Subtract its volume from the volume of the cube."
+                "text": "Subtract its volume from the volume of the cuboid."
               }
             ]
           }
@@ -883,11 +883,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Pyramid: "
+                "text": "Cuboid: "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{3}(36)(6)=72"
+                "latex": "6\\times6\\times4=144"
+              },
+              {
+                "type": "text",
+                "text": " cm³. Pyramid: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{3}\\times36\\times4=48"
               },
               {
                 "type": "text",
@@ -902,7 +910,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "216-72=144"
+                "latex": "144-48=96"
               }
             ],
             "mark_type": "A",
@@ -916,29 +924,27 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the total surface area of the solid that is left. Give your answer in the form "
-          },
-          {
-            "type": "inline_math",
-            "latex": "a+b\\sqrt{5}"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "Find the total surface area of the solid that is left, in cm²."
           }
         ],
         "marks": 4,
         "primary_outcome": "5.6",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "exact_surd",
-          "canonical_expression": "180+36\\sqrt{5}",
-          "canonical_latex": "180+36\\sqrt{5}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {}
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "192",
+          "canonical_latex": "192",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm²",
+            "accepted": [
+              "cm²"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -946,7 +952,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The solid keeps 5 faces of the cube. The top face is replaced by the 4 triangular faces of the pyramid."
+                "text": "The solid keeps 5 faces of the cuboid. The top face is replaced by the 4 triangular faces of the pyramid."
               }
             ]
           },
@@ -955,7 +961,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The height of each triangle runs from the centre of the bottom face to the middle of a top edge: 6 cm up and 3 cm across."
+                "text": "The height of each triangle runs from the centre of the bottom face to the middle of a top edge: 4 cm up and 3 cm across."
               }
             ]
           }
@@ -966,11 +972,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Five square faces: "
+                "text": "Bottom face and four side faces: "
               },
               {
                 "type": "inline_math",
-                "latex": "5\\times36=180"
+                "latex": "36+4\\times6\\times4=132"
               },
               {
                 "type": "text",
@@ -989,7 +995,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "\\sqrt{6^2+3^2}=\\sqrt{45}=3\\sqrt{5}"
+                "latex": "\\sqrt{4^2+3^2}=5"
               },
               {
                 "type": "text",
@@ -1008,7 +1014,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "4\\times\\frac{1}{2}\\times6\\times3\\sqrt{5}=36\\sqrt{5}"
+                "latex": "4\\times\\frac{1}{2}\\times6\\times5=60"
               },
               {
                 "type": "text",
@@ -1023,7 +1029,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "180+36\\sqrt{5}"
+                "latex": "132+60=192"
               }
             ],
             "mark_type": "A",
@@ -1044,7 +1050,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Changed on 25 Dec 2026 after the second maths audit: the solid is now a 6 x 6 x 4 cuboid so the slant height is a whole number (no surds); part (b) is now a number of cm². Needs re-approval before publishing again."
     }
   },
   {

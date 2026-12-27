@@ -683,7 +683,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 5,
+    "revision": 6,
     "stable_key": "n7-l4-501",
     "bank_key": "g3-sec2-n7-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -703,7 +703,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "An escalator moves downwards at a steady speed. Ann walks down the moving escalator, stepping at a steady rate, and steps on exactly 30 steps on her way from the top to the bottom. Ben walks down the same moving escalator, stepping at twice Ann's rate, and steps on exactly 40 steps. How many steps of the escalator are visible between the top and the bottom?"
+            "text": "An escalator moves downwards at a steady speed. Ann walks down the moving escalator, stepping at a steady rate, and steps on exactly 24 steps on her way from the top to the bottom. Ben walks down the same moving escalator, stepping at twice Ann's rate, and steps on exactly 36 steps. How many steps of the escalator are visible between the top and the bottom?"
           }
         ],
         "marks": 4,
@@ -712,8 +712,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "60",
-          "canonical_latex": "60",
+          "canonical_answer": "72",
+          "canonical_latex": "72",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -733,7 +733,7 @@
               },
               {
                 "type": "text",
-                "text": " be the number of visible steps and compare how far the escalator moves while Ann takes 30 steps."
+                "text": " be the number of visible steps and compare how far the escalator moves while Ann takes 24 steps."
               }
             ]
           },
@@ -789,7 +789,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "N=30+30r"
+                "latex": "N=24+24r"
               },
               {
                 "type": "text",
@@ -816,7 +816,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "N=40+40\\times\\frac{r}{2}=40+20r"
+                "latex": "N=36+36\\times\\frac{r}{2}=36+18r"
               },
               {
                 "type": "text",
@@ -830,8 +830,8 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "30+30r=40+20r\\;\\Rightarrow\\;r=1"
+                "type": "inline_math",
+                "latex": "24+24r=36+18r\\;\\Rightarrow\\;r=2"
               }
             ],
             "mark_type": "M",
@@ -842,7 +842,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "N=30+30=60"
+                "latex": "N=24+48=72"
               }
             ],
             "mark_type": "A",
@@ -866,7 +866,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
+      "review_notes": "Changed on 25 Dec 2026 after the second maths audit: numbers changed (24 and 36 steps) so it no longer repeats n4-l5-714(a). Needs re-approval before publishing again."
     }
   },
   {

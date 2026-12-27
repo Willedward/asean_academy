@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "n4-l4-009",
   "bank_key": "g3-sec1-n4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -11,7 +11,7 @@
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
-  "status": "published",
+  "status": "draft",
   "stem": [],
   "parts": [
     {
@@ -34,7 +34,13 @@
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "km/h",
+          "accepted": [
+            "km/h"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -142,7 +148,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "For a further 36 minutes a vehicle maintains the speed found in part (a). How far does it travel in kilometres?"
+          "text": "The whole journey took 1 hour 15 minutes. Find the length of each section, in km."
         }
       ],
       "primary_outcome": "4.1",
@@ -150,12 +156,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "36",
-        "canonical_latex": "36",
-        "unit": null,
+        "canonical_answer": "30",
+        "canonical_latex": "30",
+        "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "accepted_answers": []
+        "unit": {
+          "canonical": "km",
+          "accepted": [
+            "km"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -163,7 +175,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Distance is speed multiplied by elapsed time."
+              "text": "Use the average speed and the total time to find the total distance."
             }
           ]
         },
@@ -172,7 +184,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Express the new interval as a fraction of an hour."
+              "text": "1 hour 15 minutes is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{4}"
+            },
+            {
+              "type": "text",
+              "text": " hours."
             }
           ]
         }
@@ -185,11 +205,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Distance is speed multiplied by elapsed time."
+              "text": "Total distance "
             },
             {
               "type": "inline_math",
-              "latex": "60\\times 36/60"
+              "latex": "=48\\times\\frac{5}{4}=60"
+            },
+            {
+              "type": "text",
+              "text": " km."
             }
           ]
         },
@@ -199,8 +223,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "36"
+              "type": "display_math",
+              "latex": "\\frac{60}{2}=30"
             }
           ]
         }
@@ -220,8 +244,8 @@
     ],
     "created_at": "2026-10-12T04:28:30.210410Z",
     "authored_by": "Codex",
-    "reviewed_at": "2026-12-14T14:44:04.909183+00:00",
-    "reviewed_by": "NextScholar content review",
-    "review_notes": "Subject and editorial approvals are recorded in Content review."
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Changed on 25 Dec 2026 after the second maths audit: part (b) is now part of the story (the length of each section) instead of a filler part; units declared. Needs re-approval before publishing again."
   }
 }

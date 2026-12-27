@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "g2-l4-520",
   "bank_key": "g3-sec2-g2-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -99,7 +99,13 @@
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -164,7 +170,23 @@
             },
             {
               "type": "text",
-              "text": ", then complete the square."
+              "text": ". For which two values of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x(12-x)"
+            },
+            {
+              "type": "text",
+              "text": " equal to 0?"
             }
           ]
         }
@@ -242,8 +264,44 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x(12-x)=36-(x-6)^2\\le36"
+              "type": "inline_math",
+              "latex": "x(12-x)"
+            },
+            {
+              "type": "text",
+              "text": " is 0 at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=0"
+            },
+            {
+              "type": "text",
+              "text": " and at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=12"
+            },
+            {
+              "type": "text",
+              "text": ", and its values are symmetric about the middle, so it is greatest at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=6"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6\\times6=36"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -289,6 +347,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
+    "review_notes": "Changed on 25 Dec 2026 after the second maths audit: the greatest CF is found by symmetry (x(12-x) is 0 at x=0 and x=12), not by completing the square; units the prompt asks for are now declared, so a typed unit is accepted. Needs re-approval before publishing again."
   }
 }

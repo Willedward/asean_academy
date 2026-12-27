@@ -118,7 +118,7 @@ def test_exact_content_revisions_are_required_even_when_database_exists(monkeypa
         check_content(database(catalogue, without_sec2), catalogue)
     # A healthy database with an older lesson must not report ready.
     missing_lesson = [row for row in rows if row[1] != "n1-lesson-01"]
-    with pytest.raises(ContentSyncError, match="lesson:n1-lesson-01:r2"):
+    with pytest.raises(ContentSyncError, match=r"lesson:n1-lesson-01:r\d+"):
         check_content(database(catalogue, missing_lesson), catalogue)
 
 

@@ -1059,7 +1059,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "n4-l4-001",
     "bank_key": "g3-sec1-n4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1070,7 +1070,7 @@
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -1093,7 +1093,13 @@
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "km/h",
+            "accepted": [
+              "km/h"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -1228,7 +1234,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "For a further 18 minutes a vehicle maintains the speed found in part (a). How far does it travel in kilometres?"
+            "text": "The complete trip took 1 hour 40 minutes. How far apart are Town A and Town B, in km?"
           }
         ],
         "marks": 2,
@@ -1237,12 +1243,18 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "108/5",
-          "canonical_latex": "\\frac{108}{5}",
+          "canonical_answer": "60",
+          "canonical_latex": "60",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "km",
+            "accepted": [
+              "km"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -1250,7 +1262,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Distance is speed multiplied by elapsed time."
+                "text": "Use the average speed from part (a) and the total time to find the total distance."
               }
             ]
           },
@@ -1259,7 +1271,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Express the new interval as a fraction of an hour."
+                "text": "1 hour 40 minutes is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{5}{3}"
+              },
+              {
+                "type": "text",
+                "text": " hours, and the trip goes there and back."
               }
             ]
           }
@@ -1270,11 +1290,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Distance is speed multiplied by elapsed time."
+                "text": "Total distance "
               },
               {
                 "type": "inline_math",
-                "latex": "72\\times 18/60"
+                "latex": "=72\\times\\frac{5}{3}=120"
+              },
+              {
+                "type": "text",
+                "text": " km."
               }
             ],
             "mark_type": "M",
@@ -1284,8 +1308,8 @@
             "position": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "\\frac{108}{5}"
+                "type": "display_math",
+                "latex": "\\frac{120}{2}=60"
               }
             ],
             "mark_type": "A",
@@ -1307,9 +1331,9 @@
       ],
       "created_at": "2026-10-12T01:23:34.602648Z",
       "authored_by": "Codex",
-      "reviewed_at": "2026-12-14T14:38:44.910549Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Changed on 25 Dec 2026 after the second maths audit: part (b) is now part of the story (the distance between the towns) instead of a filler part; units declared. Needs re-approval before publishing again."
     }
   },
   {
@@ -1325,7 +1349,7 @@
     "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -1502,9 +1526,9 @@
       ],
       "created_at": "2026-10-12T01:23:34.602648Z",
       "authored_by": "Codex",
-      "reviewed_at": "2026-12-14T14:38:44.910549Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -2168,7 +2192,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -2323,9 +2347,9 @@
       ],
       "created_at": "2026-10-12T01:23:34.602648Z",
       "authored_by": "Codex",
-      "reviewed_at": "2026-12-14T14:38:44.910549Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -2341,7 +2365,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -2425,9 +2449,9 @@
       ],
       "created_at": "2026-10-12T01:23:34.602648Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-14T14:38:44.910549Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -2443,7 +2467,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -2527,9 +2551,9 @@
       ],
       "created_at": "2026-10-12T01:23:34.602648Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-14T14:38:44.910549Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -2545,7 +2569,7 @@
     "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -2640,9 +2664,9 @@
       ],
       "created_at": "2026-10-12T01:23:34.602648Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-14T14:38:44.910549Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -2658,7 +2682,7 @@
     "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -2791,9 +2815,9 @@
       ],
       "created_at": "2026-10-12T01:23:34.602648Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-14T14:38:44.910549Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -3173,7 +3197,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -3328,9 +3352,9 @@
       ],
       "created_at": "2026-10-12T01:23:34.602648Z",
       "authored_by": "Codex",
-      "reviewed_at": "2026-12-14T14:38:44.910549Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -3346,7 +3370,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [
       {
         "type": "text",
@@ -3547,9 +3571,9 @@
       ],
       "created_at": "2026-12-07T12:00:00+08:00",
       "authored_by": "Claude",
-      "reviewed_at": "2026-12-14T14:38:44.910549Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -3678,7 +3702,7 @@
     "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -3855,9 +3879,9 @@
       ],
       "created_at": "2026-10-12T01:23:34.602648Z",
       "authored_by": "Codex",
-      "reviewed_at": "2026-12-14T14:38:44.910549Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   }
 ]

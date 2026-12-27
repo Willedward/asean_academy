@@ -180,7 +180,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "s1-l5-708",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -227,7 +227,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Imagine two entries per pupil."
+                "text": "Let "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c"
+              },
+              {
+                "type": "text",
+                "text": " pupils attend one, two and three workshops. Write one equation for the pupils and one for the entries."
               }
             ]
           },
@@ -236,7 +260,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Those attending one and three make opposite adjustments."
+                "text": "Subtract the pupil equation from the entry equation, then use "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=2c"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -246,19 +278,97 @@
             "position": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "a+b+c=30"
+              },
+              {
                 "type": "text",
-                "text": "Compared with 60, the deficit is 2. Each group of two singles and one triple produces a deficit of one."
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a+2b+3c=58"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=2c"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
-            "mark_value": 3
+            "mark_value": 1
           },
           {
             "position": 2,
             "content": [
               {
                 "type": "text",
-                "text": "Thus 2 pupils attend all three."
+                "text": "Subtracting the first equation from the second: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b+2c=28"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "With "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=2c"
+              },
+              {
+                "type": "text",
+                "text": ", the first equation gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b=30-3c"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "30-3c+2c=28"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "c=2"
+              },
+              {
+                "type": "text",
+                "text": ": 2 pupils attend all three."
               }
             ],
             "mark_type": "A",
@@ -275,7 +385,7 @@
             "text": "How many attend exactly two?"
           }
         ],
-        "marks": 2,
+        "marks": 1,
         "primary_outcome": "1.1",
         "secondary_outcomes": [],
         "response": {
@@ -314,18 +424,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "There are 4 singles and 2 triples."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
+                "text": "There are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2\\times2=4"
+              },
               {
                 "type": "text",
-                "text": "That leaves 30 − 6 = 24."
+                "text": " singles, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "30-4-2=24"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -342,7 +457,7 @@
             "text": "How many entries come from pupils attending exactly two workshops?"
           }
         ],
-        "marks": 3,
+        "marks": 1,
         "primary_outcome": "1.1",
         "secondary_outcomes": [],
         "response": {
@@ -381,18 +496,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Double the 24 pupils."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 2
-          },
-          {
-            "position": 2,
-            "content": [
+                "text": "Each attends two workshops: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2\\times24=48"
+              },
               {
                 "type": "text",
-                "text": "They contribute 48 entries."
+                "text": " entries."
               }
             ],
             "mark_type": "A",
@@ -401,7 +513,7 @@
         ]
       }
     ],
-    "total_marks": 9,
+    "total_marks": 6,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -413,7 +525,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
+      "review_notes": "Changed on 25 Dec 2026 after the second maths audit: marks now fit the work: (b) and (c) are one step each (1 mark); part (a) solution rewritten with equations. Needs re-approval before publishing again."
     }
   },
   {
@@ -813,7 +925,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "s1-l4-711",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -919,7 +1031,13 @@
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "°",
+            "accepted": [
+              "°"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -987,7 +1105,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
+      "review_notes": "Changed on 25 Dec 2026 after the second maths audit: units the prompt asks for are now declared, so a typed unit is accepted. Needs re-approval before publishing again."
     }
   },
   {

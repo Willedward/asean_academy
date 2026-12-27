@@ -172,10 +172,8 @@ def test_integrated_secondary_2_g5_lesson_meets_the_depth_and_asset_gates(reposi
 
 
 def test_integrated_secondary_2_n5_lessons_meet_the_depth_gate(repository_root):
-    lesson_root = (
-        repository_root
-        / "backend_resources/courses/g3_math/secondary_2/g2/v1/lessons"
-    )
+    course_root = repository_root / "backend_resources/courses/g3_math/secondary_2/g2/v1"
+    lesson_root = course_root / "lessons"
     lesson_paths = sorted(lesson_root.glob("n5-*.json"))
 
     assert [path.stem for path in lesson_paths] == [
@@ -187,7 +185,17 @@ def test_integrated_secondary_2_n5_lessons_meet_the_depth_gate(repository_root):
         assert lesson.position == position
         assert lesson.outcomes == [f"5.{position + 8}"]
         assert lesson_note_depth_shortfalls(lesson) == []
-        assert lesson.assets == []
+        # Only the expansion, identities and quadratic lessons have a teaching diagram: the grid.
+        expected_assets = {
+            "n5-lesson-09": ["n5-lesson-09-grid"],
+            "n5-lesson-12": ["n5-lesson-12-square-grid"],
+            "n5-lesson-14": ["n5-lesson-14-split-grid"],
+        }.get(lesson.stable_key, [])
+        assert [asset.asset_key for asset in lesson.assets] == expected_assets
+        for asset in lesson.assets:
+            asset_path = course_root / asset.path
+            assert asset_path.is_file()
+            assert hashlib.sha256(asset_path.read_bytes()).hexdigest() == asset.sha256
 
 
 def test_integrated_secondary_2_n6_lessons_meet_the_depth_and_asset_gates(repository_root):
