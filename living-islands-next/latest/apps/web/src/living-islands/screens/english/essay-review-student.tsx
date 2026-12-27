@@ -13,6 +13,7 @@
  *   waiting   where the essay is now (quick checks, AI feedback, checking the feedback)
  *   failed    the feedback failed its checks twice: nothing is shown, the try is given back, what to do instead
  *   hold      the kind message when the safety check stops an essay: it isn't sent to AI, talk to an adult you trust
+ *   mine, limit, paused, slow   the states added 16 Dec 2026, drawn in essay-states-student.tsx
  * Targets: "english-essay:E6:review" (and :rewrite, :errors, :photo, :waiting, :failed, :hold), parsed in english-layer.tsx.
  * ---------------------------------------------------------------------------------------------- */
 import { useMemo, useState, type ReactNode } from "react";
@@ -31,11 +32,12 @@ import {
   checkRewrite, ERROR_CODES, errorLog, LEVEL_MAX, LEVEL_NAME, nextDrills, overallRange, rangeLabel, REWRITE_TRIES,
   type LevelRange, type ReviewComment, type RewriteCheck,
 } from "./essay-review-rules";
+import { LimitView, MyEssaysView, PausedView, SlowView } from "./essay-states-student";
 import { E, EC, TITLE_FONT } from "./english-ui";
 import { dk, dkText } from "../../lib/dark";
 
-export type ReviewScreen = "review" | "rewrite" | "errors" | "photo" | "waiting" | "failed" | "hold";
-export const REVIEW_SCREENS: ReviewScreen[] = ["review", "rewrite", "errors", "photo", "waiting", "failed", "hold"];
+export type ReviewScreen = "review" | "rewrite" | "errors" | "photo" | "waiting" | "failed" | "hold" | "mine" | "limit" | "paused" | "slow";
+export const REVIEW_SCREENS: ReviewScreen[] = ["review", "rewrite", "errors", "photo", "waiting", "failed", "hold", "mine", "limit", "paused", "slow"];
 
 const CARD = "flex flex-col gap-2 rounded-[20px] border-[3px] border-b-[6px] border-ns-dark bg-[#fffaf0] px-4 py-3.5";
 const SOFT = "rounded-[16px] border-2 border-[#efe4cc] bg-white px-4 py-3";
@@ -52,6 +54,8 @@ export function EssayReviewFlow({ code, start, stage, onClose, onAction }: {
   const focus = useFocusLook();
   const [view, setView] = useState<ReviewScreen>(start);
   const [rewriteMet, setRewriteMet] = useState(false);
+  const [noEssays, setNoEssays] = useState(false);
+  const mine = () => setView("mine");
   const C = (desk: string, comp: string) => (compact ? comp : desk);
 
   const close = <button type="button" className={GAME_BACK} onClick={onClose}>‹ Back to {code}</button>;
@@ -76,7 +80,16 @@ export function EssayReviewFlow({ code, start, stage, onClose, onAction }: {
   } else if (view === "waiting") {
     body = <WaitingView focus={focus} stage={stage} compact={compact} onClose={onClose} onDemo={() => setView("review")} />;
   } else if (view === "failed") {
-    body = <FailedView focus={focus} stage={stage} onClose={onClose} onErrors={() => setView("errors")} />;
+    body = <FailedView focus={focus} stage={stage} onClose={mine} onErrors={() => setView("errors")} onRetry={() => setView("waiting")} />;
+  } else if (view === "mine") {
+    body = <MyEssaysView head={head("My essays", close, "Essays")} empty={noEssays} onEmpty={() => setNoEssays((v) => !v)} onWrite={() => onAction(`english-essay:${code}`)}
+      onOpen={(s) => { if (s === "draft") onAction(`english-essay:${code}`); else setView(s === "ready" ? "review" : "waiting"); }} />;
+  } else if (view === "limit") {
+    body = <LimitView focus={focus} stage={stage} onMine={mine} onErrors={() => setView("errors")} />;
+  } else if (view === "paused") {
+    body = <PausedView focus={focus} stage={stage} onMine={mine} />;
+  } else if (view === "slow") {
+    body = <SlowView focus={focus} stage={stage} onMine={mine} onRetry={() => setView("waiting")} />;
   } else {
     body = <HoldView focus={focus} stage={stage} onClose={onClose} />;
   }
@@ -420,7 +433,7 @@ function WaitingView({ focus, stage, compact, onClose, onDemo }: { focus: boolea
 
 /* ---------- failed: the feedback didn't pass its checks, so nothing is shown ---------- */
 
-function FailedView({ focus, stage, onClose, onErrors }: { focus: boolean; stage: Stage; onClose: () => void; onErrors: () => void }) {
+function FailedView({ focus, stage, onClose, onErrors, onRetry }: { focus: boolean; stage: Stage; onClose: () => void; onErrors: () => void; onRetry: () => void }) {
   return (
     <div className="mx-auto flex w-full max-w-[560px] flex-col items-center gap-3 pt-8 text-center">
       {!focus && <HornbillPortrait stage={stage} size={100} />}
@@ -433,7 +446,8 @@ function FailedView({ focus, stage, onClose, onErrors }: { focus: boolean; stage
         </ul>
       </div>
       <div className="flex flex-wrap justify-center gap-2">
-        <button type="button" className={kb("", true)} onClick={onClose}>Back to my essays</button>
+        <button type="button" className={kb("", true)} onClick={onRetry}>Try again</button>
+        <button type="button" className={kb("g", true)} onClick={onClose}>Back to my essays</button>
         <button type="button" className={kb("g", true)} onClick={onErrors}>My error log</button>
       </div>
     </div>

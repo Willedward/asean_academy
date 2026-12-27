@@ -121,6 +121,7 @@ export function EnglishModulePage({ code, done, current, passed, stage, track = 
               <div className="flex flex-wrap gap-2">
                 <button type="button" className={kb("", true)} onClick={() => onAction(`english-essay:${code}`)}>Write an essay</button>
                 <button type="button" className={kb("g", true)} onClick={() => onAction(`english-essay:${code}:model`)}>Model essay</button>
+                <button type="button" className={kb("g", true)} onClick={() => onAction(`english-essay:${code}:mine`)}>My essays</button>
               </div>
             </div>
           ) : null}

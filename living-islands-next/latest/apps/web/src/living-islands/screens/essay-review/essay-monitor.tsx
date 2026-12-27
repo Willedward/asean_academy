@@ -26,7 +26,7 @@ const NOTES = { title: "Essay feedback monitor", items: [
   "For admins. It replaces the marking queue: AI writes the feedback and plain code checks it. No person checks an essay.",
   "The numbers are samples. Essay feedback isn't switched on yet; it has to pass the release gate first.",
   "Use the three buttons on the overview to see it before release, running, and stopped by itself.",
-  "Open question: who, if anyone, is told when the safety check stops an essay.",
+  "When the safety check stops an essay, the student sees a kind message. No alert is sent to the team (Alvaro, 16 Dec 2026).",
 ] };
 
 type Phase = "before" | "running" | "stopped";
@@ -195,11 +195,10 @@ function Safety() {
           <li>this page shows only that it happened, never the words</li>
         </ul>
       </section>
-      <section className={B.card} aria-label="Needs a decision">
-        <span className={`${PILL} bg-[#fdf3e0] text-[#7a5208]`}>Needs a decision</span>
-        <h2 className={B.h2}>Who is told?</h2>
-        <p>Nobody is told yet. We suggest one named adult on the team gets an alert the same day. That is about safety, not marking.</p>
-        <p className={B.fine}>Until this is decided, the student message must not promise that someone will read the essay.</p>
+      <section className={B.card} aria-label="No alert">
+        <h2 className={B.h2}>No alert is sent</h2>
+        <p>The app handles this by itself. It only counts how often it happens.</p>
+        <p className={B.fine}>The student message must not promise that someone will read the essay.</p>
       </section>
     </div>
   );
