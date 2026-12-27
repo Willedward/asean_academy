@@ -12,10 +12,17 @@ from test_admin import request
 from learning_api.config import Settings
 from learning_api.dependencies import current_learner
 from learning_api.identity import AuthenticatedLearner
+from learning_api import try_lesson as try_lesson_module
 from learning_api.main import create_app
 from learning_api.try_lesson import TOKEN_HEADER, TRY_PLANS
 
 pytestmark = pytest.mark.postgres
+
+
+@pytest.fixture(autouse=True)
+def _plan_content_counts_as_published(monkeypatch):
+    # Most of the plan is still draft; visitors only get published content (test_try_lesson.py).
+    monkeypatch.setattr(try_lesson_module, "_published", lambda item: True)
 
 
 @pytest.fixture
@@ -48,7 +55,7 @@ def _app(url):
     return create_app(settings)
 
 
-def _finish(app, level="sec1", read=("prime-factorisation", "factorise-360")):
+def _finish(app, level="sec1", read=("n1-01-prime-factorisation", "n1-01-example-3")):
     started = request(app, "POST", "/api/v1/try-lesson/start", json={"level": level, "lang": "id"})
     assert started.status_code == 201, started.text
     token = started.json()["token"]
@@ -77,7 +84,7 @@ def test_attempt_is_stored_without_the_token_or_answers_and_claimed_once(url):
     assert claimed.status_code == 200, claimed.text
     assert claimed.json()["counted"] is True and claimed.json()["sections_counted"] == 2
     progress = request(app, "GET", "/api/v1/lessons/n1-lesson-01/section-progress").json()
-    assert sorted(progress["completed_section_keys"]) == ["factorise-360", "prime-factorisation"]
+    assert sorted(progress["completed_section_keys"]) == ["n1-01-example-3", "n1-01-prime-factorisation"]
     with psycopg.connect(url) as connection:
         assert connection.execute(
             "select count(*) from guest_lesson_attempts where student_id = %s and status = 'claimed'",

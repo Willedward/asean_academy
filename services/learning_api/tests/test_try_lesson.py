@@ -11,6 +11,7 @@ from test_admin import request
 from learning_api.config import Settings
 from learning_api.dependencies import current_learner
 from learning_api.identity import AuthenticatedLearner
+from learning_api import try_lesson as try_lesson_module
 from learning_api.main import create_app
 from learning_api.try_lesson import (
     PLAN_VERSION,
@@ -21,6 +22,15 @@ from learning_api.try_lesson import (
 )
 
 LEARNER = "00000000-0000-4000-8000-0000000000aa"
+
+# The plan's lesson and most of its questions are still drafts; the flow tests below treat
+# them as published. test_drafts_are_never_served_to_visitors checks the real rule.
+_REAL_PUBLISHED = try_lesson_module._published
+
+
+@pytest.fixture(autouse=True)
+def _plan_content_counts_as_published(monkeypatch):
+    monkeypatch.setattr(try_lesson_module, "_published", lambda item: True)
 
 
 def _app(tmp_path, **overrides):
@@ -68,6 +78,30 @@ def test_each_plan_uses_its_own_lessons_sections_and_practice_pool(tmp_path, lev
     assert len(served.questions) == 3 and len(served.sections) == 2
 
 
+def test_drafts_are_never_served_to_visitors(tmp_path, monkeypatch):
+    monkeypatch.setattr(try_lesson_module, "_published", _REAL_PUBLISHED)
+    # The review site allows drafts for signed-in reviewers; a visitor still gets none.
+    app = _app(tmp_path, allow_draft_content=True)
+    catalogue = app.state.course_catalogue
+    questions = {question.stable_key: question for question in catalogue.all_questions}
+    for level, plan in TRY_PLANS.items():
+        report = catalogue.report_for_lesson(plan.lesson_key)
+        lesson = next(item for item in report.lessons if item.stable_key == plan.lesson_key)
+        drafts = lesson.status != "published" or any(
+            questions[key].status != "published" for key in plan.question_keys
+        )
+        response = request(app, "POST", "/api/v1/try-lesson/start", json={"level": level})
+        if drafts:
+            assert response.status_code == 503, response.text
+            assert response.json()["error"]["code"] == "try_lesson_unavailable"
+            assert "stem" not in response.text and "sections" not in response.json()
+        else:
+            assert response.status_code == 201, response.text
+    # Once everything in a plan is published, it is served.
+    monkeypatch.setattr(try_lesson_module, "_published", lambda item: True)
+    assert _start(app, "sec1").status_code == 201
+
+
 def test_closed_by_default(tmp_path):
     app = _app(tmp_path, try_lesson_enabled=False)
     response = request(app, "POST", "/api/v1/try-lesson/start", json={"level": "sec1"})
@@ -87,7 +121,8 @@ def test_start_sends_no_answers_solutions_or_hints(tmp_path):
     body = response.json()
     assert response.headers["cache-control"] == "private, no-store"
     assert body["lesson_key"] == "n1-lesson-01" and len(body["questions"]) == 3
-    text = response.text
+    # The timestamp and token are left out: an answer such as "17" can match the hour by chance.
+    text = json.dumps({key: value for key, value in body.items() if key not in {"expires_at", "token"}})
     served = served_plan(app.state.course_catalogue, "sec1")
     for question in served.questions.values():
         for part in question.parts:
@@ -133,7 +168,7 @@ def test_server_marks_answers_and_reveals_the_solution_only_after_answering(tmp_
     assert states[third]["solution"] is None
 
     result = request(app, "POST", "/api/v1/try-lesson/finish", headers={TOKEN_HEADER: token},
-                     json={"sections_read": ["prime-factorisation", "factorise-360", "not-a-section"]}).json()
+                     json={"sections_read": ["n1-01-prime-factorisation", "n1-01-example-3", "not-a-section"]}).json()
     assert result["questions_correct"] == 1 and result["first_try_correct"] == 1
     assert result["sections_read"] == 2 and result["claim_code"].startswith("NS-")
     assert result["lesson_practice_total"] == 10
@@ -163,7 +198,7 @@ def test_claim_adds_the_lesson_to_the_new_students_progress_once(tmp_path):
     app = _app(tmp_path)
     token = _start(app, "sec1", "id").json()["token"]
     result = request(app, "POST", "/api/v1/try-lesson/finish", headers={TOKEN_HEADER: token},
-                     json={"sections_read": ["prime-factorisation"]}).json()
+                     json={"sections_read": ["n1-01-prime-factorisation"]}).json()
     code = result["claim_code"]
 
     assert request(app, "POST", "/api/v1/try-lesson/claim", json={"claim_code": code}).status_code == 401
@@ -176,7 +211,7 @@ def test_claim_adds_the_lesson_to_the_new_students_progress_once(tmp_path):
         "status": "claimed", "lesson_key": "n1-lesson-01", "lesson_title": None, "counted": True,
         "sections_counted": 1, "reason": None, "lesson_href": "/lessons/n1-lesson-01"}
     progress = request(app, "GET", "/api/v1/lessons/n1-lesson-01/section-progress").json()
-    assert progress["completed_section_keys"] == ["prime-factorisation"]
+    assert progress["completed_section_keys"] == ["n1-01-prime-factorisation"]
     again = request(app, "POST", "/api/v1/try-lesson/claim", json={"claim_code": code}).json()
     assert again["status"] == "already_yours"
 

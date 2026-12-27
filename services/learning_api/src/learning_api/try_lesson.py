@@ -75,23 +75,26 @@ class TryPlan:
 
 
 # Change PLAN_VERSION whenever a plan changes, so old attempts are not marked against a new plan.
-PLAN_VERSION = "2026-12-25"
+PLAN_VERSION = "2026-12-28"
 TRY_PLANS: dict[str, TryPlan] = {
     # Sec 1 entry: the first lesson of the Level 1 course (Primes and prime factorisation). The method
     # and its worked example, then three questions of rising difficulty from the lesson's own pool.
-    # n1-l1-01 is skipped because it asks for 360, the number the worked example has just done.
+    # The lesson was rewritten (Dec 2026): the sections are now the index-notation explanation and
+    # Example 3 (4500 and 1386; Example 2 does 1260, which is question n1-l2-016).
     "sec1": TryPlan(
         course_key="g3-sec1-math",
         lesson_key="n1-lesson-01",
-        section_keys=("prime-factorisation", "factorise-360"),
+        section_keys=("n1-01-prime-factorisation", "n1-01-example-3"),
         question_keys=("n1-l2-03", "n1-l2-016", "n1-l3-011"),
     ),
     # Sec 3 entry: the first lesson of the Level 2 course (Congruent figures). The core method and its
     # first worked example, then three questions from the lesson's pool that need no diagram.
+    # The rewritten lesson (Dec 2026) put pictures in g2-21-method and g2-21-example, so the plan uses
+    # the picture-free method steps and Example 2 (order of the letters).
     "sec3": TryPlan(
         course_key="g3-sec2-math",
         lesson_key="g2-lesson-01",
-        section_keys=("g2-21-method", "g2-21-example"),
+        section_keys=("g2-21-method-steps", "g2-lesson-01-example-2"),
         question_keys=("g2-l2-501", "g2-l2-509", "g2-l2-508"),
     ),
 }
@@ -227,8 +230,15 @@ class ServedPlan:
     lesson_practice_total: int
 
 
+def _published(item) -> bool:
+    """Visitors who are not signed in only ever see published content, even on the review
+    site where drafts are allowed for signed-in reviewers."""
+    return getattr(item, "status", None) == "published"
+
+
 def served_plan(catalogue, level: str) -> ServedPlan:
-    """Check a plan against the real content and return what may be served. 503 if it no longer fits."""
+    """Check a plan against the real content and return what may be served. 503 if it no longer fits,
+    or if its lesson or any of its questions is not published yet."""
 
     plan = TRY_PLANS.get(level)
     if plan is None:
@@ -244,6 +254,8 @@ def served_plan(catalogue, level: str) -> ServedPlan:
         raise unavailable
     report = catalogue.report_for_lesson(plan.lesson_key)
     authored = next(item for item in report.lessons if item.stable_key == plan.lesson_key)
+    if not _published(authored):
+        raise unavailable
     by_key = {section.stable_key: section for section in authored.sections}
     if any(key not in by_key for key in plan.section_keys):
         raise unavailable
@@ -268,7 +280,7 @@ def served_plan(catalogue, level: str) -> ServedPlan:
         question = all_questions.get(key)
         if key not in pool_keys or question is None or question.assets:
             raise unavailable
-        if question.status != "published" and not catalogue.allow_drafts:
+        if not _published(question):
             raise unavailable
         questions[key] = question
     unit = next(
