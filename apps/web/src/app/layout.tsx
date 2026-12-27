@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 
+import { ForgetTryLessonOnSignOut } from "@/components/try-lesson/forget-on-sign-out";
+
 import "katex/dist/katex.min.css";
 import "./globals.css";
 
@@ -27,6 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={figtree.variable} suppressHydrationWarning>
+        <ForgetTryLessonOnSignOut />
         {children}
       </body>
     </html>
