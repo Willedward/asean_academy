@@ -97,16 +97,16 @@ function Chevron({ open, back }: { open?: boolean; back?: boolean }) {
 }
 
 /** How the question went for this learner: an empty ring, a teal tick, a coral cross or a half ring. */
+const PROGRESS_MARK: Record<QuestionBankItem["progress"], (base: string, label: string) => ReactNode> = {
+  correct: (base, label) => <span className={`${base} bg-[var(--qb-teal-soft)] text-[var(--qb-teal)]`} title={label}><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg></span>,
+  missed: (base, label) => <span className={`${base} bg-[var(--qb-coral-soft)] text-[var(--qb-coral)]`} title={label}><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M4 4l8 8M12 4l-8 8" /></svg></span>,
+  tried: (base, label) => <span className={`${base} border-2 border-[var(--qb-teal)]`} title={label}><span className="size-2 rounded-full bg-[var(--qb-teal)]" /></span>,
+  not_tried: (base, label) => <span className={`${base} border-2 border-[var(--qb-line-strong)]`} title={label} />,
+};
+
 function ProgressMark({ progress }: { progress: QuestionBankItem["progress"] }) {
-  const label = PROGRESS_LABEL[progress];
   const base = "flex size-7 flex-none items-center justify-center rounded-full";
-  if (progress === "correct")
-    return <span className={`${base} bg-[var(--qb-teal-soft)] text-[var(--qb-teal)]`} title={label}><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg></span>;
-  if (progress === "missed")
-    return <span className={`${base} bg-[var(--qb-coral-soft)] text-[var(--qb-coral)]`} title={label}><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M4 4l8 8M12 4l-8 8" /></svg></span>;
-  if (progress === "tried")
-    return <span className={`${base} border-2 border-[var(--qb-teal)]`} title={label}><span className="size-2 rounded-full bg-[var(--qb-teal)]" /></span>;
-  return <span className={`${base} border-2 border-[var(--qb-line-strong)]`} title={label} />;
+  return PROGRESS_MARK[progress](base, PROGRESS_LABEL[progress]);
 }
 
 /* ---------------- the question row ---------------- */

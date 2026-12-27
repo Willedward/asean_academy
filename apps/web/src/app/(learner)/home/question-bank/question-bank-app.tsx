@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
-import "@/living-islands/screens/question-bank/question-bank.css";
 import type { ServerAccess } from "@/living-islands/billing/plan-store";
 import { planStore } from "@/living-islands/billing/plan-store";
 import { useQuestionBank } from "@/living-islands/api/use-question-bank";
