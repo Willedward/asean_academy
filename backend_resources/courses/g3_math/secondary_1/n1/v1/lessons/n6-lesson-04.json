@@ -1,96 +1,558 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "n6-lesson-04",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n6",
   "position": 4,
   "status": "draft",
   "title": "Graphs of linear functions",
-  "summary": "Plot and interpret straight-line graphs using points, intercepts, equations and intersections.",
+  "summary": "Draw the straight-line graph of y = ax + b from a table, test whether a point is on a line, find and use the intercepts with the axes, recognise horizontal and vertical lines, and find where two lines meet with a table or by closing the gap.",
   "outcomes": [
     "6.4"
   ],
   "prerequisite_lessons": [
     "n6-lesson-03"
   ],
-  "estimated_minutes": 50,
+  "estimated_minutes": 55,
   "objectives": [
-    "Generate points for a straight-line graph from its equation.",
-    "Find and interpret x- and y-intercepts.",
-    "Find equations and intersections of straight-line graphs."
+    "Draw the graph of y = ax + b from a table of at least three points, and decide whether a point lies on a line by putting its coordinates into the rule.",
+    "Find the y-intercept (0, b) and the x-intercept by working backwards from y = 0, use them to draw a line and to find the area of a triangle with the axes, and recognise the lines y = k and x = h.",
+    "Find the point where two lines meet, from a table of values or by how fast the gap between them closes, and explain the meaning of that point in a context."
   ],
   "mastery_policy_key": "n6-default-v1",
   "sections": [
     {
-      "stable_key": "n6-graphs-method",
+      "stable_key": "n6-04-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Generate accurate points for a straight-line graph",
+      "title": "Key ideas: the graph of y = ax + b is a straight line",
       "blocks": [
         {
           "type": "text",
-          "text": "A point lies on a graph only if its coordinates satisfy the equation. Choose several convenient x-values, calculate the matching y-values, plot the ordered pairs using the axis scales, and draw one straight line through them. Two points determine a mathematical line, while a third point provides a useful accuracy check."
+          "text": "The graph of a rule is every point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x, y)"
         },
         {
           "type": "text",
-          "text": "Use a ruler or a digital straight-line tool rather than joining points with separate short segments. Extend only across the shown or meaningful domain and label the line with its equation."
+          "text": " whose coordinates fit the rule.\n\nThe graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = ax + b"
+        },
+        {
+          "type": "text",
+          "text": " is a straight line. Why: each step of 1 across goes up (or down) by the same amount, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " (N6 Lessons 2 and 3). Equal steps make a straight line.\n\nA point is on the line exactly when its coordinates fit the rule."
+        },
+        {
+          "type": "display_math",
+          "latex": "(3, 5) \\text{ is on } y = 2x - 1 \\text{ because } 2(3) - 1 = 5; \\qquad (3, 4) \\text{ is not, because } 2(3) - 1 \\ne 4"
+        },
+        {
+          "type": "text",
+          "text": "The line crosses the axes at the intercepts.\n• The "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept is on the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis, where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ". It is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, b)"
+        },
+        {
+          "type": "text",
+          "text": ".\n• The "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-intercept is on the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis, where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": ". Find it by working backwards from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nTwo special lines:\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = k"
+        },
+        {
+          "type": "text",
+          "text": " is a horizontal line. Every point on it has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = k"
+        },
+        {
+          "type": "text",
+          "text": ", whatever "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is. It is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0x + k"
+        },
+        {
+          "type": "text",
+          "text": ", with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 0"
+        },
+        {
+          "type": "text",
+          "text": ". The "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": ".\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = h"
+        },
+        {
+          "type": "text",
+          "text": " is a vertical line. Every point on it has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = h"
+        },
+        {
+          "type": "text",
+          "text": ", whatever "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is. The "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ". It is not of the form "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = ax + b"
+        },
+        {
+          "type": "text",
+          "text": ", because one input has many outputs."
         }
       ]
     },
     {
-      "stable_key": "n6-graph-intercepts",
+      "stable_key": "n6-04-method",
       "position": 2,
       "type": "explanation",
-      "title": "Find and interpret intercepts",
+      "title": "A method that works every time: drawing a line",
       "blocks": [
         {
           "type": "text",
-          "text": "The y-intercept is where the graph crosses the y-axis, so x = 0. The x-intercept is where the graph crosses the x-axis, so y = 0. An intercept is a complete coordinate, not just one number."
+          "text": "Step 1. Make a table with at least three values of "
         },
         {
-          "type": "display_math",
-          "latex": "\\text{x-intercept: set }y=0,\\qquad \\text{y-intercept: set }x=0"
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". Choose easy ones, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": ", 0 and 2. If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " is a fraction such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", choose even numbers so that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is a whole number.\nStep 2. Work out each "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ", with negative inputs in brackets.\nStep 3. Read the scale on each axis. Plot the points.\nStep 4. Draw one straight line through all of them with a ruler, across the whole range asked for. Label it with its rule.\n\nWhy three points: two points are enough to fix a line, but the third is a check. If the three points are not in a straight line, one "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is wrong.\n\nWhy a ruler, not dot to dot: the line is one straight line, not short pieces. Every point between the plotted ones is on it too."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-04-example-1",
+      "position": 3,
+      "type": "worked_example",
+      "title": "Example 1 (basic): draw a line from a table",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Draw the graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2x - 1"
+        },
+        {
+          "type": "text",
+          "text": " for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2 \\le x \\le 3"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Make a table. Each step of 1 in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " adds 2 to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\begin{array}{c|c|c|c|c|c|c} x & -2 & -1 & 0 & 1 & 2 & 3 \\\\ \\hline y & -5 & -3 & -1 & 1 & 3 & 5 \\end{array}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Plot "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-2, -5)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-1, -3)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, -1)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(1, 1)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(2, 3)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3, 5)"
+            },
+            {
+              "type": "text",
+              "text": ". Join them with one straight line from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-2, -5)"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3, 5)"
+            },
+            {
+              "type": "text",
+              "text": ", and label it "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 2x - 1"
+            },
+            {
+              "type": "text",
+              "text": ".\n\n"
+            },
+            {
+              "type": "asset_ref",
+              "asset_key": "n6-lesson-04-table-graph"
+            },
+            {
+              "type": "text",
+              "text": "In the diagram the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-axis is numbered in twos, so read the odd values halfway between the numbers. The line in the diagram runs a little past the two end points; your drawing should stop at them."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why the line stops at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = -2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 3"
+            },
+            {
+              "type": "text",
+              "text": ": the question asks for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2 \\le x \\le 3"
+            },
+            {
+              "type": "text",
+              "text": " only.\nThe line crosses the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-axis at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, -1)"
+            },
+            {
+              "type": "text",
+              "text": ", which is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check the table with the step: −5, −3, −1, 1, 3, 5 go up by 2 each time, which is a. And (0, −1) gives b = −1. All six points lie on one straight line."
+    },
+    {
+      "stable_key": "n6-04-example-2",
+      "position": 4,
+      "type": "worked_example",
+      "title": "Example 2: the intercepts, and a triangle",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "For the line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -2x + 8"
+        },
+        {
+          "type": "text",
+          "text": ":\n(a) Find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept and the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-intercept.\n(b) Find the area of the triangle between the line and the two axes.\n\n"
         },
         {
           "type": "asset_ref",
           "asset_key": "n6-lesson-04-linear-graph"
-        },
-        {
-          "type": "text",
-          "text": "For y = -2x + 8, the diagram shows the two intercepts (0, 8) and (4, 0). Substituting either coordinate into the equation gives a true statement."
-        }
-      ]
-    },
-    {
-      "stable_key": "n6-graph-intersections",
-      "position": 3,
-      "type": "explanation",
-      "title": "Interpret the intersection of two graphs",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Two graphs intersect at an ordered pair that satisfies both equations. On a drawn graph, read both coordinates carefully from the scales. Algebraically, set the two expressions for y equal, solve for x, and substitute to find the shared y-value."
-        },
-        {
-          "type": "display_math",
-          "latex": "y=f(x),\\ y=g(x)\\quad\\Rightarrow\\quad f(x)=g(x)"
-        },
-        {
-          "type": "text",
-          "text": "A graph gives an estimate when the intersection falls between grid lines; algebra gives an exact value when the equations are known. In a context, interpret both coordinates and reject intersections outside the meaningful domain."
-        }
-      ]
-    },
-    {
-      "stable_key": "n6-graphs-example",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: find both coordinate-axis intercepts",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "For y = -2x + 8, find both coordinate-axis intercepts and use them to describe how to draw the graph."
         }
       ],
       "steps": [
@@ -99,11 +561,67 @@
           "content": [
             {
               "type": "text",
-              "text": "Set x = 0 for the y-intercept."
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-intercept: put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = -2(0) + 8 = 8"
+            },
+            {
+              "type": "text",
+              "text": ", so the point is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, 8)"
+            },
+            {
+              "type": "text",
+              "text": ".\n"
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-intercept: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 0"
+            },
+            {
+              "type": "text",
+              "text": ". Work backwards: take away 8, then divide by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "y=-2(0)+8=8\\Rightarrow(0,8)"
+              "latex": "0 - 8 = -8, \\qquad -8 \\div (-2) = 4, \\qquad \\text{so the point is } (4, 0)"
             }
           ]
         },
@@ -112,11 +630,51 @@
           "content": [
             {
               "type": "text",
-              "text": "Set y = 0 for the x-intercept."
+              "text": "(b) The triangle has corners "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, 0)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(4, 0)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, 8)"
+            },
+            {
+              "type": "text",
+              "text": ". Its base is along the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-axis, 4 units. Its height is along the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-axis, 8 units. The axes meet at a right angle."
             },
             {
               "type": "display_math",
-              "latex": "0=-2x+8\\Rightarrow x=4\\Rightarrow(4,0)"
+              "latex": "\\text{area} = \\frac{1}{2} \\times 4 \\times 8 = 16 \\text{ square units}"
             }
           ]
         },
@@ -125,80 +683,62 @@
           "content": [
             {
               "type": "text",
-              "text": "Plot the two points and draw the straight line through them."
+              "text": "Why an intercept is a point: \""
             },
             {
-              "type": "display_math",
-              "latex": "(0,8)\\text{ and }(4,0)"
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-intercept 4\" means the point "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(4, 0)"
+            },
+            {
+              "type": "text",
+              "text": ". Both coordinates matter when you plot it."
             }
           ]
         }
       ],
-      "verification_note": "Both points satisfy y = -2x + 8. The graph falls from left to right, which agrees with the negative coefficient of x."
-    },
-    {
-      "stable_key": "n6-graph-intersection-example",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Worked example: solve a graph intersection",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find the intersection of y = 2x + 1 and y = -x + 7."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "At the intersection, both expressions have the same y-value."
-            },
-            {
-              "type": "display_math",
-              "latex": "2x+1=-x+7"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Solve for x."
-            },
-            {
-              "type": "display_math",
-              "latex": "3x=6\\Rightarrow x=2"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "Substitute into either equation to find y."
-            },
-            {
-              "type": "display_math",
-              "latex": "y=2(2)+1=5\\Rightarrow(2,5)"
-            }
-          ]
-        }
-      ],
-      "verification_note": "The point checks in the second equation because -2 + 7 = 5, so (2, 5) lies on both lines."
+      "verification_note": "Check both intercepts in the rule: −2(0) + 8 = 8 and −2(4) + 8 = 0. In the diagram the line falls from (0, 8) to (4, 0), which agrees with a = −2: down 8 over 4 across."
     },
     {
       "stable_key": "n6-graphs-recall",
-      "position": 6,
+      "position": 5,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: an x-intercept",
       "prompt": [
         {
           "type": "text",
-          "text": "Find the x-coordinate where y = 3x - 12 crosses the x-axis."
+          "text": "Find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate where the line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3x - 12"
+        },
+        {
+          "type": "text",
+          "text": " crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis. Type the number only."
         }
       ],
       "response": {
@@ -214,23 +754,2162 @@
       "feedback": [
         {
           "type": "text",
-          "text": "At the x-axis y = 0, so 3x - 12 = 0 and x = 4."
+          "text": "On the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": ". Work backwards: add 12, then divide by 3. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0 + 12 = 12"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 \\div 3 = 4"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(4) - 12 = 0"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-12"
+        },
+        {
+          "type": "text",
+          "text": ", which is the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ". Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4"
+        },
+        {
+          "type": "text",
+          "text": ", from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-12 \\div 3"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets to undo the \"take away 12\"."
         }
       ]
     },
     {
-      "stable_key": "n6-lesson-04-summary",
-      "position": 7,
-      "type": "summary",
-      "title": "Method checklist",
-      "blocks": [
+      "stable_key": "n6-04-check-area",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Quick check: a triangle with the axes",
+      "prompt": [
         {
           "type": "text",
-          "text": "Calculate and plot ordered pairs using the marked scales, use an additional point to check accuracy, and draw one labelled straight line through the valid domain."
+          "text": "The line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -3x + 6"
         },
         {
           "type": "text",
-          "text": "Set x = 0 for the y-intercept and y = 0 for the x-intercept. At an intersection, equate the two expressions for y, find the shared point and verify it in both equations."
+          "text": " and the two axes make a triangle. Find its area in square units. Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, 6)"
+        },
+        {
+          "type": "text",
+          "text": ". For the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-intercept, work backwards from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0 - 6 = -6"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-6 \\div (-3) = 2"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 0)"
+        },
+        {
+          "type": "text",
+          "text": ". The area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} \\times 2 \\times 6 = 6"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 12, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 6"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". Another is 18, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} \\times 6 \\times 6"
+        },
+        {
+          "type": "text",
+          "text": ", which uses 6 for both sides."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-04-example-3",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 3: is the point on the line?",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(5, 7)"
+        },
+        {
+          "type": "text",
+          "text": " on the line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2x - 3"
+        },
+        {
+          "type": "text",
+          "text": "? Is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-1, -4)"
+        },
+        {
+          "type": "text",
+          "text": "?\n(b) The point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(k, 11)"
+        },
+        {
+          "type": "text",
+          "text": " is on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2x - 3"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) The point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-3, m)"
+        },
+        {
+          "type": "text",
+          "text": " is on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2x - 3"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 5"
+            },
+            {
+              "type": "text",
+              "text": " into the rule: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2(5) - 3 = 7"
+            },
+            {
+              "type": "text",
+              "text": ". That is the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " of the point, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(5, 7)"
+            },
+            {
+              "type": "text",
+              "text": " is on the line.\nPut "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = -1"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2(-1) - 3 = -5"
+            },
+            {
+              "type": "text",
+              "text": ". The point has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = -4"
+            },
+            {
+              "type": "text",
+              "text": ", not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-5"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-1, -4)"
+            },
+            {
+              "type": "text",
+              "text": " is not on the line."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Here "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 11"
+            },
+            {
+              "type": "text",
+              "text": " is known and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = k"
+            },
+            {
+              "type": "text",
+              "text": " is not. Work backwards: add 3, then halve."
+            },
+            {
+              "type": "display_math",
+              "latex": "11 + 3 = 14, \\qquad 14 \\div 2 = 7, \\qquad \\text{so } k = 7"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Here "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = -3"
+            },
+            {
+              "type": "text",
+              "text": " is known. Go forwards: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m = 2(-3) - 3 = -9"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy (b) and (c) are different: in (b) the output is given, so you go backwards. In (c) the input is given, so you go forwards."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (b): 2(7) − 3 = 11, so (7, 11) is on the line. (−1, −4) is just 1 unit above the point (−1, −5) on the line, so it is close but not on it."
+    },
+    {
+      "stable_key": "n6-04-check-on-line",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: a missing coordinate",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(k, -1)"
+        },
+        {
+          "type": "text",
+          "text": " lies on the line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3x + 8"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ". Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "-3",
+        "canonical_latex": "-3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "y = -1"
+        },
+        {
+          "type": "text",
+          "text": " is the output. Work backwards: take away 8, then divide by 3. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1 - 8 = -9"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-9 \\div 3 = -3"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(-3) + 8 = -1"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 5, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(-1) + 8"
+        },
+        {
+          "type": "text",
+          "text": ", which puts the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " in place of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{7}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-1 + 8) \\div 3"
+        },
+        {
+          "type": "text",
+          "text": ", which undoes \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "+8"
+        },
+        {
+          "type": "text",
+          "text": "\" by adding 8 again."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-04-example-4",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 4: horizontal and vertical lines",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Describe the lines "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ", and find where they meet.\n(b) Find the rule of the line through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(1, 4)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(6, 4)"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) Find the rule of the line through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-5, 2)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-5, 7)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = -3"
+            },
+            {
+              "type": "text",
+              "text": " is horizontal: every point on it has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = -3"
+            },
+            {
+              "type": "text",
+              "text": ", such as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, -3)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(4, -3)"
+            },
+            {
+              "type": "text",
+              "text": ". It is 3 below the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-axis.\n"
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 2"
+            },
+            {
+              "type": "text",
+              "text": " is vertical: every point on it has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 2"
+            },
+            {
+              "type": "text",
+              "text": ", such as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(2, 0)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(2, 5)"
+            },
+            {
+              "type": "text",
+              "text": ". It is 2 to the right of the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-axis.\nThey meet at the point with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = -3"
+            },
+            {
+              "type": "text",
+              "text": ", which is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(2, -3)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Both points have "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 4"
+            },
+            {
+              "type": "text",
+              "text": ", so the line is horizontal: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 4"
+            },
+            {
+              "type": "text",
+              "text": ".\n(c) Both points have "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = -5"
+            },
+            {
+              "type": "text",
+              "text": ", so the line is vertical: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = -5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 4"
+            },
+            {
+              "type": "text",
+              "text": " is horizontal, not vertical: \""
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 4"
+            },
+            {
+              "type": "text",
+              "text": "\" fixes the height, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " can be anything. Points at height 4 make a line across the page."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): (2, −3) has x = 2, so it is on x = 2, and y = −3, so it is on y = −3. Check (b): the line y = 4 has a = 0, and from (1, 4) to (6, 4) y does not change."
+    },
+    {
+      "stable_key": "n6-04-meeting",
+      "position": 10,
+      "type": "explanation",
+      "title": "Where two lines meet",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two lines meet at a point that is on both of them. At that point, both rules give the same "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " for the same "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMethod 1: a table. Work out both outputs for the same inputs and look for the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " where they are equal.\n\nMethod 2: close the gap. At each "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", find the gap between the two outputs. Each step of 1 in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " changes the gap by the difference of the two values of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ". The lines meet when the gap is 0.\n\nWhy the gap changes by the difference of the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": "'s: one line goes up by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a_1"
+        },
+        {
+          "type": "text",
+          "text": " for each step and the other by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a_2"
+        },
+        {
+          "type": "text",
+          "text": ". So the gap between them changes by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a_1 - a_2"
+        },
+        {
+          "type": "text",
+          "text": " each step.\n\nLines with the same "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " never meet unless they are the same line: the gap never changes. They are parallel (N6 Lesson 5).\n\nA graph drawn by hand gives the meeting point only roughly when it is between grid lines. The table and the gap give it exactly."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-04-example-5",
+      "position": 11,
+      "type": "worked_example",
+      "title": "Example 5: where two lines meet",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the point where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x + 1"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -2x + 7"
+        },
+        {
+          "type": "text",
+          "text": " meet.\n\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n6-lesson-04-intersection"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Method 1: make a table of both outputs."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\begin{array}{c|c|c|c|c} x & 0 & 1 & 2 & 3 \\\\ \\hline x + 1 & 1 & 2 & 3 & 4 \\\\ \\hline -2x + 7 & 7 & 5 & 3 & 1 \\end{array}"
+            },
+            {
+              "type": "text",
+              "text": "At "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 2"
+            },
+            {
+              "type": "text",
+              "text": " both give 3. So the lines meet at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(2, 3)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Method 2: close the gap. At "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": " the outputs are 1 and 7, a gap of 6. The first line goes up 1 each step and the second goes down 2. So the gap closes by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1 - (-2) = 3"
+            },
+            {
+              "type": "text",
+              "text": " each step."
+            },
+            {
+              "type": "display_math",
+              "latex": "6 \\div 3 = 2 \\text{ steps, so } x = 2 \\text{ and } y = 2 + 1 = 3"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why both coordinates: the meeting point is a point, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(2, 3)"
+            },
+            {
+              "type": "text",
+              "text": ". Give both "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " unless the question asks for one."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (2, 3) in both rules: 2 + 1 = 3 and −2(2) + 7 = 3. In the diagram the two lines cross at (2, 3)."
+    },
+    {
+      "stable_key": "n6-04-check-meet",
+      "position": 12,
+      "type": "active_recall",
+      "title": "Quick check: two lines meet",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The lines "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3x - 2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x + 4"
+        },
+        {
+          "type": "text",
+          "text": " meet at a point. Find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate of that point. Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "7",
+        "canonical_latex": "7",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "At "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " the outputs are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": " and 4, a gap of 6. The first line goes up 3 each step and the second 1, so the gap closes by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 - 1 = 2"
+        },
+        {
+          "type": "text",
+          "text": " each step. It closes after "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\div 2 = 3"
+        },
+        {
+          "type": "text",
+          "text": " steps, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3 + 4 = 7"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(3) - 2 = 7"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 3, which is the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate. Another is 1.5, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\div 4"
+        },
+        {
+          "type": "text",
+          "text": ", which adds the two values of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " instead of taking one from the other."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-04-example-6",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): two phone plans",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Plan A costs $12 a month plus $3 for each GB of data. Plan B costs $30 a month plus $1.50 for each GB. Let "
+        },
+        {
+          "type": "inline_math",
+          "latex": "g"
+        },
+        {
+          "type": "text",
+          "text": " be the number of GB used in a month, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " the cost in dollars.\n(a) Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " for each plan.\n(b) For what amount of data do the two plans cost the same, and what is that cost?\n(c) Which plan is cheaper for 8 GB? For 20 GB?\n(d) Describe what the graphs of the two plans look like, and what the meeting point shows."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Plan A: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C = 3g + 12"
+            },
+            {
+              "type": "text",
+              "text": ". Plan B: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C = 1.5g + 30"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) At "
+            },
+            {
+              "type": "inline_math",
+              "latex": "g = 0"
+            },
+            {
+              "type": "text",
+              "text": " the costs are $12 and $30, a gap of $18, with A cheaper. Each GB adds $3 to A and $1.50 to B, so the gap closes by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 - 1.5 = 1.5"
+            },
+            {
+              "type": "text",
+              "text": " dollars per GB."
+            },
+            {
+              "type": "display_math",
+              "latex": "18 \\div 1.5 = 12 \\text{ GB}"
+            },
+            {
+              "type": "text",
+              "text": "At 12 GB, A costs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3(12) + 12 = 48"
+            },
+            {
+              "type": "text",
+              "text": " and B costs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.5(12) + 30 = 48"
+            },
+            {
+              "type": "text",
+              "text": ". Both cost $48."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) 8 GB: A costs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3(8) + 12 = 36"
+            },
+            {
+              "type": "text",
+              "text": " and B costs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.5(8) + 30 = 42"
+            },
+            {
+              "type": "text",
+              "text": ", so A is cheaper.\n20 GB: A costs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3(20) + 12 = 72"
+            },
+            {
+              "type": "text",
+              "text": " and B costs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.5(20) + 30 = 60"
+            },
+            {
+              "type": "text",
+              "text": ", so B is cheaper."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) Both graphs are straight lines. A starts lower, at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, 12)"
+            },
+            {
+              "type": "text",
+              "text": ", but is steeper, because it goes up $3 for each GB. B starts at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, 30)"
+            },
+            {
+              "type": "text",
+              "text": " and rises more slowly. They cross at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(12, 48)"
+            },
+            {
+              "type": "text",
+              "text": ". Below 12 GB, A's line is below B's, so A is cheaper. Above 12 GB, B is cheaper.\nWhy Plan A is cheaper only for small amounts: it starts $18 lower, but it costs $1.50 more for each GB, so after 12 GB Plan B has caught up."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (b) in both rules: 3 × 12 + 12 = 48 and 1.5 × 12 + 30 = 18 + 30 = 48. Check (c) against (d): 8 is below 12, so A should be cheaper, and it is; 20 is above 12, so B should be cheaper, and it is."
+    },
+    {
+      "stable_key": "n6-04-mistakes",
+      "position": 14,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: an intercept the wrong way round.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -2x + 8"
+        },
+        {
+          "type": "text",
+          "text": " has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(8, 0)"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept is on the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis, where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ". It is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, 8)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: a point on the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ", so 0 comes first.\n\nMistake 2: putting "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " for the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-intercept.\nWrong working: \"The "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-intercept of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3x - 12"
+        },
+        {
+          "type": "text",
+          "text": " is where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-12"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: on the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": ". Work backwards: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0 + 12) \\div 3 = 4"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-intercept is the point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(\\dots, 0)"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 3: a horizontal line drawn vertically.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 4"
+        },
+        {
+          "type": "text",
+          "text": " is the vertical line through 4 on the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis.\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 4"
+        },
+        {
+          "type": "text",
+          "text": " fixes the height. It is horizontal, across the page.\nHow to spot it: list two points on it, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, 4)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(5, 4)"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 4: joining dot to dot.\nWrong working: a line made of short pieces that bend at each plotted point.\nWhy it is wrong: the graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = ax + b"
+        },
+        {
+          "type": "text",
+          "text": " is one straight line. A bend means a point is wrong.\nHow to spot it: lay a ruler on all the points. They must all touch it.\n\nMistake 5: plotting with the wrong scale.\nWrong working: plotting "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, 10)"
+        },
+        {
+          "type": "text",
+          "text": " at 3 squares across and 10 squares up, when each square on the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis is 2 units.\nWhy it is wrong: 10 units up is 5 squares on that axis.\nHow to spot it: read the numbers on each axis before you plot.\n\nMistake 6: putting "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " in place of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "(k, -1)"
+        },
+        {
+          "type": "text",
+          "text": " is on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3x + 8"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 3(-1) + 8 = 5"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": " is the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate. Work backwards: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-1 - 8) \\div 3 = -3"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: check the point: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(5) + 8 = 23"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 7: adding the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": "'s when closing the gap.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3x - 2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x + 4"
+        },
+        {
+          "type": "text",
+          "text": ": the gap of 6 closes by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 + 1 = 4"
+        },
+        {
+          "type": "text",
+          "text": " each step.\"\nWhy it is wrong: both lines go up. The gap closes by the difference, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 - 1 = 2"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: check with a table. At "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 1"
+        },
+        {
+          "type": "text",
+          "text": " the outputs are 1 and 5, a gap of 4, so it closed by 2.\n\nMistake 8: giving only one coordinate of the meeting point.\nWrong working: \"The lines meet at 2.\"\nWhy it is wrong: the lines meet at the point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 3)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: a meeting point is a point. Give "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x, y)"
+        },
+        {
+          "type": "text",
+          "text": " unless the question asks for one coordinate."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-04-exam-tips",
+      "position": 15,
+      "type": "explanation",
+      "title": "Exam tips: wording, typing and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Draw the graph for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2 \\le x \\le 3"
+        },
+        {
+          "type": "text",
+          "text": "\" means draw only between those values of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept\" means the point on the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis; \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-intercept\" means the point on the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis.\n• \"Show that the point lies on the line\" means put its coordinates into the rule and show both sides agree.\n• \"Point of intersection\" means the point where two lines meet.\n• \"Hence\" means use the answer you just found.\n\nLayout. Write your table first. For an intercept, write which coordinate is 0. For a meeting point, show the table or the gap and the steps.\n\nCheck your answer by hand:\n1. Put every intercept and meeting point back into the rules.\n2. Your three plotted points must lie on one straight line.\n3. The line must rise if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a > 0"
+        },
+        {
+          "type": "text",
+          "text": " and fall if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a < 0"
+        },
+        {
+          "type": "text",
+          "text": ".\n4. For an area, check you used the two intercepts, and the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nTyping answers. Most boxes ask for one number, such as one coordinate or an area. Type the number only, for example -3 or 13.5, with no brackets. A fraction can be typed as 27/2."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-04-check-challenge",
+      "position": 16,
+      "type": "active_recall",
+      "title": "Challenge check: a triangle from two lines",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The lines "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2x + 1"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -x + 10"
+        },
+        {
+          "type": "text",
+          "text": " meet at P. The line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2x + 1"
+        },
+        {
+          "type": "text",
+          "text": " crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis at A, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -x + 10"
+        },
+        {
+          "type": "text",
+          "text": " crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis at B. Find the area of triangle ABP, in square units. Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "13.5",
+        "canonical_latex": "13.5",
+        "accepted_answers": [
+          "27/2"
+        ],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "A is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, 1)"
+        },
+        {
+          "type": "text",
+          "text": " and B is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, 10)"
+        },
+        {
+          "type": "text",
+          "text": ", so AB lies along the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis and has length "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 - 1 = 9"
+        },
+        {
+          "type": "text",
+          "text": ". For P: at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " the gap is 9, and it closes by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 - (-1) = 3"
+        },
+        {
+          "type": "text",
+          "text": " each step, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": " and P is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, 7)"
+        },
+        {
+          "type": "text",
+          "text": ". The height of the triangle from the base AB is the distance of P from the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis, 3. So the area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} \\times 9 \\times 3 = 13.5"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 27, which forgets the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". Another is 31.5, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} \\times 9 \\times 7"
+        },
+        {
+          "type": "text",
+          "text": ", which uses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " of P as the height."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-04-summary",
+      "position": 17,
+      "type": "summary",
+      "title": "Summary: graphs of straight lines on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = ax + b"
+        },
+        {
+          "type": "text",
+          "text": " is a straight line. A point is on it exactly when its coordinates fit the rule.\n\nDraw it: a table of three points (the third is a check), plot with the scale, one ruled line, labelled.\n\n"
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ", the point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, b)"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-intercept: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": ", work backwards. For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -2x + 8"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, 8)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4, 0)"
+        },
+        {
+          "type": "text",
+          "text": ", and the triangle with the axes has area "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} \\times 4 \\times 8 = 16"
+        },
+        {
+          "type": "text",
+          "text": ".\n\n"
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = k"
+        },
+        {
+          "type": "text",
+          "text": " is horizontal. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = h"
+        },
+        {
+          "type": "text",
+          "text": " is vertical.\n\nTwo lines meet where both give the same "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". Use a table, or close the gap: the gap changes by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a_1 - a_2"
+        },
+        {
+          "type": "text",
+          "text": " each step. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x + 1"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -2x + 7"
+        },
+        {
+          "type": "text",
+          "text": ": gap 6, closes by 3, so they meet at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 3)"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nCheck every point in the rules, and check the direction of the line from the sign of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     }
@@ -240,7 +2919,7 @@
       "asset_key": "n6-lesson-04-linear-graph",
       "kind": "chart",
       "format": "svg",
-      "path": "assets/n6-lesson-04-linear-graph-r4.svg",
+      "path": "assets/n6-lesson-04-linear-graph-r5.svg",
       "alt_text": "Graph of y = −2x + 8 with equal unit scales, crossing the y-axis at (0, 8) and the x-axis at (4, 0).",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
@@ -259,7 +2938,7 @@
             }
           ],
           "x_min": -1,
-          "x_max": 5,
+          "x_max": 6,
           "y_min": -1,
           "y_max": 9,
           "points": [
@@ -272,13 +2951,14 @@
               "x": 4,
               "y": 0,
               "label": "(4, 0)",
-              "dx": -12,
+              "dx": 14,
               "dy": -14,
-              "anchor": "end"
+              "anchor": "start"
             }
           ],
           "title": "Intercepts of y = −2x + 8",
-          "alt_text": "Graph of y = −2x + 8 with equal unit scales, crossing the y-axis at (0, 8) and the x-axis at (4, 0)."
+          "alt_text": "Graph of y = −2x + 8 with equal unit scales, crossing the y-axis at (0, 8) and the x-axis at (4, 0).",
+          "fixed_axis_numbers": true
         },
         "viewbox": [
           720,
@@ -291,9 +2971,9 @@
             "value": "2,1,8",
             "tag": "line",
             "geometry": {
-              "x1": "275",
+              "x1": "256",
               "y1": "95",
-              "x2": "465",
+              "x2": "446",
               "y2": "475"
             }
           },
@@ -303,7 +2983,7 @@
             "value": "0,8",
             "tag": "circle",
             "geometry": {
-              "cx": "294",
+              "cx": "275",
               "cy": "133",
               "r": "8"
             }
@@ -314,7 +2994,7 @@
             "value": "4,0",
             "tag": "circle",
             "geometry": {
-              "cx": "446",
+              "cx": "427",
               "cy": "437",
               "r": "8"
             }
@@ -325,50 +3005,57 @@
             "key": "x:-1",
             "axis": "x",
             "value": "-1",
-            "position": "256",
+            "position": "237",
             "label": "-1"
           },
           {
             "key": "x:0",
             "axis": "x",
             "value": "0",
-            "position": "294",
+            "position": "275",
             "label": "0"
           },
           {
             "key": "x:1",
             "axis": "x",
             "value": "1",
-            "position": "332",
+            "position": "313",
             "label": "1"
           },
           {
             "key": "x:2",
             "axis": "x",
             "value": "2",
-            "position": "370",
+            "position": "351",
             "label": "2"
           },
           {
             "key": "x:3",
             "axis": "x",
             "value": "3",
-            "position": "408",
+            "position": "389",
             "label": "3"
           },
           {
             "key": "x:4",
             "axis": "x",
             "value": "4",
-            "position": "446",
+            "position": "427",
             "label": "4"
           },
           {
             "key": "x:5",
             "axis": "x",
             "value": "5",
-            "position": "484",
+            "position": "465",
             "label": "5"
+          },
+          {
+            "key": "x:6",
+            "axis": "x",
+            "value": "6",
+            "position": "503",
+            "label": "6"
           },
           {
             "key": "y:-1",
@@ -452,13 +3139,553 @@
         "min_phone_font_px": 12.43,
         "axis": {
           "x_min": -1.0,
-          "x_max": 5.0,
+          "x_max": 6.0,
           "y_min": -1.0,
           "y_max": 9.0
         },
         "unit_px": "38"
       },
-      "sha256": "1a5e2c6891fdbe1a2e40ea67914efab7f03c987323fe5064b13a5baa2cbea2d9",
+      "sha256": "7dd1090cb60823fcab9e4e09c35c808fcca3ecab6c32df07c2e5eaee0ba315a4",
+      "width": 720,
+      "height": 535
+    },
+    {
+      "asset_key": "n6-lesson-04-intersection",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/n6-lesson-04-intersection-r5.svg",
+      "alt_text": "Graph with equal unit scales of two straight lines. y = x + 1 rises from left to right and y = −2x + 7 falls. They cross at the point (2, 3).",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "line_graph",
+        "lesson_key": "n6-lesson-04",
+        "template": "line_graph",
+        "inputs": {
+          "lines": [
+            {
+              "a": 1,
+              "b": -1,
+              "c": -1,
+              "label": "y = x + 1",
+              "label_x": 3.3,
+              "label_y": 5.6
+            },
+            {
+              "a": 2,
+              "b": 1,
+              "c": 7,
+              "label": "y = −2x + 7",
+              "label_x": 3.6,
+              "label_y": 0.9
+            }
+          ],
+          "x_min": -1,
+          "x_max": 5,
+          "y_min": -2,
+          "y_max": 8,
+          "points": [
+            {
+              "x": 2,
+              "y": 3,
+              "label": "(2, 3)",
+              "dx": 16,
+              "dy": -14
+            }
+          ],
+          "title": "Where two lines meet",
+          "alt_text": "Graph with equal unit scales of two straight lines. y = x + 1 rises from left to right and y = −2x + 7 falls. They cross at the point (2, 3).",
+          "fixed_axis_numbers": true
+        },
+        "viewbox": [
+          720,
+          535
+        ],
+        "chart_marks": [
+          {
+            "key": "line-0",
+            "kind": "line",
+            "value": "1,-1,-1",
+            "tag": "line",
+            "geometry": {
+              "x1": "256",
+              "y1": "399",
+              "x2": "484",
+              "y2": "171"
+            }
+          },
+          {
+            "key": "line-1",
+            "kind": "line",
+            "value": "2,1,7",
+            "tag": "line",
+            "geometry": {
+              "x1": "275",
+              "y1": "95",
+              "x2": "465",
+              "y2": "475"
+            }
+          },
+          {
+            "key": "point-0",
+            "kind": "point",
+            "value": "2,3",
+            "tag": "circle",
+            "geometry": {
+              "cx": "370",
+              "cy": "285",
+              "r": "8"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "x:-1",
+            "axis": "x",
+            "value": "-1",
+            "position": "256",
+            "label": "-1"
+          },
+          {
+            "key": "x:0",
+            "axis": "x",
+            "value": "0",
+            "position": "294",
+            "label": "0"
+          },
+          {
+            "key": "x:1",
+            "axis": "x",
+            "value": "1",
+            "position": "332",
+            "label": "1"
+          },
+          {
+            "key": "x:2",
+            "axis": "x",
+            "value": "2",
+            "position": "370",
+            "label": "2"
+          },
+          {
+            "key": "x:3",
+            "axis": "x",
+            "value": "3",
+            "position": "408",
+            "label": "3"
+          },
+          {
+            "key": "x:4",
+            "axis": "x",
+            "value": "4",
+            "position": "446",
+            "label": "4"
+          },
+          {
+            "key": "x:5",
+            "axis": "x",
+            "value": "5",
+            "position": "484",
+            "label": "5"
+          },
+          {
+            "key": "y:-2",
+            "axis": "y",
+            "value": "-2",
+            "position": "475",
+            "label": "-2"
+          },
+          {
+            "key": "y:-1",
+            "axis": "y",
+            "value": "-1",
+            "position": "437",
+            "label": "-1"
+          },
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "399",
+            "label": "0"
+          },
+          {
+            "key": "y:1",
+            "axis": "y",
+            "value": "1",
+            "position": "361",
+            "label": "1"
+          },
+          {
+            "key": "y:2",
+            "axis": "y",
+            "value": "2",
+            "position": "323",
+            "label": "2"
+          },
+          {
+            "key": "y:3",
+            "axis": "y",
+            "value": "3",
+            "position": "285",
+            "label": "3"
+          },
+          {
+            "key": "y:4",
+            "axis": "y",
+            "value": "4",
+            "position": "247",
+            "label": "4"
+          },
+          {
+            "key": "y:5",
+            "axis": "y",
+            "value": "5",
+            "position": "209",
+            "label": "5"
+          },
+          {
+            "key": "y:6",
+            "axis": "y",
+            "value": "6",
+            "position": "171",
+            "label": "6"
+          },
+          {
+            "key": "y:7",
+            "axis": "y",
+            "value": "7",
+            "position": "133",
+            "label": "7"
+          },
+          {
+            "key": "y:8",
+            "axis": "y",
+            "value": "8",
+            "position": "95",
+            "label": "8"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "x_min": -1.0,
+          "x_max": 5.0,
+          "y_min": -2.0,
+          "y_max": 8.0
+        },
+        "unit_px": "38"
+      },
+      "sha256": "d6a602ae188ec3bc491606c7c90500f3f317214469d830e758ed647e4fdcf87b",
+      "width": 720,
+      "height": 535
+    },
+    {
+      "asset_key": "n6-lesson-04-table-graph",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/n6-lesson-04-table-graph-r5.svg",
+      "alt_text": "Graph with equal unit scales of the straight line y = 2x − 1 from (−2, −5) to (3, 5), through the six points (−2, −5), (−1, −3), (0, −1), (1, 1), (2, 3) and (3, 5). It crosses the y-axis at (0, −1).",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "line_graph",
+        "lesson_key": "n6-lesson-04",
+        "template": "line_graph",
+        "inputs": {
+          "lines": [
+            {
+              "a": 2,
+              "b": -1,
+              "c": 1,
+              "label": "y = 2x − 1",
+              "label_x": 1.4,
+              "label_y": 4.2,
+              "label_anchor": "end"
+            }
+          ],
+          "x_min": -3,
+          "x_max": 4,
+          "y_min": -6,
+          "y_max": 6,
+          "fixed_axis_numbers": true,
+          "points": [
+            {
+              "x": -2,
+              "y": -5,
+              "label": "(−2, −5)",
+              "dx": 16,
+              "dy": 8
+            },
+            {
+              "x": -1,
+              "y": -3
+            },
+            {
+              "x": 0,
+              "y": -1
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 5,
+              "label": "(3, 5)",
+              "dx": 16,
+              "dy": 8
+            }
+          ],
+          "title": "y = 2x − 1 for −2 ≤ x ≤ 3",
+          "alt_text": "Graph with equal unit scales of the straight line y = 2x − 1 from (−2, −5) to (3, 5), through the six points (−2, −5), (−1, −3), (0, −1), (1, 1), (2, 3) and (3, 5). It crosses the y-axis at (0, −1)."
+        },
+        "viewbox": [
+          720,
+          535
+        ],
+        "chart_marks": [
+          {
+            "key": "line-0",
+            "kind": "line",
+            "value": "2,-1,1",
+            "tag": "line",
+            "geometry": {
+              "x1": "275",
+              "y1": "475",
+              "x2": "465",
+              "y2": "95"
+            }
+          },
+          {
+            "key": "point-0",
+            "kind": "point",
+            "value": "-2,-5",
+            "tag": "circle",
+            "geometry": {
+              "cx": "290.833333",
+              "cy": "443.333333",
+              "r": "8"
+            }
+          },
+          {
+            "key": "point-1",
+            "kind": "point",
+            "value": "-1,-3",
+            "tag": "circle",
+            "geometry": {
+              "cx": "322.5",
+              "cy": "380",
+              "r": "8"
+            }
+          },
+          {
+            "key": "point-2",
+            "kind": "point",
+            "value": "0,-1",
+            "tag": "circle",
+            "geometry": {
+              "cx": "354.166667",
+              "cy": "316.666667",
+              "r": "8"
+            }
+          },
+          {
+            "key": "point-3",
+            "kind": "point",
+            "value": "1,1",
+            "tag": "circle",
+            "geometry": {
+              "cx": "385.833333",
+              "cy": "253.333333",
+              "r": "8"
+            }
+          },
+          {
+            "key": "point-4",
+            "kind": "point",
+            "value": "2,3",
+            "tag": "circle",
+            "geometry": {
+              "cx": "417.5",
+              "cy": "190",
+              "r": "8"
+            }
+          },
+          {
+            "key": "point-5",
+            "kind": "point",
+            "value": "3,5",
+            "tag": "circle",
+            "geometry": {
+              "cx": "449.166667",
+              "cy": "126.666667",
+              "r": "8"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "x:-3",
+            "axis": "x",
+            "value": "-3",
+            "position": "259.166667",
+            "label": "-3"
+          },
+          {
+            "key": "x:-2",
+            "axis": "x",
+            "value": "-2",
+            "position": "290.833333",
+            "label": "-2"
+          },
+          {
+            "key": "x:-1",
+            "axis": "x",
+            "value": "-1",
+            "position": "322.5",
+            "label": "-1"
+          },
+          {
+            "key": "x:0",
+            "axis": "x",
+            "value": "0",
+            "position": "354.166667",
+            "label": "0"
+          },
+          {
+            "key": "x:1",
+            "axis": "x",
+            "value": "1",
+            "position": "385.833333",
+            "label": "1"
+          },
+          {
+            "key": "x:2",
+            "axis": "x",
+            "value": "2",
+            "position": "417.5",
+            "label": "2"
+          },
+          {
+            "key": "x:3",
+            "axis": "x",
+            "value": "3",
+            "position": "449.166667",
+            "label": "3"
+          },
+          {
+            "key": "x:4",
+            "axis": "x",
+            "value": "4",
+            "position": "480.833333",
+            "label": "4"
+          },
+          {
+            "key": "y:-6",
+            "axis": "y",
+            "value": "-6",
+            "position": "475",
+            "label": "-6"
+          },
+          {
+            "key": "y:-5",
+            "axis": "y",
+            "value": "-5",
+            "position": "443.333333",
+            "label": "-5"
+          },
+          {
+            "key": "y:-4",
+            "axis": "y",
+            "value": "-4",
+            "position": "411.666667",
+            "label": "-4"
+          },
+          {
+            "key": "y:-3",
+            "axis": "y",
+            "value": "-3",
+            "position": "380",
+            "label": "-3"
+          },
+          {
+            "key": "y:-2",
+            "axis": "y",
+            "value": "-2",
+            "position": "348.333333",
+            "label": "-2"
+          },
+          {
+            "key": "y:-1",
+            "axis": "y",
+            "value": "-1",
+            "position": "316.666667",
+            "label": "-1"
+          },
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "285",
+            "label": "0"
+          },
+          {
+            "key": "y:1",
+            "axis": "y",
+            "value": "1",
+            "position": "253.333333",
+            "label": "1"
+          },
+          {
+            "key": "y:2",
+            "axis": "y",
+            "value": "2",
+            "position": "221.666667",
+            "label": "2"
+          },
+          {
+            "key": "y:3",
+            "axis": "y",
+            "value": "3",
+            "position": "190",
+            "label": "3"
+          },
+          {
+            "key": "y:4",
+            "axis": "y",
+            "value": "4",
+            "position": "158.333333",
+            "label": "4"
+          },
+          {
+            "key": "y:5",
+            "axis": "y",
+            "value": "5",
+            "position": "126.666667",
+            "label": "5"
+          },
+          {
+            "key": "y:6",
+            "axis": "y",
+            "value": "6",
+            "position": "95",
+            "label": "6"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "x_min": -3.0,
+          "x_max": 4.0,
+          "y_min": -6.0,
+          "y_max": 6.0
+        },
+        "unit_px": "31.666667"
+      },
+      "sha256": "30edda4ffdbb7a942d2c8b9d85eb79a14b96d39f327a080476ab6e4032fd73e3",
       "width": 720,
       "height": 535
     }
@@ -466,9 +3693,9 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-14T01:02:52+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 5: full lesson notes rewritten to the pilot standard (December 2026). Uses N1 to N5 and N6 Lessons 1 to 3. No equations (N7): an x-intercept is found by working backwards from y = 0, and the meeting point of two lines is found from a table of values or by how fast the gap between them closes, not by solving 2x + 1 = −x + 7. Money is in dollars. Three checked line_graph diagrams, all with every axis number (negatives included) in its usual place below the x-axis or left of the y-axis: the graph of y = 2x − 1 for Example 1, the intercepts of y = −2x + 8, and y = x + 1 and y = −2x + 7 meeting at (2, 3). The check n6-graphs-recall keeps its stable key and question. Awaiting founder approval and Mathematics and editorial review."
   }
 }

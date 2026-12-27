@@ -43917,7 +43917,12 @@
             "description": "Internal Server Error"
           }
         },
-        "summary": "Public: the unique amount to pay for a plan or an upgrade, held for three days",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Public, sign-in optional: the unique amount to pay for a plan or an upgrade, held for three days; one live hold per plan, at most three per account or network",
         "tags": [
           "payments"
         ]

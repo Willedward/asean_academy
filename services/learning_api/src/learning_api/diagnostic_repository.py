@@ -41,7 +41,7 @@ def _fingerprint(value: dict[str, Any]) -> str:
 
 def _format_message(response_type: str, error: str) -> str:
     if response_type == "numeric":
-        return f"{error} Leave out units, and use a point for decimals, such as 3.8."
+        return f"{error} Type just the number, such as 3800 or 3.8."
     return error
 
 

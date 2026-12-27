@@ -291,14 +291,18 @@ def test_all_sec2_g4_g5_questions_and_lessons_regenerate_and_validate(repository
     for key in ("g4-lesson-01", "g4-lesson-02", "g4-lesson-03", "g5-lesson-06"):
         lesson = json.loads((course / "lessons" / f"{key}.json").read_text())
         for asset in lesson["assets"]:
-            stored = asset["generation_spec"].get("template") in rt.TEMPLATES
+            template = asset["generation_spec"].get("template")
+            stored = template in rt.TEMPLATES or template in me.TEMPLATES
             assert asset["asset_key"] in LESSON_TEMPLATES or stored
             diagram = render_lesson_asset(lesson, asset)
             assert render_lesson_asset(lesson, asset).svg == diagram.svg
             assert _findings_from_memory(diagram, None) == []
             rendered += 1
-    # g4-lesson-03 also draws its sine and cosine worked examples from stored inputs.
-    assert rendered == 8
+    # g4-lesson-01 also draws a shorter side and a rectangle diagonal, g4-lesson-02 a triangle
+    # from its sides, g4-lesson-03 its sine and cosine worked examples, an angle of elevation
+    # and two points of observation, and g5-lesson-06 a closed cone, a cone on a hemisphere and
+    # liquid in a cone, from stored inputs.
+    assert rendered == 16
 
 
 def _findings_from_memory(diagram, context):
@@ -404,3 +408,34 @@ def test_sine_and_cosine_templates_check_the_key_and_refuse_impossible_givens():
         rt.sine_angle({"opposite": q(9), "hypotenuse": q(7)})
     with pytest.raises(rt.UnsupportedDiagram):
         rt.cosine_adjacent({"angle": 95, "hypotenuse": q(7)})
+
+
+def test_liquid_depth_can_draw_the_true_depth_and_radius_for_teaching():
+    neutral = me.liquid_depth({"height": {"value": 24, "unit": "cm"}, "volume_fraction": 27 / 64})
+    taught = me.liquid_depth(
+        {
+            "height": {"value": 24, "unit": "cm"},
+            "radius": {"value": 8, "unit": "cm"},
+            "volume_fraction": 27 / 64,
+            "volume_fraction_text": "27/64",
+            "draw_true_depth": True,
+        }
+    )
+    points = taught.generation_spec["points"]
+    rim, vertex, surface = points["O"], points["V"], points["W"]
+    assert (vertex[1] - surface[1]) / (vertex[1] - rim[1]) == pytest.approx(0.75, abs=0.01)
+    assert (points["R"][0] - rim[0]) / (vertex[1] - rim[1]) == pytest.approx(1 / 3, abs=0.01)
+    assert "27/64" in taught.alt_text and "r = 8 cm" in taught.svg
+    assert "Not drawn to scale" not in taught.svg
+    assert "Not drawn to scale" in neutral.svg and "r = 8 cm" not in neutral.svg
+    assert _findings_from_memory(taught, None) == []
+
+
+def test_two_position_can_letter_its_points():
+    inputs = {"gap": {"value": 40, "unit": "m"}, "far_angle": 30, "near_angle": 60}
+    plain = rt.two_position(inputs)
+    lettered = rt.two_position({**inputs, "point_labels": {"F": "A", "N": "B", "T": "T", "Q": "Q"}})
+    for letter in "ABTQ":
+        assert f">{letter}</text>" in lettered.svg
+    assert ">A</text>" not in plain.svg
+    assert _findings_from_memory(lettered, None) == []

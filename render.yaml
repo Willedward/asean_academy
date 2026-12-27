@@ -6,6 +6,13 @@ services:
     region: singapore
     branch: feature/bulk-question-authoring-pipeline
     autoDeployTrigger: checksPass
+    # Bandwidth: web-only and docs-only merges do not redeploy the API.
+    buildFilter:
+      ignoredPaths:
+        - apps/**
+        - living-islands-next/**
+        - docs/**
+        - "**/*.md"
     buildCommand: >-
       pip install uv==0.12.5 &&
       uv sync --project services/learning_api --locked --no-dev &&
@@ -112,6 +119,15 @@ services:
     region: singapore
     branch: feature/bulk-question-authoring-pipeline
     autoDeployTrigger: checksPass
+    # Bandwidth: only changes to the web app or its dependencies rebuild the website.
+    buildFilter:
+      paths:
+        - apps/web/**
+        - packages/**
+        - package.json
+        - pnpm-lock.yaml
+        - pnpm-workspace.yaml
+        - render.yaml
     buildCommand: corepack pnpm install --frozen-lockfile && corepack pnpm --filter @asean-academy/web build
     startCommand: cd apps/web && corepack pnpm exec next start --hostname 0.0.0.0 --port $PORT
     healthCheckPath: /login

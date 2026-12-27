@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-n6",
   "status": "draft",
@@ -8,49 +8,257 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-15T10:15:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 5: full lesson notes rewritten to the pilot standard (December 2026); completing the square removed; both graphs regenerated with nextscholar-data-chart-svg-v1. Awaiting founder approval and Mathematics and editorial review."
   },
   "stable_key": "n6-lesson-07",
   "position": 2,
   "title": "Graphs of quadratic functions and their properties",
-  "summary": "Read the direction, turning point, axis of symmetry and intercepts of a parabola, and connect these features to the coefficients and forms of its quadratic rule.",
+  "summary": "Read the shape, turning point, axis of symmetry and intercepts of a parabola from turning-point form, factorised form or y = ax² + bx + c, use symmetry to find reflected points and missing values, and solve word and scholarship problems by hand.",
   "outcomes": [
     "6.7"
   ],
   "prerequisite_lessons": [
     "n6-lesson-06"
   ],
-  "estimated_minutes": 60,
+  "estimated_minutes": 75,
   "objectives": [
-    "Use the sign of a to determine whether a quadratic graph opens upward or downward.",
-    "Identify the maximum or minimum point and the vertical axis of symmetry.",
-    "Use roots, symmetric points, x = −b/(2a) and completed-square form to locate key graph features."
+    "Use the sign of a to decide whether a parabola has a minimum or a maximum, and read the turning point and axis from y = a(x − h)² + k.",
+    "Find the roots, the y-intercept and the axis of symmetry from factorised form or from x = −b/(2a), and use symmetry to find reflected points.",
+    "Find greatest and least values, work back from given features to unknown coefficients, and check answers by hand."
   ],
   "sections": [
     {
       "stable_key": "n6-07-explanation-1",
       "position": 1,
       "type": "explanation",
-      "title": "The sign of a controls the opening",
+      "title": "Key ideas: the shape of a quadratic graph",
       "blocks": [
         {
           "type": "text",
-          "text": "Every graph of y = ax² + bx + c with a non-zero is a parabola. If a is positive, the arms rise and the turning point is a minimum. If a is negative, the arms fall and the turning point is a maximum. The turning point is also called the vertex. A larger absolute value of a produces a narrower curve, while a value of |a| between 0 and 1 produces a wider curve."
+          "text": "The graph of every quadratic "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = ax^2 + bx + c"
+        },
+        {
+          "type": "text",
+          "text": " (with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a \\ne 0"
+        },
+        {
+          "type": "text",
+          "text": ") is a parabola. In the last lesson you drew parabolas from tables. In this lesson you find their main features straight from the rule, without drawing."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe sign of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " tells you the shape:"
+        },
+        {
+          "type": "text",
+          "text": "\n\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a > 0"
+        },
+        {
+          "type": "text",
+          "text": ": the curve is a U shape (it opens upward). Its turning point is the lowest point, called the minimum.\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a < 0"
+        },
+        {
+          "type": "text",
+          "text": ": the curve is upside down, like a hill (it opens downward). Its turning point is the highest point, called the maximum."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy: when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is a large number, positive or negative, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax^2"
+        },
+        {
+          "type": "text",
+          "text": " is much bigger than the other terms. If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a > 0"
+        },
+        {
+          "type": "text",
+          "text": ", it is a large positive number, so both ends of the curve go up. If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a < 0"
+        },
+        {
+          "type": "text",
+          "text": ", both ends go down."
         },
         {
           "type": "asset_ref",
           "asset_key": "n6-lesson-07-graph"
         },
         {
-          "type": "asset_ref",
-          "asset_key": "n6-lesson-07-maximum"
+          "type": "text",
+          "text": "This graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x^2 - 6x + 5"
         },
         {
           "type": "text",
-          "text": "The sign of a tells you the direction, but it does not by itself locate the turning point. Together with a, the values of b and c determine where the turning point lies, and c is the y-intercept. The first diagram shows y = x² − 6x + 5, with a > 0 and a minimum; the second shows y = −2(x − 3)² + 8, with a < 0 and a maximum. Both have the axis of symmetry x = 3."
+          "text": " has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 1 > 0"
+        },
+        {
+          "type": "text",
+          "text": ", so it is a U with a minimum point at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, -4)"
+        },
+        {
+          "type": "text",
+          "text": ". It crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(1, 0)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(5, 0)"
+        },
+        {
+          "type": "text",
+          "text": ". The dashed line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": " is the axis of symmetry: the vertical line through the turning point. The curve on one side is a mirror image of the curve on the other side."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe size of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ", ignoring its sign, changes the width: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3x^2"
+        },
+        {
+          "type": "text",
+          "text": " is narrower than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x^2"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = \\frac{1}{2}x^2"
+        },
+        {
+          "type": "text",
+          "text": " is wider."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe main features of a parabola are: the shape, the turning point, the axis of symmetry, the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept (where it crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis) and the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-intercepts (where it crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis, also called the roots)."
         }
       ]
     },
@@ -58,19 +266,243 @@
       "stable_key": "n6-07-explanation-2",
       "position": 2,
       "type": "explanation",
-      "title": "Turning point and axis of symmetry",
+      "title": "Turning-point form: y = a(x − h)² + k",
       "blocks": [
         {
           "type": "text",
-          "text": "The turning point is the lowest or highest point of the parabola. A vertical line through it is the axis of symmetry: reflected points on the curve have equal y-values. In completed-square form y=a(x-h)²+k, the turning point is (h,k) and the axis of symmetry is x=h."
+          "text": "Some rules are written in turning-point form:"
         },
         {
           "type": "display_math",
-          "latex": "y=a(x-h)^2+k\\quad\\Rightarrow\\quad\\text{turning point }(h,k),\\;\\text{axis }x=h"
+          "latex": "y = a(x - h)^2 + k \\quad\\Rightarrow\\quad \\text{turning point } (h, k), \\qquad \\text{axis of symmetry } x = h"
         },
         {
           "type": "text",
-          "text": "Watch the sign inside the bracket. In (x-3)² the horizontal coordinate is 3, while in (x+3)² it is -3. The sign outside the bracket is not copied directly."
+          "text": "Why the turning point is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(h, k)"
+        },
+        {
+          "type": "text",
+          "text": ": a square is never negative, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - h)^2 \\ge 0"
+        },
+        {
+          "type": "text",
+          "text": ". It is 0 only when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = h"
+        },
+        {
+          "type": "text",
+          "text": ". If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a > 0"
+        },
+        {
+          "type": "text",
+          "text": ", the term "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a(x - h)^2"
+        },
+        {
+          "type": "text",
+          "text": " is at least 0, so the smallest value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ", at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = h"
+        },
+        {
+          "type": "text",
+          "text": ". If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a < 0"
+        },
+        {
+          "type": "text",
+          "text": ", the term is at most 0, so the greatest value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ", at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = h"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n6-lesson-07-maximum"
+        },
+        {
+          "type": "text",
+          "text": "This graph shows "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -2(x - 3)^2 + 8"
+        },
+        {
+          "type": "text",
+          "text": ". Here "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = -2 < 0"
+        },
+        {
+          "type": "text",
+          "text": ", so it is a hill with a maximum point at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, 8)"
+        },
+        {
+          "type": "text",
+          "text": ". Its axis of symmetry is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ", and it crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(1, 0)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(5, 0)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWatch the sign inside the bracket. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 3)^2"
+        },
+        {
+          "type": "text",
+          "text": " is 0 when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 3"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 3)^2 = (x - (-3))^2"
+        },
+        {
+          "type": "text",
+          "text": " is 0 when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -3"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = -3"
+        },
+        {
+          "type": "text",
+          "text": ". The number "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " at the end keeps its own sign."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l|l} \\text{rule} & \\text{turning point} & \\text{type} \\\\ \\hline y = (x - 3)^2 + 5 & (3, 5) & \\text{minimum} \\\\ y = (x + 2)^2 + 3 & (-2, 3) & \\text{minimum} \\\\ y = -2(x + 1)^2 + 5 & (-1, 5) & \\text{maximum} \\\\ y = 3(x - 4)^2 & (4, 0) & \\text{minimum} \\end{array}"
         }
       ]
     },
@@ -78,19 +510,283 @@
       "stable_key": "n6-07-explanation-3",
       "position": 3,
       "type": "explanation",
-      "title": "Use intercepts and symmetry together",
+      "title": "Intercepts, symmetry and reflected points",
       "blocks": [
         {
           "type": "text",
-          "text": "The y-intercept is found by setting x=0, so it is (0,c) in standard form. The x-intercepts, also called roots, occur where y=0. If two roots are r₁ and r₂, the axis of symmetry lies halfway between them."
+          "text": "The "
         },
         {
-          "type": "display_math",
-          "latex": "x=\\frac{r_1+r_2}{2}"
+          "type": "inline_math",
+          "latex": "y"
         },
         {
           "type": "text",
-          "text": "Once the axis is known, any plotted point has a partner the same horizontal distance on the other side. This provides a fast graph check and can supply missing table values without repeating the full substitution."
+          "text": "-intercept. Put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ". For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = ax^2 + bx + c"
+        },
+        {
+          "type": "text",
+          "text": ", this gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = c"
+        },
+        {
+          "type": "text",
+          "text": ", so the graph crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, c)"
+        },
+        {
+          "type": "text",
+          "text": ". For a rule with brackets, put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " into the brackets: for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = (x - 3)(2x + 1)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = (-3)(1) = -3"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-intercepts (roots). These are where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": ". If the rule is factorised, use this fact: a product is 0 when one of its factors is 0. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = (x - 1)(x - 5)"
+        },
+        {
+          "type": "text",
+          "text": " is 0 when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 1"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 5"
+        },
+        {
+          "type": "text",
+          "text": ". For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = (2x + 1)(x - 3)"
+        },
+        {
+          "type": "text",
+          "text": ", the first bracket is 0 when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x = -1"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe axis of symmetry is halfway between the two roots, or between any two points with the same "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-value:"
+        },
+        {
+          "type": "display_math",
+          "latex": "x = \\frac{x_1 + x_2}{2}"
+        },
+        {
+          "type": "text",
+          "text": "Why: the two halves of the parabola are mirror images, so two points at the same height are the same distance from the axis."
+        },
+        {
+          "type": "text",
+          "text": "\n\nReflected points. If the axis is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = h"
+        },
+        {
+          "type": "text",
+          "text": " and a point on the curve has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x_1"
+        },
+        {
+          "type": "text",
+          "text": ", its mirror point has the same "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-value and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2h - x_1"
+        },
+        {
+          "type": "text",
+          "text": ". For example, with axis "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ", the point at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " is 3 to the left, so its mirror point is 3 to the right, at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 6"
+        },
+        {
+          "type": "text",
+          "text": ". And "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 3 - 0 = 6"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nBetween the roots of a U-shaped graph, the curve is below the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is negative there. Outside the roots, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is positive."
         }
       ]
     },
@@ -98,35 +794,303 @@
       "stable_key": "n6-07-explanation-4",
       "position": 4,
       "type": "explanation",
-      "title": "Find the axis from the coefficients, or complete the square",
+      "title": "The axis from the coefficients: x = −b/(2a)",
       "blocks": [
         {
           "type": "text",
-          "text": "The axis of symmetry of y = ax² + bx + c is always the line"
+          "text": "When the rule is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = ax^2 + bx + c"
+        },
+        {
+          "type": "text",
+          "text": " and it does not factorise easily, use this formula for the axis of symmetry:"
         },
         {
           "type": "display_math",
-          "latex": "x=-\\frac{b}{2a}"
+          "latex": "x = -\\frac{b}{2a}"
         },
         {
           "type": "text",
-          "text": "This works even when the roots are not whole numbers or do not exist. Substitute this x-value into the rule to find the y-coordinate of the turning point."
+          "text": "Why it is true. Factorise the first two terms: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x(ax + b) + c"
         },
         {
           "type": "text",
-          "text": "Completing the square rewrites x² + bx + c in the form (x + p)² + q, where p is half of b. Because (x + p)² = x² + 2px + p², subtract p² to keep the expression equal. For example, x² + 6x + 2 = (x + 3)² − 9 + 2 = (x + 3)² − 7, so its turning point is (−3, −7)."
+          "text": ". The part "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x(ax + b)"
+        },
+        {
+          "type": "text",
+          "text": " is 0 when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " and when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax + b = 0"
+        },
+        {
+          "type": "text",
+          "text": ", that is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -\\frac{b}{a}"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = c"
+        },
+        {
+          "type": "text",
+          "text": " at both of these "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-values. The axis is halfway between them:"
+        },
+        {
+          "type": "display_math",
+          "latex": "x = \\frac{0 + \\left(-\\frac{b}{a}\\right)}{2} = -\\frac{b}{2a}"
+        },
+        {
+          "type": "text",
+          "text": "Then substitute this "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-value into the rule to get the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate of the turning point. That "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-value is the minimum value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " (if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a > 0"
+        },
+        {
+          "type": "text",
+          "text": ") or the maximum value (if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a < 0"
+        },
+        {
+          "type": "text",
+          "text": ")."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFor example, for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3x^2 - 12x + 17"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -\\frac{-12}{2 \\times 3} = \\frac{12}{6} = 2"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 12 - 24 + 17 = 5"
+        },
+        {
+          "type": "text",
+          "text": ". The turning point is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 5)"
+        },
+        {
+          "type": "text",
+          "text": ", a minimum."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-07-method",
+      "position": 5,
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To find the features of a quadratic graph, first look at the form of the rule."
+        },
+        {
+          "type": "text",
+          "text": "\n\nStep 1. Shape: look at the sign of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ". Positive: U, minimum. Negative: hill, maximum.\nStep 2. Axis of symmetry: in turning-point form "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = a(x - h)^2 + k"
+        },
+        {
+          "type": "text",
+          "text": ", it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = h"
+        },
+        {
+          "type": "text",
+          "text": ". In factorised form, it is halfway between the roots. Otherwise use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -\\frac{b}{2a}"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 3. Turning point: substitute the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-value of the axis into the rule to get "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". (In turning-point form, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = k"
+        },
+        {
+          "type": "text",
+          "text": ".)\nStep 4. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 5. Roots: in factorised form, make each bracket 0.\nStep 6. Check with symmetry: two points the same distance from the axis must have the same "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-value."
         }
       ]
     },
     {
       "stable_key": "n6-07-example-1",
-      "position": 5,
+      "position": 6,
       "type": "worked_example",
-      "title": "Read a quadratic in completed-square form",
+      "title": "Example 1 (basic): reading turning-point form",
       "prompt": [
         {
           "type": "text",
-          "text": "For y=-2(x-3)²+8, state the opening direction, turning point, axis of symmetry and maximum value."
+          "text": "For each graph, state the shape, the turning point, the axis of symmetry and the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept.\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -2(x - 3)^2 + 8"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3(x + 2)^2 - 5"
         }
       ],
       "steps": [
@@ -135,7 +1099,43 @@
           "content": [
             {
               "type": "text",
-              "text": "The leading multiplier is -2, so the graph opens downward and has a maximum."
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = -2"
+            },
+            {
+              "type": "text",
+              "text": " is negative, so the graph is a hill with a maximum. Compare with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = a(x - h)^2 + k"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h = 3"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = 8"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{maximum point } (3, 8), \\qquad \\text{axis } x = 3"
             }
           ]
         },
@@ -144,11 +1144,47 @@
           "content": [
             {
               "type": "text",
-              "text": "Compare the rule with y=a(x-h)²+k."
+              "text": "Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": " for the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-intercept."
             },
             {
               "type": "display_math",
-              "latex": "a=-2,\\qquad h=3,\\qquad k=8"
+              "latex": "y = -2(0 - 3)^2 + 8 = -2 \\times 9 + 8 = -10"
+            },
+            {
+              "type": "text",
+              "text": "So the graph crosses the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-axis at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, -10)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -157,22 +1193,255 @@
           "content": [
             {
               "type": "text",
-              "text": "The turning point is (3,8), the axis is x=3, and the maximum value of y is 8."
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 3"
+            },
+            {
+              "type": "text",
+              "text": " is positive, so the graph is a U with a minimum. The bracket "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x + 2)"
+            },
+            {
+              "type": "text",
+              "text": " is 0 when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = -2"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h = -2"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = -5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{minimum point } (-2, -5), \\qquad \\text{axis } x = -2"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h = -2"
+            },
+            {
+              "type": "text",
+              "text": " and not 2: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x + 2) = (x - (-2))"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "y = 3(0 + 2)^2 - 5 = 12 - 5 = 7"
             }
           ]
         }
       ],
-      "verification_note": "At x=3 the squared term is zero, giving y=8; every other input makes -2(x-3)² non-positive, so no larger y-value is possible."
+      "verification_note": "Check (a) with symmetry: x = 1 and x = 5 are both 2 from the axis x = 3, and both give −2(4) + 8 = 0, the two roots on the graph. Check (b): x = −1 and x = −3 are both 1 from x = −2, and both give 3(1) − 5 = −2."
+    },
+    {
+      "stable_key": "n6-07-recall-form",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Quick check: a reflected point",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A point on the graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2(x + 4)^2 - 7"
+        },
+        {
+          "type": "text",
+          "text": " has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate 2. Find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate of its reflection in the axis of symmetry. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "-10",
+        "canonical_latex": "-10",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The axis is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -4"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 4)"
+        },
+        {
+          "type": "text",
+          "text": " is 0 when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -4"
+        },
+        {
+          "type": "text",
+          "text": ". The point at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": " is 6 to the right of the axis, so its reflection is 6 to the left: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4 - 6 = -10"
+        },
+        {
+          "type": "text",
+          "text": ". Or use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2h - x_1 = 2(-4) - 2 = -10"
+        },
+        {
+          "type": "text",
+          "text": ". Check: both give "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2(36) - 7 = 65"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
     },
     {
       "stable_key": "n6-07-example-2",
-      "position": 6,
+      "position": 8,
       "type": "worked_example",
-      "title": "Use roots to locate the axis and turning point",
+      "title": "Example 2: using the roots",
       "prompt": [
         {
           "type": "text",
-          "text": "The function y=x²-6x+5 has roots 1 and 5. Find its axis of symmetry and minimum point."
+          "text": "The graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x^2 - 6x + 5"
+        },
+        {
+          "type": "text",
+          "text": " is shown in the first diagram.\n(a) Show that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 6x + 5 = (x - 1)(x - 5)"
+        },
+        {
+          "type": "text",
+          "text": ", and write down the roots.\n(b) Find the axis of symmetry and the minimum point.\n(c) The graph crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": ". Find the coordinates of the point on the curve that is the reflection of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "steps": [
@@ -181,11 +1450,43 @@
           "content": [
             {
               "type": "text",
-              "text": "Average the two roots to obtain the axis."
+              "text": "(a) Expand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x - 1)(x - 5) = x^2 - 5x - x + 5 = x^2 - 6x + 5"
+            },
+            {
+              "type": "text",
+              "text": ". So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 0"
+            },
+            {
+              "type": "text",
+              "text": " when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x - 1 = 0"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x - 5 = 0"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "x=\\frac{1+5}{2}=3"
+              "latex": "\\text{roots: } x = 1 \\text{ and } x = 5"
             }
           ]
         },
@@ -194,11 +1495,47 @@
           "content": [
             {
               "type": "text",
-              "text": "Substitute x=3 into the function."
+              "text": "(b) The axis is halfway between the roots."
             },
             {
               "type": "display_math",
-              "latex": "y=3^2-6(3)+5=9-18+5=-4"
+              "latex": "x = \\frac{1 + 5}{2} = 3"
+            },
+            {
+              "type": "text",
+              "text": "Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 3"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 9 - 18 + 5 = -4"
+            },
+            {
+              "type": "text",
+              "text": ". Since "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 1 > 0"
+            },
+            {
+              "type": "text",
+              "text": ", the minimum point is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3, -4)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -207,76 +1544,126 @@
           "content": [
             {
               "type": "text",
-              "text": "Since a=1 is positive, the graph opens upward. Its minimum point is (3,-4)."
+              "text": "(c) Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 5"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, 5)"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " is 3 to the left of the axis "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 3"
+            },
+            {
+              "type": "text",
+              "text": ", so its reflection is 3 to the right."
+            },
+            {
+              "type": "display_math",
+              "latex": "(6, 5)"
+            },
+            {
+              "type": "text",
+              "text": "Why the same "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": ": reflection in a vertical line changes only the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-coordinate."
             }
           ]
         }
       ],
-      "verification_note": "The roots are equally spaced two units from x=3, and y=(x-3)²-4 confirms the same minimum point."
-    },
-    {
-      "stable_key": "n6-07-example-3",
-      "position": 7,
-      "type": "worked_example",
-      "title": "Worked example: use x = −b/(2a) and check by completing the square",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find the axis of symmetry and the turning point of y = x² + 4x − 1."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Here a = 1 and b = 4."
-            },
-            {
-              "type": "display_math",
-              "latex": "x=-\\frac{b}{2a}=-\\frac{4}{2(1)}=-2"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Substitute x = −2."
-            },
-            {
-              "type": "display_math",
-              "latex": "y=(-2)^2+4(-2)-1=4-8-1=-5"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "Check by completing the square: half of 4 is 2, and 2² = 4."
-            },
-            {
-              "type": "display_math",
-              "latex": "x^2+4x-1=(x+2)^2-4-1=(x+2)^2-5"
-            }
-          ]
-        }
-      ],
-      "verification_note": "Both methods give the turning point (−2, −5), a minimum because a = 1 > 0. The axis is x = −2."
+      "verification_note": "Check (c) in the rule: x = 6 gives 36 − 36 + 5 = 5. Check (b) with the factorised form: (3 − 1)(3 − 5) = 2 × (−2) = −4."
     },
     {
       "stable_key": "n6-07-recall",
-      "position": 8,
+      "position": 9,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: the axis from the roots",
       "prompt": [
         {
           "type": "text",
-          "text": "A quadratic has roots x=-2 and x=8. What is the x-coordinate of its axis of symmetry?"
+          "text": "A quadratic graph crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 8"
+        },
+        {
+          "type": "text",
+          "text": ". Find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate of its axis of symmetry. Enter the number only."
         }
       ],
       "response": {
@@ -296,7 +1683,1930 @@
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{-2+8}{2}=3"
+          "latex": "\\frac{-2 + 8}{2} = \\frac{6}{2} = 3"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 5, which works out "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{8 - (-2)}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", half the distance between the roots, instead of the middle."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-07-example-3",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 3: the axis from the coefficients",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the axis of symmetry and the turning point of each graph. Say whether the turning point is a maximum or a minimum.\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x^2 + 4x - 1"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -2x^2 + 8x + 3"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The rule does not factorise with whole numbers. Use "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 1"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = 4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "x = -\\frac{b}{2a} = -\\frac{4}{2 \\times 1} = -2"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = -2"
+            },
+            {
+              "type": "text",
+              "text": ", with brackets."
+            },
+            {
+              "type": "display_math",
+              "latex": "y = (-2)^2 + 4(-2) - 1 = 4 - 8 - 1 = -5"
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 1 > 0"
+            },
+            {
+              "type": "text",
+              "text": ", so the minimum point is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-2, -5)"
+            },
+            {
+              "type": "text",
+              "text": ", and the axis is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = -2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Here "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = -2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = 8"
+            },
+            {
+              "type": "text",
+              "text": ". Keep the sign of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " in the formula."
+            },
+            {
+              "type": "display_math",
+              "latex": "x = -\\frac{8}{2 \\times (-2)} = -\\frac{8}{-4} = 2"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "y = -2(2)^2 + 8(2) + 3 = -8 + 16 + 3 = 11"
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = -2 < 0"
+            },
+            {
+              "type": "text",
+              "text": ", so the maximum point is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(2, 11)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Use the symmetry reason. (a) y = x(x + 4) − 1 is −1 at x = 0 and at x = −4, and −2 is halfway. (b) y = −2x(x − 4) + 3 is 3 at x = 0 and at x = 4, and 2 is halfway."
+    },
+    {
+      "stable_key": "n6-07-recall-axis",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: the minimum value",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the minimum value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3x^2 - 18x + 20"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "-7",
+        "canonical_latex": "-7",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The axis is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -\\frac{-18}{2 \\times 3} = 3"
+        },
+        {
+          "type": "text",
+          "text": ". Substitute: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3(9) - 54 + 20 = 27 - 54 + 20 = -7"
+        },
+        {
+          "type": "text",
+          "text": ". The minimum value is the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-value, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-7"
+        },
+        {
+          "type": "text",
+          "text": ", not the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-value 3."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-07-mistakes-1",
+      "position": 12,
+      "type": "explanation",
+      "title": "Common mistakes (1): reading the rule",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: copying the sign inside the bracket.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = (x + 3)^2 - 2"
+        },
+        {
+          "type": "text",
+          "text": " has its turning point at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, -2)"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the bracket is 0 when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -3"
+        },
+        {
+          "type": "text",
+          "text": ", so the turning point is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-3, -2)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: ask \"which "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " makes the bracket 0?\" Then put that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " into the rule: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0 - 2 = -2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: losing a minus sign in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -\\frac{b}{2a}"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \"For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 2x^2 - 12x + 1"
+        },
+        {
+          "type": "text",
+          "text": ", the axis is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -\\frac{12}{4} = -3"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = -12"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{b}{2a} = -\\frac{-12}{4} = 3"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: write the formula with brackets: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{(-12)}{2(2)}"
+        },
+        {
+          "type": "text",
+          "text": ". Then check with the symmetry reason: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x(x - 6) + 1"
+        },
+        {
+          "type": "text",
+          "text": " is 1 at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 6"
+        },
+        {
+          "type": "text",
+          "text": ", and 3 is halfway."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: calling a maximum a minimum.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -x^2 + 4x"
+        },
+        {
+          "type": "text",
+          "text": " has a minimum at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 4)"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = -1 < 0"
+        },
+        {
+          "type": "text",
+          "text": ", so the graph is a hill. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 4)"
+        },
+        {
+          "type": "text",
+          "text": " is the maximum point.\nHow to spot it: look at the sign of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " first, and write \"U\" or \"hill\" before you start."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: giving the axis instead of the value.\nWrong working: \"The minimum value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x^2 - 6x + 5"
+        },
+        {
+          "type": "text",
+          "text": " is 3\".\nWhy it is wrong: 3 is the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate of the turning point. The minimum value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 - 18 + 5 = -4"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: a \"value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "\" is a "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate. Always substitute the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " of the turning point."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-07-features-example",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 4: all the features from the factorised form",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -(x + 1)(x - 7)"
+        },
+        {
+          "type": "text",
+          "text": " is a parabola.\n(a) Find the roots and the axis of symmetry.\n(b) Find the maximum value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) Find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept.\n(d) The line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 7"
+        },
+        {
+          "type": "text",
+          "text": " meets the graph at two points. Find the distance between them."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 0"
+            },
+            {
+              "type": "text",
+              "text": " when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x + 1 = 0"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x - 7 = 0"
+            },
+            {
+              "type": "text",
+              "text": ". So the roots are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = -1"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 7"
+            },
+            {
+              "type": "text",
+              "text": ". The axis is halfway between them."
+            },
+            {
+              "type": "display_math",
+              "latex": "x = \\frac{-1 + 7}{2} = 3"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Expanding gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-x^2 + \\ldots"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = -1 < 0"
+            },
+            {
+              "type": "text",
+              "text": " and the turning point is a maximum. Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "y = -(3 + 1)(3 - 7) = -(4)(-4) = 16"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "y = -(0 + 1)(0 - 7) = -(1)(-7) = 7"
+            },
+            {
+              "type": "text",
+              "text": "So the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-intercept is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, 7)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) From (c), the point "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, 7)"
+            },
+            {
+              "type": "text",
+              "text": " is on the line "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 7"
+            },
+            {
+              "type": "text",
+              "text": ". Its reflection in the axis "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 3"
+            },
+            {
+              "type": "text",
+              "text": " has the same "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-value, at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 2 \\times 3 - 0 = 6"
+            },
+            {
+              "type": "text",
+              "text": ". So the two points are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, 7)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(6, 7)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{distance} = 6 - 0 = 6"
+            },
+            {
+              "type": "text",
+              "text": "Why symmetry helps: we do not need to solve an equation. One point is already known, and the other is its mirror image."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (d) in the rule: x = 6 gives −(7)(−1) = 7. Check (b) by expanding: y = −x² + 6x + 7, and at x = 3, −9 + 18 + 7 = 16."
+    },
+    {
+      "stable_key": "n6-07-recall-intercept",
+      "position": 14,
+      "type": "active_recall",
+      "title": "Quick check: the y-intercept with brackets",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate of the point where the graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -3(x + 2)(x - 5)"
+        },
+        {
+          "type": "text",
+          "text": " crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -3(0 + 2)(0 - 5) = -3 \\times 2 \\times (-5) = 30"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-10"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3"
+        },
+        {
+          "type": "text",
+          "text": " in front."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-07-ball-example",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 5 (word problem): a ball over a wall",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A ball is kicked from a point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": " on level ground. Its path is part of the graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = ax^2 + bx"
+        },
+        {
+          "type": "text",
+          "text": ", where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " m is its height when it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " m from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ", measured along the ground. The ball lands 12 m from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ". On the way, it just passes over the top of a wall that is 3 m high and 2 m from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ".\nFind the greatest height of the ball."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The ball is on the ground ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 0"
+            },
+            {
+              "type": "text",
+              "text": ") at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": " and at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 12"
+            },
+            {
+              "type": "text",
+              "text": ". So the axis of symmetry is halfway, at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 6"
+            },
+            {
+              "type": "text",
+              "text": ". The rule is 0 at both places, so it can be written with brackets:"
+            },
+            {
+              "type": "display_math",
+              "latex": "y = ax(x - 12)"
+            },
+            {
+              "type": "text",
+              "text": "Why this form: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ax(x - 12) = ax^2 - 12ax"
+            },
+            {
+              "type": "text",
+              "text": ", which has the form "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ax^2 + bx"
+            },
+            {
+              "type": "text",
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = -12a"
+            },
+            {
+              "type": "text",
+              "text": ", and it is 0 at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 12"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The top of the wall, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(2, 3)"
+            },
+            {
+              "type": "text",
+              "text": ", is on the path. Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "3 = a \\times 2 \\times (2 - 12) = -20a \\quad\\Rightarrow\\quad a = -\\frac{3}{20}"
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " is negative, as it must be for a path that goes up and comes down."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "The greatest height is at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 6"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "y = -\\frac{3}{20} \\times 6 \\times (6 - 12) = -\\frac{3}{20} \\times (-36) = \\frac{108}{20} = 5.4"
+            },
+            {
+              "type": "text",
+              "text": "So the greatest height is 5.4 m."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Wall check: −3/20 × 2 × (−10) = 60/20 = 3 m, the height of the wall. Size check: the wall is 3 m high at only 2 m from O, so the top of the path, at 6 m, should be higher than 3 m, and 5.4 m is."
+    },
+    {
+      "stable_key": "n6-07-scholarship-example",
+      "position": 16,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): working back from the features",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) The graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x^2 + bx + c"
+        },
+        {
+          "type": "text",
+          "text": " has its turning point at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, -2)"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " is a positive whole number. For exactly 15 whole-number values of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = (x - a)(x - 5a)"
+        },
+        {
+          "type": "text",
+          "text": " is negative. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ", and then find the minimum value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The axis is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 3"
+            },
+            {
+              "type": "text",
+              "text": ". With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 1"
+            },
+            {
+              "type": "text",
+              "text": ", the formula "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = -\\frac{b}{2a}"
+            },
+            {
+              "type": "text",
+              "text": " gives:"
+            },
+            {
+              "type": "display_math",
+              "latex": "-\\frac{b}{2} = 3 \\quad\\Rightarrow\\quad b = -6"
+            },
+            {
+              "type": "text",
+              "text": "The point "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3, -2)"
+            },
+            {
+              "type": "text",
+              "text": " is on the graph: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2 = 9 - 18 + c"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c = 7"
+            },
+            {
+              "type": "text",
+              "text": ". The rule is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = x^2 - 6x + 7"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The roots are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = a"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 5a"
+            },
+            {
+              "type": "text",
+              "text": ", and the graph is a U (expanding gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2 + \\ldots"
+            },
+            {
+              "type": "text",
+              "text": "). So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " is negative only between the roots, not at them."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy: for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " between "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5a"
+            },
+            {
+              "type": "text",
+              "text": ", the first bracket "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x - a)"
+            },
+            {
+              "type": "text",
+              "text": " is positive and the second bracket "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x - 5a)"
+            },
+            {
+              "type": "text",
+              "text": " is negative, so the product is negative."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Count the whole numbers strictly between "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5a"
+            },
+            {
+              "type": "text",
+              "text": ": they are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a + 1, a + 2, \\ldots, 5a - 1"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "(5a - 1) - (a + 1) + 1 = 4a - 1 = 15 \\quad\\Rightarrow\\quad a = 4"
+            },
+            {
+              "type": "text",
+              "text": "Why \"+ 1\": from 5 to 7 there are 3 whole numbers (5, 6, 7), not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7 - 5 = 2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 4"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = (x - 4)(x - 20)"
+            },
+            {
+              "type": "text",
+              "text": ". The axis is halfway between the roots: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = \\frac{4 + 20}{2} = 12"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "y = (12 - 4)(12 - 20) = 8 \\times (-8) = -64"
+            },
+            {
+              "type": "text",
+              "text": "So the minimum value of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-64"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Check: y = x² − 6x + 7 at x = 2 and x = 4 gives 4 − 12 + 7 = −1 and 16 − 24 + 7 = −1, equal and the same distance from x = 3; at x = 3 it gives −2. (b) The whole numbers 5, 6, …, 19 are 15 numbers, all between 4 and 20."
+    },
+    {
+      "stable_key": "n6-07-mistakes-2",
+      "position": 17,
+      "type": "explanation",
+      "title": "Common mistakes (2): roots, intercepts and reflections",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: the wrong root from a bracket with a number in front of x.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = (2x + 1)(x - 3)"
+        },
+        {
+          "type": "text",
+          "text": " has roots "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": " and 3\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + 1 = 0"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x = -1"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: put your root back into the bracket: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(-1) + 1 = -1"
+        },
+        {
+          "type": "text",
+          "text": ", not 0."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: forgetting the number in front of the brackets.\nWrong working: \"For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -2(x + 1)(x - 4)"
+        },
+        {
+          "type": "text",
+          "text": ", the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(1)(-4) = -4"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": " multiplies everything: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = -2 \\times 1 \\times (-4) = 8"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ", write every factor in a row, including the number in front, before you multiply."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: reflecting to the wrong side.\nWrong working: \"The axis is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -4"
+        },
+        {
+          "type": "text",
+          "text": ". The reflection of the point at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 1"
+        },
+        {
+          "type": "text",
+          "text": " is at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -4 - 1 = -5"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the point at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 1"
+        },
+        {
+          "type": "text",
+          "text": " is 5 to the right of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4"
+        },
+        {
+          "type": "text",
+          "text": ", so its mirror point is 5 to the left: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -9"
+        },
+        {
+          "type": "text",
+          "text": ". Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2h - x_1 = -8 - 1 = -9"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the axis must be exactly halfway: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1 + (-9)}{2} = -4"
+        },
+        {
+          "type": "text",
+          "text": ". For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1 + (-5)}{2} = -2"
+        },
+        {
+          "type": "text",
+          "text": ", which is not the axis."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: subtracting the roots instead of adding them.\nWrong working: \"Roots "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": " and 8, so the axis is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{8 - (-2)}{2} = 5"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: that is half the distance between the roots. The axis is at the middle: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{-2 + 8}{2} = 3"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the axis must lie between the roots, and the same distance from both. 3 is 5 from each root; 5 is 7 from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": " and 3 from 8."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-07-exam-tips",
+      "position": 18,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Turning point\" and \"vertex\" mean the same point. \"Line of symmetry\" and \"axis of symmetry\" mean the same line.\n• \"Roots\", \"zeros\" and \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-intercepts\" all mean the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-values where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"Maximum value\" or \"minimum value\" asks for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". \"Where\" or \"at what value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "\" asks for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\n• The axis of symmetry is a line, so write it as an equation: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. Write the shape (U or hill) first. Then the axis, then the turning point, then the intercepts, each on its own line."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Symmetry: pick two "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-values the same distance from your axis and check that they give the same "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ".\n2. Shape: for a U, the turning point must be lower than every other point you have found. For a hill, it must be higher.\n3. Roots: put each root into the rule and check that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nUse the form you are given. Turning-point form gives the turning point at once. Factorised form gives the roots at once. For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = ax^2 + bx + c"
+        },
+        {
+          "type": "text",
+          "text": ", use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -\\frac{b}{2a}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-07-recall-challenge",
+      "position": 19,
+      "type": "active_recall",
+      "title": "Challenge check: the minimum from the roots",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x^2 + bx + c"
+        },
+        {
+          "type": "text",
+          "text": " cuts the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -1"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 5"
+        },
+        {
+          "type": "text",
+          "text": ". Find the minimum value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "-9",
+        "canonical_latex": "-9",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The roots are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": " and 5, and the coefficient of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " is 1, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = (x + 1)(x - 5)"
+        },
+        {
+          "type": "text",
+          "text": ". The axis is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{-1 + 5}{2} = 2"
+        },
+        {
+          "type": "text",
+          "text": ". The minimum value is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = (2 + 1)(2 - 5) = 3 \\times (-3) = -9"
+        },
+        {
+          "type": "text",
+          "text": ". You do not need "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ", but they are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = -4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c = -5"
         },
         {
           "type": "text",
@@ -306,37 +3616,225 @@
     },
     {
       "stable_key": "n6-07-summary",
-      "position": 9,
+      "position": 20,
       "type": "summary",
-      "title": "Lesson checklist",
+      "title": "Summary: quadratic graphs on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Use the sign of a for the opening direction, and describe the turning point as a minimum when a>0 or a maximum when a<0."
-        },
-        {
-          "type": "text",
-          "text": "Read (h,k) from y=a(x-h)²+k, find the y-intercept from x=0, and use the midpoint of two roots to locate the axis of symmetry."
-        },
-        {
-          "type": "text",
-          "text": "Without roots, use "
+          "text": "Shape: "
         },
         {
           "type": "inline_math",
-          "latex": "x=-\\frac{b}{2a}"
+          "latex": "a > 0"
         },
         {
           "type": "text",
-          "text": " for the axis, or complete the square: "
+          "text": " gives a U with a minimum; "
         },
         {
           "type": "inline_math",
-          "latex": "x^2+bx+c=\\left(x+\\frac{b}{2}\\right)^2-\\left(\\frac{b}{2}\\right)^2+c"
+          "latex": "a < 0"
+        },
+        {
+          "type": "text",
+          "text": " gives a hill with a maximum. The turning point (vertex) is the lowest or highest point."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTurning-point form "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = a(x - h)^2 + k"
+        },
+        {
+          "type": "text",
+          "text": ": the turning point is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(h, k)"
+        },
+        {
+          "type": "text",
+          "text": " and the axis is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = h"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - h)^2 \\ge 0"
+        },
+        {
+          "type": "text",
+          "text": " and it is 0 only at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = h"
+        },
+        {
+          "type": "text",
+          "text": ". Watch the sign: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 2)^2"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = -2"
         },
         {
           "type": "text",
           "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nAxis of symmetry: halfway between the roots, or between any two points with the same "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "; or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -\\frac{b}{2a}"
+        },
+        {
+          "type": "text",
+          "text": ". Substitute it to get the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-value of the turning point."
+        },
+        {
+          "type": "text",
+          "text": "\n\nIntercepts: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": " for the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-intercept ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ax^2 + bx + c"
+        },
+        {
+          "type": "text",
+          "text": "). In factorised form, the roots make a bracket 0."
+        },
+        {
+          "type": "text",
+          "text": "\n\nReflection in the axis "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = h"
+        },
+        {
+          "type": "text",
+          "text": ": the point at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x_1"
+        },
+        {
+          "type": "text",
+          "text": " goes to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2h - x_1"
+        },
+        {
+          "type": "text",
+          "text": ", with the same "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". Between the roots of a U, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is negative."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWatch out for: copying the sign in the bracket, a lost minus sign in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{b}{2a}"
+        },
+        {
+          "type": "text",
+          "text": ", mixing up maximum and minimum, giving "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " instead of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ", and forgetting the number in front of the brackets."
         }
       ]
     }
@@ -346,7 +3844,7 @@
       "asset_key": "n6-lesson-07-graph",
       "kind": "chart",
       "format": "svg",
-      "path": "assets/n6-lesson-07-quadratic-properties-r4.svg",
+      "path": "assets/n6-lesson-07-graph-r5.svg",
       "alt_text": "Graph of y = x² − 6x + 5, a parabola opening upward. It crosses the x-axis at (1, 0) and (5, 0) and has its minimum point at (3, −4). The dashed axis of symmetry x = 3 lies halfway between the roots.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
@@ -601,7 +4099,7 @@
       "asset_key": "n6-lesson-07-maximum",
       "kind": "chart",
       "format": "svg",
-      "path": "assets/n6-lesson-07-maximum-r4.svg",
+      "path": "assets/n6-lesson-07-maximum-r5.svg",
       "alt_text": "Graph of y = −2(x − 3)² + 8, a parabola opening downward. It crosses the x-axis at (1, 0) and (5, 0) and has its maximum point at (3, 8). The dashed axis of symmetry is x = 3.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",

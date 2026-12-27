@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-n5",
   "status": "draft",
@@ -8,81 +8,433 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-14T21:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Awaiting Mathematics and editorial review."
+    "review_notes": "Revision 3: full lesson notes rewritten to the pilot standard (December 2026); grid diagram generated with nextscholar-data-chart-svg-v1. Awaiting founder approval and Mathematics and editorial review."
   },
   "stable_key": "n5-lesson-12",
   "position": 4,
   "title": "Using standard algebraic identities",
-  "summary": "Recognise three standard identities, use them for expansion and factorisation, and apply them to efficient numerical and algebraic reasoning.",
+  "summary": "Learn the two perfect-square identities and the difference of two squares, use them to expand, factorise and calculate without a calculator, and check every answer by expanding or substituting.",
   "outcomes": [
     "5.12"
   ],
   "prerequisite_lessons": [
     "n5-lesson-11"
   ],
-  "estimated_minutes": 55,
+  "estimated_minutes": 75,
   "objectives": [
-    "Recall and distinguish the two perfect-square identities and the difference-of-squares identity.",
-    "Apply identities to expand, factorise and simplify expressions.",
-    "Use identities for efficient exact calculations and verification."
+    "Recall the two perfect-square identities and the difference of two squares, and explain where the middle term comes from.",
+    "Use the identities to expand, to factorise (after taking out any common factor) and to simplify expressions with brackets inside.",
+    "Use the identities for number calculations without a calculator and for sum-and-product questions, and check answers by hand."
   ],
   "sections": [
     {
-      "stable_key": "n5-12-explanation-1",
+      "stable_key": "n5-12-explanation-3",
       "position": 1,
       "type": "explanation",
-      "title": "Perfect squares contain a middle term",
+      "title": "Key ideas: what an identity is",
       "blocks": [
         {
           "type": "text",
-          "text": "Squaring a binomial means multiplying the complete binomial by itself. The middle term appears twice, so (a+b)² is a²+2ab+b². With subtraction, the middle term is negative but both square terms remain positive."
+          "text": "An identity is a statement that is true for every value of the letters. An equation is true only for some values. For example, "
         },
         {
-          "type": "display_math",
-          "latex": "(a+b)^2=a^2+2ab+b^2,\\qquad(a-b)^2=a^2-2ab+b^2"
+          "type": "inline_math",
+          "latex": "2(x + 3) = 2x + 6"
         },
         {
           "type": "text",
-          "text": "A common error is to write (a+b)²=a²+b². This omits 2ab. To recognise a perfect-square trinomial, check that the first and last terms are squares and that the middle term is twice the product of their square roots."
+          "text": " is an identity: it is true for every "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". But "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + 6 = 10"
+        },
+        {
+          "type": "text",
+          "text": " is an equation: it is true only when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSome products appear so often that it is worth learning their expanded form by heart. These are the three standard identities:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{ll} \\text{1. perfect square (plus):} & (a + b)^2 = a^2 + 2ab + b^2 \\\\ \\text{2. perfect square (minus):} & (a - b)^2 = a^2 - 2ab + b^2 \\\\ \\text{3. difference of two squares:} & (a + b)(a - b) = a^2 - b^2 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Why they are true: each one is just an expansion, as in the expanding lesson. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a + b)^2 = (a + b)(a + b) = a^2 + ab + ab + b^2 = a^2 + 2ab + b^2"
+        },
+        {
+          "type": "text",
+          "text": ". You can always get an identity back by expanding, so you never need to panic if you forget one."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy learn them: they save time, and they work in both directions. From left to right, they expand. From right to left, they factorise. They also make some number calculations easy without a calculator, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "103 \\times 97"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\n"
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " can stand for anything: a number, a letter, or a whole term such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2y"
+        },
+        {
+          "type": "text",
+          "text": ". Always put a term in a bracket before you square it: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x)^2 = 3x \\times 3x = 9x^2"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
-      "stable_key": "n5-12-explanation-2",
+      "stable_key": "n5-12-explanation-1",
       "position": 2,
       "type": "explanation",
-      "title": "Difference of squares has conjugate factors",
+      "title": "Perfect squares: where the middle term comes from",
       "blocks": [
         {
           "type": "text",
-          "text": "The expression a²-b² factorises because the middle terms cancel when (a+b)(a-b) is expanded. The operation must be subtraction; a sum of two squares does not factorise this way over the real numbers."
+          "text": "A perfect square is a bracket multiplied by itself. Look at the grid for "
         },
         {
-          "type": "display_math",
-          "latex": "a^2-b^2=(a+b)(a-b)"
+          "type": "inline_math",
+          "latex": "(a + b)(a + b)"
         },
         {
           "type": "text",
-          "text": "Look beyond single letters. For example, 9x²-25 is (3x)²-5², so its factors are (3x+5)(3x-5). Remove any common factor first, then check whether the remaining expression is a difference of squares."
+          "text": ". There are four boxes, and two of them are the same."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n5-lesson-12-square-grid"
+        },
+        {
+          "type": "text",
+          "text": "The boxes are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ab"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ab"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b^2"
+        },
+        {
+          "type": "text",
+          "text": ". The two "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ab"
+        },
+        {
+          "type": "text",
+          "text": " boxes collect into "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2ab"
+        },
+        {
+          "type": "text",
+          "text": ". That is why the middle term is \"2 times the first times the last\"."
+        },
+        {
+          "type": "display_math",
+          "latex": "(a + b)^2 = a^2 + 2ab + b^2 \\qquad\\qquad (a - b)^2 = a^2 - 2ab + b^2"
+        },
+        {
+          "type": "text",
+          "text": "With a minus sign, only the middle term changes sign. The last term "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b^2"
+        },
+        {
+          "type": "text",
+          "text": " stays positive, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-b) \\times (-b) = +b^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nA rule in words. (first)² + 2 × (first) × (last) + (last)², with the sign of the bracket on the middle term. For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 6)^2"
+        },
+        {
+          "type": "text",
+          "text": ": first "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= x"
+        },
+        {
+          "type": "text",
+          "text": ", last "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 6"
+        },
+        {
+          "type": "text",
+          "text": ", so the answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 2(x)(6) + 36 = x^2 - 12x + 36"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a + b)^2"
+        },
+        {
+          "type": "text",
+          "text": " is not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2"
+        },
+        {
+          "type": "text",
+          "text": ": with numbers, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3 + 4)^2 = 7^2 = 49"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3^2 + 4^2 = 9 + 16 = 25"
+        },
+        {
+          "type": "text",
+          "text": ". The missing 24 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 3 \\times 4"
+        },
+        {
+          "type": "text",
+          "text": ", the middle term."
         }
       ]
     },
     {
-      "stable_key": "n5-12-explanation-3",
+      "stable_key": "n5-12-method",
       "position": 3,
       "type": "explanation",
-      "title": "Use identities as reversible tools",
+      "title": "A method that works every time",
       "blocks": [
         {
           "type": "text",
-          "text": "The identities work in both directions. They can expand a compact product, factorise a polynomial, simplify an expression or calculate numbers near a convenient base. For 103×97, view the factors as (100+3)(100-3)."
+          "text": "Use these steps whenever you see a squared bracket or two brackets that look almost the same."
         },
         {
           "type": "text",
-          "text": "Verification is built in: expand proposed factors and compare every coefficient with the original expression. For numerical calculations, estimate first so that a missing square or incorrect sign is obvious."
+          "text": "\n\nStep 1. Decide which identity fits. A bracket squared is a perfect square. Two brackets with the same two terms but opposite signs in the middle, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x + 4)(3x - 4)"
+        },
+        {
+          "type": "text",
+          "text": ", give a difference of two squares.\nStep 2. Write down "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ". They are whole terms, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 3x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 4"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 3. Substitute into the identity, with brackets around every term: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x)^2 - (4)^2"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 4. Simplify each term. Watch the squares of terms: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x)^2 = 9x^2"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x^2"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 5. Check by putting a small number such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": " into the question and into your answer."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTo factorise, do the same steps backwards: first take out any common factor, then find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " by taking square roots of the two square terms."
         }
       ]
     },
@@ -90,11 +442,31 @@
       "stable_key": "n5-12-example-1",
       "position": 4,
       "type": "worked_example",
-      "title": "Expand a squared binomial",
+      "title": "Example 1 (basic): expanding perfect squares",
       "prompt": [
         {
           "type": "text",
-          "text": "Expand and simplify (3x-2)²."
+          "text": "Expand and simplify:\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 5)^2"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x - 2)^2"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2a + 3b)^2"
         }
       ],
       "steps": [
@@ -103,11 +475,55 @@
           "content": [
             {
               "type": "text",
-              "text": "Identify a=3x and b=2 in (a-b)²."
+              "text": "(a) Here "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = x"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = 5"
+            },
+            {
+              "type": "text",
+              "text": ". Use "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(a + b)^2 = a^2 + 2ab + b^2"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "(3x)^2-2(3x)(2)+2^2"
+              "latex": "(x + 5)^2 = x^2 + 2(x)(5) + 5^2 = x^2 + 10x + 25"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10x"
+            },
+            {
+              "type": "text",
+              "text": ": the middle term is 2 times the first term times the last term, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times x \\times 5 = 10x"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -116,26 +532,388 @@
           "content": [
             {
               "type": "text",
-              "text": "Simplify every term."
+              "text": "(b) Here "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 3x"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = 2"
+            },
+            {
+              "type": "text",
+              "text": ". Use "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(a - b)^2 = a^2 - 2ab + b^2"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "9x^2-12x+4"
+              "latex": "(3x - 2)^2 = (3x)^2 - 2(3x)(2) + 2^2"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Simplify each term."
+            },
+            {
+              "type": "display_math",
+              "latex": "9x^2 - 12x + 4"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9x^2"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3x)^2 = 3x \\times 3x = 9x^2"
+            },
+            {
+              "type": "text",
+              "text": ". Both the 3 and the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " are squared. Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+4"
+            },
+            {
+              "type": "text",
+              "text": ": the last term is a square, so it is always positive."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The first term is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2a"
+            },
+            {
+              "type": "text",
+              "text": " and the last term is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3b"
+            },
+            {
+              "type": "text",
+              "text": ". The question uses the letters "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " too, so think \"first term\" and \"last term\" here."
+            },
+            {
+              "type": "display_math",
+              "latex": "(2a + 3b)^2 = (2a)^2 + 2(2a)(3b) + (3b)^2 = 4a^2 + 12ab + 9b^2"
+            },
+            {
+              "type": "text",
+              "text": "Why: the identity works for any two terms, even when both contain letters."
             }
           ]
         }
       ],
-      "verification_note": "At x=1, the original is 1 and the expansion is 9-12+4=1."
+      "verification_note": "Put x = 2. (a) 7² = 49 and 4 + 20 + 25 = 49. (b) 4² = 16 and 36 − 24 + 4 = 16. (c) Put a = 1 and b = 1: 5² = 25 and 4 + 12 + 9 = 25."
     },
     {
-      "stable_key": "n5-12-example-2",
+      "stable_key": "n5-12-recall-square",
       "position": 5,
-      "type": "worked_example",
-      "title": "Calculate with conjugates",
+      "type": "active_recall",
+      "title": "Quick check: a perfect square",
       "prompt": [
         {
           "type": "text",
-          "text": "Evaluate 103×97 without long multiplication."
+          "text": "Expand and simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x - 5)^2"
+        },
+        {
+          "type": "text",
+          "text": ". Enter your answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "4*x^2-20*x+25",
+        "canonical_latex": "4x^2-20x+25",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "expanded"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "First term "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x"
+        },
+        {
+          "type": "text",
+          "text": ", last term 5. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x)^2 - 2(2x)(5) + 5^2 = 4x^2 - 20x + 25"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(6 - 5)^2 = 1"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "36 - 60 + 25 = 1"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x^2 - 25"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets the middle term."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-12-explanation-2",
+      "position": 6,
+      "type": "explanation",
+      "title": "Difference of two squares",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When you multiply two brackets that have the same terms but opposite signs, the middle terms cancel:"
+        },
+        {
+          "type": "display_math",
+          "latex": "(a + b)(a - b) = a^2 - ab + ab - b^2 = a^2 - b^2"
+        },
+        {
+          "type": "text",
+          "text": "Why the middle terms cancel: one cross product is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-ab"
+        },
+        {
+          "type": "text",
+          "text": " and the other is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "+ab"
+        },
+        {
+          "type": "text",
+          "text": ". They add up to 0. So only the two squares are left, with a minus between them."
+        },
+        {
+          "type": "text",
+          "text": "\n\nRead it backwards to factorise. Any expression of the form (a square) − (a square) factorises:"
+        },
+        {
+          "type": "display_math",
+          "latex": "a^2 - b^2 = (a + b)(a - b)"
+        },
+        {
+          "type": "text",
+          "text": "To factorise:\n1. Take out any common factor first. For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x^2 - 50 = 2(x^2 - 25)"
+        },
+        {
+          "type": "text",
+          "text": ".\n2. Write each part as a square: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 25 = x^2 - 5^2"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9x^2 - 16 = (3x)^2 - 4^2"
+        },
+        {
+          "type": "text",
+          "text": ".\n3. Write the two brackets: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a + b)(a - b)"
+        },
+        {
+          "type": "text",
+          "text": ". The order of the brackets does not matter."
+        },
+        {
+          "type": "text",
+          "text": "\n\nYou need to know the square numbers well: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225."
+        },
+        {
+          "type": "text",
+          "text": "\n\nBe careful: it must be a difference (a minus). A sum of two squares, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 25"
+        },
+        {
+          "type": "text",
+          "text": ", does not factorise in this way. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 5)(x - 5) = x^2 - 25"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 25"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-12-dos-example",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 2 (basic): difference of two squares",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Answer each part.\n(a) Expand "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x + 4)(3x - 4)"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 81"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) Factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9x^2 - 25y^2"
+        },
+        {
+          "type": "text",
+          "text": ".\n(d) Factorise completely "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x^2 - 50"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "steps": [
@@ -144,11 +922,55 @@
           "content": [
             {
               "type": "text",
-              "text": "Write the numbers equally far from 100."
+              "text": "(a) Here "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 3x"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = 4"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "103\\times97=(100+3)(100-3)"
+              "latex": "(3x + 4)(3x - 4) = (3x)^2 - 4^2 = 9x^2 - 16"
+            },
+            {
+              "type": "text",
+              "text": "Why there is no "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " term: the cross products "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-12x"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+12x"
+            },
+            {
+              "type": "text",
+              "text": " cancel."
             }
           ]
         },
@@ -157,26 +979,140 @@
           "content": [
             {
               "type": "text",
-              "text": "Apply the difference-of-squares identity."
+              "text": "(b) 81 is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9^2"
+            },
+            {
+              "type": "text",
+              "text": ", so this is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2 - 9^2"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "100^2-3^2=10000-9=9991"
+              "latex": "x^2 - 81 = (x + 9)(x - 9)"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9x^2 = (3x)^2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "25y^2 = (5y)^2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "9x^2 - 25y^2 = (3x + 5y)(3x - 5y)"
+            },
+            {
+              "type": "text",
+              "text": "Why take the square root of the number and the letter: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x \\times 3x = 9x^2"
+            },
+            {
+              "type": "text",
+              "text": ", so the square root of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9x^2"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) 50 is not a square, but 2 is a common factor. Take it out first."
+            },
+            {
+              "type": "display_math",
+              "latex": "2x^2 - 50 = 2(x^2 - 25) = 2(x + 5)(x - 5)"
+            },
+            {
+              "type": "text",
+              "text": "Why \"completely\": the answer must have every factor taken out. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(2x + 10)(x - 5)"
+            },
+            {
+              "type": "text",
+              "text": " is equal, but the first bracket still has the common factor 2."
             }
           ]
         }
       ],
-      "verification_note": "The product should be slightly below 10,000 because one factor is above 100 and the other is equally below it."
+      "verification_note": "Expand back. (b) (x + 9)(x − 9) = x² − 9x + 9x − 81 = x² − 81. Check (c) with x = 2 and y = 1: 36 − 25 = 11 and (6 + 5)(6 − 5) = 11. Check (d) with x = 6: 72 − 50 = 22 and 2 × 11 × 1 = 22."
     },
     {
       "stable_key": "n5-12-recall",
-      "position": 6,
+      "position": 8,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: factorise a difference of two squares",
       "prompt": [
         {
           "type": "text",
-          "text": "Factorise x²-64."
+          "text": "Factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 64"
+        },
+        {
+          "type": "text",
+          "text": ". Enter your answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "response": {
@@ -196,26 +1132,2146 @@
       "feedback": [
         {
           "type": "text",
-          "text": "This is x²-8², so the conjugate factors are (x-8)(x+8)."
+          "text": "64 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8^2"
+        },
+        {
+          "type": "text",
+          "text": ", so this is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 8^2 = (x - 8)(x + 8)"
+        },
+        {
+          "type": "text",
+          "text": ". Check by expanding: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 8x - 8x - 64 = x^2 - 64"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 8)^2"
+        },
+        {
+          "type": "text",
+          "text": ", which gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 16x + 64"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-12-recall-common",
+      "position": 9,
+      "type": "active_recall",
+      "title": "Quick check: common factor first",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Factorise completely "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x^2 - 75"
+        },
+        {
+          "type": "text",
+          "text": ". Enter your answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "3*(x-5)*(x+5)",
+        "canonical_latex": "3(x-5)(x+5)",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "factorised_completely"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Take out the common factor 3 first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x^2 - 75 = 3(x^2 - 25)"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 25 = (x - 5)(x + 5)"
+        },
+        {
+          "type": "text",
+          "text": ", so the answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(x - 5)(x + 5)"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 6"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "108 - 75 = 33"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 1 \\times 11 = 33"
+        },
+        {
+          "type": "text",
+          "text": ". The answer "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x - 15)(x + 5)"
+        },
+        {
+          "type": "text",
+          "text": " is equal, but it is not complete: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x - 15"
+        },
+        {
+          "type": "text",
+          "text": " still has the factor 3."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-12-recognise",
+      "position": 10,
+      "type": "explanation",
+      "title": "Spotting a perfect square to factorise",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A perfect square can also be read backwards. An expression with three terms is a perfect square when:"
+        },
+        {
+          "type": "text",
+          "text": "\n\n• the first term and the last term are both squares, and both are positive, and\n• the middle term is 2 × (square root of the first) × (square root of the last), with a plus or a minus sign."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFor example, in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 10x + 25"
+        },
+        {
+          "type": "text",
+          "text": ", the first term is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " and the last term is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25 = 5^2"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times x \\times 5 = 10x"
+        },
+        {
+          "type": "text",
+          "text": ", which is the middle term. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 10x + 25 = (x + 5)^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nIn "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9x^2 - 12x + 4"
+        },
+        {
+          "type": "text",
+          "text": ", the first term is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x)^2"
+        },
+        {
+          "type": "text",
+          "text": " and the last term is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2^2"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 3x \\times 2 = 12x"
+        },
+        {
+          "type": "text",
+          "text": ", and the middle sign is minus. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9x^2 - 12x + 4 = (3x - 2)^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy the test matters: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 10x + 16"
+        },
+        {
+          "type": "text",
+          "text": " has square end terms ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4^2"
+        },
+        {
+          "type": "text",
+          "text": "), but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times x \\times 4 = 8x"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10x"
+        },
+        {
+          "type": "text",
+          "text": ". So it is not a perfect square. (You will learn to factorise expressions like this in a later lesson.)"
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-12-example-2",
+      "position": 11,
+      "type": "worked_example",
+      "title": "Example 3: calculating without a calculator",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Use an identity to work out, without a calculator:\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "103 \\times 97"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "98^2"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "75^2 - 25^2"
+        },
+        {
+          "type": "text",
+          "text": "\n(d) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "46 \\times 54"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Both numbers are 3 away from 100, one above and one below."
+            },
+            {
+              "type": "display_math",
+              "latex": "103 \\times 97 = (100 + 3)(100 - 3) = 100^2 - 3^2 = 10000 - 9 = 9991"
+            },
+            {
+              "type": "text",
+              "text": "Why choose 100: it is exactly halfway between 97 and 103, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100^2"
+            },
+            {
+              "type": "text",
+              "text": " is easy."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Write 98 as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100 - 2"
+            },
+            {
+              "type": "text",
+              "text": " and use the minus perfect square."
+            },
+            {
+              "type": "display_math",
+              "latex": "98^2 = (100 - 2)^2 = 10000 - 2(100)(2) + 4 = 10000 - 400 + 4 = 9604"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) This is already a difference of two squares, with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 75"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = 25"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "75^2 - 25^2 = (75 + 25)(75 - 25) = 100 \\times 50 = 5000"
+            },
+            {
+              "type": "text",
+              "text": "Why it is faster: we never have to work out "
+            },
+            {
+              "type": "inline_math",
+              "latex": "75^2"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "25^2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) 46 and 54 are both 4 away from 50."
+            },
+            {
+              "type": "display_math",
+              "latex": "46 \\times 54 = (50 - 4)(50 + 4) = 50^2 - 4^2 = 2500 - 16 = 2484"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Estimate each answer first. (a) 103 × 97 is a little less than 100 × 100 = 10000, and 9991 fits. (b) 98² is a little less than 10000, and 9604 fits. (c) Long way: 5625 − 625 = 5000. (d) 46 × 54 is a little less than 50 × 50 = 2500, and 2484 fits."
+    },
+    {
+      "stable_key": "n5-12-recall-number",
+      "position": 12,
+      "type": "active_recall",
+      "title": "Quick check: a product near a round number",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Use an identity to work out "
+        },
+        {
+          "type": "inline_math",
+          "latex": "62 \\times 58"
+        },
+        {
+          "type": "text",
+          "text": " without a calculator. Enter the number only. Type it without spaces or commas, for example 1200."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3596",
+        "canonical_latex": "3596",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "62 and 58 are both 2 away from 60. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "62 \\times 58 = (60 + 2)(60 - 2) = 60^2 - 2^2 = 3600 - 4 = 3596"
+        },
+        {
+          "type": "text",
+          "text": ". Check: the answer is a little less than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60 \\times 60 = 3600"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 3604, which adds the 4 instead of subtracting it."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-12-sum-product-example",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 4: using the sum and the product",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two numbers "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " have "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x + y = 7"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy = 10"
+        },
+        {
+          "type": "text",
+          "text": ". Without finding "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ", work out:\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + y^2"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - y)^2"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) Show that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + y)^2 - (x - y)^2 = 4xy"
+        },
+        {
+          "type": "text",
+          "text": " for all values of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Start from the identity that contains "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x + y"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "(x + y)^2 = x^2 + 2xy + y^2"
+            },
+            {
+              "type": "text",
+              "text": "Why: the left side uses "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x + y"
+            },
+            {
+              "type": "text",
+              "text": ", and the right side contains "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2 + y^2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "xy"
+            },
+            {
+              "type": "text",
+              "text": ". These are the things we know or want."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x + y = 7"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "xy = 10"
+            },
+            {
+              "type": "text",
+              "text": ", then solve for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2 + y^2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "7^2 = x^2 + y^2 + 2(10) \\quad\\Rightarrow\\quad 49 = x^2 + y^2 + 20 \\quad\\Rightarrow\\quad x^2 + y^2 = 29"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Use the minus perfect square."
+            },
+            {
+              "type": "display_math",
+              "latex": "(x - y)^2 = x^2 + y^2 - 2xy = 29 - 20 = 9"
+            },
+            {
+              "type": "text",
+              "text": "Why we can reuse (a): "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2 - 2xy + y^2"
+            },
+            {
+              "type": "text",
+              "text": " is the same as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x^2 + y^2) - 2xy"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Expand both squares. Keep the second one in a bracket because it is subtracted."
+            },
+            {
+              "type": "display_math",
+              "latex": "(x^2 + 2xy + y^2) - (x^2 - 2xy + y^2) = x^2 + 2xy + y^2 - x^2 + 2xy - y^2 = 4xy"
+            },
+            {
+              "type": "text",
+              "text": "Why this is useful: it links the sum, the difference and the product. Here "
+            },
+            {
+              "type": "inline_math",
+              "latex": "49 - 9 = 40 = 4 \\times 10"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "The two numbers are 5 and 2 (5 + 2 = 7 and 5 × 2 = 10). Then x² + y² = 25 + 4 = 29 and (x − y)² = 3² = 9. Both answers match. The question said not to find x and y, but it is a good check."
+    },
+    {
+      "stable_key": "n5-12-recall-sum",
+      "position": 14,
+      "type": "active_recall",
+      "title": "Quick check: the sum of two squares",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two numbers "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " have "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a + b = 8"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ab = 15"
+        },
+        {
+          "type": "text",
+          "text": ". Find the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "34",
+        "canonical_latex": "34",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "(a + b)^2 = a^2 + b^2 + 2ab"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "64 = a^2 + b^2 + 30"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2 = 34"
+        },
+        {
+          "type": "text",
+          "text": ". Check: the numbers are 5 and 3, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25 + 9 = 34"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "64 - 15 = 49"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets the 2 in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2ab"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-12-brackets-example",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 5: identities with brackets inside",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Answer each part.\n(a) Simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 4)^2 - (x - 4)^2"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x + 1)^2 - (x - 3)^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Expand both squares and keep the second in a bracket."
+            },
+            {
+              "type": "display_math",
+              "latex": "(x^2 + 8x + 16) - (x^2 - 8x + 16) = x^2 + 8x + 16 - x^2 + 8x - 16 = 16x"
+            },
+            {
+              "type": "text",
+              "text": "Why: the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2"
+            },
+            {
+              "type": "text",
+              "text": " terms cancel and the numbers cancel. Only the middle terms are left, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8x - (-8x) = 16x"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) This is (a square) − (a square), with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = (2x + 1)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b = (x - 3)"
+            },
+            {
+              "type": "text",
+              "text": ". Use "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a^2 - b^2 = (a + b)(a - b)"
+            },
+            {
+              "type": "text",
+              "text": " with whole brackets."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\big[(2x + 1) + (x - 3)\\big]\\big[(2x + 1) - (x - 3)\\big]"
+            },
+            {
+              "type": "text",
+              "text": "Why keep the inner brackets: in the second factor, the minus sign must change both terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x - 3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Simplify each big bracket."
+            },
+            {
+              "type": "display_math",
+              "latex": "(2x + 1 + x - 3)(2x + 1 - x + 3) = (3x - 2)(x + 4)"
+            },
+            {
+              "type": "text",
+              "text": "You can do (a) this way too. It is (a square) − (a square), so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\big[(x + 4) + (x - 4)\\big]\\big[(x + 4) - (x - 4)\\big] = 2x \\times 8 = 16x"
+            },
+            {
+              "type": "text",
+              "text": ". Look for the shortest method first."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Put x = 2: 6² − (−2)² = 36 − 4 = 32 and 16 × 2 = 32. (b) Put x = 2: 5² − (−1)² = 25 − 1 = 24 and (6 − 2)(2 + 4) = 4 × 6 = 24. Put x = 0: 1 − 9 = −8 and (−2)(4) = −8."
+    },
+    {
+      "stable_key": "n5-12-mistakes-squares",
+      "position": 16,
+      "type": "explanation",
+      "title": "Common mistakes (1): perfect squares",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: squaring each term on its own.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 3)^2 = x^2 + 9"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the bracket is multiplied by itself, so there is a middle term: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 3)^2 = x^2 + 6x + 9"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5^2 = 25"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 + 9 = 13"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: a negative last term.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 5)^2 = x^2 - 10x - 25"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the last term is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-5) \\times (-5) = +25"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 5)^2 = x^2 - 10x + 25"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the last term of a perfect square is always positive, because it is a square."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: squaring only the letter.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x)^2 = 3x^2"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x + 1)^2 = 3x^2 + 6x + 1"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x)^2 = 3x \\times 3x = 9x^2"
+        },
+        {
+          "type": "text",
+          "text": ". The answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9x^2 + 6x + 1"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7^2 = 49"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 + 12 + 1 = 25"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: forgetting the 2 in the middle term.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 4)^2 = x^2 + 4x + 16"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: there are two "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x"
+        },
+        {
+          "type": "text",
+          "text": " boxes in the grid, so the middle term is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 4x = 8x"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: say the rule: \"first squared, plus 2 times first times last, plus last squared\"."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-12-scholarship-example",
+      "position": 17,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): a long sum and a product of primes",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Without a calculator, find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10^2 - 9^2 + 8^2 - 7^2 + 6^2 - 5^2 + 4^2 - 3^2 + 2^2 - 1^2"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Use the same idea to find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50^2 - 49^2 + 48^2 - 47^2 + \\cdots + 2^2 - 1^2"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) The number 899 is the product of two prime numbers. Find them.\n(d) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1^2 - 2^2 + 3^2 - 4^2 + \\cdots + 9^2 - 10^2"
+        },
+        {
+          "type": "text",
+          "text": ". (The smaller number now comes first in each pair.)\n(e) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2^2 - 1^2 + 4^2 - 3^2 + \\cdots + (2n)^2 - (2n - 1)^2 = 210"
+        },
+        {
+          "type": "text",
+          "text": ". Find the whole number "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Put the terms in pairs. Each pair is a difference of two squares."
+            },
+            {
+              "type": "display_math",
+              "latex": "10^2 - 9^2 = (10 + 9)(10 - 9) = 19 \\times 1 = 19"
+            },
+            {
+              "type": "text",
+              "text": "Why pairs help: the two numbers in each pair are next to each other, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a - b = 1"
+            },
+            {
+              "type": "text",
+              "text": ", and each pair is just "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a + b"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Do the same for every pair, then add."
+            },
+            {
+              "type": "display_math",
+              "latex": "(10 + 9) + (8 + 7) + (6 + 5) + (4 + 3) + (2 + 1) = 19 + 15 + 11 + 7 + 3 = 55"
+            },
+            {
+              "type": "text",
+              "text": "Notice: this is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10 + 9 + 8 + \\cdots + 1"
+            },
+            {
+              "type": "text",
+              "text": ", the sum of the whole numbers from 1 to 10."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) In the same way, the sum is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "50 + 49 + 48 + \\cdots + 2 + 1"
+            },
+            {
+              "type": "text",
+              "text": ". Add the numbers in pairs from the two ends."
+            },
+            {
+              "type": "display_math",
+              "latex": "(50 + 1) + (49 + 2) + \\cdots + (26 + 25) = 25 \\times 51 = 1275"
+            },
+            {
+              "type": "text",
+              "text": "Why 25 pairs: there are 50 numbers, and each pair uses two of them. Each pair adds up to 51."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) 899 is just below "
+            },
+            {
+              "type": "inline_math",
+              "latex": "900 = 30^2"
+            },
+            {
+              "type": "text",
+              "text": ". Write it as a difference of two squares."
+            },
+            {
+              "type": "display_math",
+              "latex": "899 = 900 - 1 = 30^2 - 1^2 = (30 + 1)(30 - 1) = 31 \\times 29"
+            },
+            {
+              "type": "text",
+              "text": "Why look for a nearby square: if a number is a square minus a small square, the identity splits it into two factors at once. 29 and 31 are both prime, so these are the two primes."
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) Pair the terms again: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1^2 - 2^2"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3^2 - 4^2"
+            },
+            {
+              "type": "text",
+              "text": ", and so on. Now the smaller number comes first, so each pair is negative."
+            },
+            {
+              "type": "display_math",
+              "latex": "1^2 - 2^2 = (1 + 2)(1 - 2) = 3 \\times (-1) = -3"
+            },
+            {
+              "type": "text",
+              "text": "So each pair is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-(a + b)"
+            },
+            {
+              "type": "text",
+              "text": ", and the whole sum is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-(1 + 2 + 3 + \\cdots + 10) = -55"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy: it is the sum in (a) with every sign changed, so the answer is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-55"
+            },
+            {
+              "type": "text",
+              "text": " instead of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "55"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 6,
+          "content": [
+            {
+              "type": "text",
+              "text": "(e) Work back from the total. Each pair, such as 4² − 3², is (4 + 3). In general the k-th pair is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(2k)^2 - (2k - 1)^2 = (2k) + (2k - 1)"
+            },
+            {
+              "type": "text",
+              "text": ", so the sum is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1 + 2 + 3 + \\cdots + 2n"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\nAdd from the two ends, as in (b). There are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2n"
+            },
+            {
+              "type": "text",
+              "text": " numbers, so there are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " pairs, and each pair adds up to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2n + 1"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "1 + 2 + \\cdots + 2n = n(2n + 1)"
+            }
+          ]
+        },
+        {
+          "position": 7,
+          "content": [
+            {
+              "type": "text",
+              "text": "Now solve "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n(2n + 1) = 210"
+            },
+            {
+              "type": "text",
+              "text": " by trying values. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n(2n + 1)"
+            },
+            {
+              "type": "text",
+              "text": " is a little more than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2n^2"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2n^2 = 210"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n^2 = 105"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " is a little more than 10, because 10 × 10 = 100. Try "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n = 10"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "10 \\times (2 \\times 10 + 1) = 10 \\times 21 = 210"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n = 10"
+            },
+            {
+              "type": "text",
+              "text": ". Why estimate first: it tells you which whole number to try, so you do not need to guess many times."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Long way: 100 − 81 + 64 − 49 + 36 − 25 + 16 − 9 + 4 − 1 = 19 + 15 + 11 + 7 + 3 = 55. (b) Check the pairing on (a): (10 + 1) × 5 = 55, the same answer. (c) 31 × 29 = 31 × 30 − 31 = 930 − 31 = 899. (d) Long way: 1 − 4 + 9 − 16 + 25 − 36 + 49 − 64 + 81 − 100 = −55. (e) With n = 10 the sum is 1 + 2 + … + 20 = 10 × 21 = 210. With n = 9 it would be 9 × 19 = 171, which is too small."
+    },
+    {
+      "stable_key": "n5-12-mistakes-dos",
+      "position": 18,
+      "type": "explanation",
+      "title": "Common mistakes (2): difference of squares and numbers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: not taking the square root of the number.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "9x^2 - 25 = (9x + 25)(9x - 25)"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the terms in the brackets are the square roots: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9x^2 = (3x)^2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25 = 5^2"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9x^2 - 25 = (3x + 5)(3x - 5)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: expand your answer. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(9x + 25)(9x - 25) = 81x^2 - 625"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9x^2 - 25"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: factorising a sum of two squares.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + 49 = (x + 7)(x - 7)"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 7)(x - 7) = x^2 - 49"
+        },
+        {
+          "type": "text",
+          "text": ". A sum of two squares does not factorise with this identity.\nHow to spot it: look for the minus sign between the two squares before you use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 - b^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: forgetting the common factor.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x^2 - 20"
+        },
+        {
+          "type": "text",
+          "text": " does not factorise, because 5 and 20 are not squares\".\nWhy it is wrong: take out 5 first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x^2 - 20 = 5(x^2 - 4) = 5(x + 2)(x - 2)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: always look for a common factor before anything else."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: the wrong sign in a number shortcut.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "103 \\times 97 = 100^2 + 3^2 = 10009"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(100 + 3)(100 - 3) = 100^2 - 3^2 = 9991"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: estimate. One number is above 100 and the other is below, by the same amount, so the product must be a little less than 10000."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-12-exam-tips",
+      "position": 19,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Expand\" or \"expand and simplify\" means remove the brackets. The answer has no brackets.\n• \"Factorise\" means write as a product. \"Factorise completely\" means take out every common factor too.\n• \"Use an identity\" or \"without a calculator\" means the numbers are chosen to fit an identity. Look for numbers near 10, 50, 100 or 1000.\n• \"Hence\" means use the answer you have just found."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " before you use an identity, and put brackets around every term you square: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x)^2"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x^2"
+        },
+        {
+          "type": "text",
+          "text": ". When you subtract a square, keep it in a bracket until every sign has changed."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Expand your factorised answer. It must give the question exactly.\n2. Substitute "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": " (not 0 or 1) into the question and the answer.\n3. For number shortcuts, estimate first. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "62 \\times 58"
+        },
+        {
+          "type": "text",
+          "text": " must be a little less than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60^2 = 3600"
+        },
+        {
+          "type": "text",
+          "text": ".\n4. Look at the last term: in a perfect square it is positive; in a difference of squares it is negative."
+        },
+        {
+          "type": "text",
+          "text": "\n\nNumber facts that help: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15^2 = 225"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25^2 = 625"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "35^2 = 1225"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "45^2 = 2025"
+        },
+        {
+          "type": "text",
+          "text": ". A number ending in 5 squares quickly with the identity too: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "35^2 = (30 + 5)^2 = 900 + 300 + 25 = 1225"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-12-recall-challenge",
+      "position": 20,
+      "type": "active_recall",
+      "title": "Challenge check: from the difference to the sum",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two numbers "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " have "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a - b = 4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ab = 21"
+        },
+        {
+          "type": "text",
+          "text": ". Find the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a + b)^2"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "100",
+        "canonical_latex": "100",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a + b)^2 - (a - b)^2 = 4ab"
+        },
+        {
+          "type": "text",
+          "text": " from Example 4. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a + b)^2 = (a - b)^2 + 4ab = 16 + 84 = 100"
+        },
+        {
+          "type": "text",
+          "text": ". Another way: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2 = (a - b)^2 + 2ab = 16 + 42 = 58"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a + b)^2 = 58 + 42 = 100"
+        },
+        {
+          "type": "text",
+          "text": ". Check: the numbers can be 7 and 3, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10^2 = 100"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
       "stable_key": "n5-12-summary",
-      "position": 7,
+      "position": 21,
       "type": "summary",
-      "title": "Method checklist",
+      "title": "Summary: standard identities on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "For a perfect square, include ±2ab between the two square terms. For a difference of squares, use conjugate factors."
+          "text": "Three identities, true for every value: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a + b)^2 = a^2 + 2ab + b^2"
         },
         {
           "type": "text",
-          "text": "Treat each algebraic term as a complete object, remove common factors first, and expand the result to verify every coefficient."
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a - b)^2 = a^2 - 2ab + b^2"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a + b)(a - b) = a^2 - b^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nPerfect squares: first squared, 2 × first × last, last squared. The last term is always positive. The sign of the middle term is the sign in the bracket."
+        },
+        {
+          "type": "text",
+          "text": "\n\nDifference of two squares: the middle terms cancel. To factorise, take out any common factor, take square roots of both squares, and write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(a + b)(a - b)"
+        },
+        {
+          "type": "text",
+          "text": ". A sum of two squares does not factorise this way."
+        },
+        {
+          "type": "text",
+          "text": "\n\nNumbers: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "103 \\times 97 = 100^2 - 3^2"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "98^2 = (100 - 2)^2"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "75^2 - 25^2 = 100 \\times 50"
+        },
+        {
+          "type": "text",
+          "text": ". Estimate first."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSum and product: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + y)^2 = x^2 + y^2 + 2xy"
+        },
+        {
+          "type": "text",
+          "text": " links "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x + y"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "xy"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 + y^2"
+        },
+        {
+          "type": "text",
+          "text": ". Also "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + y)^2 - (x - y)^2 = 4xy"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWatch out for: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 3)^2 \\ne x^2 + 9"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x)^2 = 9x^2"
+        },
+        {
+          "type": "text",
+          "text": ", a negative last term in a perfect square, square roots in the brackets, and the common factor first."
         }
       ]
     }
   ],
-  "assets": []
+  "assets": [
+    {
+      "asset_key": "n5-lesson-12-square-grid",
+      "kind": "table",
+      "format": "svg",
+      "path": "assets/n5-lesson-12-square-grid-r3.svg",
+      "alt_text": "A grid for multiplying (a + b)(a + b). The terms a and +b are along the top, and the terms a and +b are down the side. The four boxes are a², ab, ab and b². The two ab boxes add up to 2ab, so (a + b)² = a² + 2ab + b².",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "data_table",
+        "lesson_key": "n5-lesson-12",
+        "template": "data_table",
+        "inputs": {
+          "columns": [
+            "a",
+            "+b"
+          ],
+          "rows": [
+            "a",
+            "+b"
+          ],
+          "cells": [
+            [
+              "a²",
+              "ab"
+            ],
+            [
+              "ab",
+              "b²"
+            ]
+          ],
+          "corner": "×",
+          "compact": true,
+          "title": "Grid method for (a + b)²",
+          "alt_text": "A grid for multiplying (a + b)(a + b). The terms a and +b are along the top, and the terms a and +b are down the side. The four boxes are a², ab, ab and b². The two ab boxes add up to 2ab, so (a + b)² = a² + 2ab + b²."
+        },
+        "viewbox": [
+          720,
+          339
+        ],
+        "chart_marks": [
+          {
+            "key": "cell-0-0",
+            "kind": "table-cell",
+            "value": "a²",
+            "tag": "text",
+            "geometry": {
+              "x": "360",
+              "y": "209.24"
+            }
+          },
+          {
+            "key": "cell-0-1",
+            "kind": "table-cell",
+            "value": "ab",
+            "tag": "text",
+            "geometry": {
+              "x": "543.333333",
+              "y": "209.24"
+            }
+          },
+          {
+            "key": "cell-1-0",
+            "kind": "table-cell",
+            "value": "ab",
+            "tag": "text",
+            "geometry": {
+              "x": "360",
+              "y": "277.24"
+            }
+          },
+          {
+            "key": "cell-1-1",
+            "kind": "table-cell",
+            "value": "b²",
+            "tag": "text",
+            "geometry": {
+              "x": "543.333333",
+              "y": "277.24"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "fd9420895179683751281e6a103fa12135a5b9ed34fb764228c2010bf6a90533",
+      "width": 720,
+      "height": 339
+    }
+  ]
 }

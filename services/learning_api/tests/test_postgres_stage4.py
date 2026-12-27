@@ -1329,18 +1329,18 @@ def test_postgres_lesson_section_completion_is_revision_pinned_and_owner_isolate
             (learner_id,),
         )
     repository = PostgresProgressRepository(database_url)
-    repository.start_lesson(learner_id, "n1-lesson-01", 2)
+    repository.start_lesson(learner_id, "n1-lesson-01", 3)
     repository.set_section_completion(
         learner_id,
         "n1-lesson-01",
-        2,
-        "prime-numbers",
+        3,
+        "n1-01-key-ideas",
         True,
     )
 
-    assert repository.completed_section_keys(learner_id, "n1-lesson-01", 2) == ["prime-numbers"]
-    assert repository.completed_section_keys(learner_id, "n1-lesson-01", 1) == []
-    assert repository.completed_section_keys(other_learner_id, "n1-lesson-01", 2) == []
+    assert repository.completed_section_keys(learner_id, "n1-lesson-01", 3) == ["n1-01-key-ideas"]
+    assert repository.completed_section_keys(learner_id, "n1-lesson-01", 2) == []
+    assert repository.completed_section_keys(other_learner_id, "n1-lesson-01", 3) == []
 
     with psycopg.connect(database_url) as connection:
         connection.execute("set local role authenticated")
@@ -1357,11 +1357,11 @@ def test_postgres_lesson_section_completion_is_revision_pinned_and_owner_isolate
     repository.set_section_completion(
         learner_id,
         "n1-lesson-01",
-        2,
-        "prime-numbers",
+        3,
+        "n1-01-key-ideas",
         False,
     )
-    assert repository.completed_section_keys(learner_id, "n1-lesson-01", 2) == []
+    assert repository.completed_section_keys(learner_id, "n1-lesson-01", 3) == []
 
 
 @pytest.mark.postgres

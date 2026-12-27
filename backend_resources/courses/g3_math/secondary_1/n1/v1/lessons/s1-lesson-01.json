@@ -1,223 +1,245 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "s1-lesson-01",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-s1",
   "position": 1,
   "status": "draft",
   "title": "Collecting, classifying and tabulating data",
-  "summary": "Plan a fair collection, classify every observation consistently, and organise raw data into checked one-way and two-way frequency tables.",
+  "summary": "Collect data by observing, measuring, asking or using records; sort it into categorical or numerical data; and record it in tally charts, frequency tables, grouped tables and two-way tables, checking every total.",
   "outcomes": [
     "1.1"
   ],
   "prerequisite_lessons": [],
-  "estimated_minutes": 50,
+  "estimated_minutes": 55,
   "objectives": [
-    "Distinguish categorical and quantitative data and identify suitable collection methods.",
-    "Create non-overlapping categories that include every valid observation.",
-    "Construct and check one-way and two-way frequency tables from raw data."
+    "Tell categorical data from numerical data, and choose a fair way to collect data for a question.",
+    "Make a frequency table from a list with tallies, choose class intervals that do not overlap and leave no gaps, and check that the frequencies add up to the number of data.",
+    "Complete a two-way table from given facts, using the row totals, column totals and grand total."
   ],
   "mastery_policy_key": "s1-default-v1",
   "sections": [
     {
-      "stable_key": "s1-11-data-plan",
+      "stable_key": "s1-01-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Begin with a clear data question",
+      "title": "Key ideas: data and where it comes from",
       "blocks": [
         {
           "type": "text",
-          "text": "Data are observations collected to answer a question. State the population you want to understand, the variable you will record and the unit or category before collecting anything. A population is the complete group of interest; a sample is the smaller group actually observed. A sample should represent the population rather than only the easiest people to reach."
-        },
-        {
-          "type": "text",
-          "text": "Categorical data use labels such as travel method or preferred activity. Quantitative data use numbers. Counts such as the number of siblings are discrete because they take separate values, while measurements such as time or mass may vary continuously. This distinction guides the categories, units and table structure."
-        },
-        {
-          "type": "display_math",
-          "latex": "\\text{clear question}\\longrightarrow\\text{consistent observations}\\longrightarrow\\text{reliable table}"
+          "text": "Data are facts we collect to answer a question. For example: \"How do the students in Class 1A travel to school?\"\n\nThere are four common ways to collect data:\n• observe: watch and count, for example the cars that pass the school gate;\n• measure: use a ruler, scale or clock, for example each student's height;\n• ask: use a questionnaire or interview, for example \"How do you travel to school?\";\n• use records: look at data someone has already kept, for example the library's loan records.\n\nThere are two kinds of data.\n• Categorical data are words or labels: colour, type of pet, way of travel.\n• Numerical data are numbers. A count, such as the number of siblings, can only be a whole number. A measurement, such as a height of 152.5 cm, can be any value in a range.\n\nWhy the kind matters: you cannot add or do sums with categories. A football shirt number is a label, not an amount, so its data are categorical, even though they look like numbers.\n\nA fair collection asks the right people. To find how all Sec 1 students travel, asking only the students on one bus gives a wrong picture: they all use the bus."
         }
       ]
     },
     {
-      "stable_key": "s1-11-classification",
+      "stable_key": "s1-01-frequency",
       "position": 2,
       "type": "explanation",
-      "title": "Build categories and tally accurately",
+      "title": "Tallies and frequency tables",
       "blocks": [
         {
           "type": "text",
-          "text": "Categories must be mutually exclusive, so an observation cannot enter two categories, and exhaustive, so every valid observation has a place. For ages, intervals such as 10–12 and 12–14 overlap at 12. Use unambiguous boundaries such as 10 ≤ age < 12 and 12 ≤ age < 14, or list individual integer ages when that matches the question."
+          "text": "A frequency table shows how many times each value or category appears. That number is its frequency.\n\nTo count a long list, use a tally. Draw one stroke for each item. Draw four strokes, then a fifth stroke across them, so each finished group stands for 5. Groups of five are quick to count: three finished groups and two more strokes make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 5 + 2 = 17"
         },
         {
           "type": "text",
-          "text": "Read the raw list once and add one tally for each observation. Convert tallies to frequencies only after the list is complete. Then add every frequency and compare the sum with the number of observations. The table below shows the result for eight learners’ travel methods: one tally stroke per learner, a frequency for each category, and a total of 3 + 2 + 3 = 8 that matches the eight observations."
+          "text": ".\n\nThis table shows the favourite fruit of 25 students.\n\n"
         },
         {
           "type": "asset_ref",
-          "asset_key": "s1-lesson-01-frequency-table"
+          "asset_key": "s1-lesson-01-fruit-table"
         },
         {
-          "type": "display_math",
-          "latex": "\\text{sample size}=\\sum\\text{category frequencies}"
+          "type": "text",
+          "text": "The frequencies must add up to the number of data: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8 + 6 + 7 + 4 = 25"
+        },
+        {
+          "type": "text",
+          "text": ". If they do not, an item was missed or counted twice.\n\nWhy tally instead of counting each category in turn: you go through the list only once, so it is harder to miss an item. Cross off each item as you tally it."
         }
       ]
     },
     {
-      "stable_key": "s1-11-one-way-example",
+      "stable_key": "s1-01-method",
       "position": 3,
-      "type": "worked_example",
-      "title": "Worked example: construct a one-way table",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Eight response times, in minutes, are 12, 9, 11, 12, 10, 9, 12 and 11. Construct a frequency table and identify the most frequent time."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "List the distinct values in order: 9, 10, 11 and 12 minutes. This prevents a value from being omitted or counted in the wrong row."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Tally each entry, then convert the tallies to frequencies."
-            },
-            {
-              "type": "display_math",
-              "latex": "\\begin{array}{c|cccc}\\text{time (min)}&9&10&11&12\\\\\\hline\\text{frequency}&2&1&2&3\\end{array}"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "The greatest frequency is 3, so 12 minutes is the most frequent time."
-            }
-          ]
-        },
-        {
-          "position": 4,
-          "content": [
-            {
-              "type": "text",
-              "text": "Check the total."
-            },
-            {
-              "type": "display_math",
-              "latex": "2+1+2+3=8"
-            }
-          ]
-        }
-      ],
-      "verification_note": "The four frequencies total 8, matching the eight raw observations, and recounting the list confirms that 12 occurs three times."
-    },
-    {
-      "stable_key": "s1-11-two-way-example",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: complete a two-way table",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Group A has 14 learners choosing reading and 11 choosing sport. Group B has 9 choosing reading and 16 choosing sport. Complete the row totals, column totals and grand total."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Add across each row."
-            },
-            {
-              "type": "display_math",
-              "latex": "\\text{Group A}:14+11=25,\\qquad\\text{Group B}:9+16=25"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Add down each category column."
-            },
-            {
-              "type": "display_math",
-              "latex": "\\text{Reading}:14+9=23,\\qquad\\text{Sport}:11+16=27"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "Find the grand total in two independent ways."
-            },
-            {
-              "type": "display_math",
-              "latex": "25+25=50\\qquad\\text{and}\\qquad23+27=50"
-            }
-          ]
-        },
-        {
-          "position": 4,
-          "content": [
-            {
-              "type": "text",
-              "text": "Record the margins around the four inner frequencies. A two-way table lets the reader compare one variable within levels of another variable without mixing the categories."
-            }
-          ]
-        }
-      ],
-      "verification_note": "Both the row totals and the column totals give the same grand total of 50, so the completed margins are internally consistent."
-    },
-    {
-      "stable_key": "s1-11-quality",
-      "position": 5,
       "type": "explanation",
-      "title": "Collect data without building in bias",
+      "title": "A method that works every time",
       "blocks": [
         {
           "type": "text",
-          "text": "Use measurement for quantities such as height, observation for visible events and a questionnaire for opinions or self-reported behaviour. Record the same variable in the same way for every observation. A leading question such as ‘How useful was the excellent workshop?’ encourages a favourable response; a neutral version asks respondents to rate usefulness on a stated scale."
+          "text": "Step 1. Read the question. Decide what you are counting and how many data there are.\nStep 2. Choose the categories, or the values, or the class intervals. They must not overlap, and every item must fit one of them.\nStep 3. Go through the list once, in order. Tally each item and cross it off.\nStep 4. Count each tally to get the frequency.\nStep 5. Add the frequencies. The total must equal the number of data.\nStep 6. Answer the question that is asked, with a unit or a category name."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-01-example-1",
+      "position": 4,
+      "type": "worked_example",
+      "title": "Example 1 (basic): a frequency table from a list",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "20 students say how they travel to school:\nbus, walk, car, bus, bicycle, bus, walk, train, bus, car,\nwalk, bus, bicycle, car, bus, walk, bus, car, bicycle, walk.\n(a) Make a frequency table.\n(b) Which way of travel is the most common?\n(c) What percentage of the students walk?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The categories are bus, walk, car, bicycle and train. Tally the list once, crossing off each word."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\begin{array}{l|c|c} \\text{way of travel} & \\text{tally} & \\text{frequency} \\\\ \\hline \\text{bus} & \\text{one group of five and 2} & 7 \\\\ \\text{walk} & \\text{one group of five} & 5 \\\\ \\text{car} & 4 \\text{ strokes} & 4 \\\\ \\text{bicycle} & 3 \\text{ strokes} & 3 \\\\ \\text{train} & 1 \\text{ stroke} & 1 \\\\ \\hline \\text{total} & & 20 \\end{array}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Bus has the greatest frequency, 7. So bus is the most common way of travel."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) 5 of the 20 students walk. "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{5}{20} = \\frac{1}{4} = 25\\%"
+            },
+            {
+              "type": "text",
+              "text": "Why divide by 20: the percentage is of all the students in the survey, and the total frequency is 20."
+            }
+          ]
+        }
+      ],
+      "verification_note": "The frequencies add up to 7 + 5 + 4 + 3 + 1 = 20, the number of students in the list. Counting \"bus\" again in the list gives positions 1, 4, 6, 9, 12, 15 and 17: seven times."
+    },
+    {
+      "stable_key": "s1-01-example-2",
+      "position": 5,
+      "type": "worked_example",
+      "title": "Example 2: numerical data and a missing frequency",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "25 students were asked how many siblings they have."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|ccccc} \\text{number of siblings} & 0 & 1 & 2 & 3 & 4 \\\\ \\hline \\text{number of students} & 4 & 9 & x & 3 & 2 \\end{array}"
         },
         {
           "type": "text",
-          "text": "Missing responses, changing units and convenience samples can make a neat table unreliable. Keep an ‘other’ or ‘no response’ category when appropriate, state units in the heading, and describe who was sampled. Classification organises the evidence; it cannot repair a biased collection method."
+          "text": "(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Find the total number of siblings of these 25 students.\n(c) What percentage of the students have at least 2 siblings?"
         }
-      ]
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The frequencies add up to 25. "
+            },
+            {
+              "type": "display_math",
+              "latex": "4 + 9 + x + 3 + 2 = 25, \\qquad 18 + x = 25, \\qquad x = 7"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The 9 students with 1 sibling have "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9 \\times 1 = 9"
+            },
+            {
+              "type": "text",
+              "text": " siblings. Do this for every column, then add."
+            },
+            {
+              "type": "display_math",
+              "latex": "0 \\times 4 + 1 \\times 9 + 2 \\times 7 + 3 \\times 3 + 4 \\times 2 = 0 + 9 + 14 + 9 + 8 = 40"
+            },
+            {
+              "type": "text",
+              "text": "Why multiply: the frequency says how many students, and the value says how many siblings each one has."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) \"At least 2\" means 2, 3 or 4. That is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7 + 3 + 2 = 12"
+            },
+            {
+              "type": "text",
+              "text": " students. "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{12}{25} = \\frac{48}{100} = 48\\%"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): 4 + 9 + 7 + 3 + 2 = 25. Check (b) another way: the students with 2, 3 and 4 siblings have 14 + 9 + 8 = 31 siblings, and the others have 9, so 31 + 9 = 40. Check (c): 48% of 25 is 12."
     },
     {
       "stable_key": "s1-11-recall",
       "position": 6,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: read a tally",
       "prompt": [
         {
           "type": "text",
-          "text": "A frequency table has category frequencies 7, 12, 5 and 6. What is the sample size?"
+          "text": "A tally has three finished groups of five and four more strokes. What frequency does it show? Type the number only, for example 12."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "30",
-        "canonical_latex": "30",
+        "canonical_answer": "19",
+        "canonical_latex": "19",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -226,38 +248,690 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Add every category frequency: 7 + 12 + 5 + 6 = 30. The total is the sample size represented by the table."
+          "text": "Each finished group is 5, so three groups are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 5 = 15"
+        },
+        {
+          "type": "text",
+          "text": ". Add the 4 strokes: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 + 4 = 19"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 16, from counting each group of five as 4 strokes. Another is 7, from counting each group as 1."
         }
       ]
     },
     {
-      "stable_key": "s1-lesson-01-summary",
+      "stable_key": "s1-01-grouped",
       "position": 7,
-      "type": "summary",
-      "title": "Method checklist",
+      "type": "explanation",
+      "title": "Grouping numerical data into class intervals",
       "blocks": [
         {
           "type": "text",
-          "text": "State the data question, population, variable and unit or categories. Use a collection method and sample that fit the question."
+          "text": "When there are many different values, group them into class intervals.\n\nWhole numbers, such as test marks out of 50: use 1–10, 11–20, 21–30, 31–40 and 41–50. Every mark fits in exactly one interval.\n\nMeasurements, such as heights in cm: a height can be 154.5 cm or 154.9 cm, so 150–154 and 155–159 leave a gap. Use intervals such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150 \\le h < 155"
         },
         {
           "type": "text",
-          "text": "Make categories non-overlapping and complete, tally every observation once, and label rows and columns clearly."
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "155 \\le h < 160"
         },
         {
           "type": "text",
-          "text": "Check a one-way table against the sample size. In a two-way table, confirm that row totals and column totals produce the same grand total."
+          "text": ". The first means \"150 or more, but less than 155\".\n\nWhy not 150–155 and 155–160: a height of exactly 155 cm would fit in both intervals and be counted twice.\n\nIntervals of the same width are easier to compare. Once the data are grouped, you no longer know the exact values. You only know how many fall in each interval."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-01-example-3",
+      "position": 8,
+      "type": "worked_example",
+      "title": "Example 3: a grouped frequency table",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The marks out of 50 of 20 students are:\n23, 35, 41, 18, 29, 33, 47, 12, 38, 26, 31, 44, 20, 36, 9, 30, 27, 40, 34, 39.\n(a) Make a grouped frequency table with intervals 1–10, 11–20, 21–30, 31–40 and 41–50.\n(b) How many students scored more than 30?\n(c) Can you tell from the table how many scored more than 35? Explain."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Tally each mark into its interval. Be careful with the end values: 20 goes in 11–20, 30 and 40 go in 21–30 and 31–40."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\begin{array}{l|ccccc|c} \\text{mark} & 1\\text{–}10 & 11\\text{–}20 & 21\\text{–}30 & 31\\text{–}40 & 41\\text{–}50 & \\text{total} \\\\ \\hline \\text{frequency} & 1 & 3 & 5 & 8 & 3 & 20 \\end{array}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) More than 30 means the intervals 31–40 and 41–50: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8 + 3 = 11"
+            },
+            {
+              "type": "text",
+              "text": " students."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) No. The interval 31–40 holds marks from 31 to 40, and the table does not say how many of them are above 35. You need the list: 36, 38, 39 and 40 are in that interval, so with 41, 44 and 47 there are 7.\nWhy: grouping loses the exact values."
+            }
+          ]
+        }
+      ],
+      "verification_note": "The frequencies add up to 1 + 3 + 5 + 8 + 3 = 20. The 21–30 interval holds 23, 29, 26, 30 and 27: five marks. The 31–40 interval holds 35, 33, 38, 31, 36, 40, 34 and 39: eight marks."
+    },
+    {
+      "stable_key": "s1-01-check-grouped",
+      "position": 9,
+      "type": "active_recall",
+      "title": "Quick check: a class interval",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "15 students record how many minutes they spend on homework:\n12, 25, 31, 18, 27, 20, 9, 29, 33, 22, 15, 28, 40, 19, 26.\nFind the frequency for the interval 20–29. Type the number only, for example 12."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "7",
+        "canonical_latex": "7",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The times from 20 to 29 are 25, 27, 20, 29, 22, 28 and 26: 7 times. A common wrong answer is 5, which leaves out the end values 20 and 29. Both ends belong to the interval 20–29."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-01-two-way",
+      "position": 10,
+      "type": "explanation",
+      "title": "Two-way tables",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A two-way table sorts the same people by two things at once. Here Sec 1 students are sorted by class and by activity.\n\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-01-activity-table"
+        },
+        {
+          "type": "text",
+          "text": "• Each row total adds across: Class 1A has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "14 + 11 = 25"
+        },
+        {
+          "type": "text",
+          "text": " students.\n• Each column total adds down: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "14 + 9 = 23"
+        },
+        {
+          "type": "text",
+          "text": " students do sport.\n• The grand total, in the corner, can be found both ways: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25 + 25 = 50"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "23 + 27 = 50"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWhy the two ways must agree: both count every student exactly once. If they do not agree, a number is wrong.\n\nTo fill in a missing number, find a row or a column where only one number is missing."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-01-example-4",
+      "position": 11,
+      "type": "worked_example",
+      "title": "Example 4: complete a two-way table",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "There are 60 students in Sec 1. 28 of them are boys. 21 students wear glasses, and 10 of these are boys. How many girls do not wear glasses?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Draw the table and put in the facts."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\begin{array}{l|c|c|c} & \\text{glasses} & \\text{no glasses} & \\text{total} \\\\ \\hline \\text{boys} & 10 & & 28 \\\\ \\text{girls} & & & \\\\ \\hline \\text{total} & 21 & & 60 \\end{array}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Fill in a gap that has only one number missing in its row or column.\nGirls: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "60 - 28 = 32"
+            },
+            {
+              "type": "text",
+              "text": ". Girls with glasses: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "21 - 10 = 11"
+            },
+            {
+              "type": "text",
+              "text": ".\nGirls without glasses: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "32 - 11 = 21"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\begin{array}{l|c|c|c} & \\text{glasses} & \\text{no glasses} & \\text{total} \\\\ \\hline \\text{boys} & 10 & 18 & 28 \\\\ \\text{girls} & 11 & 21 & 32 \\\\ \\hline \\text{total} & 21 & 39 & 60 \\end{array}"
+            },
+            {
+              "type": "text",
+              "text": "21 girls do not wear glasses."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check the \"no glasses\" column: 18 + 21 = 39, and 60 − 21 = 39. Check the rows: 10 + 18 = 28 and 11 + 21 = 32. Every row and column adds up."
+    },
+    {
+      "stable_key": "s1-01-check-two-way",
+      "position": 12,
+      "type": "active_recall",
+      "title": "Quick check: a missing entry",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A swimming club has 45 members. 26 of them are children and the rest are adults. 18 members cannot swim yet, and 7 of these are adults. How many children can swim? Type the number only, for example 12."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Children who cannot swim: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "18 - 7 = 11"
+        },
+        {
+          "type": "text",
+          "text": ". Children who can swim: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "26 - 11 = 15"
+        },
+        {
+          "type": "text",
+          "text": ". Check: adults are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "45 - 26 = 19"
+        },
+        {
+          "type": "text",
+          "text": ", and adults who can swim are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "19 - 7 = 12"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 + 12 = 27 = 45 - 18"
+        },
+        {
+          "type": "text",
+          "text": " members can swim. A common wrong answer is 8, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "26 - 18"
+        },
+        {
+          "type": "text",
+          "text": ", which takes away the adults who cannot swim too. Another is 19, which is the number of adults."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-01-example-5",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 5: a fair questionnaire",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A student writes this question: \"How many hours do you sleep on a school night? (A) 5–6 (B) 6–7 (C) 7–8.\"\n(a) Give two problems with the answer boxes, and write better boxes.\n(b) 40 forms come back. 3 are blank, and 2 have two boxes ticked when only one was allowed. How many responses can go in the table?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Problem 1: the boxes overlap. A student who sleeps exactly 6 hours could tick A or B.\nProblem 2: there are gaps at the ends. A student who sleeps 4 hours or 9 hours has no box.\nBetter boxes: less than 6 hours; 6 to less than 7 hours; 7 to less than 8 hours; 8 hours or more."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why this works: the boxes do not overlap, and every possible answer fits one box.\nA question must also be neutral. \"Don't you agree that students need more sleep?\" pushes people towards \"yes\". Ask \"How many hours do you sleep?\" instead."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The blank forms and the forms with two ticks cannot be counted. "
+            },
+            {
+              "type": "display_math",
+              "latex": "40 - 3 - 2 = 35 \\text{ valid responses}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check the new boxes with test values: 5 h is in \"less than 6\", 6 h in \"6 to less than 7\", 7.5 h in \"7 to less than 8\", and 9 h in \"8 or more\". Each value fits exactly one box. In (b), 35 + 3 + 2 = 40 forms."
+    },
+    {
+      "stable_key": "s1-01-check-valid",
+      "position": 14,
+      "type": "active_recall",
+      "title": "Quick check: valid responses",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A survey gets back 50 forms. 3 forms are blank, and 4 forms have two boxes ticked when only one was allowed. How many valid responses can be put in the table? Type the number only, for example 12."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "43",
+        "canonical_latex": "43",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Take away every form that cannot be counted: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50 - 3 - 4 = 43"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 47, which takes away only the blank forms. Another is 46, which takes away only the forms with two ticks."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-01-example-6",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 6 (challenge): counting people more than once",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "30 students each join either two or three of the school's three clubs: art, band and chess. The club lists have 24, 21 and 25 names.\n(a) How many students joined all three clubs?\n(b) How many joined exactly two clubs?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Each student is on two or three lists, so the lists count some students more than once. The total number of names is "
+            },
+            {
+              "type": "display_math",
+              "latex": "24 + 21 + 25 = 70"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "If all 30 students had joined exactly two clubs, there would be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30 \\times 2 = 60"
+            },
+            {
+              "type": "text",
+              "text": " names. There are 10 more names than that. Each student who joined three clubs adds one extra name.\nSo "
+            },
+            {
+              "type": "inline_math",
+              "latex": "70 - 60 = 10"
+            },
+            {
+              "type": "text",
+              "text": " students joined all three clubs."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The rest joined exactly two clubs: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30 - 10 = 20"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy we cannot add the lists to count students: a total of names is not a total of people when one person can be on several lists."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Count the names from the answers: 10 students on three lists give 30 names, and 20 students on two lists give 40 names. 30 + 40 = 70, the total of the three lists. Also 10 + 20 = 30 students."
+    },
+    {
+      "stable_key": "s1-01-mistakes",
+      "position": 16,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: missing an item or counting one twice.\nWrong working: \"Bus 7, walk 4, car 4, bicycle 3, train 1. Total 19.\"\nWhy it is wrong: the list has 20 items, so the total must be 20. One \"walk\" was missed: walk is 5.\nHow to spot it: always add the frequencies and compare with the number of data.\n\nMistake 2: intervals that overlap.\nWrong working: \"Marks 10–20, 20–30, 30–40.\"\nWhy it is wrong: a mark of 20 or 30 fits in two intervals.\nHow to spot it: test each end value. It must fit exactly one interval.\n\nMistake 3: categories that leave someone out.\nWrong working: \"Choose your favourite: apple, banana, mango.\"\nWhy it is wrong: a student who likes orange has no box.\nHow to spot it: add an \"other\" box, or list every choice.\n\nMistake 4: reading a tally group as 4.\nWrong working: \"Two finished groups and 3 strokes: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 4 + 3 = 11"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the fifth stroke across the group counts too. Each finished group is 5, so the frequency is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 5 + 3 = 13"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: count the strokes in one group, including the one across.\n\nMistake 5: mixing up a value and its frequency.\nWrong working: \"4 students have 2 siblings, so the total number of siblings is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 + 2 = 6"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the 4 students have 2 siblings each, so they have "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 2 = 8"
+        },
+        {
+          "type": "text",
+          "text": " siblings.\nHow to spot it: say the row as a sentence: \"4 students have 2 siblings each\".\n\nMistake 6: adding a total into a total.\nWrong working: \"Sport column: 14 + 9 + 23 = 46.\"\nWhy it is wrong: 23 is already the column total. Adding it again counts the students twice.\nHow to spot it: the grand total must be the same across and down.\n\nMistake 7: counting forms that are not valid.\nWrong working: \"40 forms came back, so there are 40 responses.\"\nWhy it is wrong: blank forms and forms with two ticks cannot be counted.\nHow to spot it: read the question for forms that must be left out.\n\nMistake 8: treating labels as numbers.\nWrong working: \"Players 7 and 9 together make 16, so they count for more than player 10.\"\nWhy it is wrong: shirt numbers are labels. They are categorical data, so adding them means nothing.\nHow to spot it: ask \"is this an amount?\" If not, the data are categorical."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-01-exam-tips",
+      "position": 17,
+      "type": "explanation",
+      "title": "Exam tips",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Frequency\" means how many times.\n• \"At least 2\" means 2 or more. \"More than 2\" means 3 or more for whole numbers.\n• \"The rest\" means the total minus every frequency you know.\n• \"Two-way table\": fill in the gaps one row or one column at a time.\n• \"Valid responses\": leave out blank forms and forms that break the rules.\n\nLayout. Draw the table first, with a total row or column. Write each new number into the table as you find it.\n\nCheck your answer by hand:\n1. The frequencies must add up to the number of data.\n2. In a two-way table, the row totals and the column totals must give the same grand total.\n3. For class intervals, test each end value: it must fit exactly one interval.\n4. For a total of values, such as the total number of siblings, multiply each value by its frequency before you add.\n\nTyping answers. Type a frequency as a number only, for example 12. Type a percentage with or without the % sign, for example 40 or 40%."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-01-check-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: a two-way table with a ratio",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A group of 80 students is made up of boys and girls in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 : 5"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": " of the boys walk to school. 30 students in the group walk to school. What percentage of the girls walk to school? Type the number, with or without the % sign, for example 25 or 25%."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "40",
+        "canonical_latex": "40\\%",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%",
+            "percent",
+            "per cent"
+          ],
+          "required": true
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Boys: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{8} \\times 80 = 30"
+        },
+        {
+          "type": "text",
+          "text": ", and girls: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "80 - 30 = 50"
+        },
+        {
+          "type": "text",
+          "text": ". Boys who walk: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{3} \\times 30 = 10"
+        },
+        {
+          "type": "text",
+          "text": ". Girls who walk: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30 - 10 = 20"
+        },
+        {
+          "type": "text",
+          "text": ". As a percentage of the girls: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{20}{50} = \\frac{40}{100} = 40\\%"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 25%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{20}{80}"
+        },
+        {
+          "type": "text",
+          "text": ", which divides by all the students. Another is 66.7%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{20}{30}"
+        },
+        {
+          "type": "text",
+          "text": ", which divides by all the walkers."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-01-summary",
+      "position": 19,
+      "type": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Data are collected by observing, measuring, asking or using records. Ask a fair group of people, and use neutral questions.\n\nCategorical data are labels. Numerical data are counts or measurements.\n\nA frequency table shows how many times each value appears. Tally in groups of five, and check that the frequencies add up to the number of data.\n\nClass intervals must not overlap and must leave no gaps: 1–10, 11–20 for whole numbers; "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150 \\le h < 155"
+        },
+        {
+          "type": "text",
+          "text": " for measurements.\n\nIn a two-way table, fill one gap at a time. The row totals and the column totals must give the same grand total.\n\nA total of values is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\text{value} \\times \\text{frequency}"
+        },
+        {
+          "type": "text",
+          "text": ", added up. A total of names on several lists is not a total of people."
         }
       ]
     }
   ],
   "assets": [
     {
-      "asset_key": "s1-lesson-01-frequency-table",
+      "asset_key": "s1-lesson-01-fruit-table",
       "kind": "table",
       "format": "svg",
-      "path": "assets/s1-lesson-01-frequency-table-r3.svg",
-      "alt_text": "Frequency table for eight travel-to-school observations. Walk has tally three strokes and frequency 3, bicycle two strokes and frequency 2, bus three strokes and frequency 3, and the total frequency is 8.",
+      "path": "assets/s1-lesson-01-fruit-table-r4.svg",
+      "alt_text": "Frequency table of the favourite fruit of 25 students. Apple 8, banana 6, mango 7, orange 4. The total is 25.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
         "diagram_kind": "data_table",
@@ -265,35 +939,35 @@
         "template": "data_table",
         "inputs": {
           "columns": [
-            "Tally",
-            "Frequency"
+            "Number of students"
           ],
           "rows": [
-            "Walk",
-            "Bicycle",
-            "Bus",
+            "Apple",
+            "Banana",
+            "Mango",
+            "Orange",
             "Total"
           ],
           "cells": [
             [
-              "|||",
-              3
-            ],
-            [
-              "||",
-              2
-            ],
-            [
-              "|||",
-              3
-            ],
-            [
-              "",
               8
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              4
+            ],
+            [
+              25
             ]
           ],
-          "title": "Travel to school: tally and frequency",
-          "alt_text": "Frequency table for eight travel-to-school observations. Walk has tally three strokes and frequency 3, bicycle two strokes and frequency 2, bus three strokes and frequency 3, and the total frequency is 8."
+          "corner": "Fruit",
+          "title": "Favourite fruit of 25 students",
+          "alt_text": "Frequency table of the favourite fruit of 25 students. Apple 8, banana 6, mango 7, orange 4. The total is 25."
         },
         "viewbox": [
           720,
@@ -303,81 +977,51 @@
           {
             "key": "cell-0-0",
             "kind": "table-cell",
-            "value": "|||",
+            "value": "8",
             "tag": "text",
             "geometry": {
-              "x": "360",
-              "y": "195.8"
-            }
-          },
-          {
-            "key": "cell-0-1",
-            "kind": "table-cell",
-            "value": "3",
-            "tag": "text",
-            "geometry": {
-              "x": "543.333333",
-              "y": "195.8"
+              "x": "497.5",
+              "y": "179"
             }
           },
           {
             "key": "cell-1-0",
             "kind": "table-cell",
-            "value": "||",
+            "value": "6",
             "tag": "text",
             "geometry": {
-              "x": "360",
-              "y": "255.8"
-            }
-          },
-          {
-            "key": "cell-1-1",
-            "kind": "table-cell",
-            "value": "2",
-            "tag": "text",
-            "geometry": {
-              "x": "543.333333",
-              "y": "255.8"
+              "x": "497.5",
+              "y": "229"
             }
           },
           {
             "key": "cell-2-0",
             "kind": "table-cell",
-            "value": "|||",
+            "value": "7",
             "tag": "text",
             "geometry": {
-              "x": "360",
-              "y": "315.8"
-            }
-          },
-          {
-            "key": "cell-2-1",
-            "kind": "table-cell",
-            "value": "3",
-            "tag": "text",
-            "geometry": {
-              "x": "543.333333",
-              "y": "315.8"
+              "x": "497.5",
+              "y": "279"
             }
           },
           {
             "key": "cell-3-0",
             "kind": "table-cell",
-            "value": "",
+            "value": "4",
             "tag": "text",
             "geometry": {
-              "x": "360",
-              "y": "375.8"
+              "x": "497.5",
+              "y": "329"
             }
           },
           {
-            "key": "cell-3-1",
+            "key": "cell-4-0",
             "kind": "table-cell",
-            "value": "8",
+            "value": "25",
             "tag": "text",
             "geometry": {
-              "x": "543.333333",
-              "y": "375.8"
+              "x": "497.5",
+              "y": "379"
             }
           }
         ],
@@ -385,17 +1029,164 @@
         "forbidden_visible_labels": [],
         "min_phone_font_px": 12.43
       },
-      "sha256": "4a61697621c74f838c4019e1862da06d55010049789b2a64c2c5655ae45d04a6",
+      "sha256": "a943b835a506fdc4db5d5d64b6f80cf81d977d3c4a4482254a0fcc4e56ce39a8",
+      "width": 720,
+      "height": 480
+    },
+    {
+      "asset_key": "s1-lesson-01-activity-table",
+      "kind": "table",
+      "format": "svg",
+      "path": "assets/s1-lesson-01-activity-table-r4.svg",
+      "alt_text": "Two-way table of the after-school activity of 50 Sec 1 students. Class 1A: sport 14, music 11, total 25. Class 1B: sport 9, music 16, total 25. Totals: sport 23, music 27, grand total 50.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "data_table",
+        "lesson_key": "s1-lesson-01",
+        "template": "data_table",
+        "inputs": {
+          "columns": [
+            "Sport",
+            "Music",
+            "Total"
+          ],
+          "rows": [
+            "Class 1A",
+            "Class 1B",
+            "Total"
+          ],
+          "cells": [
+            [
+              14,
+              11,
+              25
+            ],
+            [
+              9,
+              16,
+              25
+            ],
+            [
+              23,
+              27,
+              50
+            ]
+          ],
+          "corner": "Class",
+          "title": "After-school activity of 50 Sec 1 students",
+          "alt_text": "Two-way table of the after-school activity of 50 Sec 1 students. Class 1A: sport 14, music 11, total 25. Class 1B: sport 9, music 16, total 25. Totals: sport 23, music 27, grand total 50."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "cell-0-0",
+            "kind": "table-cell",
+            "value": "14",
+            "tag": "text",
+            "geometry": {
+              "x": "291.25",
+              "y": "209.24"
+            }
+          },
+          {
+            "key": "cell-0-1",
+            "kind": "table-cell",
+            "value": "11",
+            "tag": "text",
+            "geometry": {
+              "x": "428.75",
+              "y": "209.24"
+            }
+          },
+          {
+            "key": "cell-0-2",
+            "kind": "table-cell",
+            "value": "25",
+            "tag": "text",
+            "geometry": {
+              "x": "566.25",
+              "y": "209.24"
+            }
+          },
+          {
+            "key": "cell-1-0",
+            "kind": "table-cell",
+            "value": "9",
+            "tag": "text",
+            "geometry": {
+              "x": "291.25",
+              "y": "277.24"
+            }
+          },
+          {
+            "key": "cell-1-1",
+            "kind": "table-cell",
+            "value": "16",
+            "tag": "text",
+            "geometry": {
+              "x": "428.75",
+              "y": "277.24"
+            }
+          },
+          {
+            "key": "cell-1-2",
+            "kind": "table-cell",
+            "value": "25",
+            "tag": "text",
+            "geometry": {
+              "x": "566.25",
+              "y": "277.24"
+            }
+          },
+          {
+            "key": "cell-2-0",
+            "kind": "table-cell",
+            "value": "23",
+            "tag": "text",
+            "geometry": {
+              "x": "291.25",
+              "y": "345.24"
+            }
+          },
+          {
+            "key": "cell-2-1",
+            "kind": "table-cell",
+            "value": "27",
+            "tag": "text",
+            "geometry": {
+              "x": "428.75",
+              "y": "345.24"
+            }
+          },
+          {
+            "key": "cell-2-2",
+            "kind": "table-cell",
+            "value": "50",
+            "tag": "text",
+            "geometry": {
+              "x": "566.25",
+              "y": "345.24"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "c7e75205b9fa13132f788465b1869f4e98b9dade7bee6992a4bd73c447d5026c",
       "width": 720,
       "height": 480
     }
   ],
   "provenance": {
     "authoring_method": "original_authored",
-    "created_at": "2026-10-14T10:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "created_at": "2026-10-12T02:00:00+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026). Data handling comes after N1 to N9, so fractions, percentages, ratio and simple equations are used. Tallies are described in words (groups of five), because the table renderer draws text only. The check s1-11-recall keeps its stable key with a new question. Two diagrams, both drawn with the checked data_table template: a frequency table of favourite fruit and a two-way table of after-school activities. Awaiting founder approval and Mathematics and editorial review."
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-g4",
   "status": "draft",
@@ -8,45 +8,209 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-14T14:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 3: full lesson notes rewritten to the pilot standard (December 2026); two diagrams drawn with nextscholar-right-triangle-svg-v2. Awaiting founder approval and Mathematics and editorial review."
   },
   "stable_key": "g4-lesson-02",
   "position": 2,
   "title": "Determining whether a triangle is right-angled",
-  "summary": "Apply the converse of Pythagoras’ theorem to classify triangles from their side lengths and justify the decision.",
+  "summary": "Use the converse of Pythagoras' theorem to decide by hand whether a triangle is right-angled, acute or obtuse, say where the right angle is, and use hidden right angles in grid, unit-change, area and quadrilateral problems, checking every answer by hand.",
   "outcomes": [
     "4.2"
   ],
   "prerequisite_lessons": [
     "g4-lesson-01"
   ],
-  "estimated_minutes": 55,
+  "estimated_minutes": 65,
   "objectives": [
-    "Select the longest side as the possible hypotenuse.",
-    "Compare the sum of two side squares with the longest-side square.",
-    "Use equality or inequality to justify a classification."
+    "Explain the converse of Pythagoras' theorem using SSS congruence, and use it to decide whether a triangle is right-angled and where its right angle is.",
+    "Decide whether three lengths make a triangle and whether the triangle is acute, right-angled or obtuse, including lengths in different units and decimals.",
+    "Find hidden right angles on a grid and in quadrilaterals, and use them to find areas and shortest distances."
   ],
   "sections": [
     {
       "stable_key": "g4-42-converse",
       "position": 1,
       "type": "explanation",
-      "title": "The converse test",
+      "title": "Key ideas: testing for a right angle with the sides",
       "blocks": [
         {
           "type": "text",
-          "text": "If three positive lengths are arranged a ≤ b < c, the triangle is right-angled exactly when a² + b² = c². This is the converse of Pythagoras’ theorem. Always identify the longest side before testing."
+          "text": "In the last lesson you used Pythagoras' theorem: if a triangle has a right angle, then "
         },
         {
-          "type": "display_math",
-          "latex": "a^2+b^2=c^2\\iff\\text{ the triangle is right-angled}"
+          "type": "inline_math",
+          "latex": "a^2 + b^2 = c^2"
+        },
+        {
+          "type": "text",
+          "text": ". Now we turn it round. This is called the converse."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe converse of Pythagoras' theorem. If the sides of a triangle are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ", with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " the longest, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2 = c^2"
+        },
+        {
+          "type": "text",
+          "text": ", then the triangle is right-angled. The right angle is opposite the longest side "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": "."
         },
         {
           "type": "asset_ref",
           "asset_key": "g4-lesson-02-converse"
+        },
+        {
+          "type": "text",
+          "text": "The first triangle has sides 7, 24 and 25. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7^2 + 24^2 = 49 + 576 = 625 = 25^2"
+        },
+        {
+          "type": "text",
+          "text": ", so it has a right angle, opposite the 25 side. The second has sides 7, 24 and 26. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "26^2 = 676"
+        },
+        {
+          "type": "text",
+          "text": ", which is not 625, so it has no right angle."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy the converse is true. Take a triangle with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2 = c^2"
+        },
+        {
+          "type": "text",
+          "text": ". Now draw a second triangle with sides "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " and a right angle between them. By Pythagoras' theorem, its third side is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{a^2 + b^2} = \\sqrt{c^2} = c"
+        },
+        {
+          "type": "text",
+          "text": ". So the two triangles have the same three sides, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ". By SSS they are congruent (from the congruent figures lesson). So the angle opposite "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " in the first triangle is equal to the right angle in the second. It is 90°."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy you must use the exact numbers. \"Almost equal\" is not enough. A triangle with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2 = 625"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c^2 = 626"
+        },
+        {
+          "type": "text",
+          "text": " has an angle that is very close to 90°, but it is not 90°. In this lesson every check uses exact whole numbers or exact decimals."
         }
       ]
     },
@@ -54,23 +218,207 @@
       "stable_key": "g4-42-compare",
       "position": 2,
       "type": "explanation",
-      "title": "Interpret the comparison",
+      "title": "Acute, right-angled or obtuse?",
       "blocks": [
         {
           "type": "text",
-          "text": "Equality proves a right angle opposite c. If a² + b² is greater than c², the largest angle is acute; if it is less than c², the largest angle is obtuse. For this syllabus outcome, show both numerical totals rather than stating a result from appearance."
+          "text": "Compare "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c^2"
+        },
+        {
+          "type": "text",
+          "text": ", the square of the longest side, with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2"
+        },
+        {
+          "type": "text",
+          "text": ", the sum of the other two squares."
+        },
+        {
+          "type": "text",
+          "text": "\n\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2 = c^2"
+        },
+        {
+          "type": "text",
+          "text": ": the largest angle is 90°. The triangle is right-angled.\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2 > c^2"
+        },
+        {
+          "type": "text",
+          "text": ": the largest angle is less than 90°. The triangle is acute.\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2 < c^2"
+        },
+        {
+          "type": "text",
+          "text": ": the largest angle is more than 90°. The triangle is obtuse."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy. Hold the sides "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " fixed, joined at a hinge, and open the angle between them. The more you open it, the longer the third side gets. At exactly 90°, the third side is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sqrt{a^2 + b^2}"
+        },
+        {
+          "type": "text",
+          "text": ". If the angle is smaller than 90°, the third side is shorter, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c^2"
+        },
+        {
+          "type": "text",
+          "text": " is less than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2"
+        },
+        {
+          "type": "text",
+          "text": ". If the angle is bigger, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c^2"
+        },
+        {
+          "type": "text",
+          "text": " is more."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy only the longest side matters: the largest angle is opposite the longest side. If the largest angle is less than 90°, all the angles are."
+        },
+        {
+          "type": "text",
+          "text": "\n\nIs it a triangle at all? Three lengths make a triangle only if the two shorter ones add up to more than the longest (Sec 1). 3, 4 and 8 do not make a triangle, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 + 4 = 7"
+        },
+        {
+          "type": "text",
+          "text": " is less than 8. Check this first."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-42-method-steps",
+      "position": 3,
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Step 1. Put all three lengths in the same unit.\nStep 2. If all three have a common factor, divide it out to make the numbers smaller. (This gives a similar triangle with the same angles.)\nStep 3. Find the longest side, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ". Check that the two shorter sides add up to more than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 4. Work out "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c^2"
+        },
+        {
+          "type": "text",
+          "text": " exactly.\nStep 5. Compare: equal means right-angled; "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2"
+        },
+        {
+          "type": "text",
+          "text": " bigger means acute; "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2"
+        },
+        {
+          "type": "text",
+          "text": " smaller means obtuse.\nStep 6. If it is right-angled, say where the right angle is: opposite the longest side."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy dividing by a common factor is allowed: dividing every side by the same number is a reduction. The new triangle is similar to the first one, so it has the same angles."
         }
       ]
     },
     {
       "stable_key": "g4-42-example-yes",
-      "position": 3,
+      "position": 4,
       "type": "worked_example",
-      "title": "Worked example: confirm a right triangle",
+      "title": "Example 1 (basic): right-angled or not?",
       "prompt": [
         {
           "type": "text",
-          "text": "Determine whether side lengths 10 cm, 24 cm and 26 cm form a right triangle."
+          "text": "Decide whether each triangle is right-angled.\n(a) The triangle in the diagram, with sides 20 cm, 21 cm and 29 cm."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g4-lesson-02-sides"
+        },
+        {
+          "type": "text",
+          "text": "(b) A triangle with sides 10 cm, 24 cm and 27 cm.\n(c) A triangle with sides 39 cm, 52 cm and 65 cm."
         }
       ],
       "steps": [
@@ -79,11 +427,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The possible hypotenuse is 26 cm."
+              "text": "(a) The longest side is 29 cm."
             },
             {
               "type": "display_math",
-              "latex": "10^2+24^2=100+576=676"
+              "latex": "20^2 + 21^2 = 400 + 441 = 841, \\qquad 29^2 = 841"
+            },
+            {
+              "type": "text",
+              "text": "They are equal, so the triangle is right-angled. The right angle is opposite the 29 cm side, between the 20 cm and 21 cm sides."
             }
           ]
         },
@@ -91,8 +443,16 @@
           "position": 2,
           "content": [
             {
+              "type": "text",
+              "text": "(b) The longest side is 27 cm."
+            },
+            {
               "type": "display_math",
-              "latex": "26^2=676"
+              "latex": "10^2 + 24^2 = 100 + 576 = 676, \\qquad 27^2 = 729"
+            },
+            {
+              "type": "text",
+              "text": "676 is not equal to 729, so the triangle is not right-angled. Since 676 < 729, it is obtuse."
             }
           ]
         },
@@ -101,92 +461,42 @@
           "content": [
             {
               "type": "text",
-              "text": "The values are equal, so the triangle is right-angled."
-            }
-          ]
-        }
-      ],
-      "verification_note": "The right angle lies opposite the longest side, 26 cm."
-    },
-    {
-      "stable_key": "g4-42-example-no",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: reject a false right triangle",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Determine whether side lengths 8 m, 15 m and 18 m form a right triangle."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
+              "text": "(c) All three sides are multiples of 13. Divide by 13: the sides become 3, 4 and 5."
+            },
             {
               "type": "display_math",
-              "latex": "8^2+15^2=289"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "18^2=324"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
+              "latex": "3^2 + 4^2 = 9 + 16 = 25 = 5^2"
+            },
             {
               "type": "text",
-              "text": "Because 289 ≠ 324, the triangle is not right-angled."
+              "text": "So the triangle is right-angled."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy we may divide: the 3, 4, 5 triangle is a reduction of the 39, 52, 65 triangle with scale factor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{13}"
+            },
+            {
+              "type": "text",
+              "text": ", so it has the same angles."
             }
           ]
         }
       ],
-      "verification_note": "The calculation uses the longest side 18 m as c; using another side as c would invalidate the test."
-    },
-    {
-      "stable_key": "g4-42-validity",
-      "position": 5,
-      "type": "explanation",
-      "title": "Check that the sides form a triangle",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Before classifying, confirm the two shorter sides add to more than the longest side. If a + b ≤ c, the lengths cannot form a non-degenerate triangle. This check matters in unfamiliar or constructed data."
-        },
-        {
-          "type": "display_math",
-          "latex": "a+b>c"
-        }
-      ]
-    },
-    {
-      "stable_key": "g4-42-errors",
-      "position": 6,
-      "type": "explanation",
-      "title": "Common errors and clear justification",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Do not compare a + b with c as a right-angle test; that is only the triangle inequality. Do not round square totals. Write the side ordering, both square calculations and a conclusion linked to equality or inequality. Practice questions ask you to enter 1 for right-angled or 0 for not right-angled; work out both totals before you enter it, so that the answer comes from the comparison and not from a guess."
-        }
-      ]
+      "verification_note": "(a) The diagram is not drawn to scale, so only the numbers prove the right angle: 400 + 441 = 841 = 29². (b) A 10, 24, 26 triangle would be right-angled (5, 12, 13 doubled); 27 is longer than 26, so the angle opens past 90°. (c) Check without dividing: 39² + 52² = 1521 + 2704 = 4225 = 65²."
     },
     {
       "stable_key": "g4-42-recall",
-      "position": 7,
+      "position": 5,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: is it right-angled?",
       "prompt": [
         {
           "type": "text",
-          "text": "A triangle has sides 12, 35 and 37. Enter 1 if it is right-angled and 0 otherwise."
+          "text": "A triangle has sides 36 cm, 77 cm and 85 cm. Is it right-angled? Enter 1 if it is right-angled and 0 if it is not."
         }
       ],
       "response": {
@@ -202,23 +512,1790 @@
       "feedback": [
         {
           "type": "text",
-          "text": "12² + 35² = 144 + 1225 = 1369 = 37², so it is right-angled."
+          "text": "The longest side is 85 cm. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "36^2 + 77^2 = 1296 + 5929 = 7225"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "85^2 = 7225"
+        },
+        {
+          "type": "text",
+          "text": ". They are equal, so the triangle is right-angled, and the answer is 1. The right angle is between the 36 cm and 77 cm sides. A common wrong answer is 0, from a slip in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "77^2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "77 \\times 77 = 77 \\times 80 - 77 \\times 3 = 6160 - 231 = 5929"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-42-example-no",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Example 2: where is the right angle?",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQR"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQ = 24"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QR = 25"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PR = 7"
+        },
+        {
+          "type": "text",
+          "text": " cm.\n(a) Show that the triangle is right-angled, and say which angle is 90°.\n(b) Find the area of the triangle.\n(c) Find the shortest distance from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": " to the side "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QR"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The longest side is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "QR = 25"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            },
+            {
+              "type": "display_math",
+              "latex": "PQ^2 + PR^2 = 576 + 49 = 625 = 25^2 = QR^2"
+            },
+            {
+              "type": "text",
+              "text": "So the triangle is right-angled. The right angle is opposite "
+            },
+            {
+              "type": "inline_math",
+              "latex": "QR"
+            },
+            {
+              "type": "text",
+              "text": ", so it is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle P"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle P"
+            },
+            {
+              "type": "text",
+              "text": ": the side "
+            },
+            {
+              "type": "inline_math",
+              "latex": "QR"
+            },
+            {
+              "type": "text",
+              "text": " does not touch "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": ". The angle opposite a side is at the vertex that is not on that side."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The two sides at the right angle, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PQ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PR"
+            },
+            {
+              "type": "text",
+              "text": ", are a base and a height."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{area} = \\frac{1}{2} \\times 24 \\times 7 = 84 \\text{ cm}^2"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The shortest distance from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "QR"
+            },
+            {
+              "type": "text",
+              "text": " is the height "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": " at right angles to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "QR"
+            },
+            {
+              "type": "text",
+              "text": ". Use the same area with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "QR"
+            },
+            {
+              "type": "text",
+              "text": " as the base."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{1}{2} \\times 25 \\times h = 84 \\quad\\Rightarrow\\quad h = \\frac{168}{25} = 6.72 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "Why the same area: a triangle has one area, whichever side you call the base."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 7, 24, 25 is a known triple. (b) 84 cm² is half of the 24 by 7 rectangle (168 cm²). (c) 6.72 cm is less than both 7 cm and 24 cm, as it must be: the height from P is shorter than the two sides from P."
+    },
+    {
+      "stable_key": "g4-42-recall-area",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Quick check: an area from three sides",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABC"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = 15"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC = 8"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC = 17"
+        },
+        {
+          "type": "text",
+          "text": " cm. Find the area of the triangle, in cm². Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "60",
+        "canonical_latex": "60",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "8^2 + 15^2 = 64 + 225 = 289 = 17^2"
+        },
+        {
+          "type": "text",
+          "text": ", so the triangle is right-angled at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": ", opposite the longest side "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC"
+        },
+        {
+          "type": "text",
+          "text": ". The sides at the right angle are 8 cm and 15 cm, so the area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} \\times 8 \\times 15 = 60"
+        },
+        {
+          "type": "text",
+          "text": " cm². A common wrong answer is 120, which forgets the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". Another is 127.5, which uses "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} \\times 15 \\times 17"
+        },
+        {
+          "type": "text",
+          "text": "; the 17 cm side is not at the right angle."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-42-errors",
+      "position": 8,
+      "type": "explanation",
+      "title": "Common mistakes (1): the test itself",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: not using the longest side as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \"Sides 7, 24, 25: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "24^2 + 25^2 = 1201"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7^2 = 49"
+        },
+        {
+          "type": "text",
+          "text": ", so it is not right-angled\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " must be the longest side. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7^2 + 24^2 = 625 = 25^2"
+        },
+        {
+          "type": "text",
+          "text": ", so it is right-angled.\nHow to spot it: always write the sides in order first, smallest to largest."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: adding the lengths, not the squares.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 + 4 = 7"
+        },
+        {
+          "type": "text",
+          "text": ", not 5, so 3, 4, 5 is not right-angled\".\nWhy it is wrong: the test uses squares: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 + 16 = 25 = 5^2"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the two shorter sides always add up to more than the longest side in a triangle. That is not the test."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: saying \"close enough\".\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "10^2 + 24^2 = 676"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "26.1^2"
+        },
+        {
+          "type": "text",
+          "text": " is about 681, so the 10, 24, 26.1 triangle is right-angled\".\nWhy it is wrong: the test needs exactly equal numbers. 676 is not 681.21, so the triangle is not right-angled (it is slightly obtuse).\nHow to spot it: work out both numbers exactly. Do not round."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: putting the right angle in the wrong place.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQ = 24"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QR = 25"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PR = 7"
+        },
+        {
+          "type": "text",
+          "text": ", so the right angle is at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the right angle is opposite the longest side, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QR"
+        },
+        {
+          "type": "text",
+          "text": ". The vertex not on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QR"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: find the vertex that is not on the longest side."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-42-example-3",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: different units and decimals",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Decide whether each triangle is right-angled.\n(a) Sides 0.9 m, 120 cm and 1.5 m.\n(b) Sides 1.2 m, 3.5 m and 3.7 m.\n(c) Sides 0.8 m, 1.5 m and 1.8 m."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Change everything to cm: 90 cm, 120 cm and 150 cm. All are multiples of 30, so divide by 30: 3, 4 and 5."
+            },
+            {
+              "type": "display_math",
+              "latex": "3^2 + 4^2 = 25 = 5^2"
+            },
+            {
+              "type": "text",
+              "text": "So it is right-angled."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Multiply every side by 10 to remove the decimals: 12, 35 and 37. This is an enlargement, so the angles do not change."
+            },
+            {
+              "type": "display_math",
+              "latex": "12^2 + 35^2 = 144 + 1225 = 1369, \\qquad 37^2 = 1369"
+            },
+            {
+              "type": "text",
+              "text": "Equal, so it is right-angled."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Multiply by 10: 8, 15 and 18."
+            },
+            {
+              "type": "display_math",
+              "latex": "8^2 + 15^2 = 64 + 225 = 289, \\qquad 18^2 = 324"
+            },
+            {
+              "type": "text",
+              "text": "289 is less than 324, so the triangle is not right-angled. It is obtuse."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) In cm without dividing: 90² + 120² = 8100 + 14400 = 22500 = 150². (b) In metres: 1.44 + 12.25 = 13.69 = 3.7². (c) An 8, 15, 17 triangle is right-angled; 18 is longer than 17, so the angle opens past 90°."
+    },
+    {
+      "stable_key": "g4-42-example-4",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 4: acute, right-angled or obtuse?",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Three lengths are given. Decide whether they make a triangle. If they do, decide whether it is acute, right-angled or obtuse.\n(a) 6 cm, 7 cm and 9 cm.\n(b) 5 cm, 7 cm and 9 cm.\n(c) 3 cm, 4 cm and 8 cm."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6 + 7 = 13 > 9"
+            },
+            {
+              "type": "text",
+              "text": ", so it is a triangle. Compare the squares."
+            },
+            {
+              "type": "display_math",
+              "latex": "6^2 + 7^2 = 36 + 49 = 85, \\qquad 9^2 = 81"
+            },
+            {
+              "type": "inline_math",
+              "latex": "85 > 81"
+            },
+            {
+              "type": "text",
+              "text": ", so the largest angle is less than 90°. The triangle is acute."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5 + 7 = 12 > 9"
+            },
+            {
+              "type": "text",
+              "text": ", so it is a triangle."
+            },
+            {
+              "type": "display_math",
+              "latex": "5^2 + 7^2 = 25 + 49 = 74, \\qquad 9^2 = 81"
+            },
+            {
+              "type": "inline_math",
+              "latex": "74 < 81"
+            },
+            {
+              "type": "text",
+              "text": ", so the largest angle is more than 90°. The triangle is obtuse."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 + 4 = 7"
+            },
+            {
+              "type": "text",
+              "text": ", which is less than 8. The two short sides cannot meet, so there is no triangle. Do not test the squares."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) and (b) have the same longest side, 9 cm. In (b) one short side is shorter (5 instead of 6), so the angle opposite 9 cm must open wider to reach: obtuse, as found. (c) With 3 cm and 4 cm joined at any angle, the ends are at most 7 cm apart, so they can never reach 8 cm."
+    },
+    {
+      "stable_key": "g4-42-recall-classify",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: acute, right-angled or obtuse?",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A triangle has sides 9 cm, 12 cm and 16 cm. Enter 1 if the triangle is acute (all its angles are less than 90°), 2 if it is right-angled, or 3 if it is obtuse (it has an angle more than 90°)."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "9 + 12 = 21 > 16"
+        },
+        {
+          "type": "text",
+          "text": ", so it is a triangle. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9^2 + 12^2 = 81 + 144 = 225"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "16^2 = 256"
+        },
+        {
+          "type": "text",
+          "text": ". Since "
+        },
+        {
+          "type": "inline_math",
+          "latex": "225 < 256"
+        },
+        {
+          "type": "text",
+          "text": ", the largest angle is more than 90°, so the triangle is obtuse: code 3. A 9, 12, 15 triangle would be right-angled; 16 is longer than 15. A common wrong answer is 1, which compares the wrong way round."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-42-validity",
+      "position": 12,
+      "type": "explanation",
+      "title": "Common mistakes (2): units, triangles and the converse",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: mixing units.\nWrong working: \"0.9, 120 and 1.5: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.9^2 + 1.5^2"
+        },
+        {
+          "type": "text",
+          "text": " is nowhere near "
+        },
+        {
+          "type": "inline_math",
+          "latex": "120^2"
+        },
+        {
+          "type": "text",
+          "text": ", so it is not right-angled\".\nWhy it is wrong: the sides are in different units. In cm they are 90, 120 and 150, which is right-angled.\nHow to spot it: change all the lengths to one unit before you square them."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: testing lengths that do not make a triangle.\nWrong working: \"3, 4, 8: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 + 16 = 25 < 64"
+        },
+        {
+          "type": "text",
+          "text": ", so it is an obtuse triangle\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 + 4 < 8"
+        },
+        {
+          "type": "text",
+          "text": ", so there is no triangle at all.\nHow to spot it: check that the two shorter sides add up to more than the longest side first."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: trusting the drawing.\nWrong working: \"The angle looks like 90° in the picture, so the triangle is right-angled\".\nWhy it is wrong: diagrams are often not drawn to scale. Only the numbers can prove a right angle.\nHow to spot it: always do the calculation, even if the angle looks right."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: comparing the wrong way round.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "81 + 144 = 225"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "16^2 = 256"
+        },
+        {
+          "type": "text",
+          "text": ". 225 is smaller, so the triangle is acute\".\nWhy it is wrong: if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2"
+        },
+        {
+          "type": "text",
+          "text": " is smaller than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c^2"
+        },
+        {
+          "type": "text",
+          "text": ", the longest side is too long for a right angle, so the angle opposite it is more than 90°: obtuse.\nHow to spot it: think of 3, 4, 5. Make the 5 longer and the angle opens: bigger "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c^2"
+        },
+        {
+          "type": "text",
+          "text": " means obtuse."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-42-example-5",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 5: a triangle on a grid",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The points "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A(1, 1)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B(5, 3)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C(3, 7)"
+        },
+        {
+          "type": "text",
+          "text": " are joined to make a triangle. Use squares of lengths to answer each part.\n(a) Show that triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABC"
+        },
+        {
+          "type": "text",
+          "text": " is right-angled, and say where the right angle is.\n(b) Find the area of the triangle."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Find the square of each length with Pythagoras' theorem: across squared plus up squared."
+            },
+            {
+              "type": "display_math",
+              "latex": "AB^2 = (5 - 1)^2 + (3 - 1)^2 = 16 + 4 = 20"
+            },
+            {
+              "type": "display_math",
+              "latex": "BC^2 = (3 - 5)^2 + (7 - 3)^2 = 4 + 16 = 20"
+            },
+            {
+              "type": "display_math",
+              "latex": "AC^2 = (3 - 1)^2 + (7 - 1)^2 = 4 + 36 = 40"
+            },
+            {
+              "type": "text",
+              "text": "Why squares are enough: the test only needs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a^2"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b^2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c^2"
+            },
+            {
+              "type": "text",
+              "text": ". You do not need the lengths themselves."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The largest is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC^2 = 40"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB^2 + BC^2 = 20 + 20 = 40"
+            },
+            {
+              "type": "text",
+              "text": ". So the triangle is right-angled. The right angle is opposite "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC"
+            },
+            {
+              "type": "text",
+              "text": ", so it is at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\nAlso "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB^2 = BC^2"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB = BC"
+            },
+            {
+              "type": "text",
+              "text": ". The triangle is isosceles as well."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The sides at the right angle are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC"
+            },
+            {
+              "type": "text",
+              "text": ". Their lengths are equal, so call each one "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s"
+            },
+            {
+              "type": "text",
+              "text": ". Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s \\times s = s^2 = 20"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{area} = \\frac{1}{2} \\times AB \\times BC = \\frac{1}{2} \\times s \\times s = \\frac{1}{2} \\times 20 = 10 \\text{ square units}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (b) another way: the triangle fits in the rectangle from (1, 1) to (5, 7), which is 4 by 6 with area 24. The three corner triangles outside ABC have areas ½ × 4 × 2 = 4, ½ × 2 × 4 = 4 and ½ × 2 × 6 = 6. 24 − 4 − 4 − 6 = 10, the same answer."
+    },
+    {
+      "stable_key": "g4-42-recall-grid",
+      "position": 14,
+      "type": "active_recall",
+      "title": "Quick check: a triangle on a grid",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The points "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(1, 0)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q(7, 3)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "R(5, 7)"
+        },
+        {
+          "type": "text",
+          "text": " are joined to make a triangle. Is triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQR"
+        },
+        {
+          "type": "text",
+          "text": " right-angled? Enter 1 if it is right-angled and 0 if it is not."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "1",
+        "canonical_latex": "1",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "PQ^2 = 6^2 + 3^2 = 45"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QR^2 = 2^2 + 4^2 = 20"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PR^2 = 4^2 + 7^2 = 65"
+        },
+        {
+          "type": "text",
+          "text": ". The largest is 65, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "45 + 20 = 65"
+        },
+        {
+          "type": "text",
+          "text": ", so the triangle is right-angled, at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": ". The answer is 1. A common wrong answer is 0, which comes from a slip in subtracting the coordinates, such as using "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7 - 0 = 7"
+        },
+        {
+          "type": "text",
+          "text": " across for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQ"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-42-scholarship-example",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): a hidden right angle in a quadrilateral",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In quadrilateral "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = 3"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC = 4"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CD = 12"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DA = 13"
+        },
+        {
+          "type": "text",
+          "text": " cm, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle ABC = 90^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Use this to answer each part.\n(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Show that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle ACD = 90^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) Find the area of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": ".\n(d) Find the shortest distance from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " to the side "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AD"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Draw a sketch and join the diagonal "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC"
+            },
+            {
+              "type": "text",
+              "text": ". It splits "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABCD"
+            },
+            {
+              "type": "text",
+              "text": " into triangles "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABC"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ACD"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\n(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle ABC"
+            },
+            {
+              "type": "text",
+              "text": " has a right angle at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC"
+            },
+            {
+              "type": "text",
+              "text": " is its hypotenuse."
+            },
+            {
+              "type": "display_math",
+              "latex": "AC^2 = 3^2 + 4^2 = 25, \\qquad AC = 5 \\text{ cm}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Now test "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle ACD"
+            },
+            {
+              "type": "text",
+              "text": ", with sides 5, 12 and 13. The longest is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DA = 13"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "AC^2 + CD^2 = 25 + 144 = 169 = 13^2 = DA^2"
+            },
+            {
+              "type": "text",
+              "text": "So by the converse of Pythagoras' theorem, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle ACD"
+            },
+            {
+              "type": "text",
+              "text": " is right-angled, with the right angle opposite "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DA"
+            },
+            {
+              "type": "text",
+              "text": ", at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": ". So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle ACD = 90^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy this needs the converse: we were not told about this angle. We proved it from the sides."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Add the areas of the two right-angled triangles."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{area} = \\frac{1}{2} \\times 3 \\times 4 + \\frac{1}{2} \\times 5 \\times 12 = 6 + 30 = 36 \\text{ cm}^2"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) The shortest distance from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD"
+            },
+            {
+              "type": "text",
+              "text": " is the height "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": " of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle ACD"
+            },
+            {
+              "type": "text",
+              "text": " on the base "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD"
+            },
+            {
+              "type": "text",
+              "text": ". The area of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\triangle ACD"
+            },
+            {
+              "type": "text",
+              "text": " is 30 cm²."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{1}{2} \\times 13 \\times h = 30 \\quad\\Rightarrow\\quad h = \\frac{60}{13} = 4\\tfrac{8}{13} \\text{ cm}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "The quadrilateral can exist: AC = 5 cm, and 5 + 12 = 17 is more than 13, so triangle ACD exists. Put it on the other side of AC from B, so the two triangles do not overlap. Area check: triangle ABC is half of a 3 cm by 4 cm rectangle, 12 ÷ 2 = 6 cm², and triangle ACD is half of a 5 cm by 12 cm rectangle, 60 ÷ 2 = 30 cm², so the total is 36 cm². In (d), 60/13 is about 4.6 cm, less than both CA = 5 cm and CD = 12 cm, as a shortest distance must be."
+    },
+    {
+      "stable_key": "g4-42-exam-tips",
+      "position": 16,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Show that the triangle is right-angled\": write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c^2"
+        },
+        {
+          "type": "text",
+          "text": " as numbers, say they are equal, and name the converse of Pythagoras' theorem.\n• \"Which angle is 90°?\": the one opposite the longest side.\n• \"Is the triangle acute or obtuse?\": compare "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2"
+        },
+        {
+          "type": "text",
+          "text": " with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c^2"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"Enter 1 or 0\" or a code: read which number means what before you type."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. Write the three sides in order. Then write one line: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2 = \\ldots"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c^2 = \\ldots"
+        },
+        {
+          "type": "text",
+          "text": ". Then the conclusion with the reason, such as \"equal, so right-angled at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " (converse of Pythagoras)\"."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Make the numbers small first: divide out a common factor, or multiply decimals by 10.\n2. Look for a known triple or a multiple of one: 3, 4, 5; 5, 12, 13; 8, 15, 17; 7, 24, 25; 20, 21, 29.\n3. Check the last digits: if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c^2"
+        },
+        {
+          "type": "text",
+          "text": " end in different digits, they cannot be equal.\n4. Check that the lengths make a triangle at all."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTyping answers. Type the number or the code only, without units."
+        }
+      ]
+    },
+    {
+      "stable_key": "g4-42-recall-challenge",
+      "position": 17,
+      "type": "active_recall",
+      "title": "Challenge check: the area of a quadrilateral",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In quadrilateral "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQRS"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQ = 6"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QR = 8"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "RS = 24"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "SP = 26"
+        },
+        {
+          "type": "text",
+          "text": " cm, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle PQR = 90^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find the area of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQRS"
+        },
+        {
+          "type": "text",
+          "text": ", in cm². Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "144",
+        "canonical_latex": "144",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "PR^2 = 6^2 + 8^2 = 100"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PR = 10"
+        },
+        {
+          "type": "text",
+          "text": " cm. In "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\triangle PRS"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10^2 + 24^2 = 100 + 576 = 676 = 26^2"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle PRS = 90^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " by the converse of Pythagoras' theorem. The area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} \\times 6 \\times 8 + \\frac{1}{2} \\times 10 \\times 24 = 24 + 120 = 144"
+        },
+        {
+          "type": "text",
+          "text": " cm². A common wrong answer is 24, which finds only triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQR"
+        },
+        {
+          "type": "text",
+          "text": ". Another is 288, which forgets the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " in both triangles."
         }
       ]
     },
     {
       "stable_key": "g4-lesson-02-summary",
-      "position": 8,
+      "position": 18,
       "type": "summary",
-      "title": "Lesson checklist",
+      "title": "Summary: is it a right-angled triangle? On one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Order the sides and use the longest as c. Confirm the triangle inequality, then compare a² + b² with c²."
+          "text": "Converse of Pythagoras' theorem: if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2 = c^2"
         },
         {
           "type": "text",
-          "text": "State the numerical comparison and conclusion; a diagram that looks right-angled is not proof."
+          "text": ", with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " the longest side, the triangle is right-angled, and the right angle is opposite "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ". It is true because of SSS congruence."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCompare: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2 = c^2"
+        },
+        {
+          "type": "text",
+          "text": " right-angled; "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2 > c^2"
+        },
+        {
+          "type": "text",
+          "text": " acute; "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^2 + b^2 < c^2"
+        },
+        {
+          "type": "text",
+          "text": " obtuse. Use exact numbers, never \"close enough\"."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFirst: same units, and the two shorter sides add up to more than the longest. Divide out a common factor or multiply decimals by 10 to make the numbers easy."
+        },
+        {
+          "type": "text",
+          "text": "\n\nOn a grid, use squares of lengths: across squared plus up squared. You do not need the lengths themselves."
+        },
+        {
+          "type": "text",
+          "text": "\n\nHidden right angles: join a diagonal and test each triangle. Then use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} \\times"
+        },
+        {
+          "type": "text",
+          "text": " base "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\times"
+        },
+        {
+          "type": "text",
+          "text": " height for areas and shortest distances."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck: known triples, last digits, and the right angle opposite the longest side."
         }
       ]
     }
@@ -228,7 +2305,7 @@
       "asset_key": "g4-lesson-02-converse",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-lesson-02-converse-r2.svg",
+      "path": "assets/g4-lesson-02-converse-r3.svg",
       "alt_text": "Two triangles drawn from their side lengths. The 7, 24, 25 triangle has a right angle marked opposite the side 25 because 7² + 24² = 625 = 25². The 7, 24, 26 triangle has no right angle because 26² = 676.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
@@ -403,6 +2480,128 @@
       "sha256": "e6a7afd6c427ca5b3bfeb5d547cd852ff433d523fee7a2858b65fc70851d6959",
       "width": 600,
       "height": 650
+    },
+    {
+      "asset_key": "g4-lesson-02-sides",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g4-lesson-02-sides-r3.svg",
+      "alt_text": "Triangle with sides 20 cm, 21 cm and 29 cm. No angle is marked. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-right-triangle-svg-v2",
+        "diagram_kind": "right_triangle",
+        "lesson_key": "g4-lesson-02",
+        "template": "converse_test",
+        "inputs": {
+          "sides": [
+            {
+              "value": 20,
+              "unit": "cm"
+            },
+            {
+              "value": 21,
+              "unit": "cm"
+            },
+            {
+              "value": 29,
+              "unit": "cm"
+            }
+          ]
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "sides": [
+            {
+              "value": 20,
+              "unit": "cm"
+            },
+            {
+              "value": 21,
+              "unit": "cm"
+            },
+            {
+              "value": 29,
+              "unit": "cm"
+            }
+          ]
+        },
+        "forbidden_visible_labels": [
+          "right-angled",
+          "right angled",
+          "right angle",
+          "right triangle",
+          "right-triangle",
+          "not right-angled",
+          "90°",
+          "hypotenuse"
+        ],
+        "unknowns": [],
+        "task": "converse_test",
+        "drawn_to_scale": false,
+        "forbid_right_angle_marker": true,
+        "answer_kind": "classification_code",
+        "viewbox": [
+          600.0,
+          398.0
+        ],
+        "points": {
+          "A": [
+            110.0,
+            278.5
+          ],
+          "B": [
+            186.0,
+            60.0
+          ],
+          "C": [
+            490.0,
+            278.5
+          ]
+        },
+        "segments": [
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AC",
+            "from": "A",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BC",
+            "from": "B",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "labels": [
+          {
+            "text": "20 cm",
+            "target": "segment:AB"
+          },
+          {
+            "text": "21 cm",
+            "target": "segment:BC"
+          },
+          {
+            "text": "29 cm",
+            "target": "segment:AC"
+          }
+        ],
+        "relationships": [],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "b23dc5808e93601fb0e34ccc8884175de35309976a3689b4fe820dc909668acd",
+      "width": 600,
+      "height": 398
     }
   ]
 }

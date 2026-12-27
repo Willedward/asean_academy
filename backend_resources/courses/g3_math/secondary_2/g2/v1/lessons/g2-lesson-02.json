@@ -1,24 +1,24 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "g2-lesson-02",
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-g2",
   "position": 2,
   "status": "draft",
   "title": "Similar figures",
-  "summary": "Recognise similar figures and work with one constant linear scale factor.",
+  "summary": "Recognise similar figures, find and use the scale factor for lengths, perimeters and areas, decide whether two figures are similar, and solve two-step, model and area-difference problems by hand.",
   "outcomes": [
     "2.2"
   ],
   "prerequisite_lessons": [
     "g2-lesson-01"
   ],
-  "estimated_minutes": 55,
+  "estimated_minutes": 65,
   "objectives": [
-    "Distinguish similarity from congruence.",
-    "Determine a linear scale factor.",
-    "Use scale factors for sides, perimeters and areas."
+    "Explain what similar means, decide whether two figures are similar by checking angles and the ratios of matching sides, and tell similar figures from congruent ones.",
+    "Find the scale factor between similar figures and use it to find unknown lengths and perimeters, in both directions.",
+    "Use the area factor k² to find areas, ratios of areas and, from two areas, the length factor, including two-step and real-object problems."
   ],
   "mastery_policy_key": "g2-default-v1",
   "sections": [
@@ -26,15 +26,67 @@
       "stable_key": "g2-22-method",
       "position": 1,
       "type": "explanation",
-      "title": "Core method",
+      "title": "Key ideas: same shape, maybe a different size",
       "blocks": [
         {
           "type": "text",
-          "text": "Similar figures have equal corresponding angles and proportional corresponding sides. A scale factor of 1 gives congruent figures; any other positive factor changes size."
+          "text": "Two figures are similar if they have the same shape. One figure is an enlargement or a reduction of the other, like a photo and a bigger print of the same photo."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTwo figures are similar when both of these are true:"
+        },
+        {
+          "type": "text",
+          "text": "\n\n• every pair of corresponding angles is equal;\n• every length is multiplied by the same number. This number is the scale factor, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "."
         },
         {
           "type": "display_math",
-          "latex": "k=\\frac{\\text{image length}}{\\text{original length}},\\qquad\\text{area factor}=k^2"
+          "latex": "k = \\frac{\\text{length on the new figure}}{\\text{matching length on the original figure}}"
+        },
+        {
+          "type": "text",
+          "text": "Why both are needed. All rectangles have four 90° angles, but a long thin rectangle is not the same shape as a square. So equal angles are not enough. A square and a rhombus with the same sides have all sides in the same ratio, but different angles. So equal ratios of sides are not enough either."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhat the scale factor tells you:\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k > 1"
+        },
+        {
+          "type": "text",
+          "text": ": the new figure is bigger (an enlargement);\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k < 1"
+        },
+        {
+          "type": "text",
+          "text": ": the new figure is smaller (a reduction);\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 1"
+        },
+        {
+          "type": "text",
+          "text": ": the figures are congruent."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSome shapes are always similar to each other: any two squares, any two circles, any two equilateral triangles, and any two regular polygons with the same number of sides. Why: their angles are fixed, and all their sides are equal, so one is always a scaled copy of the other."
         }
       ]
     },
@@ -42,15 +94,63 @@
       "stable_key": "g2-lesson-02-visual",
       "position": 2,
       "type": "explanation",
-      "title": "Read the diagram",
+      "title": "Finding the scale factor",
       "blocks": [
-        {
-          "type": "text",
-          "text": "Similar figures have equal corresponding angles and proportional corresponding lengths. The diagram shows two similar triangles: the base of the smaller is 6 cm and the corresponding base of the larger is 15 cm, and the arrow marked × k shows that every length of the smaller triangle is multiplied by the same scale factor k. Perimeters use the same factor k, while areas use k²."
-        },
         {
           "type": "asset_ref",
           "asset_key": "g2-lesson-02-diagram"
+        },
+        {
+          "type": "text",
+          "text": "The two triangles are similar. The arrow marked "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\times k"
+        },
+        {
+          "type": "text",
+          "text": " goes from the smaller triangle to the larger one. The bottom side of the smaller triangle is 6 cm, and the matching side of the larger triangle is 15 cm."
+        },
+        {
+          "type": "display_math",
+          "latex": "k = \\frac{15}{6} = \\frac{5}{2} = 2.5"
+        },
+        {
+          "type": "text",
+          "text": "So every length of the larger triangle is 2.5 times the matching length of the smaller one."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy we divide and do not subtract: an enlargement multiplies lengths. The larger side is 9 cm longer, but a side of 2 cm would not become "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 + 9 = 11"
+        },
+        {
+          "type": "text",
+          "text": " cm. It becomes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 2.5 = 5"
+        },
+        {
+          "type": "text",
+          "text": " cm."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe direction matters. From the larger triangle to the smaller one, the scale factor is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{6}{15} = \\frac{2}{5} = 0.4"
+        },
+        {
+          "type": "text",
+          "text": ". Always say which figure you start from."
         }
       ]
     },
@@ -58,60 +158,227 @@
       "stable_key": "g2-lesson-02-reasoning",
       "position": 3,
       "type": "explanation",
-      "title": "Reasoning method",
+      "title": "Perimeters and areas of similar figures",
       "blocks": [
         {
           "type": "text",
-          "text": "Choose one direction for the scale factor and keep it throughout. If the factor from A to B is k, then length_B=k×length_A, perimeter_B=k×perimeter_A and area_B=k²×area_A. A scale factor of 1 gives congruent figures."
+          "text": "Perimeter is a length. If every side is multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ", the total of the sides is multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " too. So the perimeter is multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nArea is different. Area is multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g2-lesson-02-rectangles"
+        },
+        {
+          "type": "text",
+          "text": "Why "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": ": look at rectangles A and B. B is A with both sides multiplied by 2. Its area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\times 4 = (2 \\times 3) \\times (2 \\times 2) = 2^2 \\times 6 = 24"
+        },
+        {
+          "type": "text",
+          "text": ". The length and the width are both multiplied by 2, so the area is multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 2 = 4"
+        },
+        {
+          "type": "text",
+          "text": ". Four copies of A fit inside B."
+        },
+        {
+          "type": "text",
+          "text": "\n\nRectangle C is 6 cm by 3 cm. Its length is 2 times the length of A, but its width is only 1.5 times the width of A. The sides are not multiplied by the same number, so C is not similar to A."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{lengths and perimeters} \\times k, \\qquad \\text{areas} \\times k^2"
+        },
+        {
+          "type": "text",
+          "text": "In ratio form: if the lengths are in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 : 5"
+        },
+        {
+          "type": "text",
+          "text": ", the areas are in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2^2 : 5^2 = 4 : 25"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nGoing back from areas to lengths. If you know the area factor, the length factor is the number that squares to give it. For example, if the area is multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{9}{4}"
+        },
+        {
+          "type": "text",
+          "text": ", the lengths are multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{2} \\times \\frac{3}{2} = \\frac{9}{4}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-22-method-steps",
+      "position": 4,
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Step 1. Decide which figure is the original and which is the new figure.\nStep 2. Find one pair of matching lengths. Work out "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = \\frac{\\text{new}}{\\text{original}}"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 3. For a length or a perimeter, multiply by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ". To go back to the original, divide by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 4. For an area, multiply by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": ". If you know two areas, divide them to get "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": ", then find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 5. Check the size: if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k > 1"
+        },
+        {
+          "type": "text",
+          "text": ", the new figure must be bigger; if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k < 1"
+        },
+        {
+          "type": "text",
+          "text": ", it must be smaller."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTo decide whether two figures are similar, check the angles, then divide every pair of matching sides. If every division gives the same number, the figures are similar."
         }
       ]
     },
     {
       "stable_key": "g2-22-example",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: find a scale factor",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "In the diagram, a 6 cm side of the smaller triangle corresponds to a 15 cm side of the larger triangle. Find the scale factor from the smaller triangle to the larger one."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Divide the image length by the corresponding original length."
-            },
-            {
-              "type": "display_math",
-              "latex": "k=\\frac{15}{6}"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "k=\\frac52=2.5"
-            }
-          ]
-        }
-      ],
-      "verification_note": "6 × 2.5 = 15. The factor is greater than 1 because the image is larger."
-    },
-    {
-      "stable_key": "g2-lesson-02-example-2",
       "position": 5,
       "type": "worked_example",
-      "title": "Worked example: from an area factor to a length",
+      "title": "Example 1 (basic): using the scale factor",
       "prompt": [
         {
           "type": "text",
-          "text": "Two similar rectangles have areas 54 cm² and 150 cm². A side of the smaller rectangle is 9 cm. Find the corresponding side of the larger rectangle."
+          "text": "(a) Find the scale factor from the smaller triangle to the larger triangle in the diagram above (6 cm and 15 cm).\n(b) A 12 cm side of a figure becomes 9 cm in a similar copy. Find the scale factor.\n(c) A figure is enlarged by scale factor 1.5. Find the new length of an 8 cm side.\n(d) A figure is enlarged by scale factor 3. One side of the enlargement is 21 cm. Find the matching side of the original."
         }
       ],
       "steps": [
@@ -120,11 +387,11 @@
           "content": [
             {
               "type": "text",
-              "text": "The area factor is the ratio of the areas."
+              "text": "(a) Divide the new length by the original length."
             },
             {
               "type": "display_math",
-              "latex": "k^2=\\frac{150}{54}=\\frac{25}{9}"
+              "latex": "k = \\frac{15}{6} = 2.5"
             }
           ]
         },
@@ -133,11 +400,19 @@
           "content": [
             {
               "type": "text",
-              "text": "The length factor is the positive square root."
+              "text": "(b) The copy is smaller, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " must be less than 1."
             },
             {
               "type": "display_math",
-              "latex": "k=\\sqrt{\\frac{25}{9}}=\\frac53"
+              "latex": "k = \\frac{9}{12} = \\frac{3}{4} = 0.75"
             }
           ]
         },
@@ -145,42 +420,258 @@
           "position": 3,
           "content": [
             {
+              "type": "text",
+              "text": "(c) Multiply by the scale factor."
+            },
+            {
               "type": "display_math",
-              "latex": "9\\times\\frac53=15\\text{ cm}"
+              "latex": "8 \\times 1.5 = 12 \\text{ cm}"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) The 21 cm side is on the enlargement. To go back to the original, divide by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "21 \\div 3 = 7 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "Why divide: original "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\times 3 = 21"
+            },
+            {
+              "type": "text",
+              "text": ", so original "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 21 \\div 3"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
       ],
-      "verification_note": "The length factor 5/3 squared gives the area factor 25/9, and 54 × 25/9 = 150."
+      "verification_note": "(a) 6 × 2.5 = 15. (b) 12 × 0.75 = 9, and 0.75 < 1 for a smaller copy. (c) 12 ÷ 8 = 1.5. (d) 7 × 3 = 21."
     },
     {
-      "stable_key": "g2-lesson-02-pitfalls",
+      "stable_key": "g2-22-recall-factor",
       "position": 6,
-      "type": "explanation",
-      "title": "Common errors and checks",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Do not apply the area factor directly to a length. Keep original and image in the same order in every ratio. Similar figures need equal corresponding angles as well as proportional sides."
-        }
-      ]
-    },
-    {
-      "stable_key": "g2-22-recall",
-      "position": 7,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: a scale factor",
       "prompt": [
         {
           "type": "text",
-          "text": "A figure with perimeter 14 cm is enlarged by scale factor 4. Find the perimeter of the image, in cm."
+          "text": "A photo is 10 cm wide. A similar enlargement of the photo is 25 cm wide. Find the scale factor from the photo to the enlargement. Enter the number only. For a decimal, you can type a point or a comma, for example 1.5 or 1,5."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "56",
-        "canonical_latex": "56",
+        "canonical_answer": "2.5",
+        "canonical_latex": "2.5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "k = \\frac{25}{10} = 2.5"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 \\times 2.5 = 25"
+        },
+        {
+          "type": "text",
+          "text": ". You can also type "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5/2"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 0.4, which divides the wrong way round, and another is 15, which subtracts."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-lesson-02-example-2",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 2: are the figures similar?",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Decide whether each pair of figures is similar. Give a reason.\n(a) Rectangles A (3 cm by 2 cm) and B (6 cm by 4 cm) in the diagram.\n(b) Rectangles A (3 cm by 2 cm) and C (6 cm by 3 cm) in the diagram.\n(c) A square with sides of 4 cm, and a rhombus with sides of 6 cm and an angle of 60°.\n(d) A regular hexagon with sides of 6 cm, and a regular hexagon with sides of 9 cm."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) All the angles are 90°. Divide the matching sides: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6 \\div 3 = 2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4 \\div 2 = 2"
+            },
+            {
+              "type": "text",
+              "text": ". The same number, so A and B are similar, with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = 2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Divide the matching sides: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6 \\div 3 = 2"
+            },
+            {
+              "type": "text",
+              "text": ", but "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\div 2 = 1.5"
+            },
+            {
+              "type": "text",
+              "text": ". Different numbers, so A and C are not similar."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy one pair is not enough: in (b) the lengths match with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = 2"
+            },
+            {
+              "type": "text",
+              "text": ", but the widths do not. Every pair must give the same number."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The sides are in the same ratio, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6 \\div 4 = 1.5"
+            },
+            {
+              "type": "text",
+              "text": " for every side. But the square has 90° angles and the rhombus has a 60° angle. The angles are not equal, so they are not similar."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) Every angle of a regular hexagon is 120°, and all the sides are equal. So every pair of sides gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{9}{6} = \\frac{3}{2}"
+            },
+            {
+              "type": "text",
+              "text": ". They are similar, with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = \\frac{3}{2} = 1.5"
+            },
+            {
+              "type": "text",
+              "text": ". They are not congruent, because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k \\ne 1"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 3 × 2 = 6 and 2 × 2 = 4. (b) 3 × 2 = 6 but 2 × 2 = 4, not 3. (c) The angles differ, 90° and 60°. (d) 6 × 1.5 = 9 for every side."
+    },
+    {
+      "stable_key": "g2-22-recall",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: similar or not?",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A rectangle is 8 cm by 5 cm. Another rectangle is 12 cm by 7.5 cm. Use code 1 for congruent, 2 for similar but not congruent, and 3 for neither. Enter the code only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "2",
+        "canonical_latex": "2",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -189,23 +680,1294 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Perimeter is a length, so it uses the linear factor: 14 × 4 = 56 cm."
+          "text": "All the angles are 90°. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 \\div 8 = 1.5"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7.5 \\div 5 = 1.5"
+        },
+        {
+          "type": "text",
+          "text": ", the same number. So the rectangles are similar with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 1.5"
+        },
+        {
+          "type": "text",
+          "text": ", and not congruent because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k \\ne 1"
+        },
+        {
+          "type": "text",
+          "text": ". The code is 2. A common wrong answer is 3, which comes from subtracting: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 - 8 = 4"
+        },
+        {
+          "type": "text",
+          "text": " but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7.5 - 5 = 2.5"
+        },
+        {
+          "type": "text",
+          "text": ". Similar figures multiply, they do not add."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-lesson-02-pitfalls",
+      "position": 9,
+      "type": "explanation",
+      "title": "Common mistakes (1): scale factors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: adding instead of multiplying.\nWrong working: \"6 cm becomes 15 cm, so it grows by 9 cm. Then a 4 cm side becomes 13 cm\".\nWhy it is wrong: similar figures multiply every length by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 2.5"
+        },
+        {
+          "type": "text",
+          "text": ". The 4 cm side becomes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 2.5 = 10"
+        },
+        {
+          "type": "text",
+          "text": " cm.\nHow to spot it: divide each pair of matching sides. In a real enlargement every division gives the same number."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: dividing the wrong way round.\nWrong working: \"6 cm becomes 15 cm, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = \\frac{6}{15} = 0.4"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the scale factor from the small figure to the big one is new divided by original: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{15}{6} = 2.5"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: an enlargement must have "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k > 1"
+        },
+        {
+          "type": "text",
+          "text": ", and a reduction must have "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k < 1"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: checking only one pair of sides.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\div 3 = 2"
+        },
+        {
+          "type": "text",
+          "text": ", so the 6 cm by 3 cm rectangle is similar to the 3 cm by 2 cm rectangle\".\nWhy it is wrong: the other pair gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\div 2 = 1.5"
+        },
+        {
+          "type": "text",
+          "text": ". Every pair must give the same number.\nHow to spot it: check every pair of matching sides, not only the first one."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: thinking equal angles are enough for any shape.\nWrong working: \"All rectangles have 90° angles, so all rectangles are similar\".\nWhy it is wrong: for shapes with four or more sides, equal angles are not enough. A 6 cm by 1 cm rectangle and a square are not the same shape.\nHow to spot it: check the angles and the ratios of the sides."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-22-example-3",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 3: perimeters",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) In the diagram, a triangle with perimeter 18 cm is enlarged by scale factor 2.5. Find the perimeter "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p"
+        },
+        {
+          "type": "text",
+          "text": " of the enlargement."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g2-lesson-02-perimeter"
+        },
+        {
+          "type": "text",
+          "text": "(b) Two similar pentagons have perimeters 40 cm and 60 cm. A side of the smaller pentagon is 6 cm. Find the matching side of the larger pentagon."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Perimeter is a length, so multiply by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "p = 18 \\times 2.5 = 45 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "18 \\times 2 = 36"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "18 \\times 0.5 = 9"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "18 \\times 2.5 = 45"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The perimeters are lengths too, so they give the scale factor."
+            },
+            {
+              "type": "display_math",
+              "latex": "k = \\frac{60}{40} = \\frac{3}{2} = 1.5"
+            },
+            {
+              "type": "text",
+              "text": "Why we can use perimeters: every side is multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": ", so the perimeter is too. The ratio of the perimeters is the ratio of any pair of matching sides."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiply the 6 cm side by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "6 \\times 1.5 = 9 \\text{ cm}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 45 ÷ 18 = 2.5. (b) 9 ÷ 6 = 1.5, the same as 60 ÷ 40."
+    },
+    {
+      "stable_key": "g2-22-recall-perimeter",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: a perimeter",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A hexagon has perimeter 26 cm. It is enlarged by scale factor 1.5. Find the perimeter of the enlargement, in cm. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "39",
+        "canonical_latex": "39",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Perimeter is a length, so multiply by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "26 \\times 1.5 = 26 + 13 = 39"
+        },
+        {
+          "type": "text",
+          "text": " cm. A common wrong answer is 58.5, which multiplies by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2 = 2.25"
+        },
+        {
+          "type": "text",
+          "text": ". That is only for areas."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-22-example-4",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 4: areas",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) A rectangle has area 15 cm². It is enlarged by scale factor 3. Find the area of the enlargement.\n(b) The sides of two similar triangles are in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 : 5"
+        },
+        {
+          "type": "text",
+          "text": ". Find the ratio of their areas.\n(c) Two similar rectangles have areas 32 cm² and 72 cm². A side of the smaller rectangle is 10 cm. Find the matching side of the larger rectangle."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Areas are multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k^2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "15 \\times 3^2 = 15 \\times 9 = 135 \\text{ cm}^2"
+            },
+            {
+              "type": "text",
+              "text": "Why not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15 \\times 3"
+            },
+            {
+              "type": "text",
+              "text": ": the length and the width are both multiplied by 3, so the area is multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 3 = 9"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Square each part of the ratio."
+            },
+            {
+              "type": "display_math",
+              "latex": "2^2 : 5^2 = 4 : 25"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Divide the areas to get the area factor. Simplify the fraction first."
+            },
+            {
+              "type": "display_math",
+              "latex": "k^2 = \\frac{72}{32} = \\frac{9}{4}"
+            },
+            {
+              "type": "text",
+              "text": "Now find the length factor: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 3 = 9"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 2 = 4"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = \\frac{3}{2}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiply the side by the length factor, not by the area factor."
+            },
+            {
+              "type": "display_math",
+              "latex": "10 \\times \\frac{3}{2} = 15 \\text{ cm}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 135 ÷ 15 = 9 = 3². (b) A 2 by 2 square and a 5 by 5 square have areas 4 and 25. (c) (3/2)² = 9/4, and 32 × 9/4 = 72."
+    },
+    {
+      "stable_key": "g2-22-recall-area",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: an area",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two triangles are similar. The scale factor from the smaller to the larger is 3. The smaller triangle has area 7 cm². Find the area of the larger triangle, in cm². Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "63",
+        "canonical_latex": "63",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Areas are multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2 = 9"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7 \\times 9 = 63"
+        },
+        {
+          "type": "text",
+          "text": " cm². A common wrong answer is 21, which multiplies by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " instead of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-22-mistakes-2",
+      "position": 14,
+      "type": "explanation",
+      "title": "Common mistakes (2): areas and units",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: using "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " for an area.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 3"
+        },
+        {
+          "type": "text",
+          "text": ", so an area of 15 cm² becomes 45 cm²\".\nWhy it is wrong: area uses "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 \\times 9 = 135"
+        },
+        {
+          "type": "text",
+          "text": " cm².\nHow to spot it: look at the units. cm² means an area, so use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": ". cm means a length, so use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: using "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": " for a perimeter.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 1.5"
+        },
+        {
+          "type": "text",
+          "text": ", so a perimeter of 26 cm becomes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "26 \\times 2.25"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: a perimeter is a length, so it uses "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "26 \\times 1.5 = 39"
+        },
+        {
+          "type": "text",
+          "text": " cm.\nHow to spot it: ask: \"Is this a length or an area?\" Perimeters, heights and diagonals are lengths."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: using the area factor for a length.\nWrong working: \"The areas are 32 and 72, so the side is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 \\times \\frac{9}{4} = 22.5"
+        },
+        {
+          "type": "text",
+          "text": " cm\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{9}{4}"
+        },
+        {
+          "type": "text",
+          "text": " is the area factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": ". The length factor is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = \\frac{3}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", so the side is 15 cm.\nHow to spot it: when you start from two areas, you must find the number that squares to the area factor before you work with lengths."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: mixing units.\nWrong working: \"A model 12 cm long, scale factor 25, so the real car is 300 m long\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 \\times 25 = 300"
+        },
+        {
+          "type": "text",
+          "text": " cm, and 300 cm = 3 m.\nHow to spot it: the new length has the same unit as the old one. Change units only at the end: 100 cm = 1 m, and 10000 cm² = 1 m²."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-22-example-5",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 5: two steps and real objects",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) In the diagram, polygons A, B and C are similar. The scale factor from A to B is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{5}{4}"
+        },
+        {
+          "type": "text",
+          "text": " and from B to C is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{6}{5}"
+        },
+        {
+          "type": "text",
+          "text": ". Polygon A has perimeter 20 cm and area 16 cm². Find the perimeter of C and the area "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " of C."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g2-lesson-02-chain"
+        },
+        {
+          "type": "text",
+          "text": "(b) A model car is similar to the real car. The scale factor from the model to the real car is 25. The model is 12 cm long, and a window on the model has area 2 cm². Find the length of the real car in metres and the area of the real window in cm²."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Going from A to C, every length is multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{4}"
+            },
+            {
+              "type": "text",
+              "text": " and then by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{6}{5}"
+            },
+            {
+              "type": "text",
+              "text": ". Multiply the two factors."
+            },
+            {
+              "type": "display_math",
+              "latex": "k = \\frac{5}{4} \\times \\frac{6}{5} = \\frac{6}{4} = \\frac{3}{2}"
+            },
+            {
+              "type": "text",
+              "text": "Why multiply: a length of 4 becomes 5, then 5 becomes 6. Overall, 4 becomes 6, which is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\times \\frac{3}{2}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Perimeter uses "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " and area uses "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k^2 = \\frac{9}{4}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "20 \\times \\frac{3}{2} = 30 \\text{ cm}, \\qquad y = 16 \\times \\frac{9}{4} = 36 \\text{ cm}^2"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The length is multiplied by 25."
+            },
+            {
+              "type": "display_math",
+              "latex": "12 \\times 25 = 300 \\text{ cm} = 3 \\text{ m}"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "The area is multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "25^2 = 625"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "2 \\times 625 = 1250 \\text{ cm}^2"
+            },
+            {
+              "type": "text",
+              "text": "Why we keep cm² here: the question asks for cm². Do not change to m² unless the question asks."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Check in two steps: B has perimeter 20 × 5/4 = 25 and area 16 × 25/16 = 25; C has perimeter 25 × 6/5 = 30 and area 25 × 36/25 = 36. The numbers can exist: a square with perimeter 20 cm has area 25 cm², so a four-sided shape with perimeter 20 cm can have area 16 cm². (b) 300 ÷ 12 = 25 and 1250 ÷ 2 = 625 = 25²."
+    },
+    {
+      "stable_key": "g2-22-scholarship-example",
+      "position": 16,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): an area difference",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two triangles are similar. Their perimeters are 30 cm and 50 cm. The area of the larger triangle is 64 cm² more than the area of the smaller triangle.\n(a) Find the area of the smaller triangle.\n(b) A third triangle is similar to both. Its area is 16 cm². Find its perimeter."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Find the scale factor from the perimeters, then the area factor."
+            },
+            {
+              "type": "display_math",
+              "latex": "k = \\frac{50}{30} = \\frac{5}{3}, \\qquad k^2 = \\frac{25}{9}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Let the smaller area be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " cm². Then the larger area is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{25}{9}A"
+            },
+            {
+              "type": "text",
+              "text": ". The difference is 64."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{25}{9}A - A = 64 \\quad\\Rightarrow\\quad \\frac{16}{9}A = 64"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{16}{9}"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " is the same as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{9}{9}A"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{25}{9} - \\frac{9}{9} = \\frac{16}{9}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiply both sides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{9}{16}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "A = 64 \\times \\frac{9}{16} = 4 \\times 9 = 36"
+            },
+            {
+              "type": "text",
+              "text": "The smaller triangle has area 36 cm², and the larger has area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "36 + 64 = 100"
+            },
+            {
+              "type": "text",
+              "text": " cm²."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Compare the third triangle with the smaller one. The area factor is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{16}{36} = \\frac{4}{9}"
+            },
+            {
+              "type": "text",
+              "text": ". The length factor is the number that squares to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{4}{9}"
+            },
+            {
+              "type": "text",
+              "text": ", which is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{3}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{perimeter} = 30 \\times \\frac{2}{3} = 20 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "Why start from the smaller triangle: we know both its area and its perimeter. Any triangle with both facts would work."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 100 ÷ 36 = 25/9 = (5/3)², matching 50 ÷ 30 = 5/3, and 100 − 36 = 64. (b) Check with the larger triangle: 16 ÷ 100 = 4/25 = (2/5)², and 50 × 2/5 = 20 cm, the same answer."
+    },
+    {
+      "stable_key": "g2-22-exam-tips",
+      "position": 17,
+      "type": "explanation",
+      "title": "Exam tips: wording, units and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Scale factor from A to B\" means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{\\text{length on B}}{\\text{length on A}}"
+        },
+        {
+          "type": "text",
+          "text": ". The other direction gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{k}"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"Ratio of the areas\" means square the ratio of the lengths. \"Ratio of the perimeters\" is the same as the ratio of the lengths.\n• Words such as \"copy\", \"model\", \"print\" and \"plan\" usually mean a similar figure."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSimplify before you square or find the length factor. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{72}{32} = \\frac{9}{4}"
+        },
+        {
+          "type": "text",
+          "text": " is easy to undo by hand: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 3 = 9"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 2 = 4"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Divide the new length by the original. You must get your "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " back.\n2. If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k > 1"
+        },
+        {
+          "type": "text",
+          "text": ", every answer must be bigger than the original. If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k < 1"
+        },
+        {
+          "type": "text",
+          "text": ", smaller.\n3. For an area answer, check that new area ÷ old area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTyping answers. Type the number only, without units. For a decimal, you can type a point or a comma, such as 2.5 or 2,5. You can also type a fraction, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5/2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-22-recall-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: from areas to a perimeter",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two similar rectangles have areas 20 cm² and 45 cm². The smaller rectangle has perimeter 18 cm. Find the perimeter of the larger rectangle, in cm. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "27",
+        "canonical_latex": "27",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The area factor is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{45}{20} = \\frac{9}{4}"
+        },
+        {
+          "type": "text",
+          "text": ", so the length factor is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". The perimeter is a length: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "18 \\times \\frac{3}{2} = 27"
+        },
+        {
+          "type": "text",
+          "text": " cm. A common wrong answer is 40.5, which multiplies the perimeter by the area factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{9}{4}"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
       "stable_key": "g2-lesson-02-summary",
-      "position": 8,
+      "position": 19,
       "type": "summary",
-      "title": "Lesson checklist",
+      "title": "Summary: similar figures on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Similar figures have equal corresponding angles and corresponding lengths in a constant ratio, the scale factor k = image length ÷ original length."
+          "text": "Similar figures have the same shape: equal corresponding angles, and every length multiplied by the same scale factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
         },
         {
           "type": "text",
-          "text": "Lengths and perimeters are multiplied by k and areas by k². To go back from an area factor to a length factor, take the positive square root."
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\n"
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = \\frac{\\text{new length}}{\\text{original length}}"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k > 1"
+        },
+        {
+          "type": "text",
+          "text": " is an enlargement, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k < 1"
+        },
+        {
+          "type": "text",
+          "text": " a reduction, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 1"
+        },
+        {
+          "type": "text",
+          "text": " congruent."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLengths and perimeters are multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ". Areas are multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": ". Lengths "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 : 5"
+        },
+        {
+          "type": "text",
+          "text": " give areas "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 : 25"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFrom two areas: divide to get "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": ", simplify, then find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ". Two steps: multiply the scale factors."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTo test for similarity, check the angles and divide every pair of matching sides. Never add or subtract."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck: new ÷ original gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ", and the size of the answer matches "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k > 1"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k < 1"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     }
@@ -215,7 +1977,7 @@
       "asset_key": "g2-lesson-02-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g2-lesson-02-similar-r3.svg",
+      "path": "assets/g2-lesson-02-diagram-r4.svg",
       "alt_text": "Two similar triangles, with an arrow marked × k from the smaller to the larger. The corresponding base edges are marked 6 cm and 15 cm. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-similarity-svg-v1",
@@ -400,14 +2162,582 @@
       "sha256": "a16728331fd6c51e931a6363b802fe1eed55853dbc848e6c7b032703147f2ea8",
       "width": 600,
       "height": 351
+    },
+    {
+      "asset_key": "g2-lesson-02-rectangles",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/g2-lesson-02-rectangles-r4.svg",
+      "alt_text": "Three rectangles drawn to the same scale. A is 3 cm by 2 cm with area 6 cm². B is 6 cm by 4 cm with area 24 cm². C is 6 cm by 3 cm with area 18 cm².",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "scaled_icons",
+        "lesson_key": "g2-lesson-02",
+        "template": "scaled_icons",
+        "inputs": {
+          "shape": "rect",
+          "items": [
+            {
+              "width": 3,
+              "height": 2,
+              "label": "A: 3 by 2",
+              "caption": "area 6 cm²"
+            },
+            {
+              "width": 6,
+              "height": 4,
+              "label": "B: 6 by 4",
+              "caption": "area 24 cm²"
+            },
+            {
+              "width": 6,
+              "height": 3,
+              "label": "C: 6 by 3",
+              "caption": "area 18 cm²"
+            }
+          ],
+          "title": "Rectangles drawn to the same scale",
+          "alt_text": "Three rectangles drawn to the same scale. A is 3 cm by 2 cm with area 6 cm². B is 6 cm by 4 cm with area 24 cm². C is 6 cm by 3 cm with area 18 cm²."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "icon-0",
+            "kind": "rect-icon",
+            "value": "3x2",
+            "tag": "rect",
+            "geometry": {
+              "x": "75",
+              "y": "280",
+              "width": "90",
+              "height": "60"
+            }
+          },
+          {
+            "key": "icon-1",
+            "kind": "rect-icon",
+            "value": "6x4",
+            "tag": "rect",
+            "geometry": {
+              "x": "270",
+              "y": "220",
+              "width": "180",
+              "height": "120"
+            }
+          },
+          {
+            "key": "icon-2",
+            "kind": "rect-icon",
+            "value": "6x3",
+            "tag": "rect",
+            "geometry": {
+              "x": "510",
+              "y": "250",
+              "width": "180",
+              "height": "90"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "f76a2c4b83e81afcc76be91f7f0daad6ac119559ac9263d393dac6facb47edb8",
+      "width": 720,
+      "height": 480
+    },
+    {
+      "asset_key": "g2-lesson-02-perimeter",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g2-lesson-02-perimeter-r4.svg",
+      "alt_text": "Two similar triangles, with an arrow marked × 2.5 from the smaller to the larger. The smaller is marked perimeter 18 cm and the larger is marked perimeter p. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-similarity-svg-v1",
+        "diagram_kind": "similar_triangles",
+        "lesson_key": "g2-lesson-02",
+        "template": "similar_perimeter",
+        "inputs": {
+          "perimeter": {
+            "value": 18,
+            "unit": "cm"
+          },
+          "factor": 2.5
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "perimeter": {
+            "value": 18,
+            "unit": "cm"
+          },
+          "factor": 2.5
+        },
+        "forbidden_visible_labels": [
+          "45"
+        ],
+        "unknowns": [
+          {
+            "target": "caption:second",
+            "label": "perimeter p"
+          }
+        ],
+        "forbid_right_angle_marker": true,
+        "figures": {
+          "first": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "second": [
+            "T1",
+            "T2",
+            "T3"
+          ]
+        },
+        "arrows": [
+          {
+            "key": "scale",
+            "from": "first",
+            "to": "second",
+            "factor": 2.5
+          }
+        ],
+        "viewbox": [
+          600.0,
+          345.0
+        ],
+        "points": {
+          "S1": [
+            45.0,
+            234.55
+          ],
+          "S2": [
+            157.09,
+            234.55
+          ],
+          "S3": [
+            83.11,
+            158.33
+          ],
+          "T1": [
+            274.78,
+            234.55
+          ],
+          "T2": [
+            555.0,
+            234.55
+          ],
+          "T3": [
+            370.05,
+            44.0
+          ],
+          "Tail": [
+            175.92,
+            196.44
+          ],
+          "Tip": [
+            255.95,
+            196.44
+          ]
+        },
+        "segments": [
+          {
+            "key": "S1S2",
+            "from": "S1",
+            "to": "S2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "S2S3",
+            "from": "S2",
+            "to": "S3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "S3S1",
+            "from": "S3",
+            "to": "S1",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T1T2",
+            "from": "T1",
+            "to": "T2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T2T3",
+            "from": "T2",
+            "to": "T3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T3T1",
+            "from": "T3",
+            "to": "T1",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "labels": [
+          {
+            "text": "× 2.5",
+            "target": "caption:arrow-scale"
+          },
+          {
+            "text": "perimeter 18 cm",
+            "target": "caption:first"
+          },
+          {
+            "text": "perimeter p",
+            "target": "caption:second"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "similar",
+            "figures": [
+              "first",
+              "second"
+            ],
+            "value": 2.5
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "d49b29da2a69f0e3e50ebd05acdd1b46e9f0a9e576d2f20d76e6fd5d99873a11",
+      "width": 600,
+      "height": 345
+    },
+    {
+      "asset_key": "g2-lesson-02-chain",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g2-lesson-02-chain-r4.svg",
+      "alt_text": "Three similar polygons A, B and C in a row, each larger than the last. An arrow marked × 5/4 runs from A to B and an arrow marked × 6/5 runs from B to C. Labels read A: perimeter 20 cm, A: area 16 cm² and C: area y. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-similarity-svg-v1",
+        "diagram_kind": "similar_polygons",
+        "lesson_key": "g2-lesson-02",
+        "template": "similar_chain",
+        "inputs": {
+          "first_factor": [
+            5,
+            4
+          ],
+          "second_factor": [
+            6,
+            5
+          ],
+          "perimeter": {
+            "value": 20,
+            "unit": "cm"
+          },
+          "area": {
+            "value": 16,
+            "unit": "cm²"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "factors": [
+            [
+              5,
+              4
+            ],
+            [
+              6,
+              5
+            ]
+          ],
+          "perimeter": {
+            "value": 20,
+            "unit": "cm"
+          },
+          "area": {
+            "value": 16,
+            "unit": "cm²"
+          }
+        },
+        "forbidden_visible_labels": [
+          "1.5",
+          "1.50",
+          "2.3",
+          "2.25",
+          "36"
+        ],
+        "unknowns": [
+          {
+            "target": "caption:unknown",
+            "label": "C: area y"
+          }
+        ],
+        "forbid_right_angle_marker": true,
+        "figures": {
+          "A": [
+            "A1",
+            "A2",
+            "A3",
+            "A4"
+          ],
+          "B": [
+            "B1",
+            "B2",
+            "B3",
+            "B4"
+          ],
+          "C": [
+            "C1",
+            "C2",
+            "C3",
+            "C4"
+          ]
+        },
+        "arrows": [
+          {
+            "key": "a-b",
+            "from": "A",
+            "to": "B",
+            "factor": 1.25
+          },
+          {
+            "key": "b-c",
+            "from": "B",
+            "to": "C",
+            "factor": 1.2
+          }
+        ],
+        "viewbox": [
+          600.0,
+          300.0
+        ],
+        "points": {
+          "A1": [
+            30.0,
+            166.26
+          ],
+          "A2": [
+            105.5,
+            166.26
+          ],
+          "A3": [
+            116.82,
+            119.45
+          ],
+          "A4": [
+            56.42,
+            102.09
+          ],
+          "B1": [
+            224.03,
+            166.26
+          ],
+          "B2": [
+            318.4,
+            166.26
+          ],
+          "B3": [
+            332.56,
+            107.75
+          ],
+          "B4": [
+            257.06,
+            86.04
+          ],
+          "C1": [
+            439.77,
+            166.26
+          ],
+          "C2": [
+            553.01,
+            166.26
+          ],
+          "C3": [
+            570.0,
+            96.05
+          ],
+          "C4": [
+            479.4,
+            70.0
+          ],
+          "Tail1": [
+            131.83,
+            145.12
+          ],
+          "Tip1": [
+            209.02,
+            145.12
+          ],
+          "Tail2": [
+            347.57,
+            145.12
+          ],
+          "Tip2": [
+            424.76,
+            145.12
+          ]
+        },
+        "segments": [
+          {
+            "key": "A1A2",
+            "from": "A1",
+            "to": "A2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "A2A3",
+            "from": "A2",
+            "to": "A3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "A3A4",
+            "from": "A3",
+            "to": "A4",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "A4A1",
+            "from": "A4",
+            "to": "A1",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "B1B2",
+            "from": "B1",
+            "to": "B2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "B2B3",
+            "from": "B2",
+            "to": "B3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "B3B4",
+            "from": "B3",
+            "to": "B4",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "B4B1",
+            "from": "B4",
+            "to": "B1",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "C1C2",
+            "from": "C1",
+            "to": "C2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "C2C3",
+            "from": "C2",
+            "to": "C3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "C3C4",
+            "from": "C3",
+            "to": "C4",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "C4C1",
+            "from": "C4",
+            "to": "C1",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "labels": [
+          {
+            "text": "× 5/4",
+            "target": "caption:arrow-a-b"
+          },
+          {
+            "text": "× 6/5",
+            "target": "caption:arrow-b-c"
+          },
+          {
+            "text": "A",
+            "target": "caption:name-A"
+          },
+          {
+            "text": "B",
+            "target": "caption:name-B"
+          },
+          {
+            "text": "C",
+            "target": "caption:name-C"
+          },
+          {
+            "text": "A: perimeter 20 cm",
+            "target": "caption:perimeter"
+          },
+          {
+            "text": "A: area 16 cm²",
+            "target": "caption:area"
+          },
+          {
+            "text": "C: area y",
+            "target": "caption:unknown"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "similar",
+            "figures": [
+              "A",
+              "B"
+            ],
+            "value": 1.25
+          },
+          {
+            "type": "similar",
+            "figures": [
+              "B",
+              "C"
+            ],
+            "value": 1.2
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "74af1e3d8f93e663da14ac24ac4833cc79ba36480d8a52767a370a645bad9490",
+      "width": 600,
+      "height": 300
     }
   ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-13T20:00:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-similarity-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026); four diagrams drawn with nextscholar-similarity-svg-v1 and nextscholar-data-chart-svg-v1. Awaiting founder approval and Mathematics and editorial review."
   }
 }

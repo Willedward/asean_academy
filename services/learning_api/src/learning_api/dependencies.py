@@ -1052,6 +1052,7 @@ def _rate_limit_dependency(*policy_keys: str) -> Callable:
                     request,
                     trust_proxy_headers=settings.trust_proxy_headers,
                     proxy_secret=settings.abuse_hash_secret,
+                    trusted_proxy_hops=settings.trusted_proxy_hops,
                 )
                 if policy.subject_kind == "ip"
                 else learner.learner_id

@@ -1,96 +1,184 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "n7-lesson-02",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n7",
   "position": 2,
   "status": "draft",
   "title": "Solving linear equations in one variable",
-  "summary": "Solve linear equations by reversing operations, expanding brackets and collecting variable terms without breaking equality.",
+  "summary": "Solve linear equations with the balance method: undo the steps in reverse order, expand brackets first, collect the letter on one side, deal with negative and decimal numbers, and check every answer in the first equation.",
   "outcomes": [
     "7.2"
   ],
   "prerequisite_lessons": [
     "n7-lesson-01"
   ],
-  "estimated_minutes": 50,
+  "estimated_minutes": 55,
   "objectives": [
-    "Solve one-step and two-step linear equations.",
-    "Expand brackets and collect like terms accurately.",
-    "Solve equations with the variable on both sides and verify the result."
+    "Solve one-step and two-step linear equations by doing the same to both sides, undoing the steps in reverse order, including negative numbers and answers that are fractions.",
+    "Expand brackets and collect like terms before solving, and solve equations with the letter on both sides by collecting it on the side with the bigger number of that letter.",
+    "Clear decimals by multiplying by 10, and check every solution by putting it into both sides of the first equation."
   ],
   "mastery_policy_key": "n7-default-v1",
   "sections": [
     {
-      "stable_key": "n7-72-method",
+      "stable_key": "n7-02-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Reverse operations in a reliable order",
+      "title": "Key ideas: get the letter on its own",
       "blocks": [
         {
           "type": "text",
-          "text": "The goal is to isolate the variable while preserving equality. For a simple equation, undo addition or subtraction before undoing multiplication or division. Record the operation on both sides rather than moving a term without explanation; this makes negative signs easier to track."
+          "text": "To solve an equation, find the value of the letter. Use the balance from N7 Lesson 1: do the same to both sides until the letter is on its own.\n\nThe left side of "
         },
         {
-          "type": "display_math",
-          "latex": "5x-8=22\\Rightarrow5x=30\\Rightarrow x=6"
+          "type": "inline_math",
+          "latex": "4x + 7 = 31"
         },
         {
           "type": "text",
-          "text": "You may use a different valid order and still reach the same answer, but each line must follow from an equivalent operation. A quick estimate helps: because 5x is about 30, x should be about 6."
+          "text": " was built from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " by \"times 4, then add 7\". To get back to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", undo the steps in reverse order: take away 7, then divide by 4."
+        },
+        {
+          "type": "display_math",
+          "latex": "4x + 7 = 31 \\;\\xrightarrow{\\;-7\\;}\\; 4x = 24 \\;\\xrightarrow{\\;\\div 4\\;}\\; x = 6"
+        },
+        {
+          "type": "text",
+          "text": "Why reverse order: the last thing done to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " was \"add 7\", so it is the first thing to undo. It is like taking off your shoes before your socks.\n\nUndo each operation with its opposite:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{c|c} \\text{done to } x & \\text{undo it by} \\\\ \\hline +7 & -7 \\\\ -7 & +7 \\\\ \\times 4 & \\div 4 \\\\ \\div 4 & \\times 4 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "An answer may be negative or a fraction. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x = 13"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{13}{3}"
+        },
+        {
+          "type": "text",
+          "text": ". That is a correct, exact answer.\n\nAlways check: put the answer into both sides of the first equation."
         }
       ]
     },
     {
-      "stable_key": "n7-72-simplify-first",
+      "stable_key": "n7-02-method",
       "position": 2,
       "type": "explanation",
-      "title": "Simplify brackets and like terms first",
+      "title": "A method that works every time",
       "blocks": [
         {
           "type": "text",
-          "text": "When an equation contains brackets, expand by multiplying every term inside. Then collect like terms on each side before moving variable terms. A minus sign before a bracket changes the sign of every term in that bracket."
+          "text": "Step 1. Expand any brackets (N5 Lesson 7).\nStep 2. Collect like terms on each side (N5 Lesson 6).\nStep 3. If the letter is on both sides, take the smaller letter term from both sides. Then the letter is on one side only, with a positive number in front.\nStep 4. Move the numbers: add or take away the same number on both sides, so the letter term is on its own.\nStep 5. Divide both sides by the number in front of the letter.\nStep 6. Check in both sides of the first equation.\n\nWhy take the smaller letter term: "
         },
         {
-          "type": "display_math",
-          "latex": "4-2(x-3)=4-2x+6=10-2x"
+          "type": "inline_math",
+          "latex": "7x - 4 = 3x + 18"
         },
         {
           "type": "text",
-          "text": "Write an intermediate expansion line rather than trying to do several changes mentally. This separates algebraic simplification from balance operations and reduces the most common bracket error."
+          "text": ". Taking "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x"
+        },
+        {
+          "type": "text",
+          "text": " from both sides leaves "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x - 4 = 18"
+        },
+        {
+          "type": "text",
+          "text": ", with a positive "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x"
+        },
+        {
+          "type": "text",
+          "text": ". Taking "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7x"
+        },
+        {
+          "type": "text",
+          "text": " would leave "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4x"
+        },
+        {
+          "type": "text",
+          "text": ", which also works but makes sign slips more likely.\n\nWrite each step on a new line, with the equals signs under each other."
         }
       ]
     },
     {
-      "stable_key": "n7-72-both-sides",
+      "stable_key": "n7-02-example-1",
       "position": 3,
-      "type": "explanation",
-      "title": "Collect variables from both sides",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "If x appears on both sides, subtract one variable term from both sides so that all remaining x-terms are together. When possible, choose the subtraction that leaves a positive coefficient. Then collect constants on the other side and divide by the coefficient."
-        },
-        {
-          "type": "display_math",
-          "latex": "7x+2=3x+18\\Rightarrow4x+2=18\\Rightarrow4x=16\\Rightarrow x=4"
-        },
-        {
-          "type": "text",
-          "text": "Always check in the original equation, especially after expanding brackets or working with a negative coefficient. Matching values on the two original sides confirms the complete chain, not just the last line."
-        }
-      ]
-    },
-    {
-      "stable_key": "n7-72-example",
-      "position": 4,
       "type": "worked_example",
-      "title": "Worked example: brackets and variables on both sides",
+      "title": "Example 1 (basic): two steps, and a negative",
       "prompt": [
         {
           "type": "text",
-          "text": "Solve 3(2x - 1) = 4x + 11."
+          "text": "Solve (a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x + 7 = 31"
+        },
+        {
+          "type": "text",
+          "text": " (b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 - 3x = 27"
         }
       ],
       "steps": [
@@ -99,11 +187,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Expand the bracket."
+              "text": "(a) Take 7 from both sides, then divide both sides by 4."
             },
             {
               "type": "display_math",
-              "latex": "6x-3=4x+11"
+              "latex": "4x + 7 = 31 \\quad\\Rightarrow\\quad 4x = 24 \\quad\\Rightarrow\\quad x = 6"
             }
           ]
         },
@@ -112,11 +200,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Subtract 4x from both sides, then add 3 to both sides."
+              "text": "(b) Take 15 from both sides: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3x = 12"
+            },
+            {
+              "type": "text",
+              "text": ". Divide both sides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3"
+            },
+            {
+              "type": "text",
+              "text": ":"
             },
             {
               "type": "display_math",
-              "latex": "2x=14"
+              "latex": "x = \\frac{12}{-3} = -4"
             }
           ]
         },
@@ -125,80 +229,54 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide both sides by 2."
+              "text": "Why the answer to (b) is negative: "
             },
             {
-              "type": "display_math",
-              "latex": "x=7"
+              "type": "inline_math",
+              "latex": "15 - 3x"
+            },
+            {
+              "type": "text",
+              "text": " is bigger than 15 only if "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x"
+            },
+            {
+              "type": "text",
+              "text": " is negative, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " must be negative."
             }
           ]
         }
       ],
-      "verification_note": "Substitution gives 3(14 - 1) = 39 on the left and 28 + 11 = 39 on the right."
-    },
-    {
-      "stable_key": "n7-72-negative-example",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Worked example: manage a negative coefficient",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Solve 5 - 2(3x - 4) = x + 20."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Expand -2(3x - 4) carefully and simplify the left side."
-            },
-            {
-              "type": "display_math",
-              "latex": "5-6x+8=x+20\\Rightarrow13-6x=x+20"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Subtract x and 13 from both sides."
-            },
-            {
-              "type": "display_math",
-              "latex": "-7x=7"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "Divide by -7."
-            },
-            {
-              "type": "display_math",
-              "latex": "x=-1"
-            }
-          ]
-        }
-      ],
-      "verification_note": "For x = -1, the left side is 5 - 2(-3 - 4) = 19 and the right side is -1 + 20 = 19."
+      "verification_note": "Check (a): 4(6) + 7 = 24 + 7 = 31. Check (b): 15 − 3(−4) = 15 + 12 = 27. Both fit the first equations."
     },
     {
       "stable_key": "n7-72-recall",
-      "position": 6,
+      "position": 4,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: two steps",
       "prompt": [
         {
           "type": "text",
-          "text": "Solve 6x − 5 = 31."
+          "text": "Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x - 5 = 31"
+        },
+        {
+          "type": "text",
+          "text": ". Type only the number, for example 6, not x = 6. A fraction answer can be typed like 13/3."
         }
       ],
       "response": {
@@ -214,34 +292,1871 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Add 5 to both sides to get 6x = 36, then divide by 6: x = 6. Check: 6(6) − 5 = 31."
+          "text": "Add 5 to both sides: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x = 36"
+        },
+        {
+          "type": "text",
+          "text": ". Divide both sides by 6: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 6"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6(6) - 5 = 31"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{13}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "31 - 5 = 26"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "26 \\div 6"
+        },
+        {
+          "type": "text",
+          "text": ", which takes 5 away instead of adding it. Another is 181, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\times 31 - 5"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
-      "stable_key": "n7-lesson-02-summary",
-      "position": 7,
-      "type": "summary",
-      "title": "Method checklist",
-      "blocks": [
+      "stable_key": "n7-02-check-negative",
+      "position": 5,
+      "type": "active_recall",
+      "title": "Quick check: a negative letter term",
+      "prompt": [
         {
           "type": "text",
-          "text": "Expand brackets and collect like terms before isolating the variable. Apply every balance operation to both sides and show one clear algebraic change per line."
+          "text": "Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 - 4x = 25"
         },
         {
           "type": "text",
-          "text": "Collect x-terms on one side, constants on the other, divide by the coefficient, and substitute into the original equation to verify the result."
+          "text": ". Type only the number, for example 6, not x = 6. A fraction answer can be typed like 13/3."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "-4",
+        "canonical_latex": "-4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Take 9 from both sides: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4x = 16"
+        },
+        {
+          "type": "text",
+          "text": ". Divide both sides by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -4"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 - 4(-4) = 9 + 16 = 25"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 4, which divides 16 by 4 instead of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4"
+        },
+        {
+          "type": "text",
+          "text": ". Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-8.5"
+        },
+        {
+          "type": "text",
+          "text": ", from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4x = 34"
+        },
+        {
+          "type": "text",
+          "text": ", which adds 9 instead of taking it away."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-02-example-2",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Example 2: brackets",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Solve (a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(2x - 5) = 21"
+        },
+        {
+          "type": "text",
+          "text": " (b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(x + 4) - 3 = 13"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Expand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6x - 15 = 21"
+            },
+            {
+              "type": "text",
+              "text": ". Add 15 to both sides: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6x = 36"
+            },
+            {
+              "type": "text",
+              "text": ". Divide by 6:"
+            },
+            {
+              "type": "display_math",
+              "latex": "x = 6"
+            },
+            {
+              "type": "text",
+              "text": "Another way: divide both sides by 3 first: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x - 5 = 7"
+            },
+            {
+              "type": "text",
+              "text": ", then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x = 12"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 6"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Expand and collect: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x + 8 - 3 = 13"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x + 5 = 13"
+            },
+            {
+              "type": "text",
+              "text": ". Take 5 from both sides: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x = 8"
+            },
+            {
+              "type": "text",
+              "text": ". Divide by 2:"
+            },
+            {
+              "type": "display_math",
+              "latex": "x = 4"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why expand first: the 3 multiplies both terms in the bracket. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3(2x - 5)"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6x - 15"
+            },
+            {
+              "type": "text",
+              "text": ", not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6x - 5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): 3(2(6) − 5) = 3(7) = 21. Check (b): 2(4 + 4) − 3 = 16 − 3 = 13."
+    },
+    {
+      "stable_key": "n7-02-check-brackets",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Quick check: a bracket",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4(x - 3) = 2x + 6"
+        },
+        {
+          "type": "text",
+          "text": ". Type only the number, for example 6, not x = 6. A fraction answer can be typed like 13/3."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "9",
+        "canonical_latex": "9",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Expand: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x - 12 = 2x + 6"
+        },
+        {
+          "type": "text",
+          "text": ". Take "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x"
+        },
+        {
+          "type": "text",
+          "text": " from both sides: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x - 12 = 6"
+        },
+        {
+          "type": "text",
+          "text": ". Add 12: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x = 18"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 9"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4(9 - 3) = 24"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(9) + 6 = 24"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 4.5, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x - 3 = 2x + 6"
+        },
+        {
+          "type": "text",
+          "text": ", which multiplies only the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " by 4. Another is 3, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x = 6"
+        },
+        {
+          "type": "text",
+          "text": ", which loses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-12"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-02-both-sides",
+      "position": 8,
+      "type": "explanation",
+      "title": "The letter on both sides",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When the letter is on both sides, first get it onto one side. Take the same letter term from both sides.\n\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n7-lesson-02-both-sides"
+        },
+        {
+          "type": "text",
+          "text": "In the diagram, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 4 = x + 10"
+        },
+        {
+          "type": "text",
+          "text": ". Take "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " from both pans: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + 4 = 10"
+        },
+        {
+          "type": "text",
+          "text": ". Take 4 from both pans: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x = 6"
+        },
+        {
+          "type": "text",
+          "text": ". Halve: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWhy it is allowed: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is a number, even if we do not know it yet. Taking the same number from both pans keeps the balance.\n\nThis finds where two lines meet exactly (N6 Lesson 4). "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3x + 4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x + 10"
+        },
+        {
+          "type": "text",
+          "text": " meet where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 4 = x + 10"
+        },
+        {
+          "type": "text",
+          "text": ", at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ", which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, 13)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-02-example-3",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: the letter on both sides",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Solve (a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7x - 4 = 3x + 18"
+        },
+        {
+          "type": "text",
+          "text": " (b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + 9 = 5x - 6"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Take "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x"
+            },
+            {
+              "type": "text",
+              "text": " from both sides: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4x - 4 = 18"
+            },
+            {
+              "type": "text",
+              "text": ". Add 4: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4x = 22"
+            },
+            {
+              "type": "text",
+              "text": ". Divide by 4:"
+            },
+            {
+              "type": "display_math",
+              "latex": "x = \\frac{22}{4} = \\frac{11}{2} = 5.5"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The smaller letter term is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x"
+            },
+            {
+              "type": "text",
+              "text": ". Take it from both sides: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9 = 3x - 6"
+            },
+            {
+              "type": "text",
+              "text": ". Add 6: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15 = 3x"
+            },
+            {
+              "type": "text",
+              "text": ". Divide by 3:"
+            },
+            {
+              "type": "display_math",
+              "latex": "x = 5"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15 = 3x"
+            },
+            {
+              "type": "text",
+              "text": " is fine: an equation reads both ways. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15 = 3x"
+            },
+            {
+              "type": "text",
+              "text": " means the same as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x = 15"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): 7(5.5) − 4 = 38.5 − 4 = 34.5 and 3(5.5) + 18 = 16.5 + 18 = 34.5. Check (b): 2(5) + 9 = 19 and 5(5) − 6 = 19."
+    },
+    {
+      "stable_key": "n7-02-check-both-sides",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: both sides",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8x - 3 = 5x + 12"
+        },
+        {
+          "type": "text",
+          "text": ". Type only the number, for example 6, not x = 6. A fraction answer can be typed like 13/3."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Take "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x"
+        },
+        {
+          "type": "text",
+          "text": " from both sides: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x - 3 = 12"
+        },
+        {
+          "type": "text",
+          "text": ". Add 3: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x = 15"
+        },
+        {
+          "type": "text",
+          "text": ". Divide by 3: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 5"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8(5) - 3 = 37"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5(5) + 12 = 37"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 3, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x = 9"
+        },
+        {
+          "type": "text",
+          "text": ", which takes 3 away instead of adding it. Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{15}{13}"
+        },
+        {
+          "type": "text",
+          "text": ", from adding "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x"
+        },
+        {
+          "type": "text",
+          "text": " to both sides instead of taking it away."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-02-example-4",
+      "position": 11,
+      "type": "worked_example",
+      "title": "Example 4: brackets on both sides",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(3x + 1) = 5x + 9 - (x - 3)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Expand both sides. The minus sign in front of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x - 3)"
+            },
+            {
+              "type": "text",
+              "text": " changes both signs inside (N5 Lesson 6)."
+            },
+            {
+              "type": "display_math",
+              "latex": "6x + 2 = 5x + 9 - x + 3"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Collect like terms on the right: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5x - x = 4x"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9 + 3 = 12"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "6x + 2 = 4x + 12"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Take "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4x"
+            },
+            {
+              "type": "text",
+              "text": " from both sides: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x + 2 = 12"
+            },
+            {
+              "type": "text",
+              "text": ". Take 2: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x = 10"
+            },
+            {
+              "type": "text",
+              "text": ". Divide by 2:"
+            },
+            {
+              "type": "display_math",
+              "latex": "x = 5"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check: left 2(3(5) + 1) = 2(16) = 32. Right 5(5) + 9 − (5 − 3) = 25 + 9 − 2 = 32. Both are 32."
+    },
+    {
+      "stable_key": "n7-02-example-5",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 5: decimals",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.3x + 1.5 = 0.8x - 2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiply every term on both sides by 10, so there are no decimals:"
+            },
+            {
+              "type": "display_math",
+              "latex": "3x + 15 = 8x - 20"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Take "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x"
+            },
+            {
+              "type": "text",
+              "text": " from both sides: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15 = 5x - 20"
+            },
+            {
+              "type": "text",
+              "text": ". Add 20: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "35 = 5x"
+            },
+            {
+              "type": "text",
+              "text": ". Divide by 5:"
+            },
+            {
+              "type": "display_math",
+              "latex": "x = 7"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why multiply by 10: 0.3 and 0.8 have one decimal place, so 10 times each is a whole number. It is the balance rule: multiply both sides, every term, by the same number."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check: 0.3(7) + 1.5 = 2.1 + 1.5 = 3.6 and 0.8(7) − 2 = 5.6 − 2 = 3.6."
+    },
+    {
+      "stable_key": "n7-02-example-6",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): a long equation, and a missing number",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4(3x - 2) - 5(x - 4) = 2(x + 1) + 3x"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) The equation "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(x + k) = 2x + 11"
+        },
+        {
+          "type": "text",
+          "text": " has the solution "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 5"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) Use an equation to find where the lines "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 3x - 2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = x + 4"
+        },
+        {
+          "type": "text",
+          "text": " meet."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Expand. Note "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-5 \\times (-4) = +20"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "12x - 8 - 5x + 20 = 2x + 2 + 3x"
+            },
+            {
+              "type": "text",
+              "text": "Collect: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7x + 12 = 5x + 2"
+            },
+            {
+              "type": "text",
+              "text": ". Take "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5x"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x + 12 = 2"
+            },
+            {
+              "type": "text",
+              "text": ". Take 12: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x = -10"
+            },
+            {
+              "type": "text",
+              "text": ". Divide by 2:"
+            },
+            {
+              "type": "display_math",
+              "latex": "x = -5"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 5"
+            },
+            {
+              "type": "text",
+              "text": " into both sides: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3(5 + k) = 21"
+            },
+            {
+              "type": "text",
+              "text": ". Divide both sides by 3: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5 + k = 7"
+            },
+            {
+              "type": "text",
+              "text": ". So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = 2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The lines meet where the two outputs are equal: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x - 2 = x + 4"
+            },
+            {
+              "type": "text",
+              "text": ". Take "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x - 2 = 4"
+            },
+            {
+              "type": "text",
+              "text": ". Add 2: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x = 6"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 3"
+            },
+            {
+              "type": "text",
+              "text": ". Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 3 + 4 = 7"
+            },
+            {
+              "type": "text",
+              "text": ". They meet at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3, 7)"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy this agrees with N6: in N6 Lesson 4 the gap of 6 closed by 2 each step, giving 3 steps. The equation does the same in one line."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): left 4(−17) − 5(−9) = −68 + 45 = −23. Right 2(−4) + 3(−5) = −8 − 15 = −23. Check (b): 3(5 + 2) = 21 and 2(5) + 11 = 21. Check (c): 3(3) − 2 = 7 and 3 + 4 = 7."
+    },
+    {
+      "stable_key": "n7-02-mistakes",
+      "position": 14,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: undoing in the wrong order.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x + 7 = 31"
+        },
+        {
+          "type": "text",
+          "text": ": divide by 4 first, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x + 7 = 7.75"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: dividing both sides by 4 divides every term: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x + 1.75 = 7.75"
+        },
+        {
+          "type": "text",
+          "text": ". Easier: take 7 first.\nHow to spot it: undo the last operation first. Here that is \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "+7"
+        },
+        {
+          "type": "text",
+          "text": "\".\n\nMistake 2: the wrong opposite.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x - 5 = 31"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x = 26"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: to undo \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5"
+        },
+        {
+          "type": "text",
+          "text": "\", add 5: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x = 36"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: check your answer. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "26 \\div 6 = \\frac{13}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6(\\frac{13}{3}) - 5 = 21"
+        },
+        {
+          "type": "text",
+          "text": ", not 31.\n\nMistake 3: dropping the sign of the letter term.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 - 3x = 27"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x = 12"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: after taking 15, the left side is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3x"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3x = 12"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -4"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: keep the sign with the term: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3x"
+        },
+        {
+          "type": "text",
+          "text": "\", not \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x"
+        },
+        {
+          "type": "text",
+          "text": "\".\n\nMistake 4: expanding only the first term.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(2x - 5) = 6x - 5"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the 3 multiplies both terms: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x - 15"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: draw an arrow from the 3 to each term in the bracket.\n\nMistake 5: a minus in front of a bracket.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 - (x - 3) = 9 - x - 3"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: taking away "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 3)"
+        },
+        {
+          "type": "text",
+          "text": " takes away "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and adds 3: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 - x + 3"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: treat \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "-(\\dots)"
+        },
+        {
+          "type": "text",
+          "text": "\" as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1 \\times (\\dots)"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 6: moving a letter term without changing its sign.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "7x - 4 = 3x + 18"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10x - 4 = 18"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: to remove "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x"
+        },
+        {
+          "type": "text",
+          "text": " from the right, take "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x"
+        },
+        {
+          "type": "text",
+          "text": " from both sides: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x - 4 = 18"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: write the step: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3x"
+        },
+        {
+          "type": "text",
+          "text": " both sides\".\n\nMistake 7: multiplying only some terms by 10.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.3x + 1.5 = 0.8x - 2"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 15 = 8x - 2"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: every term is multiplied, including the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-20"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: count the terms before and after. There must be the same number.\n\nMistake 8: a fraction answer rounded too early.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x = 13"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4.3"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{13}{3} = 4.333\\ldots"
+        },
+        {
+          "type": "text",
+          "text": ", so 4.3 is not exact. Give "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{13}{3}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: put 4.3 back in: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 4.3 = 12.9"
+        },
+        {
+          "type": "text",
+          "text": ", not 13."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-02-exam-tips",
+      "position": 15,
+      "type": "explanation",
+      "title": "Exam tips: wording, typing and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Solve\" means find the value of the letter.\n• \"Give your answer as a fraction\" means do not round. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{13}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", not 4.33.\n• \"Verify\" or \"check\" means put the answer into both sides of the first equation.\n• \"Hence\" means use the answer you have just found.\n\nLayout. One step per line, with the equals signs under each other. Write the operation you do, such as \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "-7"
+        },
+        {
+          "type": "text",
+          "text": "\" or \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\div 4"
+        },
+        {
+          "type": "text",
+          "text": "\", at the side.\n\nCheck your answer by hand:\n1. Put the answer into both sides of the first equation, not a later line. A slip early on gives an answer that fits a wrong line.\n2. Put a negative answer in brackets when you check (but type -4, not (-4), in an answer box).\n3. If the check fails, find the first line where the check stops working.\n4. A quick size check: is the answer about right? For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x + 7 = 31"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x"
+        },
+        {
+          "type": "text",
+          "text": " is less than 31, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is less than 8. Here "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x = 24"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 6"
+        },
+        {
+          "type": "text",
+          "text": " is about right.\n\nTyping answers. Type only the number, for example -4, not x = -4 or (-4). A fraction answer is typed with a slash, for example 13/3 or -5/2. Do not type \"x =\"."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-02-check-challenge",
+      "position": 16,
+      "type": "active_recall",
+      "title": "Challenge check: a long equation",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(2x - 1) - (x - 4) = 2(x + 7)"
+        },
+        {
+          "type": "text",
+          "text": ". Give an exact answer. Type only the number, for example 6, not x = 6. A fraction answer can be typed like 13/3."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "13/3",
+        "canonical_latex": "13/3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Expand: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x - 3 - x + 4 = 2x + 14"
+        },
+        {
+          "type": "text",
+          "text": ". Collect: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x + 1 = 2x + 14"
+        },
+        {
+          "type": "text",
+          "text": ". Take "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 1 = 14"
+        },
+        {
+          "type": "text",
+          "text": ". Take 1: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x = 13"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = \\frac{13}{3}"
+        },
+        {
+          "type": "text",
+          "text": ". A rounded decimal such as 4.33 is not exact, so it is marked wrong. Check: left "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(\\frac{26}{3} - 1) - (\\frac{13}{3} - 4) = 23 - \\frac{1}{3} = \\frac{68}{3}"
+        },
+        {
+          "type": "text",
+          "text": "; right "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(\\frac{13}{3} + 7) = 2 \\times \\frac{34}{3} = \\frac{68}{3}"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 7, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-(x - 4) = -x - 4"
+        },
+        {
+          "type": "text",
+          "text": ", which gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5x - 7 = 2x + 14"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x = 21"
+        },
+        {
+          "type": "text",
+          "text": ". Another is 2, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(x + 7) = 2x + 7"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets to multiply the 7 by 2."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-02-summary",
+      "position": 17,
+      "type": "summary",
+      "title": "Summary: solving linear equations on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Do the same to both sides until the letter is on its own. Undo the steps in reverse order."
+        },
+        {
+          "type": "display_math",
+          "latex": "4x + 7 = 31 \\;\\to\\; 4x = 24 \\;\\to\\; x = 6"
+        },
+        {
+          "type": "text",
+          "text": "Order: expand brackets, collect like terms, take the smaller letter term from both sides, move the numbers, then divide."
+        },
+        {
+          "type": "display_math",
+          "latex": "7x - 4 = 3x + 18 \\;\\to\\; 4x - 4 = 18 \\;\\to\\; 4x = 22 \\;\\to\\; x = \\frac{11}{2}"
+        },
+        {
+          "type": "text",
+          "text": "A minus before a bracket changes both signs: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-(x - 3) = -x + 3"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nDecimals: multiply every term by 10 first.\n\nNegative and fraction answers are fine. Give fractions exactly: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{13}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", not 4.3.\n\nCheck in both sides of the first equation."
         }
       ]
     }
   ],
-  "assets": [],
+  "assets": [
+    {
+      "asset_key": "n7-lesson-02-both-sides",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/n7-lesson-02-both-sides-r4.svg",
+      "alt_text": "A level balance scale with 3x + 4 on the left pan and x + 10 on the right pan, representing the equation 3x + 4 = x + 10.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "equation_balance",
+        "lesson_key": "n7-lesson-02",
+        "template": "balance_scale",
+        "inputs": {
+          "left": "3x + 4",
+          "right": "x + 10",
+          "balanced": true,
+          "alt_text": "A level balance scale with 3x + 4 on the left pan and x + 10 on the right pan, representing the equation 3x + 4 = x + 10."
+        },
+        "viewbox": [
+          600,
+          300
+        ],
+        "chart_marks": [
+          {
+            "key": "beam",
+            "kind": "beam",
+            "value": "level",
+            "tag": "line",
+            "geometry": {
+              "x1": "120",
+              "y1": "70",
+              "x2": "480",
+              "y2": "70"
+            }
+          },
+          {
+            "key": "pan-left",
+            "kind": "pan",
+            "value": "3x + 4",
+            "tag": "path",
+            "geometry": {
+              "d": "M12 210 Q120 280 228 210 Z"
+            }
+          },
+          {
+            "key": "pan-right",
+            "kind": "pan",
+            "value": "x + 10",
+            "tag": "path",
+            "geometry": {
+              "d": "M372 210 Q480 280 588 210 Z"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 14.92,
+        "balanced": true
+      },
+      "sha256": "c0b1d133a99316121cba547a1873c7f32bace67065dee0f85c9a2bbef34d1786",
+      "width": 600,
+      "height": 300
+    }
+  ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-14T01:25:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Revision 2 expands the teaching sequence and worked examples; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026). Uses N1 to N6 (negative numbers, fractions and decimals, expanding and collecting from N5, the meeting point of two lines from N6) and N7 Lesson 1 (balance). Fraction equations are the next lesson; here a fraction appears only as an answer. Money is in dollars. One new checked balance_scale diagram: 3x + 4 = x + 10. The check n7-72-recall keeps its stable key and question. Awaiting founder approval and Mathematics and editorial review."
   }
 }

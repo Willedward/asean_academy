@@ -928,6 +928,13 @@ def two_position(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram
     canvas.segment_label(gap.text, "F", "N", away_from=above)
     canvas.segment_label("x", "N", "T", away_from=above)
     canvas.segment_label("h", "T", "Q", away_from=canvas.points["F"])
+    # Opt-in letters for the two observation points, the foot and the top, such as
+    # {"F": "A", "N": "B", "T": "T", "Q": "Q"}; questions leave them out.
+    for point, letter in (inputs.get("point_labels") or {}).items():
+        px, py = canvas.points[point]
+        below = [(px, py + 30), (px - 18, py + 30), (px + 18, py + 30)]
+        above = [(px - 22, py - 6), (px + 22, py - 6), (px, py - 24)]
+        canvas.text(str(letter), above if point == "Q" else below, target=f"caption:point-{point}")
     forbidden, exemptions = _forbid(answers, [height, x], [], canvas)
     spec = _spec(
         canvas,

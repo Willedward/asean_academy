@@ -13,6 +13,7 @@ import pytest
 from psycopg.rows import dict_row
 from test_admin import request
 
+from learning_api import manual_payments
 from learning_api.account_deletion_repository import PostgresAccountDeletionRepository
 from learning_api.config import Settings
 from learning_api.dependencies import current_learner
@@ -292,8 +293,15 @@ def test_flags_limits_and_admin_only_screenshots(world):
     pid = payment_id(url, a)
     shot = request(app, "GET", f"/api/v1/admin/payments/{pid}/screenshot")
     assert shot.status_code == 200 and shot.content == PNG and shot.headers["x-content-type-options"] == "nosniff"
-    as_user(app, "content")  # Content admins are staff too.
-    assert request(app, "GET", f"/api/v1/admin/payments/{pid}/screenshot").status_code == 200
+    as_user(app, "content")  # Content admins review questions; payments are for full admins only.
+    routes = [(method, route.path.replace("{payment_id}", pid).replace("{plan_id}", world["monthly"]))
+              for route in manual_payments.router.routes if route.path.startswith("/api/v1/admin/payment")
+              for method in route.methods]
+    assert len(routes) >= 14
+    for method, path in routes:
+        refused = request(app, method, path, json={})
+        assert refused.status_code == 403, (method, path, refused.text)
+        assert refused.json()["error"]["code"] == "academic_administrator_required"
     as_user(app, "child")
     assert request(app, "GET", f"/api/v1/admin/payments/{pid}/screenshot").status_code == 403
     assert request(app, "GET", "/api/v1/admin/payments").status_code == 403

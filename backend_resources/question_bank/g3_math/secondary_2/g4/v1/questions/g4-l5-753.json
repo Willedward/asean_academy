@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "g4-l5-753",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -147,7 +147,13 @@
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -219,7 +225,13 @@
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -708,7 +720,7 @@
       "asset_key": "g4-l5-753-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l5-753-diagram-r2.svg",
+      "path": "assets/g4-l5-753-diagram-r3.svg",
       "alt_text": "Rectangle ABCD with AB along the bottom and AD = 18 cm. A large circle with centre P touches AB, AD and DC. Two small circles with centres Q and S, each of radius 4 cm, touch BC and the large circle; the circle with centre Q also touches AB and the circle with centre S also touches DC.",
       "generation_spec": {
         "renderer": "nextscholar-composite-figure-svg-v1",
@@ -955,6 +967,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
+    "review_notes": "Changed on 25 Dec 2026 after the second maths audit: units the prompt asks for are now declared, so a typed unit is accepted. Needs re-approval before publishing again."
   }
 }
