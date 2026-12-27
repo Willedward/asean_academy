@@ -114,6 +114,7 @@ export function SubjectTabs({
     <h1 data-map-h1 tabIndex={-1} className="sr-only outline-none">{SUBJECTS[current].label} map</h1>
     <div
       ref={wrap}
+      data-tour="subjects"
       role="tablist"
       aria-label="Choose subject"
       onKeyDown={onKeyDown}

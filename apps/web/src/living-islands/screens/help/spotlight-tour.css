@@ -1,0 +1,43 @@
+/* The spotlight tour card (spotlight-tour.tsx), on top of Driver.js's own styles: the calm look, thin borders,
+   Figtree, the gold main button. Light by default; dark when the device asks for it. */
+.driver-popover.ns-tour {
+  --tour-bg: #fffaf0; --tour-ink: #0f3d40; --tour-muted: #4e6667; --tour-line: #e4e1d8; --tour-soft: #f2f0e9;
+  --tour-gold: #f2a93b; --tour-gold-ink: #0a2a2c;
+  box-sizing: border-box; max-width: min(340px, calc(100vw - 24px)); min-width: 260px;
+  padding: 18px 18px 14px; border: 1px solid var(--tour-line); border-radius: 18px;
+  background: var(--tour-bg); color: var(--tour-ink);
+  box-shadow: 0 12px 32px rgba(10, 42, 44, .18);
+  font-family: var(--font-figtree, Figtree), system-ui, sans-serif;
+}
+.driver-popover.ns-tour .driver-popover-title { margin: 0 28px 0 0; font: 800 19px/1.25 var(--font-figtree, Figtree), system-ui, sans-serif; color: var(--tour-ink); letter-spacing: -.01em; }
+.driver-popover.ns-tour .driver-popover-description { margin-top: 6px; font-size: 16px; line-height: 1.5; font-weight: 600; color: var(--tour-ink); }
+.driver-popover.ns-tour .driver-popover-close-btn { width: 44px; height: 44px; top: 4px; right: 4px; border-radius: 12px; color: var(--tour-muted); font-size: 22px; }
+.driver-popover.ns-tour .driver-popover-close-btn:hover { background: var(--tour-soft); color: var(--tour-ink); }
+.driver-popover.ns-tour .driver-popover-footer { margin-top: 14px; gap: 8px; align-items: center; flex-wrap: wrap; }
+.driver-popover.ns-tour .driver-popover-progress-text { font-size: 13px; font-weight: 700; color: var(--tour-muted); }
+.driver-popover.ns-tour .driver-popover-navigation-btns { gap: 8px; }
+.driver-popover.ns-tour .driver-popover-navigation-btns button + button { margin-left: 0; }
+.driver-popover.ns-tour :is(.driver-popover-footer-btn, .ns-tour-skip) {
+  min-height: 44px; padding: 0 16px; border-radius: 999px; text-shadow: none; cursor: pointer;
+  font: 800 15px/1 var(--font-figtree, Figtree), system-ui, sans-serif;
+  border: 1px solid var(--tour-line); background: #fff; color: var(--tour-ink);
+}
+.driver-popover.ns-tour .driver-popover-next-btn { background: var(--tour-gold); border-color: var(--tour-gold-ink); color: var(--tour-gold-ink); }
+.driver-popover.ns-tour .ns-tour-skip { border-color: transparent; background: transparent; padding: 0 6px; text-decoration: underline; text-underline-offset: 3px; color: var(--tour-muted); }
+.driver-popover.ns-tour :is(button):focus-visible { outline: 3px solid var(--tour-ink); outline-offset: 2px; }
+.driver-popover.ns-tour :is(.driver-popover-footer-btn, .ns-tour-skip):active { transform: scale(.98); }
+.driver-popover.ns-tour .driver-popover-arrow { border-width: 8px; }
+.driver-popover.ns-tour .driver-popover-arrow-side-left { border-left-color: var(--tour-bg); }
+.driver-popover.ns-tour .driver-popover-arrow-side-right { border-right-color: var(--tour-bg); }
+.driver-popover.ns-tour .driver-popover-arrow-side-top { border-top-color: var(--tour-bg); }
+.driver-popover.ns-tour .driver-popover-arrow-side-bottom { border-bottom-color: var(--tour-bg); }
+@media (prefers-color-scheme: dark) {
+  .driver-popover.ns-tour {
+    --tour-bg: #12302f; --tour-ink: #f3efe4; --tour-muted: #b9ccc9; --tour-line: #2f4f4d; --tour-soft: #1b3d3b;
+    --tour-gold: #e3a44b; --tour-gold-ink: #0a2a2c; box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+  }
+  .driver-popover.ns-tour :is(.driver-popover-footer-btn):not(.driver-popover-next-btn) { background: #1b3d3b; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .driver-popover.ns-tour :is(.driver-popover-footer-btn, .ns-tour-skip):active { transform: none; }
+}

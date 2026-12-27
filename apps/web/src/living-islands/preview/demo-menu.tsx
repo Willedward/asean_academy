@@ -24,6 +24,7 @@ export type DemoCommand =
   | { kind: "go"; target: string }
   | { kind: "misc"; demo: MiscDemo }
   | { kind: "first-visit" }
+  | { kind: "spotlight-tour" }
   | { kind: "signup"; start: SignupStart; lang?: "en" | "id" }
   | { kind: "readiness"; check: "first" | "final"; sample: boolean }
   | { kind: "recheck"; demo: "pass" | "fail" }
@@ -189,7 +190,7 @@ export function DemoMenu({
     return { title, items: (g?.items ?? []).map((i) => ({ label: i.label, cmd: { kind: "misc", demo: i.cmd } as DemoCommand })) };
   };
   const more: Group[] = [
-    { title: "Start over", items: [{ label: "Start as a new student", cmd: { kind: "first-visit" } }, { label: "Readiness check with sample answers", cmd: { kind: "readiness", check: "first", sample: true } }] },
+    { title: "Start over", items: [{ label: "Start as a new student", cmd: { kind: "first-visit" } }, { label: "Spotlight tour on the map (new student)", cmd: { kind: "spotlight-tour" } }, { label: "Readiness check with sample answers", cmd: { kind: "readiness", check: "first", sample: true } }] },
     /* phase 21: the one public check is the short one (the old "results before sign-in" full check is gone, T3-16) */
     { title: "Short public check", items: [{ label: "Public: short check", cmd: { kind: "go", target: "short-check" } }, { label: "Public: short check result (after sign-up)", cmd: { kind: "go", target: "short-check:result" } }] },
     { title: "Sign-up and consent", items: ([

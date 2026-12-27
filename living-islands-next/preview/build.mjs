@@ -30,6 +30,9 @@ const js = await build({
     "@/components": resolve(here, "vendor/components"),
     "next/link": resolve(here, "shims/next-link.tsx"),
     "next/image": resolve(here, "shims/next-image.tsx"),
+    /* one React: once the repo's own packages are installed, apps/web resolves its own copy, and two copies break hooks */
+    "react": resolve(here, "node_modules/react"),
+    "react-dom": resolve(here, "node_modules/react-dom"),
   },
   outdir: `${OUT}/tmp`, logLevel: "warning",
 });

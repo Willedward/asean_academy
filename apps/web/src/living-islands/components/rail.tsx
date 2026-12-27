@@ -36,6 +36,7 @@ export function Rail({ active, player, stage, due, onPick, onChip, streakLabel, 
             key={key}
             type="button"
             aria-current={on ? "page" : undefined}
+            data-tour={key === "practise" || key === "me" ? key : undefined}
             onClick={() => onPick?.(key)}
             className={`relative flex w-[72px] flex-col items-center gap-0.5 rounded-2xl py-2 text-[13px] font-extrabold text-ns-ink ${on ? "border-[1.5px] border-[#f2a93b] bg-[#fdf0d5]" : "border-[1.5px] border-transparent hover:bg-[#f6f4ee]"}`}
           >

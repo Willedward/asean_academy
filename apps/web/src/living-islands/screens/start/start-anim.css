@@ -5,3 +5,24 @@
 @keyframes li-start-wobble { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
 @keyframes li-start-spin { to { transform: rotate(360deg); } }
 @keyframes li-start-barin { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Onboarding motion (28 Dec 2026). Plain CSS where CSS is enough; Motion only runs the step change and the tap.
+   Card rise: each line of an onboarding card rises in after the one before (0.32 s each, 0.045 s apart, after 0.14 s),
+   the same feel as the best rival onboarding we studied. Tappable hornbill: a slow bob and a blink. */
+@keyframes li-ob-rise { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+@keyframes li-hb-blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.1); } }
+.li-ob-rise > * { animation: li-ob-rise .32s cubic-bezier(.2, .8, .2, 1) both; animation-delay: .14s; }
+.li-ob-rise > :nth-child(2) { animation-delay: .185s; }
+.li-ob-rise > :nth-child(3) { animation-delay: .23s; }
+.li-ob-rise > :nth-child(4) { animation-delay: .275s; }
+.li-ob-rise > :nth-child(5) { animation-delay: .32s; }
+.li-ob-rise > :nth-child(6) { animation-delay: .365s; }
+.li-ob-rise > :nth-child(n + 7) { animation-delay: .41s; }
+.li-hb-idle { animation: li-start-bob 2.8s ease-in-out infinite; }
+.li-hb-blink { transform-box: fill-box; transform-origin: center; animation: li-hb-blink 4.2s linear infinite; }
+.li-hb-btn { -webkit-tap-highlight-color: transparent; transition: transform .12s ease-out; }
+.li-hb-btn:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) {
+  .li-ob-rise > *, .li-hb-idle, .li-hb-blink { animation: none; }
+  .li-hb-btn, .li-hb-btn:active { transition: none; transform: none; }
+}

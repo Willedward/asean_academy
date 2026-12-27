@@ -104,5 +104,12 @@ export function hbcShadow(st: Stage): string { return '<ellipse cx="100" cy="199
 export function hbcFit(st: Stage, inner: string): string { const a = art(st).anchor; return '<g transform="translate(' + a[0] + " " + a[1] + ") scale(" + a[2] + ') translate(-106 -64)">' + inner + "</g>"; }
 export function hbcBody(st: Stage, mood: StandMood): string { const h = art(st); return h.under + h.wing + h.over + h.head + h.bill + hbcEye(h.eye, mood, h.blush); }
 
+/** The same bird split into layers that can move on their own (tap-hornbill.tsx): body (legs, tail, belly), wing,
+ *  front (anything drawn over the wing), head (head, bill, eye). Joined in this order they draw exactly hbcBody. */
+export function hornbillParts(st: Stage, mood: StandMood): { shadow: string; body: string; wing: string; front: string; head: string; eye: string } {
+  const h = art(st);
+  return { shadow: hbcShadow(st), body: h.under, wing: h.wing, front: h.over, head: h.head + h.bill, eye: hbcEye(h.eye, mood, h.blush) };
+}
+
 /** The whole standing bird for a stage, in its 200 x 210 box (no outer <svg>). */
 export function standingHornbillMarkup(st: Stage, mood: StandMood = "calm"): string { return hbcShadow(st) + '<g class="li-bob">' + hbcBody(st, mood) + "</g>"; }

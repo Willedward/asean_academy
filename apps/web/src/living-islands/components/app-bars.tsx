@@ -79,7 +79,7 @@ export function BottomBar({ active, due, onPick, live }: { active: RailActive; d
       {liveTabs(TABS, live).map(({ key, label, Icon }) => {
         const on = key === active || (key === "me" && active === "league");
         return (
-          <button key={key} type="button" aria-current={on ? "page" : undefined} onClick={() => onPick?.(key)}
+          <button key={key} type="button" aria-current={on ? "page" : undefined} data-tour={key === "practise" || key === "me" ? key : undefined} onClick={() => onPick?.(key)}
             className={`relative flex min-h-[52px] max-w-[160px] flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl text-[13px] font-extrabold text-ns-ink focus-visible:outline-3 focus-visible:outline-ns-ink ${on ? "border-[1.5px] border-[#f2a93b] bg-[#fdf0d5]" : "border-[1.5px] border-transparent"}`}>
             <Icon size={22} aria-hidden />
             {label}

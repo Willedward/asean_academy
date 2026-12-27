@@ -75,6 +75,7 @@ import type { WeekResult } from "../screens/league/league-rules";
 import { GroupPage } from "../screens/group/group-page";
 import { groupStore, myStatus as groupStatus, useGroupWork } from "../screens/group/group-store";
 import { MusicIcon } from "../components/icons";
+import { SpotlightTour } from "../screens/help/spotlight-tour";
 import { GAME_FOCUS, GAME_PRESS } from "../components/game-ui";
 import { LookContext, STUDY_LOOK, WORLD_LOOK } from "../lib/look";
 
@@ -200,6 +201,8 @@ export function LivingIslandsPreview({ live }: { live?: LiveApp } = {}) {
   const planKind = usePlanKind(), planLock = usePlanLock();
   const [subject, setSubject] = useState<Subject>(sampleMap.current);
   const [music, setMusicOn] = useState(false);
+  /* the spotlight tour of the map, after a new student's first visit (28 Dec 2026) */
+  const [tour, setTour] = useState(0);
   /* the Sounds switch lives in lib/audio.ts (soundsStore) so Settings, the Demo menu and the music button share it */
   const sounds = useSoundsSetting();
   const [sampleProg, setProgress] = useState<MapProgress>(sampleProgress);
@@ -548,6 +551,7 @@ export function LivingIslandsPreview({ live }: { live?: LiveApp } = {}) {
       case "misc": return setOverlay({ kind: "misc", demo: c.demo });
       /* "Start as a new student": the parent-first sign-up (QA T3-05); the first visit follows "Continue as <child>" */
       case "first-visit": return setOverlay((o) => ({ kind: "signup", start: "welcome", n: (o?.kind === "signup" ? o.n : 0) + 1 }));
+      case "spotlight-tour": setOverlay(null); navigate("map", { subject: "maths" }); return setTour((n) => n + 1);
       case "signup": return setOverlay((o) => ({ kind: "signup", start: c.start, lang: c.lang, n: (o?.kind === "signup" ? o.n : 0) + 1 }));
       case "readiness": return setOverlay({ kind: "readiness", check: c.check, sample: c.sample });
       case "recheck": return setOverlay({ kind: "recheck", demo: c.demo });
@@ -698,7 +702,7 @@ export function LivingIslandsPreview({ live }: { live?: LiveApp } = {}) {
                 {overlay.kind === "first-visit" && (
                   <FirstVisit key={JSON.stringify(overlay)} stage={0} onAction={route} prefillName={overlay.name} track={overlay.track} parentLinked={overlay.linked} parentContact={overlay.parent} demo={overlay.demo}
                     onDone={(r) => {
-                      if (overlay.demo) { setOverlay(null); setNote(`Demo over: ${r.hornbillName} says bye. Nothing was saved.`); return; }
+                      if (overlay.demo) { setOverlay(null); setNote(`Demo over: ${r.hornbillName} says bye. Nothing was saved.`); setTour((n) => n + 1); return; }
                       setOverlay(null); setHome("first");
                       /* the name, hornbill, track and test month carry into the app (QA T2-01, T2-02, T2-05, T2-08) */
                       startFresh({ name: r.name, hornbillName: r.hornbillName, track: overlay.track ?? "sec1", testMonth: r.testMonth });
@@ -707,6 +711,7 @@ export function LivingIslandsPreview({ live }: { live?: LiveApp } = {}) {
                       if (r.readiness) shortCheckStore.fullCheckDone();
                       setNote(`${r.hornbillName} hatched for ${r.name}. Starting on Island ${r.startIsland + 1}.`);
                       navigate("map", { subject: "maths" });
+                      setTour((n) => n + 1);
                     }} />
                 )}
                 {overlay.kind === "signup" && (
@@ -827,6 +832,7 @@ export function LivingIslandsPreview({ live }: { live?: LiveApp } = {}) {
           {student.toast && (
             <div key={student.toast.n} role="status" className={`pointer-events-none absolute z-[95] rounded-[16px] bg-[#0f3d40] px-[18px] py-[10px] text-center text-[15px] font-black text-[#fffaf0] shadow-[0_6px_20px_rgba(10,42,44,.25)] ${compact ? "inset-x-3 bottom-3" : "bottom-6 left-1/2 max-w-[80%] -translate-x-1/2"}`}>{student.toast.text}</div>
           )}
+          {tour > 0 && !overlay && <SpotlightTour key={tour} delay={2600} onClose={() => setTour(0)} />}
           {planLock && <LockSheet key={planLock.n} reason={planLock.reason} compact={compact} onClose={() => planStore.closeLock()} />}
         </main>
         {compact && !focus && <BottomBar active={railActive} due={tryAgainDue} onPick={railPick} />}

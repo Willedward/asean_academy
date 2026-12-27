@@ -115,7 +115,7 @@ function TodayRing({ done, total }: { done: number; total: number }) {
 /** Top right: the next thing to do in this region. The one gold Continue sits here, beside the hornbill. */
 export function UpNextCard({ next, fade, stage, onAction }: { next: UpNext; fade: CardFade; stage?: Stage; onAction?: (target: string) => void }) {
   return (
-    <section aria-label="Up next" className={`${card} ${UI_FONT} right-6 top-[22px] w-[348px]`} style={fadeStyle(fade)}>
+    <section aria-label="Up next" data-tour="up-next" className={`${card} ${UI_FONT} right-6 top-[22px] w-[348px]`} style={fadeStyle(fade)}>
       <h3 className="m-0 text-[20px] font-extrabold leading-[1.2] tracking-[-0.01em] text-ns-ink [text-wrap:balance]">{next.title}</h3>
       <span className={meta}>{next.eyebrow}</span>
       <span className="line-clamp-2 text-[13px] font-semibold text-[#4e6667]">{next.detail}</span>

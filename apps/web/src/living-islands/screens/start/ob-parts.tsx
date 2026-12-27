@@ -105,7 +105,7 @@ export function ObCard({ side, stage, say, children }: { side: "egg" | "bird" | 
           {side === "egg" ? <EggBig size={110} /> : side === "bird" ? <HornbillPortrait stage={stage} size={110} mood="happy" /> : side}
           {say && <div className="relative min-w-0 rounded-[16px] border-2 border-solid border-[#e8dcc3] bg-white px-3.5 py-2.5 text-[15px] font-extrabold" role="status">{say}</div>}
         </div>
-        <div className="@container flex flex-1 flex-col gap-[14px] rounded-[24px] border-3 border-b-[7px] border-solid border-ns-dark bg-white px-5 pt-5 [&_h1]:text-[26px]! [&_.li-trow]:sticky [&_.li-trow]:bottom-0 [&_.li-trow]:z-[2] [&_.li-trow]:-mx-5 [&_.li-trow]:mt-auto [&_.li-trow]:border-t-2 [&_.li-trow]:border-[#f3ead6] [&_.li-trow]:bg-white/95 [&_.li-trow]:px-5 [&_.li-trow]:py-3 [&_.li-trow>button]:min-h-12 [&_.li-trow>button]:flex-1 [&_.li-trow>input]:min-w-0 [&_.li-trow>input]:flex-1">{children}</div>
+        <div className="li-ob-rise @container flex flex-1 flex-col gap-[14px] rounded-[24px] border-3 border-b-[7px] border-solid border-ns-dark bg-white px-5 pt-5 [&_h1]:text-[26px]! [&_.li-trow]:sticky [&_.li-trow]:bottom-0 [&_.li-trow]:z-[2] [&_.li-trow]:-mx-5 [&_.li-trow]:mt-auto [&_.li-trow]:border-t-2 [&_.li-trow]:border-[#f3ead6] [&_.li-trow]:bg-white/95 [&_.li-trow]:px-5 [&_.li-trow]:py-3 [&_.li-trow>button]:min-h-12 [&_.li-trow>button]:flex-1 [&_.li-trow>input]:min-w-0 [&_.li-trow>input]:flex-1">{children}</div>
       </div>
     </div>
   );
@@ -115,7 +115,7 @@ export function ObCard({ side, stage, say, children }: { side: "egg" | "bird" | 
         {side === "egg" ? <EggBig size={200} /> : side === "bird" ? <HornbillPortrait stage={stage} size={200} mood="happy" /> : side}
         {say && <div className={`relative max-w-[300px] rounded-[16px] border-2 border-solid border-[#e8dcc3] bg-white px-4 py-2.5 text-center text-[16px] font-extrabold ${TAIL}`} role="status">{say}</div>}
       </div>
-      <div className="flex flex-col gap-[14px] rounded-[24px] border-3 border-b-[7px] border-solid border-ns-dark bg-white px-[34px] py-[30px]">{children}</div>
+      <div className="li-ob-rise flex flex-col gap-[14px] rounded-[24px] border-3 border-b-[7px] border-solid border-ns-dark bg-white px-[34px] py-[30px]">{children}</div>
     </div>
   );
 }

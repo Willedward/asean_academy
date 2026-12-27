@@ -21,6 +21,7 @@ import { SubjectMap } from "./subject-map";
 import { FinalContext } from "./misc/stage-layer";
 import { LayerHiddenContext } from "./compact-layer";
 import { WelcomeTour } from "./help/welcome-tour";
+import { SpotlightTour, spotlightTourEnabled } from "./help/spotlight-tour";
 import { MePage } from "./pages/me-page";
 import { PlanPage } from "./pages/plan-page";
 import { PractisePage } from "./pages/practise-page";
@@ -174,7 +175,7 @@ export function LivingIslandsLive({ live, learnerId, openOn = "maths", openPage 
                           </div>
                         </LayerHiddenContext.Provider>
                       </div>
-                      {welcome && <WelcomeTour stage={stage} onClose={closeWelcome} />}
+                      {welcome && (spotlightTourEnabled() ? <SpotlightTour onClose={closeWelcome} /> : <WelcomeTour stage={stage} onClose={closeWelcome} />)}
                       {student.toast && <div role="status" className="absolute inset-x-3 bottom-4 z-50 rounded-xl bg-ns-dark px-4 py-2 text-center font-bold text-white">{student.toast.text}</div>}
                     </main>
                     {compact && <BottomBar active={railActive} due={live.reviewDue} onPick={pick} live={nav} />}

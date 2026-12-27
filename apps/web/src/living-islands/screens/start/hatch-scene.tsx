@@ -1,5 +1,7 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 import { standingHornbillMarkup } from "../../art/hornbill-art";
 import { EGG } from "./ob-parts";
 
@@ -17,7 +19,7 @@ const ZIG = "M-13 -14 L -7 -10 L -2 -15 L 3 -10 L 8 -15 L 13 -12";
 const WHOLE = "M-13 -2 C -15 -16 -9 -30 0 -30 C 9 -30 15 -16 13 -2 C 10 4 -10 4 -13 -2Z";
 const BOTTOM = "M-13 -14 L -7 -10 L -2 -15 L 3 -10 L 8 -15 L 13 -12 C 15 -6 13 0 10 3 C 4 6 -4 6 -10 3 C -13 0 -15 -6 -13 -14Z";
 
-export function HatchScene({ phase, size = 300 }: { phase: HatchPhase; size?: number }) {
+export function HatchScene({ phase, size = 300, bird }: { phase: HatchPhase; size?: number; /** The chick to show once open (default: the still drawing), e.g. <HornbillLayers> so it reacts to taps. */ bird?: ReactNode }) {
   const open = phase === "open";
   return (
     <svg viewBox="-80 -120 160 160" width={size} height={size} aria-hidden style={{ overflow: "visible" }}>
@@ -26,7 +28,8 @@ export function HatchScene({ phase, size = 300 }: { phase: HatchPhase; size?: nu
         <ellipse cx="0" cy="2" rx="28" ry="10" fill={EGG.woodD} stroke={D} strokeWidth="2.5" />
         {open && (
           <svg x={2 - 32} y={-8 - 62.7} width={64} height={67.2} viewBox="0 0 200 210" style={{ overflow: "visible" }}>
-            <g className="origin-center animate-[li-start-popin_0.45s_cubic-bezier(.3,1.5,.5,1)_both] [transform-box:fill-box]" dangerouslySetInnerHTML={{ __html: standingHornbillMarkup(0, "happy") }} />
+            {bird ? <g className="origin-center animate-[li-start-popin_0.45s_cubic-bezier(.3,1.5,.5,1)_both] [transform-box:fill-box] motion-reduce:animate-none">{bird}</g>
+              : <g className="origin-center animate-[li-start-popin_0.45s_cubic-bezier(.3,1.5,.5,1)_both] [transform-box:fill-box]" dangerouslySetInnerHTML={{ __html: standingHornbillMarkup(0, "happy") }} />}
           </svg>
         )}
         <g transform="scale(1.35)">

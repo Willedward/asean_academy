@@ -297,7 +297,7 @@ export function PhoneMap({ map, current, selected, tabProgress, hud, stage, asle
       )}
 
       {/* Up next: a sheet stuck to the bottom */}
-      <section aria-label="Up next" className="absolute inset-x-0 bottom-0 z-[7] px-2 pb-2">
+      <section aria-label="Up next" data-tour="up-next" className="absolute inset-x-0 bottom-0 z-[7] px-2 pb-2">
         <div className={`${max} flex flex-col gap-0.5 px-3.5 pt-2 pb-2.5 ${CALM_CARD} shadow-[0_-6px_24px_rgba(15,61,64,.14)]`}>
           <h3 className="m-0 line-clamp-1 text-[18px] leading-[1.2] font-extrabold tracking-[-0.01em] text-ns-ink">{next.title}</h3>
           {/* F-058: "Today: 1 of 2 lessons" keeps its "Today:", so it is not read as the lesson counter in the line below */}
