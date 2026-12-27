@@ -164,6 +164,14 @@ class Settings:
     # unless the provider is OpenAI with a key and the release gate records that provider and model.
     english_essay_worker_enabled: bool = False
     english_essay_worker_poll_seconds: int = 30
+    # Essay privacy and grammar hints for the AI marker. All off by default.
+    # off | standard (patterns, name list, cues) | strict (also every mid-sentence capital).
+    essay_redaction_mode: str = "off"
+    # Self-hosted Presidio analyzer for extra name detection (optional; needs redaction on).
+    essay_presidio_url: str | None = None
+    # Self-hosted LanguageTool server for grammar hints (English only). Never the public one.
+    essay_languagetool_url: str | None = None
+    essay_languagetool_language: str = "en-GB"
     # Parent emails over SMTP (payment approved/rejected). Off by default.
     email_enabled: bool = False
     smtp_host: str | None = None
@@ -478,6 +486,16 @@ class Settings:
             english_essay_worker_poll_seconds=_positive_integer(
                 "ASEAN_ACADEMY_ENGLISH_ESSAY_WORKER_POLL_SECONDS", 30
             ),
+            essay_redaction_mode=os.getenv("ASEAN_ACADEMY_ESSAY_REDACTION_MODE", "off")
+            .strip()
+            .lower()
+            or "off",
+            essay_presidio_url=_optional_text("ASEAN_ACADEMY_ESSAY_PRESIDIO_URL"),
+            essay_languagetool_url=_optional_text("ASEAN_ACADEMY_ESSAY_LANGUAGETOOL_URL"),
+            essay_languagetool_language=os.getenv(
+                "ASEAN_ACADEMY_ESSAY_LANGUAGETOOL_LANGUAGE", "en-GB"
+            ).strip()
+            or "en-GB",
             email_enabled=_boolean("ASEAN_ACADEMY_EMAIL_ENABLED", False),
             smtp_host=_optional_text("SMTP_HOST"),
             smtp_port=_positive_integer("SMTP_PORT", 587),
@@ -542,6 +560,23 @@ class Settings:
             and not settings.english_essay_openai_api_key
         ):
             raise RuntimeError("OpenAI essay feedback requires OPENAI_API_KEY")
+        if settings.essay_redaction_mode not in ("off", "standard", "strict"):
+            raise RuntimeError("ASEAN_ACADEMY_ESSAY_REDACTION_MODE must be off, standard or strict")
+        if settings.essay_presidio_url and settings.essay_redaction_mode == "off":
+            raise RuntimeError(
+                "ASEAN_ACADEMY_ESSAY_PRESIDIO_URL needs ASEAN_ACADEMY_ESSAY_REDACTION_MODE on"
+            )
+        for name, url in (
+            ("ASEAN_ACADEMY_ESSAY_PRESIDIO_URL", settings.essay_presidio_url),
+            ("ASEAN_ACADEMY_ESSAY_LANGUAGETOOL_URL", settings.essay_languagetool_url),
+        ):
+            if url and not re.fullmatch(r"https?://[^\s/]+(?:/[^\s]*)?", url):
+                raise RuntimeError(f"{name} must be an http(s) URL")
+            # Children's essays never go to the public LanguageTool or any third-party host.
+            if url and re.search(r"(?i)^https?://(?:[^/]*\.)?languagetool\.(?:org|com)", url):
+                raise RuntimeError(f"{name} must be a self-hosted server, not the public one")
+        if not re.fullmatch(r"[a-z]{2}(?:-[A-Z]{2})?", settings.essay_languagetool_language):
+            raise RuntimeError("ASEAN_ACADEMY_ESSAY_LANGUAGETOOL_LANGUAGE must look like en-GB")
         if settings.email_enabled and not (settings.smtp_host and settings.email_from):
             raise RuntimeError(
                 "ASEAN_ACADEMY_EMAIL_ENABLED requires SMTP_HOST and ASEAN_ACADEMY_EMAIL_FROM"
