@@ -285,6 +285,15 @@ def test_bar_chart_can_title_its_horizontal_axis():
     assert text_layout_issues(ET.fromstring(titled.svg), check_strokes=True) == []
 
 
+def test_pictogram_key_can_name_its_unit():
+    rows = {"rows": [{"label": "May", "count": 2.5}], "key": 8}
+    with_unit = charts.pictogram({**rows, "unit": "bicycles"})
+
+    assert "Key: ★ represents 8 bicycles</text>" in with_unit.svg
+    assert charts.pictogram(rows).svg == charts.pictogram({**rows, "unit": ""}).svg
+    assert findings(with_unit) == []
+
+
 def test_chart_options_default_to_the_existing_rendering():
     bar = {"categories": ["A"], "values": [4], "y_max": 5, "tick_step": 1}
     assert charts.bar_chart(bar).svg == charts.bar_chart({**bar, "show_values": False}).svg

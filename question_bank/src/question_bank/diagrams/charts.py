@@ -519,7 +519,10 @@ def pictogram(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
                 }
             )
     if inputs.get("show_key", True):
-        builder.text(f"Key: {symbol} represents {_fmt(key)}", WIDTH / 2, 435, size=25)
+        # Optional unit after the key value, such as "bicycles"; without it the key is unchanged.
+        unit = str(inputs.get("unit", "")).strip()
+        key_text = f"Key: {symbol} represents {_fmt(key)}" + (f" {unit}" if unit else "")
+        builder.text(key_text, WIDTH / 2, 435, size=25)
     return _finish(builder, template="pictogram", diagram_kind="pictogram", inputs=inputs)
 
 
