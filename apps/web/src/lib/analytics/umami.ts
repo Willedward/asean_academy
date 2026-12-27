@@ -8,8 +8,8 @@
  *   properties are short slugs from a fixed list of keys.
  * - Off unless NEXT_PUBLIC_UMAMI_WEBSITE_ID is set.
  *
- * Free plan budget (Umami Cloud Hobby, about 100,000 events a month): each visit sends
- * one page view plus at most 3 form events, and MAX_EVENTS_PER_PAGE caps a page load.
+ * Free plan budget (Umami Cloud Hobby, about 100,000 events a month): a page load sends
+ * one page view plus a few form events, and MAX_EVENTS_PER_PAGE caps it at 10.
  */
 import { type FirstTouch, sourceSlug } from "./first-touch";
 
