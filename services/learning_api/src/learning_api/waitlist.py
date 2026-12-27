@@ -126,7 +126,12 @@ def join_waitlist(body: WaitlistRequest, request: Request) -> WaitlistResult:
     settings = request.app.state.settings
     if not settings.waitlist_enabled:
         raise HTTPException(404, detail={"code": "waitlist_closed", "message": "The waiting list is not open."})
-    address = client_ip(request, trust_proxy_headers=settings.trust_proxy_headers, proxy_secret=settings.abuse_hash_secret)
+    address = client_ip(
+        request,
+        trust_proxy_headers=settings.trust_proxy_headers,
+        proxy_secret=settings.abuse_hash_secret,
+        trusted_proxy_hops=settings.trusted_proxy_hops,
+    )
     _limit(request, "waitlist_ip", address)
     if body.website:  # The honeypot: answer like a person, keep nothing.
         return WaitlistResult(status="joined")

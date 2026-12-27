@@ -135,3 +135,65 @@ def test_the_tutor_switch_applies_only_once_a_parent_has_linked(family):
     request(app, "PUT", f"/api/v1/parent/children/{users['child']}/consents", json={"consents": {"aiTutor": True}})
     as_user("child")
     assert _tutor_code(app) != "tutor_disabled"
+
+
+@pytest.mark.postgres
+def test_export_hides_running_mocks_and_other_guardians(family):
+    app, users, as_user, url = family
+    child, parent, other = users["child"], users["parent"], users["other"]
+    for guardian in ("parent", "other"):
+        as_user("child")
+        code = request(app, "POST", "/api/v1/me/parent-link-code").json()["code"]
+        as_user(guardian)
+        assert _link(app, code).status_code == 200
+    with psycopg.connect(url) as connection:
+        connection.execute(
+            """insert into maths_mock_sessions (id, student_id, paper_key, snapshot, started_at, deadline_at, answers)
+               values (%s, %s, 'sec2-mock-1', %s, now(), now() + interval '1 hour', %s)""",
+            (uuid4(), child, json.dumps({"questions": [{"answer": "SECRET-MOCK-ANSWER-42"}]}),
+             json.dumps({"q1": "SECRET-CHILD-DRAFT"})),
+        )
+        plan = connection.execute(
+            "insert into payment_plans (kind, tier, label, price_idr) values ('monthly', 'practice', %s, 299000) "
+            "returning id", (f"Export {uuid4().hex[:6]}",),
+        ).fetchone()[0]
+        for name, phone, email in (("Ibu Rahma", "+6281111111111", f"{parent}@example.test"),
+                                   ("Pak Budi", "+6289999999999", "other-payer@example.test")):
+            connection.execute(
+                """insert into payment_requests (status_token_sha256, reference, child_email, parent_name,
+                       parent_whatsapp, parent_email, parent_agreed_on, parent_notice_version, student_id, plan_id,
+                       plan_kind, plan_label, plan_tier, amount_idr, payment_method)
+                   values (%s, %s, %s, %s, %s, %s, current_date, 'v1', %s, %s, 'monthly', 'Monthly', 'practice',
+                           299000, 'qris')""",
+                ("a" * 63 + str(len(name) % 10), f"NSP-{uuid4().hex[:6].upper()}", f"{child}@example.test",
+                 name, phone, email, child, plan),
+            )
+
+    as_user("parent")
+    exported = request(app, "GET", f"/api/v1/parent/children/{child}/export")
+    assert exported.status_code == 200, exported.text
+    text = exported.text
+    records = json.loads(text)["records"]
+    assert "SECRET-MOCK-ANSWER-42" not in text and "SECRET-CHILD-DRAFT" not in text and "snapshot" not in text
+    (mock,) = records["maths_mock_sessions"]
+    assert mock["status"] == "in_progress" and mock["answers"] is None and mock["result"] is None
+    # The requester sees their own payer details, never the other payer's or the other guardian's.
+    assert "+6281111111111" in text and f"{parent}@example.test" in text
+    assert "+6289999999999" not in text and "other-payer@example.test" not in text and "Pak Budi" not in text
+    assert str(other) not in text and "status_token_sha256" not in text and "code_sha256" not in text
+    assert len(records["payment_requests"]) == 2 and len(records["guardian_links"]) == 1
+
+
+@pytest.mark.postgres
+def test_every_student_table_has_an_export_decision(family):
+    from learning_api.parent_accounts import EXPORT_EXCLUDED, EXPORT_EXCLUDED_PARTS, EXPORT_TABLES
+
+    _app, _users, _as_user, url = family
+    with psycopg.connect(url) as connection:
+        tables = {row[0] for row in connection.execute(
+            "select table_name from information_schema.columns where table_schema = 'public' "
+            "and column_name = 'student_id'").fetchall()}
+    undecided = {table for table in tables - set(EXPORT_TABLES) - EXPORT_EXCLUDED
+                 if not any(part in table for part in EXPORT_EXCLUDED_PARTS)}
+    assert not undecided, f"Add these to EXPORT_TABLES or EXPORT_EXCLUDED: {sorted(undecided)}"
+    assert not set(EXPORT_TABLES) & EXPORT_EXCLUDED

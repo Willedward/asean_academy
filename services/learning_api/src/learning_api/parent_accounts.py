@@ -36,8 +36,89 @@ REQUIRED_CONSENTS = frozenset({"learning"})
 PARENT_NOTICE_VERSION = "draft-2026-12-05"
 CODE_LIFETIME = timedelta(hours=24)
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # No 0/O or 1/I, so codes read aloud cleanly.
-# Data a download leaves out: one-off request keys and answer keys, not the child's own work.
-EXPORT_SKIPPED = ("idempotency", "_keys", "rate_limit")
+# What a parent's download holds: an allow-list of tables and columns, never `select *`.
+# Each entry is (columns, extra condition). In the condition %(g)s is the requesting parent.
+# Running mocks and tests keep their questions and answers out until they are submitted.
+_SUBMITTED_ONLY = "case when status = 'submitted' then {0} end as {0}"
+EXPORT_TABLES: dict[str, tuple[tuple[str, ...], str]] = {
+    # Progress.
+    "course_enrolments": (("course_id", "status", "enrolled_at", "completed_at"), ""),
+    "learner_lesson_progress": (("lesson_id", "state", "question_count", "resolved_count", "correct_count",
+                                 "gave_up_count", "eventual_correct_percentage", "checkpoint_passed",
+                                 "started_at", "updated_at", "completed_at"), ""),
+    "learner_lesson_section_progress": (("lesson_section_id", "completed_at"), ""),
+    "question_progress": (("question_id", "state", "attempts_total", "incorrect_total", "correct_total",
+                           "last_attempted_at", "due_at"), ""),
+    "mastery_events": (("lesson_id", "event_type", "created_at"), ""),
+    "english_lesson_progress": (("lesson_key", "state", "question_count", "resolved_count", "correct_count",
+                                 "incorrect_count", "started_at", "updated_at", "completed_at"), ""),
+    "english_word_progress": (("list_key", "word_id", "step", "learned_on", "due_on", "last_answered_on",
+                               "last_correct", "reviews_correct", "reviews_wrong"), ""),
+    "english_retry_queue": (("lesson_key", "question_id", "state", "queued_at", "due_at", "resolved_at"), ""),
+    "english_error_classifications": (("attempt_id", "category", "recorded_at"), ""),
+    "learner_preferences": (("hornbill_name", "look", "test_month", "study_days", "study_mix", "updated_at"), ""),
+    "engagement_memberships": (("league_key", "public_alias", "opted_in", "ranking_since"), ""),
+    "engagement_xp_events": (("kind", "subject", "action", "points", "credited_at"), ""),
+    # Work the child has already submitted, and its results.
+    "practice_sessions": (("id", "status", "requested_question_count", "created_at", "completed_at"), ""),
+    "attempts": (("session_question_id", "question_version_id", "attempt_number", "answers", "result",
+                  "is_correct", "marks_awarded", "submitted_at"), ""),
+    "diagnostic_sessions": (("id", "purpose", "state", "started_at", "submitted_at"), ""),
+    "diagnostic_results": (("session_id", "purpose", "score", "max_score", "percentage", "band", "topic_scores",
+                            "study_recommendations", "created_at"), ""),
+    "english_practice_sessions": (("id", "lesson_key", "mode", "status", "created_at", "completed_at"), ""),
+    "english_objective_attempts": (("session_question_id", "attempt_number", "answers", "result", "is_correct",
+                                    "submitted_at"), ""),
+    "english_checkpoint_sessions": (("id", "module_code", "status", "score", "passed", "created_at",
+                                     "completed_at"), ""),
+    "english_checkpoint_attempts": (("checkpoint_session_question_id", "answers", "correct_parts", "total_parts",
+                                     "submitted_at"), ""),
+    "english_diagnostic_sessions": (("id", "purpose", "title", "status", "score", "composition_response",
+                                     "started_at", "completed_at"), ""),
+    "english_diagnostic_attempts": (("diagnostic_session_question_id", "answers", "correct_parts", "total_parts",
+                                     "submitted_at"), ""),
+    "english_essay_drafts": (("id", "prompt_version_id", "body", "word_count", "created_at", "updated_at"), ""),
+    "english_essay_submissions": (("id", "prompt_version_id", "body", "word_count", "paragraph_count",
+                                   "submitted_at"), ""),
+    "english_essay_marking_feedback": (("submission_id", "criterion_feedback", "overall_summary", "strengths",
+                                        "priorities", "created_at"), ""),
+    "english_essay_provider_feedback": (("submission_id", "criterion_feedback", "overall_summary", "strengths",
+                                         "priorities", "revision_task", "transfer_goal", "created_at"), ""),
+    "english_essay_self_reviews": (("submission_id", "criterion_reflections", "overall_reflection",
+                                    "completed_at"), ""),
+    "english_essay_feedback_usefulness_responses": (("submission_id", "rating", "note", "created_at"), ""),
+    "english_essay_processing_consent_events": (("action", "consent_policy_version", "expires_at", "created_at"), ""),
+    "gat_practice_sessions": (("type_name", "status", "started_at", "completed_at"), ""),
+    "gat_sessions": (("id", "purpose", "status", "started_at", "deadline_at", "submitted_at",
+                      _SUBMITTED_ONLY.format("result")), ""),
+    "gat_test_sessions": (("set_key", "attempt_number", "status", "started_at", "deadline_at", "submitted_at",
+                           _SUBMITTED_ONLY.format("result")), ""),
+    # The snapshot holds the mock's questions and answer key, so it never leaves.
+    "maths_mock_sessions": (("id", "paper_key", "status", "started_at", "deadline_at", "submitted_at",
+                             _SUBMITTED_ONLY.format("answers"), _SUBMITTED_ONLY.format("result")), ""),
+    "question_reports": (("question_version_id", "category", "comment", "status", "created_at"), ""),
+    "tutor_sessions": (("id", "status", "created_at", "closed_at"), ""),
+    "tutor_messages": (("tutor_session_id", "role", "content", "created_at"), ""),
+    # Consent and the requesting parent's own link and requests; other guardians stay out.
+    "guardian_consent_events": (("consent_key", "granted", "notice_version", "created_at",
+                                 "guardian_id = %(g)s as changed_by_you"), ""),
+    "guardian_links": (("linked_at", "unlinked_at"), "guardian_id = %(g)s"),
+    "guardian_deletion_requests": (("note", "status", "created_at", "closed_at"), "guardian_id = %(g)s"),
+    # Plan and payment status. Payer contact details only when the requester is that payer.
+    "payment_access_grants": (("tier", "starts_at", "ends_at", "revoked_at", "created_at"), ""),
+}
+# Tables with a student_id that a download deliberately leaves out: request keys, link codes,
+# internal cost and job records, and admin-only rows. A new table must be put in one list or the other.
+EXPORT_EXCLUDED = frozenset({
+    "ai_provider_call_receipts", "ai_provider_calls", "diagnostic_resets", "engagement_accounts",
+    "engagement_completion_candidates", "engagement_completion_outbox", "engagement_delivery_accounts",
+    "english_essay_feedback_monthly_usage", "english_essay_feedback_reservations",
+    "english_essay_feedback_usage_events", "english_essay_marking_jobs", "english_essay_provider_feedback_attempts",
+    "guardian_link_codes", "maths_mock_start_keys", "payment_requests", "payment_test_entitlements",
+    "payment_test_orders", "tutor_route_decisions", "tutor_usage_daily", "tutor_usage_events",
+    "tutor_usage_monthly", "tutor_usage_reservations",
+})
+EXPORT_EXCLUDED_PARTS = ("idempotency", "_keys", "rate_limit")
 
 
 class ParentError(Exception):
@@ -305,21 +386,26 @@ class ParentRepository:
         return self.children(guardian_id)
 
     def export(self, guardian_id: str, student_id: UUID) -> dict:
+        params = {"s": student_id, "g": guardian_id}
         with self._connect() as connection:
             self._require_link(connection, guardian_id, student_id)
-            tables = [
+            existing = {
                 row["table_name"] for row in connection.execute(
                     """select table_name from information_schema.columns
-                       where table_schema = 'public' and column_name = 'student_id' order by table_name"""
+                       where table_schema = 'public' and column_name = 'student_id'"""
                 ).fetchall()
-                if not any(part in row["table_name"] for part in EXPORT_SKIPPED)
-            ]
-            data = {
-                table: connection.execute(
-                    sql.SQL("select * from {} where student_id = %s").format(sql.Identifier(table)), (student_id,)
-                ).fetchall()
-                for table in tables
             }
+            data = {}
+            for table, (columns, condition) in EXPORT_TABLES.items():
+                if table not in existing:
+                    continue
+                query = sql.SQL("select {} from {} where student_id = %(s)s{}").format(
+                    sql.SQL(", ").join(sql.SQL(column) for column in columns),
+                    sql.Identifier(table),
+                    sql.SQL(f" and {condition}" if condition else ""),
+                )
+                data[table] = connection.execute(query, params).fetchall()
+            data["payment_requests"] = self._export_payments(connection, params)
             profile = connection.execute(
                 "select email, display_name, target_track, created_at from profiles where id = %s", (student_id,)
             ).fetchone()
@@ -328,6 +414,28 @@ class ParentRepository:
             "profile": profile,
             "records": {table: rows for table, rows in data.items() if rows},
         }
+
+    def _export_payments(self, connection, params: dict) -> list[dict]:
+        # Payments follow the child's account, or their email until the account is linked.
+        # Name, WhatsApp and email are shown only to the parent who paid.
+        return connection.execute(
+            """with requester as (
+                   select lower(btrim(coalesce(p.email, u.email))) as email
+                   from (select %(g)s::uuid as id) me
+                   left join profiles p on p.id = me.id left join auth.users u on u.id = me.id)
+               select r.reference, r.plan_kind, r.plan_label, r.plan_tier, r.test_date, r.amount_idr,
+                      r.payment_method, r.status, r.rejection_reason, r.submitted_at, r.decided_at, r.created_at,
+                      case when mine then r.parent_name end as parent_name,
+                      case when mine then r.parent_whatsapp end as parent_whatsapp,
+                      case when mine then r.parent_email end as parent_email
+               from payment_requests r
+               cross join lateral (select coalesce(lower(btrim(r.parent_email)) =
+                                                   (select email from requester), false) as mine) m
+               where r.student_id = %(s)s or (r.student_id is null and r.child_email =
+                     (select lower(btrim(email)) from profiles where id = %(s)s))
+               order by r.created_at""",
+            params,
+        ).fetchall()
 
     def request_deletion(self, guardian_id: str, student_id: UUID, body: DeletionRequestBody) -> dict:
         with self._connect() as connection:
