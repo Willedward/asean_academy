@@ -7,7 +7,7 @@
  * The page itself, its form, states and sheet come from InterestCore in screens/misc/interest-page.tsx, the same
  * logic the real page (InterestPage) uses, so the two can't drift apart. This file only gives it a frame. Opened from the Demo menu (misc-demo.tsx).
  * ---------------------------------------------------------------------------------------------- */
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type { WaitlistRequest, WaitlistResult } from "../api-types";
 import { InterestCore, PAGE_SKIN, type Dev, type InterestParts, type InterestState, type InterestView, type Lang } from "../screens/misc/interest-page";
@@ -41,6 +41,18 @@ export function InterestPreview({ state = "page", lang: lang0 = "en", onClose, o
   const closeBtn = useRef<HTMLButtonElement>(null);
   const url = (inChrome: boolean) => <PvUrl inChrome={inChrome}><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2" fill="currentColor" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>nextscholar.id/register</PvUrl>;
   const close = <button ref={closeBtn} className={PV_CLOSE} type="button" onClick={onClose}>Close ×</button>;
+  /* glitch check 25 Dec: the page's links to its sister pages ("/plans", "/reading-at-home") work in the app but left
+   * this one-file preview for an error page. Here they open the preview's own screen, or say there is none. */
+  const [note, setNote] = useState("");
+  useEffect(() => { if (!note) return; const x = setTimeout(() => setNote(""), 2600); return () => clearTimeout(x); }, [note]);
+  const onLink = (e: React.MouseEvent) => {
+    const a = (e.target as Element).closest("a[href^='/']");
+    if (!a) return;
+    e.preventDefault();
+    const [path, q] = a.getAttribute("href")!.slice(1).split("?");
+    const reply = onAction?.(`${path}::${q === "lang=id" ? "id" : "en"}`);
+    if (typeof reply === "string" || !onAction) setNote("In the real site this opens its own page. The preview has no copy of it.");
+  };
 
   const frame = (p: InterestParts) => {
     const notes = NOTES[p.view];
@@ -49,8 +61,8 @@ export function InterestPreview({ state = "page", lang: lang0 = "en", onClose, o
     const langSeg = <PvSeg<Lang> cur={p.lang} label="Language" opts={[["en", "EN"], ["id", "ID"]]} onPick={p.changeLang} />;
     if (compact) return (
       <StageLayer layer="intL" label="Interest page" z={72} lang={p.lang}>
-        <div className="ns-land contents" onKeyDown={p.onKey}>
-          <PvCompact title="Interest page" scroller={p.scrollRef} notes={notes} url={url(false)} sheet={p.sheet} toast={<PvToast text={p.toast} />}
+        <div className="ns-land contents" onKeyDown={p.onKey} onClickCapture={onLink}>
+          <PvCompact title="Interest page" scroller={p.scrollRef} notes={notes} url={url(false)} sheet={p.sheet} toast={<PvToast text={note || p.toast} />}
             close={close} controls={<>{screenSeg}{langSeg}</>}>
             <div className={`in-phone min-h-full ${PAGE_SKIN}`}>{p.content}</div>
           </PvCompact>
@@ -59,7 +71,7 @@ export function InterestPreview({ state = "page", lang: lang0 = "en", onClose, o
     );
     return (
       <StageLayer layer="intL" label="Interest page" z={72} lang={p.lang}>
-        <div className="ns-land contents" onKeyDown={p.onKey}>
+        <div className="ns-land contents" onKeyDown={p.onKey} onClickCapture={onLink}>
           <div className={PV_BAR}>
             <PvTitle title="Interest page" sub="The public sign-up page, before the beta. Brand look." />
             {screenSeg}
@@ -76,12 +88,12 @@ export function InterestPreview({ state = "page", lang: lang0 = "en", onClose, o
             ) : (
               <div className={PV_WIN}><PvChrome>{url(true)}</PvChrome>{body}{p.sheet}</div>
             )}
-            <PvToast text={p.toast} />
+            <PvToast text={note || p.toast} />
           </div>
         </div>
       </StageLayer>
     );
   };
-  return <InterestCore state={state} lang={lang0} dev={dev} compact={compact} onJoin={onJoin} onAction={onAction} mentors onClose={onClose}
+  return <InterestCore state={state} lang={lang0} dev={dev} compact={compact} onJoin={onJoin} onAction={onAction} onClose={onClose}
     onOpened={() => closeBtn.current?.focus({ preventScroll: true })} frame={frame} />;
 }

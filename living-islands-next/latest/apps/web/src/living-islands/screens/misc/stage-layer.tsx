@@ -23,14 +23,16 @@ import { FONT_TITLE } from "../../components/game-ui";
 
 export type LayerId = "pageL" | "obL" | "parL" | "intL" | "intPage" | "brandL";
 
+/* 25 Dec 2026 look check: grid-cols-[minmax(0,1fr)] keeps wide content (price cards, tables) from pushing the
+ * layer past a phone screen; without it the grid column grew to the content's width and the right side was cut off. */
 const LAYER: Record<LayerId, string> = {
   pageL: "overflow-hidden bg-[linear-gradient(#d9f2ec,#fffaf0_62%)]",
   obL: "z-[60] bg-[#fffaf0] font-ns font-bold text-[#0f3d40]",
-  parL: "z-[70] grid grid-rows-[56px_1fr] bg-[#e9e1cf] font-ns font-semibold text-[#0f3d40] [&_:focus-visible]:outline-3 [&_:focus-visible]:outline-offset-2",
-  intL: "z-[72] grid grid-rows-[56px_1fr] bg-[#e9e1cf] font-ns font-semibold text-[#0f3d40] [&_:focus-visible]:outline-3 [&_:focus-visible]:outline-offset-2",
+  parL: "z-[70] grid grid-cols-[minmax(0,1fr)] grid-rows-[56px_1fr] bg-[#e9e1cf] font-ns font-semibold text-[#0f3d40] [&_:focus-visible]:outline-3 [&_:focus-visible]:outline-offset-2",
+  intL: "z-[72] grid grid-cols-[minmax(0,1fr)] grid-rows-[56px_1fr] bg-[#e9e1cf] font-ns font-semibold text-[#0f3d40] [&_:focus-visible]:outline-3 [&_:focus-visible]:outline-offset-2",
   /* the same as intL in the full-screen view (.li-final), so the real page looks exactly like the preview's Full screen */
-  intPage: "z-[72] grid grid-rows-[minmax(0,1fr)] bg-[#e9e1cf] font-ns font-semibold text-[#0f3d40] [&_:focus-visible]:outline-3 [&_:focus-visible]:outline-offset-2",
-  brandL: "z-[74] grid grid-rows-[56px_1fr_auto] bg-[#f4eedf] font-ns font-semibold text-[#0f3d40]",
+  intPage: "z-[72] grid grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] bg-[#e9e1cf] font-ns font-semibold text-[#0f3d40] [&_:focus-visible]:outline-3 [&_:focus-visible]:outline-offset-2",
+  brandL: "z-[74] grid grid-cols-[minmax(0,1fr)] grid-rows-[56px_1fr_auto] bg-[#f4eedf] font-ns font-semibold text-[#0f3d40]",
 };
 
 /** The prototype's 1280 x 800 app screen (its .app): font, colour, clipping. */

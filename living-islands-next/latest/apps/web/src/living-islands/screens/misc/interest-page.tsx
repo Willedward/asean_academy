@@ -20,7 +20,11 @@
  * system lives in ./interest/calm-ui.tsx and the stickers in ./interest/stickers.tsx.
  * Version 4 below the hero (16 Dec 2026): ./interest/sections-v4.tsx and ./interest/landing-css.ts. The hero, the form, the
  * thanks screen and the privacy sheet did not change.
- * onAction targets: "sign-in" (then onClose), "short-check", "can-apply" (":id" in Bahasa).
+ * onAction targets: "sign-in" (then onClose), "short-check".
+ * 25 Dec 2026: synced with William's PR 833 (feat/january-home) and the 24 Dec site audit fixes
+ *   (design/site-audit-2026-12-24/00-fix-list.md): no "we just sent" line, no "alert the day MOE opens" offer,
+ *   fixed Bahasa privacy sentence, one name for the join button. The mentor link and the "Can my child apply?"
+ *   footer link were dropped with PR 833 (the old copy is in living-islands-next/_archive/).
  * Audit Batch 6 (2 Dec 2026):
  *   F-067  this file is the real page: <InterestPage lang onJoin onAction /> draws it full screen. The reviewer frame
  *          (dark bar, Screen / Device / Language switches, phone or computer frame, notes) is preview-only, in
@@ -48,13 +52,16 @@ export type Lang = "en" | "id";
 export type Dev = "phone" | "desk";
 type Errs = Partial<Record<"name" | "wa" | "grade" | "ok", string>>;
 
-/* English names the Singapore level first, then the Indonesian grade parents know (fix F-107). */
-const GRADES: [string, string, string][] = [["sd5", "Primary 5 (SD kelas 5)", "SD kelas 5"], ["sd6", "Primary 6 (SD kelas 6)", "SD kelas 6"], ["smp7", "Secondary 1 (SMP kelas 7)", "SMP kelas 7"], ["smp8", "Secondary 2 (SMP kelas 8)", "SMP kelas 8"], ["other", "Something else", "Lainnya"]];
+/* English names the Singapore level first, then the Indonesian grade parents know (fix F-107).
+ * Secondary 3 entry is for SMP kelas 8 or 9 (16 Dec 2026). The waitlist has no "smp9" code yet (the API and the
+ * database check allow sd5 to smp8 and other), so kelas 9 shares the "other" option until that code is added. */
+const GRADES: [string, string, string][] = [["sd5", "Primary 5 (SD kelas 5)", "SD kelas 5"], ["sd6", "Primary 6 (SD kelas 6)", "SD kelas 6"], ["smp7", "Secondary 1 (SMP kelas 7)", "SMP kelas 7"], ["smp8", "Secondary 2 (SMP kelas 8)", "SMP kelas 8"], ["other", "Secondary 3 (SMP kelas 9), or something else", "SMP kelas 9, atau lainnya"]];
 const ALREADY_NUMBER = "+6281200000000"; // NEW: sample until the API has it (a number already on the list)
 const FAIL_NUMBER = "+6281299999999"; // NEW: sample only: the pretend send fails, to show "Could not send"
 /** The privacy notice version the consent box agrees to: its "Updated" date. Change it whenever the notice changes.
  *  // NEW: William stores it with each sign-up (F-023). */
-export const CONSENT_VERSION = "2026-10-30";
+/** Bumped 25 Dec 2026: the "Why" line no longer promises an alert the day MOE opens applications. */
+export const CONSENT_VERSION = "2026-12-25";
 const SAMPLE_JOINED = { name: "Ibu Rahma", wa: "+62 812 3456 7890" }; // NEW: sample until the API has it
 const DRAFT_KEY = "ns-interest-draft"; // half-typed answers for this tab (never the consent tick)
 type Draft = { who: "parent" | "student"; name: string; wa: string; grade: string; early: boolean };
@@ -92,8 +99,11 @@ export function waProblem(v: string): "" | "empty" | "short" | "long" | "start" 
 export function maskWa(v: string): { shown: string; last: string } {
   const d = toWa(v), last = d.slice(-3);
   if (d.length <= 7) return { shown: d, last };
-  return { shown: (d.startsWith("+62") ? `+62 ${d.slice(3, 6)}` : d.slice(0, 4)) + " •••• " + last, last };
+  return { shown: (d.startsWith("+62") ? `+62 ${d.slice(3, 6)}` : `+${d.slice(1, 1 + ccLength(d.slice(1)))}`) + " •••• " + last, last };
 }
+/** How many digits the country code has (ITU zones): +1 and +7 one, the common two-digit ones (+65 Singapore, +60
+ *  Malaysia, +44 ...) two, the rest three. Other countries used to show a digit of the number ("+659 •••• 567"). */
+const ccLength = (d: string) => (/^[17]/.test(d) ? 1 : /^(2[07]|3[0-469]|4[013-9]|5[1-8]|6[0-6]|8[1246]|9[0-58])/.test(d) ? 2 : 3);
 
 /** The page's main landmark. Inside the preview the app box already is the <main>, so this is a plain div there;
  *  standalone it is the main (fix F-082). A div with a role, so switching never remounts the page. */
@@ -117,7 +127,7 @@ const MAIN_FX = "mx-auto box-border flex flex-col px-4 pt-10 pb-12 animate-[li-p
 const FIELD = `[&_:is(input,select)]:box-border [&_:is(input,select)]:h-12 [&_:is(input,select)]:w-full [&_:is(input,select)]:rounded-[12px] [&_:is(input,select)]:border [&_:is(input,select)]:border-[#7f9292] [&_:is(input,select)]:bg-white [&_:is(input,select)]:px-4 [&_:is(input,select)]:font-[Figtree,sans-serif] [&_:is(input,select)]:text-[16px] [&_:is(input,select)]:leading-[normal] [&_:is(input,select)]:text-[#0f3d40] [&_:is(input,select)]:transition-[border-color,box-shadow] [&_:is(input,select)]:scroll-mt-24 [&_:is(input,select)]:duration-150 [&_:is(input,select):hover]:border-[#4e6667] [&_:is(input,select):focus]:border-[#1b7f88] [&_:is(input,select):focus]:outline-2 [&_:is(input,select):focus]:outline-offset-2 [&_:is(input,select):focus]:outline-[#0f3d40] [&_select]:cursor-pointer [&_select]:appearance-none [&_select]:bg-[url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%234e6667' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")] [&_select]:bg-[length:20px_20px] [&_select]:bg-[position:right_14px_center] [&_select]:bg-no-repeat [&_select]:pr-11`;
 const FLD = `flex flex-col gap-1.5 [&_label]:text-[15px] [&_label]:font-semibold ${FIELD}`;
 const C = {
-  head: "sticky top-0 z-[3] border-b border-[#e4e1d8] bg-[#fffaf0] [&>div]:mx-auto [&>div]:flex [&>div]:h-16 [&>div]:w-full [&>div]:max-w-[1120px] [&>div]:items-center [&>div]:gap-1 [&>div]:px-4 in-[.in-desk]:[&>div]:gap-3 in-[.in-desk]:[&>div]:h-[72px] in-[.in-desk]:[&>div]:px-10",
+  head: "sticky top-0 z-[3] border-b border-[#e4e1d8] bg-[#fffaf0] [&>div]:mx-auto [&>div]:flex [&>div]:h-16 [&>div]:w-full [&>div]:max-w-[1120px] [&>div]:items-center [&>div]:gap-1 [&>div]:px-4 max-[350px]:[&>div]:px-2 in-[.in-desk]:[&>div]:gap-3 in-[.in-desk]:[&>div]:h-[72px] in-[.in-desk]:[&>div]:px-10",
   langTrack: "inline-flex h-12 items-center rounded-full border border-[#7f9292] bg-white p-1",
   langBtn: `h-10 min-w-10 cursor-pointer rounded-full px-1.5 in-[.in-desk]:min-w-11 in-[.in-desk]:px-2 font-[Figtree,sans-serif] text-[13px] font-bold text-[#0f3d40] transition-colors duration-150 aria-pressed:bg-[#0f3d40] aria-pressed:text-white ${FOCUS}`,
   link: `cursor-pointer bg-transparent p-0 font-semibold text-[#176f77] underline decoration-[#176f77]/40 underline-offset-4 hover:decoration-[#176f77] ${FOCUS}`,
@@ -156,8 +166,6 @@ export interface InterestOptions {
   /** Sends a sign-up. Missing: the pretend timer (sample numbers above). // NEW: William's waitlist route (F-023) */
   onJoin?: (req: WaitlistRequest) => Promise<WaitlistResult>;
   onAction?: (t: string) => string | void;
-  /** Show the link to the mentor page. Off by default: it stays off on the real page until real mentors are there (A108). */
-  mentors?: boolean;
   /** Escape and Sign in close the page (preview layers). The real page has nothing to close. */
   onClose?: () => void;
   /** Called after a sample state is applied (the preview moves focus to its Close button). */
@@ -170,7 +178,7 @@ export type InterestView = "page" | "thanks" | "error" | "closed" | "privacy";
 /** Everything the interest page does: the form and its checks, joining, the thanks screen, the privacy sheet, the
  *  phone join bar. InterestPage (the real page) and InterestPreview (the reviewer frame) only place the parts,
  *  through InterestCore's `frame`. */
-function useInterest({ state = "page", lang: lang0 = "en", dev, compact, onJoin, onAction, mentors, onClose, onOpened }: InterestOptions) {
+function useInterest({ state = "page", lang: lang0 = "en", dev, compact, onJoin, onAction, onClose, onOpened }: InterestOptions) {
   const [lang, setLang] = useState<Lang>(lang0);
   const scroll = useRef<HTMLDivElement | null>(null);
   /* the frame puts this on the page's scroll box (a callback ref, so the hook keeps the box to itself) */
@@ -339,7 +347,17 @@ function useInterest({ state = "page", lang: lang0 = "en", dev, compact, onJoin,
     </div>
   );
   const desc = (id: string, e?: string, hint?: boolean) => [e && `${id}Err`, hint && `${id}Hint`].filter(Boolean).join(" ") || undefined;
-  const goTo = (id: string) => (ev: React.MouseEvent) => { ev.preventDefault(); const el = scroll.current?.querySelector<HTMLElement>(`#${id}`); el?.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" }); el?.focus({ preventScroll: true }); };
+  /* glitch check 25 Dec: scroll only the page's own scroller; scrollIntoView also moved the window around it (in the
+   * preview the frame header slid under the Demo bar) */
+  const scrollInside = (el: HTMLElement | null | undefined, block: "start" | "center") => {
+    const sc = scroll.current, behavior = still ? "auto" : "smooth";
+    if (!el) return;
+    if (!sc || sc.scrollHeight <= sc.clientHeight) return el.scrollIntoView({ block, behavior });
+    /* the preview draws the page scaled, so screen pixels are turned back into the scroller's own */
+    const r = el.getBoundingClientRect(), box = sc.getBoundingClientRect(), k = box.height / (sc.offsetHeight || box.height) || 1;
+    sc.scrollTo({ top: sc.scrollTop + (r.top - box.top - (block === "center" ? (box.height - r.height) / 2 : 0)) / k - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0), behavior });
+  };
+  const goTo = (id: string) => (ev: React.MouseEvent) => { ev.preventDefault(); const el = scroll.current?.querySelector<HTMLElement>(`#${id}`); scrollInside(el, "center"); el?.focus({ preventScroll: true }); };
 
   const st = who === "student";
   const formFields = (
@@ -364,7 +382,7 @@ function useInterest({ state = "page", lang: lang0 = "en", dev, compact, onJoin,
       </fieldset>
       {st && <p className="rounded-[10px] bg-[#fdf1de] px-[10px] py-2">{t("We'll message your parent, not you. Ask them first.", "Kami akan menghubungi orang tuamu, bukan kamu. Tanyakan dulu ke mereka.")}</p>}
       {field("inName", st ? t("Your parent's name", "Nama orang tuamu") : t("Your name", "Nama Anda"),
-        <input ref={nameIn} id="inName" name="name" type="text" autoComplete="name" required aria-required="true" value={name} onChange={(e) => typed(setName)(e.target.value)} aria-describedby={desc("inName", err.name)} aria-invalid={!!err.name} />, err.name)}
+        <input ref={nameIn} id="inName" name="name" type="text" autoComplete="name" maxLength={80} required aria-required="true" value={name} onChange={(e) => typed(setName)(e.target.value)} aria-describedby={desc("inName", err.name)} aria-invalid={!!err.name} />, err.name)}
       {field("inWa", st ? t("Your parent's WhatsApp number", "Nomor WhatsApp orang tuamu") : t("WhatsApp number", "Nomor WhatsApp"),
         <input id="inWa" name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" required aria-required="true" placeholder="+62 812 3456 7890" value={wa} onChange={(e) => typed(setWa)(e.target.value)} aria-describedby={desc("inWa", err.wa, true)} aria-invalid={!!err.wa} />,
         err.wa, t("We send the alert and updates here.", "Pengingat dan kabar terbaru kami kirim ke sini."))}
@@ -394,12 +412,12 @@ function useInterest({ state = "page", lang: lang0 = "en", dev, compact, onJoin,
       {/* // NEW (F-023): the send failed (no network, server error). Nothing was saved; the answers stay. */}
       {sendErr && (
         <p role="alert" className="rounded-[12px] border-2 border-[#a3291d] bg-[#fdecea] p-3 text-[15px] leading-[1.45] font-semibold text-[#7d1f16]">
-          {t("Could not send. Check your internet connection, then press Join the list again.", "Gagal mengirim. Periksa koneksi internet Anda, lalu tekan Daftar sekarang lagi.")}
+          {t("Could not send. Check your internet connection, then press Join the list again.", "Gagal mengirim. Periksa koneksi internet Anda, lalu tekan Gabung daftar tunggu lagi.")}
         </p>
       )}
       {/* while joining the button keeps focus (aria-disabled, not disabled) and the live line says what is happening (F-034) */}
       <button type="submit" className={`${C.btnBig} aria-disabled:cursor-progress`} aria-disabled={sending || undefined}>
-        {sending ? <><span className="h-4 w-4 rounded-full border-[3px] border-[rgba(251,250,247,.4)] border-t-[#fbfaf7] animate-[li-pvspin_.8s_linear_infinite] motion-reduce:animate-none" aria-hidden="true" />{t("Joining…", "Mendaftar…")}</> : <>{t("Join the list", "Daftar sekarang")}<Arrow /></>}
+        {sending ? <><span className="h-4 w-4 rounded-full border-[3px] border-[rgba(251,250,247,.4)] border-t-[#fbfaf7] animate-[li-pvspin_.8s_linear_infinite] motion-reduce:animate-none" aria-hidden="true" />{t("Joining…", "Mendaftar…")}</> : <>{t("Join the list", "Gabung daftar tunggu")}<Arrow /></>}
       </button>
       <span className="sr-only" role="status" aria-live="polite">{sending ? t("Joining…", "Mendaftar…") : ""}</span>
       <span className="text-center text-[14px] leading-[1.45] text-[#4e6667]">{t("We only use this for the alert and a few updates about the early version on WhatsApp. Reply STOP any time.", "Kami hanya memakai ini untuk pengingat dan beberapa kabar tentang versi awal lewat WhatsApp. Balas STOP kapan saja.")}</span>
@@ -423,7 +441,7 @@ function useInterest({ state = "page", lang: lang0 = "en", dev, compact, onJoin,
   );
 
   const toForm = () => {
-    formBox.current?.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+    scrollInside(formBox.current, "start");
     nameIn.current?.focus({ preventScroll: true });
   };
   const toCheck = () => onAction?.("short-check");
@@ -437,21 +455,21 @@ function useInterest({ state = "page", lang: lang0 = "en", dev, compact, onJoin,
         <Logo />{langSwitch}
         <button type="button" className={C.sign} onClick={toSignIn}>{t("Sign in", "Masuk")}</button>
         {/* phone: the header Join steps aside while the bottom join bar shows, so there is one at a time (F-026) */}
-        {!bar && <button type="button" className={`${btn("main", "sm")} px-3 in-[.in-desk]:px-4`} onClick={toForm}><span className="in-[.in-desk]:hidden">{t("Join", "Daftar")}</span><span className="hidden in-[.in-desk]:inline">{t("Join the list", "Daftar sekarang")}</span></button>}
+        {!bar && <button type="button" className={`${btn("main", "sm")} px-3 in-[.in-desk]:px-4`} onClick={toForm}><span className="in-[.in-desk]:hidden">{t("Join", "Gabung")}</span><span className="hidden in-[.in-desk]:inline">{t("Join the list", "Gabung daftar tunggu")}</span></button>}
       </div></header>
       <PageMain className="flex flex-col">
         <div ref={heroBox}><Hero t={t} lang={lang} full={closed} onJoin={toForm} onCheck={toCheck} /></div>
-        <BelowHero t={t} lang={lang} onJoin={toForm} onCheck={toCheck} onPrivacy={openSheet} onMentors={mentors ? () => onAction?.("mentors") : undefined}
+        <BelowHero t={t} lang={lang} onJoin={toForm} onCheck={toCheck} onPrivacy={openSheet}
           onWhatsApp={() => setToast(t("In the real page this opens WhatsApp with the alumnus.", "Di halaman asli, ini membuka WhatsApp dengan alumni."))}
           form={<div ref={formBox} className="scroll-mt-20">{form}</div>} />
       </PageMain>
-      <FooterV4 t={t} onPrivacy={openSheet} onSignIn={toSignIn} onCheck={toCheck} onCanApply={() => onAction?.(lang === "id" ? "can-apply:id" : "can-apply")} />
+      <FooterV4 t={t} lang={lang} onPrivacy={openSheet} onSignIn={toSignIn} onCheck={toCheck} />
       {/* phone: the slim join bar, sticky to the bottom of the page's own scroll box (zero height, so it takes no room) */}
       <div className="sticky bottom-0 z-[3] h-0 in-[.in-desk]:hidden">
         {/* 20 Dec 2026 (Alvaro: "it's not really floating, there's background around it"): no cream band any more,
             just the button floating over the page, with a soft shadow so it still reads on the dark sections */}
         <div className={`pointer-events-none absolute inset-x-0 bottom-0 px-4 pb-[max(16px,calc(env(safe-area-inset-bottom)+8px))] transition-[translate,opacity] duration-200 ease-out motion-reduce:transition-none ${bar ? "translate-y-0 opacity-100" : "translate-y-[calc(100%+8px)] opacity-0"}`} aria-hidden={!bar}>
-          <button type="button" tabIndex={bar ? 0 : -1} className={`${CTA} w-full shadow-[0_4px_0_#0a2a2c,0_12px_28px_rgba(10,42,44,.28)] ${bar ? "pointer-events-auto" : ""}`} onClick={toForm}>{t("Join the list", "Daftar sekarang")}<Arrow /></button>
+          <button type="button" tabIndex={bar ? 0 : -1} className={`${CTA} w-full shadow-[0_4px_0_#0a2a2c,0_12px_28px_rgba(10,42,44,.28)] ${bar ? "pointer-events-auto" : ""}`} onClick={toForm}>{t("Join the list", "Gabung daftar tunggu")}<Arrow /></button>
         </div>
       </div>
     </>
@@ -472,10 +490,10 @@ function useInterest({ state = "page", lang: lang0 = "en", dev, compact, onJoin,
       <header className={C.head}><div><Logo />{langSwitch}</div></header>
       <PageMain className={C.thx}>
         <ThanksScene t={t} />
-        <h1 ref={thxH1} tabIndex={-1} className={`${C.thxH1} focus:outline-none`}>{already ? t("You're already on the list", "Anda sudah terdaftar") : first ? t(`You're on the list, ${first}!`, `Anda sudah terdaftar, ${first}!`) : t("You're on the list!", "Anda sudah terdaftar!")}</h1>
+        <h1 ref={thxH1} tabIndex={-1} className={`${C.thxH1} [overflow-wrap:anywhere] focus:outline-none`}>{already ? t("You're already on the list", "Anda sudah terdaftar") : first ? t(`You're on the list, ${first}!`, `Anda sudah terdaftar, ${first}!`) : t("You're on the list!", "Anda sudah terdaftar!")}</h1>
         <p>{already
-          ? <>{t("No need to join again. We'll WhatsApp ", "Tidak perlu mendaftar lagi. Kami akan mengirim WhatsApp ke ")}{masked}{t(" when MOE opens 2027 registration.", " saat MOE membuka pendaftaran 2027.")}</>
-          : <>{t("We just sent a hello on WhatsApp to ", "Kami baru saja mengirim sapaan lewat WhatsApp ke ")}{masked}{t(". The checklist is in that message, and the alert comes the day MOE opens 2027 registration.", ". Daftar periksa ada di pesan itu, dan pengingat datang di hari MOE membuka pendaftaran 2027.")}</>}</p>
+          ? <>{t("No need to join again. We'll WhatsApp ", "Tidak perlu mendaftar lagi. Kami akan mengirim WhatsApp ke ")}{masked}{t(" with the checklist and the reminders before the 22 February deadline and the April test.", " berisi daftar periksa dan pengingat sebelum batas pendaftaran 22 Februari dan tes bulan April.")}</>
+          : <>{t("We'll WhatsApp ", "Kami akan mengirim WhatsApp ke ")}{masked}{t(" with the one-page checklist, then remind you before the 22 February deadline and the April test.", " berisi daftar periksa satu halaman, lalu mengingatkan Anda sebelum batas pendaftaran 22 Februari dan tes bulan April.")}</>}</p>
         {!already && early && fullAtJoin && (
           <p>{t("The first group of the early version is full. We'll WhatsApp you when the next group opens.", "Grup pertama versi awal sudah penuh. Kami akan mengabari lewat WhatsApp saat grup berikutnya dibuka.")}</p>
         )}
@@ -490,7 +508,7 @@ function useInterest({ state = "page", lang: lang0 = "en", dev, compact, onJoin,
           <p className="m-0 text-[16px] leading-[1.55] text-[#4e6667]">{t("Know another family preparing for the test? Send them the link.", "Kenal keluarga lain yang sedang bersiap untuk tes? Kirimkan tautannya.")}</p>
           {shareBtns}
         </div>
-        <p>{t("Wrong number? Reply to our WhatsApp message and we'll fix it. Reply STOP any time to stop.", "Nomor salah? Balas pesan WhatsApp kami dan kami akan memperbaikinya. Balas STOP kapan saja untuk berhenti.")}</p>
+        <p>{t("Wrong number? Fill in the form again with the right one. Reply STOP to any of our messages to stop.", "Nomor salah? Isi formulirnya lagi dengan nomor yang benar. Balas STOP di pesan kami mana pun untuk berhenti.")}</p>
         <button type="button" className={`${C.link} self-start`} onClick={() => { setScr("page"); setErr({}); }}>{t("Back to the page", "Kembali ke halaman")}</button>
       </PageMain>
     </>
@@ -498,12 +516,12 @@ function useInterest({ state = "page", lang: lang0 = "en", dev, compact, onJoin,
 
   /* placeholders go through V like every other one on the page, so they show as dashed gold chips (F-092) */
   const privRows: [string, ReactNode][] = [
-    [t("Who we are", "Siapa kami"), <>{t("NextScholar, a practice platform for the ASEAN Scholarship, run by ASEAN scholars at NUS. Contact: ", "NextScholar, platform latihan untuk Beasiswa ASEAN, dijalankan oleh penerima beasiswa ASEAN di NUS. Kontak: ")}<V v="[EMAIL]" />.</>],
+    [t("Who we are", "Siapa kami"), <>{t("NextScholar, a practice platform for the ASEAN Scholarship, run by ASEAN scholars at NUS. Contact: ", "NextScholar, platform latihan untuk Beasiswa ASEAN, dijalankan oleh penerima Beasiswa ASEAN di NUS. Kontak: ")}nextscholar1@gmail.com.</>],
     [t("What we collect", "Data yang kami kumpulkan"), t("The parent's name and WhatsApp number, the child's grade, whether a parent or student filled in the form, whether you'd like to try the early version, the date you agreed, and which link brought you (for example Instagram).", "Nama dan nomor WhatsApp orang tua, kelas anak, apakah formulir diisi orang tua atau siswa, apakah Anda ingin mencoba versi awal, tanggal Anda setuju, dan tautan yang membawa Anda (misalnya Instagram).")],
-    [t("Why", "Untuk apa"), t("To send the 2027 registration alert and checklist, 3 to 5 messages about the early version and launch, and to offer you a place in the early version if you asked for one.", "Untuk mengirim pengingat pendaftaran 2027 dan daftar periksa, 3 sampai 5 pesan tentang versi awal dan peluncuran, serta menawarkan tempat di versi awal jika Anda memintanya.")],
-    [t("Who sees it", "Siapa yang melihat"), <>{t("Only the NextScholar team. We never sell it or share it with schools, MOE or other companies. ", "Hanya tim NextScholar. Kami tidak pernah menjual atau membagikannya ke sekolah, MOE, atau perusahaan lain. ")}<V v={t("[FORM TOOL]", "[ALAT FORMULIR]")} />{t(" stores it for us.", " menyimpannya untuk kami.")}</>],
+    [t("Why", "Untuk apa"), t("To send the checklist, reminders before the 2027 application deadline and the test, 3 to 5 messages about the early version and launch, and to offer you a place in the early version if you asked for one.", "Untuk mengirim daftar periksa, pengingat sebelum batas pendaftaran 2027 dan tes, 3 sampai 5 pesan tentang versi awal dan peluncuran, serta menawarkan tempat di versi awal jika Anda memintanya.")],
+    [t("Who sees it", "Siapa yang melihat"), <>{t("Only the NextScholar team. We never sell it or share it with schools, MOE or other companies. ", "Hanya tim NextScholar. Kami tidak pernah menjual atau membagikannya ke sekolah, MOE, atau perusahaan lain. ")}{t("Our hosting providers store it for us.", "Data disimpan di server penyedia hosting kami.")}</>],
     [t("Children", "Anak-anak"), t("We ask for the parent's contact, not the child's. A student who fills this in confirms their parent knows and agrees.", "Kami meminta kontak orang tua, bukan anak. Siswa yang mengisi formulir ini menyatakan orang tuanya tahu dan setuju.")],
-    [t("How long", "Berapa lama"), t("Until the 2027 selection test is over. Then we delete it, unless you join NextScholar.", "Sampai tes seleksi 2027 selesai. Setelah itu kami hapus, kecuali Anda bergabung dengan NextScholar.")],
+    [t("How long", "Berapa lama"), t("Until we invite you, or for 12 months after you join, whichever comes first. Then we delete it from the list.", "Sampai kami mengundang Anda, atau paling lama 12 bulan sejak Anda mendaftar, mana yang lebih dulu. Setelah itu kami hapus dari daftar.")],
     [t("Your choices", "Pilihan Anda"), t("Reply STOP to any message to stop. Ask us any time to see, fix or delete your details, and we'll do it within 7 days.", "Balas STOP di pesan mana pun untuk berhenti. Minta kapan saja untuk melihat, memperbaiki, atau menghapus data Anda, dan kami lakukan dalam 7 hari.")],
   ];
   /* privacy sheet (F-039): the scrim fades and the sheet rises (phone) or grows (computer) in 220 ms, exits in 160 ms;
@@ -513,8 +531,8 @@ function useInterest({ state = "page", lang: lang0 = "en", dev, compact, onJoin,
     <div className={`absolute inset-0 z-[6] flex items-end justify-center bg-[rgba(10,42,44,.45)] transition-opacity starting:opacity-0 ${EASE} in-[.in-desk]:items-center ${sheetOut ? "opacity-0 duration-[160ms]" : "opacity-100 duration-[220ms]"}`}
       role="dialog" aria-modal="true" aria-labelledby="inPrivTitle" onClick={(e) => { if (e.target === e.currentTarget) closeSheet(); }}>
       <div ref={sheetBox} onKeyDown={trapTab} onClick={(e) => e.stopPropagation()} className={`box-border flex max-h-[88%] w-full max-w-[560px] flex-col gap-3 overflow-y-auto overscroll-contain rounded-t-[24px] bg-[#fffaf0] p-6 font-[Figtree,sans-serif] text-[#0f3d40] transition-[translate,scale] starting:translate-y-6 in-[.in-desk]:rounded-[24px] in-[.in-desk]:starting:translate-y-0 in-[.in-desk]:starting:scale-[.97] ${EASE} ${sheetOut ? "translate-y-6 duration-[160ms] in-[.in-desk]:translate-y-0 in-[.in-desk]:scale-[.97]" : "duration-[220ms]"}`}>
-        <div className={C.rowSp}><b className={C.h3} id="inPrivTitle">{t("Privacy notice", "Pemberitahuan privasi")}</b><button type="button" ref={sheetClose} className={`h-11 w-11 cursor-pointer rounded-full bg-[#f2f0e9] text-[22px] text-[#0f3d40] ${FOCUS}`} aria-label={t("Close", "Tutup")} onClick={closeSheet}>×</button></div>
-        <span className={C.small}>{t("Updated 30 October 2026. Short and plain on purpose.", "Diperbarui 30 Oktober 2026. Sengaja singkat dan jelas.")}</span>
+        <div className={C.rowSp}><b className={C.h3} id="inPrivTitle">{t("Privacy notice", "Kebijakan privasi")}</b><button type="button" ref={sheetClose} className={`h-11 w-11 cursor-pointer rounded-full bg-[#f2f0e9] text-[22px] text-[#0f3d40] ${FOCUS}`} aria-label={t("Close", "Tutup")} onClick={closeSheet}>×</button></div>
+        <span className={C.small}>{t("Updated 25 December 2026. Short and plain on purpose.", "Diperbarui 25 Desember 2026. Sengaja singkat dan jelas.")}</span>
         <dl className="m-0 flex flex-col gap-1 [&_dd]:m-0 [&_dd]:text-[15px] [&_dd]:leading-[1.5] [&_dd]:text-[#4e6667] [&_dt]:mt-2 [&_dt]:text-[15px] [&_dt]:font-bold">{privRows.map(([d, x]) => <div key={d} style={{ display: "contents" }}><dt>{d}</dt><dd>{x}</dd></div>)}</dl>
         <button type="button" className={C.btn} onClick={closeSheet}>{t("Got it", "Mengerti")}</button>
       </div>
