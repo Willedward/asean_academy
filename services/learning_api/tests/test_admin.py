@@ -106,8 +106,9 @@ class FakeBetaOperationsRepository:
             },
         }
 
-    def audit_events(self, *, limit):
+    def audit_events(self, *, limit, include_payments=False):
         assert limit <= 200
+        self.audit_included_payments = include_payments
         return {
             "events": [
                 {
@@ -230,8 +231,8 @@ def test_admin_audit_accepts_tutor_conversation_events():
     app, repository = application()
     original_audit_events = repository.audit_events
 
-    def audit_events(*, limit):
-        result = original_audit_events(limit=limit)
+    def audit_events(*, limit, include_payments=False):
+        result = original_audit_events(limit=limit, include_payments=include_payments)
         base = result["events"][0]
         return {
             "events": [
@@ -247,6 +248,21 @@ def test_admin_audit_accepts_tutor_conversation_events():
         "tutor_evaluation_conversation_created",
         "tutor_evaluation_conversation_turn_created",
     ]
+
+
+def test_audit_history_hides_payment_rows_from_content_admins():
+    app, repository = application()
+
+    content = request(app, "GET", "/api/v1/admin/audit-events", "admin-token")
+    assert content.status_code == 200
+    assert repository.audit_included_payments is False
+
+    repository.role_for = lambda learner_id: (
+        "academic_admin" if learner_id == ADMIN_ID else "student"
+    )
+    academic = request(app, "GET", "/api/v1/admin/audit-events", "admin-token")
+    assert academic.status_code == 200
+    assert repository.audit_included_payments is True
 
 
 def test_only_academic_admin_can_view_deployment_status():

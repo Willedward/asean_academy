@@ -363,8 +363,11 @@ async def audit_events(
     repository: BetaOperationsRepositoryDependency,
     limit: int = Query(default=50, ge=1, le=200),
 ) -> AuditEventListResponse:
-    del administrator
-    return _safe(lambda: repository.audit_events(limit=limit))
+    # Payment rows carry notes and references; only academic admins may see them.
+    include_payments = administrator.role == "academic_admin"
+    return _safe(
+        lambda: repository.audit_events(limit=limit, include_payments=include_payments)
+    )
 
 
 @router.post(

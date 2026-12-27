@@ -235,6 +235,15 @@ def test_status_transitions(world):
     refund_event = next(event for event in history if event["event_type"] == "payment_refund")
     assert refund_event["metadata"]["payment_reference"] == refunded["reference"]
     assert refund_event["metadata"]["note"] == "Paid twice."
+    # Content admins see the audit history, but never the payment rows.
+    world["as_user"](app, "content")
+    content_history = request(app, "GET", "/api/v1/admin/audit-events?limit=200")
+    assert content_history.status_code == 200
+    assert not [event for event in content_history.json()["events"]
+                if event["event_type"].startswith("payment_")]
+    assert "Paid twice." not in content_history.text
+    assert refunded["reference"] not in content_history.text
+    world["as_user"](app, "staff")
     assert request(app, "POST", "/api/v1/payments/status/screenshot",
                    json={"token": token, "screenshot": image()}).status_code == 409
 
