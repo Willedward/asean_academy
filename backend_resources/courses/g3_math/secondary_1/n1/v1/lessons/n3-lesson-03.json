@@ -1,125 +1,292 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "n3-lesson-03",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n3",
   "position": 3,
   "status": "draft",
   "title": "Percentages greater than 100%",
-  "summary": "Interpret and calculate percentages above 100%, including chained percentage relationships between three quantities.",
+  "summary": "Understand and calculate percentages greater than 100%, change percentages into multipliers, reverse a \"percentage of\" statement, and link three quantities by multiplying multipliers, all by hand.",
   "outcomes": [
     "3.3"
   ],
   "prerequisite_lessons": [
     "n3-lesson-02"
   ],
-  "estimated_minutes": 35,
+  "estimated_minutes": 55,
   "objectives": [
-    "Interpret a percentage greater than 100% as a quantity larger than its reference.",
-    "Convert percentages to multipliers and back to percentages.",
-    "Combine chained percentage relationships by multiplying their multipliers."
+    "Explain what a percentage greater than 100% means, and when it is possible.",
+    "Express one quantity as a percentage of a smaller one, after changing to the same unit or finding a total first, and find a percentage greater than 100% of an amount.",
+    "Change percentages into multipliers, reverse a statement such as \"A is 125% of B\", and link three quantities by multiplying the multipliers."
   ],
   "mastery_policy_key": "n3-default-v1",
   "sections": [
     {
-      "stable_key": "greater-than-one-hundred",
+      "stable_key": "n3-03-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Percentages above 100% are valid",
+      "title": "Key ideas: what more than 100% means",
       "blocks": [
         {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
           "type": "text",
-          "text": "100% means one complete reference quantity. Therefore 140% means "
+          "text": " means the whole reference amount, one time. So a percentage greater than "
         },
         {
           "type": "inline_math",
-          "latex": "1.4"
+          "latex": "100\\%"
         },
         {
           "type": "text",
-          "text": " times the reference, and 250% means "
+          "text": " means more than the reference.\n• "
         },
         {
           "type": "inline_math",
-          "latex": "2.5"
+          "latex": "150\\%"
         },
         {
           "type": "text",
-          "text": " times the reference. A percentage above 100% is valid whenever the compared quantity is larger than the reference."
+          "text": " of an amount is the amount and half of it again: 1.5 times the amount.\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "200\\%"
+        },
+        {
+          "type": "text",
+          "text": " of an amount is 2 times the amount.\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "250\\%"
+        },
+        {
+          "type": "text",
+          "text": " of an amount is 2.5 times the amount.\n\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n3-lesson-03-reading"
+        },
+        {
+          "type": "text",
+          "text": "Putri's reading target is 80 pages. She reads 120 pages. As a percentage of her target:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{120}{80} \\times 100\\% = \\frac{3}{2} \\times 100\\% = 150\\%"
+        },
+        {
+          "type": "text",
+          "text": "The bar for \"Read\" is one and a half times the bar for \"Target\".\n\nTwo ways to say the same thing: 120 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150\\%"
+        },
+        {
+          "type": "text",
+          "text": " of 80, and 120 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50\\%"
+        },
+        {
+          "type": "text",
+          "text": " more than 80. \"Percentage of\" includes the whole "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": ". \"Percentage more\" is only the extra part: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150\\% - 100\\% = 50\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWhen is more than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": " possible? When we compare with a reference, the other amount can be bigger. Sales can be "
+        },
+        {
+          "type": "inline_math",
+          "latex": "130\\%"
+        },
+        {
+          "type": "text",
+          "text": " of last year's sales. But a part of a whole cannot be more than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": " of that whole. \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "130\\%"
+        },
+        {
+          "type": "text",
+          "text": " of the class passed\" is impossible."
         }
       ]
     },
     {
-      "stable_key": "percentage-multipliers",
+      "stable_key": "n3-03-multipliers",
       "position": 2,
       "type": "explanation",
-      "title": "Use multipliers for chained relationships",
+      "title": "Percentages as multipliers",
       "blocks": [
         {
           "type": "text",
-          "text": "Convert a percentage p% to the multiplier "
+          "text": "\"Of\" means multiply. To find a percentage of an amount, change the percentage into a decimal or a fraction first. Divide by 100."
         },
         {
-          "type": "inline_math",
-          "latex": "\\frac{p}{100}"
+          "type": "display_math",
+          "latex": "\\begin{array}{c|c|c} \\text{percentage} & \\text{multiplier} & \\text{as a fraction} \\\\ \\hline 100\\% & 1 & 1 \\\\ 150\\% & 1.5 & \\frac{3}{2} \\\\ 125\\% & 1.25 & \\frac{5}{4} \\\\ 120\\% & 1.2 & \\frac{6}{5} \\\\ 250\\% & 2.5 & \\frac{5}{2} \\\\ 105\\% & 1.05 & \\frac{21}{20} \\\\ 80\\% & 0.8 & \\frac{4}{5} \\end{array}"
         },
         {
           "type": "text",
-          "text": ". If A is 150% of B and B is 80% of C, multiply 1.5 by 0.8 to compare A directly with C."
+          "text": "For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150\\%"
+        },
+        {
+          "type": "text",
+          "text": " of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60 = 1.5 \\times 60 = 90"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWhy a multiplier helps: \"A is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30\\%"
+        },
+        {
+          "type": "text",
+          "text": " more than B\" means A is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\% + 30\\% = 130\\%"
+        },
+        {
+          "type": "text",
+          "text": " of B. So A "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 1.3 \\times"
+        },
+        {
+          "type": "text",
+          "text": " B. \"A is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\%"
+        },
+        {
+          "type": "text",
+          "text": " less than B\" means A is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "80\\%"
+        },
+        {
+          "type": "text",
+          "text": " of B, so A "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 0.8 \\times"
+        },
+        {
+          "type": "text",
+          "text": " B.\n\nBy hand, split the multiplier: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.75 \\times 48 = 48 + 0.75 \\times 48 = 48 + 36 = 84"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
-      "stable_key": "greater-percentage-example",
+      "stable_key": "n3-03-method",
       "position": 3,
-      "type": "worked_example",
-      "title": "Worked example: calculate more than 100%",
-      "prompt": [
+      "type": "explanation",
+      "title": "A method that works every time: more than 100%",
+      "blocks": [
         {
           "type": "text",
-          "text": "Express 108 as a percentage of 80."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Use 80 as the reference."
-            },
-            {
-              "type": "display_math",
-              "latex": "\\frac{108}{80}\\times100\\%"
-            }
-          ]
+          "text": "Step 1. Find the reference. It is the amount after \"of\" (or after \"than\").\nStep 2. Change both quantities into the same unit. Find any total first.\nStep 3. Write "
         },
         {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Calculate the quotient."
-            },
-            {
-              "type": "display_math",
-              "latex": "1.35\\times100\\%=135\\%"
-            }
-          ]
+          "type": "inline_math",
+          "latex": "\\frac{\\text{amount}}{\\text{reference}} \\times 100\\%"
+        },
+        {
+          "type": "text",
+          "text": " and simplify.\nStep 4. To find a percentage of an amount, change the percentage into a multiplier, then multiply.\nStep 5. Check: if the amount is bigger than the reference, the answer must be more than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Check backwards with the multiplier."
         }
-      ],
-      "verification_note": "108 is more than 80, so the answer must be more than 100%; and 80 × 1.35 = 108."
+      ]
     },
     {
-      "stable_key": "chained-percentage-example",
+      "stable_key": "n3-03-example-1",
       "position": 4,
       "type": "worked_example",
-      "title": "Worked example: chain two percentages",
+      "title": "Example 1 (basic): more than 100%",
       "prompt": [
         {
           "type": "text",
-          "text": "A is 150% of B, and B is 80% of C. Express A as a percentage of C."
+          "text": "Answer both parts.\n(a) Express 63 as a percentage of 45.\n(b) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "175\\%"
+        },
+        {
+          "type": "text",
+          "text": " of 48."
         }
       ],
       "steps": [
@@ -128,11 +295,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Write each relationship as a multiplier."
+              "text": "(a) The reference is 45, the number after \"of\". Cancel the fraction by 9."
             },
             {
               "type": "display_math",
-              "latex": "A=1.5B,\\quad B=0.8C"
+              "latex": "\\frac{63}{45} = \\frac{7}{5} = \\frac{140}{100} = 140\\%"
+            },
+            {
+              "type": "text",
+              "text": "Why more than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100\\%"
+            },
+            {
+              "type": "text",
+              "text": ": 63 is bigger than 45, its reference."
             }
           ]
         },
@@ -141,26 +320,42 @@
           "content": [
             {
               "type": "text",
-              "text": "Substitute and multiply."
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "175\\% = 1.75"
+            },
+            {
+              "type": "text",
+              "text": ". Split it: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.75 = 1 + 0.75"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "A=1.5(0.8C)=1.2C=120\\%\\text{ of }C"
+              "latex": "1.75 \\times 48 = 48 + \\frac{3}{4} \\times 48 = 48 + 36 = 84"
             }
           ]
         }
       ],
-      "verification_note": "Using C = 100 gives B = 80 and A = 120, confirming 120%."
+      "verification_note": "(a) 140% of 45 = 1.4 × 45 = 45 + 18 = 63. The amount comes back. (b) 84 is 48 and three quarters of 48 again. It is a little less than 2 × 48 = 96, as 175% is a little less than 200%."
     },
     {
       "stable_key": "greater-percentage-recall",
       "position": 5,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: more than 100%",
       "prompt": [
         {
           "type": "text",
-          "text": "Express 78 as a percentage of 60."
+          "text": "Express 117 as a percentage of 90. Enter the number. You may type the % sign, for example 25 or 25%."
         }
       ],
       "response": {
@@ -183,30 +378,1922 @@
       "feedback": [
         {
           "type": "text",
-          "text": "78 divided by 60 is 1.3, which is 130%."
+          "text": "The reference is 90. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{117}{90} = \\frac{13}{10}"
+        },
+        {
+          "type": "text",
+          "text": " (divide the top and the bottom by 9). So the percentage is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{13}{10} \\times 100\\% = 130\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.3 \\times 90 = 90 + 27 = 117"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 30%, which is how much more 117 is than 90, not 117 as a percentage of 90. Another is about 76.9%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{90}{117}"
+        },
+        {
+          "type": "text",
+          "text": ", which puts the reference on top."
         }
       ]
     },
     {
-      "stable_key": "greater-percentage-summary",
+      "stable_key": "n3-03-units-totals",
       "position": 6,
-      "type": "summary",
-      "title": "Method checklist",
+      "type": "explanation",
+      "title": "Units and totals first",
       "blocks": [
         {
           "type": "text",
-          "text": "Treat 100% as a multiplier of 1. Convert percentages to decimal multipliers, multiply when relationships are chained, then convert the final multiplier back to a percentage."
+          "text": "As in Lesson 1, both quantities must be in the same unit. Change the bigger unit into the smaller one."
+        },
+        {
+          "type": "display_math",
+          "latex": "1.5 \\text{ kg} = 1500 \\text{ g}, \\qquad 1.16 \\text{ m} = 116 \\text{ cm}"
+        },
+        {
+          "type": "text",
+          "text": "Sometimes the amount is a total. Add the pieces first, then compare the total with the reference.\n\nWhy: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1.5}{600}"
+        },
+        {
+          "type": "text",
+          "text": " compares kilograms with grams. It gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.25\\%"
+        },
+        {
+          "type": "text",
+          "text": ", which is far too small. In grams, 1500 g as a percentage of 600 g is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1500}{600} \\times 100\\% = 250\\%"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-03-example-2",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 2: different units and a total",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) A recipe makes 600 g of rice. Ibu Sari cooks 1.5 kg of rice. Express the mass she cooks as a percentage of the recipe.\n(b) A shop's target is 200 bags a week. It sells 96 bags from Monday to Wednesday and 134 bags from Thursday to Sunday. Express the bags sold as a percentage of the target."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Change to grams: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.5 \\text{ kg} = 1500 \\text{ g}"
+            },
+            {
+              "type": "text",
+              "text": ". The reference is the recipe, 600 g."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{1500}{600} = \\frac{15}{6} = \\frac{5}{2} = 250\\%"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Find the total first: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "96 + 134 = 230"
+            },
+            {
+              "type": "text",
+              "text": " bags. The reference is the target, 200 bags."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{230}{200} = \\frac{115}{100} = 115\\%"
+            },
+            {
+              "type": "text",
+              "text": "Why add first: the question compares the bags sold in the whole week with the target, not each part of the week."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 250% of 600 g = 2.5 × 600 = 1500 g, which is 1.5 kg. (b) 115% of 200 = 200 + 30 = 230 bags. The shop sold 30 bags more than the target, which is 15% more."
+    },
+    {
+      "stable_key": "n3-03-check-units",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: centimetres and metres",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A plant was 80 cm tall. Now it is 1.16 m tall. Express its height now as a percentage of its height before. Enter the number. You may type the % sign, for example 25 or 25%."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "145",
+        "canonical_latex": "145\\%",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%",
+            "percent"
+          ],
+          "required": true
+        }
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "1.16 \\text{ m} = 116 \\text{ cm}"
+        },
+        {
+          "type": "text",
+          "text": ". The reference is the height before, 80 cm. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{116}{80} = \\frac{29}{20} = \\frac{145}{100} = 145\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.45 \\times 80 = 80 + 36 = 116"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 45%, which is only the increase. Another is 1.45%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1.16}{80}"
+        },
+        {
+          "type": "text",
+          "text": ", which mixes metres and centimetres."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-03-reverse",
+      "position": 9,
+      "type": "explanation",
+      "title": "Reverse a \"percentage of\" statement",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "\"A is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "125\\%"
+        },
+        {
+          "type": "text",
+          "text": " of B\" compares A with B. What is B as a percentage of A?\n\nChoose 100 for the reference, as in Lesson 2: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B = 100"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = 125"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{B}{A} = \\frac{100}{125} = \\frac{4}{5} = 80\\%"
+        },
+        {
+          "type": "text",
+          "text": "So B is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "80\\%"
+        },
+        {
+          "type": "text",
+          "text": " of A. It is not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\% - 25\\% = 75\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWith multipliers: A "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= \\frac{5}{4} \\times"
+        },
+        {
+          "type": "text",
+          "text": " B, so B "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= \\frac{4}{5} \\times"
+        },
+        {
+          "type": "text",
+          "text": " A. To reverse, turn the fraction upside down.\n\nWhy the answer is not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "75\\%"
+        },
+        {
+          "type": "text",
+          "text": ": the 25 extra is part of A. When A is the reference, the 25 is compared with 125, not with 100."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-03-example-3",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 3: reverse a statement",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The height of a tree is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "160\\%"
+        },
+        {
+          "type": "text",
+          "text": " of the height of a wall.\n(a) Express the height of the wall as a percentage of the height of the tree.\n(b) By what percentage is the wall shorter than the tree?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Choose the wall "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 100"
+            },
+            {
+              "type": "text",
+              "text": ", because the first sentence compares with the wall. Then the tree "
+            },
+            {
+              "type": "inline_math",
+              "latex": "= 160"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{100}{160} = \\frac{5}{8} = 62.5\\%"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{8} = 62.5\\%"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{8} = 12.5\\%"
+            },
+            {
+              "type": "text",
+              "text": " (Lesson 1), and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5 \\times 12.5 = 62.5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) \"Shorter than the tree\", so the reference is the tree, 160. The difference is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "160 - 100 = 60"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{60}{160} = \\frac{3}{8} = 37.5\\%"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Try real heights: a wall of 2.5 m and a tree of 1.6 × 2.5 = 4 m. Then 2.5 ÷ 4 = 0.625 = 62.5%, and (4 − 2.5) ÷ 4 = 1.5 ÷ 4 = 37.5%. Also 62.5% + 37.5% = 100%, as it must."
+    },
+    {
+      "stable_key": "n3-03-check-reverse",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: reverse a statement",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "M is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "120\\%"
+        },
+        {
+          "type": "text",
+          "text": " of N. Express N as a percentage of M. Give your answer correct to 1 decimal place. You may type a decimal point or a comma, for example 12.5 or 12,5, with or without the % sign."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "rounded_dp",
+        "canonical_answer": "83.3",
+        "canonical_latex": "83.3\\%",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": 1,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%",
+            "percent"
+          ],
+          "required": true
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Choose "
+        },
+        {
+          "type": "inline_math",
+          "latex": "N = 100"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "M = 120"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{100}{120} = \\frac{5}{6}"
+        },
+        {
+          "type": "text",
+          "text": ". By hand: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "500 \\div 6 = 83"
+        },
+        {
+          "type": "text",
+          "text": " remainder 2, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{5}{6} = 83.333\\ldots\\% \\approx 83.3\\%"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 80%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\% - 20\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Another is 83%, which is not to 1 decimal place."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-03-chain",
+      "position": 12,
+      "type": "explanation",
+      "title": "Three quantities: multiply the multipliers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "\"A is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150\\%"
+        },
+        {
+          "type": "text",
+          "text": " of B, and B is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "80\\%"
+        },
+        {
+          "type": "text",
+          "text": " of C.\" How does A compare with C?\n\nEach statement is a multiplier: A "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 1.5 \\times"
+        },
+        {
+          "type": "text",
+          "text": " B, and B "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 0.8 \\times"
+        },
+        {
+          "type": "text",
+          "text": " C. So A is 1.5 times 0.8 times C."
+        },
+        {
+          "type": "display_math",
+          "latex": "1.5 \\times 0.8 = \\frac{15 \\times 8}{100} = \\frac{120}{100} = 1.2, \\qquad \\text{so A is } 120\\% \\text{ of C}"
+        },
+        {
+          "type": "text",
+          "text": "Check by choosing 100 for C (Lesson 2). "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C = 100"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B = 80\\%"
+        },
+        {
+          "type": "text",
+          "text": " of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100 = 80"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = 150\\%"
+        },
+        {
+          "type": "text",
+          "text": " of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "80 = 120"
+        },
+        {
+          "type": "text",
+          "text": ". A is 120 when C is 100, so A is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "120\\%"
+        },
+        {
+          "type": "text",
+          "text": " of C.\n\nWhy we multiply and do not add: the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150\\%"
+        },
+        {
+          "type": "text",
+          "text": " is of B, and the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "80\\%"
+        },
+        {
+          "type": "text",
+          "text": " is of C. They have different references. Multiplying uses each reference in turn.\n\nStart with the quantity that nothing else is compared with. Here it is C."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-03-example-4",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 4: link three quantities",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "P is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "125\\%"
+        },
+        {
+          "type": "text",
+          "text": " of Q. Q is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "160\\%"
+        },
+        {
+          "type": "text",
+          "text": " of R.\n(a) Express P as a percentage of R.\n(b) By what percentage is P more than R?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Multiply the multipliers. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "125\\% = \\frac{5}{4}"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "160\\% = \\frac{8}{5}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{5}{4} \\times \\frac{8}{5} = \\frac{40}{20} = 2, \\qquad \\text{so P is } 200\\% \\text{ of R}"
+            },
+            {
+              "type": "text",
+              "text": "Why use fractions here: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{4} \\times \\frac{8}{5}"
+            },
+            {
+              "type": "text",
+              "text": " cancels easily. With decimals, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.25 \\times 1.6 = 2"
+            },
+            {
+              "type": "text",
+              "text": " too."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) P is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "200\\%"
+            },
+            {
+              "type": "text",
+              "text": " of R. The extra part is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "200\\% - 100\\% = 100\\%"
+            },
+            {
+              "type": "text",
+              "text": ". So P is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100\\%"
+            },
+            {
+              "type": "text",
+              "text": " more than R: P is double R."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Choose R = 100. Then Q = 160% of 100 = 160, and P = 125% of 160 = 160 + 40 = 200. So P is 200 when R is 100. That is 200%, and 100 more than R, which is 100% more."
+    },
+    {
+      "stable_key": "n3-03-check-chain",
+      "position": 14,
+      "type": "active_recall",
+      "title": "Quick check: link three quantities",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "80\\%"
+        },
+        {
+          "type": "text",
+          "text": " of B. B is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "175\\%"
+        },
+        {
+          "type": "text",
+          "text": " of C. Express A as a percentage of C. Enter the number. You may type the % sign, for example 25 or 25%."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "140",
+        "canonical_latex": "140\\%",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%",
+            "percent"
+          ],
+          "required": true
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Multiply the multipliers: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.8 \\times 1.75 = \\frac{8 \\times 175}{1000} = \\frac{1400}{1000} = 1.4"
+        },
+        {
+          "type": "text",
+          "text": ". So A is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "140\\%"
+        },
+        {
+          "type": "text",
+          "text": " of C. Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C = 100"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B = 175"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = 80\\%"
+        },
+        {
+          "type": "text",
+          "text": " of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "175 = 140"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 155%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "175\\% - 20\\%"
+        },
+        {
+          "type": "text",
+          "text": ", which subtracts percentages with different references. Another is 255%, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "80\\% + 175\\%"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-03-example-5",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 5: \"percentage of\" and \"percentage more\"",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Last year a school had 800 students. This year it has 920 students.\n(a) Express the number this year as a percentage of the number last year.\n(b) Find the percentage increase.\n(c) Next year the school expects "
+        },
+        {
+          "type": "inline_math",
+          "latex": "110\\%"
+        },
+        {
+          "type": "text",
+          "text": " of this year's number. How many students does it expect?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The reference is last year, 800."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{920}{800} = \\frac{92}{80} = \\frac{23}{20} = \\frac{115}{100} = 115\\%"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The increase is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "920 - 800 = 120"
+            },
+            {
+              "type": "text",
+              "text": ". Compare it with last year (Lesson 2)."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{120}{800} = \\frac{15}{100} = 15\\%"
+            },
+            {
+              "type": "text",
+              "text": "Why (a) and (b) differ by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100\\%"
+            },
+            {
+              "type": "text",
+              "text": ": (a) includes last year's whole "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100\\%"
+            },
+            {
+              "type": "text",
+              "text": ". (b) is only the extra part."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "110\\% = 1.1"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "1.1 \\times 920 = 920 + 92 = 1012 \\text{ students}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 115% of 800 = 800 + 120 = 920. (b) 15% of 800 = 80 + 40 = 120, the increase. (c) 10% of 920 is 92, so 110% is 920 + 92 = 1012. The number is a little more than 920, as 110% is a little more than 100%."
+    },
+    {
+      "stable_key": "n3-03-example-6",
+      "position": 16,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): two groups that both grow",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "At the start of the year, club A has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150\\%"
+        },
+        {
+          "type": "text",
+          "text": " as many members as club B. During the year, club A grows by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\%"
+        },
+        {
+          "type": "text",
+          "text": " and club B grows by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Express the new number in club A as a percentage of the new number in club B.\n(b) At the start, club A had 100 more members than club B. Find the new number of members in club B."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The numbers are unknown, so choose 100 units for club B at the start. Then club A has 150 units.\nClub A grows by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10\\%"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.1 \\times 150 = 165"
+            },
+            {
+              "type": "text",
+              "text": " units.\nClub B grows by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "25\\%"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.25 \\times 100 = 125"
+            },
+            {
+              "type": "text",
+              "text": " units."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Compare the new numbers. The reference is the new club B."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{165}{125} = \\frac{33}{25} = \\frac{132}{100} = 132\\%"
+            },
+            {
+              "type": "text",
+              "text": "Why not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "150\\% + 10\\% - 25\\% = 135\\%"
+            },
+            {
+              "type": "text",
+              "text": ": the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10\\%"
+            },
+            {
+              "type": "text",
+              "text": " is of club A and the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "25\\%"
+            },
+            {
+              "type": "text",
+              "text": " is of club B. They have different references, so we cannot add and subtract them. Always work with amounts."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) At the start, club A has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "150 - 100 = 50"
+            },
+            {
+              "type": "text",
+              "text": " units more than club B. These 50 units are 100 members."
+            },
+            {
+              "type": "display_math",
+              "latex": "1 \\text{ unit} = \\frac{100}{50} = 2 \\text{ members}"
+            },
+            {
+              "type": "text",
+              "text": "At the start, club B has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100 \\times 2 = 200"
+            },
+            {
+              "type": "text",
+              "text": " members. Now it has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.25 \\times 200 = 200 + 50 = 250"
+            },
+            {
+              "type": "text",
+              "text": " members."
+            }
+          ]
+        }
+      ],
+      "verification_note": "At the start: B = 200 and A = 1.5 × 200 = 300, which is 100 more. After the year: A = 1.1 × 300 = 330 and B = 1.25 × 200 = 250. Then 330 ÷ 250 = 1.32 = 132%, which matches (a)."
+    },
+    {
+      "stable_key": "n3-03-mistakes",
+      "position": 17,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: thinking a percentage cannot be more than 100%.\nWrong working: \"Putri reads 120 pages and her target is 80. A percentage cannot be more than 100%, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{80}{120} \\approx 66.7\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the reference is the target, 80. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{120}{80} = 150\\%"
+        },
+        {
+          "type": "text",
+          "text": ". When the amount is bigger than the reference, the answer is more than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the number after \"of\" always goes at the bottom.\n\nMistake 2: mixing up \"percentage of\" and \"percentage more\".\nWrong working: \"120 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150\\%"
+        },
+        {
+          "type": "text",
+          "text": " more than 80.\"\nWhy it is wrong: 120 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150\\%"
+        },
+        {
+          "type": "text",
+          "text": " of 80. It is only "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50\\%"
+        },
+        {
+          "type": "text",
+          "text": " more than 80.\nHow to spot it: \"percentage more\" "
+        },
+        {
+          "type": "inline_math",
+          "latex": "="
+        },
+        {
+          "type": "text",
+          "text": " \"percentage of\" "
+        },
+        {
+          "type": "inline_math",
+          "latex": "- 100\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 3: the wrong multiplier.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "140\\% = 0.14"
+        },
+        {
+          "type": "text",
+          "text": "\" or \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "105\\% = 1.5"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: divide by 100. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "140\\% = 1.4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "105\\% = 1.05"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: a percentage above "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": " gives a multiplier above 1. A percentage just above "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": " gives a multiplier just above 1.\n\nMistake 4: mixing units.\nWrong working: \"1.5 kg as a percentage of 600 g is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1.5}{600} \\times 100\\% = 0.25\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: change 1.5 kg into 1500 g first. 1500 g as a percentage of 600 g is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1500}{600} \\times 100\\% = 250\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: write the unit next to each number before you divide.\n\nMistake 5: reversing by subtracting.\nWrong working: \"A is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "125\\%"
+        },
+        {
+          "type": "text",
+          "text": " of B, so B is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "75\\%"
+        },
+        {
+          "type": "text",
+          "text": " of A.\"\nWhy it is wrong: with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B = 100"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = 125"
+        },
+        {
+          "type": "text",
+          "text": ", B is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{100}{125} = 80\\%"
+        },
+        {
+          "type": "text",
+          "text": " of A.\nHow to spot it: choose 100 and work it out.\n\nMistake 6: adding or subtracting the percentages of a chain.\nWrong working: \"A is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "80\\%"
+        },
+        {
+          "type": "text",
+          "text": " of B and B is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "175\\%"
+        },
+        {
+          "type": "text",
+          "text": " of C, so A is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "175\\% - 20\\% = 155\\%"
+        },
+        {
+          "type": "text",
+          "text": " of C.\"\nWhy it is wrong: the two percentages have different references. Multiply the multipliers: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.8 \\times 1.75 = 1.4"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "140\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C = 100"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 7: starting the chain at the wrong quantity.\nWrong working: \"P is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "125\\%"
+        },
+        {
+          "type": "text",
+          "text": " of Q, and Q is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "160\\%"
+        },
+        {
+          "type": "text",
+          "text": " of R. Let "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P = 100"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q = 125\\%"
+        },
+        {
+          "type": "text",
+          "text": " of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100 = 125"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: Q is the reference for P, not the other way round. P is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "125\\%"
+        },
+        {
+          "type": "text",
+          "text": " of Q, so Q is smaller than P. Start with R, the quantity that nothing is compared with: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "R = 100"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q = 160"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P = 200"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: check that each sentence of the question is true for your numbers.\n\nMistake 8: a part of a whole that is more than 100%.\nWrong working: \"There are 40 students. 48 students pass the test, which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "120\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: a part of a group cannot be bigger than the group. Read the question again and check the numbers.\nHow to spot it: more than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": " is only possible when you compare two different amounts, not a part with its whole."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-03-exam-tips",
+      "position": 18,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"A as a percentage of B\": the reference is B. The answer can be more than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"A is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p\\%"
+        },
+        {
+          "type": "text",
+          "text": " more than B\" is the same as \"A is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(100 + p)\\%"
+        },
+        {
+          "type": "text",
+          "text": " of B\".\n• \"A is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p\\%"
+        },
+        {
+          "type": "text",
+          "text": " less than B\" is the same as \"A is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(100 - p)\\%"
+        },
+        {
+          "type": "text",
+          "text": " of B\".\n• \"As many as\": \"A has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150\\%"
+        },
+        {
+          "type": "text",
+          "text": " as many as B\" means A is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150\\%"
+        },
+        {
+          "type": "text",
+          "text": " of B.\n\nLayout. Write each statement as a multiplier, for example \"A "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 1.5 \\times"
+        },
+        {
+          "type": "text",
+          "text": " B\". For a chain, start with the quantity that nothing is compared with.\n\nCheck your answer by hand:\n1. Bigger than the reference means more than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Smaller means less than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n2. Multiply back: the multiplier times the reference must give the amount.\n3. For a chain or a reverse, choose 100 for the first quantity and check every sentence.\n4. To multiply decimals by hand, split them: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.75 \\times 48 = 48 + 36"
+        },
+        {
+          "type": "text",
+          "text": ", or write them as fractions: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.8 \\times 1.75 = \\frac{4}{5} \\times \\frac{7}{4} = \\frac{7}{5}"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nTyping answers. Type the number, with or without the % sign, for example 150 or 150%. For 1 decimal place, you can type a point or a comma, for example 83.3 or 83,3."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-03-check-challenge",
+      "position": 19,
+      "type": "active_recall",
+      "title": "Challenge check: a chain, then reverse it",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "X is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150\\%"
+        },
+        {
+          "type": "text",
+          "text": " of Y. Y is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "120\\%"
+        },
+        {
+          "type": "text",
+          "text": " of Z. Express Z as a percentage of X. Give your answer correct to 1 decimal place. You may type a decimal point or a comma, for example 12.5 or 12,5, with or without the % sign."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "rounded_dp",
+        "canonical_answer": "55.6",
+        "canonical_latex": "55.6\\%",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": 1,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%",
+            "percent"
+          ],
+          "required": true
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Start with Z, because nothing is compared with Z. Choose "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Z = 100"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Y = 1.2 \\times 100 = 120"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "X = 1.5 \\times 120 = 180"
+        },
+        {
+          "type": "text",
+          "text": ". Now Z as a percentage of X: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{100}{180} = \\frac{5}{9}"
+        },
+        {
+          "type": "text",
+          "text": ". By hand: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "500 \\div 9 = 55"
+        },
+        {
+          "type": "text",
+          "text": " remainder 5, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "55.555\\ldots\\% \\approx 55.6\\%"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 180%, which is X as a percentage of Z. Another is 55.5%, which cuts the digits off instead of rounding."
+        }
+      ]
+    },
+    {
+      "stable_key": "n3-03-summary",
+      "position": 20,
+      "type": "summary",
+      "title": "Summary: percentages greater than 100% on one screen",
+      "blocks": [
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": " is the whole reference. More than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": " means more than the reference: 120 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{120}{80} = 150\\%"
+        },
+        {
+          "type": "text",
+          "text": " of 80.\n\n\"Percentage of\" includes the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100\\%"
+        },
+        {
+          "type": "text",
+          "text": ". \"Percentage more\" is only the extra: 120 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150\\%"
+        },
+        {
+          "type": "text",
+          "text": " of 80, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50\\%"
+        },
+        {
+          "type": "text",
+          "text": " more than 80.\n\nMultipliers: divide the percentage by 100. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150\\% = 1.5"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "105\\% = 1.05"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "80\\% = 0.8"
+        },
+        {
+          "type": "text",
+          "text": ". \"Of\" means multiply: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "175\\%"
+        },
+        {
+          "type": "text",
+          "text": " of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "48 = 1.75 \\times 48 = 84"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nUnits and totals first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.5"
+        },
+        {
+          "type": "text",
+          "text": " kg as a percentage of 600 g is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1500}{600} \\times 100\\% = 250\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nReverse: A is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "125\\%"
+        },
+        {
+          "type": "text",
+          "text": " of B, so B is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{100}{125} = 80\\%"
+        },
+        {
+          "type": "text",
+          "text": " of A, not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "75\\%"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nChain: multiply the multipliers. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150\\%"
+        },
+        {
+          "type": "text",
+          "text": " of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "80\\%"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.5 \\times 0.8 = 1.2 = 120\\%"
+        },
+        {
+          "type": "text",
+          "text": ". Check with 100.\n\nWatch out for: the reference on top, \"of\" and \"more\" mixed up, wrong multipliers, mixed units, and adding percentages with different references."
         }
       ]
     }
   ],
-  "assets": [],
+  "assets": [
+    {
+      "asset_key": "n3-lesson-03-reading",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/n3-lesson-03-reading-r3.svg",
+      "alt_text": "Bar chart of Putri's reading. The Target bar reaches 80 pages. The Read bar reaches 120 pages, one and a half times the target bar. 120 pages is 150% of the target.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "bar_chart",
+        "lesson_key": "n3-lesson-03",
+        "template": "bar_chart",
+        "inputs": {
+          "categories": [
+            "Target",
+            "Read"
+          ],
+          "values": [
+            80,
+            120
+          ],
+          "y_max": 140,
+          "tick_step": 20,
+          "y_label": "Pages",
+          "title": "Read 120 pages: 150% of the target",
+          "alt_text": "Bar chart of Putri's reading. The Target bar reaches 80 pages. The Read bar reaches 120 pages, one and a half times the target bar. 120 pages is 150% of the target."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "bar-0",
+            "kind": "bar",
+            "value": "80",
+            "tag": "rect",
+            "geometry": {
+              "x": "149",
+              "y": "225",
+              "width": "177",
+              "height": "160"
+            }
+          },
+          {
+            "key": "bar-1",
+            "kind": "bar",
+            "value": "120",
+            "tag": "rect",
+            "geometry": {
+              "x": "444",
+              "y": "145",
+              "width": "177",
+              "height": "240"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "385",
+            "label": "0"
+          },
+          {
+            "key": "y:20",
+            "axis": "y",
+            "value": "20",
+            "position": "345",
+            "label": "20"
+          },
+          {
+            "key": "y:40",
+            "axis": "y",
+            "value": "40",
+            "position": "305",
+            "label": "40"
+          },
+          {
+            "key": "y:60",
+            "axis": "y",
+            "value": "60",
+            "position": "265",
+            "label": "60"
+          },
+          {
+            "key": "y:80",
+            "axis": "y",
+            "value": "80",
+            "position": "225",
+            "label": "80"
+          },
+          {
+            "key": "y:100",
+            "axis": "y",
+            "value": "100",
+            "position": "185",
+            "label": "100"
+          },
+          {
+            "key": "y:120",
+            "axis": "y",
+            "value": "120",
+            "position": "145",
+            "label": "120"
+          },
+          {
+            "key": "y:140",
+            "axis": "y",
+            "value": "140",
+            "position": "105",
+            "label": "140"
+          },
+          {
+            "key": "x:Target",
+            "axis": "x",
+            "value": "Target",
+            "position": "237.5",
+            "label": "Target"
+          },
+          {
+            "key": "x:Read",
+            "axis": "x",
+            "value": "Read",
+            "position": "532.5",
+            "label": "Read"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "y_min": 0.0,
+          "y_max": 140.0,
+          "tick_step": 20.0
+        }
+      },
+      "sha256": "9bf79a912ec25e1655b33e71ff4d9f6510035e89fbf0c49c93866ace80b1a770",
+      "width": 720,
+      "height": 480
+    }
+  ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-12T02:00:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Awaiting Mathematics and editorial review."
+    "review_notes": "Revision 3: full lesson notes rewritten to the pilot standard (December 2026), building on N3 Lessons 1 and 2. Chained percentages are found by multiplying decimal multipliers by hand, and checked by choosing 100, with no algebra. The check greater-percentage-recall keeps its stable key with a new question. One diagram: a bar chart of a target and a result, drawn with the checked chart renderer. Awaiting founder approval and Mathematics and editorial review."
   }
 }

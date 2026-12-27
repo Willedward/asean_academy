@@ -49,7 +49,12 @@ def test_integrated_secondary_1_n5_lessons_meet_the_depth_gate(repository_root):
         assert lesson.position == position
         assert lesson.outcomes == [f"5.{position}"]
         assert lesson_note_depth_shortfalls(lesson) == []
-        assert lesson.assets == []
+        # N5 lessons may carry only checked data-chart diagrams (n5-lesson-05: a growing pattern).
+        assert all(
+            asset.kind == "chart"
+            and (asset.generation_spec or {}).get("renderer") == "nextscholar-data-chart-svg-v1"
+            for asset in lesson.assets
+        )
 
 
 def test_unit_may_have_several_reserve_pools_but_one_checkpoint_pool():
@@ -164,7 +169,8 @@ def test_integrated_secondary_2_g5_lesson_meets_the_depth_and_asset_gates(reposi
     assert lesson.stable_key == "g5-lesson-06"
     assert lesson.outcomes == ["5.6"]
     assert lesson_note_depth_shortfalls(lesson) == []
-    assert len(lesson.assets) == 3
+    # Three teaching diagrams and three worked-example diagrams (rewritten notes, revision 5).
+    assert len(lesson.assets) == 6
     for asset in lesson.assets:
         asset_path = course_root / asset.path
         assert asset_path.is_file()
@@ -172,10 +178,8 @@ def test_integrated_secondary_2_g5_lesson_meets_the_depth_and_asset_gates(reposi
 
 
 def test_integrated_secondary_2_n5_lessons_meet_the_depth_gate(repository_root):
-    lesson_root = (
-        repository_root
-        / "backend_resources/courses/g3_math/secondary_2/g2/v1/lessons"
-    )
+    course_root = repository_root / "backend_resources/courses/g3_math/secondary_2/g2/v1"
+    lesson_root = course_root / "lessons"
     lesson_paths = sorted(lesson_root.glob("n5-*.json"))
 
     assert [path.stem for path in lesson_paths] == [
@@ -187,7 +191,17 @@ def test_integrated_secondary_2_n5_lessons_meet_the_depth_gate(repository_root):
         assert lesson.position == position
         assert lesson.outcomes == [f"5.{position + 8}"]
         assert lesson_note_depth_shortfalls(lesson) == []
-        assert lesson.assets == []
+        # Only the expansion, identities and quadratic lessons have a teaching diagram: the grid.
+        expected_assets = {
+            "n5-lesson-09": ["n5-lesson-09-grid"],
+            "n5-lesson-12": ["n5-lesson-12-square-grid"],
+            "n5-lesson-14": ["n5-lesson-14-split-grid"],
+        }.get(lesson.stable_key, [])
+        assert [asset.asset_key for asset in lesson.assets] == expected_assets
+        for asset in lesson.assets:
+            asset_path = course_root / asset.path
+            assert asset_path.is_file()
+            assert hashlib.sha256(asset_path.read_bytes()).hexdigest() == asset.sha256
 
 
 def test_integrated_secondary_2_n6_lessons_meet_the_depth_and_asset_gates(repository_root):
@@ -250,7 +264,9 @@ def test_integrated_secondary_2_s1_lessons_meet_the_depth_and_asset_gates(reposi
         assert lesson.position == position
         assert lesson.outcomes == [f"1.{position + 4}"]
         assert lesson_note_depth_shortfalls(lesson) == []
-        assert len(lesson.assets) == 1
+        # The rewritten s1 notes draw a chart for most worked examples.
+        expected = {"s1-lesson-05": 5, "s1-lesson-06": 4, "s1-lesson-07": 4, "s1-lesson-08": 2, "s1-lesson-09": 3, "s1-lesson-10": 3}.get(lesson.stable_key, 1)
+        assert len(lesson.assets) == expected
         for asset in lesson.assets:
             asset_path = course_root / asset.path
             assert asset_path.is_file()

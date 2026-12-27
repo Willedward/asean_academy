@@ -1,126 +1,372 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "n5-lesson-05",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n5",
   "position": 5,
   "status": "draft",
   "title": "Recognising and representing patterns and relationships by finding an algebraic expression for the nth term",
-  "summary": "Find and verify nth-term rules for arithmetic sequences and growing linear patterns using the common difference and constant adjustment.",
+  "summary": "Find the common difference of a linear sequence or a growing pattern, write its nth term by comparing it with a times table, find the nth term from two terms, and use it to find any term, to say which term has a given value and to test whether a number is in the sequence.",
   "outcomes": [
     "5.5"
   ],
   "prerequisite_lessons": [
     "n5-lesson-04"
   ],
-  "estimated_minutes": 45,
+  "estimated_minutes": 55,
   "objectives": [
-    "Recognise when a numerical or visual pattern has a constant first difference.",
-    "Form an nth-term rule dn + c from the common difference and a known term.",
-    "Verify a rule against several terms and use it to find or test term positions."
+    "Find the common difference of a number sequence or a growing pattern of shapes, and say whether the sequence is linear.",
+    "Find the nth term dn + c by comparing the sequence with the d times table, for sequences that go up or down, and from two terms that are not next to each other.",
+    "Use the nth term to find any term, to say which term has a given value, and to decide whether a number is in the sequence, checking with two terms."
   ],
   "mastery_policy_key": "n5-default-v1",
   "sections": [
     {
-      "stable_key": "nth-term-rule",
+      "stable_key": "n5-05-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "From common difference to nth term",
+      "title": "Key ideas: sequences, differences and the nth term",
       "blocks": [
         {
           "type": "text",
-          "text": "An arithmetic sequence changes by the same amount from one term to the next. That common difference d becomes the coefficient of n in a linear nth-term rule. Start with dn, compare its first value d with the actual first term, and add the constant adjustment c."
+          "text": "A sequence is a list of numbers in order, such as 5, 8, 11, 14, .... Each number is a term. The position of a term is its place in the list: 1st, 2nd, 3rd and so on. We use "
         },
         {
-          "type": "display_math",
-          "latex": "T_n=dn+c"
+          "type": "inline_math",
+          "latex": "n"
         },
         {
           "type": "text",
-          "text": "For 5, 8, 11, 14, … the common difference is 3. The trial rule 3n starts 3, 6, 9, 12, which is always 2 too small, so Tₙ = 3n + 2. The position n begins at 1 unless the problem explicitly defines a stage 0."
+          "text": " for the position.\n\nIn a linear sequence the terms go up (or down) by the same amount each time. This amount is the common difference."
+        },
+        {
+          "type": "display_math",
+          "latex": "5, \\; 8, \\; 11, \\; 14, \\; \\ldots \\qquad \\text{each time } +3"
+        },
+        {
+          "type": "text",
+          "text": "The nth term is an expression in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " that gives the term at any position "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": ". We write it "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_n"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_1 = 5"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_2 = 8"
+        },
+        {
+          "type": "text",
+          "text": ", and so on.\n\nWhy the difference goes in front of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": ": the 3 times table, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3n"
+        },
+        {
+          "type": "text",
+          "text": ", also goes up by 3 each time. So our sequence stays the same distance from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3n"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{c|c|c|c|c} n & 1 & 2 & 3 & 4 \\\\ \\hline 3n & 3 & 6 & 9 & 12 \\\\ T_n & 5 & 8 & 11 & 14 \\\\ T_n - 3n & 2 & 2 & 2 & 2 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Every term is 2 more than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3n"
+        },
+        {
+          "type": "text",
+          "text": ". So"
+        },
+        {
+          "type": "display_math",
+          "latex": "T_n = 3n + 2"
+        },
+        {
+          "type": "text",
+          "text": "Another way to see the 2: go one step back from the first term. Term 0 would be "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 - 3 = 2"
+        },
+        {
+          "type": "text",
+          "text": ". Each term is \"term 0, plus "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " lots of 3\".\n\nSo a linear sequence with common difference "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": " has an nth term of the form "
+        },
+        {
+          "type": "inline_math",
+          "latex": "dn + c"
+        },
+        {
+          "type": "text",
+          "text": ", where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " is term 0."
         }
       ]
     },
     {
-      "stable_key": "later-terms-example",
+      "stable_key": "n5-05-method",
       "position": 2,
-      "type": "worked_example",
-      "title": "Worked example: use two later terms",
-      "prompt": [
+      "type": "explanation",
+      "title": "A method that works every time: compare with the times table",
+      "blocks": [
         {
           "type": "text",
-          "text": "A linear sequence has third term 14 and eighth term 39. Find its nth term."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Five term intervals separate positions 3 and 8, so find the change per interval."
-            },
-            {
-              "type": "display_math",
-              "latex": "d=\\frac{39-14}{8-3}=5"
-            }
-          ]
+          "text": "Step 1. Find the differences between terms next to each other. If they are all the same, the sequence is linear. This is "
         },
         {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Use Tₙ = 5n + c and substitute the third term."
-            },
-            {
-              "type": "display_math",
-              "latex": "14=5(3)+c"
-            }
-          ]
+          "type": "inline_math",
+          "latex": "d"
         },
         {
-          "position": 3,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "c=-1,\\qquad T_n=5n-1"
-            }
-          ]
+          "type": "text",
+          "text": ".\nStep 2. Write the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": " times table, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "dn"
+        },
+        {
+          "type": "text",
+          "text": ", under the sequence.\nStep 3. Find what you must add to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "dn"
+        },
+        {
+          "type": "text",
+          "text": " to get each term: term minus "
+        },
+        {
+          "type": "inline_math",
+          "latex": "dn"
+        },
+        {
+          "type": "text",
+          "text": ". It must be the same every time. This is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ". (Or find term 0: first term minus "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": ".)\nStep 4. Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_n = dn + c"
+        },
+        {
+          "type": "text",
+          "text": ". If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " is negative, write it as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "dn - "
+        },
+        {
+          "type": "text",
+          "text": " a number.\nStep 5. Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 1"
+        },
+        {
+          "type": "text",
+          "text": " and with one more position.\n\nExample: 2, 9, 16, 23, ....\nStep 1: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "+7"
+        },
+        {
+          "type": "text",
+          "text": " each time, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d = 7"
+        },
+        {
+          "type": "text",
+          "text": ".\nSteps 2 and 3: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7n"
+        },
+        {
+          "type": "text",
+          "text": " is 7, 14, 21, 28. Each term is 5 less: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 - 7 = -5"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 4: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_n = 7n - 5"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 5: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_1 = 7 - 5 = 2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_4 = 28 - 5 = 23"
+        },
+        {
+          "type": "text",
+          "text": ". Both match.\n\nWhy check two terms: one term can fit by chance. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n + 1"
+        },
+        {
+          "type": "text",
+          "text": " also gives 2 when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 1"
+        },
+        {
+          "type": "text",
+          "text": ", but it gives 5 when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 4"
+        },
+        {
+          "type": "text",
+          "text": ", not 23."
         }
-      ],
-      "verification_note": "The rule gives T₃ = 15 − 1 = 14 and T₈ = 40 − 1 = 39, matching both pieces of information."
+      ]
     },
     {
-      "stable_key": "visual-linear-patterns",
+      "stable_key": "n5-05-example-1",
       "position": 3,
-      "type": "explanation",
-      "title": "Count what is fixed and what grows",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "A visual pattern can also be linear. Separate a fixed starting part from a group added at every new stage. If stage 1 has 6 sticks and each later stage shares one side while adding 5 sticks, the total is 6 + 5(n − 1). Simplifying gives the same dn + c form used for a number sequence."
-        },
-        {
-          "type": "display_math",
-          "latex": "6+5(n-1)=6+5n-5=5n+1"
-        },
-        {
-          "type": "text",
-          "text": "The coefficient 5 describes the growth per stage. The constant 1 is an adjustment determined by the starting arrangement; it does not necessarily count a visible group by itself. Draw or tabulate the first few stages before deciding which part repeats."
-        }
-      ]
-    },
-    {
-      "stable_key": "matchstick-pattern-example",
-      "position": 4,
       "type": "worked_example",
-      "title": "Worked example: model joined pentagons",
+      "title": "Example 1 (basic): find the nth term",
       "prompt": [
         {
           "type": "text",
-          "text": "Stage 1 is one pentagon made from 5 sticks. Each new pentagon shares one side with the previous pentagon. Find the rule and the number of sticks at stage 12."
+          "text": "Answer each part.\n(a) Find the nth term of 5, 9, 13, 17, ....\n(b) Find the nth term of 1, 8, 15, 22, ....\n(c) Find the 20th term of each sequence."
         }
       ],
       "steps": [
@@ -129,11 +375,47 @@
           "content": [
             {
               "type": "text",
-              "text": "The first pentagon contributes 5 sticks; each of the remaining n − 1 pentagons adds 4."
+              "text": "(a) The difference is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+4"
+            },
+            {
+              "type": "text",
+              "text": " each time, so compare with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4n"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "T_n=5+4(n-1)"
+              "latex": "\\begin{array}{c|c|c|c|c} n & 1 & 2 & 3 & 4 \\\\ \\hline 4n & 4 & 8 & 12 & 16 \\\\ T_n & 5 & 9 & 13 & 17 \\end{array}"
+            },
+            {
+              "type": "text",
+              "text": "Each term is 1 more than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4n"
+            },
+            {
+              "type": "text",
+              "text": ". So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "T_n = 4n + 1"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -142,11 +424,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Expand and simplify the nth-term rule."
+              "text": "(b) The difference is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+7"
+            },
+            {
+              "type": "text",
+              "text": " each time, so compare with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7n"
+            },
+            {
+              "type": "text",
+              "text": ": 7, 14, 21, 28. Each term is 6 less. So"
             },
             {
               "type": "display_math",
-              "latex": "T_n=4n+1"
+              "latex": "T_n = 7n - 6"
+            },
+            {
+              "type": "text",
+              "text": "Term 0 check: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1 - 7 = -6"
+            },
+            {
+              "type": "text",
+              "text": ". The same."
             }
           ]
         },
@@ -155,46 +465,38 @@
           "content": [
             {
               "type": "text",
-              "text": "Substitute n = 12."
+              "text": "(c) Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n = 20"
+            },
+            {
+              "type": "text",
+              "text": " into each rule."
             },
             {
               "type": "display_math",
-              "latex": "T_{12}=4(12)+1=49"
+              "latex": "T_{20} = 4(20) + 1 = 81, \\qquad T_{20} = 7(20) - 6 = 134"
+            },
+            {
+              "type": "text",
+              "text": "Why use the rule: writing 20 terms takes long and one slip spoils the answer."
             }
           ]
         }
       ],
-      "verification_note": "The first three values from the rule are 5, 9 and 13, matching the construction’s increase of 4 sticks per stage."
-    },
-    {
-      "stable_key": "rule-verification",
-      "position": 5,
-      "type": "explanation",
-      "title": "Verify linearity and position",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "A constant first difference supports a linear rule; changing first differences require another model. Do not write “first term plus the difference times n” because that counts one extra increase. The safe form is first term + (n − 1) differences, which simplifies to dn + c."
-        },
-        {
-          "type": "display_math",
-          "latex": "T_n=T_1+(n-1)d"
-        },
-        {
-          "type": "text",
-          "text": "Check at least two known positions, including n = 1. To decide whether a value belongs to a sequence, set Tₙ equal to that value and solve for n. It is a term only if the solution is an allowed positive whole-number position."
-        }
-      ]
+      "verification_note": "Check with n = 1 and n = 4. (a) 4 + 1 = 5 and 16 + 1 = 17. (b) 7 − 6 = 1 and 28 − 6 = 22. For (c), count on in (a): the 20th term is the 1st term plus 19 jumps of 4, which is 5 + 76 = 81."
     },
     {
       "stable_key": "nth-term-recall",
-      "position": 6,
+      "position": 4,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: the nth term",
       "prompt": [
         {
           "type": "text",
-          "text": "Find the nth term of 6, 10, 14, 18, ..."
+          "text": "Find the nth term of 6, 10, 14, 18, .... Type the expression, for example 3n+4, with no equals sign."
         }
       ],
       "response": {
@@ -212,30 +514,2164 @@
       "feedback": [
         {
           "type": "text",
-          "text": "The common difference is 4, and 4(1) needs 2 more to make the first term 6."
+          "text": "The difference is 4, so compare with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4n"
+        },
+        {
+          "type": "text",
+          "text": ": 4, 8, 12, 16. Each term is 2 more, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_n = 4n + 2"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_1 = 4 + 2 = 6"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_4 = 16 + 2 = 18"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4n + 6"
+        },
+        {
+          "type": "text",
+          "text": ", which adds the first term: it gives 10 when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 1"
+        },
+        {
+          "type": "text",
+          "text": ". Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n + 4"
+        },
+        {
+          "type": "text",
+          "text": ", which puts the difference in the wrong place: it gives 5 when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 1"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
-      "stable_key": "n5-lesson-05-summary",
-      "position": 7,
-      "type": "summary",
-      "title": "Method checklist",
+      "stable_key": "n5-05-down-and-decimals",
+      "position": 5,
+      "type": "explanation",
+      "title": "Sequences that go down, and decimals",
       "blocks": [
         {
           "type": "text",
-          "text": "Confirm a constant first difference, use it as the coefficient of n, and find the constant adjustment from a known term. For visual patterns, separate the initial structure from the repeated growth. Verify the rule at n = 1 and another known position before using it to predict or test a term."
+          "text": "If the terms go down, the difference is negative. Compare with the times table of the negative number.\n\nExample: 30, 26, 22, 18, .... The difference is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4"
+        },
+        {
+          "type": "text",
+          "text": ", so compare with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4n"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-8"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-12"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-16"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{c|c|c|c|c} n & 1 & 2 & 3 & 4 \\\\ \\hline -4n & -4 & -8 & -12 & -16 \\\\ T_n & 30 & 26 & 22 & 18 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Each term is 34 more than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4n"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30 - (-4) = 34"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_n = -4n + 34"
+        },
+        {
+          "type": "text",
+          "text": ", which is usually written"
+        },
+        {
+          "type": "display_math",
+          "latex": "T_n = 34 - 4n"
+        },
+        {
+          "type": "text",
+          "text": "Why "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4n"
+        },
+        {
+          "type": "text",
+          "text": ": the terms go down by 4 each step, so the rule must take away 4 more for each step. Term 0 check: one step back from 30 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30 + 4 = 34"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nDecimals and fractions work the same way. Example: 2.5, 3.2, 3.9, 4.6, .... The difference is 0.7, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.7n"
+        },
+        {
+          "type": "text",
+          "text": " is 0.7, 1.4, 2.1, 2.8. Each term is 1.8 more, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_n = 0.7n + 1.8"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-05-example-2",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Example 2: a sequence that goes down",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A sequence is 41, 35, 29, 23, ....\n(a) Find the nth term.\n(b) Find the 10th term.\n(c) Which is the first term that is negative?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The difference is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-6"
+            },
+            {
+              "type": "text",
+              "text": " each time. Term 0 is one step back from 41: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "41 + 6 = 47"
+            },
+            {
+              "type": "text",
+              "text": ". So"
+            },
+            {
+              "type": "display_math",
+              "latex": "T_n = 47 - 6n"
+            },
+            {
+              "type": "text",
+              "text": "Check: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "T_1 = 47 - 6 = 41"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "T_4 = 47 - 24 = 23"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n = 10"
+            },
+            {
+              "type": "text",
+              "text": " into the rule."
+            },
+            {
+              "type": "display_math",
+              "latex": "T_{10} = 47 - 6(10) = 47 - 60 = -13"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The term is negative when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6n"
+            },
+            {
+              "type": "text",
+              "text": " is more than 47. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6 \\times 7 = 42"
+            },
+            {
+              "type": "text",
+              "text": ", which is less than 47, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6 \\times 8 = 48"
+            },
+            {
+              "type": "text",
+              "text": ", which is more."
+            },
+            {
+              "type": "display_math",
+              "latex": "T_7 = 47 - 42 = 5, \\qquad T_8 = 47 - 48 = -1"
+            },
+            {
+              "type": "text",
+              "text": "So the 8th term, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1"
+            },
+            {
+              "type": "text",
+              "text": ", is the first negative term."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Write out the terms by taking away 6 each time: 41, 35, 29, 23, 17, 11, 5, −1. The 8th term is −1, the first negative one. Two more steps give −7 and −13, so the 10th term is −13."
+    },
+    {
+      "stable_key": "n5-05-check-down",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Quick check: going down",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the nth term of 50, 43, 36, 29, .... Type the expression, for example 3n+4, with no equals sign."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "57-7n",
+        "canonical_latex": "57-7n",
+        "variables": [
+          "n"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The difference is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-7"
+        },
+        {
+          "type": "text",
+          "text": ". Term 0 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50 + 7 = 57"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_n = 57 - 7n"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_1 = 57 - 7 = 50"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_4 = 57 - 28 = 29"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7n + 43"
+        },
+        {
+          "type": "text",
+          "text": ", which goes up instead of down: it gives 50 when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 1"
+        },
+        {
+          "type": "text",
+          "text": " but 57 when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 2"
+        },
+        {
+          "type": "text",
+          "text": ". Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50 - 7n"
+        },
+        {
+          "type": "text",
+          "text": ", which uses the first term instead of term 0: it gives 43 when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 1"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-05-patterns",
+      "position": 8,
+      "type": "explanation",
+      "title": "Patterns made of shapes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A growing pattern of tiles, dots or matchsticks often makes a linear sequence. Count the shapes in the first few patterns, then find the nth term in the usual way.\n\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n5-lesson-05-tiles"
+        },
+        {
+          "type": "text",
+          "text": "Pattern 1 has 3 tiles, Pattern 2 has 5, Pattern 3 has 7 and Pattern 4 has 9. Each new pattern adds 2 tiles, so the difference is 2, and term 0 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 - 2 = 1"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "T_n = 2n + 1"
+        },
+        {
+          "type": "text",
+          "text": "You can see why. Think of each row as 1 middle tile with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " tiles on each side. Pattern 3 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 + 1 + 3 = 7"
+        },
+        {
+          "type": "text",
+          "text": ". So Pattern "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n + 1 + n"
+        },
+        {
+          "type": "text",
+          "text": " tiles, which is 2 lots of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": ", plus 1.\n\nWhy look at the picture: the rule has a growing part ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "2n"
+        },
+        {
+          "type": "text",
+          "text": ", two tiles more each time) and a fixed part (the 1 middle tile). Seeing both parts in the picture helps you check the rule.\n\nPattern number "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " must be a whole number, 1 or more. A pattern number such as 7.5 has no meaning."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-05-example-3",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: tables and chairs",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Square tables are pushed together in a row. One table seats 4 people, one on each side. Two tables in a row seat 6, and three tables seat 8.\n(a) Find an expression for the number of chairs for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " tables in a row.\n(b) How many chairs are needed for 15 tables?\n(c) A party needs 50 chairs. How many tables are needed?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The numbers are 4, 6, 8, .... The difference is 2, and term 0 is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4 - 2 = 2"
+            },
+            {
+              "type": "text",
+              "text": ". So the number of chairs is"
+            },
+            {
+              "type": "display_math",
+              "latex": "2n + 2"
+            },
+            {
+              "type": "text",
+              "text": "Why: imagine the row of tables. Each table has one chair on its top side and one on its bottom side. That is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2n"
+            },
+            {
+              "type": "text",
+              "text": " chairs. There is also one chair at each end of the row, which makes 2 more."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n = 15"
+            },
+            {
+              "type": "text",
+              "text": " into the expression."
+            },
+            {
+              "type": "display_math",
+              "latex": "2(15) + 2 = 30 + 2 = 32 \\text{ chairs}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Work backwards: take away the 2 end chairs, then share the rest, 2 for each table."
+            },
+            {
+              "type": "display_math",
+              "latex": "50 - 2 = 48, \\qquad 48 \\div 2 = 24 \\text{ tables}"
+            },
+            {
+              "type": "text",
+              "text": "Check: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2(24) + 2 = 48 + 2 = 50"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Count for 3 tables: 3 chairs along the top, 3 along the bottom and 1 at each end make 3 + 3 + 2 = 8, as the question says. The rule gives 2(3) + 2 = 8."
+    },
+    {
+      "stable_key": "n5-05-example-4",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 4: hexagons made of matchsticks",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Hexagons are made of matchsticks and joined in a row. Next to each other, two hexagons share one matchstick. One hexagon uses 6 matchsticks, two use 11, and three use 16.\n(a) Find an expression for the number of matchsticks for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " hexagons.\n(b) How many matchsticks do 20 hexagons use?\n(c) Can exactly 200 matchsticks make a row of hexagons? If not, how many hexagons can be made from 200 matchsticks, and how many matchsticks are left over?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The numbers are 6, 11, 16, .... The difference is 5, because each new hexagon needs 6 sticks but shares 1. Term 0 is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6 - 5 = 1"
+            },
+            {
+              "type": "text",
+              "text": ". So"
+            },
+            {
+              "type": "display_math",
+              "latex": "5n + 1"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n = 20"
+            },
+            {
+              "type": "text",
+              "text": " into the expression."
+            },
+            {
+              "type": "display_math",
+              "latex": "5(20) + 1 = 100 + 1 = 101 \\text{ matchsticks}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Work backwards: take away the 1, then divide by 5."
+            },
+            {
+              "type": "display_math",
+              "latex": "200 - 1 = 199, \\qquad 199 \\div 5 = 39.8"
+            },
+            {
+              "type": "text",
+              "text": "39.8 is not a whole number, so no row uses exactly 200 matchsticks.\n39 hexagons use "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5(39) + 1 = 196"
+            },
+            {
+              "type": "text",
+              "text": " matchsticks, and 40 would need 201. So 39 hexagons can be made, with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "200 - 196 = 4"
+            },
+            {
+              "type": "text",
+              "text": " matchsticks left over."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check the rule by counting: 2 hexagons are 6 sticks plus 5 more, 11. The rule gives 5(2) + 1 = 11. In (c), 196 + 4 = 200, and 4 sticks are not enough for another hexagon, which needs 5."
+    },
+    {
+      "stable_key": "n5-05-check-which-term",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: which term?",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The nth term of a sequence is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6n - 4"
+        },
+        {
+          "type": "text",
+          "text": ". Which term is equal to 110? Type the position as a number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "19",
+        "canonical_latex": "19",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Work backwards. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6n - 4"
+        },
+        {
+          "type": "text",
+          "text": " means multiply by 6, then take away 4. So undo it: add 4, then divide by 6. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "110 + 4 = 114"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "114 \\div 6 = 19"
+        },
+        {
+          "type": "text",
+          "text": ". It is the 19th term. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6(19) - 4 = 114 - 4 = 110"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 656, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6(110) - 4"
+        },
+        {
+          "type": "text",
+          "text": ", which puts 110 in as the position. Another is about 17.7, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "106 \\div 6"
+        },
+        {
+          "type": "text",
+          "text": ", which takes away 4 instead of adding it."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-05-two-terms",
+      "position": 12,
+      "type": "explanation",
+      "title": "Two terms that are not next to each other",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sometimes you know only two terms, such as the 4th and the 10th.\n\nCount the steps between them. From position 4 to position 10 there are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 - 4 = 6"
+        },
+        {
+          "type": "text",
+          "text": " steps. The terms change by the common difference at each step, so"
+        },
+        {
+          "type": "display_math",
+          "latex": "d = \\frac{\\text{change in the terms}}{\\text{number of steps}}"
+        },
+        {
+          "type": "text",
+          "text": "Then compare "
+        },
+        {
+          "type": "inline_math",
+          "latex": "dn"
+        },
+        {
+          "type": "text",
+          "text": " with one of the known terms to find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nWhy steps, not terms: positions 4, 5, 6, 7, 8, 9, 10 are 7 terms, but there are only 6 jumps between them. Only the jumps change the value.\n\nTo decide whether a number is in a sequence, work backwards from the nth term, as in the check before this. The answer must be a whole number, 1 or more. If it is not, the number is not a term."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-05-example-5",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 5: from two terms",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Answer each part.\nThe 5th term of a linear sequence is 17 and the 12th term is 52.\n(a) Find the nth term.\n(b) Find the 30th term."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) From position 5 to position 12 there are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12 - 5 = 7"
+            },
+            {
+              "type": "text",
+              "text": " steps. The terms change by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "52 - 17 = 35"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "d = \\frac{35}{7} = 5"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "At position 5, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5n = 25"
+            },
+            {
+              "type": "text",
+              "text": ". The 5th term is 17, which is 8 less. So"
+            },
+            {
+              "type": "display_math",
+              "latex": "T_n = 5n - 8"
+            },
+            {
+              "type": "text",
+              "text": "Why compare at a known position: we do not know the 1st term, but we know the 5th, and the rule must be right at every position."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n = 30"
+            },
+            {
+              "type": "text",
+              "text": " into the rule."
+            },
+            {
+              "type": "display_math",
+              "latex": "T_{30} = 5(30) - 8 = 150 - 8 = 142"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check the other given term: T₁₂ = 5(12) − 8 = 60 − 8 = 52. It matches. The sequence starts 5 − 8 = −3, then 2, 7, 12, 17, so the 5th term is 17, as given."
+    },
+    {
+      "stable_key": "n5-05-check-two-terms",
+      "position": 14,
+      "type": "active_recall",
+      "title": "Quick check: a far term",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The 4th term of a linear sequence is 9 and the 9th term is 34. Find the 20th term. Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "89",
+        "canonical_latex": "89",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "From position 4 to 9 there are 5 steps, and the terms change by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "34 - 9 = 25"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d = 25 \\div 5 = 5"
+        },
+        {
+          "type": "text",
+          "text": ". At position 4, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5n = 20"
+        },
+        {
+          "type": "text",
+          "text": ", and the term is 9, which is 11 less. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_n = 5n - 11"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_{20} = 100 - 11 = 89"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 100, which forgets the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-11"
+        },
+        {
+          "type": "text",
+          "text": ". Another is 109, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5n + 9"
+        },
+        {
+          "type": "text",
+          "text": ", which adds the 4th term instead of comparing it with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5n"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-05-example-6",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): two sequences meet",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Sequence A is 3, 10, 17, 24, .... Sequence B is 101, 97, 93, 89, ....\n(a) Find the nth term of each sequence.\n(b) At which position is the term of A bigger than the term of B for the first time?\n(c) Is there a position where the two sequences have the same term?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) A goes up by 7, and term 0 is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 - 7 = -4"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A_n = 7n - 4"
+            },
+            {
+              "type": "text",
+              "text": ".\nB goes down by 4, and term 0 is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "101 + 4 = 105"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B_n = 105 - 4n"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) At position 1, B is bigger by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "101 - 3 = 98"
+            },
+            {
+              "type": "text",
+              "text": ". At each step A goes up by 7 and B goes down by 4, so the gap closes by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7 + 4 = 11"
+            },
+            {
+              "type": "text",
+              "text": " (like two walkers coming towards each other, N4 Lesson 3)."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{gap at position } n = 98 - 11(n - 1)"
+            },
+            {
+              "type": "text",
+              "text": "After 8 steps (position 9) the gap is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "98 - 88 = 10"
+            },
+            {
+              "type": "text",
+              "text": ": B is still bigger. After 9 steps (position 10) the gap is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "98 - 99 = -1"
+            },
+            {
+              "type": "text",
+              "text": ": now A is bigger by 1."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Check with the rules:"
+            },
+            {
+              "type": "display_math",
+              "latex": "A_9 = 63 - 4 = 59, \\quad B_9 = 105 - 36 = 69, \\qquad A_{10} = 70 - 4 = 66, \\quad B_{10} = 105 - 40 = 65"
+            },
+            {
+              "type": "text",
+              "text": "So position 10 is the first where A is bigger."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The terms are the same only if the gap is exactly 0. The gap goes 98, 87, 76, ..., 21, 10, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1"
+            },
+            {
+              "type": "text",
+              "text": ". It jumps from 10 to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1"
+            },
+            {
+              "type": "text",
+              "text": " and never equals 0, because 98 is not a multiple of 11 ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "11 \\times 8 = 88"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "11 \\times 9 = 99"
+            },
+            {
+              "type": "text",
+              "text": ").\nSo there is no position where the two terms are the same.\nWhy this is not the same as \"no number in both lists\": 17 is the 3rd term of A, and 17 is also in B (it is the 22nd term of B, since "
+            },
+            {
+              "type": "inline_math",
+              "latex": "105 - 88 = 17"
+            },
+            {
+              "type": "text",
+              "text": "). The question asks about the same position."
+            }
+          ]
+        }
+      ],
+      "verification_note": "List both sequences to position 10. A: 3, 10, 17, 24, 31, 38, 45, 52, 59, 66. B: 101, 97, 93, 89, 85, 81, 77, 73, 69, 65. At position 9, 59 < 69. At position 10, 66 > 65. No position has equal terms."
+    },
+    {
+      "stable_key": "n5-05-mistakes",
+      "position": 16,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: adding the first term.\nWrong working: \"6, 10, 14, 18 has difference 4, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_n = 4n + 6"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4n + 6"
+        },
+        {
+          "type": "text",
+          "text": " gives 10 when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 1"
+        },
+        {
+          "type": "text",
+          "text": ". The number to add is term 0, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 - 4 = 2"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_n = 4n + 2"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: always check "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 1"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 2: the first term in front of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \"5, 8, 11, 14 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5n + 3"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the difference, 3, goes in front of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5n + 3"
+        },
+        {
+          "type": "text",
+          "text": " goes up by 5, and gives 8 when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 1"
+        },
+        {
+          "type": "text",
+          "text": ". The rule is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3n + 2"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the number in front of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " must equal the difference.\n\nMistake 3: a plus sign when the sequence goes down.\nWrong working: \"30, 26, 22, 18 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4n + 26"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4n + 26"
+        },
+        {
+          "type": "text",
+          "text": " goes up by 4. The difference is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4"
+        },
+        {
+          "type": "text",
+          "text": ", so the rule is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "34 - 4n"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: if the terms go down, the rule must have "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-dn"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 4: checking only one term.\nWrong working: \"5, 9, 13 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n + 4"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 + 4 = 5"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 2"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n + 4 = 6"
+        },
+        {
+          "type": "text",
+          "text": ", not 9. The rule is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4n + 1"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: check "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 1"
+        },
+        {
+          "type": "text",
+          "text": " and one more position.\n\nMistake 5: counting terms instead of steps.\nWrong working: \"The 5th term is 17 and the 12th is 52. There are 8 terms, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d = \\frac{35}{8}"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: from position 5 to position 12 there are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 - 5 = 7"
+        },
+        {
+          "type": "text",
+          "text": " steps, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d = \\frac{35}{7} = 5"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: count the jumps, not the terms. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": " is usually a simple number.\n\nMistake 6: using "
+        },
+        {
+          "type": "inline_math",
+          "latex": "dn + c"
+        },
+        {
+          "type": "text",
+          "text": " for a sequence that is not linear.\nWrong working: \"1, 4, 9, 16 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3n - 2"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the differences are 3, 5 and 7. They are not the same, so the sequence is not linear. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3n - 2"
+        },
+        {
+          "type": "text",
+          "text": " gives 4 when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 2"
+        },
+        {
+          "type": "text",
+          "text": ", but gives 7, not 9, when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 3"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: check that all the differences are equal before you start.\n\nMistake 7: a position that is not a whole number.\nWrong working: \"200 matchsticks make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "199 \\div 5 = 39.8"
+        },
+        {
+          "type": "text",
+          "text": " hexagons, so about 40.\"\nWhy it is wrong: a pattern number must be a whole number. 200 is not a term. 39 hexagons use 196 sticks, and 40 hexagons need 201.\nHow to spot it: put your answer back into the rule. It must give the number exactly.\n\nMistake 8: one jump too many.\nWrong working: \"5, 9, 13, ...: the 20th term is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 + 20 \\times 4 = 85"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: from the 1st term to the 20th term there are 19 jumps, so it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 + 19 \\times 4 = 81"
+        },
+        {
+          "type": "text",
+          "text": ". The rule "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4n + 1"
+        },
+        {
+          "type": "text",
+          "text": " also gives 81.\nHow to spot it: use the nth term, or check the method with a small position, such as the 2nd term."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-05-exam-tips",
+      "position": 17,
+      "type": "explanation",
+      "title": "Exam tips: wording, typing and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Term\", \"pattern number\", \"figure\" and \"stage\" all mean the position "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": ", usually starting at 1.\n• \"Find the nth term\" or \"find an expression in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": "\" means write a rule such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4n + 2"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"Which term is 110?\" asks for a position. \"Find the 19th term\" asks for a value.\n• \"Is 200 a term?\" means work backwards and see if you get a whole number.\n\nLayout. Write the sequence, the differences under it, and the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": " times table under that. Then write the rule and the check.\n\nCheck your answer by hand:\n1. Put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 1"
+        },
+        {
+          "type": "text",
+          "text": " into your rule. You must get the first term.\n2. Put in one more position, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 4"
+        },
+        {
+          "type": "text",
+          "text": ". You must get that term too.\n3. For a position, put it back into the rule. You must get the given value exactly.\n4. For a pattern, count one picture and compare with the rule.\n\nTyping answers. Type the number in front of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " first, for example 4n+2, or write a rule that goes down as 57-7n. Type decimals with a dot, for example 0.7n+1.8. For a position or a term, type the number only. Do not type "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_n ="
+        },
+        {
+          "type": "text",
+          "text": " or an equals sign."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-05-check-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: a sequence going down",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The 3rd term of a linear sequence is 11 and the 7th term is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": ". Find the nth term. Type the expression, for example 3n+4, with no equals sign."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "20-3n",
+        "canonical_latex": "20-3n",
+        "variables": [
+          "n"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "From position 3 to 7 there are 4 steps, and the terms change by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1 - 11 = -12"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d = -12 \\div 4 = -3"
+        },
+        {
+          "type": "text",
+          "text": ". At position 3, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3n = -9"
+        },
+        {
+          "type": "text",
+          "text": ", and the term is 11, which is 20 more. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_n = 20 - 3n"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_3 = 20 - 9 = 11"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_7 = 20 - 21 = -1"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3n + 2"
+        },
+        {
+          "type": "text",
+          "text": ", which goes up instead of down. Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "17 - 3n"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets that the known term is the 3rd, not the 1st: it gives 8 when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 3"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-05-summary",
+      "position": 19,
+      "type": "summary",
+      "title": "Summary: the nth term on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A linear sequence goes up or down by the same amount each time: the common difference "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nThe nth term is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_n = dn + c"
+        },
+        {
+          "type": "text",
+          "text": ".\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": " is the difference. It goes in front of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": ".\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " is term 0: one step back from the first term. Or find \"term minus "
+        },
+        {
+          "type": "inline_math",
+          "latex": "dn"
+        },
+        {
+          "type": "text",
+          "text": "\".\n5, 8, 11, 14: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d = 3"
+        },
+        {
+          "type": "text",
+          "text": ", term 0 is 2, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_n = 3n + 2"
+        },
+        {
+          "type": "text",
+          "text": ".\n30, 26, 22, 18: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d = -4"
+        },
+        {
+          "type": "text",
+          "text": ", term 0 is 34, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_n = 34 - 4n"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nTwo terms: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d = \\frac{\\text{change in the terms}}{\\text{number of steps}}"
+        },
+        {
+          "type": "text",
+          "text": ". From the 5th to the 12th term is 7 steps.\n\nUse the rule: put in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " to find a term. Work backwards to find a position: if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T_n = 6n - 4"
+        },
+        {
+          "type": "text",
+          "text": ", the term 110 is at position "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(110 + 4) \\div 6 = 19"
+        },
+        {
+          "type": "text",
+          "text": ". If you get a number that is not a whole number, it is not a term.\n\nPatterns: find the growing part ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "dn"
+        },
+        {
+          "type": "text",
+          "text": ") and the fixed part ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ") in the picture.\n\nAlways check "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 1"
+        },
+        {
+          "type": "text",
+          "text": " and one more position."
         }
       ]
     }
   ],
-  "assets": [],
+  "assets": [
+    {
+      "asset_key": "n5-lesson-05-tiles",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/n5-lesson-05-tiles-r4.svg",
+      "alt_text": "A growing pattern of square tiles in rows. Pattern 1 is a row of 3 tiles, Pattern 2 is a row of 5 tiles, Pattern 3 is a row of 7 tiles and Pattern 4 is a row of 9 tiles. Each pattern has 2 more tiles than the one before.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "pictogram",
+        "lesson_key": "n5-lesson-05",
+        "template": "pictogram",
+        "inputs": {
+          "rows": [
+            {
+              "label": "Pattern 1",
+              "count": 3
+            },
+            {
+              "label": "Pattern 2",
+              "count": 5
+            },
+            {
+              "label": "Pattern 3",
+              "count": 7
+            },
+            {
+              "label": "Pattern 4",
+              "count": 9
+            }
+          ],
+          "key": 1,
+          "symbol": "■",
+          "show_key": false,
+          "title": "Each pattern adds 2 tiles",
+          "alt_text": "A growing pattern of square tiles in rows. Pattern 1 is a row of 3 tiles, Pattern 2 is a row of 5 tiles, Pattern 3 is a row of 7 tiles and Pattern 4 is a row of 9 tiles. Each pattern has 2 more tiles than the one before."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "icon-0-0",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "200",
+              "y": "124"
+            }
+          },
+          {
+            "key": "icon-0-1",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "258",
+              "y": "124"
+            }
+          },
+          {
+            "key": "icon-0-2",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "316",
+              "y": "124"
+            }
+          },
+          {
+            "key": "icon-1-0",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "200",
+              "y": "194"
+            }
+          },
+          {
+            "key": "icon-1-1",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "258",
+              "y": "194"
+            }
+          },
+          {
+            "key": "icon-1-2",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "316",
+              "y": "194"
+            }
+          },
+          {
+            "key": "icon-1-3",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "374",
+              "y": "194"
+            }
+          },
+          {
+            "key": "icon-1-4",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "432",
+              "y": "194"
+            }
+          },
+          {
+            "key": "icon-2-0",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "200",
+              "y": "264"
+            }
+          },
+          {
+            "key": "icon-2-1",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "258",
+              "y": "264"
+            }
+          },
+          {
+            "key": "icon-2-2",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "316",
+              "y": "264"
+            }
+          },
+          {
+            "key": "icon-2-3",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "374",
+              "y": "264"
+            }
+          },
+          {
+            "key": "icon-2-4",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "432",
+              "y": "264"
+            }
+          },
+          {
+            "key": "icon-2-5",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "490",
+              "y": "264"
+            }
+          },
+          {
+            "key": "icon-2-6",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "548",
+              "y": "264"
+            }
+          },
+          {
+            "key": "icon-3-0",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "200",
+              "y": "334"
+            }
+          },
+          {
+            "key": "icon-3-1",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "258",
+              "y": "334"
+            }
+          },
+          {
+            "key": "icon-3-2",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "316",
+              "y": "334"
+            }
+          },
+          {
+            "key": "icon-3-3",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "374",
+              "y": "334"
+            }
+          },
+          {
+            "key": "icon-3-4",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "432",
+              "y": "334"
+            }
+          },
+          {
+            "key": "icon-3-5",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "490",
+              "y": "334"
+            }
+          },
+          {
+            "key": "icon-3-6",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "548",
+              "y": "334"
+            }
+          },
+          {
+            "key": "icon-3-7",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "606",
+              "y": "334"
+            }
+          },
+          {
+            "key": "icon-3-8",
+            "kind": "icon",
+            "value": "1",
+            "tag": "text",
+            "geometry": {
+              "x": "664",
+              "y": "334"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "a5697a7c6b882335cde3f1a901cfec494a8e3fa9b2aa2f7c85b6293a3ddee510",
+      "width": 720,
+      "height": 480
+    }
+  ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-12T17:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Expanded to the full lesson-note standard; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026). Uses only N1 to N4 number skills and N5 Lessons 1 to 4. The nth term is found by comparing the sequence with the times table of the common difference, and the constant is \"term 0\". Expanding and simplifying T1 + (n − 1)d (N5 Lessons 6 to 8) and solving equations (N7) are not used: the old step 6 + 5(n − 1) = 5n + 1 is gone, and \"which term is 110\" is found by working backwards (add 4, then divide by 6). One diagram: a checked pictogram of a growing row of tiles. The check nth-term-recall keeps its stable key and question. Awaiting founder approval and Mathematics and editorial review."
   }
 }

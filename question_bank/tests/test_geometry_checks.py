@@ -7,6 +7,7 @@ import pytest
 from question_bank.diagram_checks import DiagramContext, forbidden_label_pattern
 from question_bank.diagrams import mensuration as me
 from question_bank.diagrams import right_triangle as rt
+from question_bank.diagrams.questions import LESSON_TEMPLATES
 from question_bank.diagrams.regenerate import (
     find_batch_manifest,
     regenerate_batch,
@@ -345,6 +346,11 @@ def test_lesson_diagrams_regenerate_with_revisioned_names(tmp_path, repository_r
     lesson_path = course / "lessons/g5-lesson-06.json"
     original = json.loads(lesson_path.read_text())
     original["revision"] = 1
+    # Only the three registered lesson templates have a hand-drawn revision 1; the worked-example
+    # diagrams added later render from their stored inputs.
+    original["assets"] = [
+        asset for asset in original["assets"] if asset["asset_key"] in LESSON_TEMPLATES
+    ]
     for asset in original["assets"]:
         asset["path"] = asset["path"].replace("-r2.svg", ".svg")
         asset["generation_spec"] = {"renderer": "nextscholar-geometry-svg-v1"}

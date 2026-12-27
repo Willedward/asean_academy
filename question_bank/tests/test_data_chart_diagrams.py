@@ -155,6 +155,27 @@ def test_checked_chart_templates_are_deterministic_and_validate(template, inputs
     assert findings(first) == []
 
 
+def test_line_graph_can_colour_each_label_like_its_line():
+    plain = charts.line_graph(SAMPLES["line_graph"])
+    matched = charts.line_graph({**SAMPLES["line_graph"], "matched_label_colours": True})
+
+    assert f'fill="{charts.INK}">4x + 3y = 29<' in plain.svg
+    assert f'fill="{charts.SECONDARY_DARK}">4x + 3y = 29<' in matched.svg
+    assert f'stroke="{charts.SECONDARY_DARK}"' in matched.svg
+    assert findings(matched) == []
+
+
+def test_parabola_graph_can_leave_out_chosen_y_numbers():
+    inputs = {"a": 1, "b": -2, "c": -3, "x_min": -3, "x_max": 5, "y_min": -5, "y_max": 6,
+              "alt_text": "Graph of y = x² − 2x − 3."}
+    plain = charts.parabola_graph(inputs)
+    skipped = charts.parabola_graph({**inputs, "skip_y_ticks": [-1, -2]})
+
+    assert ">-1<" in plain.svg or ">−1<" in plain.svg
+    assert skipped.svg.count(">-2<") + skipped.svg.count(">−2<") == plain.svg.count(">-2<") + plain.svg.count(">−2<") - 1
+    assert findings(skipped) == []
+
+
 def test_chart_validator_detects_a_changed_bar_height():
     diagram = charts.bar_chart(SAMPLES["bar_chart"])
     svg = diagram.svg.replace('data-chart-mark="bar-1"', 'data-chart-mark="bar-1"')
@@ -275,6 +296,25 @@ def test_bar_chart_can_leave_a_bar_unknown_and_label_the_others():
     assert findings(diagram) == []
 
 
+def test_bar_chart_can_title_its_horizontal_axis():
+    bar = {"categories": ["Mon", "Tue"], "values": [4, 5], "y_max": 6, "tick_step": 1}
+    titled = charts.bar_chart({**bar, "x_label": "Day of the week"})
+
+    assert ">Day of the week</text>" in titled.svg
+    assert charts.bar_chart(bar).svg == charts.bar_chart({**bar, "x_label": ""}).svg
+    assert findings(titled) == []
+    assert text_layout_issues(ET.fromstring(titled.svg), check_strokes=True) == []
+
+
+def test_pictogram_key_can_name_its_unit():
+    rows = {"rows": [{"label": "May", "count": 2.5}], "key": 8}
+    with_unit = charts.pictogram({**rows, "unit": "bicycles"})
+
+    assert "Key: ★ represents 8 bicycles</text>" in with_unit.svg
+    assert charts.pictogram(rows).svg == charts.pictogram({**rows, "unit": ""}).svg
+    assert findings(with_unit) == []
+
+
 def test_chart_options_default_to_the_existing_rendering():
     bar = {"categories": ["A"], "values": [4], "y_max": 5, "tick_step": 1}
     assert charts.bar_chart(bar).svg == charts.bar_chart({**bar, "show_values": False}).svg
@@ -292,6 +332,61 @@ def test_chart_options_default_to_the_existing_rendering():
         charts.vertical_scale(scale).svg
         == charts.vertical_scale({**scale, "orientation": "vertical"}).svg
     )
+
+
+def test_dot_plot_can_name_its_axis_without_moving_the_dots():
+    plain = charts.dot_plot(SAMPLES["dot_plot"])
+    named = charts.dot_plot({**SAMPLES["dot_plot"], "x_label": "Number of books read"})
+    assert "Number of books read" in named.svg
+    assert "Number of books read" not in plain.svg
+    assert named.generation_spec["chart_marks"] == plain.generation_spec["chart_marks"]
+    assert named.generation_spec["chart_ticks"] == plain.generation_spec["chart_ticks"]
+
+
+def test_bar_and_line_charts_can_name_the_category_axis_without_moving_marks():
+    for name in ("bar_chart", "line_chart"):
+        render = getattr(charts, name)
+        plain = render(SAMPLES[name])
+        named = render({**SAMPLES[name], "x_label": "Month"})
+        assert ">Month<" in named.svg
+        assert ">Month<" not in plain.svg
+        assert named.generation_spec["chart_marks"] == plain.generation_spec["chart_marks"]
+        assert named.generation_spec["chart_ticks"] == plain.generation_spec["chart_ticks"]
+
+
+def test_dot_plot_can_number_every_fifth_tick_on_a_long_scale():
+    inputs = {"values": [12, 15, 37], "x_min": 10, "x_max": 40}
+    plain = charts.dot_plot(inputs)
+    sparse = charts.dot_plot({**inputs, "label_step": 5})
+    assert ">11<" in plain.svg and ">11<" not in sparse.svg
+    assert ">15<" in sparse.svg and ">40<" in sparse.svg
+    assert sparse.generation_spec["chart_marks"] == plain.generation_spec["chart_marks"]
+    assert sparse.generation_spec["chart_ticks"] == plain.generation_spec["chart_ticks"]
+
+
+def test_pie_chart_can_fill_each_sector_with_its_named_colour():
+    inputs = {"labels": ["Red", "Blue"], "values": [1, 3]}
+    plain = charts.pie_chart(inputs)
+    filled = charts.pie_chart({**inputs, "fills": ["#f4b6b0", "#bcd7f2"]})
+    assert "#f4b6b0" in filled.svg and "#f4b6b0" not in plain.svg
+    assert [mark["key"] for mark in filled.generation_spec["chart_marks"]] == [
+        mark["key"] for mark in plain.generation_spec["chart_marks"]
+    ]
+    with pytest.raises(ValueError):
+        charts.pie_chart({**inputs, "fills": ["#f4b6b0"]})
+
+
+def test_histogram_can_show_an_unknown_bin_as_a_question_mark_only():
+    bins = [{"start": 0, "end": 5, "height": 2}, {"start": 5, "end": 15, "height": None}]
+    base = {"bins": bins, "y_max": 6, "tick_step": 1, "y_label": "Frequency density"}
+    outlined = charts.histogram(base)
+    plain = charts.histogram({**base, "unknown_style": "question_mark"})
+    assert "stroke-dasharray" in outlined.svg
+    assert "stroke-dasharray" not in plain.svg
+    missing = plain.generation_spec["chart_marks"][-1]
+    assert missing["kind"] == "missing-histogram-bin"
+    assert float(missing["geometry"]["height"]) == 0
+    assert findings(plain) == []
 
 
 def test_horizontal_scale_declares_x_ticks():
@@ -470,6 +565,49 @@ def test_coordinate_points_numbers_both_axes_and_keeps_points_off_the_edge():
     assert [mark["value"] for mark in diagram.generation_spec["chart_marks"]] == ["-4,3", "4,3"]
     with pytest.raises(ValueError, match="edge"):
         charts.coordinate_points({**inputs, "points": [{"x": 6, "y": 3}]})
+
+
+def test_coordinate_points_draws_optional_shapes_and_notes_in_grid_units():
+    inputs = {
+        **SAMPLES["coordinate_points"],
+        "polygons": [
+            {"points": [[-4, -2], [3, -2], [3, 4], [-4, 4]], "dashed": True},
+            {"points": [[-4, 1], [3, -2], [1, 4]], "shaded": True},
+        ],
+        "segments": [{"from": [-6, -3], "to": [6, 3], "accent": True}],
+        "notes": [{"x": 0, "y": -3, "text": "4 across"}],
+    }
+    plain = charts.coordinate_points(SAMPLES["coordinate_points"])
+    diagram = charts.coordinate_points(inputs)
+    root = ET.fromstring(diagram.svg)
+    roles = {node.attrib.get("data-role") for node in root.iter()}
+    texts = [node.text for node in root.iter() if node.tag.endswith("text")]
+
+    assert {"polygon-0", "polygon-1", "segment-0"} <= roles
+    assert "4 across" in texts
+    assert "polygon-0" not in plain.svg and "segment-0" not in plain.svg
+    with pytest.raises(ValueError, match="corner"):
+        charts.coordinate_points({**inputs, "segments": [{"from": [-7, 0], "to": [0, 0]}]})
+
+
+def test_line_graph_fixed_axis_numbers_keep_negatives_in_place():
+    inputs = {
+        "lines": [{"a": -2, "b": 1, "c": 1}],
+        "x_min": -3,
+        "x_max": 3,
+        "y_min": -3,
+        "y_max": 5,
+        "points": [{"x": 0, "y": 1, "label": "(0, 1)"}],
+        "alt_text": "The line y = 2x + 1.",
+    }
+    plain = charts.line_graph(inputs)
+    fixed = charts.line_graph({**inputs, "fixed_axis_numbers": True})
+    plain_texts = [n.text for n in ET.fromstring(plain.svg).iter() if n.tag.endswith("text")]
+    fixed_texts = [n.text for n in ET.fromstring(fixed.svg).iter() if n.tag.endswith("text")]
+
+    assert "−3" not in plain_texts and "O" in plain_texts
+    assert {"−3", "−2", "3", "5"} <= set(fixed_texts)
+    assert "O" not in fixed_texts
 
 
 def _labels_crossing_plotted_marks(svg):

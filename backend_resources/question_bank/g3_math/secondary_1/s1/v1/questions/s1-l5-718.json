@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "s1-l5-718",
   "bank_key": "g3-sec1-s1-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A pictogram uses only whole and half stars. In row A there are three and a half stars, in row B five stars. Row B represents 18 more visitors than A. A redesign must show exactly the same counts with the largest possible whole number of visitors per star."
+      "text": "A pictogram uses only whole and half stars. Row A has three stars and row B has four and a half stars. Row B represents 18 more visitors than row A. A redesign must show exactly the same counts, again with only whole and half stars, using the largest possible whole number of visitors per star."
     }
   ],
   "parts": [
@@ -56,7 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The difference is three half-stars."
+              "text": "The difference is one and a half stars."
             }
           ]
         }
@@ -69,7 +69,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Three halves mean 18 visitors, so a half means 6."
+              "text": "Row B has one and a half stars more than row A, so one and a half stars stand for 18 visitors."
             }
           ]
         },
@@ -80,7 +80,7 @@
           "content": [
             {
               "type": "text",
-              "text": "A full star means 12."
+              "text": "One star stands for 12 visitors."
             }
           ]
         }
@@ -101,8 +101,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "12",
-        "canonical_latex": "12",
+        "canonical_answer": "36",
+        "canonical_latex": "36",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -136,7 +136,39 @@
           "content": [
             {
               "type": "text",
-              "text": "The counts are 42 and 60. The largest common factor of 84 and 120 is 12."
+              "text": "The counts are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3\\times12=36"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4.5\\times12=54"
+            },
+            {
+              "type": "text",
+              "text": ". Each count must be a whole number of half stars, so the value of a star must divide "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\times36=72"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\times54=108"
+            },
+            {
+              "type": "text",
+              "text": ". The largest such number is 36."
             }
           ]
         },
@@ -147,7 +179,7 @@
           "content": [
             {
               "type": "text",
-              "text": "A full star can represent at most 12."
+              "text": "One new star can represent at most 36 visitors: row A becomes one star and row B one and a half stars."
             }
           ]
         }
@@ -168,8 +200,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "17",
-        "canonical_latex": "17",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -203,7 +235,15 @@
           "content": [
             {
               "type": "text",
-              "text": "There are 102 visitors, six per unit."
+              "text": "There are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "36+54=90"
+            },
+            {
+              "type": "text",
+              "text": " visitors, 18 per half star."
             }
           ]
         },
@@ -214,7 +254,15 @@
           "content": [
             {
               "type": "text",
-              "text": "That gives 17 units."
+              "text": "That gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{90}{18}=5"
+            },
+            {
+              "type": "text",
+              "text": " half-star units."
             }
           ]
         }
@@ -233,6 +281,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
+    "review_notes": "Changed on 25 Dec 2026 after the second maths audit: rows changed to 3 and 4½ stars so the redesign gives a different key (36); parts (b) and (c) recomputed. Needs re-approval before publishing again."
   }
 }

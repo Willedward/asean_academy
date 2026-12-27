@@ -1018,7 +1018,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n2-l5-711",
     "bank_key": "g3-sec1-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1050,15 +1050,19 @@
         "primary_outcome": "2.3",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "5/3",
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "5/3",
           "canonical_latex": "\\frac{5}{3}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "litres",
+            "accepted": [
+              "litres"
+            ],
+            "required": false
           }
         },
         "hints": [
@@ -1261,15 +1265,19 @@
         "primary_outcome": "2.3",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "25/9",
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "25/9",
           "canonical_latex": "\\frac{25}{9}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "litres",
+            "accepted": [
+              "litres"
+            ],
+            "required": false
           }
         },
         "hints": [
@@ -1386,7 +1394,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
+      "review_notes": "Changed on 25 Dec 2026 after the second maths audit: parts (a) and (c) accept any equal number (5/3, 1 2/3), as the prompts do not ask for a fraction; unit litres declared. Needs re-approval before publishing again."
     }
   },
   {

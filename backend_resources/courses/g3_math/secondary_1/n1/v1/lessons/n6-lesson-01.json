@@ -1,102 +1,1444 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "n6-lesson-01",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n6",
   "position": 1,
   "status": "draft",
   "title": "Cartesian coordinates in two dimensions",
-  "summary": "Read, plot and transform points in four quadrants, then use coordinate differences to solve geometric problems.",
+  "summary": "Read and plot points in all four quadrants, find horizontal and vertical lengths and midpoints from coordinates, describe translations and reflections in the axes, and find perimeters and areas of shapes drawn on a coordinate grid.",
   "outcomes": [
     "6.1"
   ],
   "prerequisite_lessons": [],
-  "estimated_minutes": 50,
+  "estimated_minutes": 55,
   "objectives": [
-    "Read and interpret ordered pairs in all four quadrants.",
-    "Use coordinates to describe translations, reflections and midpoints.",
-    "Find horizontal and vertical lengths, perimeters and areas from coordinates."
+    "Read and plot points (x, y) in all four quadrants and on the axes, and say which quadrant a point is in from the signs of its coordinates.",
+    "Find the length of a horizontal or vertical line from coordinates, including negative ones, and find the midpoint of two points by averaging.",
+    "Describe a translation or a reflection in an axis with coordinates, and find perimeters and areas of shapes on a grid, including by drawing a rectangle around a triangle."
   ],
   "mastery_policy_key": "n6-default-v1",
   "sections": [
     {
-      "stable_key": "n6-coordinates-method",
+      "stable_key": "n6-01-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Read an ordered pair from the axes",
+      "title": "Key ideas: axes, the origin and ordered pairs",
       "blocks": [
         {
           "type": "text",
-          "text": "An ordered pair is written (x, y). Start at the origin, move horizontally to the x-coordinate, and then move vertically to the y-coordinate. Reversing the order usually names a different point. A point on the x-axis has y = 0, a point on the y-axis has x = 0, and the origin is (0, 0)."
+          "text": "A coordinate grid has two number lines that cross at right angles.\n• The "
         },
         {
-          "type": "display_math",
-          "latex": "\\mathrm{I}:(+,+),\\quad \\mathrm{II}:(-,+),\\quad \\mathrm{III}:(-,-),\\quad \\mathrm{IV}:(+,-)"
+          "type": "inline_math",
+          "latex": "x"
         },
         {
           "type": "text",
-          "text": "The quadrant sign pattern is a check, not a replacement for reading the scales. First identify the value represented by one grid interval, especially when an axis is marked in twos, halves or another scale."
+          "text": "-axis goes across. Numbers go up to the right and are negative to the left of 0.\n• The "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis goes up. Numbers go up the page and are negative below 0.\n• They cross at the origin, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ", the point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, 0)"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nA point is given by an ordered pair "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x, y)"
+        },
+        {
+          "type": "text",
+          "text": ". The first number, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", says how far across. The second number, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ", says how far up.\n\nWhy the order matters: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 5)"
+        },
+        {
+          "type": "text",
+          "text": " is 2 across and 5 up, but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(5, 2)"
+        },
+        {
+          "type": "text",
+          "text": " is 5 across and 2 up. They are different points. Remember: \"along the corridor, then up the stairs\".\n\nThe axes split the grid into four quadrants. The signs of the coordinates tell you which one."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{c|c|c} \\text{quadrant} & x & y \\\\ \\hline \\text{I (top right)} & + & + \\\\ \\text{II (top left)} & - & + \\\\ \\text{III (bottom left)} & - & - \\\\ \\text{IV (bottom right)} & + & - \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "A point on an axis is in no quadrant. On the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 0"
+        },
+        {
+          "type": "text",
+          "text": ". On the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 0"
+        },
+        {
+          "type": "text",
+          "text": ".\n\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n6-lesson-01-quadrants"
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-01-method",
+      "position": 2,
+      "type": "explanation",
+      "title": "A method that works every time: across, then up",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To read a point:\nStep 1. Go straight down or up from the point to the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis. Read the number: that is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 2. Go straight across from the point to the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis. Read the number: that is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 3. Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x, y)"
+        },
+        {
+          "type": "text",
+          "text": ", with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " first.\nStep 4. Check the signs against the quadrant.\n\nTo plot a point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x, y)"
+        },
+        {
+          "type": "text",
+          "text": ":\nStep 1. Start at the origin.\nStep 2. Move "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " units across: right if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is positive, left if it is negative.\nStep 3. Then move "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " units: up if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is positive, down if it is negative.\nStep 4. Mark the point and label it.\n\nRead the scale first. On some grids, one square is 2 units, or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " a unit. Count the numbers on the axis, not the squares."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-01-example-1",
+      "position": 3,
+      "type": "worked_example",
+      "title": "Example 1 (basic): read the points",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Use the grid of points in the four quadrants above.\n(a) Write the coordinates of P, Q, R and S.\n(b) Say which quadrant each of them is in.\n(c) Write the coordinates of T and U. Why are they in no quadrant?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) P is 3 right and 2 up: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P(3, 2)"
+            },
+            {
+              "type": "text",
+              "text": ". Q is 4 left and 1 up: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q(-4, 1)"
+            },
+            {
+              "type": "text",
+              "text": ".\nR is 2 left and 3 down: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "R(-2, -3)"
+            },
+            {
+              "type": "text",
+              "text": ". S is 5 right and 3 down: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "S(5, -3)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) P has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(+, +)"
+            },
+            {
+              "type": "text",
+              "text": ", so it is in quadrant I. Q has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-, +)"
+            },
+            {
+              "type": "text",
+              "text": ": quadrant II. R has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-, -)"
+            },
+            {
+              "type": "text",
+              "text": ": quadrant III. S has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(+, -)"
+            },
+            {
+              "type": "text",
+              "text": ": quadrant IV."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) T is on the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-axis, 3 up: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "T(0, 3)"
+            },
+            {
+              "type": "text",
+              "text": ". U is on the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-axis, 5 left: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "U(-5, 0)"
+            },
+            {
+              "type": "text",
+              "text": ".\nThey are on the axes, which are the borders between the quadrants, so they are in no quadrant.\nWhy T is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0, 3)"
+            },
+            {
+              "type": "text",
+              "text": " and not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3, 0)"
+            },
+            {
+              "type": "text",
+              "text": ": T does not move across at all, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 0"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check each point by plotting it again from the origin: for R, go 2 left and then 3 down, and you land on R. The signs agree with the quadrants in the table."
+    },
+    {
+      "stable_key": "n6-01-check-quadrant",
+      "position": 4,
+      "type": "active_recall",
+      "title": "Quick check: which quadrant?",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In which quadrant is the point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-3, -7)"
+        },
+        {
+          "type": "text",
+          "text": "? Enter 1 for quadrant I, 2 for quadrant II, 3 for quadrant III or 4 for quadrant IV."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Both coordinates are negative: 3 left and 7 down. That is the bottom left, quadrant III, so enter 3. A common wrong answer is 1, which ignores the minus signs. Quadrant I has both coordinates positive. Another is 4, which mixes up the left and the right."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-01-lengths",
+      "position": 5,
+      "type": "explanation",
+      "title": "Lengths along the grid lines",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "If two points have the same "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate, the line between them is horizontal. Its length is the difference of the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinates.\nIf two points have the same "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate, the line is vertical. Its length is the difference of the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-coordinates."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{length} = \\text{bigger coordinate} - \\text{smaller coordinate}"
+        },
+        {
+          "type": "text",
+          "text": "Why this works with negative numbers: from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3"
+        },
+        {
+          "type": "text",
+          "text": " to 5 on a number line is 3 steps to 0, then 5 more, so 8 steps. And "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 - (-3) = 5 + 3 = 8"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nA length is never negative. Take the smaller number away from the bigger one.\n\nWith these lengths you can find the perimeter and the area of a rectangle whose sides lie along the grid lines (primary school: area = length × width).\n\nThis lesson finds lengths along grid lines only. The length of a sloping line needs Pythagoras' theorem, which comes in Secondary 2."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-01-example-2",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Example 2: lengths, perimeter and area",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Find the distance between "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A(-7, 2)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B(4, 2)"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Find the distance between "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C(1, -5)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "D(1, 4)"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) A rectangle has corners "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-2, 3)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(5, 3)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(5, -1)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-2, -1)"
+        },
+        {
+          "type": "text",
+          "text": ". Find its perimeter and its area."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Both points have "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 2"
+            },
+            {
+              "type": "text",
+              "text": ", so AB is horizontal. Take the smaller "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " from the bigger "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "AB = 4 - (-7) = 4 + 7 = 11 \\text{ units}"
+            },
+            {
+              "type": "text",
+              "text": "(b) Both points have "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 1"
+            },
+            {
+              "type": "text",
+              "text": ", so CD is vertical."
+            },
+            {
+              "type": "display_math",
+              "latex": "CD = 4 - (-5) = 4 + 5 = 9 \\text{ units}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The top side goes from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = -2"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 5"
+            },
+            {
+              "type": "text",
+              "text": ": its length is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5 - (-2) = 7"
+            },
+            {
+              "type": "text",
+              "text": ".\nThe right side goes from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = -1"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 3"
+            },
+            {
+              "type": "text",
+              "text": ": its length is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 - (-1) = 4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\text{perimeter} = 7 + 4 + 7 + 4 = 22 \\text{ units}, \\qquad \\text{area} = 7 \\times 4 = 28 \\text{ square units}"
+            },
+            {
+              "type": "text",
+              "text": "Why \"units\": the grid has no unit such as cm, so we write units and square units."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Count on the number line. (a) From −7 to 0 is 7, and from 0 to 4 is 4, so 11. (b) From −5 to 0 is 5, and 0 to 4 is 4, so 9. (c) 28 squares: 7 in each row and 4 rows."
+    },
+    {
+      "stable_key": "n6-01-check-length",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Quick check: a vertical length",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the distance between "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(-8, -3)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q(-8, 6)"
+        },
+        {
+          "type": "text",
+          "text": ". Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "9",
+        "canonical_latex": "9",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Both points have "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -8"
+        },
+        {
+          "type": "text",
+          "text": ", so PQ is vertical. Use the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-coordinates: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 - (-3) = 6 + 3 = 9"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 3, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 - 3"
+        },
+        {
+          "type": "text",
+          "text": ", which loses the sign of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3"
+        },
+        {
+          "type": "text",
+          "text": ". Another is 0, which uses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinates, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-8 - (-8)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-01-midpoint",
+      "position": 8,
+      "type": "explanation",
+      "title": "The midpoint: halfway in both directions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The midpoint of two points is halfway between them. Halfway across is the mean of the two "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinates. Halfway up is the mean of the two "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-coordinates."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{midpoint of } (x_1, y_1) \\text{ and } (x_2, y_2) = \\left(\\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2}\\right)"
+        },
+        {
+          "type": "text",
+          "text": "Why the mean: halfway between "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4"
+        },
+        {
+          "type": "text",
+          "text": " and 6 is 1, because both are 5 away from 1. And "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{-4 + 6}{2} = \\frac{2}{2} = 1"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nPut negative numbers in brackets when you add them (N5 Lesson 3).\n\nCheck: the midpoint must be between the two points in both directions. Its "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is between the two "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "'s, and its "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is between the two "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "'s.\n\nGoing the other way: if M is the midpoint of A and B, then going from A to M and taking the same step again lands on B."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-01-example-3",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: find a midpoint, and use one",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Find the midpoint of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-5, 4)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, -2)"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "M(5, 1)"
+        },
+        {
+          "type": "text",
+          "text": " is the midpoint of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A(2, -3)"
+        },
+        {
+          "type": "text",
+          "text": " and B. Find the coordinates of B."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Find the mean of the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "'s and the mean of the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "'s."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\left(\\frac{(-5) + 3}{2}, \\frac{4 + (-2)}{2}\\right) = \\left(\\frac{-2}{2}, \\frac{2}{2}\\right) = (-1, 1)"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) From A to M: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " goes from 2 to 5, which is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+3"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " goes from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3"
+            },
+            {
+              "type": "text",
+              "text": " to 1, which is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+4"
+            },
+            {
+              "type": "text",
+              "text": ".\nM is halfway, so B is the same step again from M."
+            },
+            {
+              "type": "display_math",
+              "latex": "B = (5 + 3, \\; 1 + 4) = (8, 5)"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why not the mean of A and M: that would be halfway from A to M, which is a quarter of the way to B. M is the middle, so B is as far beyond M as A is before it."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) −1 is between −5 and 3, and 1 is between −2 and 4. (b) The midpoint of A(2, −3) and B(8, 5) is ((2 + 8) ÷ 2, (−3 + 5) ÷ 2) = (5, 1), which is M."
+    },
+    {
+      "stable_key": "n6-01-check-midpoint",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: a midpoint",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate of the midpoint of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-7, 3)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(1, -5)"
+        },
+        {
+          "type": "text",
+          "text": ". Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "-3",
+        "canonical_latex": "-3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The mean of the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinates is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{(-7) + 1}{2} = \\frac{-6}{2} = -3"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3"
+        },
+        {
+          "type": "text",
+          "text": " is 4 from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-7"
+        },
+        {
+          "type": "text",
+          "text": " and 4 from 1. A common wrong answer is 4, half of the difference "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 - (-7) = 8"
+        },
+        {
+          "type": "text",
+          "text": ", which is half the length, not the midpoint. Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4"
+        },
+        {
+          "type": "text",
+          "text": ", from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{-7 - 1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", which takes away instead of adding."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-01-transformations",
+      "position": 11,
+      "type": "explanation",
+      "title": "Translations and reflections",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A translation slides a point. Every point moves the same distance in the same direction.\n• Moving "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " units right adds "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". Moving left takes it away.\n• Moving "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " units up adds "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". Moving down takes it away."
+        },
+        {
+          "type": "display_math",
+          "latex": "(x, y) \\to (x + h, \\; y + k)"
+        },
+        {
+          "type": "text",
+          "text": "A reflection flips a point over a mirror line. The image is the same distance from the mirror, on the other side.\n• Reflection in the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " changes sign, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " stays. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x, y) \\to (-x, y)"
+        },
+        {
+          "type": "text",
+          "text": ".\n• Reflection in the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " changes sign, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " stays. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x, y) \\to (x, -y)"
+        },
+        {
+          "type": "text",
+          "text": ".\n\n"
         },
         {
           "type": "asset_ref",
           "asset_key": "n6-lesson-01-coordinate-plane"
+        },
+        {
+          "type": "text",
+          "text": "In the diagram, A"
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-5, 2)"
+        },
+        {
+          "type": "text",
+          "text": " is reflected in the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis to A"
+        },
+        {
+          "type": "inline_math",
+          "latex": "'(5, 2)"
+        },
+        {
+          "type": "text",
+          "text": ": both are 5 units from the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis, at the same height. B"
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, -3)"
+        },
+        {
+          "type": "text",
+          "text": " is reflected in the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis to B"
+        },
+        {
+          "type": "inline_math",
+          "latex": "'(2, 3)"
+        },
+        {
+          "type": "text",
+          "text": ": both are 3 units from the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis.\n\nWhy only one coordinate changes: the mirror is a straight line. A reflection in the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis moves the point straight across, so the height, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ", does not change.\n\nA point on the mirror line does not move: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, 4)"
+        },
+        {
+          "type": "text",
+          "text": " reflected in the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis is still "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, 4)"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
-      "stable_key": "n6-coordinate-transformations",
-      "position": 2,
-      "type": "explanation",
-      "title": "Describe movement and reflection with coordinates",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "A translation adds the same horizontal and vertical changes to every point. Moving h units right and k units up maps (x, y) to (x + h, y + k); a negative value means left or down. The shape, size and orientation stay unchanged."
-        },
-        {
-          "type": "display_math",
-          "latex": "(x,y)\\xrightarrow{\\text{translation by }(h,k)}(x+h,y+k)"
-        },
-        {
-          "type": "text",
-          "text": "A reflection changes the coordinate perpendicular to the mirror line. In the x-axis, y changes sign: (x, y) becomes (x, -y). In the y-axis, x changes sign: (x, y) becomes (-x, y). A point on the mirror line remains fixed. In the diagram, A and A-prime have opposite x-coordinates and the same y-coordinate."
-        }
-      ]
-    },
-    {
-      "stable_key": "n6-coordinate-measurement",
-      "position": 3,
-      "type": "explanation",
-      "title": "Measure lengths and locate midpoints",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "For a horizontal segment, subtract the x-coordinates and use the positive distance. For a vertical segment, subtract the y-coordinates. These distances can be combined to find the perimeter and area of an axis-aligned rectangle."
-        },
-        {
-          "type": "display_math",
-          "latex": "\\text{horizontal length}=|x_2-x_1|,\\qquad \\text{vertical length}=|y_2-y_1|"
-        },
-        {
-          "type": "text",
-          "text": "The midpoint is halfway in both directions, so average the x-coordinates and average the y-coordinates. Keep brackets around negative values before adding. A quick check is that the midpoint must lie between the two endpoint coordinates on each axis."
-        },
-        {
-          "type": "display_math",
-          "latex": "M=\\left(\\frac{x_1+x_2}{2},\\frac{y_1+y_2}{2}\\right)"
-        }
-      ]
-    },
-    {
-      "stable_key": "n6-coordinates-example",
-      "position": 4,
+      "stable_key": "n6-01-example-4",
+      "position": 12,
       "type": "worked_example",
-      "title": "Worked example: rectangle from four coordinates",
+      "title": "Example 4: translate and reflect",
       "prompt": [
         {
           "type": "text",
-          "text": "A rectangle has vertices (−4, 3), (3, 3), (3, −2) and (−4, −2). Find its perimeter and area."
+          "text": "The point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T(3, -2)"
+        },
+        {
+          "type": "text",
+          "text": " is moved in three different ways. Find the image each time.\n(a) A translation 4 units left and 5 units up.\n(b) The image in (a) is then reflected in the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis.\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T"
+        },
+        {
+          "type": "text",
+          "text": " itself is reflected in the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis."
         }
       ],
       "steps": [
@@ -105,11 +1447,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the horizontal side using the two x-values."
+              "text": "(a) Left 4: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 3 - 4 = -1"
+            },
+            {
+              "type": "text",
+              "text": ". Up 5: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = -2 + 5 = 3"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "|3-(-4)|=7"
+              "latex": "T(3, -2) \\to (-1, 3)"
             }
           ]
         },
@@ -118,11 +1476,35 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the vertical side using the two y-values."
+              "text": "(b) Reflection in the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-axis: keep "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ", change the sign of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "|3-(-2)|=5"
+              "latex": "(-1, 3) \\to (-1, -3)"
             }
           ]
         },
@@ -131,80 +1513,78 @@
           "content": [
             {
               "type": "text",
-              "text": "Use the perimeter and area formulas."
+              "text": "(c) Reflection in the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-axis: change the sign of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ", keep "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "P=2(7+5)=24\\text{ units},\\qquad A=7\\times5=35\\text{ square units}"
+              "latex": "T(3, -2) \\to (-3, -2)"
+            },
+            {
+              "type": "text",
+              "text": "Why (b) and (c) are different: the mirrors are different lines. In (b) the point flips up or down; in (c) it flips left or right."
             }
           ]
         }
       ],
-      "verification_note": "Opposite sides have equal coordinate differences; 7 + 5 + 7 + 5 = 24, and a 7-by-5 rectangle has area 35."
-    },
-    {
-      "stable_key": "n6-coordinate-transform-example",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Worked example: translate, reflect and find a midpoint",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Point P(-5, 2) is translated 7 units right and 3 units down to Q. Q is then reflected in the x-axis to R. Find Q, R and the midpoint of QR."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Add 7 to x and subtract 3 from y."
-            },
-            {
-              "type": "display_math",
-              "latex": "Q=(-5+7,\\ 2-3)=(2,-1)"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Reflection in the x-axis keeps x and reverses the sign of y."
-            },
-            {
-              "type": "display_math",
-              "latex": "R=(2,1)"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "Average corresponding coordinates for the midpoint."
-            },
-            {
-              "type": "display_math",
-              "latex": "M=\\left(\\frac{2+2}{2},\\frac{-1+1}{2}\\right)=(2,0)"
-            }
-          ]
-        }
-      ],
-      "verification_note": "Q and R are one unit below and above the x-axis, so their midpoint (2, 0) lies on the mirror line."
+      "verification_note": "Plot them: from T(3, −2), 4 left and 5 up is (−1, 3). (−1, 3) is 3 above the x-axis, and its image (−1, −3) is 3 below it. T is 3 right of the y-axis, and (−3, −2) is 3 left of it."
     },
     {
       "stable_key": "n6-coordinates-recall",
-      "position": 6,
+      "position": 13,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: a reflection",
       "prompt": [
         {
           "type": "text",
-          "text": "Point A(-4, 7) is reflected in the y-axis. State the x-coordinate of its image."
+          "text": "Point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A(-4, 7)"
+        },
+        {
+          "type": "text",
+          "text": " is reflected in the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis. State the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate of its image. Type the number only."
         }
       ],
       "response": {
@@ -220,34 +1600,1059 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Reflection in the y-axis changes -4 to 4 and keeps the y-coordinate unchanged."
+          "text": "A reflection in the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis changes the sign of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and keeps "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ", so the image is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4, 7)"
+        },
+        {
+          "type": "text",
+          "text": " and its "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate is 4. Both points are 4 units from the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis. A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-4"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets to change the sign. Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-7"
+        },
+        {
+          "type": "text",
+          "text": ", which reflects in the wrong axis and reads the wrong coordinate."
         }
       ]
     },
     {
-      "stable_key": "n6-lesson-01-summary",
-      "position": 7,
-      "type": "summary",
-      "title": "Method checklist",
-      "blocks": [
+      "stable_key": "n6-01-example-5",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 5: complete a rectangle",
+      "prompt": [
         {
-          "type": "text",
-          "text": "Read x before y and check the quadrant signs against the axis scales. For translations, add the stated movement; for reflections, change only the coordinate perpendicular to the mirror axis."
+          "type": "inline_math",
+          "latex": "A(-3, -2)"
         },
         {
           "type": "text",
-          "text": "Use absolute coordinate differences for horizontal and vertical lengths. Average matching coordinates for a midpoint, then check that the result lies halfway between the endpoints."
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B(5, -2)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C(5, 4)"
+        },
+        {
+          "type": "text",
+          "text": " are three corners of a rectangle ABCD.\n(a) Find the coordinates of D.\n(b) Find the area of the rectangle.\n(c) Find the area of triangle ABC.\n(d) Find the point where the diagonals AC and BD cross."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) AB is horizontal (both "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = -2"
+            },
+            {
+              "type": "text",
+              "text": ") and BC is vertical (both "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 5"
+            },
+            {
+              "type": "text",
+              "text": "). So D is above A and level with C: it has A's "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " and C's "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "D(-3, 4)"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB = 5 - (-3) = 8"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC = 4 - (-2) = 6"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{area} = 8 \\times 6 = 48 \\text{ square units}"
+            },
+            {
+              "type": "text",
+              "text": "(c) Triangle ABC has base "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB = 8"
+            },
+            {
+              "type": "text",
+              "text": " and height "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC = 6"
+            },
+            {
+              "type": "text",
+              "text": ", because the angle at B is a right angle."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{area} = \\frac{1}{2} \\times 8 \\times 6 = 24 \\text{ square units}"
+            },
+            {
+              "type": "text",
+              "text": "It is half the rectangle, because the diagonal AC cuts the rectangle into two equal triangles."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) The diagonals of a rectangle cross at their midpoints. The midpoint of AC is"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\left(\\frac{(-3) + 5}{2}, \\frac{(-2) + 4}{2}\\right) = (1, 1)"
+            },
+            {
+              "type": "text",
+              "text": "Check with BD: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\left(\\frac{5 + (-3)}{2}, \\frac{(-2) + 4}{2}\\right) = (1, 1)"
+            },
+            {
+              "type": "text",
+              "text": ". The same point."
+            }
+          ]
+        }
+      ],
+      "verification_note": "D(−3, 4) makes DC horizontal (both y = 4) and DA vertical (both x = −3), so ABCD has four right angles. DC = 5 − (−3) = 8 = AB and DA = 4 − (−2) = 6 = BC, so opposite sides are equal."
+    },
+    {
+      "stable_key": "n6-01-example-6",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): the area of a sloping triangle",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A triangle has corners "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(-4, 1)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q(3, -2)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "R(1, 4)"
+        },
+        {
+          "type": "text",
+          "text": ". None of its sides lies along a grid line. Find its area.\n\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n6-lesson-01-triangle"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Draw the smallest rectangle around the triangle, with sides along the grid lines. It is the dashed rectangle in the diagram.\nIts "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " goes from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4"
+            },
+            {
+              "type": "text",
+              "text": " (at P) to 3 (at Q): width "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 - (-4) = 7"
+            },
+            {
+              "type": "text",
+              "text": ".\nIts "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " goes from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2"
+            },
+            {
+              "type": "text",
+              "text": " (at Q) to 4 (at R): height "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4 - (-2) = 6"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{rectangle} = 7 \\times 6 = 42 \\text{ square units}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The rectangle is the triangle plus three right-angled triangles in the corners. Find each one from its two grid-line sides.\n• Below PQ: from P to Q is 7 across and 3 down. Area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2} \\times 7 \\times 3 = 10.5"
+            },
+            {
+              "type": "text",
+              "text": ".\n• Right of QR: from Q to R is 2 across and 6 up. Area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2} \\times 2 \\times 6 = 6"
+            },
+            {
+              "type": "text",
+              "text": ".\n• Above RP: from P to R is 5 across and 3 up. Area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2} \\times 5 \\times 3 = 7.5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Take the three corner triangles away from the rectangle."
+            },
+            {
+              "type": "display_math",
+              "latex": "42 - (10.5 + 6 + 7.5) = 42 - 24 = 18 \\text{ square units}"
+            },
+            {
+              "type": "text",
+              "text": "Why this works: the three corner triangles and PQR together fill the rectangle exactly, with no gaps and no overlaps. So PQR is what is left."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "The corner triangle below PQ has its right angle at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-4, -2)"
+            },
+            {
+              "type": "text",
+              "text": ", the one right of QR at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3, 4)"
+            },
+            {
+              "type": "text",
+              "text": ", and the one above RP at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-4, 4)"
+            },
+            {
+              "type": "text",
+              "text": ". These are three of the rectangle's corners; the fourth, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3, -2)"
+            },
+            {
+              "type": "text",
+              "text": ", is Q itself."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check the corner triangles fit: along the bottom edge (y = −2), the first triangle uses all 7 units; along the right edge (x = 3), the second uses all 6; along the top (y = 4), the third uses 5 units (x = −4 to 1) and the second the other 2 (x = 1 to 3); along the left (x = −4), the first uses 3 units (y = −2 to 1) and the third the other 3 (y = 1 to 4). Every edge is used once, so the parts fill the rectangle with no gaps."
+    },
+    {
+      "stable_key": "n6-01-mistakes",
+      "position": 16,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: the coordinates the wrong way round.\nWrong working: \"The point 2 right and 5 up is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(5, 2)"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " comes first. It is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 5)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: say \"across, then up\" as you write.\n\nMistake 2: counting squares instead of reading the scale.\nWrong working: \"The point is 3 squares right, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": "\", on a grid where each square is 2 units.\nWhy it is wrong: 3 squares of 2 units is 6, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 6"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: read the numbers on the axis, not the squares.\n\nMistake 3: losing a negative sign in a length.\nWrong working: \"From "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-7, 2)"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4, 2)"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 - 7 = -3"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 - (-7) = 11"
+        },
+        {
+          "type": "text",
+          "text": ". A length is never negative.\nHow to spot it: the points are on opposite sides of the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis, so add the two distances from it: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7 + 4"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 4: using the wrong coordinates for a length.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "C(1, -5)"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "D(1, 4)"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 - 1 = 0"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the line is vertical, so use the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "'s: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 - (-5) = 9"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the coordinate that is the same tells you the direction; the one that changes gives the length.\n\nMistake 5: changing the wrong coordinate in a reflection.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, -3)"
+        },
+        {
+          "type": "text",
+          "text": " reflected in the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-2, -3)"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: a reflection in the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis flips up and down, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " changes: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2, 3)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the coordinate that changes is the one that measures distance from the mirror.\n\nMistake 6: translating the wrong way.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, -2)"
+        },
+        {
+          "type": "text",
+          "text": " moved 4 left is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(7, -2)"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: left takes away from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-1, -2)"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: right and up add; left and down take away.\n\nMistake 7: halving the difference instead of the sum.\nWrong working: \"The midpoint of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-5, 4)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, -2)"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\left(\\frac{3 - (-5)}{2}, \\frac{4 - (-2)}{2}\\right) = (4, 3)"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the midpoint is the mean, so add: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\left(\\frac{-5 + 3}{2}, \\frac{4 + (-2)}{2}\\right) = (-1, 1)"
+        },
+        {
+          "type": "text",
+          "text": ". Half the difference is half the length, not the midpoint.\nHow to spot it: the midpoint must lie between the two points. 4 is not between "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5"
+        },
+        {
+          "type": "text",
+          "text": " and 3.\n\nMistake 8: using a sloping side as a base or height.\nWrong working: \"The area of PQR is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} \\times 7 \\times 6 = 21"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: 7 and 6 are the sides of the rectangle around the triangle, not a base and a height of PQR. The area is 18.\nHow to spot it: a base and its height must meet at a right angle. Use the rectangle and take away the corners."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-01-exam-tips",
+      "position": 17,
+      "type": "explanation",
+      "title": "Exam tips: wording, typing and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"State the coordinates\" means write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x, y)"
+        },
+        {
+          "type": "text",
+          "text": ", with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " first.\n• \"Reflect in the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis\" means the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis is the mirror: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " changes sign.\n• \"Translate 4 units left and 5 units up\" means take 4 from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and add 5 to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"Units\" and \"square units\" are used when the grid has no unit such as cm.\n\nLayout. For a length, write which coordinates are the same and which change, then \"bigger − smaller\". For a midpoint, write both means.\n\nCheck your answer by hand:\n1. Plot your answer. Does it look right on the grid?\n2. Check the quadrant from the signs.\n3. A length is positive. A midpoint lies between the two points.\n4. For a reflection, check the point and its image are the same distance from the mirror.\n\nTyping answers. Most boxes ask for one number, such as one coordinate or a length. Type the number only, for example -3, with no brackets. For a quadrant, type its number, 1 to 4, not the Roman numeral."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-01-check-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: a midpoint backwards",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "M(1, -2)"
+        },
+        {
+          "type": "text",
+          "text": " is the midpoint of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P(-4, 3)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": ". Find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": ". Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "-7",
+        "canonical_latex": "-7",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "From P to M, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " goes from 3 to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": ", which is a step of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-5"
+        },
+        {
+          "type": "text",
+          "text": ". Q is the same step again from M: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2 + (-5) = -7"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3 + (-7)}{2} = \\frac{-4}{2} = -2"
+        },
+        {
+          "type": "text",
+          "text": ", the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " of M. A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", the mean of 3 and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": ", which finds the midpoint of P and M instead. Another is 3, which goes back to P."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-01-summary",
+      "position": 19,
+      "type": "summary",
+      "title": "Summary: coordinates on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A point is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x, y)"
+        },
+        {
+          "type": "text",
+          "text": ": across first, then up. The origin is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0, 0)"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nQuadrants: I "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(+, +)"
+        },
+        {
+          "type": "text",
+          "text": ", II "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-, +)"
+        },
+        {
+          "type": "text",
+          "text": ", III "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-, -)"
+        },
+        {
+          "type": "text",
+          "text": ", IV "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(+, -)"
+        },
+        {
+          "type": "text",
+          "text": ". A point on an axis is in no quadrant.\n\nLengths along grid lines: bigger coordinate minus smaller. From "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-7, 2)"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4, 2)"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 - (-7) = 11"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMidpoint: the mean of the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "'s and the mean of the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "'s. The midpoint of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-5, 4)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3, -2)"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(-1, 1)"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nTranslation: right and up add, left and down take away.\nReflection in the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x, y) \\to (-x, y)"
+        },
+        {
+          "type": "text",
+          "text": ". In the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x, y) \\to (x, -y)"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nArea of a sloping triangle: draw a rectangle around it and take away the right-angled triangles in the corners.\n\nCheck by plotting, by the signs, and by the midpoint lying between the points."
         }
       ]
     }
   ],
   "assets": [
     {
-      "asset_key": "n6-lesson-01-coordinate-plane",
+      "asset_key": "n6-lesson-01-quadrants",
       "kind": "chart",
       "format": "svg",
-      "path": "assets/n6-lesson-01-coordinate-plane-r4.svg",
-      "alt_text": "Coordinate grid numbered from −6 to 6 on the x-axis and from −4 to 4 on the y-axis. Point A is at (−4, 3) and its reflection A′ is at (4, 3), the same distance from the y-axis.",
+      "path": "assets/n6-lesson-01-quadrants-r5.svg",
+      "alt_text": "Coordinate grid numbered from −6 to 6 on the x-axis and from −4 to 4 on the y-axis. P is at (3, 2) in quadrant I, Q at (−4, 1) in quadrant II, R at (−2, −3) in quadrant III and S at (5, −3) in quadrant IV. T is at (0, 3) on the y-axis and U is at (−5, 0) on the x-axis.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
         "diagram_kind": "coordinate_points",
@@ -260,23 +2665,53 @@
           "y_max": 4,
           "points": [
             {
+              "x": 3,
+              "y": 2,
+              "label": "P",
+              "dx": 14,
+              "dy": -14
+            },
+            {
               "x": -4,
-              "y": 3,
-              "label": "A(−4, 3)",
+              "y": 1,
+              "label": "Q",
               "dx": -14,
-              "dy": -16,
+              "dy": -14,
               "anchor": "end"
             },
             {
-              "x": 4,
-              "y": 3,
-              "label": "A′(4, 3)",
+              "x": -2,
+              "y": -3,
+              "label": "R",
+              "dx": -14,
+              "dy": -14,
+              "anchor": "end"
+            },
+            {
+              "x": 5,
+              "y": -3,
+              "label": "S",
               "dx": 14,
-              "dy": -16
+              "dy": -14
+            },
+            {
+              "x": 0,
+              "y": 3,
+              "label": "T",
+              "dx": 14,
+              "dy": -14
+            },
+            {
+              "x": -5,
+              "y": 0,
+              "label": "U",
+              "dx": -14,
+              "dy": -16,
+              "anchor": "end"
             }
           ],
-          "title": "Reflection of a point in the y-axis",
-          "alt_text": "Coordinate grid numbered from −6 to 6 on the x-axis and from −4 to 4 on the y-axis. Point A is at (−4, 3) and its reflection A′ is at (4, 3), the same distance from the y-axis."
+          "title": "Points in the four quadrants",
+          "alt_text": "Coordinate grid numbered from −6 to 6 on the x-axis and from −4 to 4 on the y-axis. P is at (3, 2) in quadrant I, Q at (−4, 1) in quadrant II, R at (−2, −3) in quadrant III and S at (5, −3) in quadrant IV. T is at (0, 3) on the y-axis and U is at (−5, 0) on the x-axis."
         },
         "viewbox": [
           720,
@@ -286,21 +2721,336 @@
           {
             "key": "point-0",
             "kind": "point",
-            "value": "-4,3",
+            "value": "3,2",
             "tag": "circle",
             "geometry": {
-              "cx": "170",
-              "cy": "93.5",
+              "cx": "502.5",
+              "cy": "141",
               "r": "8"
             }
           },
           {
             "key": "point-1",
             "kind": "point",
-            "value": "4,3",
+            "value": "-4,1",
             "tag": "circle",
             "geometry": {
-              "cx": "550",
+              "cx": "170",
+              "cy": "188.5",
+              "r": "8"
+            }
+          },
+          {
+            "key": "point-2",
+            "kind": "point",
+            "value": "-2,-3",
+            "tag": "circle",
+            "geometry": {
+              "cx": "265",
+              "cy": "378.5",
+              "r": "8"
+            }
+          },
+          {
+            "key": "point-3",
+            "kind": "point",
+            "value": "5,-3",
+            "tag": "circle",
+            "geometry": {
+              "cx": "597.5",
+              "cy": "378.5",
+              "r": "8"
+            }
+          },
+          {
+            "key": "point-4",
+            "kind": "point",
+            "value": "0,3",
+            "tag": "circle",
+            "geometry": {
+              "cx": "360",
+              "cy": "93.5",
+              "r": "8"
+            }
+          },
+          {
+            "key": "point-5",
+            "kind": "point",
+            "value": "-5,0",
+            "tag": "circle",
+            "geometry": {
+              "cx": "122.5",
+              "cy": "236",
+              "r": "8"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "x:-6",
+            "axis": "x",
+            "value": "-6",
+            "position": "75",
+            "label": "-6"
+          },
+          {
+            "key": "x:-5",
+            "axis": "x",
+            "value": "-5",
+            "position": "122.5",
+            "label": "-5"
+          },
+          {
+            "key": "x:-4",
+            "axis": "x",
+            "value": "-4",
+            "position": "170",
+            "label": "-4"
+          },
+          {
+            "key": "x:-3",
+            "axis": "x",
+            "value": "-3",
+            "position": "217.5",
+            "label": "-3"
+          },
+          {
+            "key": "x:-2",
+            "axis": "x",
+            "value": "-2",
+            "position": "265",
+            "label": "-2"
+          },
+          {
+            "key": "x:-1",
+            "axis": "x",
+            "value": "-1",
+            "position": "312.5",
+            "label": "-1"
+          },
+          {
+            "key": "x:0",
+            "axis": "x",
+            "value": "0",
+            "position": "360",
+            "label": "0"
+          },
+          {
+            "key": "x:1",
+            "axis": "x",
+            "value": "1",
+            "position": "407.5",
+            "label": "1"
+          },
+          {
+            "key": "x:2",
+            "axis": "x",
+            "value": "2",
+            "position": "455",
+            "label": "2"
+          },
+          {
+            "key": "x:3",
+            "axis": "x",
+            "value": "3",
+            "position": "502.5",
+            "label": "3"
+          },
+          {
+            "key": "x:4",
+            "axis": "x",
+            "value": "4",
+            "position": "550",
+            "label": "4"
+          },
+          {
+            "key": "x:5",
+            "axis": "x",
+            "value": "5",
+            "position": "597.5",
+            "label": "5"
+          },
+          {
+            "key": "x:6",
+            "axis": "x",
+            "value": "6",
+            "position": "645",
+            "label": "6"
+          },
+          {
+            "key": "y:-4",
+            "axis": "y",
+            "value": "-4",
+            "position": "426",
+            "label": "-4"
+          },
+          {
+            "key": "y:-3",
+            "axis": "y",
+            "value": "-3",
+            "position": "378.5",
+            "label": "-3"
+          },
+          {
+            "key": "y:-2",
+            "axis": "y",
+            "value": "-2",
+            "position": "331",
+            "label": "-2"
+          },
+          {
+            "key": "y:-1",
+            "axis": "y",
+            "value": "-1",
+            "position": "283.5",
+            "label": "-1"
+          },
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "236",
+            "label": "0"
+          },
+          {
+            "key": "y:1",
+            "axis": "y",
+            "value": "1",
+            "position": "188.5",
+            "label": "1"
+          },
+          {
+            "key": "y:2",
+            "axis": "y",
+            "value": "2",
+            "position": "141",
+            "label": "2"
+          },
+          {
+            "key": "y:3",
+            "axis": "y",
+            "value": "3",
+            "position": "93.5",
+            "label": "3"
+          },
+          {
+            "key": "y:4",
+            "axis": "y",
+            "value": "4",
+            "position": "46",
+            "label": "4"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "x_min": -6,
+          "x_max": 6,
+          "y_min": -4,
+          "y_max": 4
+        },
+        "unit_px": "47.5"
+      },
+      "sha256": "8bfcef915b045bf220452b2db5c63163001725a800e5a5376893c273cc26f0b0",
+      "width": 720,
+      "height": 482
+    },
+    {
+      "asset_key": "n6-lesson-01-coordinate-plane",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/n6-lesson-01-coordinate-plane-r5.svg",
+      "alt_text": "Coordinate grid numbered from −6 to 6 on the x-axis and from −4 to 4 on the y-axis. A is at (−5, 2) and its reflection in the y-axis, A′, is at (5, 2). B is at (2, −3) and its reflection in the x-axis, B′, is at (2, 3).",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "coordinate_points",
+        "lesson_key": "n6-lesson-01",
+        "template": "coordinate_points",
+        "inputs": {
+          "x_min": -6,
+          "x_max": 6,
+          "y_min": -4,
+          "y_max": 4,
+          "points": [
+            {
+              "x": -5,
+              "y": 2,
+              "label": "A(−5, 2)",
+              "dx": 0,
+              "dy": -18,
+              "anchor": "middle"
+            },
+            {
+              "x": 5,
+              "y": 2,
+              "label": "A′(5, 2)",
+              "dx": 0,
+              "dy": -18,
+              "anchor": "middle"
+            },
+            {
+              "x": 2,
+              "y": -3,
+              "label": "B(2, −3)",
+              "dx": 14,
+              "dy": -12
+            },
+            {
+              "x": 2,
+              "y": 3,
+              "label": "B′(2, 3)",
+              "dx": 14,
+              "dy": -12
+            }
+          ],
+          "title": "Reflections in the two axes",
+          "alt_text": "Coordinate grid numbered from −6 to 6 on the x-axis and from −4 to 4 on the y-axis. A is at (−5, 2) and its reflection in the y-axis, A′, is at (5, 2). B is at (2, −3) and its reflection in the x-axis, B′, is at (2, 3)."
+        },
+        "viewbox": [
+          720,
+          482
+        ],
+        "chart_marks": [
+          {
+            "key": "point-0",
+            "kind": "point",
+            "value": "-5,2",
+            "tag": "circle",
+            "geometry": {
+              "cx": "122.5",
+              "cy": "141",
+              "r": "8"
+            }
+          },
+          {
+            "key": "point-1",
+            "kind": "point",
+            "value": "5,2",
+            "tag": "circle",
+            "geometry": {
+              "cx": "597.5",
+              "cy": "141",
+              "r": "8"
+            }
+          },
+          {
+            "key": "point-2",
+            "kind": "point",
+            "value": "2,-3",
+            "tag": "circle",
+            "geometry": {
+              "cx": "455",
+              "cy": "378.5",
+              "r": "8"
+            }
+          },
+          {
+            "key": "point-3",
+            "kind": "point",
+            "value": "2,3",
+            "tag": "circle",
+            "geometry": {
+              "cx": "455",
               "cy": "93.5",
               "r": "8"
             }
@@ -472,7 +3222,280 @@
         },
         "unit_px": "47.5"
       },
-      "sha256": "496568f7eb39178b4d092e0a2f39a2cba4db78ed010b114198d5ca1a45e81f46",
+      "sha256": "5cfa1e3f31065d830abb26014089923a4d2efb6f66f925fcc3dc1f83ff6a543e",
+      "width": 720,
+      "height": 482
+    },
+    {
+      "asset_key": "n6-lesson-01-triangle",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/n6-lesson-01-triangle-r5.svg",
+      "alt_text": "Coordinate grid numbered from −5 to 4 on the x-axis and from −3 to 5 on the y-axis. Shaded triangle PQR has corners P at (−4, 1), Q at (3, −2) and R at (1, 4). A dashed rectangle with corners (−4, −2), (3, −2), (3, 4) and (−4, 4) is drawn around it, 7 units wide and 6 units tall. The three unshaded parts of the rectangle are right-angled triangles: one below PQ with its right angle at (−4, −2), one to the right of QR with its right angle at (3, 4), and one above RP with its right angle at (−4, 4).",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "coordinate_points",
+        "lesson_key": "n6-lesson-01",
+        "template": "coordinate_points",
+        "inputs": {
+          "x_min": -5,
+          "x_max": 4,
+          "y_min": -3,
+          "y_max": 5,
+          "points": [
+            {
+              "x": -4,
+              "y": 1,
+              "label": "P(−4, 1)",
+              "dx": -14,
+              "dy": 8,
+              "anchor": "end"
+            },
+            {
+              "x": 3,
+              "y": -2,
+              "label": "Q(3, −2)",
+              "dx": 14,
+              "dy": 8,
+              "anchor": "start"
+            },
+            {
+              "x": 1,
+              "y": 4,
+              "label": "R(1, 4)",
+              "dx": 0,
+              "dy": -18,
+              "anchor": "middle"
+            }
+          ],
+          "title": "Triangle PQR inside a rectangle",
+          "alt_text": "Coordinate grid numbered from −5 to 4 on the x-axis and from −3 to 5 on the y-axis. Shaded triangle PQR has corners P at (−4, 1), Q at (3, −2) and R at (1, 4). A dashed rectangle with corners (−4, −2), (3, −2), (3, 4) and (−4, 4) is drawn around it, 7 units wide and 6 units tall. The three unshaded parts of the rectangle are right-angled triangles: one below PQ with its right angle at (−4, −2), one to the right of QR with its right angle at (3, 4), and one above RP with its right angle at (−4, 4).",
+          "polygons": [
+            {
+              "points": [
+                [
+                  -4,
+                  -2
+                ],
+                [
+                  3,
+                  -2
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  -4,
+                  4
+                ]
+              ],
+              "dashed": true
+            },
+            {
+              "points": [
+                [
+                  -4,
+                  1
+                ],
+                [
+                  3,
+                  -2
+                ],
+                [
+                  1,
+                  4
+                ]
+              ],
+              "shaded": true
+            }
+          ]
+        },
+        "viewbox": [
+          720,
+          482
+        ],
+        "chart_marks": [
+          {
+            "key": "point-0",
+            "kind": "point",
+            "value": "-4,1",
+            "tag": "circle",
+            "geometry": {
+              "cx": "193.75",
+              "cy": "236",
+              "r": "8"
+            }
+          },
+          {
+            "key": "point-1",
+            "kind": "point",
+            "value": "3,-2",
+            "tag": "circle",
+            "geometry": {
+              "cx": "526.25",
+              "cy": "378.5",
+              "r": "8"
+            }
+          },
+          {
+            "key": "point-2",
+            "kind": "point",
+            "value": "1,4",
+            "tag": "circle",
+            "geometry": {
+              "cx": "431.25",
+              "cy": "93.5",
+              "r": "8"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "x:-5",
+            "axis": "x",
+            "value": "-5",
+            "position": "146.25",
+            "label": "-5"
+          },
+          {
+            "key": "x:-4",
+            "axis": "x",
+            "value": "-4",
+            "position": "193.75",
+            "label": "-4"
+          },
+          {
+            "key": "x:-3",
+            "axis": "x",
+            "value": "-3",
+            "position": "241.25",
+            "label": "-3"
+          },
+          {
+            "key": "x:-2",
+            "axis": "x",
+            "value": "-2",
+            "position": "288.75",
+            "label": "-2"
+          },
+          {
+            "key": "x:-1",
+            "axis": "x",
+            "value": "-1",
+            "position": "336.25",
+            "label": "-1"
+          },
+          {
+            "key": "x:0",
+            "axis": "x",
+            "value": "0",
+            "position": "383.75",
+            "label": "0"
+          },
+          {
+            "key": "x:1",
+            "axis": "x",
+            "value": "1",
+            "position": "431.25",
+            "label": "1"
+          },
+          {
+            "key": "x:2",
+            "axis": "x",
+            "value": "2",
+            "position": "478.75",
+            "label": "2"
+          },
+          {
+            "key": "x:3",
+            "axis": "x",
+            "value": "3",
+            "position": "526.25",
+            "label": "3"
+          },
+          {
+            "key": "x:4",
+            "axis": "x",
+            "value": "4",
+            "position": "573.75",
+            "label": "4"
+          },
+          {
+            "key": "y:-3",
+            "axis": "y",
+            "value": "-3",
+            "position": "426",
+            "label": "-3"
+          },
+          {
+            "key": "y:-2",
+            "axis": "y",
+            "value": "-2",
+            "position": "378.5",
+            "label": "-2"
+          },
+          {
+            "key": "y:-1",
+            "axis": "y",
+            "value": "-1",
+            "position": "331",
+            "label": "-1"
+          },
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "283.5",
+            "label": "0"
+          },
+          {
+            "key": "y:1",
+            "axis": "y",
+            "value": "1",
+            "position": "236",
+            "label": "1"
+          },
+          {
+            "key": "y:2",
+            "axis": "y",
+            "value": "2",
+            "position": "188.5",
+            "label": "2"
+          },
+          {
+            "key": "y:3",
+            "axis": "y",
+            "value": "3",
+            "position": "141",
+            "label": "3"
+          },
+          {
+            "key": "y:4",
+            "axis": "y",
+            "value": "4",
+            "position": "93.5",
+            "label": "4"
+          },
+          {
+            "key": "y:5",
+            "axis": "y",
+            "value": "5",
+            "position": "46",
+            "label": "5"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "x_min": -5,
+          "x_max": 4,
+          "y_min": -3,
+          "y_max": 5
+        },
+        "unit_px": "47.5"
+      },
+      "sha256": "3279a9ff85cbe2dc55c07b7c14dc9073a3ad4814e2cf85c449dd689f9f04e4cd",
       "width": 720,
       "height": 482
     }
@@ -480,9 +3503,9 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-14T01:02:52+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 5: full lesson notes rewritten to the pilot standard (December 2026). Uses N1 to N5 (negative numbers, averages, algebraic notation) and primary-school area of rectangles and triangles. Lengths are found only along grid lines; the distance between any two points needs Pythagoras (Sec 2), so it is not used. Three checked coordinate_points diagrams: points in the four quadrants, reflections in the two axes, and triangle PQR, shaded, inside its dashed surrounding rectangle, so the three unshaded corner triangles show (drawn with new optional polygon inputs to coordinate_points). The reflection diagram now uses A(−5, 2) and B(2, −3) instead of A(−4, 3), which is a practice question. The check n6-coordinates-recall keeps its stable key and question. Awaiting founder approval and Mathematics and editorial review."
   }
 }
