@@ -45,6 +45,7 @@ class PracticeService:
         if (
             self.progress.session(session_id) is None
             and self.progress.checkpoint_session(session_id) is None
+            and not self._owned_bank_session(session_id)
         ):
             raise PracticeError(
                 "session_not_found", "Practice session was not found.", 404
@@ -57,7 +58,21 @@ class PracticeService:
             f"{self.progress.learner_id}:{key}".encode()
         ).hexdigest()
 
+    def _owned_bank_session(self, session_id: str) -> bool:
+        """A question bank set belongs to no lesson, so the progress records do not hold it. In
+        PostgreSQL the engine reads only this learner's sessions; the SQLite engine is the
+        single local development learner's."""
+        try:
+            summary = self.engine.session_summary(session_id)
+        except PracticeError:
+            return False
+        return summary.get("mode") == "question_bank"
+
     def _sync(self, summary: dict) -> None:
+        # A question bank set changes no lesson or checkpoint record; its answers still feed
+        # question_progress and the spaced review queue like lesson practice.
+        if summary.get("mode") == "question_bank":
+            return
         self.progress.sync_session(summary)
 
     @staticmethod
@@ -239,6 +254,22 @@ class PracticeService:
             created["question_count"],
         )
         return created
+
+    def create_bank_session(self, *, question_keys: list[str], idempotency_key: str) -> dict:
+        """A "Practise these" set from the question bank: the chosen questions in order.
+
+        The caller (routers/question_bank_browse.py) has already checked that every key is in
+        the learner's bank and open on their plan."""
+        return self.engine.create_session(
+            question_count=len(question_keys),
+            ordered_question_keys=list(question_keys),
+            context={
+                "mode": "question_bank",
+                "stages": {key: "independent" for key in question_keys},
+                "selection_reason": "learner_selected",
+            },
+            idempotency_key=self._session_idempotency_key(idempotency_key),
+        )
 
     def create_checkpoint_session(
         self,
