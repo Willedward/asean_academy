@@ -1,4 +1,4 @@
-# Living Islands: the newest screens (16 Dec 2026)
+# Living Islands: the newest screens (16 Dec 2026, updated 27 Dec)
 
 This folder holds Alvaro's newest version of the app's screens, with sample data. Nothing in the app imports it, so it changes nothing that is live. Copy screens across one at a time, or tell Alvaro which you want as a separate pull request.
 
@@ -88,13 +88,32 @@ Every logo in these screens now comes from one component, `components/ns-logo.ts
 - The preview's browser tab icon is `symbol-small-16px` (stroke 11), with the reversed colours in a dark browser (`preview/build.mjs`).
 - For `apps/web`: your own pages could use the same component, but nothing there is changed.
 
+## Update of 27 Dec 2026: everything since 25 Dec
+
+This adds Alvaro's newest screens to the same reference copy. Like the rest of this folder, nothing in the live app imports it. No lesson, question or answer was changed.
+
+| What | Files | Demo | Needs from the backend |
+|---|---|---|---|
+| **Payment screens redrawn to your real flow**: QRIS or bank transfer with a unique amount and a screenshot, checked by a founder; your prices (Practice Rp 299.000, Practice + AI Tutor Rp 549.000); nothing renews by itself. The old card and auto-renew screens are gone | `billing/pay-rules.ts`, `billing/plan-*.ts`, `screens/billing/`, `screens/signup/parent-billing.tsx` | Billing groups | Your `/pay` routes and payment status |
+| **Parent home**: one page for the parent, with sign-in and an unlock request | `screens/parent-home/` | Parent home | A link from your `/parent` |
+| **Help and privacy**: a "need help" card, help pages for students and parents, privacy and terms | `screens/support/` | Help and privacy | A real WhatsApp number (`support-config.ts` has a placeholder) |
+| **Test season**: test home, busy weeks, after the test, recap, welcome back | `screens/test-season/` | Test season | Test dates per family |
+| **Team**: weekly numbers and the parent update sender | `screens/team/update-*`, `weekly-*` | NextScholar team | Weekly counts, sending |
+| **Short test, monthly tryout and messages**: built only from questions that already exist (the practice bank, the English cloze pools, GAT grids) | `screens/practice-tools/` | Short test, Monthly tryout, Messages | A practice session endpoint that picks from the same pools |
+| **Session changes** (tutoring): move or cancel a session | `screens/tutoring/session-change*` | Tutoring | Booking changes |
+| **Essay screens for AI-only feedback**: My essays, limit reached, paused, slow. No "ask your parent first" step, because AI marks every essay | `screens/english/essay-states-student.tsx` | Essay feedback (AI) | `GET /english/essay-feedback-allowance` |
+| **Landing wording**: "January 2027" for the beta, and the fixes from the 24 Dec site audit | `screens/misc/interest*` | Interest page | Nothing |
+| **14 look fixes** (phone cut-offs, phone headers, Fraunces titles, GAT letters on phone, calmer map controls, one gold button, choice marks, payment status colours in dark mode) and **17 glitch fixes** (mocks keep answers when you leave and come back, GAT state, review and try-again, sign-up, student store) | across `screens/`, `look-dark.css`, `dark-extra.css` | every screen | Nothing |
+
+Checked on 27 Dec 2026 in `preview/`: dark CSS up to date, type check clean, 894 of 894 tests pass, build works. Lint shows 71 errors against 67 before this update, all of the same React Compiler kinds that were already there.
+
 ## Where this disagrees with what is in the repo
 
 Nothing here was settled by overwriting. Each one needs a choice.
 
 1. **GAT choices.** The repo's bank has 5 choices and 19 question types. These screens use 4 choices and mostly 3 by 3 grids, based on what one recent candidate reported. MOE doesn't publish the format.
 2. **Essay feedback and people.** These screens have no person in the loop. The repo's essay docs still plan for human follow-up after release (a random 5% check of beta feedback, appeals, safeguarding).
-3. **A worrying essay.** The student gets a kind message and the essay is not sent to the AI, but nobody is told. Suggestion: one named adult gets an alert the same day.
+3. **A worrying essay.** The student gets a kind message and the essay is not sent to the AI, but nobody is told. Alvaro decided on 16 Dec 2026 to keep it that way: no alert to the team.
 4. **Welcome.** The repo has a four-card tour. This has a short set of questions instead.
 5. **Admin look.** The essay monitor uses the older admin style. Keep the repo's newer admin shell and move only the content in.
 6. **Maths content.** `content/maths-bank.json` and `sample-course.json` are older snapshots for the preview. The repo's bank is the right one.
