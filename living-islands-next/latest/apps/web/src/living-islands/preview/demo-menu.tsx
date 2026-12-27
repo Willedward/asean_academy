@@ -169,7 +169,7 @@ export function useDemoGroups({ subject, level }: { subject: Subject; level: num
       { label: "Plan: beta", cmd: { kind: "plan", plan: "beta" }, pressed: planKind === "beta" },
       { label: "Parent: billing", cmd: { kind: "go", target: "billing:home" } },
       { label: "Parent: checkout", cmd: { kind: "go", target: "billing:checkout" } },
-      { label: "Parent: cancel plan", cmd: { kind: "go", target: "billing:cancel" } },
+      { label: "Parent: stopping a plan", cmd: { kind: "go", target: "billing:cancel" } },
       { label: "Student: locked feature", cmd: { kind: "go", target: "locked:tutor" } },
     ] },
   ];
@@ -221,6 +221,7 @@ export function useDemoGroups({ subject, level }: { subject: Subject; level: num
     { title: "Essay feedback (AI)", items: ([
       ["Student: AI feedback with comments", "english-essay:E6:review"], ["Student: rewrite one paragraph", "english-essay:E6:rewrite"], ["Student: error log and drills", "english-essay:E6:errors"],
       ["Student: check the photo text", "english-essay:E6:photo"], ["Student: where my essay is", "english-essay:E6:waiting"], ["Student: feedback failed its checks", "english-essay:E6:failed"], ["Student: safety message", "english-essay:E6:hold"],
+      ["Student: my essays (new)", "english-essay:E6:mine"], ["Student: month's feedback used (new)", "english-essay:E6:limit"], ["Student: feedback paused (new)", "english-essay:E6:paused"], ["Student: feedback didn't arrive (new)", "english-essay:E6:slow"],
       ["Admin: automatic checks", "essay-monitor:overview"], ["Admin: feedback held back", "essay-monitor:held"], ["Admin: safety check", "essay-monitor:safety"], ["Admin: release gate", "essay-monitor:gate"],
     ] as const).map(([label, target]) => ({ label, cmd: { kind: "go", target } as DemoCommand })) },
     { title: "Application helper", items: ([
@@ -274,12 +275,12 @@ export function useDemoGroups({ subject, level }: { subject: Subject; level: num
  *  preview bar's Jump to menu. A group not listed here lands in "Other" (a test checks nothing is left over). */
 export const DEMO_AREAS: { key: string; label: string; groups: string[] }[] = [
   { key: "map", label: "Map and home", groups: ["Subjects (map)", "World map", "Home screen", "Hornbill growth", "Sailing", "Streak and quests", "Celebrations", "League", "Study groups", "Map sounds"] },
-  { key: "learn", label: "Lessons and practice", groups: ["Maths progress", "English progress", "GAT progress", "Checkpoint", "Finished lessons", "GAT", "Smarter review and mastery", "Recheck and plan"] },
-  { key: "mocks", label: "Mocks and review", groups: ["Full mocks", "Final readiness check", "After a mock, and mistakes", "Mock day on paper", "Essay feedback (AI)"] },
+  { key: "learn", label: "Lessons and practice", groups: ["Maths progress", "English progress", "GAT progress", "Checkpoint", "Finished lessons", "GAT", "Smarter review and mastery", "Recheck and plan", "Short test", "Monthly tryout", "Messages and reminders"] },
+  { key: "mocks", label: "Mocks and review", groups: ["Full mocks", "Final readiness check", "After a mock, and mistakes", "Mock day on paper", "Essay feedback (AI)", "Test season (student)", "Plan gaps and the recap"] },
   { key: "start", label: "Starting out", groups: ["Start over", "Short public check", "Sign-up and consent", "Interest page"] },
-  { key: "parent", label: "Parent and family", groups: ["Parent's view", "Free plan and billing", "Application helper", "Applying and test day", "After the test"] },
-  { key: "people", label: "Tutors and team", groups: ["Tutoring", "Live hour", "Interview practice", "NextScholar team"] },
-  { key: "other", label: "Other", groups: ["Connection and errors", "Brand"] },
+  { key: "parent", label: "Parent and family", groups: ["Parent home", "Parent's view", "Free plan and billing", "Plans and paying (parents)", "Payment status (parents)", "Plan states on the parent card", "Child and parent links", "Application helper", "Applying and test day", "After the test"] },
+  { key: "people", label: "Tutors and team", groups: ["Tutoring", "Live hour", "Interview practice", "NextScholar team", "Tutoring changes (parent)", "Team: updates and numbers"] },
+  { key: "other", label: "Other", groups: ["Help and privacy", "Connection and errors", "Brand"] },
 ];
 
 /** The groups of each area, in the area's order; groups no area names go to "Other". */

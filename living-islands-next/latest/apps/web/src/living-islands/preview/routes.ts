@@ -4,6 +4,11 @@
  * button without a route shows up as a failing test instead of a friendly message on screen. */
 export const ROUTED = new Set([
   // phase 43: the screens in ./extra
+  "help", "help-parent", "privacy-terms", "need-help-card", "parent-home", // 24 Dec 2026: support, parent home
+  "season-busy", "season-home", "season-after", "season-plan", "season-back", "season-recap", // 24 Dec 2026: test season
+  "parent-updates", "weekly-numbers", "session-change", // 24 Dec 2026: team and tutoring changes
+  "plans", "pay", "pay-status", "plan-notice", "parent-link", "ask-parent", "link-code", // 25 Dec 2026: billing on William's QRIS and bank transfer flow
+  "short-test", "messages", "reminders", "quiet-hours", "tryout", "more-settings", // 25 Dec 2026: practice tools
   "can-apply", "outcome", "test-day", "after-mock", "mistakes", "mock-day", "live-hour", "live-hour-parent", "interview", "quiet-list",
   // map and pages
   "map", "lesson", "notes", "practise", "retry", "checkpoint", "checkpoint-answers", "island", "warm-up", "new-session",
@@ -17,7 +22,7 @@ export const ROUTED = new Set([
   "recheck", "readiness", "final-check",
   // start, sign-up, parent, misc
   "test-look",
-  "first-visit", "signup", "interest", "short-check", "parent-view", "celebrate", "sign-in", "sign-out", "delete-account",
+  "first-visit", "signup", "interest", "short-check", "parent-view", "celebrate", "sign-in", "sign-out", "delete-account", "music",
   // phase 21: tutoring (parent page, tutor dashboard, the student's Me > Tutors)
   "tutoring", "tutor-dashboard", "tutors",
   // 4 Dec 2026: the public mentor page ("mentors", "mentors:rina")
