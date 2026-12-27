@@ -36,6 +36,7 @@ from .conventions import (
 from .course_catalogue import CourseCatalogue
 from .db import close_pools, connect, open_pool
 from .english_essay_live_worker import start_background_worker
+from .error_reports import init_error_reports
 from .identity import E2ETokenVerifier, SupabaseTokenVerifier, TokenVerifier
 from .league import admin_router as league_admin_router
 from .league import router as league_router
@@ -122,6 +123,9 @@ def create_app(
 ) -> FastAPI:
     settings = settings or Settings.from_environment()
     configure_logging(level=settings.log_level, log_format=settings.log_format)
+    # Off unless SENTRY_DSN is set. Reports are scrubbed of personal data (error_reports.py).
+    if settings.environment != "test":
+        init_error_reports(settings.environment, settings.release_sha)
 
     @asynccontextmanager
     async def lifespan(app):

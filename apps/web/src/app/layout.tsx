@@ -4,6 +4,8 @@ import localFont from "next/font/local";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 
+import { ParentAnalytics } from "@/components/analytics/parent-analytics";
+
 const figtree = localFont({
   src: "../beta-kit/fonts/Figtree-latin-wght.woff2",
   display: "swap",
@@ -28,6 +30,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={figtree.variable} suppressHydrationWarning>
         {children}
+        <ParentAnalytics />
       </body>
     </html>
   );

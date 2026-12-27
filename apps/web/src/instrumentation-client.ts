@@ -1,0 +1,21 @@
+/*
+ * Browser error reports (Sentry). Off unless NEXT_PUBLIC_SENTRY_DSN is set at build time.
+ * The SDK is loaded only when it is on, so pupils on cheap phones download nothing extra otherwise.
+ * No session replay, no tracing, and no click or typing breadcrumbs. See lib/monitoring/scrub.ts.
+ */
+import { sentryOptions } from "@/lib/monitoring/sentry-options";
+
+const options = sentryOptions("browser", {
+  NEXT_PUBLIC_SENTRY_DSN: process.env.NEXT_PUBLIC_SENTRY_DSN,
+  NEXT_PUBLIC_SENTRY_ENVIRONMENT: process.env.NEXT_PUBLIC_SENTRY_ENVIRONMENT,
+  NEXT_PUBLIC_SENTRY_RELEASE: process.env.NEXT_PUBLIC_SENTRY_RELEASE,
+  NEXT_PUBLIC_SENTRY_SAMPLE_RATE: process.env.NEXT_PUBLIC_SENTRY_SAMPLE_RATE,
+});
+
+if (options.dsn) {
+  import("@/lib/monitoring/sentry-browser")
+    .then(({ startBrowserSentry }) => startBrowserSentry(options))
+    .catch(() => {
+      /* Error reporting must never break the page. */
+    });
+}
