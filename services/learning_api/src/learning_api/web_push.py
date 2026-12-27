@@ -30,11 +30,16 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 RECORD_SIZE = 4096
 # Push services only accept these hosts' endpoints; anything else is refused before sending.
+# Exact hosts where the service has fixed ones, so no other Google API host (such as a storage
+# bucket) can be named as a push endpoint (security review L1, 28 Dec 2026).
+ALLOWED_PUSH_HOSTS = frozenset({
+    "fcm.googleapis.com",  # Chrome, Edge on Android
+    "android.googleapis.com",  # older Chrome subscriptions
+    "web.push.apple.com",  # Safari, iPhone home screen apps
+})
 ALLOWED_PUSH_HOST_SUFFIXES = (
-    ".googleapis.com",  # Chrome, Edge on Android (fcm.googleapis.com)
-    ".push.services.mozilla.com",  # Firefox
-    ".push.apple.com",  # Safari, iPhone home screen apps
-    ".notify.windows.com",  # Edge on Windows
+    ".push.services.mozilla.com",  # Firefox (updates.push.services.mozilla.com)
+    ".notify.windows.com",  # Edge on Windows (wns2-*.notify.windows.com)
 )
 
 
@@ -64,9 +69,13 @@ def _private_key(raw: str) -> ec.EllipticCurvePrivateKey:
 def push_endpoint_allowed(endpoint: str) -> bool:
     parts = urlsplit(endpoint)
     host = (parts.hostname or "").lower()
-    return parts.scheme == "https" and any(
-        host.endswith(suffix) or host == suffix.lstrip(".") for suffix in ALLOWED_PUSH_HOST_SUFFIXES
-    )
+    try:
+        port = parts.port
+    except ValueError:
+        return False
+    if parts.scheme != "https" or port not in (None, 443):
+        return False
+    return host in ALLOWED_PUSH_HOSTS or any(host.endswith(suffix) for suffix in ALLOWED_PUSH_HOST_SUFFIXES)
 
 
 def _hkdf_expand_one(prk: bytes, info: bytes, length: int) -> bytes:

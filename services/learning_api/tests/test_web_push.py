@@ -77,3 +77,10 @@ def test_only_known_push_services_are_contacted():
     assert not push_endpoint_allowed("http://fcm.googleapis.com/fcm/send/x")
     assert not push_endpoint_allowed("https://169.254.169.254/latest")
     assert not push_endpoint_allowed("https://evil.example/googleapis.com")
+    # Only the push hosts themselves, not any Google API host (security review L1).
+    assert push_endpoint_allowed("https://android.googleapis.com/gcm/send/x")
+    assert push_endpoint_allowed("https://wns2-par02p.notify.windows.com/w/?token=x")
+    assert not push_endpoint_allowed("https://storage.googleapis.com/attacker-bucket/x")
+    assert not push_endpoint_allowed("https://googleapis.com/x")
+    assert not push_endpoint_allowed("https://evil.push.apple.com/x")
+    assert not push_endpoint_allowed("https://fcm.googleapis.com:8443/fcm/send/x")

@@ -175,13 +175,21 @@ def save_push_subscription(body: PushSubscriptionRequest, request: Request, resp
                                          "message": "This browser's push service is not supported."})
     with _connect(request) as connection:
         connection.execute("select pg_advisory_xact_lock(hashtextextended(%s, 7))", (learner.learner_id,))
-        # A browser moves to whoever signs in on it last: one device, one learner's reminders.
-        connection.execute(
+        # A browser moves to whoever signs in on it last: one device, one learner's reminders. Moving it
+        # needs the browser's own keys too, so knowing an endpoint alone can't take it over (security review L2).
+        saved = connection.execute(
             """insert into push_subscriptions (student_id, endpoint, p256dh, auth_secret) values (%s, %s, %s, %s)
                on conflict (endpoint) do update set student_id = excluded.student_id, p256dh = excluded.p256dh,
-                   auth_secret = excluded.auth_secret, failure_count = 0""",
+                   auth_secret = excluded.auth_secret, failure_count = 0
+               where push_subscriptions.student_id = excluded.student_id
+                  or (push_subscriptions.p256dh = excluded.p256dh
+                      and push_subscriptions.auth_secret = excluded.auth_secret)
+               returning id""",
             (learner.learner_id, body.endpoint, body.keys.p256dh, body.keys.auth),
-        )
+        ).fetchone()
+        if saved is None:
+            raise HTTPException(409, detail={"code": "push_endpoint_refused",
+                                             "message": "This browser's reminders could not be saved. Turn them off and on again."})
         connection.execute(
             """delete from push_subscriptions where student_id = %(id)s and id not in (
                    select id from push_subscriptions where student_id = %(id)s

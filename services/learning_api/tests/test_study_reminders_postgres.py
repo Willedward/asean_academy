@@ -99,6 +99,33 @@ def test_opt_in_and_subscriptions(url):
     assert removed["devices"] == 4
 
 
+def test_a_known_endpoint_moves_only_with_the_browsers_keys(url):
+    """A shared phone moves its subscription to the next learner; an endpoint alone can't (review L2)."""
+    app = create_app(_settings(url))
+    first, second, third = _student(url), _student(url), _student(url)
+    endpoint = "https://fcm.googleapis.com/fcm/send/shared-phone"
+    _as(app, first)
+    assert request(app, "POST", "/api/v1/me/push-subscriptions",
+                   json={"endpoint": endpoint, "keys": {"p256dh": P256DH, "auth": AUTH}}).status_code == 200
+    _as(app, second)
+    taken = request(app, "POST", "/api/v1/me/push-subscriptions",
+                    json={"endpoint": endpoint, "keys": {"p256dh": "B" + "C" * 86, "auth": "C" * 22}})
+    assert taken.status_code == 409 and taken.json()["error"]["code"] == "push_endpoint_refused"
+    with psycopg.connect(url) as connection:
+        owner, key = connection.execute(
+            "select student_id::text, p256dh from push_subscriptions where endpoint = %s", (endpoint,)
+        ).fetchone()
+    assert owner == first and key == P256DH
+    _as(app, third)
+    moved = request(app, "POST", "/api/v1/me/push-subscriptions",
+                    json={"endpoint": endpoint, "keys": {"p256dh": P256DH, "auth": AUTH}})
+    assert moved.status_code == 200
+    with psycopg.connect(url) as connection:
+        assert connection.execute(
+            "select student_id::text from push_subscriptions where endpoint = %s", (endpoint,)
+        ).fetchone()[0] == third
+
+
 def test_one_reminder_a_day_at_the_chosen_time_on_study_days_only(url):
     settings = _settings(url)
     app = create_app(settings)
