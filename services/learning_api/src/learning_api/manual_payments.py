@@ -121,8 +121,11 @@ class PaymentError(Exception):
 
 def _whatsapp(value: str) -> str:
     number = re.sub(r"[\s\-()]", "", value)
+    # Most Indonesian parents type their number the local way, 0812...: that is +62812...
+    if re.fullmatch(r"08[0-9]+", number):
+        number = "+62" + number[1:]
     if not re.fullmatch(r"\+[1-9][0-9]{7,14}", number):
-        raise ValueError("Use the international format, for example +6281234567890.")
+        raise ValueError("Use a number like 081234567890 or +6281234567890.")
     return number
 
 

@@ -62,10 +62,50 @@ export class PaymentApiError extends Error {
   }
 }
 
+/** Indonesian numbers typed the local way (0812...) become +62812...; spaces, dashes and brackets go.
+ * Returns null when the number still is not in the +<country><number> form the backend accepts. */
+export function normalizeWhatsapp(value: string): string | null {
+  let number = value.replace(/[\s\-()]/g, "");
+  if (/^08[0-9]+$/.test(number)) number = `+62${number.slice(1)}`;
+  return /^\+[1-9][0-9]{7,14}$/.test(number) ? number : null;
+}
+
+/** The form's name for each field the API can refuse. */
+const FIELD_LABELS: Record<string, string> = {
+  child_email: "Your child's email",
+  child_email_confirm: "Your child's email (typed again)",
+  parent_name: "Your name",
+  parent_whatsapp: "Your WhatsApp number",
+  parent_email: "Your email",
+  birth_month: "Birth month",
+  parent_agreement: "Parent agreement",
+  agreed_privacy: "Privacy notice box",
+  agreed_tutor: "AI tutor box",
+  screenshot: "Screenshot",
+};
+
+type FieldError = { loc?: unknown[]; msg?: unknown };
+
+/** One line per refused field, for example "Your WhatsApp number: Use a number like 081234567890...". */
+function fieldLines(fields: FieldError[]): string[] {
+  return fields.map((field) => {
+    const keys = (field.loc ?? []).filter((part): part is string => typeof part === "string" && part !== "body");
+    const label = [...keys].reverse().map((key) => FIELD_LABELS[key]).find(Boolean);
+    const message = typeof field.msg === "string" ? field.msg.replace(/^Value error, /, "") : "";
+    if (!label) return message;
+    return message ? `${label}: ${message}` : label;
+  }).filter((line, index, lines) => line && lines.indexOf(line) === index);
+}
+
 function messageFrom(body: unknown, status: number): PaymentApiError {
   const error = (body as { error?: { message?: string; code?: string; details?: unknown } } | null)?.error;
-  if (status === 422 && Array.isArray((error?.details as { errors?: unknown[] } | undefined)?.errors)) {
-    return new PaymentApiError("Some answers need fixing. Check the form and try again.", status, error?.code);
+  // The API's validation errors list each refused field under details.fields (main.py, validation_exception).
+  const details = error?.details as { fields?: unknown; errors?: unknown } | null | undefined;
+  const fields = Array.isArray(details?.fields) ? details.fields : Array.isArray(details?.errors) ? details.errors : null;
+  if (status === 422 && fields) {
+    const lines = fieldLines(fields as FieldError[]);
+    const intro = "Some answers need fixing. Check the form and try again.";
+    return new PaymentApiError(lines.length ? `${intro} ${lines.join(" ")}` : intro, status, error?.code);
   }
   return new PaymentApiError(error?.message ?? "Something went wrong. Try again.", status, error?.code);
 }

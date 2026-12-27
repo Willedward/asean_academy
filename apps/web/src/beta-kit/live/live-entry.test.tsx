@@ -106,6 +106,31 @@ describe("live entry screens", () => {
     expect(screen.getByText("Welcome to the beta.").tagName).toBe("P");
   });
 
+  it("gives a child without a code, and a parent, a way out of onboarding", () => {
+    render(
+      <LiveOnboardingFormView
+        codeFromLink={false}
+        displayName=""
+        email="student@example.com"
+        error={null}
+        invitationCode=""
+        onDisplayNameChange={vi.fn()}
+        onInvitationCodeChange={vi.fn()}
+        onSubmit={vi.fn()}
+        submitting={false}
+      />,
+    );
+    expect(screen.getByRole("link", { name: "choose a plan" })).toHaveAttribute("href", "/plans");
+    expect(screen.getByRole("link", { name: "join the waiting list" })).toHaveAttribute("href", "/join");
+    expect(screen.getByRole("link", { name: "Go to your parent page" })).toHaveAttribute("href", "/parent");
+  });
+
+  it("lets a parent on the sign-in page go to their own page after Google", () => {
+    render(<LiveSignInScreen configured error={null} googleAction={vi.fn()} next="/onboarding" />);
+    expect(screen.getByRole("link", { name: "Go to your parent page" })).toHaveAttribute("href", "/login?next=/parent");
+    expect(screen.getByRole("link", { name: "choose a plan" })).toHaveAttribute("href", "/plans");
+  });
+
   it("keeps static callouts out of live regions and does not nest them in the alert", () => {
     render(
       <LiveSignInScreen

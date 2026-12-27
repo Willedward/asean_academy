@@ -12,6 +12,7 @@ from pydantic import ValidationError
 from learning_api.manual_payments import (
     ChildEmailPair,
     ImageUpload,
+    ParentDetails,
     PaymentError,
     PaymentSubmission,
     PlanCreate,
@@ -156,3 +157,44 @@ def test_a_name_of_only_spaces_is_refused():
             "child_email_confirm": "kid@example.com", "parent_name": "    ", "parent_whatsapp": "+6281234567890",
             "parent_agreement": {"birth_month": "2012-05", "agreed_on": "2026-12-01"}, "agreed_privacy": True,
             "agreed_tutor": True, "screenshot": {"media_type": "image/png", "data_base64": "iVBORw0KGgo="}})
+
+
+def parent_details(whatsapp: str) -> ParentDetails:
+    return ParentDetails(
+        plan_id="00000000-0000-0000-0000-000000000000", child_email="kid@example.com",
+        child_email_confirm="kid@example.com", parent_name="Ibu", parent_whatsapp=whatsapp,
+        parent_agreement={"birth_month": "2012-05", "agreed_on": "2026-12-01"},
+    )
+
+
+@pytest.mark.parametrize(("typed", "stored"), [
+    ("+6281234567890", "+6281234567890"),
+    ("+62 812-3456-7890", "+6281234567890"),
+    ("081234567890", "+6281234567890"),
+    ("0812 3456 7890", "+6281234567890"),
+    ("(0812) 3456-7890", "+6281234567890"),
+    ("+6591234567", "+6591234567"),
+])
+def test_whatsapp_numbers_typed_the_local_way_are_accepted(typed, stored):
+    assert parent_details(typed).parent_whatsapp == stored
+
+
+@pytest.mark.parametrize("typed", ["81234567890", "0212345678", "6281234567890", "08 12 34", "+0812345678"])
+def test_whatsapp_numbers_that_are_not_phone_numbers_are_refused(typed):
+    with pytest.raises(ValidationError, match="081234567890 or \\+6281234567890"):
+        parent_details(typed)
+
+
+def test_a_refused_field_is_listed_under_details_fields():
+    """The pay form reads details.fields to say which answer to fix."""
+    from test_admin import request
+
+    from learning_api.config import Settings
+    from learning_api.main import create_app
+
+    app = create_app(Settings(environment="test", cors_origins=(), log_level="INFO",
+                              abuse_hash_secret="synthetic-payment-secret-with-32-characters"))
+    response = request(app, "POST", "/api/v1/payments", json={"parent_whatsapp": "12"})
+    assert response.status_code == 422
+    fields = response.json()["error"]["details"]["fields"]
+    assert any(field["loc"][-1] == "parent_whatsapp" for field in fields)

@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   TicketCheck,
 } from "lucide-react";
+import Link from "next/link";
 import type { FormEventHandler, ReactNode } from "react";
 
 import { Hornbill } from "../components/hornbill";
@@ -16,7 +17,6 @@ import {
   Avatar,
   Button,
   Callout,
-  Divider,
   Eyebrow,
   Field,
   H1,
@@ -121,15 +121,7 @@ export function LiveSignInScreen({
           Google handles your password. NextScholar receives only the account
           information needed to identify your {parent ? "account" : "learner profile"}.
         </Muted>
-        {!parent && (
-          <>
-            <Divider />
-            <Muted>
-              No invitation yet? Access is currently limited to invited beta
-              students.
-            </Muted>
-          </>
-        )}
+        <NoCodeHelp parentHref="/login?next=/parent" />
       </main>
     </BareShell>
   );
@@ -329,6 +321,26 @@ export function LiveOnboardingFormView({
           {submitting ? "Checking invitation…" : "Join the beta course"}
         </Button>
       </form>
+      <NoCodeHelp parentHref="/parent" />
+    </div>
+  );
+}
+
+const HELP_LINK = "font-semibold text-ns-ink underline underline-offset-2";
+
+/** Ways out for someone with no invitation code: a child without one, or a parent who signed in here. */
+export function NoCodeHelp({ parentHref }: { parentHref: string }) {
+  return (
+    <div className="flex flex-col gap-2" data-testid="no-code-help">
+      <Muted>
+        No code yet? Ask your parent to{" "}
+        <Link className={HELP_LINK} href="/plans">choose a plan</Link>, or{" "}
+        <Link className={HELP_LINK} href="/join">join the waiting list</Link>.
+      </Muted>
+      <Muted>
+        Are you a parent?{" "}
+        <Link className={HELP_LINK} href={parentHref}>Go to your parent page</Link>.
+      </Muted>
     </div>
   );
 }

@@ -8,6 +8,7 @@ import {
   amountDigits,
   type BankDetails,
   formatDate,
+  normalizeWhatsapp,
   type PlanChoice,
   paymentCall,
   type PaymentOptions,
@@ -195,6 +196,13 @@ export function PayForm({ onSubmitted, choice, lang: initialLang = "en" }: {
       return setError("The two email addresses do not match.");
     }
     if (!String(form.get("parent_name") ?? "").trim()) return setError("Type your name.");
+    const whatsapp = normalizeWhatsapp(String(form.get("parent_whatsapp") ?? ""));
+    if (!whatsapp) {
+      return setError(say(
+        "Check your WhatsApp number. Type it like 081234567890 or +6281234567890.",
+        "Periksa nomor WhatsApp Anda. Tulis seperti 081234567890 atau +6281234567890.",
+      ));
+    }
     if (!hold) return setError("Wait for the amount to pay to show, then try again.");
     if (!file?.size) return setError("Add the screenshot of your payment.");
     setBusy(true);
@@ -207,7 +215,7 @@ export function PayForm({ onSubmitted, choice, lang: initialLang = "en" }: {
         child_email: childEmail,
         child_email_confirm: String(form.get("child_email_confirm") ?? ""),
         parent_name: String(form.get("parent_name") ?? ""),
-        parent_whatsapp: String(form.get("parent_whatsapp") ?? ""),
+        parent_whatsapp: whatsapp,
         parent_email: String(form.get("parent_email") ?? "").trim() || null,
         parent_agreement: { birth_month: String(form.get("birth_month") ?? ""), agreed_on: today() },
         agreed_privacy: form.get("agreed_privacy") === "on",
@@ -310,7 +318,7 @@ export function PayForm({ onSubmitted, choice, lang: initialLang = "en" }: {
                   <input autoComplete="name" className={B.input} maxLength={80} name="parent_name" required />
                 </label>
                 <label className={B.fld}>Your WhatsApp number
-                  <input autoComplete="tel" className={B.input} inputMode="tel" maxLength={24} name="parent_whatsapp" placeholder="+6281234567890" required />
+                  <input autoComplete="tel" className={B.input} inputMode="tel" maxLength={24} name="parent_whatsapp" placeholder="081234567890" required />
                 </label>
                 <label className={B.fld}>Your email (optional, so we can email you when we check the payment)
                   <input autoCapitalize="none" autoComplete="email" className={B.input} inputMode="email" maxLength={320} name="parent_email" type="email" />
