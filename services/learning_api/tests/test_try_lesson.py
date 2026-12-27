@@ -8,10 +8,10 @@ import pytest
 from conftest import wrong_answer
 from test_admin import request
 
+from learning_api import try_lesson as try_lesson_module
 from learning_api.config import Settings
 from learning_api.dependencies import current_learner
 from learning_api.identity import AuthenticatedLearner
-from learning_api import try_lesson as try_lesson_module
 from learning_api.main import create_app
 from learning_api.try_lesson import (
     PLAN_VERSION,
