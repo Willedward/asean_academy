@@ -142,8 +142,11 @@ export const PC: typeof P = {
   root: "@container absolute inset-0 z-[45] bg-[#fffaf0] text-[#0f3d40]",
   q3: "relative flex h-full flex-col font-ns text-[16px] font-bold leading-[1.45]",
   top: "flex flex-none flex-wrap items-center gap-x-2 gap-y-1.5 border-b border-[#e4e1d8] bg-[#fffaf0] px-2 py-1.5",
-  topEye: "m-0 min-w-0 flex-1 truncate text-[13px]",
-  dots: "order-last grid h-1.5 min-w-0 flex-1 basis-[calc(100%-72px)] gap-[2px] pl-1",
+  /* the page title keeps room for a few words (min width), so the progress bar wraps to the second row */
+  topEye: "m-0 min-w-[min(12rem,50%)] flex-1 truncate text-[13px]",
+  /* shrink-0: the bar must not squeeze onto the first row (it cut the page title to one letter on a phone); it wraps
+   * to its own row with "4 of 10" instead. */
+  dots: "order-last grid h-1.5 min-w-0 flex-1 shrink-0 basis-[calc(100%-72px)] gap-[2px] pl-1",
   dot: (s: "on" | "now" | "") => cx("block h-1.5 rounded-full", s === "on" ? "bg-[#17796f]" : s === "now" ? "bg-[#0f3d40]" : "bg-[#e4e1d8]"),
   count: "order-last flex-none whitespace-nowrap pr-1 text-[13px] font-bold text-[#4e6667] tabular-nums",
   roll: (hot: boolean) => cx("flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-1 text-[13px] font-extrabold @max-[480px]:hidden", hot ? "border-[#e0b65c] bg-[#fdf5e1]" : "border-[#e4e1d8] bg-white"),

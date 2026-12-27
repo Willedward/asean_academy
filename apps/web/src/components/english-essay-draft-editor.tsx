@@ -22,6 +22,7 @@ import {
   Muted,
   Tag,
 } from "@/beta-kit/components/ui";
+import { PAGE_TITLE } from "@/living-islands/components/calm/calm";
 import { EnglishEssayFeedbackReport } from "@/components/english-essay-feedback-report";
 import { useEssayLearnerView } from "@/components/essay-learner-view";
 import { EnglishEssaySelfReview } from "@/components/english-essay-self-review";
@@ -36,6 +37,9 @@ import {
   preSubmitEnglishEssayDraft,
   updateEnglishEssayDraft,
 } from "@/lib/api/english";
+
+/** The learner view's page title: Fraunces, as on the lesson and island pages. */
+const ESSAY_TITLE = `${PAGE_TITLE} text-[30px] lg:text-[38px] [font-family:var(--font-display,Fraunces),Georgia,serif]! [font-weight:560]!`;
 
 type SaveState = "saved" | "local" | "saving" | "offline" | "conflict";
 
@@ -305,8 +309,9 @@ export function EnglishEssayDraftEditor({
         </Callout>
       ) : null}
       <section className="flex flex-col gap-2">
-        <Eyebrow>{learner ? "ESSAY · YOUR DRAFT" : "EXTENDED WRITING · WORKING DRAFT"}</Eyebrow>
-        <H1>{initialDraft.prompt.title}</H1>
+        <Eyebrow muted={learner}>{learner ? "Essay · your draft" : "EXTENDED WRITING · WORKING DRAFT"}</Eyebrow>
+        {/* learner view: the calm look's Fraunces page title, like the other Living Islands pages */}
+        <H1 className={learner ? ESSAY_TITLE : undefined}>{initialDraft.prompt.title}</H1>
         <div className="flex flex-wrap gap-2">
           <Tag>{initialDraft.prompt.time_limit_minutes} minutes</Tag>
           {guidance ? <Tag>About {guidance} words</Tag> : null}
