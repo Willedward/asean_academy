@@ -14,7 +14,8 @@ from test_parent_accounts_postgres import _link, family  # noqa: F401 - fixture
 pytestmark = pytest.mark.postgres
 
 
-def payment(url, *, email, student=None, status="approved", days_left=None, label="Monthly", age_days=0):
+def payment(url, *, email, student=None, status="approved", days_left=None, label="Monthly", age_days=0,
+            agreed_tutor=True):
     now = datetime.now(UTC)
     with psycopg.connect(url) as connection:
         plan = connection.execute(
@@ -25,11 +26,12 @@ def payment(url, *, email, student=None, status="approved", days_left=None, labe
         request_id = connection.execute(
             """insert into payment_requests (status_token_sha256, reference, child_email, parent_name, parent_whatsapp,
                    parent_agreed_on, parent_notice_version, plan_id, plan_kind, plan_tier, plan_label, amount_idr, status,
-                   rejection_reason, decided_at, submitted_at, student_id)
+                   rejection_reason, decided_at, submitted_at, student_id, agreed_tutor)
                values (%s, %s, %s, 'Ibu Rahma', '+6281234567890', current_date, 'v1', %s, 'monthly', 'practice_tutor', %s, 299000, %s,
-                       %s, %s, %s, %s) returning id""",
+                       %s, %s, %s, %s, %s) returning id""",
             (hashlib.sha256(secrets.token_bytes(16)).hexdigest(), reference, email, plan, label, status,
-             "Unreadable" if status == "rejected" else None, decided, now - timedelta(days=age_days), student),
+             "Unreadable" if status == "rejected" else None, decided, now - timedelta(days=age_days), student,
+             agreed_tutor),
         ).fetchone()[0]
         if days_left is not None:
             connection.execute(
@@ -93,11 +95,25 @@ def test_a_parent_sees_only_linked_children(family):  # noqa: F811
 
 
 def test_linking_keeps_the_ai_tutor_a_paying_parent_agreed_to(family):  # noqa: F811
-    """The pay form can't be sent without the AI tutor box, so linking must not turn the tutor off."""
+    """A parent who ticked the AI tutor box on the pay form agreed to it, so linking must not turn it off."""
     app, users, as_user, url = family
     payment(url, email=f"{users['child']}@example.test", student=users["child"], days_left=10)
     (child,) = linked_children(app, users, as_user)
     assert child["consents"]["aiTutor"] is True
+
+
+def test_a_payment_without_the_tutor_tick_records_no_tutor_consent(family):  # noqa: F811
+    """Practice-only payments need no tutor tick; linking after one must not invent tutor consent."""
+    app, users, as_user, url = family
+    payment(url, email=f"{users['child']}@example.test", student=users["child"], days_left=10,
+            agreed_tutor=False)
+    (child,) = linked_children(app, users, as_user)
+    assert child["consents"]["aiTutor"] is False
+    with psycopg.connect(url) as connection:
+        assert connection.execute(
+            "select count(*) from guardian_consent_events where student_id = %s and consent_key = 'aiTutor'",
+            (users["child"],),
+        ).fetchone()[0] == 0
 
 
 def test_linking_without_an_approved_parent_payment_leaves_the_ai_tutor_off(family):  # noqa: F811

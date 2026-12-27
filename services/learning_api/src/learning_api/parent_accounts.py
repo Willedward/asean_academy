@@ -368,15 +368,16 @@ class ParentRepository:
         ).fetchone() is not None
 
     def _paid_tutor_agreement(self, connection, student_id: str) -> bool:
-        """True when a parent sent an approved payment for this child through the pay form. The form cannot be
-        sent without ticking the AI tutor box (PaymentSubmission.agreed_tutor, and agreed_tutor on a tutor
-        upgrade), so that parent already agreed to the tutor. Payments staff record by hand have created_by set
-        and no such box, so they don't count. Without this, linking a parent turned the paid-for tutor off."""
+        """True when a parent sent an approved payment for this child through the pay form and ticked the
+        AI tutor box on it (payment_requests.agreed_tutor). The tick is required only for the tutor tier, so a
+        practice-only payment without it does not count. Payments staff record by hand have created_by set and
+        no such box, so they don't count either. Without this, linking a parent turned the paid-for tutor off."""
         return connection.execute(
             """select 1 from payment_requests
                where (student_id = %(s)s or (student_id is null and child_email =
                       (select lower(btrim(email)) from profiles where id = %(s)s)))
                  and status = 'approved' and created_by is null and submitted_at is not null
+                 and agreed_tutor
                limit 1""",
             {"s": student_id},
         ).fetchone() is not None
@@ -540,8 +541,10 @@ class ParentRepository:
     def close_request(self, request_id: UUID, status: str, administrator_id: str, audit_request_id: str) -> None:
         with self._connect() as connection:
             row = connection.execute(
-                "update guardian_deletion_requests set status = %s, closed_at = now() where id = %s and status = 'open' "
-                "returning id, student_id",
+                # A closed request keeps only what shows it was handled: the note and the guardian link
+                # (and so the guardian's email) go (security review L7, 28 Dec 2026).
+                "update guardian_deletion_requests set status = %s, closed_at = now(), note = null, guardian_id = null "
+                "where id = %s and status = 'open' returning id, student_id",
                 (status, request_id),
             ).fetchone()
             if row is None:

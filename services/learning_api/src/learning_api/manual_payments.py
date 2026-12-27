@@ -682,13 +682,13 @@ class ManualPaymentRepository:
                 """insert into payment_requests (id, status_token_sha256, reference, child_email, parent_name,
                        parent_whatsapp, parent_email, birth_month, parent_agreed_on, parent_notice_version, plan_id,
                        plan_kind, plan_tier, plan_label, test_date, amount_idr, amount_code, payment_method,
-                       submitted_at)
-                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
+                       agreed_tutor, submitted_at)
+                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
                    returning id, reference""",
                 (payment_id, _digest(token), _reference(), body.child_email, body.parent_name, body.parent_whatsapp,
                  body.parent_email, f"{body.parent_agreement.birth_month}-01", body.parent_agreement.agreed_on,
                  PRIVACY_NOTICE_VERSION, plan["id"], plan["kind"], plan["tier"], plan["label"], plan["test_date"],
-                 amount, code, body.payment_method),
+                 amount, code, body.payment_method, body.agreed_tutor),
             ).fetchone()
             self._store_screenshot(connection, row["id"], body.screenshot.media_type, image)
         return {"status_token": token, "reference": row["reference"]}
@@ -1153,13 +1153,13 @@ class ManualPaymentRepository:
                 """insert into payment_requests (id, status_token_sha256, reference, child_email, parent_name,
                        parent_whatsapp, parent_email, birth_month, parent_agreed_on, parent_notice_version, plan_id,
                        plan_kind, plan_tier, plan_label, test_date, amount_idr, amount_code, payment_method,
-                       upgrade_of, submitted_at)
-                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
+                       upgrade_of, agreed_tutor, submitted_at)
+                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
                    returning id, reference""",
                 (payment_id, _digest(token), _reference(), root["child_email"], root["parent_name"],
                  root["parent_whatsapp"], root["parent_email"], root["birth_month"], root["parent_agreed_on"],
                  root["parent_notice_version"], plan["id"], plan["kind"], plan["tier"], plan["label"],
-                 plan["test_date"], amount, code, body.payment_method, root["id"]),
+                 plan["test_date"], amount, code, body.payment_method, root["id"], body.agreed_tutor),
             ).fetchone()
             self._store_screenshot(connection, row["id"], body.screenshot.media_type, image)
         return {"status_token": token, "reference": row["reference"]}

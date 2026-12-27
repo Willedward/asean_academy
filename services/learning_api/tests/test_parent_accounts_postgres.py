@@ -123,6 +123,11 @@ def test_consent_export_and_deletion_request(family):
             (mine["request_id"],),
         ).fetchall()
     assert audit == [(users["staff"], child, {"deletion_request_id": mine["request_id"], "status": "done"})]
+    # Closing drops the note and the guardian link; the row still shows it was handled.
+    with psycopg.connect(url) as connection:
+        assert connection.execute(
+            "select note, guardian_id, status from guardian_deletion_requests where id = %s", (mine["request_id"],)
+        ).fetchone() == (None, None, "done")
 
 
 @pytest.mark.postgres
@@ -135,6 +140,10 @@ def test_deleting_the_account_keeps_the_parents_request_marked_done(family):
     child = users["child"]
     note = f"Please delete {child}."
     request(app, "POST", f"/api/v1/parent/children/{child}/deletion-request", json={"note": note})
+    with psycopg.connect(url) as connection:
+        request_id = connection.execute(
+            "select id from guardian_deletion_requests where student_id = %s and status = 'open'", (child,)
+        ).fetchone()[0]
     repository = PostgresAccountDeletionRepository(url, "synthetic-erasure-secret-32-characters")
     preview = repository.preview(child)
     repository.execute(
@@ -142,17 +151,19 @@ def test_deleting_the_account_keeps_the_parents_request_marked_done(family):
         preview_token=preview["preview_token"], confirmation_email=preview["email"],
         reason="The parent asked for deletion.", request_id="parent-asked",
     )
+    # The request outlives the account, but keeps no note and no guardian link (no guardian email).
     with psycopg.connect(url) as connection:
         kept = connection.execute(
-            "select student_id, status, closed_at is not null, note from guardian_deletion_requests where guardian_id = %s",
-            (users["parent"],),
+            "select student_id, guardian_id, status, closed_at is not null, note from guardian_deletion_requests where id = %s",
+            (request_id,),
         ).fetchall()
-    assert kept == [(None, "done", True, note)]
+    assert kept == [(None, None, "done", True, None)]
     as_user("staff")
     listed = request(app, "GET", "/api/v1/admin/deletion-requests").json()["requests"]
-    (closed,) = [item for item in listed if item["note"] == note]
-    assert closed["student_id"] is None
+    (closed,) = [item for item in listed if item["request_id"] == str(request_id)]
+    assert closed["student_id"] is None and closed["guardian_email"] is None and closed["note"] is None
     assert closed["status"] == "done" and closed["student_email"] is None
+    assert note not in json.dumps(listed)
 
 
 def _tutor_code(app):

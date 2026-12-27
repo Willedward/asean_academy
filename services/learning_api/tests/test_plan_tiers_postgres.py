@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 from uuid import uuid4
@@ -227,3 +228,9 @@ def test_only_tutor_plans_need_the_tutor_box(world):  # noqa: F811
     # Practice has no AI tutor, so a parent can pay for it without agreeing to the tutor.
     token = submit(app, form(plans[("monthly", "practice")], world["child_email"], agreed_tutor=False))
     assert status(app, token).json()["plan_tier"] == "practice"
+    # The tick is stored, so linking a parent later knows no tutor consent was given.
+    with psycopg.connect(world["url"]) as connection:
+        assert connection.execute(
+            "select agreed_tutor from payment_requests where status_token_sha256 = %s",
+            (hashlib.sha256(token.encode()).hexdigest(),),
+        ).fetchone()[0] is False

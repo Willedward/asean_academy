@@ -535,14 +535,16 @@ class PostgresAccountDeletionRepository:
             email_reference = self._reference("email", email)
             completed_at = datetime.now(UTC)
             # A parent's open request is done once the account is gone. The request itself is kept;
-            # migration 90 clears its student reference instead of deleting it with the account.
+            # migration 91 clears its student reference instead of deleting it with the account, and
+            # closing it drops the note and the guardian link (security review L7).
             closed_requests = 0
             if connection.execute(
                 "select to_regclass('public.guardian_deletion_requests') as name"
             ).fetchone()["name"]:
                 closed_requests = len(
                     connection.execute(
-                        """update guardian_deletion_requests set status = 'done', closed_at = now()
+                        """update guardian_deletion_requests
+                           set status = 'done', closed_at = now(), note = null, guardian_id = null
                            where student_id = %s and status = 'open' returning id""",
                         (learner_id,),
                     ).fetchall()
