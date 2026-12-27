@@ -1,0 +1,26 @@
+# Gitleaks settings for this repository. Uses all of Gitleaks' built-in rules.
+#
+# The built-in "generic-api-key" rule also flags our content identifiers, such as
+# "stable_key": "n1-01-prime-factorisation" or "asset_key": "g4-l3-951-diagram".
+# Those are lowercase slugs, never secrets, so they are ignored below. Real keys
+# (mixed case, long random strings, or a known provider format) are still caught.
+
+title = "NextScholar secret scan"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Lowercase slug identifiers used in lessons, questions and tests"
+targetRules = ["generic-api-key"]
+regexTarget = "secret"
+regexes = [
+  '''^[a-z0-9]+(?:[-_.][a-z0-9]+)+$''',
+  # Plain words joined by slashes in docs, such as "lesson/practice".
+  '''^[a-z]+(?:/[a-z]+)+$''',
+]
+
+[[allowlists]]
+description = "Published local-only E2E secret (it is in playwright.config.ts on purpose)"
+regexTarget = "secret"
+regexes = ['''^asean-academy-local-e2e-secret-2026-only$''']
