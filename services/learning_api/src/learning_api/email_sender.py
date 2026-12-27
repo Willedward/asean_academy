@@ -1,4 +1,4 @@
-"""Plain-text email over SMTP. Off unless ASEAN_ACADEMY_EMAIL_ENABLED is true.
+"""Email over SMTP: plain text, with an optional HTML version. Off unless ASEAN_ACADEMY_EMAIL_ENABLED is true.
 
 Works with any SMTP service that offers STARTTLS on port 587 (Gmail with an app password,
 Google Workspace, Resend SMTP, Brevo SMTP) or implicit TLS on port 465. Uses only the standard
@@ -26,6 +26,8 @@ class OutgoingEmail:
     to: str
     subject: str
     body: str
+    # Optional HTML version (the React Email templates). Mail apps show it; others show ``body``.
+    html: str | None = None
 
 
 class SmtpEmailSender:
@@ -61,6 +63,8 @@ class SmtpEmailSender:
         if self.reply_to:
             message["Reply-To"] = self.reply_to
         message.set_content(email.body)
+        if email.html:
+            message.add_alternative(email.html, subtype="html")
         return message
 
     def send(self, email: OutgoingEmail) -> None:

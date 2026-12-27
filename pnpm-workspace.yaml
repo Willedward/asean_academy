@@ -3,6 +3,8 @@ packages:
   - "packages/*"
 
 allowBuilds:
+  # tsx in packages/emails runs on esbuild; its install script only checks its binary.
+  esbuild: true
   unrs-resolver: true
 
 minimumReleaseAgeExclude:

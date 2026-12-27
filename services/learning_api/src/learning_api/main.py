@@ -43,6 +43,7 @@ from .manual_payments import UPLOAD_BODY_LIMIT_BYTES, UPLOAD_PATHS
 from .manual_payments import router as payments_router
 from .observability import configure_logging
 from .parent_accounts import router as parent_router
+from .renewal_reminders import router as renewal_reminders_router
 from .routers.admin import router as admin_router
 from .routers.admin_analytics import router as admin_analytics_router
 from .routers.content_assets import router as content_assets_router
@@ -558,6 +559,7 @@ def create_app(
     application.include_router(waitlist_router)
     application.include_router(parent_router)
     application.include_router(payments_router)
+    application.include_router(renewal_reminders_router)
     application.include_router(league_router)
     application.include_router(league_admin_router)
     application.include_router(ai_usage_router)

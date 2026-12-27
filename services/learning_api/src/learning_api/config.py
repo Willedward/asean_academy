@@ -172,6 +172,9 @@ class Settings:
     smtp_password: str | None = None
     email_from: str | None = None
     email_reply_to: str | None = None
+    # "Your plan ends soon" emails to parents, sent from Admin > Payments. Off by default, and they also
+    # need email_enabled. The admin list of plans ending soon works without either.
+    renewal_emails_enabled: bool = False
     # The web app's public address, for links in emails. Defaults to the first CORS origin.
     public_web_url: str | None = None
     # Founders who get one email a month per AI feature when the academy's spending reaches
@@ -490,6 +493,7 @@ class Settings:
             ),
             email_from=_optional_text("ASEAN_ACADEMY_EMAIL_FROM"),
             email_reply_to=_optional_text("ASEAN_ACADEMY_EMAIL_REPLY_TO"),
+            renewal_emails_enabled=_boolean("ASEAN_ACADEMY_RENEWAL_EMAILS_ENABLED", False),
             public_web_url=(
                 value.rstrip("/") if (value := _optional_text("ASEAN_ACADEMY_PUBLIC_WEB_URL")) else None
             ),
