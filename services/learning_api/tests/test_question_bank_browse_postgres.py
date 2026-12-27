@@ -1,5 +1,5 @@
 """Question bank on disposable PostgreSQL: saved questions are per learner, and a bank set
-passes the session scope and selection checks of migration 202612250090."""
+passes the session scope and selection checks of migration 202612280098."""
 
 from __future__ import annotations
 
