@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "g1-lesson-03",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-g1",
   "position": 3,
   "status": "draft",
   "title": "Angles formed by parallel lines and a transversal",
-  "summary": "Use corresponding, alternate and co-interior angle relationships.",
+  "summary": "Name the angles made when a transversal cuts two parallel lines, use corresponding angles (equal), alternate angles (equal) and co-interior angles (adding up to 180°) with reasons, test whether two lines are parallel, and find the angle at a bend between parallel lines.",
   "outcomes": [
     "1.3"
   ],
@@ -16,65 +16,273 @@
   ],
   "estimated_minutes": 55,
   "objectives": [
-    "Recognise corresponding, alternate and co-interior angle relationships.",
-    "Calculate unknown angles formed by parallel lines and a transversal.",
-    "Use angle relationships to justify when two lines are parallel."
+    "Name corresponding, alternate and co-interior angles at two parallel lines and a transversal, and explain why corresponding and alternate angles are equal and co-interior angles add up to 180°.",
+    "Find unknown angles at parallel lines with a reason for each step, including angles written in x or given in a ratio, and use the angle facts backwards to decide whether two lines are parallel.",
+    "Find the angle at a bend between two parallel lines by drawing a third parallel line, and solve multi-step problems with expressions."
   ],
   "mastery_policy_key": "g1-default-v1",
   "sections": [
     {
-      "stable_key": "g1-13-method",
+      "stable_key": "g1-03-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Recognising the F, Z and C relationships",
+      "title": "Key ideas: parallel lines and a transversal",
       "blocks": [
         {
           "type": "text",
-          "text": "For parallel lines, corresponding angles are equal, alternate interior angles are equal, and co-interior angles (also called same-side interior angles) on the same side of a transversal total 180°."
+          "text": "Parallel lines go in the same direction and never meet, however far they are drawn. In a diagram they are shown with matching arrow marks. We write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB \\parallel CD"
+        },
+        {
+          "type": "text",
+          "text": ", said \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " is parallel to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CD"
+        },
+        {
+          "type": "text",
+          "text": "\".\n\nA transversal is a line that crosses two or more lines. Where it crosses two lines it makes eight angles, four at each crossing.\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g1-lesson-03-eight"
+        },
+        {
+          "type": "text",
+          "text": "In the diagram the transversal makes the same angles with both parallel lines: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "e"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "g"
+        },
+        {
+          "type": "text",
+          "text": " are 62°, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " are 118°. Three kinds of pairs have names.\n\nCorresponding angles are in the same position at the two crossings, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "e"
+        },
+        {
+          "type": "text",
+          "text": ". They make an F shape. Corresponding angles are equal.\nWhy: the two parallel lines go in the same direction, so the transversal crosses both of them at the same slope. Slide the upper crossing down the transversal and it fits exactly on the lower one.\n\nAlternate angles are between the parallel lines, on opposite sides of the transversal, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "e"
+        },
+        {
+          "type": "text",
+          "text": ". They make a Z shape. Alternate angles are equal.\nWhy: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c = a"
+        },
+        {
+          "type": "text",
+          "text": " (vert. opp. ∠s) and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = e"
+        },
+        {
+          "type": "text",
+          "text": " (corr. ∠s), so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c = e"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nCo-interior angles are between the parallel lines, on the same side of the transversal, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "e"
+        },
+        {
+          "type": "text",
+          "text": ". They make a C shape. Co-interior angles add up to 180°.\nWhy: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d + a = 180^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " (adj. ∠s on a str. line) and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = e"
+        },
+        {
+          "type": "text",
+          "text": " (corr. ∠s), so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d + e = 180^\\circ"
+        },
+        {
+          "type": "text",
+          "text": "."
         },
         {
           "type": "display_math",
-          "latex": "\\text{corresponding}=\\text{equal},\\quad\\text{alternate}=\\text{equal},\\quad\\text{co-interior sum}=180^\\circ"
+          "latex": "\\begin{array}{l|l|l} \\text{pair} & \\text{shape} & \\text{fact} \\\\ \\hline \\text{corresponding} & \\text{F} & \\text{equal} \\\\ \\text{alternate} & \\text{Z} & \\text{equal} \\\\ \\text{co-interior} & \\text{C} & \\text{add up to } 180^\\circ \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "These facts are true only when the lines are parallel. If the lines are not parallel, the transversal crosses them at different slopes, and the pairs are not equal."
         }
       ]
     },
     {
-      "stable_key": "g1-lesson-03-visual",
+      "stable_key": "g1-03-method",
       "position": 2,
       "type": "explanation",
-      "title": "Read the diagram",
+      "title": "A method that works every time: find the shape, then the fact",
       "blocks": [
         {
           "type": "text",
-          "text": "The diagram shows two parallel lines, marked with arrows, cut by a transversal. The 68° angle at the upper line and the angle x at the lower line are in the same position at each crossing, so they are corresponding angles. The arrow marks, not the appearance of the lines, tell you that the lines are parallel."
+          "text": "Step 1. Find the two parallel lines (look for the arrow marks) and the transversal that joins the two angles you are using.\nStep 2. Look at the shape the two angles make: F (corresponding), Z (alternate) or C (co-interior). Trace it with your finger along the two parallel lines and the transversal.\nStep 3. Write the fact with its reason. Name the parallel lines in the reason:"
+        },
+        {
+          "type": "display_math",
+          "latex": "x = 68^\\circ \\quad \\text{(corr. } \\angle\\text{s}, \\; AB \\parallel CD\\text{)}"
+        },
+        {
+          "type": "display_math",
+          "latex": "y = 180^\\circ - 117^\\circ = 63^\\circ \\quad \\text{(int. } \\angle\\text{s}, \\; AB \\parallel CD\\text{)}"
+        },
+        {
+          "type": "text",
+          "text": "Here \"int. ∠s\" means interior angles, the short reason for co-interior angles.\nStep 4. If there is no single F, Z or C shape that joins the two angles, go in two steps. Use a vertically opposite angle or a straight line first (G1 Lesson 2).\nStep 5. Check: at each crossing the angles are only two sizes, and the two sizes add up to 180°."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-03-example-1",
+      "position": 3,
+      "type": "worked_example",
+      "title": "Example 1 (basic): corresponding angles",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In the diagram, two parallel lines are cut by a transversal. The angle above the upper line, to the right of the transversal, is 68°. Use the diagram to answer each part.\n"
         },
         {
           "type": "asset_ref",
           "asset_key": "g1-lesson-03-diagram"
-        }
-      ]
-    },
-    {
-      "stable_key": "g1-lesson-03-reasoning",
-      "position": 3,
-      "type": "explanation",
-      "title": "Reasoning method",
-      "blocks": [
+        },
         {
           "type": "text",
-          "text": "Trace a Z shape for alternate angles, an F shape for corresponding angles and a C shape for co-interior angles, but always confirm which lines form the angle. Converse facts also work: if a valid pair of corresponding or alternate angles is equal, or co-interior angles total 180°, the lines are parallel."
-        }
-      ]
-    },
-    {
-      "stable_key": "g1-13-example",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: corresponding angles",
-      "prompt": [
+          "text": "(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
         {
           "type": "text",
-          "text": "In the diagram, two parallel lines are cut by a transversal. Find x."
+          "text": ".\n(b) Find the other six angles at the two crossings."
         }
       ],
       "steps": [
@@ -83,7 +291,19 @@
           "content": [
             {
               "type": "text",
-              "text": "The 68° angle and x are in the same position at the two crossings, above each line and to the right of the transversal. They form an F shape, so they are corresponding angles."
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " is in the same position at the lower crossing as the 68° angle at the upper crossing. They make an F shape."
+            },
+            {
+              "type": "display_math",
+              "latex": "x = 68^\\circ \\quad \\text{(corr. } \\angle\\text{s)}"
             }
           ]
         },
@@ -92,91 +312,614 @@
           "content": [
             {
               "type": "text",
-              "text": "The lines are parallel, so corresponding angles are equal."
+              "text": "(b) At the upper crossing: the angle next to 68° on the straight line is "
             },
             {
-              "type": "display_math",
-              "latex": "x=68^\\circ"
-            }
-          ]
-        }
-      ],
-      "verification_note": "Check with a second fact: the angle just below 68° on the upper line is 180° − 68° = 112°, and it is co-interior with x, so 112° + 68° should be 180°. It is."
-    },
-    {
-      "stable_key": "g1-lesson-03-example-2",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Worked example: co-interior expressions",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Two parallel lines are cut by a transversal. A co-interior pair is (3x + 12)° and (5x − 8)°. Find x and both angles."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Co-interior angles between parallel lines are supplementary."
+              "type": "inline_math",
+              "latex": "180^\\circ - 68^\\circ = 112^\\circ"
             },
             {
-              "type": "display_math",
-              "latex": "(3x+12)+(5x-8)=180"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "8x+4=180\\quad\\Rightarrow\\quad x=22"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
               "type": "text",
-              "text": "The angles are 3(22) + 12 = 78° and 5(22) − 8 = 102°."
+              "text": " (adj. ∠s on a str. line). The two others are 68° and 112° (vert. opp. ∠s).\nAt the lower crossing the same four sizes appear in the same positions (corr. ∠s): 68°, 112°, 68°, 112°.\nWhy only two sizes: every angle is either equal to 68° or makes a straight line with a 68° angle."
             }
           ]
         }
       ],
-      "verification_note": "The calculated angles add to 180°, as a co-interior pair must."
-    },
-    {
-      "stable_key": "g1-lesson-03-pitfalls",
-      "position": 6,
-      "type": "explanation",
-      "title": "Common errors and checks",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Do not use a parallel-line fact unless parallel arrows are shown or parallelism has been proved. Corresponding and alternate angles are equal; co-interior angles are supplementary. Keep the transversal fixed when identifying the pair."
-        }
-      ]
+      "verification_note": "At each crossing the four angles are 68°, 112°, 68° and 112°, which add up to 360°. Each acute angle and the obtuse angle next to it add up to 180°."
     },
     {
       "stable_key": "g1-13-recall",
-      "position": 7,
+      "position": 4,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: co-interior angles",
       "prompt": [
         {
           "type": "text",
-          "text": "Two parallel lines are cut by a transversal. One angle of a co-interior pair is 117°. Find the other angle, in degrees."
+          "text": "Two parallel lines are cut by a transversal. One angle of a co-interior pair is 117°. Find the other angle, in degrees. Type the number of degrees only, for example 63."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
         "canonical_answer": "63",
-        "canonical_latex": "63",
+        "canonical_latex": "63^\\circ",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°",
+            "degrees",
+            "degree",
+            "deg"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Co-interior angles add up to 180°, so the other angle is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180^\\circ - 117^\\circ = 63^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " (int. ∠s). Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "117 + 63 = 180"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 117, which treats the pair as equal: only corresponding and alternate angles are equal. Another is 243, which uses 360°."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-03-example-2",
+      "position": 5,
+      "type": "worked_example",
+      "title": "Example 2: angles written with x",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Two parallel lines are cut by a transversal. A pair of alternate angles are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x + 14)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(5x - 20)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and the angle.\n(b) A pair of co-interior angles at two parallel lines are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x + 30)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x + 25)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and both angles."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Alternate angles are equal."
+            },
+            {
+              "type": "display_math",
+              "latex": "3x + 14 = 5x - 20 \\quad \\text{(alt. } \\angle\\text{s)}"
+            },
+            {
+              "type": "display_math",
+              "latex": "34 = 2x, \\qquad x = 17"
+            },
+            {
+              "type": "text",
+              "text": "The angle is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 17^\\circ + 14^\\circ = 65^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Co-interior angles add up to 180°."
+            },
+            {
+              "type": "display_math",
+              "latex": "2x + 30 + 3x + 25 = 180 \\quad \\text{(int. } \\angle\\text{s)}"
+            },
+            {
+              "type": "display_math",
+              "latex": "5x + 55 = 180, \\qquad 5x = 125, \\qquad x = 25"
+            },
+            {
+              "type": "text",
+              "text": "The angles are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 25^\\circ + 30^\\circ = 80^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 25^\\circ + 25^\\circ = 100^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy \"equal\" in (a) but \"add up to 180\" in (b): the Z shape gives equal angles; the C shape gives angles on the same side, which add up to 180°."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): 5 × 17 − 20 = 65 too. Check (b): 80 + 100 = 180. In (b) one angle is acute and one is obtuse, as co-interior angles must be unless both are 90°."
+    },
+    {
+      "stable_key": "g1-03-check-corresponding",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Quick check: corresponding angles in y",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two parallel lines are cut by a transversal. A pair of corresponding angles are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(6y - 15)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4y + 21)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find the size of the angle. Type the number of degrees only, for example 63."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "93",
+        "canonical_latex": "93^\\circ",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°",
+            "degrees",
+            "degree",
+            "deg"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Corresponding angles are equal: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6y - 15 = 4y + 21"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2y = 36"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 18"
+        },
+        {
+          "type": "text",
+          "text": ". The angle is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\times 18 - 15 = 93^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 18 + 21 = 93"
+        },
+        {
+          "type": "text",
+          "text": " too. A common wrong answer is 18, the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". Another comes from adding the two angles to 180: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10y + 6 = 180"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 17.4"
+        },
+        {
+          "type": "text",
+          "text": ", which is not a whole number: a sign that the wrong fact was used."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-03-example-3",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 3: co-interior angles in a ratio",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In the diagram, two parallel lines are cut by a transversal. The two angles between the lines, on the right of the transversal, are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2k^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3k^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Use the diagram to answer each part.\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g1-lesson-03-ratio"
+        },
+        {
+          "type": "text",
+          "text": "(a) Find both angles.\n(b) Find the angle above the upper line, to the right of the transversal."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The two angles are co-interior, so they add up to 180°."
+            },
+            {
+              "type": "display_math",
+              "latex": "2k + 3k = 180 \\quad \\text{(int. } \\angle\\text{s)}"
+            },
+            {
+              "type": "display_math",
+              "latex": "5k = 180, \\qquad k = 36"
+            },
+            {
+              "type": "text",
+              "text": "The angles are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 36^\\circ = 72^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 36^\\circ = 108^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The angle above the upper line on the right makes a straight line with the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3k^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " angle below it."
+            },
+            {
+              "type": "display_math",
+              "latex": "180^\\circ - 108^\\circ = 72^\\circ \\quad \\text{(adj. } \\angle\\text{s on a str. line)}"
+            },
+            {
+              "type": "text",
+              "text": "This is also the corresponding angle of the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2k^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " angle, which is 72°. The two reasons agree."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check: 72 + 108 = 180, and 72 : 108 = 2 : 3, dividing both by 36. The answer to (b) comes out the same by two different routes."
+    },
+    {
+      "stable_key": "g1-03-converse",
+      "position": 8,
+      "type": "explanation",
+      "title": "Are the lines parallel? Using the facts backwards",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The three facts also work backwards. If a transversal crosses two lines and\n• a pair of corresponding angles are equal, or\n• a pair of alternate angles are equal, or\n• a pair of co-interior angles add up to 180°,\nthen the two lines are parallel.\nWhy: equal corresponding angles mean the transversal crosses both lines at the same slope, so the lines go in the same direction and never meet.\n\nIf one pair fails, the lines are not parallel. For example, alternate angles of 58° and 62° are not equal, so the lines are not parallel: they slowly get closer and meet somewhere.\n\nTo show lines are parallel, write the reason like this:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\angle PQR = \\angle QRS = 58^\\circ, \\text{ so } PQ \\parallel RS \\quad \\text{(alt. } \\angle\\text{s equal)}"
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-03-example-4",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 4: test whether lines are parallel",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A transversal crosses two lines "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CD"
+        },
+        {
+          "type": "text",
+          "text": ". Decide whether "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB \\parallel CD"
+        },
+        {
+          "type": "text",
+          "text": " when\n(a) a pair of co-interior angles are 74° and 106°;\n(b) a pair of alternate angles are 58° and 62°;\n(c) a pair of corresponding angles are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3k + 5)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and 80°. Find the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " that makes the lines parallel."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "74^\\circ + 106^\\circ = 180^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". The co-interior angles add up to 180°, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB \\parallel CD"
+            },
+            {
+              "type": "text",
+              "text": " (int. ∠s supp.).\n(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "58^\\circ \\neq 62^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". The alternate angles are not equal, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": " is not parallel to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "CD"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The lines are parallel exactly when the corresponding angles are equal."
+            },
+            {
+              "type": "display_math",
+              "latex": "3k + 5 = 80, \\qquad 3k = 75, \\qquad k = 25"
+            },
+            {
+              "type": "text",
+              "text": "Why \"exactly when\": for any other value of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": ", the two angles are different, so the lines are not parallel."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (c): 3 × 25 + 5 = 80. In (b), the difference is only 4°, so the lines look almost parallel in a sketch. This is why we use the numbers, not the look of the drawing."
+    },
+    {
+      "stable_key": "g1-03-check-parallel",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: make the lines parallel",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A transversal crosses two lines. A pair of co-interior angles are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(5m + 12)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3m + 8)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m"
+        },
+        {
+          "type": "text",
+          "text": " that makes the two lines parallel. Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "20",
+        "canonical_latex": "20",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -185,23 +928,1340 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Co-interior angles between parallel lines total 180°, so 180 − 117 = 63."
+          "text": "The lines are parallel when the co-interior angles add up to 180°: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5m + 12 + 3m + 8 = 180"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8m = 160"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m = 20"
+        },
+        {
+          "type": "text",
+          "text": ". Check: the angles are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "112^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "68^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "112 + 68 = 180"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2"
+        },
+        {
+          "type": "text",
+          "text": ", from making the two angles equal. Another is 112, which is an angle, not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
-      "stable_key": "g1-lesson-03-summary",
-      "position": 8,
-      "type": "summary",
-      "title": "Method checklist",
+      "stable_key": "g1-03-bend",
+      "position": 11,
+      "type": "explanation",
+      "title": "A bend between parallel lines: draw a third parallel line",
       "blocks": [
         {
           "type": "text",
-          "text": "With parallel lines: corresponding angles (F) are equal, alternate angles (Z) are equal, and co-interior angles (C) total 180°."
+          "text": "Sometimes there is no transversal joining the two angles. Instead the path from one parallel line to the other bends at a point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E"
         },
         {
           "type": "text",
-          "text": "Use these facts only when the lines are marked or stated as parallel, and keep track of which transversal makes each angle."
+          "text": " between them. The trick is to draw a new line through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E"
+        },
+        {
+          "type": "text",
+          "text": ", parallel to the other two.\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g1-lesson-03-bend"
+        },
+        {
+          "type": "text",
+          "text": "In the diagram, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB \\parallel CD"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle BAE = 38^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle DCE = 47^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". The dashed line through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E"
+        },
+        {
+          "type": "text",
+          "text": " is parallel to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": ", and so also to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CD"
+        },
+        {
+          "type": "text",
+          "text": ".\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AE"
+        },
+        {
+          "type": "text",
+          "text": " is a transversal of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " and the dashed line. The angle at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E"
+        },
+        {
+          "type": "text",
+          "text": " next to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "EA"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "38^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " (alt. ∠s).\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CE"
+        },
+        {
+          "type": "text",
+          "text": " is a transversal of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CD"
+        },
+        {
+          "type": "text",
+          "text": " and the dashed line. The angle at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E"
+        },
+        {
+          "type": "text",
+          "text": " next to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "EC"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "47^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " (alt. ∠s).\nSo the angle at the bend is"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\angle AEC = 38^\\circ + 47^\\circ = 85^\\circ"
+        },
+        {
+          "type": "text",
+          "text": "In words: when the two angles open towards each other, as here, the angle at the bend is their sum. If the figure is different, do not use a rule from memory: draw the third parallel line and use the F, Z and C shapes again."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-03-example-5",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 5: angles at a bend",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "AB \\parallel CD"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E"
+        },
+        {
+          "type": "text",
+          "text": " is a point between the two lines, with a bend like the one in the diagram above.\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle BAE = 52^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle DCE = 69^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AEC"
+        },
+        {
+          "type": "text",
+          "text": " and the reflex angle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AEC"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) In another figure of the same shape, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AEC = 100^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle BAE = 36^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle DCE"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Draw a line through "
+            },
+            {
+              "type": "inline_math",
+              "latex": "E"
+            },
+            {
+              "type": "text",
+              "text": " parallel to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": ". It splits "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle AEC"
+            },
+            {
+              "type": "text",
+              "text": " into two parts.\nThe part next to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "EA"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "52^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " (alt. ∠s, with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": "). The part next to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "EC"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "69^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " (alt. ∠s, with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "CD"
+            },
+            {
+              "type": "text",
+              "text": ")."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\angle AEC = 52^\\circ + 69^\\circ = 121^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "The reflex angle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AEC"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360^\\circ - 121^\\circ = 239^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " (∠s at a pt)."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The same line through "
+            },
+            {
+              "type": "inline_math",
+              "latex": "E"
+            },
+            {
+              "type": "text",
+              "text": " splits the 100° angle into "
+            },
+            {
+              "type": "inline_math",
+              "latex": "36^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " (next to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "EA"
+            },
+            {
+              "type": "text",
+              "text": ") and the rest."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\angle DCE = 100^\\circ - 36^\\circ = 64^\\circ \\quad \\text{(alt. } \\angle\\text{s)}"
+            },
+            {
+              "type": "text",
+              "text": "Why we take away: the two parts of the bend add up to the whole 100°, and the part next to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "EC"
+            },
+            {
+              "type": "text",
+              "text": " equals "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle DCE"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): 52 + 69 = 121 and 121 + 239 = 360. Check (b): 36 + 64 = 100. In both parts the two angles at A and C add up to less than 180°, so the bend is less than 180°, as in the diagram."
+    },
+    {
+      "stable_key": "g1-03-check-bend",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: a bend",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "AB \\parallel CD"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E"
+        },
+        {
+          "type": "text",
+          "text": " is a point between them, with a bend of the same shape as in the diagram. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AEC = 112^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle BAE = 47^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle DCE"
+        },
+        {
+          "type": "text",
+          "text": ". Type the number of degrees only, for example 63."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "65",
+        "canonical_latex": "65^\\circ",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°",
+            "degrees",
+            "degree",
+            "deg"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "A line through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E"
+        },
+        {
+          "type": "text",
+          "text": " parallel to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " splits "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AEC"
+        },
+        {
+          "type": "text",
+          "text": " into "
+        },
+        {
+          "type": "inline_math",
+          "latex": "47^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " (alt. ∠s, with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": ") and a part equal to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle DCE"
+        },
+        {
+          "type": "text",
+          "text": " (alt. ∠s, with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CD"
+        },
+        {
+          "type": "text",
+          "text": "). So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle DCE = 112^\\circ - 47^\\circ = 65^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "47 + 65 = 112"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 159, which adds instead of taking away. Another is 21, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180 - 112 - 47"
+        },
+        {
+          "type": "text",
+          "text": ", which treats the three angles as if they made a straight line."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-03-example-6",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): a bend with angles in x",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In the diagram, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB \\parallel CD"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle BAE = (3x - 20)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle DCE = (x + 10)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AEC = (5x - 30)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and the three angles.\n(b) Find the reflex angle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AEC"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) In another figure of the same shape, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AE"
+        },
+        {
+          "type": "text",
+          "text": " is perpendicular to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CE"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle BAE"
+        },
+        {
+          "type": "text",
+          "text": " is twice "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle DCE"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle DCE"
+        },
+        {
+          "type": "text",
+          "text": ".\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g1-lesson-03-bend-x"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Draw a line through "
+            },
+            {
+              "type": "inline_math",
+              "latex": "E"
+            },
+            {
+              "type": "text",
+              "text": " parallel to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": ". As in the bend section, it splits "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle AEC"
+            },
+            {
+              "type": "text",
+              "text": " into a part equal to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BAE"
+            },
+            {
+              "type": "text",
+              "text": " and a part equal to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle DCE"
+            },
+            {
+              "type": "text",
+              "text": " (alt. ∠s). So"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\angle AEC = \\angle BAE + \\angle DCE"
+            },
+            {
+              "type": "display_math",
+              "latex": "5x - 30 = (3x - 20) + (x + 10) = 4x - 10"
+            },
+            {
+              "type": "display_math",
+              "latex": "x = 20"
+            },
+            {
+              "type": "text",
+              "text": "The angles are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BAE = 3 \\times 20^\\circ - 20^\\circ = 40^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle DCE = 20^\\circ + 10^\\circ = 30^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle AEC = 5 \\times 20^\\circ - 30^\\circ = 70^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy we first prove the rule: the equation comes from the angle facts, so we must show where it comes from before we use it."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The reflex angle and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle AEC"
+            },
+            {
+              "type": "text",
+              "text": " make a full turn."
+            },
+            {
+              "type": "display_math",
+              "latex": "360^\\circ - 70^\\circ = 290^\\circ \\quad \\text{(}\\angle\\text{s at a pt)}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Perpendicular means "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle AEC = 90^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". Let "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle DCE = c^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BAE = 2c^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", and the bend rule gives"
+            },
+            {
+              "type": "display_math",
+              "latex": "2c + c = 90, \\qquad 3c = 90, \\qquad c = 30"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle DCE = 30^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " (and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BAE = 60^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ")."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): 40 + 30 = 70, which is the bend angle, and the diagram is drawn to scale with these sizes. Check (c): 60 + 30 = 90 and 60 = 2 × 30."
+    },
+    {
+      "stable_key": "g1-03-mistakes",
+      "position": 15,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: using the facts when the lines are not parallel.\nWrong working: \"The corresponding angles are equal, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 70^\\circ"
+        },
+        {
+          "type": "text",
+          "text": "\", when the lines have no arrow marks and the question does not say they are parallel.\nWhy it is wrong: the facts hold only for parallel lines.\nHow to spot it: look for arrow marks or the words \"parallel\" or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\parallel"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 2: making co-interior angles equal.\nWrong working: \"Co-interior angles: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 117^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: co-interior angles add up to 180°. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 63^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: in a C shape, one angle is acute and the other is obtuse, unless both are 90°.\n\nMistake 3: adding alternate or corresponding angles to 180°.\nWrong working: \"Alternate angles: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 14 + 5x - 20 = 180"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: alternate angles are equal. Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 14 = 5x - 20"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: in a Z shape both angles are acute or both are obtuse.\n\nMistake 4: choosing the wrong shape.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "g"
+        },
+        {
+          "type": "text",
+          "text": " are alternate\", in the diagram of eight angles.\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "g"
+        },
+        {
+          "type": "text",
+          "text": " are in the same position at the two crossings, so they are corresponding. Alternate angles are on opposite sides of the transversal and both between the lines, like "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "e"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: trace the letter shape: F, Z or C.\n\nMistake 5: using a transversal that does not join the two angles.\nWrong working: at a bend, \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AEC = \\angle BAE"
+        },
+        {
+          "type": "text",
+          "text": " (alt. ∠s)\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AE"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CE"
+        },
+        {
+          "type": "text",
+          "text": " are different lines, so no single Z shape joins "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle BAE"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AEC"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: draw the third parallel line through the bend, then use one Z shape for each part.\n\nMistake 6: proving lines parallel from the look of the diagram.\nWrong working: \"The lines look parallel, so they are.\"\nWhy it is wrong: alternate angles of 58° and 62° look almost the same, but the lines are not parallel.\nHow to spot it: use the numbers: equal corresponding or alternate angles, or co-interior angles adding up to 180°.\n\nMistake 7: forgetting to name the parallel lines.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 68^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " (corr. ∠s)\" in a figure with two pairs of parallel lines.\nWhy it is wrong: with more than one pair, the reader cannot tell which lines you used.\nHow to spot it: write the pair, for example (corr. ∠s, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB \\parallel CD"
+        },
+        {
+          "type": "text",
+          "text": ").\n\nMistake 8: stopping at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \"The angle is 18\", when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6y - 15 = 4y + 21"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 18"
+        },
+        {
+          "type": "text",
+          "text": ".\nWhy it is wrong: 18 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". The angle is 93°.\nHow to spot it: read the question again: does it ask for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " or for the angle?"
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-03-exam-tips",
+      "position": 16,
+      "type": "explanation",
+      "title": "Exam tips: wording, typing and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Parallel\", \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB \\parallel CD"
+        },
+        {
+          "type": "text",
+          "text": "\" or arrow marks: you may use the three facts.\n• \"Transversal\": the line that crosses the parallel lines.\n• \"Show that the lines are parallel\": find equal corresponding or alternate angles, or co-interior angles adding up to 180°, and say so.\n• \"Interior\" angles are between the parallel lines. \"Co-interior\" angles are interior angles on the same side.\n\nReasons in short form:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l} \\text{fact} & \\text{reason to write} \\\\ \\hline \\text{corresponding angles equal} & \\text{corr. } \\angle\\text{s}, \\; AB \\parallel CD \\\\ \\text{alternate angles equal} & \\text{alt. } \\angle\\text{s}, \\; AB \\parallel CD \\\\ \\text{co-interior angles add to } 180^\\circ & \\text{int. } \\angle\\text{s}, \\; AB \\parallel CD \\\\ \\hline \\text{corresponding angles are equal, so } AB \\parallel CD & \\text{corr. } \\angle\\text{s equal} \\\\ \\text{alternate angles are equal, so } AB \\parallel CD & \\text{alt. } \\angle\\text{s equal} \\\\ \\text{co-interior angles add to } 180^\\circ\\text{, so } AB \\parallel CD & \\text{int. } \\angle\\text{s supp.} \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "The last three rows work backwards: use them to show that two lines are parallel.\nCheck your answer by hand:\n1. At each crossing there are only two sizes of angle, and they add up to 180°.\n2. If you used \"equal\", both angles should be acute or both obtuse. If you used \"add to 180\", one should be acute and one obtuse.\n3. At a bend, the two parts you found must add up to the bend angle.\n4. Put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " back into every expression.\n\nTyping answers. Type the number only, for example 93. For an angle you may add the ° sign. Do not type "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x ="
+        },
+        {
+          "type": "text",
+          "text": ". Give the angle the question asks for, not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", unless it asks for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-03-check-challenge",
+      "position": 17,
+      "type": "active_recall",
+      "title": "Challenge check: the acute angle",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two parallel lines are cut by a transversal. A pair of co-interior angles are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(5y - 12)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2y + 31)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find the acute angle of the pair. Type the number of degrees only, for example 63."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "77",
+        "canonical_latex": "77^\\circ",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°",
+            "degrees",
+            "degree",
+            "deg"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Co-interior angles add up to 180°: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5y - 12 + 2y + 31 = 180"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7y + 19 = 180"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7y = 161"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 23"
+        },
+        {
+          "type": "text",
+          "text": ". The angles are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 \\times 23 - 12 = 103^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 23 + 31 = 77^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". The acute one is 77°. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "103 + 77 = 180"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 103, the obtuse angle. Another is 23, the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". Making the angles equal gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3y = 43"
+        },
+        {
+          "type": "text",
+          "text": ", which is not a whole number."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-03-summary",
+      "position": 18,
+      "type": "summary",
+      "title": "Summary: parallel lines on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A transversal crossing two parallel lines makes the same angles at both crossings."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l|l} \\text{pair} & \\text{shape} & \\text{fact} \\\\ \\hline \\text{corresponding} & \\text{F} & \\text{equal (corr. } \\angle\\text{s)} \\\\ \\text{alternate} & \\text{Z} & \\text{equal (alt. } \\angle\\text{s)} \\\\ \\text{co-interior} & \\text{C} & \\text{add up to } 180^\\circ \\text{ (int. } \\angle\\text{s)} \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Why: the transversal crosses both lines at the same slope (corresponding). Alternate = corresponding + vertically opposite. Co-interior = corresponding + straight line.\n\nBackwards: equal corresponding or alternate angles, or co-interior angles adding up to 180°, show that two lines are parallel.\n\nA bend between parallel lines: draw a third parallel line through the bend. For a bend like the one in this lesson, the bend angle is the sum of the two angles at the parallel lines: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "38^\\circ + 47^\\circ = 85^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMethod: find the parallel lines, trace F, Z or C, write the fact with its reason, solve for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", put it back, and check the two sizes at each crossing add up to 180°."
         }
       ]
     }
@@ -211,7 +2271,7 @@
       "asset_key": "g1-lesson-03-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g1-lesson-03-parallel-r3.svg",
+      "path": "assets/g1-lesson-03-parallel-r4.svg",
       "alt_text": "Two parallel horizontal lines, shown with arrow marks, cut by one transversal. At the upper line, the angle above the line and to the right of the transversal is marked 68°. At the lower line, the angle in the same position is marked x. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-plane-geometry-svg-v1",
@@ -403,14 +2463,1624 @@
       "sha256": "22b16a25e2c40116224c2e4930c14303bd71ecbf4ea5e52a1beeda88379d7ffb",
       "width": 600,
       "height": 369
+    },
+    {
+      "asset_key": "g1-lesson-03-eight",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g1-lesson-03-eight-r4.svg",
+      "alt_text": "Two parallel horizontal lines, shown with arrow marks, cut by one transversal that rises to the right. At the upper crossing the four angles are marked a (above the line, right of the transversal), b (above, left), c (below, left) and d (below, right). At the lower crossing the angles in the same four positions are marked e, f, g and h.",
+      "generation_spec": {
+        "renderer": "nextscholar-plane-geometry-svg-v1",
+        "diagram_kind": "parallel_lines",
+        "lesson_key": "g1-lesson-03",
+        "template": "lesson_figure",
+        "inputs": {
+          "kind": "parallel_lines",
+          "title": "Eight angles at two parallel lines",
+          "alt_text": "Two parallel horizontal lines, shown with arrow marks, cut by one transversal that rises to the right. At the upper crossing the four angles are marked a (above the line, right of the transversal), b (above, left), c (below, left) and d (below, right). At the lower crossing the angles in the same four positions are marked e, f, g and h.",
+          "points": {
+            "L1": [
+              -1.0,
+              1
+            ],
+            "L2": [
+              1.6317,
+              1
+            ],
+            "M1": [
+              -1.0,
+              0
+            ],
+            "M2": [
+              1.6317,
+              0
+            ],
+            "D": [
+              0.0,
+              0.0
+            ],
+            "U": [
+              0.5317,
+              1.0
+            ],
+            "T1": [
+              -0.2113,
+              -0.3973
+            ],
+            "T2": [
+              0.743,
+              1.3973
+            ]
+          },
+          "segments": [
+            [
+              "L1",
+              "L2"
+            ],
+            [
+              "M1",
+              "M2"
+            ],
+            [
+              "T1",
+              "T2"
+            ]
+          ],
+          "parallel": [
+            {
+              "segments": [
+                "L1L2",
+                "M1M2"
+              ],
+              "position": 0.1
+            }
+          ],
+          "angles": [
+            {
+              "key": "angle-a",
+              "vertex": "U",
+              "from": "L2",
+              "to": "T2",
+              "label": "a",
+              "degrees": 62,
+              "radius": 34
+            },
+            {
+              "key": "angle-b",
+              "vertex": "U",
+              "from": "T2",
+              "to": "L1",
+              "label": "b",
+              "degrees": 118,
+              "radius": 26
+            },
+            {
+              "key": "angle-c",
+              "vertex": "U",
+              "from": "L1",
+              "to": "D",
+              "label": "c",
+              "degrees": 62,
+              "radius": 34
+            },
+            {
+              "key": "angle-d",
+              "vertex": "U",
+              "from": "D",
+              "to": "L2",
+              "label": "d",
+              "degrees": 118,
+              "radius": 26
+            },
+            {
+              "key": "angle-e",
+              "vertex": "D",
+              "from": "M2",
+              "to": "U",
+              "label": "e",
+              "degrees": 62,
+              "radius": 34
+            },
+            {
+              "key": "angle-f",
+              "vertex": "D",
+              "from": "U",
+              "to": "M1",
+              "label": "f",
+              "degrees": 118,
+              "radius": 26
+            },
+            {
+              "key": "angle-g",
+              "vertex": "D",
+              "from": "M1",
+              "to": "T1",
+              "label": "g",
+              "degrees": 62,
+              "radius": 34
+            },
+            {
+              "key": "angle-h",
+              "vertex": "D",
+              "from": "T1",
+              "to": "M2",
+              "label": "h",
+              "degrees": 118,
+              "radius": 26
+            }
+          ],
+          "relationships": [
+            {
+              "type": "collinear",
+              "points": [
+                "T1",
+                "D",
+                "U",
+                "T2"
+              ]
+            },
+            {
+              "type": "corresponding_angles",
+              "angles": [
+                "angle-a",
+                "angle-e"
+              ]
+            }
+          ],
+          "max_width": 440,
+          "max_height": 330
+        },
+        "not_to_scale": false,
+        "dimensions": {
+          "points": {
+            "L1": [
+              -1.0,
+              1
+            ],
+            "L2": [
+              1.6317,
+              1
+            ],
+            "M1": [
+              -1.0,
+              0
+            ],
+            "M2": [
+              1.6317,
+              0
+            ],
+            "D": [
+              0.0,
+              0.0
+            ],
+            "U": [
+              0.5317,
+              1.0
+            ],
+            "T1": [
+              -0.2113,
+              -0.3973
+            ],
+            "T2": [
+              0.743,
+              1.3973
+            ]
+          }
+        },
+        "forbidden_visible_labels": [],
+        "unknowns": [],
+        "task": "teaching",
+        "drawn_to_scale": true,
+        "parallel_marks": [
+          {
+            "segments": [
+              "L1L2",
+              "M1M2"
+            ]
+          }
+        ],
+        "viewbox": [
+          600.0,
+          388.0
+        ],
+        "points": {
+          "L1": [
+            80.0,
+            114.43
+          ],
+          "L2": [
+            520.0,
+            114.43
+          ],
+          "M1": [
+            80.0,
+            281.62
+          ],
+          "M2": [
+            520.0,
+            281.62
+          ],
+          "D": [
+            247.19,
+            281.62
+          ],
+          "U": [
+            336.09,
+            114.43
+          ],
+          "T1": [
+            211.86,
+            348.04
+          ],
+          "T2": [
+            371.42,
+            48.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "L1L2",
+            "from": "L1",
+            "to": "L2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "M1M2",
+            "from": "M1",
+            "to": "M2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T1T2",
+            "from": "T1",
+            "to": "T2",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "angles": [
+          {
+            "vertex": "U",
+            "arms": [
+              "L2",
+              "T2"
+            ],
+            "marker_key": "angle-a",
+            "drawn_degrees": 61.99,
+            "degrees": 62
+          },
+          {
+            "vertex": "U",
+            "arms": [
+              "T2",
+              "L1"
+            ],
+            "marker_key": "angle-b",
+            "drawn_degrees": 118.01,
+            "degrees": 118
+          },
+          {
+            "vertex": "U",
+            "arms": [
+              "L1",
+              "D"
+            ],
+            "marker_key": "angle-c",
+            "drawn_degrees": 62.0,
+            "degrees": 62
+          },
+          {
+            "vertex": "U",
+            "arms": [
+              "D",
+              "L2"
+            ],
+            "marker_key": "angle-d",
+            "drawn_degrees": 118.0,
+            "degrees": 118
+          },
+          {
+            "vertex": "D",
+            "arms": [
+              "M2",
+              "U"
+            ],
+            "marker_key": "angle-e",
+            "drawn_degrees": 62.0,
+            "degrees": 62
+          },
+          {
+            "vertex": "D",
+            "arms": [
+              "U",
+              "M1"
+            ],
+            "marker_key": "angle-f",
+            "drawn_degrees": 118.0,
+            "degrees": 118
+          },
+          {
+            "vertex": "D",
+            "arms": [
+              "M1",
+              "T1"
+            ],
+            "marker_key": "angle-g",
+            "drawn_degrees": 61.99,
+            "degrees": 62
+          },
+          {
+            "vertex": "D",
+            "arms": [
+              "T1",
+              "M2"
+            ],
+            "marker_key": "angle-h",
+            "drawn_degrees": 118.01,
+            "degrees": 118
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-a",
+            "center": [
+              336.09,
+              114.43
+            ],
+            "radius": 34.0,
+            "start_ray_point": [
+              520.0,
+              114.43
+            ],
+            "end_ray_point": [
+              371.42,
+              48.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-b",
+            "center": [
+              336.09,
+              114.43
+            ],
+            "radius": 26.0,
+            "start_ray_point": [
+              371.42,
+              48.0
+            ],
+            "end_ray_point": [
+              80.0,
+              114.43
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-c",
+            "center": [
+              336.09,
+              114.43
+            ],
+            "radius": 34.0,
+            "start_ray_point": [
+              80.0,
+              114.43
+            ],
+            "end_ray_point": [
+              247.19,
+              281.62
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-d",
+            "center": [
+              336.09,
+              114.43
+            ],
+            "radius": 26.0,
+            "start_ray_point": [
+              247.19,
+              281.62
+            ],
+            "end_ray_point": [
+              520.0,
+              114.43
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-e",
+            "center": [
+              247.19,
+              281.62
+            ],
+            "radius": 34.0,
+            "start_ray_point": [
+              520.0,
+              281.62
+            ],
+            "end_ray_point": [
+              336.09,
+              114.43
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-f",
+            "center": [
+              247.19,
+              281.62
+            ],
+            "radius": 26.0,
+            "start_ray_point": [
+              336.09,
+              114.43
+            ],
+            "end_ray_point": [
+              80.0,
+              281.62
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-g",
+            "center": [
+              247.19,
+              281.62
+            ],
+            "radius": 34.0,
+            "start_ray_point": [
+              80.0,
+              281.62
+            ],
+            "end_ray_point": [
+              211.86,
+              348.04
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-h",
+            "center": [
+              247.19,
+              281.62
+            ],
+            "radius": 26.0,
+            "start_ray_point": [
+              211.86,
+              348.04
+            ],
+            "end_ray_point": [
+              520.0,
+              281.62
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "a",
+            "target": "angle:angle-a"
+          },
+          {
+            "text": "b",
+            "target": "angle:angle-b"
+          },
+          {
+            "text": "c",
+            "target": "angle:angle-c"
+          },
+          {
+            "text": "d",
+            "target": "angle:angle-d"
+          },
+          {
+            "text": "e",
+            "target": "angle:angle-e"
+          },
+          {
+            "text": "f",
+            "target": "angle:angle-f"
+          },
+          {
+            "text": "g",
+            "target": "angle:angle-g"
+          },
+          {
+            "text": "h",
+            "target": "angle:angle-h"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "parallel",
+            "segments": [
+              "L1L2",
+              "M1M2"
+            ]
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "T1",
+              "D",
+              "U",
+              "T2"
+            ]
+          },
+          {
+            "type": "corresponding_angles",
+            "angles": [
+              "angle-a",
+              "angle-e"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "f53a56efb7a8cb628acf3d8970a42f2e7a6bfdf79ff9970fd761603c1baa8343",
+      "width": 600,
+      "height": 388
+    },
+    {
+      "asset_key": "g1-lesson-03-ratio",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g1-lesson-03-ratio-r4.svg",
+      "alt_text": "Two parallel horizontal lines, shown with arrow marks, cut by one transversal. The two angles between the lines on the right of the transversal are marked 2k at the lower line and 3k at the upper line, where k is the size of one ratio part. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-plane-geometry-svg-v1",
+        "diagram_kind": "parallel_lines",
+        "lesson_key": "g1-lesson-03",
+        "template": "parallel_cointerior_ratio",
+        "inputs": {
+          "ratio": [
+            2,
+            3
+          ]
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "ratio": [
+            2,
+            3
+          ],
+          "angle_sum": 180
+        },
+        "forbidden_visible_labels": [
+          "72",
+          "108",
+          "36"
+        ],
+        "unknowns": [],
+        "parallel_marks": [
+          {
+            "segments": [
+              "L1L2",
+              "M1M2"
+            ]
+          }
+        ],
+        "viewbox": [
+          600.0,
+          377.0
+        ],
+        "points": {
+          "L1": [
+            65.0,
+            83.24
+          ],
+          "L2": [
+            535.0,
+            83.24
+          ],
+          "M1": [
+            65.0,
+            249.62
+          ],
+          "M2": [
+            535.0,
+            249.62
+          ],
+          "D": [
+            256.33,
+            249.62
+          ],
+          "U": [
+            310.39,
+            83.24
+          ],
+          "T1": [
+            239.03,
+            302.86
+          ],
+          "T2": [
+            327.69,
+            30.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "L1L2",
+            "from": "L1",
+            "to": "L2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "M1M2",
+            "from": "M1",
+            "to": "M2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T1T2",
+            "from": "T1",
+            "to": "T2",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "angles": [
+          {
+            "vertex": "D",
+            "arms": [
+              "M2",
+              "U"
+            ],
+            "marker_key": "angle-first",
+            "drawn_degrees": 72.0,
+            "degrees": 72.0
+          },
+          {
+            "vertex": "U",
+            "arms": [
+              "D",
+              "L2"
+            ],
+            "marker_key": "angle-second",
+            "drawn_degrees": 108.0,
+            "degrees": 108.0
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-first",
+            "center": [
+              256.33,
+              249.62
+            ],
+            "radius": 46.0,
+            "start_ray_point": [
+              535.0,
+              249.62
+            ],
+            "end_ray_point": [
+              310.39,
+              83.24
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-second",
+            "center": [
+              310.39,
+              83.24
+            ],
+            "radius": 46.0,
+            "start_ray_point": [
+              256.33,
+              249.62
+            ],
+            "end_ray_point": [
+              535.0,
+              83.24
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "2k",
+            "target": "angle:angle-first"
+          },
+          {
+            "text": "3k",
+            "target": "angle:angle-second"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "collinear",
+            "points": [
+              "T1",
+              "D",
+              "U",
+              "T2"
+            ]
+          },
+          {
+            "type": "angle_sum",
+            "angles": [
+              "angle-first",
+              "angle-second"
+            ],
+            "value": 180
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "d6166ea1cd281b314cf459b970f4be6b45e8f5de8afa433f6639e04d9b7e9d2b",
+      "width": 600,
+      "height": 377
+    },
+    {
+      "asset_key": "g1-lesson-03-bend",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g1-lesson-03-bend-r4.svg",
+      "alt_text": "Two parallel lines AB and CD, shown with arrow marks, with the point E between them. Angle BAE is 38° and angle DCE is 47°. A dashed line through E, drawn parallel to AB, splits angle AEC into an angle of 38° next to EA and an angle of 47° next to EC.",
+      "generation_spec": {
+        "renderer": "nextscholar-plane-geometry-svg-v1",
+        "diagram_kind": "parallel_lines",
+        "lesson_key": "g1-lesson-03",
+        "template": "lesson_figure",
+        "inputs": {
+          "kind": "parallel_lines",
+          "title": "A line through the bend",
+          "alt_text": "Two parallel lines AB and CD, shown with arrow marks, with the point E between them. Angle BAE is 38° and angle DCE is 47°. A dashed line through E, drawn parallel to AB, splits angle AEC into an angle of 38° next to EA and an angle of 47° next to EC.",
+          "points": {
+            "F": [
+              -0.45,
+              1
+            ],
+            "A": [
+              0.0,
+              1.0
+            ],
+            "B": [
+              1.2924,
+              1
+            ],
+            "H": [
+              -0.45,
+              0
+            ],
+            "C": [
+              0.3507,
+              0.0
+            ],
+            "D": [
+              1.2924,
+              0
+            ],
+            "E": [
+              0.7424,
+              0.42
+            ],
+            "G": [
+              -0.3,
+              0.42
+            ]
+          },
+          "segments": [
+            [
+              "F",
+              "B"
+            ],
+            [
+              "H",
+              "D"
+            ],
+            [
+              "A",
+              "E"
+            ],
+            [
+              "C",
+              "E"
+            ],
+            {
+              "from": "E",
+              "to": "G",
+              "dashed": true,
+              "thin": true
+            }
+          ],
+          "parallel": [
+            {
+              "segments": [
+                "FB",
+                "HD"
+              ],
+              "position": 0.1
+            }
+          ],
+          "angles": [
+            {
+              "vertex": "A",
+              "from": "B",
+              "to": "E",
+              "label": "38°",
+              "degrees": 38,
+              "radius": 70
+            },
+            {
+              "vertex": "C",
+              "from": "D",
+              "to": "E",
+              "label": "47°",
+              "degrees": 47,
+              "radius": 38
+            },
+            {
+              "vertex": "E",
+              "from": "G",
+              "to": "A",
+              "label": "38°",
+              "degrees": 38,
+              "radius": 70
+            },
+            {
+              "vertex": "E",
+              "from": "C",
+              "to": "G",
+              "label": "47°",
+              "degrees": 47,
+              "radius": 56
+            }
+          ],
+          "relationships": [
+            {
+              "type": "collinear",
+              "points": [
+                "F",
+                "A",
+                "B"
+              ]
+            },
+            {
+              "type": "collinear",
+              "points": [
+                "H",
+                "C",
+                "D"
+              ]
+            }
+          ],
+          "vertex_labels": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "max_width": 440,
+          "max_height": 320
+        },
+        "not_to_scale": false,
+        "dimensions": {
+          "points": {
+            "F": [
+              -0.45,
+              1
+            ],
+            "A": [
+              0.0,
+              1.0
+            ],
+            "B": [
+              1.2924,
+              1
+            ],
+            "H": [
+              -0.45,
+              0
+            ],
+            "C": [
+              0.3507,
+              0.0
+            ],
+            "D": [
+              1.2924,
+              0
+            ],
+            "E": [
+              0.7424,
+              0.42
+            ],
+            "G": [
+              -0.3,
+              0.42
+            ]
+          }
+        },
+        "forbidden_visible_labels": [],
+        "unknowns": [],
+        "task": "teaching",
+        "drawn_to_scale": true,
+        "parallel_marks": [
+          {
+            "segments": [
+              "FB",
+              "HD"
+            ]
+          }
+        ],
+        "viewbox": [
+          600.0,
+          341.0
+        ],
+        "points": {
+          "F": [
+            80.0,
+            48.0
+          ],
+          "A": [
+            193.64,
+            48.0
+          ],
+          "B": [
+            520.0,
+            48.0
+          ],
+          "H": [
+            80.0,
+            300.53
+          ],
+          "C": [
+            282.2,
+            300.53
+          ],
+          "D": [
+            520.0,
+            300.53
+          ],
+          "E": [
+            381.11,
+            194.46
+          ],
+          "G": [
+            117.88,
+            194.46
+          ]
+        },
+        "segments": [
+          {
+            "key": "FB",
+            "from": "F",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "HD",
+            "from": "H",
+            "to": "D",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AE",
+            "from": "A",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CE",
+            "from": "C",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "EG",
+            "from": "E",
+            "to": "G",
+            "hidden": true,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "angles": [
+          {
+            "vertex": "A",
+            "arms": [
+              "B",
+              "E"
+            ],
+            "marker_key": "angle-1",
+            "drawn_degrees": 38.0,
+            "degrees": 38
+          },
+          {
+            "vertex": "C",
+            "arms": [
+              "D",
+              "E"
+            ],
+            "marker_key": "angle-2",
+            "drawn_degrees": 47.0,
+            "degrees": 47
+          },
+          {
+            "vertex": "E",
+            "arms": [
+              "G",
+              "A"
+            ],
+            "marker_key": "angle-3",
+            "drawn_degrees": 38.0,
+            "degrees": 38
+          },
+          {
+            "vertex": "E",
+            "arms": [
+              "C",
+              "G"
+            ],
+            "marker_key": "angle-4",
+            "drawn_degrees": 47.0,
+            "degrees": 47
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-1",
+            "center": [
+              193.64,
+              48.0
+            ],
+            "radius": 70.0,
+            "start_ray_point": [
+              520.0,
+              48.0
+            ],
+            "end_ray_point": [
+              381.11,
+              194.46
+            ],
+            "large_arc": 0,
+            "sweep": 1
+          },
+          {
+            "marker_key": "angle-2",
+            "center": [
+              282.2,
+              300.53
+            ],
+            "radius": 38.0,
+            "start_ray_point": [
+              520.0,
+              300.53
+            ],
+            "end_ray_point": [
+              381.11,
+              194.46
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-3",
+            "center": [
+              381.11,
+              194.46
+            ],
+            "radius": 70.0,
+            "start_ray_point": [
+              117.88,
+              194.46
+            ],
+            "end_ray_point": [
+              193.64,
+              48.0
+            ],
+            "large_arc": 0,
+            "sweep": 1
+          },
+          {
+            "marker_key": "angle-4",
+            "center": [
+              381.11,
+              194.46
+            ],
+            "radius": 56.0,
+            "start_ray_point": [
+              282.2,
+              300.53
+            ],
+            "end_ray_point": [
+              117.88,
+              194.46
+            ],
+            "large_arc": 0,
+            "sweep": 1
+          }
+        ],
+        "labels": [
+          {
+            "text": "38°",
+            "target": "angle:angle-1"
+          },
+          {
+            "text": "47°",
+            "target": "angle:angle-2"
+          },
+          {
+            "text": "38°",
+            "target": "angle:angle-3"
+          },
+          {
+            "text": "47°",
+            "target": "angle:angle-4"
+          },
+          {
+            "text": "A",
+            "target": "point:A"
+          },
+          {
+            "text": "B",
+            "target": "point:B"
+          },
+          {
+            "text": "C",
+            "target": "point:C"
+          },
+          {
+            "text": "D",
+            "target": "point:D"
+          },
+          {
+            "text": "E",
+            "target": "point:E"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "parallel",
+            "segments": [
+              "FB",
+              "HD"
+            ]
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "F",
+              "A",
+              "B"
+            ]
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "H",
+              "C",
+              "D"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "8a86926f310365318b68dc74493b739c689859be19345340eb2600a0c8b145b7",
+      "width": 600,
+      "height": 341
+    },
+    {
+      "asset_key": "g1-lesson-03-bend-x",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g1-lesson-03-bend-x-r4.svg",
+      "alt_text": "Two parallel lines AB and CD, shown with arrow marks, with the point E between them. Angle BAE is marked (3x − 20)°, angle DCE is marked (x + 10)° and angle AEC is marked (5x − 30)°.",
+      "generation_spec": {
+        "renderer": "nextscholar-plane-geometry-svg-v1",
+        "diagram_kind": "parallel_lines",
+        "lesson_key": "g1-lesson-03",
+        "template": "lesson_figure",
+        "inputs": {
+          "kind": "parallel_lines",
+          "title": "A bend with angles in x",
+          "alt_text": "Two parallel lines AB and CD, shown with arrow marks, with the point E between them. Angle BAE is marked (3x − 20)°, angle DCE is marked (x + 10)° and angle AEC is marked (5x − 30)°.",
+          "points": {
+            "F": [
+              -0.424,
+              1
+            ],
+            "A": [
+              0.0,
+              1.0
+            ],
+            "B": [
+              1.1555,
+              1
+            ],
+            "H": [
+              -0.424,
+              0
+            ],
+            "C": [
+              -0.124,
+              0.0
+            ],
+            "D": [
+              1.1555,
+              0
+            ],
+            "E": [
+              0.6555,
+              0.45
+            ]
+          },
+          "segments": [
+            [
+              "F",
+              "B"
+            ],
+            [
+              "H",
+              "D"
+            ],
+            [
+              "A",
+              "E"
+            ],
+            [
+              "C",
+              "E"
+            ]
+          ],
+          "parallel": [
+            {
+              "segments": [
+                "FB",
+                "HD"
+              ],
+              "position": 0.1
+            }
+          ],
+          "angles": [
+            {
+              "vertex": "A",
+              "from": "B",
+              "to": "E",
+              "label": "(3x − 20)°",
+              "degrees": 40,
+              "radius": 130
+            },
+            {
+              "vertex": "C",
+              "from": "D",
+              "to": "E",
+              "label": "(x + 10)°",
+              "degrees": 30,
+              "radius": 150
+            },
+            {
+              "vertex": "E",
+              "from": "A",
+              "to": "C",
+              "label": "(5x − 30)°",
+              "degrees": 70,
+              "radius": 44
+            }
+          ],
+          "relationships": [
+            {
+              "type": "collinear",
+              "points": [
+                "F",
+                "A",
+                "B"
+              ]
+            },
+            {
+              "type": "collinear",
+              "points": [
+                "H",
+                "C",
+                "D"
+              ]
+            }
+          ],
+          "vertex_labels": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "max_width": 440,
+          "max_height": 360
+        },
+        "not_to_scale": false,
+        "dimensions": {
+          "points": {
+            "F": [
+              -0.424,
+              1
+            ],
+            "A": [
+              0.0,
+              1.0
+            ],
+            "B": [
+              1.1555,
+              1
+            ],
+            "H": [
+              -0.424,
+              0
+            ],
+            "C": [
+              -0.124,
+              0.0
+            ],
+            "D": [
+              1.1555,
+              0
+            ],
+            "E": [
+              0.6555,
+              0.45
+            ]
+          }
+        },
+        "forbidden_visible_labels": [],
+        "unknowns": [],
+        "task": "teaching",
+        "drawn_to_scale": true,
+        "parallel_marks": [
+          {
+            "segments": [
+              "FB",
+              "HD"
+            ]
+          }
+        ],
+        "viewbox": [
+          600.0,
+          367.0
+        ],
+        "points": {
+          "F": [
+            80.0,
+            48.0
+          ],
+          "A": [
+            198.11,
+            48.0
+          ],
+          "B": [
+            520.0,
+            48.0
+          ],
+          "H": [
+            80.0,
+            326.57
+          ],
+          "C": [
+            163.57,
+            326.57
+          ],
+          "D": [
+            520.0,
+            326.57
+          ],
+          "E": [
+            380.72,
+            201.21
+          ]
+        },
+        "segments": [
+          {
+            "key": "FB",
+            "from": "F",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "HD",
+            "from": "H",
+            "to": "D",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AE",
+            "from": "A",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CE",
+            "from": "C",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "angles": [
+          {
+            "vertex": "A",
+            "arms": [
+              "B",
+              "E"
+            ],
+            "marker_key": "angle-1",
+            "drawn_degrees": 40.0,
+            "degrees": 40
+          },
+          {
+            "vertex": "C",
+            "arms": [
+              "D",
+              "E"
+            ],
+            "marker_key": "angle-2",
+            "drawn_degrees": 30.0,
+            "degrees": 30
+          },
+          {
+            "vertex": "E",
+            "arms": [
+              "A",
+              "C"
+            ],
+            "marker_key": "angle-3",
+            "drawn_degrees": 69.99,
+            "degrees": 70
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-1",
+            "center": [
+              198.11,
+              48.0
+            ],
+            "radius": 130.0,
+            "start_ray_point": [
+              520.0,
+              48.0
+            ],
+            "end_ray_point": [
+              380.72,
+              201.21
+            ],
+            "large_arc": 0,
+            "sweep": 1
+          },
+          {
+            "marker_key": "angle-2",
+            "center": [
+              163.57,
+              326.57
+            ],
+            "radius": 150.0,
+            "start_ray_point": [
+              520.0,
+              326.57
+            ],
+            "end_ray_point": [
+              380.72,
+              201.21
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-3",
+            "center": [
+              380.72,
+              201.21
+            ],
+            "radius": 44.0,
+            "start_ray_point": [
+              198.11,
+              48.0
+            ],
+            "end_ray_point": [
+              163.57,
+              326.57
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "(3x − 20)°",
+            "target": "angle:angle-1"
+          },
+          {
+            "text": "(x + 10)°",
+            "target": "angle:angle-2"
+          },
+          {
+            "text": "(5x − 30)°",
+            "target": "angle:angle-3"
+          },
+          {
+            "text": "A",
+            "target": "point:A"
+          },
+          {
+            "text": "B",
+            "target": "point:B"
+          },
+          {
+            "text": "C",
+            "target": "point:C"
+          },
+          {
+            "text": "D",
+            "target": "point:D"
+          },
+          {
+            "text": "E",
+            "target": "point:E"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "parallel",
+            "segments": [
+              "FB",
+              "HD"
+            ]
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "F",
+              "A",
+              "B"
+            ]
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "H",
+              "C",
+              "D"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "314e4c380fcd1d517568dcc116be00a29e0e65b0d9f57fbdf74f460936c417c0",
+      "width": 600,
+      "height": 367
     }
   ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-13T10:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-plane-geometry-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026). Uses N2 (ratio), N7 (linear equations) and G1 Lessons 1 and 2 (angles on a straight line, vertically opposite angles). The angle sum of a triangle is left to G1 Lesson 4: the bend between parallel lines is done by drawing a third parallel line. Reasons are written in the short Singapore form (corr. ∠s, alt. ∠s, int. ∠s, with AB // CD). Five checked plane-geometry diagrams: corresponding angles with 68° (kept, drawn again), eight angles a to h (lesson_figure, new), co-interior angles in the ratio 2 : 3 (parallel_cointerior_ratio, new), a line through the bend (lesson_figure, new) and a bend with angles in x (lesson_figure, new); the lesson_figure diagrams are drawn to scale. The check g1-13-recall keeps its stable key and question. Awaiting founder approval and Mathematics and editorial review."
   }
 }
