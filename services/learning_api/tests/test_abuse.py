@@ -158,3 +158,50 @@ def test_postgres_limiter_is_shared_audited_and_security_events_are_immutable():
                 "update api_security_events set request_path = '/changed' where id = %s",
                 (event_id,),
             )
+
+
+def test_chunked_api_body_over_the_limit_is_rejected(tmp_path):
+    app = _app(tmp_path)
+
+    async def chunks():
+        for _ in range(5):
+            yield b"x" * 20_000  # 100 kB in all, with no Content-Length.
+
+    response = _request(app, "POST", "/api/v1/practice-sessions", content=chunks())
+
+    assert response.status_code == 413
+    assert response.json()["error"]["code"] == "request_too_large"
+    assert response.json()["error"]["details"] == {"max_bytes": 65536}
+
+
+def test_chunked_body_under_the_limit_reaches_the_route(tmp_path):
+    app = _app(tmp_path)
+
+    async def chunks():
+        yield b'{"unexpected"'
+        yield b": true}"
+
+    response = _request(
+        app,
+        "POST",
+        "/api/v1/practice-sessions",
+        headers={"Authorization": "Bearer learner-token", "Content-Type": "application/json"},
+        content=chunks(),
+    )
+
+    # The route parsed the streamed JSON and rejected its fields, so the body arrived intact.
+    assert response.status_code == 422, response.text
+    assert "unexpected" in response.text
+
+
+def test_understated_content_length_cannot_slip_past_the_limit(tmp_path):
+    app = _app(tmp_path)
+    response = _request(
+        app,
+        "POST",
+        "/api/v1/waitlist",
+        headers={"Content-Length": "10"},
+        content=b"x" * 70_000,
+    )
+
+    assert response.status_code == 413
