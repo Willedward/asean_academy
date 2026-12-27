@@ -46,7 +46,7 @@ export function LiveReadinessCheck({ live, stage, onClose, onStart }: {
   };
   let result = null;
   if (run.step === "result" && kind === "first" && run.first) {
-    result = <FirstReport r={run.first} stage={stage} onStart={onStart} actions={<button className={tw.kb} type="button" onClick={onClose}>Back to my map</button>} />;
+    result = <FirstReport r={run.first} stage={stage} onStart={onStart} actions={<button className={onStart ? tw.kbG : tw.kb} type="button" onClick={onClose}>Back to my map</button>} />; // one gold button: "Start here" is the main one
   } else if (run.step === "result" && run.final) {
     const f = run.final;
     result = (
