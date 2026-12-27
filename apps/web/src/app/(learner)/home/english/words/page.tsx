@@ -21,7 +21,7 @@ export default async function EnglishWordsPage({ searchParams }: { searchParams:
   const { lang } = await searchParams;
   return (
     <EnglishFrame studentId={learner.profile.learner_id} today={learner.clock?.local_date ?? pilotDay()}>
-      <WordsLive lang={lang === "id" ? "id" : "en"} />
+      <WordsLive lang={lang === "id" || lang === "en" ? lang : undefined} />
     </EnglishFrame>
   );
 }

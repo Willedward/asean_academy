@@ -47,12 +47,23 @@ const itemsOf = (today: WordsToday): Item[] => [
   ...today.reviews.map((r): Item => ({ kind: "review", wordId: r.word_id, question: r.question })),
 ];
 
-/** "5 words learned · 3 due tomorrow" */
-export function doneLine(t: Say, learned: number, dueTomorrow: number): string {
+/** "5 new words today · 3 due tomorrow". Not "learned": a word answered wrong counts too (it comes back as a review). */
+export function doneLine(t: Say, met: number, dueTomorrow: number): string {
   return t(
-    `${learned} ${learned === 1 ? "word" : "words"} learned · ${dueTomorrow} due tomorrow`,
-    `${learned} kata dipelajari · ${dueTomorrow} diulang besok`,
+    `${met} new ${met === 1 ? "word" : "words"} today · ${dueTomorrow} due tomorrow`,
+    `${met} kata baru hari ini · ${dueTomorrow} diulang besok`,
   );
+}
+
+/* The EN / ID choice stays on this device, so a refresh or the next visit keeps it. */
+const LANG_KEY = "nextscholar:words-lang";
+function savedLang(): WordsLang | null {
+  try {
+    const v = window.localStorage.getItem(LANG_KEY);
+    return v === "en" || v === "id" ? v : null;
+  } catch {
+    return null;
+  }
 }
 
 function errorText(t: Say, error: unknown): string {
@@ -128,8 +139,17 @@ function QuestionView({ q, t, picked, result, busy, onPick }: {
   );
 }
 
-export function WordsLive({ lang: lang0 = "en", api = LIVE_API }: { lang?: WordsLang; api?: WordsApi }) {
-  const [lang, setLang] = useState<WordsLang>(lang0);
+export function WordsLive({ lang: lang0, api = LIVE_API }: { lang?: WordsLang; api?: WordsApi }) {
+  const [lang, setLangState] = useState<WordsLang>(lang0 ?? "en");
+  /* ?lang= in the link wins; otherwise the learner's last choice on this device */
+  useEffect(() => {
+    const kept = lang0 ? null : savedLang();
+    if (kept) queueMicrotask(() => setLangState(kept));
+  }, [lang0]);
+  const setLang = (l: WordsLang) => {
+    setLangState(l);
+    try { window.localStorage.setItem(LANG_KEY, l); } catch { /* private mode: the choice lasts this visit */ }
+  };
   const t: Say = (en, id) => (lang === "id" ? id : en);
   const [today, setToday] = useState<WordsToday | null>(null);
   const [items, setItems] = useState<Item[]>([]);
@@ -141,6 +161,8 @@ export function WordsLive({ lang: lang0 = "en", api = LIVE_API }: { lang?: Words
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
   const [reload, setReload] = useState(0);
+  /* new words already done today before this visit, so a refresh still says "New word 4 of 5", not "1 of 2" */
+  const [doneBefore, setDoneBefore] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -148,6 +170,7 @@ export function WordsLive({ lang: lang0 = "en", api = LIVE_API }: { lang?: Words
       (data) => {
         if (!active) return;
         setToday(data); setItems(itemsOf(data)); setSummary(data.summary);
+        setDoneBefore(data.new_words.length ? Math.min(data.summary.learned_today, Math.max(0, data.words_per_day - data.new_words.length)) : 0);
         setIndex(0); setShowCheck(false); setPicked(null); setResult(null); setError(null);
       },
       (e: unknown) => { if (active) setError(e); },
@@ -203,7 +226,7 @@ export function WordsLive({ lang: lang0 = "en", api = LIVE_API }: { lang?: Words
           <section className="flex flex-col gap-4 rounded-2xl border-2 border-b-[5px] border-[#0f3d40] bg-white p-4 sm:p-6" aria-live="polite">
             <p className="m-0 text-sm font-black text-[#4e6667]">
               {item.kind === "new"
-                ? t(`New word ${index + 1} of ${newCount}`, `Kata baru ${index + 1} dari ${newCount}`)
+                ? t(`New word ${doneBefore + index + 1} of ${doneBefore + newCount}`, `Kata baru ${doneBefore + index + 1} dari ${doneBefore + newCount}`)
                 : t(`Review ${index - newCount + 1} of ${reviewCount}`, `Ulangan ${index - newCount + 1} dari ${reviewCount}`)}
             </p>
             {item.kind === "new" && !showCheck && (

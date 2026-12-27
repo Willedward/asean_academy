@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireEnrolledLearner } from "@/lib/auth/learner";
 import { getVerifiedSession } from "@/lib/auth/session";
+import { learnerStreakDays } from "@/lib/server/streak";
 import { livingIslandsUiEnabled } from "@/lib/features/living-islands-ui";
 import {
   getServerCourseMap,
@@ -35,11 +36,12 @@ export default async function MixedIslandPage({
   const learner = await requireEnrolledLearner(`/home/mixed/${year}`);
   const session = await getVerifiedSession();
   if (!learner || !session) return null;
-  let course, progress;
+  let course, progress, streakDays;
   try {
-    [course, progress] = await Promise.all([
+    [course, progress, streakDays] = await Promise.all([
       getServerCourseMap(session, `g3-sec${year}-math`),
       getServerProgress(session),
+      learnerStreakDays(session, learner.clock?.local_date ?? pilotDay()),
     ]);
   } catch (error) {
     if (error instanceof ServerLearningApiError && error.status === 404)
@@ -74,6 +76,7 @@ export default async function MixedIslandPage({
       learner={{ profile: learner.profile, preferences: learner.preferences }}
       studentId={learner.profile.learner_id}
       today={learner.clock?.local_date ?? pilotDay()}
+      streakDays={streakDays}
     >
       <div className={RS.page}>
         <Link href="/home" className={RS.back}>
