@@ -31,20 +31,30 @@ import {
   type Report,
 } from "@/lib/api/admin-dashboard";
 
-function useResource<T>(path: string) {
+/** Loads an admin resource. A null path loads nothing (the viewer may not see it). */
+function useResource<T>(path: string | null) {
   const [revision, setRevision] = useState(0);
   const key = path + ":" + revision;
-  const [state, setState] = useState<{ key: string; data?: T; error?: string }>(
-    { key: "" },
-  );
+  const [state, setState] = useState<{
+    key: string;
+    data?: T;
+    error?: string;
+    status?: number;
+  }>({ key: "" });
   useEffect(() => {
+    if (path === null) return;
     let active = true;
     void adminRequest<T>(path).then(
       (data) => {
         if (active) setState({ key, data });
       },
       (error: unknown) => {
-        if (active) setState({ key, error: message(error) });
+        if (active)
+          setState({
+            key,
+            error: message(error),
+            status: error instanceof ApiRequestError ? error.status : undefined,
+          });
       },
     );
     return () => {
@@ -54,6 +64,7 @@ function useResource<T>(path: string) {
   return {
     data: state.key === key ? state.data : undefined,
     error: state.key === key ? state.error : undefined,
+    status: state.key === key ? state.status : undefined,
     reload: () => setRevision((n) => n + 1),
   };
 }
@@ -275,16 +286,29 @@ export function StudentsPanel() {
 export function StudentPanel({
   learnerId,
   academic = false,
+  children,
 }: {
   learnerId: string;
   academic?: boolean;
+  /** Shown after the student's details, only once the student is found. */
+  children?: React.ReactNode;
 }) {
-  const { data, error, reload } = useResource<StudentDetail>(
+  const { data, error, status, reload } = useResource<StudentDetail>(
     `students/${encodeURIComponent(learnerId)}`,
   );
+  // Readiness evidence is for academic administrators only; the API refuses anyone else.
   const diagnostics = useResource<Diagnostics>(
-    `students/${encodeURIComponent(learnerId)}/diagnostics`,
+    academic ? `students/${encodeURIComponent(learnerId)}/diagnostics` : null,
   );
+  if (status === 404)
+    return (
+      <div className="status-card" role="alert">
+        <p className="m-0">No student has this id. They may have been deleted.</p>
+        <Link className="text-teal-800 underline" href="/admin/students">
+          Back to students
+        </Link>
+      </div>
+    );
   if (!data) return <State error={error} reload={reload} />;
   return (
     <div className="space-y-5">
@@ -306,7 +330,9 @@ export function StudentPanel({
         }}
       />
       <h3 className="text-xl font-bold">Mathematics readiness evidence</h3>
-      {!diagnostics.data ? (
+      {!academic ? (
+        <p>Only academic administrators can see readiness evidence.</p>
+      ) : !diagnostics.data ? (
         <State error={diagnostics.error} reload={diagnostics.reload} />
       ) : !diagnostics.data.baseline && !diagnostics.data.endline ? (
         <p>No submitted diagnostic evidence yet.</p>
@@ -466,6 +492,7 @@ export function StudentPanel({
           studentEmail={data.student.email}
         />
       ) : null}
+      {children}
     </div>
   );
 }
@@ -599,6 +626,14 @@ function UserActions({
       setBusy(false);
     }
   }
+  // Parents link to a child themselves. Staff cannot give or change this role.
+  if (user.role === "guardian")
+    return (
+      <p className="text-sm text-slate-600">
+        Parent account. Parents link to their child themselves, so this role
+        can&apos;t be changed here.
+      </p>
+    );
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-2">
