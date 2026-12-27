@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import { SAMPLE_FIRST_NAME } from "../../sample-player";
 
@@ -102,7 +101,6 @@ export function FirstVisit({ stage, onDone, onAction, prefillName, track = "sec1
   const done = useRef(false);
   const hb = useHornbillTap();
   const tapLine = useRef(0);
-  const reduce = useReducedMotion();
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
   const later = (ms: number, f: () => void) => { timers.current.push(window.setTimeout(f, still ? 0 : ms)); };
@@ -233,7 +231,7 @@ export function FirstVisit({ stage, onDone, onAction, prefillName, track = "sec1
           <button type="button" aria-label={named ? `Say hi to ${bird}` : "Say hi to your hornbill"}
             className="li-hb-btn cursor-pointer rounded-[24px] border-0 bg-transparent p-0 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ns-ink"
             onClick={() => { hb.tap(); if (named) setSay(TAP_LINES[tapLine.current++ % TAP_LINES.length]!); }}>
-            <HatchScene phase={phase} bird={<HornbillLayers stage={0} happy={hb.happy || !named} scope={hb.scope} />} />
+            <HatchScene phase={phase} bird={<HornbillLayers stage={0} mood={hb.happy || !named ? "happy" : "idle"} scope={hb.scope} />} />
           </button>
         ) : <HatchScene phase={phase} />} stage={stage} say={say ?? "Something is wiggling in the nest..."}>
           {!hatched ? (
@@ -269,17 +267,9 @@ export function FirstVisit({ stage, onDone, onAction, prefillName, track = "sec1
   const wrapped = step === "check" || step === "hatch" ? body : <div className={tw.screen}>{body}</div>;
   return (
     <ObLayer label="Welcome to NextScholar">
-      {/* each step slides in from the right while the last one fades out to the left (Motion keeps the leaving step on
-          screen for its exit, which CSS alone can't do). Less motion: the new step just appears. */}
-      <AnimatePresence initial={false}>
-        <motion.div key={step} className="absolute inset-0"
-          initial={reduce ? false : { opacity: 0, x: 28 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, x: -28 }}
-          transition={{ duration: 0.26, ease: [0.2, 0.8, 0.2, 1] }}>
-          {wrapped}
-        </motion.div>
-      </AnimatePresence>
+      {/* each new step slides in from the right (CSS, li-ob-step in start-anim.css); its card lines then rise in one by
+          one. Less motion: the step just appears. */}
+      <div key={step} className="li-ob-step absolute inset-0">{wrapped}</div>
       {demo && <span className="pointer-events-none absolute right-6 top-5 z-10 rounded-full border-2 border-dashed border-[#d9a54a] bg-[#fdebc8] px-3.5 py-1.5 text-[13px] font-black uppercase tracking-[.06em] text-[#8a5a10]">Demo · nothing is saved</span>}
     </ObLayer>
   );

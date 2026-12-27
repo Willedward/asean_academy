@@ -76,6 +76,7 @@ import { GroupPage } from "../screens/group/group-page";
 import { groupStore, myStatus as groupStatus, useGroupWork } from "../screens/group/group-store";
 import { MusicIcon } from "../components/icons";
 import { SpotlightTour } from "../screens/help/spotlight-tour";
+import { HornbillCompare } from "./hornbill-compare";
 import { GAME_FOCUS, GAME_PRESS } from "../components/game-ui";
 import { LookContext, STUDY_LOOK, WORLD_LOOK } from "../lib/look";
 
@@ -203,6 +204,7 @@ export function LivingIslandsPreview({ live }: { live?: LiveApp } = {}) {
   const [music, setMusicOn] = useState(false);
   /* the spotlight tour of the map, after a new student's first visit (28 Dec 2026) */
   const [tour, setTour] = useState(0);
+  const [compare, setCompare] = useState(false);
   /* the Sounds switch lives in lib/audio.ts (soundsStore) so Settings, the Demo menu and the music button share it */
   const sounds = useSoundsSetting();
   const [sampleProg, setProgress] = useState<MapProgress>(sampleProgress);
@@ -551,6 +553,7 @@ export function LivingIslandsPreview({ live }: { live?: LiveApp } = {}) {
       case "misc": return setOverlay({ kind: "misc", demo: c.demo });
       /* "Start as a new student": the parent-first sign-up (QA T3-05); the first visit follows "Continue as <child>" */
       case "first-visit": return setOverlay((o) => ({ kind: "signup", start: "welcome", n: (o?.kind === "signup" ? o.n : 0) + 1 }));
+      case "hornbill-compare": return setCompare(true);
       case "spotlight-tour": setOverlay(null); navigate("map", { subject: "maths" }); return setTour((n) => n + 1);
       case "signup": return setOverlay((o) => ({ kind: "signup", start: c.start, lang: c.lang, n: (o?.kind === "signup" ? o.n : 0) + 1 }));
       case "readiness": return setOverlay({ kind: "readiness", check: c.check, sample: c.sample });
@@ -832,6 +835,7 @@ export function LivingIslandsPreview({ live }: { live?: LiveApp } = {}) {
           {student.toast && (
             <div key={student.toast.n} role="status" className={`pointer-events-none absolute z-[95] rounded-[16px] bg-[#0f3d40] px-[18px] py-[10px] text-center text-[15px] font-black text-[#fffaf0] shadow-[0_6px_20px_rgba(10,42,44,.25)] ${compact ? "inset-x-3 bottom-3" : "bottom-6 left-1/2 max-w-[80%] -translate-x-1/2"}`}>{student.toast.text}</div>
           )}
+          {compare && <HornbillCompare onClose={() => setCompare(false)} />}
           {tour > 0 && !overlay && <SpotlightTour key={tour} delay={2600} onClose={() => setTour(0)} />}
           {planLock && <LockSheet key={planLock.n} reason={planLock.reason} compact={compact} onClose={() => planStore.closeLock()} />}
         </main>
