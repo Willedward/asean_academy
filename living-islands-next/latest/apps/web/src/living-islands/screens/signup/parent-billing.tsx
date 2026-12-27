@@ -1,87 +1,96 @@
 "use client";
 
 /* ------------------------------------------------------------------------------------------------
- * Phase 21: billing on the parent dashboard (brand look, EN / ID). Parents pay; children never see prices.
- *   YourPlanCard   the dashboard card: free / full / beta, renews on, method, auto-renew or WhatsApp reminder
- *   BillingPage    "plans"    Choose a plan: free vs full table, "Price to be set", the beta stages
- *                  "checkout" a sample checkout: QRIS first, e-wallets, bank transfer, cards; one discount code;
- *                             "Preview: no payment is taken"; you'd finish on the payment partner's page
- *                  "done"     after the sample checkout
- *                  "cancel"   stops renewing; "no refunds" said plainly before you confirm
- *                  "receipts" sample receipts
- * Rules in billing/plan-rules.ts (tested), state in billing/plan-store.ts. In the app: // NEW (billing API).
+ * Billing on the parent dashboard (brand look, EN / ID). Redrawn 24 Dec 2026 to William's real flow: manual QRIS or
+ * bank transfer, a unique amount, a screenshot, a founder's check, nothing renews by itself. Children never see prices.
+ *   YourPlanCard   the dashboard card: free / free beta / Practice / Practice + AI Tutor, access until, the 7-day
+ *                  renewal line, plan ended and back to free, beta ending, a payment being checked or not approved
+ *   BillingPage    "plans"    William's plans and prices (screens/billing/plans-view.tsx)
+ *                  "checkout" the pay page (screens/billing/pay-view.tsx)
+ *                  "done" / "status"  the payment status (screens/billing/status-view.tsx)
+ *                  "cancel"   "Stopping a plan": nothing renews, so there is nothing to cancel; no refunds
+ *                  "receipts" every payment and its status
+ * The old payment-partner version is in living-islands-next/_archive/billing-2026-12-24/.
  * ---------------------------------------------------------------------------------------------- */
 import { useState } from "react";
 
+import { today as appToday } from "../../lib/dates";
+
 import type { Lang, Words } from "../parent/parent-data";
-import {
-  BETA_FREE, FEATURES, METHOD_NAME, addMonth, METHOD_ORDER, PRICE, PRICE_TBC, autoRenews, priceSet, checkCode, firstMonthTotal, reminderDay,
-  type CodeResult, type PayMethod, type PlanKind,
-} from "../../billing/plan-rules";
-import { planStore, usePlan } from "../../billing/plan-store";
-import { TickIcon } from "../../components/brand-ui";
-import { B, monthNames } from "./signup-parts";
+import type { PlanKind } from "../../billing/plan-rules";
+import { CONTACT_EMAIL, TIER_NAME, accessPhase, betaPhase, rp, type Tier } from "../../billing/pay-rules";
+import { planStore, usePlan, type Payment } from "../../billing/plan-store";
+import { B } from "./signup-parts";
+import { PlansView } from "../billing/plans-view";
+import { PayView } from "../billing/pay-view";
+import { StatusView } from "../billing/status-view";
+import { PreviewNote, StatusTag, TAG, fmtDay, methodName, planLabel, type Choice } from "../billing/billing-parts";
 
-export type BillingView = "home" | "plans" | "checkout" | "done" | "cancel" | "receipts";
+export type BillingView = "home" | "plans" | "checkout" | "done" | "status" | "cancel" | "receipts";
 
-const fmt = (d: Date, l: Lang) => `${d.getDate()} ${monthNames(l)[d.getMonth()]} ${d.getFullYear()}`;
-const rp = (n: number) => `Rp ${n.toLocaleString("id-ID")}`;
-export const planName = (w: Words, k: PlanKind) => (k === "free" ? w.t("Free plan", "Paket gratis") : k === "full" ? w.t("Full plan", "Paket lengkap") : w.t("Beta plan", "Paket beta"));
-const priceTbc = (w: Words) => w.t(PRICE_TBC.en, PRICE_TBC.id);
-const methodName = (w: Words, m: PayMethod) => w.t(METHOD_NAME[m].en, METHOD_NAME[m].id);
-
-const TAG = "inline-flex items-center rounded-full px-[10px] py-[3px] text-[12px] font-bold";
-const PREVIEW_NOTE = "flex items-start gap-2 rounded-[12px] border border-dashed border-[#c87a1e] bg-[#fdf1de] px-3 py-2 text-[14px] font-semibold leading-[1.4] text-[#8a5413]";
-
-/** How the plan renews, in one line. U-15: while the price is not set, the beta line instead (no "Renews by itself"). */
-function renewLine(w: Words, lang: Lang, method: PayMethod, renewsOn: Date, whatsapp: string): string {
-  if (!priceSet()) return w.t(BETA_FREE.line.en, BETA_FREE.line.id);
-  if (autoRenews(method)) return w.t(`Renews by itself on ${fmt(renewsOn, lang)}.`, `Diperpanjang otomatis pada ${fmt(renewsOn, lang)}.`);
-  const day = fmt(reminderDay(renewsOn), lang);
-  return whatsapp
-    ? w.t(`We'll send a WhatsApp reminder with a payment link to ${whatsapp} on ${day}.`, `Kami akan mengirim pengingat WhatsApp berisi link pembayaran ke ${whatsapp} pada ${day}.`)
-    : w.t(`We'll send a payment link before ${fmt(renewsOn, lang)}. Add a WhatsApp number to get it there.`, `Kami akan mengirim link pembayaran sebelum ${fmt(renewsOn, lang)}. Tambahkan nomor WhatsApp agar dikirim ke sana.`);
-}
+export const planName = (w: Words, k: PlanKind, tier?: Tier) => (k === "free" ? w.t("Free plan", "Paket gratis") : k === "beta" ? w.t("Free beta", "Beta gratis") : tier ? TIER_NAME[tier] : w.t("Paid plan", "Paket berbayar"));
 
 /* ---------------- the dashboard card ---------------- */
 
-export function YourPlanCard({ w, lang, child, whatsapp, onGo }: { w: Words; lang: Lang; child: string; whatsapp: string; onGo: (v: BillingView) => void }) {
+/** Before 25 Dec (look check): kept for reference; the dashboard now uses billing/your-plan-card. */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+function YourPlanCardBefore25Dec({ w, lang, child, onGo }: { w: Words; lang: Lang; child: string; whatsapp?: string; onGo: (v: BillingView) => void }) {
   const p = usePlan();
+  const today = appToday(), latest = p.payments[0];
+  const day = (d: Date) => fmtDay(d, lang);
+  const phase = p.kind === "full" ? accessPhase(p.endsOn, today) : "none";
+  const beta = betaPhase(p.betaEndsOn, today);
+  const tone = p.kind === "free" ? "bg-[#f2f0e9] text-[#4e6667]" : phase === "renew" ? "bg-[#fdf0d5] text-[#7a4a0c]" : "bg-[#e6f0ef] text-[#176f77]";
+  const pending = latest && (latest.status === "awaiting_approval" || latest.status === "rejected") ? latest : null;
   return (
     <section className={B.card} aria-label={w.t("Your plan", "Paket Anda")}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className={B.h2}>{w.t("Your plan", "Paket Anda")}</h2>
-        <span className={`${TAG} ${p.kind === "free" ? "bg-[#f2f0e9] text-[#4e6667]" : p.cancelled ? "bg-[#fff1ea] text-[#8a3418]" : "bg-[#e6f0ef] text-[#176f77]"}`}>{planName(w, p.kind)}{p.cancelled ? w.t(" · cancelled", " · dibatalkan") : ""}</span>
+        <span className={`${TAG} ${tone}`}>{planName(w, p.kind, p.tier)}</span>
       </div>
-      {p.kind === "free" && (
-        <p>{w.t(`${child} has Lesson 1 of every island and English stop, practice with hints, 5 worked solutions a week, the readiness check and group Q&A with alumni.`, `${child} bisa memakai Pelajaran 1 di setiap pulau dan pelabuhan bahasa Inggris, latihan dengan petunjuk, 5 pembahasan per minggu, cek kesiapan, dan tanya jawab grup dengan alumni.`)}</p>
-      )}
-      {p.kind === "beta" && (
-        <p>{w.t(`Everything is open for ${child} while the beta runs. The public launch is in mid-January 2027.`, `Semua fitur terbuka untuk ${child} selama beta. Peluncuran umum pada pertengahan Januari 2027.`)}</p>
-      )}
-      {p.kind === "beta" && !priceSet() && <div className={B.soft}><p>{w.t(BETA_FREE.line.en, BETA_FREE.line.id)}</p></div>}
-      {p.kind !== "free" && (
-        <dl className={B.dl}>
-          <dt>{w.t("Price", "Harga")}</dt><dd>{priceSet() ? <>{priceTbc(w)}{w.t(" · monthly", " · bulanan")}</> : w.t(BETA_FREE.short.en, BETA_FREE.short.id)}</dd>
-          {p.kind === "full" && <>
-            {(p.cancelled || priceSet()) && <><dt>{p.cancelled ? w.t("Ends on", "Berakhir") : w.t("Renews on", "Diperpanjang")}</dt><dd>{fmt(p.renewsOn, lang)}</dd></>}
-            <dt>{w.t("Pays with", "Bayar dengan")}</dt><dd>{methodName(w, p.method)}</dd>
-          </>}
-        </dl>
-      )}
-      {p.kind === "full" && (
-        <div className={B.soft}>
-          <p>{p.cancelled
-            ? w.t(`It won't renew. ${child} keeps the full plan until ${fmt(p.renewsOn, lang)}, then moves to the free plan.`, `Paket tidak diperpanjang. ${child} tetap memakai paket lengkap sampai ${fmt(p.renewsOn, lang)}, lalu pindah ke paket gratis.`)
-            : renewLine(w, lang, p.method, p.renewsOn, whatsapp)}</p>
+
+      {pending && (
+        <div className={`${B.soft} ${pending.status === "rejected" ? "bg-[#fbecea]!" : "bg-[#fdf0d5]!"}`} role="status">
+          <p className="flex flex-wrap items-center gap-2"><b>{pending.ref}</b><StatusTag w={w} s={pending.status} /></p>
+          <p>{pending.status === "rejected"
+            ? w.t("We couldn't confirm this payment yet. Send a new screenshot from the status page.", "Pembayaran ini belum bisa kami pastikan. Kirim screenshot baru dari halaman status.")
+            : w.t(`We're checking ${planLabel(w, pending.tier, pending.length)} (${rp(pending.amount)}). It opens within 1–2 days.`, `Kami sedang mengecek ${planLabel(w, pending.tier, pending.length)} (${rp(pending.amount)}). Paket dibuka dalam 1–2 hari.`)}</p>
         </div>
       )}
+
+      {p.kind === "free" && (
+        <>
+          {beta === "ended" && p.betaEndsOn && <p className="font-semibold">{w.t(`The free beta ended on ${day(p.betaEndsOn)}.`, `Beta gratis berakhir pada ${day(p.betaEndsOn)}.`)}</p>}
+          {!pending && latest?.status === "approved" && latest.endsOn && latest.endsOn < today && <p className="font-semibold">{w.t(`${TIER_NAME[latest.tier]} ended after ${day(latest.endsOn)}.`, `${TIER_NAME[latest.tier]} berakhir setelah ${day(latest.endsOn)}.`)}</p>}
+          <p>{w.t(`${child} has the readiness check, the first lesson of every unit with its practice, hints, and 5 worked solutions a week. All progress is kept.`, `${child} bisa memakai cek kesiapan, pelajaran pertama di setiap unit beserta latihannya, petunjuk, dan 5 pembahasan soal per minggu. Semua kemajuan belajarnya tetap tersimpan.`)}</p>
+        </>
+      )}
+      {p.kind === "beta" && (
+        <>
+          <p>{w.t(`${child} is a free beta tester: everything is open.`, `${child} ikut beta gratis: semua fitur terbuka.`)}</p>
+          <dl className={B.dl}><dt>{w.t("Free until", "Gratis sampai")}</dt><dd>{p.betaEndsOn ? day(p.betaEndsOn) : w.t("No end date yet", "Belum ada tanggal berakhir")}</dd></dl>
+          {beta === "ending" && p.betaEndsOn && <div className={`${B.soft} bg-[#fdf0d5]!`} role="status"><p>{w.t(`The free beta ends on ${day(p.betaEndsOn)}. After that ${child} moves to the free plan unless you choose a paid one. Progress is kept.`, `Beta gratis berakhir pada ${day(p.betaEndsOn)}. Setelah itu ${child} pindah ke paket gratis, kecuali Anda memilih paket berbayar. Kemajuan belajar tetap tersimpan.`)}</p></div>}
+        </>
+      )}
+      {p.kind === "full" && (
+        <>
+          <dl className={B.dl}>
+            <dt>{w.t("Plan", "Paket")}</dt><dd>{planLabel(w, p.tier, p.length)}</dd>
+            {p.endsOn && <><dt>{w.t("Access until", "Akses sampai")}</dt><dd>{day(p.endsOn)}</dd></>}
+          </dl>
+          {phase === "renew" && p.endsOn
+            ? <div className={`${B.soft} bg-[#fdf0d5]!`} role="status"><p>{w.t(`Access ends after ${day(p.endsOn)}. Nothing renews by itself, so pay again if ${child} should keep going.`, `Akses berakhir setelah ${day(p.endsOn)}. Tidak ada perpanjangan otomatis, jadi silakan bayar lagi kalau ${child} mau lanjut.`)}</p></div>
+            : <p className={B.fine}>{w.t("Paid once by QRIS or bank transfer. Nothing renews by itself. We remind you 7 days before it ends.", "Dibayar sekali lewat QRIS atau transfer bank. Tidak ada perpanjangan otomatis. Kami ingatkan 7 hari sebelum berakhir.")}</p>}
+        </>
+      )}
+
       <div className={B.row}>
-        {p.kind !== "full" && <button className={B.btn} type="button" onClick={() => onGo("plans")}>{w.t("Choose a plan", "Pilih paket")}</button>}
-        {p.kind === "full" && <button className={B.btnG} type="button" onClick={() => onGo("plans")}>{w.t("See plans", "Lihat paket")}</button>}
-        {p.kind === "full" && !p.cancelled && <button className={B.btnG} type="button" onClick={() => onGo("cancel")}>{w.t("Cancel plan", "Batalkan paket")}</button>}
-        {p.kind === "full" && p.cancelled && <button className={B.btn} type="button" onClick={() => planStore.resume()}>{w.t("Keep my plan", "Tetap berlangganan")}</button>}
-        {p.receipts.length > 0 && <button className={B.btnG} type="button" onClick={() => onGo("receipts")}>{w.t("Receipts", "Kuitansi")}</button>}
+        {pending
+          ? <button className={B.btn} type="button" onClick={() => onGo("status")}>{w.t("See payment status", "Lihat status pembayaran")}</button>
+          : p.kind === "full"
+            ? <button className={phase === "renew" ? B.btn : B.btnG} type="button" onClick={() => onGo("plans")}>{phase === "renew" ? w.t("Pay again", "Bayar lagi") : w.t("See plans", "Lihat paket")}</button>
+            : <button className={B.btn} type="button" onClick={() => onGo("plans")}>{w.t("Choose a plan", "Pilih paket")}</button>}
+        {p.payments.length > 0 && <button className={B.btnG} type="button" onClick={() => onGo("receipts")}>{w.t("Payments", "Riwayat pembayaran")}</button>}
       </div>
     </section>
   );
@@ -89,208 +98,93 @@ export function YourPlanCard({ w, lang, child, whatsapp, onGo }: { w: Words; lan
 
 /* ---------------- the billing pages ---------------- */
 
-export function BillingPage({ view, w, lang, child, whatsapp, today, onGo, toast }: {
-  view: Exclude<BillingView, "home">; w: Words; lang: Lang; child: string; whatsapp: string; today: Date;
+export function BillingPage({ view, w, lang, child, today, onGo, toast }: {
+  view: Exclude<BillingView, "home">; w: Words; lang: Lang; child: string; whatsapp?: string; today: Date;
   onGo: (v: BillingView) => void; toast: (t: string) => void;
 }) {
+  const p = usePlan();
+  const [choice, setChoice] = useState<Choice | null>(null);
+  const [ref, setRef] = useState<string | null>(null);
+  const shown: Payment | null = (ref ? p.payments.find((x) => x.ref === ref) : p.payments[0]) ?? null;
   const back = <button className={`${B.link} self-start`} type="button" onClick={() => onGo("home")}>{w.t("‹ Dashboard", "‹ Dasbor")}</button>;
   return (
-    <main className="mx-auto box-border flex w-full max-w-[760px] flex-col gap-[14px] p-4 animate-[li-pvfade_.35s_ease_both] motion-reduce:animate-none in-[.pv-desk]:px-6 in-[.pv-desk]:py-6">
+    <main className="mx-auto box-border flex w-full max-w-[960px] flex-col gap-[14px] p-4 animate-[li-pvfade_.35s_ease_both] motion-reduce:animate-none in-[.pv-desk]:px-6 in-[.pv-desk]:py-6">
       {back}
-      {view === "plans" && <Plans w={w} child={child} onGo={onGo} />}
-      {view === "checkout" && <Checkout w={w} lang={lang} whatsapp={whatsapp} today={today} onGo={onGo} />}
-      {view === "done" && <Done w={w} lang={lang} child={child} whatsapp={whatsapp} onGo={onGo} />}
-      {view === "cancel" && <Cancel w={w} lang={lang} child={child} onGo={onGo} toast={toast} />}
-      {view === "receipts" && <Receipts w={w} lang={lang} toast={toast} />}
+      {view === "plans" && <PlansView w={w} kind={p.kind} tier={p.tier} onChoose={(c) => { setChoice(c); onGo("checkout"); }} />}
+      {view === "checkout" && <div className="mx-auto w-full max-w-[640px]"><PayView w={w} today={today} initial={choice} method="qris" onDone={(x) => { setRef(x.ref); onGo("status"); }} /></div>}
+      {(view === "done" || view === "status") && (
+        <div className="mx-auto flex w-full max-w-[640px] flex-col gap-4">
+          {shown && (shown.status === "awaiting_approval" || shown.status === "rejected") && (
+            <PreviewNote>
+              <span className="flex flex-col gap-2">
+                <span>For reviewers: what a founder does in Admin › Payments.</span>
+                <span className="flex flex-wrap gap-2">
+                  {(["approved", "rejected"] as const).map((s) => (
+                    <button key={s} type="button" className="min-h-9 cursor-pointer rounded-full border border-dashed border-[#c87a1e] bg-white px-3 text-[13px] font-semibold text-[#8a5413]"
+                      onClick={() => planStore.decide(shown.ref, s, today, s === "rejected" ? { en: "We can't read the screenshot. Please send one that shows the time and the transaction number.", id: "Screenshot-nya kurang jelas. Mohon kirim yang menunjukkan jam dan nomor transaksinya." } : undefined)}>
+                      {s === "approved" ? "Approve" : "Reject"}
+                    </button>
+                  ))}
+                </span>
+              </span>
+            </PreviewNote>
+          )}
+          <StatusView w={w} lang={lang} p={shown} today={today} toast={toast} onPayAgain={() => onGo("plans")} onReupload={(r) => planStore.reupload(r, today)} />
+        </div>
+      )}
+      {view === "cancel" && <Stopping w={w} lang={lang} child={child} onGo={onGo} />}
+      {view === "receipts" && <Payments w={w} lang={lang} onOpen={(r) => { setRef(r); onGo("status"); }} />}
     </main>
   );
 }
 
-function Plans({ w, child, onGo }: { w: Words; child: string; onGo: (v: BillingView) => void }) {
+function Stopping({ w, lang, child, onGo }: { w: Words; lang: Lang; child: string; onGo: (v: BillingView) => void }) {
   const p = usePlan();
-  const cell = "border-b border-[#e4e1d8] px-3 py-[10px] text-left align-top text-[14px] font-bold text-[#0f3d40]";
-  const tick = <span className="inline-flex" role="img" aria-label={w.t("Included", "Termasuk")}><TickIcon /></span>;
-  const no = <span className="font-bold text-[#7f9292]" aria-label={w.t("Not included", "Tidak termasuk")}>–</span>;
   return (
-    <>
-      <div className="flex flex-col gap-1">
-        <span className={B.eye}>{w.t("Plans", "Paket")}</span>
-        <h1 className={B.h1}>{w.t("Choose a plan", "Pilih paket")}</h1>
-        <p className="m-0 text-[15px] leading-[1.5] text-[#4e6667]">{w.t(`Start free. Move ${child} to the full plan when you're ready. Monthly, cancel any time.`, `Mulai gratis. Pindahkan ${child} ke paket lengkap kapan pun Anda siap. Bulanan, bisa dibatalkan kapan saja.`)}</p>
-      </div>
-      <section className={`${B.card} min-w-0 max-w-full overflow-x-auto p-0!`}>
-        <table className="w-full border-collapse">
-          <caption className="sr-only">{w.t("Free plan and full plan compared", "Perbandingan paket gratis dan paket lengkap")}</caption>
-          <thead>
-            <tr>
-              <th className={`${cell} w-[52%] text-[13px] font-bold text-[#4e6667]`} scope="col">{w.t("What's included", "Yang termasuk")}</th>
-              <th className={`${cell} font-bold`} scope="col">{w.t("Free", "Gratis")}{p.kind === "free" && <span className={`${TAG} ml-1 bg-[#f2f0e9] text-[#4e6667]`}>{w.t("Now", "Sekarang")}</span>}</th>
-              <th className={`${cell} bg-[#e6f0ef] font-bold`} scope="col">{w.t("Full plan", "Paket lengkap")}{p.kind !== "free" && <span className={`${TAG} ml-1 bg-[#e6f0ef] text-[#176f77]`}>{w.t("Now", "Sekarang")}</span>}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {FEATURES.map((f) => (
-              <tr key={f.en}>
-                <th className={`${cell} font-bold`} scope="row">{w.t(f.en, f.id)}</th>
-                <td className={cell}>{f.free === true ? tick : f.free === false ? no : <span className="text-[14px]">{w.t(f.free.en, f.free.id)}</span>}</td>
-                <td className={`${cell} bg-[#e6f0ef]`}>{f.en === "Worked solutions" ? <span className="text-[14px]">{w.t("No limit", "Tanpa batas")}</span> : tick}</td>
-              </tr>
-            ))}
-            <tr>
-              <th className={`${cell} border-b-0 font-bold`} scope="row">{w.t("Price a month", "Harga per bulan")}</th>
-              <td className={`${cell} border-b-0 font-bold`}>{w.t("Free", "Gratis")}</td>
-              <td className={`${cell} border-b-0 bg-[#e6f0ef] font-bold`}>{priceTbc(w)}</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-      <div className={B.soft}>
-        <p><b>{w.t("The beta, then launch.", "Beta, lalu peluncuran.")}</b> {w.t("First a small free beta, then a bigger paid beta that costs less than launch, then the public launch in mid-January 2027 at the normal price.", "Pertama beta kecil gratis, lalu beta berbayar yang lebih besar dengan harga lebih murah dari peluncuran, lalu peluncuran umum pada pertengahan Januari 2027 dengan harga normal.")}</p>
-      </div>
-      <div className={B.row}>
-        {p.kind === "full" && !p.cancelled
-          ? <span className="text-[15px] font-bold text-[#176f77]">{w.t(`${child} is on the full plan.`, `${child} memakai paket lengkap.`)}</span>
-          : <button className={B.btn} type="button" onClick={() => onGo("checkout")}>{w.t("Choose the full plan", "Pilih paket lengkap")}</button>}
-        <button className={B.btnG} type="button" onClick={() => onGo("home")}>{p.kind === "free" ? w.t("Stay on free", "Tetap gratis") : w.t("Back", "Kembali")}</button>
-      </div>
-      <p className={B.fine}>{w.t("No refunds. A monthly plan can be cancelled any time: it stops renewing and runs to the end of the month you paid for.", "Tidak ada pengembalian dana. Paket bulanan bisa dibatalkan kapan saja: paket tidak diperpanjang dan tetap berjalan sampai akhir bulan yang sudah dibayar.")}</p>
-    </>
-  );
-}
-
-function Checkout({ w, lang, whatsapp, today, onGo }: { w: Words; lang: Lang; whatsapp: string; today: Date; onGo: (v: BillingView) => void }) {
-  const [method, setMethod] = useState<PayMethod>("qris");
-  const [code, setCode] = useState("");
-  const [applied, setApplied] = useState<CodeResult | null>(null);
-  const total = firstMonthTotal(PRICE, applied);
-  const renews = addMonth(today);
-  const pay = () => {
-    const note = applied?.ok ? { en: applied.lines.map((l) => l.en).join(" "), id: applied.lines.map((l) => l.id).join(" ") } : undefined;
-    planStore.checkout(method, today, note);
-    onGo("done");
-  };
-  const pick = (m: PayMethod) => ({ role: "radio" as const, "aria-checked": method === m, onClick: () => setMethod(m) });
-  return (
-    <>
-      <div className="flex flex-col gap-1">
-        <span className={B.eye}>{w.t("Full plan · monthly", "Paket lengkap · bulanan")}</span>
-        <h1 className={B.h1}>{w.t("Choose how to pay", "Pilih cara bayar")}</h1>
-      </div>
-      <div className={PREVIEW_NOTE} role="note">{w.t("Preview: no payment is taken. In the app you finish on our payment partner's page.", "Pratinjau: tidak ada pembayaran yang diambil. Di aplikasi, Anda menyelesaikannya di halaman mitra pembayaran kami.")}</div>
-      <section className={B.card}>
-        <div role="radiogroup" aria-label={w.t("Payment method", "Metode pembayaran")} className="flex flex-col gap-2">
-          {METHOD_ORDER.map((m, i) => (
-            <button key={m} type="button" {...pick(m)} className={B.pick}>
-              <b className="flex flex-wrap items-center gap-2">{methodName(w, m)}{i === 0 && <span className={`${TAG} bg-[#0f3d40] text-white`}>{w.t("Quickest", "Paling cepat")}</span>}</b>
-              <small>{m === "qris" ? w.t("Scan the code with any bank or e-wallet app.", "Pindai kodenya dengan aplikasi bank atau dompet digital apa saja.")
-                : m === "ewallet" ? (priceSet() ? w.t("Link your e-wallet once. Renews by itself.", "Hubungkan dompet digital sekali. Diperpanjang otomatis.") : w.t("Link your e-wallet once.", "Hubungkan dompet digital sekali."))
-                : m === "va" ? w.t("BCA, BNI, BRI or Mandiri. You get a virtual account number to pay into.", "BCA, BNI, BRI, atau Mandiri. Anda mendapat nomor virtual account untuk transfer.")
-                : priceSet() ? w.t("Visa, Mastercard or JCB. Renews by itself.", "Visa, Mastercard, atau JCB. Diperpanjang otomatis.") : w.t("Visa, Mastercard or JCB.", "Visa, Mastercard, atau JCB.")}</small>
-            </button>
-          ))}
-        </div>
-        <div className={B.soft}><p>{!priceSet() ? w.t(BETA_FREE.line.en, BETA_FREE.line.id) : autoRenews(method)
-          ? w.t(`Renews by itself each month, next on ${fmt(renews, lang)}. Cancel any time.`, `Diperpanjang otomatis setiap bulan, berikutnya ${fmt(renews, lang)}. Bisa dibatalkan kapan saja.`)
-          : w.t(`This method can't renew by itself, so before each month ends we send ${whatsapp ? `a WhatsApp message to ${whatsapp}` : "you a message"} with a payment link.`, `Metode ini tidak bisa diperpanjang otomatis, jadi sebelum bulan berakhir kami mengirim ${whatsapp ? `pesan WhatsApp ke ${whatsapp}` : "pesan"} berisi link pembayaran.`)}</p></div>
-      </section>
-      <section className={B.card}>
-        <label className={B.fld}>{w.t("Discount code (optional)", "Kode diskon (opsional)")}
-          <span className="flex gap-2">
-            <input className={B.input} value={code} onChange={(e) => { setCode(e.target.value); setApplied(null); }} placeholder={w.t("Discount code (from a webinar or creator)", "Kode diskon (dari webinar atau kreator)")} autoComplete="off" spellCheck={false}
-              onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); setApplied(checkCode(code)); } }} />
-            <button className={`${B.btnG} flex-none`} type="button" onClick={() => setApplied(checkCode(code))}>{w.t("Apply", "Pakai")}</button>
-          </span>
-        </label>
-        {applied && !applied.ok && applied.error && <p className={B.err} role="alert">{w.t(applied.error.en, applied.error.id)}</p>}
-        {applied?.ok && <ul className="m-0 flex list-none flex-col gap-1 p-0" role="status">{applied.lines.map((l) => <li key={l.en} className={B.ok}>✓ {w.t(l.en, l.id)}</li>)}</ul>}
-        <p className={B.fine}>{w.t("One code per payment. A creator code takes 10% off one month. A webinar ticket (Rp 100.000) is credited in full, and the first 10 webinar buyers also get 20% off the first month.", "Satu kode per pembayaran. Kode kreator memberi diskon 10% untuk satu bulan. Tiket webinar (Rp 100.000) dikreditkan penuh, dan 10 pembeli webinar pertama juga mendapat diskon 20% untuk bulan pertama.")}</p>
-      </section>
-      <section className={B.card}>
-        <dl className={B.dl}>
-          <dt>{w.t("Full plan, first month", "Paket lengkap, bulan pertama")}</dt><dd>{priceTbc(w)}</dd>
-          {applied?.ok && applied.pctOff > 0 && <><dt>{w.t("Discount", "Diskon")}</dt><dd>{applied.pctOff}%</dd></>}
-          {applied?.ok && applied.credit > 0 && <><dt>{w.t("Webinar ticket", "Tiket webinar")}</dt><dd>− {rp(applied.credit)}</dd></>}
-          <dt>{w.t("You pay today", "Dibayar hari ini")}</dt><dd className="font-bold!">{total === null ? priceTbc(w) : rp(total)}</dd>
-        </dl>
-        <button className={B.btnWide} type="button" onClick={pay}>{method === "qris" ? w.t("Pay with QRIS", "Bayar dengan QRIS") : w.t("Continue to payment", "Lanjut ke pembayaran")}</button>
-        <p className={B.fine}>{w.t("No refunds. Cancel any time: the plan stops renewing and runs to the end of the month you paid for.", "Tidak ada pengembalian dana. Batalkan kapan saja: paket tidak diperpanjang dan tetap berjalan sampai akhir bulan yang sudah dibayar.")}</p>
-      </section>
-    </>
-  );
-}
-
-function Done({ w, lang, child, whatsapp, onGo }: { w: Words; lang: Lang; child: string; whatsapp: string; onGo: (v: BillingView) => void }) {
-  const p = usePlan(), r = p.receipts[0];
-  return (
-    <section className={B.card} role="status">
-      <span className={B.eye}>{w.t("Sample payment", "Contoh pembayaran")}</span>
-      <h1 className={B.h1}>{w.t(`${child} is on the full plan`, `${child} memakai paket lengkap`)}</h1>
-      <div className={PREVIEW_NOTE}>{w.t("Preview: no payment was taken.", "Pratinjau: tidak ada pembayaran yang diambil.")}</div>
-      <p>{w.t("Every lesson, checkpoint, the AI tutor and the full planner are open now.", "Semua pelajaran, checkpoint, tutor AI, dan perencana lengkap sudah terbuka.")}</p>
-      <p>{renewLine(w, lang, p.method, p.renewsOn, whatsapp)}</p>
-      {r && <p className={B.fine}>{w.t("Receipt", "Kuitansi")} {r.id} · {fmt(r.date, lang)} · {methodName(w, r.method)}</p>}
-      <div className={B.row}>
-        <button className={B.btn} type="button" onClick={() => onGo("home")}>{w.t("Back to the dashboard", "Kembali ke dasbor")}</button>
-        <button className={B.btnG} type="button" onClick={() => onGo("receipts")}>{w.t("Receipts", "Kuitansi")}</button>
-      </div>
-    </section>
-  );
-}
-
-function Cancel({ w, lang, child, onGo, toast }: { w: Words; lang: Lang; child: string; onGo: (v: BillingView) => void; toast: (t: string) => void }) {
-  const p = usePlan();
-  if (p.kind !== "full" || p.cancelled) return (
-    <section className={B.card}>
-      <h1 className={B.h1}>{w.t("Nothing to cancel", "Tidak ada yang perlu dibatalkan")}</h1>
-      <p>{p.kind === "free" ? w.t(`${child} is on the free plan. There is no payment to stop.`, `${child} memakai paket gratis. Tidak ada pembayaran yang perlu dihentikan.`)
-        : p.kind === "beta" ? w.t("The beta doesn't renew, so there is nothing to stop.", "Beta tidak diperpanjang, jadi tidak ada yang perlu dihentikan.")
-        : w.t(`Already cancelled. The full plan ends on ${fmt(p.renewsOn, lang)}.`, `Sudah dibatalkan. Paket lengkap berakhir pada ${fmt(p.renewsOn, lang)}.`)}</p>
+    <section className={`${B.card} mx-auto w-full max-w-[640px]`}>
+      <span className={B.eye}>{w.t("Stopping a plan", "Menghentikan paket")}</span>
+      <h1 className={B.h1}>{w.t("There is nothing to cancel", "Tidak ada yang perlu dibatalkan")}</h1>
+      <ul className="m-0 flex flex-col gap-2 pl-5 text-[15px] leading-[1.5] text-[#0f3d40]">
+        <li>{w.t("Every plan is paid once. Nothing renews or is charged by itself.", "Setiap paket dibayar sekali. Tidak ada perpanjangan atau tagihan otomatis.")}</li>
+        <li>{p.kind === "full" && p.endsOn
+          ? w.t(`${child} keeps ${TIER_NAME[p.tier]} until ${fmtDay(p.endsOn, lang)}. If you don't pay again, ${child} moves to the free plan and keeps all progress.`, `${child} tetap memakai ${TIER_NAME[p.tier]} sampai ${fmtDay(p.endsOn, lang)}. Kalau Anda tidak membayar lagi, ${child} pindah ke paket gratis dan semua kemajuan belajarnya tetap tersimpan.`)
+          : w.t(`${child} is not on a paid plan, so there is nothing to stop.`, `${child} tidak memakai paket berbayar, jadi tidak ada yang perlu dihentikan.`)}</li>
+        <li><b>{w.t("Payments can't be refunded.", "Pembayaran tidak bisa dikembalikan.")}</b> {w.t(`Paid twice by mistake, or for the wrong email? Write to ${CONTACT_EMAIL} with the reference.`, `Tidak sengaja bayar dua kali, atau emailnya salah? Kirim email ke ${CONTACT_EMAIL} dengan nomor referensinya.`)}</li>
+      </ul>
       <div className={B.row}><button className={B.btnG} type="button" onClick={() => onGo("home")}>{w.t("Back to the dashboard", "Kembali ke dasbor")}</button></div>
     </section>
   );
+}
+
+function Payments({ w, lang, onOpen }: { w: Words; lang: Lang; onOpen: (ref: string) => void }) {
+  const p = usePlan();
   return (
-    <section className={`${B.card} border-[#f0c4b4]!`}>
-      <span className={B.eye}>{w.t("Cancel plan", "Batalkan paket")}</span>
-      <h1 className={B.h1}>{w.t("Stop renewing the full plan?", "Hentikan perpanjangan paket lengkap?")}</h1>
-      <ul className="m-0 flex flex-col gap-2 pl-5 text-[15px] leading-[1.5] text-[#4e6667]">
-        <li>{w.t(`It stops renewing. Nothing more is charged after today.`, `Paket tidak diperpanjang. Tidak ada tagihan lagi setelah hari ini.`)}</li>
-        <li>{w.t(`${child} keeps the full plan until ${fmt(p.renewsOn, lang)}, then moves to the free plan. Progress is kept.`, `${child} tetap memakai paket lengkap sampai ${fmt(p.renewsOn, lang)}, lalu pindah ke paket gratis. Kemajuan belajar tetap tersimpan.`)}</li>
-        <li><b>{w.t("No refunds: the month already paid for is not paid back.", "Tidak ada pengembalian dana: bulan yang sudah dibayar tidak dikembalikan.")}</b></li>
-      </ul>
-      <div className={B.row}>
-        <button className={B.btnRed} type="button" onClick={() => { planStore.cancel(); toast(w.t(`Cancelled. The full plan ends on ${fmt(p.renewsOn, lang)}.`, `Dibatalkan. Paket lengkap berakhir pada ${fmt(p.renewsOn, lang)}.`)); onGo("home"); }}>{w.t("Yes, stop renewing", "Ya, hentikan")}</button>
-        <button className={B.btnG} type="button" onClick={() => onGo("home")}>{w.t("Keep my plan", "Tetap berlangganan")}</button>
+    <div className="mx-auto flex w-full max-w-[640px] flex-col gap-[14px]">
+      <div className="flex flex-col gap-1">
+        <span className={B.eye}>{w.t("Billing", "Tagihan")}</span>
+        <h1 className={B.h1}>{w.t("Your payments", "Riwayat pembayaran")}</h1>
+        <p className={B.fine}>{w.t("Each payment has its own status page and confirmation. Sample payments.", "Setiap pembayaran punya halaman status dan konfirmasinya sendiri. Contoh pembayaran.")}</p>
       </div>
-    </section>
+      {p.payments.length === 0 && <section className={B.card}><p>{w.t("No payments yet.", "Belum ada pembayaran.")}</p></section>}
+      {p.payments.map((x) => (
+        <section key={x.ref} className={B.card}>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <b className="font-mono text-[15px] font-bold text-[#0f3d40]">{x.ref}</b>
+            <StatusTag w={w} s={x.status} />
+          </div>
+          <dl className={B.dl}>
+            <dt>{w.t("Plan", "Paket")}</dt><dd>{planLabel(w, x.tier, x.length)}{x.upgradeOf ? w.t(" (upgrade)", " (upgrade)") : ""}</dd>
+            <dt>{w.t("Amount", "Jumlah")}</dt><dd className="tabular-nums">{rp(x.amount)}</dd>
+            <dt>{w.t("Paid with", "Dibayar lewat")}</dt><dd>{methodName(w, x.method)}</dd>
+            <dt>{w.t("Sent on", "Dikirim")}</dt><dd>{fmtDay(x.submitted, lang)}</dd>
+            {x.endsOn && <><dt>{w.t("Access", "Akses")}</dt><dd>{w.t(`until ${fmtDay(x.endsOn, lang)}`, `sampai ${fmtDay(x.endsOn, lang)}`)}</dd></>}
+          </dl>
+          <div className={B.row}><button className={B.btnG} type="button" onClick={() => onOpen(x.ref)}>{x.status === "approved" ? w.t("Open confirmation", "Buka konfirmasi") : w.t("Open status", "Buka status")}</button></div>
+        </section>
+      ))}
+    </div>
   );
 }
 
-function Receipts({ w, lang, toast }: { w: Words; lang: Lang; toast: (t: string) => void }) {
-  const p = usePlan();
-  return (
-    <>
-      <div className="flex flex-col gap-1">
-        <span className={B.eye}>{w.t("Billing", "Tagihan")}</span>
-        <h1 className={B.h1}>{w.t("Receipts", "Kuitansi")}</h1>
-        <p className={B.fine}>{w.t("Sample receipts. Amounts show once prices are set.", "Contoh kuitansi. Jumlah tampil setelah harga ditetapkan.")}</p>
-      </div>
-      {p.receipts.length === 0 && <section className={B.card}><p>{w.t("No receipts yet.", "Belum ada kuitansi.")}</p></section>}
-      {p.receipts.map((r) => (
-        <section key={r.id} className={B.card}>
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <b className="text-[16px] font-bold text-[#0f3d40]">{fmt(r.date, lang)}</b>
-            <span className={`${TAG} bg-[#f2f0e9] text-[#4e6667]`}>{w.t("Sample", "Contoh")}</span>
-          </div>
-          <dl className={B.dl}>
-            <dt>{w.t("Receipt", "Kuitansi")}</dt><dd className="font-mono">{r.id}</dd>
-            <dt>{w.t("Plan", "Paket")}</dt><dd>{planName(w, r.plan)}{w.t(", one month", ", satu bulan")}</dd>
-            <dt>{w.t("Paid with", "Dibayar dengan")}</dt><dd>{methodName(w, r.method)}</dd>
-            {r.note && <><dt>{w.t("Discount", "Diskon")}</dt><dd>{w.t(r.note.en, r.note.id)}</dd></>}
-            <dt>{w.t("Amount", "Jumlah")}</dt><dd>{priceTbc(w)}</dd>
-          </dl>
-          <div className={B.row}><button className={B.btnG} type="button" onClick={() => toast(w.t("Sample: in the app this downloads a PDF receipt.", "Contoh: di aplikasi ini mengunduh kuitansi PDF."))}>{w.t("Download PDF", "Unduh PDF")}</button></div>
-        </section>
-      ))}
-    </>
-  );
-}
+/* 25 Dec 2026 look check: prices, days left, no "access until" while a payment waits, "Not approved" badge. */
+export { YourPlanCard } from "../billing/your-plan-card";

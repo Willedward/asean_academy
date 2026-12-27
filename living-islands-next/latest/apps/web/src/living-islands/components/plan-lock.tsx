@@ -27,9 +27,14 @@ const TITLE_FONT = "li-title font-ns";
  *  family account API */
 export const ParentNameContext = createContext<string | undefined>(undefined);
 
-/** Sends the parent a link to the plans (a toast in the preview). // NEW: a WhatsApp or email message in the app */
-export function askParent(parentFirstName?: string) {
-  studentStore.toast(`Sent to ${parentFirstName ?? "your parent"}, so they can see it and turn it on.`);
+/** The preview's router, so "Show my parent" opens the "Ask your parent" page (screens/billing/child-pages.tsx), where
+ *  the child sends a real link. The app shell provides it (24 Dec 2026). // NEW: /ask-parent in the app */
+export const AskParentContext = createContext<((target: string) => void) | undefined>(undefined);
+
+/** Opens "Ask your parent". Without a router (older shells) it says where to go; it never claims a message was sent. */
+export function askParent(parentFirstName?: string, open?: (target: string) => void) {
+  if (open) { open("ask-parent:locked"); return; }
+  studentStore.toast(`Open "Ask your parent" to send ${parentFirstName ?? "your parent"} the link.`);
 }
 
 export function LockIcon({ size = 14, className = "" }: { size?: number; className?: string }) {
@@ -52,13 +57,13 @@ export function LockBadge({ className = "", label = "Full plan" }: { className?:
 /** A card in place of something locked. `small` for the island pop-up. */
 export function LockedCard({ reason, small, className = "" }: { reason: LockReason; small?: boolean; className?: string }) {
   const c = LOCK_COPY[reason];
-  const parent = useContext(ParentNameContext);
+  const parent = useContext(ParentNameContext), open = useContext(AskParentContext);
   return (
     <div role="note" aria-label={`${c.title}: part of the full plan`} className={`flex flex-col gap-1.5 rounded-[16px] border-2 border-dashed border-[#c99a3c] bg-[#fff7e6] ${small ? "px-3 py-2" : "px-4 py-3"} ${className}`}>
       <span className="flex items-center gap-1.5 text-[13px] font-black text-[#5c3d07]"><LockIcon size={13} />{c.title}</span>
       {!small && <span className="text-[14px] leading-snug text-[#4e6667]">{c.line}</span>}
       <span className="text-[14px] font-bold leading-snug text-[#4e6667]">{LOCK_NOTE}</span>
-      <button type="button" onClick={() => askParent(parent)}
+      <button type="button" onClick={() => askParent(parent, open)}
         className="min-h-[40px] self-start cursor-pointer rounded-[12px] border-2 border-b-4 border-ns-dark bg-white px-3 py-1 text-[13px] font-black text-ns-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ns-ink in-[[data-compact]]:min-h-11 transition-transform duration-100 active:not-disabled:translate-y-[2px] active:not-disabled:border-b-2 motion-reduce:transition-none motion-reduce:active:not-disabled:translate-y-0">
         {SHOW_PARENT.en}
       </button>
@@ -80,7 +85,7 @@ export function LockLine({ reason }: { reason: LockReason }) {
 export function LockSheet({ reason, compact, onClose }: { reason: LockReason; compact: boolean; onClose: () => void }) {
   const c = LOCK_COPY[reason];
   const ok = useRef<HTMLButtonElement>(null);
-  const parent = useContext(ParentNameContext);
+  const parent = useContext(ParentNameContext), open = useContext(AskParentContext);
   /* Sheet: focus starts on OK, Tab stays in the sheet, the app behind is inert, focus goes back to the locked button */
   return (
     <Sheet backdropClassName={`absolute inset-0 z-[120] flex bg-ns-dark/45 ${compact ? "items-end" : "items-center justify-center"}`} onClose={onClose} initialFocus={ok}
@@ -103,7 +108,7 @@ export function LockSheet({ reason, compact, onClose }: { reason: LockReason; co
             className={kb("", false, "min-h-12 flex-1")}>
             OK
           </button>
-          <button type="button" onClick={() => { askParent(parent); onClose(); }}
+          <button type="button" onClick={() => { onClose(); askParent(parent, open); }}
             className={kb("g", false, "min-h-12 flex-1")}>
             {SHOW_PARENT.en}
           </button>

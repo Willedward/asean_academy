@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  BETA_FREE, priceSet, FEATURES, FREE_SOLUTIONS, LOCK_COPY, LOCK_NOTE, LOCK_NOTE_ID, SHOW_PARENT, YOURS_NOW, METHOD_ORDER, PRICE, addMonth, autoRenews, checkCode, englishLessonOpen, firstMonthTotal,
-  lessonOpen, lockFor, nextMonday, reminderDay, solutionsLeft, solutionsLine, usedThisWeek, weekStart,
+  COMPARE, FREE_SOLUTIONS, LOCK_COPY, LOCK_NOTE, LOCK_NOTE_ID, SHOW_PARENT, YOURS_NOW, englishLessonOpen,
+  lessonOpen, lockFor, lockForTier, nextMonday, solutionsLeft, solutionsLine, usedThisWeek, weekStart,
 } from "./plan-rules";
 import { planGate, planStore } from "./plan-store";
 
@@ -38,14 +38,14 @@ describe("what's free", () => {
     expect(SHOW_PARENT.en).toBe("Show my parent");
     for (const t of [LOCK_NOTE, LOCK_NOTE_ID, SHOW_PARENT.en, SHOW_PARENT.id]) expect(t).not.toMatch(/Rp|price|pay|bayar|harga|ask|minta/i);
   });
-  it("while the price is not set, parents see the beta line (U-15)", () => {
-    expect(priceSet(null)).toBe(false);
-    expect(priceSet(99000)).toBe(true);
-    expect(BETA_FREE.line.en).toBe("Free in the first small beta. A bigger beta later costs less than launch. We'll show you the price and ask before anything is charged.");
-    expect(BETA_FREE.line.id).toMatch(/^Gratis di beta kecil pertama\./);
+  it("Practice has no AI tutor; Practice + AI Tutor opens it", () => {
+    expect(lockForTier("full", "practice", "tutor")).toBe("tutor");
+    expect(lockForTier("full", "practice_tutor", "tutor")).toBeNull();
+    expect(lockForTier("full", "practice", "checkpoint:n3")).toBeNull();
+    expect(lockForTier("free", "practice_tutor", "checkpoint:n3")).toBe("checkpoint");
   });
   it("no em dashes in the copy", () => {
-    const all = JSON.stringify([LOCK_COPY, FEATURES, LOCK_NOTE, LOCK_NOTE_ID, SHOW_PARENT, YOURS_NOW, BETA_FREE]);
+    const all = JSON.stringify([LOCK_COPY, COMPARE, LOCK_NOTE, LOCK_NOTE_ID, SHOW_PARENT, YOURS_NOW]);
     expect(all).not.toMatch(/\u2014/);
   });
 });
@@ -102,55 +102,35 @@ describe("the gate", () => {
   });
 });
 
-describe("paying", () => {
-  it("prices aren't set yet", () => { expect(PRICE).toBeNull(); expect(firstMonthTotal(PRICE, checkCode("RAKA10"))).toBeNull(); });
-  it("QRIS is first; cards and e-wallets auto-renew, QRIS and bank transfer get a reminder", () => {
-    expect(METHOD_ORDER[0]).toBe("qris");
-    expect(autoRenews("card")).toBe(true); expect(autoRenews("ewallet")).toBe(true);
-    expect(autoRenews("qris")).toBe(false); expect(autoRenews("va")).toBe(false);
-  });
-  it("renewal a month on, the reminder 3 days before", () => {
-    expect(addMonth(new Date(2026, 10, 3))).toEqual(new Date(2026, 11, 3));
-    expect(addMonth(new Date(2027, 0, 31))).toEqual(new Date(2027, 1, 28));
-    expect(reminderDay(new Date(2026, 11, 3))).toEqual(new Date(2026, 10, 30));
-  });
-  it("cancel stops renewing and resume undoes it", () => {
+describe("paying (William's flow: plan-store)", () => {
+  it("a payment waits, then approval opens the plan; nothing renews by itself", () => {
     planStore.reset();
-    planStore.cancel(); expect(planStore.get().cancelled).toBe(true);
-    planStore.resume(); expect(planStore.get().cancelled).toBe(false);
     planStore.setKind("free");
-    planStore.checkout("qris", TUE);
-    expect(planStore.get()).toMatchObject({ kind: "full", method: "qris", cancelled: false, renewsOn: new Date(2026, 11, 3) });
-    expect(planStore.get().receipts.length).toBe(3);
+    planStore.restore({ ...planStore.get(), payments: [] }); // a new family: no earlier month still running
+    const p = planStore.submit({ tier: "practice", length: "monthly", method: "qris", childEmail: "a@b.co", parentName: "Rahma", code: 47 }, TUE);
+    expect(p).toMatchObject({ status: "awaiting_approval", base: 299_000, amount: 299_047, code: 47 });
+    expect(planStore.get().kind).toBe("free");
+    planStore.decide(p.ref, "approved", TUE);
+    expect(planStore.get()).toMatchObject({ kind: "full", tier: "practice", endsOn: new Date(2026, 11, 2) });
+    expect(planGate("tutor")).toBe(true); // Practice: no AI tutor
+    planStore.closeLock();
+    planStore.decide(p.ref, "refunded", TUE);
+    expect(planStore.get().kind).toBe("free");
     planStore.reset();
   });
-});
-
-describe("discount codes", () => {
-  it("a creator code: 10% off one month", () => {
-    const c = checkCode(" raka10 ");
-    expect(c).toMatchObject({ ok: true, kind: "creator", pctOff: 10, credit: 0 });
-    expect(firstMonthTotal(200_000, c)).toBe(180_000);
+  it("a rejected payment goes back to waiting with a new screenshot", () => {
+    planStore.reset();
+    const p = planStore.submit({ tier: "practice_tutor", length: "until_test", method: "bank_transfer", childEmail: "a@b.co", parentName: "Rahma" }, TUE);
+    planStore.decide(p.ref, "rejected", TUE, { en: "Wrong amount", id: "Jumlah salah" });
+    expect(planStore.get().payments[0]).toMatchObject({ status: "rejected", reason: { en: "Wrong amount" } });
+    planStore.reupload(p.ref, TUE);
+    expect(planStore.get().payments[0]).toMatchObject({ status: "awaiting_approval", reason: undefined });
+    planStore.reset();
   });
-  it("a webinar ticket: Rp 100.000 credited in full", () => {
-    const c = checkCode("WEB-0042");
-    expect(c).toMatchObject({ ok: true, kind: "webinar", pctOff: 0, credit: 100_000 });
-    expect(firstMonthTotal(200_000, c)).toBe(100_000);
-  });
-  it("the first 10 webinar buyers also get 20% off the first month", () => {
-    const c = checkCode("web-0007");
-    expect(c).toMatchObject({ ok: true, pctOff: 20, credit: 100_000 });
-    expect(c.lines.length).toBe(2);
-    expect(firstMonthTotal(200_000, c)).toBe(60_000);
-    expect(checkCode("WEB-0010").pctOff).toBe(20);
-    expect(checkCode("WEB-0011").pctOff).toBe(0);
-  });
-  it("never below zero, and unknown or empty codes say so", () => {
-    expect(firstMonthTotal(80_000, checkCode("WEB-0042"))).toBe(0);
-    expect(checkCode("NOPE").ok).toBe(false);
-    expect(checkCode("NOPE").error?.en).toMatch(/don't know/);
-    expect(checkCode("").error?.en).toMatch(/Type a code/);
-    expect(checkCode("WEB-0000").ok).toBe(false);
-    expect(firstMonthTotal(200_000, checkCode("NOPE"))).toBe(200_000);
+  it("access ending moves the family back to free", () => {
+    planStore.reset();
+    planStore.setEnds(new Date(2026, 10, 1), TUE);
+    expect(planStore.get().kind).toBe("free");
+    planStore.reset();
   });
 });

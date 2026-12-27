@@ -60,3 +60,12 @@ describe("planGate", () => {
     expect(planStore.get().lock).toBeNull();
   });
 });
+
+describe("a family that just signed up (glitch check 25 Dec)", () => {
+  it("starts on the free plan with none of the sample family's payments", () => {
+    planStore.newFamily();
+    expect(planStore.get()).toMatchObject({ kind: "free", endsOn: null, payments: [], linked: [] });
+    planStore.reset();
+    expect(planStore.get().kind).toBe("full");
+  });
+});
