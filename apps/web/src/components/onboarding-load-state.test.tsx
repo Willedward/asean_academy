@@ -16,7 +16,7 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("OnboardingLoadState", () => {
-  it("shows the request ID and lets the learner retry", () => {
+  it("keeps the request ID out of sight and lets the learner retry", () => {
     render(
       <OnboardingLoadState
         code="learning_api_error"
@@ -26,7 +26,8 @@ describe("OnboardingLoadState", () => {
       />,
     );
 
-    expect(screen.getByText("Request ID: request-123")).toBeInTheDocument();
+    expect(screen.queryByText(/request-123/)).toBeNull();
+    expect(document.querySelector('[data-request-id="request-123"]')).not.toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Try again now" }));
     expect(refresh).toHaveBeenCalledOnce();
   });

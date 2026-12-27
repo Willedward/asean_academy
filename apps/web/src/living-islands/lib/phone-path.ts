@@ -103,7 +103,7 @@ export function nodeSub(p: MapPlace): string {
       const i = p.island, n = i.lessons.length;
       if (i.state === "done") return `${i.code} · Learned`;
       if (i.state === "current") return (i.lessonsDone ?? 0) >= n ? `${i.code} · checkpoint open` : `${i.code} · lesson ${(i.lessonsDone ?? 0) + 1} of ${n}`;
-      return `${i.code} · ${n} lessons`;
+      return `${i.code} · ${n} lesson${n === 1 ? "" : "s"}`;
     }
     case "finale": return p.locked ? "The finish line" : "You made it!";
     case "module": {
@@ -111,7 +111,7 @@ export function nodeSub(p: MapPlace): string {
       if (m.soon) return "Coming soon";
       if (m.state === "done") return "Learned";
       if (m.state === "current") return `Lesson ${m.onLesson ?? 1} of ${m.lessons}`;
-      return `${m.lessons} lessons`;
+      return `${m.lessons} lesson${m.lessons === 1 ? "" : "s"}`;
     }
     case "islet": return p.rule.practised ? "Learned" : p.rule.tag === "Hard" ? "Hard" : "To learn";
     case "chest": return `${p.wordsDue} ready to review`;

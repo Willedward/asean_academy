@@ -2,6 +2,7 @@
 
 import { type FormEvent, useCallback, useEffect, useState } from "react";
 
+import { fetchOrOffline } from "@/lib/api/errors";
 import type { components } from "@/lib/api/schema";
 import { words, type Lang } from "@/living-islands/screens/parent/parent-data";
 import { B, ConsentSwitch } from "@/living-islands/screens/signup/signup-parts";
@@ -71,7 +72,7 @@ export function ReadingAtHomeCard({ lang, w }: { lang: Lang; w: Words }) {
 }
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`/api/v1/${path}`, {
+  const response = await fetchOrOffline(`/api/v1/${path}`, {
     ...init,
     cache: "no-store",
     headers: { Accept: "application/json", "Content-Type": "application/json", ...init?.headers },
@@ -125,7 +126,7 @@ export function ParentApp({ lang: startLang }: { lang: Lang }) {
   async function download(child: Child) {
     setError(null);
     try {
-      const response = await fetch(`/api/v1/parent/children/${child.student_id}/export`, { cache: "no-store" });
+      const response = await fetchOrOffline(`/api/v1/parent/children/${child.student_id}/export`, { cache: "no-store" });
       if (!response.ok) throw new Error(w.t("The download failed. Try again.", "Unduhan gagal. Coba lagi."));
       const url = URL.createObjectURL(await response.blob());
       const a = Object.assign(document.createElement("a"), { href: url, download: `nextscholar-${child.display_name ?? "child"}.json` });

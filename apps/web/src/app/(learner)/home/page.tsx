@@ -105,7 +105,11 @@ export default async function LivingIslandsPage({ searchParams }: PageProps<"/ho
     if (result.error && !(result.error instanceof ServerLearningApiError))
       throw result.error;
     return (
-      <main id="main-content" className="mx-auto max-w-xl p-8 text-center">
+      <main
+        id="main-content"
+        className="mx-auto max-w-xl p-8 text-center"
+        data-request-id={result.error instanceof ServerLearningApiError ? result.error.requestId : undefined}
+      >
         <h1 className="text-xl font-bold">We could not load your map</h1>
         <p className="mt-2">
           Your progress is safe. Wait a moment, then{" "}
@@ -114,9 +118,6 @@ export default async function LivingIslandsPage({ searchParams }: PageProps<"/ho
           </a>
           .
         </p>
-        {result.error instanceof ServerLearningApiError && (
-          <p className="mt-2 text-sm">Reference: {result.error.requestId}</p>
-        )}
       </main>
     );
   }

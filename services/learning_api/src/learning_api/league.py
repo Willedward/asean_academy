@@ -22,8 +22,8 @@ from .dependencies import (
     AdminLearnerDependency,
     AdminWriteRateLimitDependency,
     EnrolledLearnerDependency,
+    LearnerPageReadRateLimitDependency,
     LearnerProgressWriteRateLimitDependency,
-    PracticeSupportRateLimitDependency,
 )
 from .engagement_delivery import EngagementDeliveryRepository
 from .engagement_policy import EngagementPolicy, XpRule
@@ -285,7 +285,7 @@ def _safe(call):
     summary="The learner's own points, streak and league membership",
 )
 def progress(
-    learner: EnrolledLearnerDependency, repo: Repository, _limit: PracticeSupportRateLimitDependency
+    learner: EnrolledLearnerDependency, repo: Repository, _limit: LearnerPageReadRateLimitDependency
 ):
     return _safe(lambda: repo.summary(learner.learner_id))
 
@@ -312,6 +312,6 @@ def opt_in(
     summary="This week's table, only for learners who joined it",
 )
 def standings(
-    learner: EnrolledLearnerDependency, repo: Repository, _limit: PracticeSupportRateLimitDependency
+    learner: EnrolledLearnerDependency, repo: Repository, _limit: LearnerPageReadRateLimitDependency
 ):
     return _safe(lambda: repo.leaderboard(learner.learner_id, LEAGUE_KEY))
