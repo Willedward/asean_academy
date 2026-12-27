@@ -17,6 +17,8 @@ import {
   type SubmissionResult,
 } from "@/lib/api/payments";
 
+import { QrisSvg, useQrisDrawing } from "./qris-code";
+
 /** Where the parent's private status link points. The token stays in the fragment, so no server logs it. */
 export function statusLink(token: string): string {
   return `/pay/status#t=${encodeURIComponent(token)}`;
@@ -119,6 +121,8 @@ export function BankTransferDetails({ bank, say }: { bank: BankDetails; say: Say
 export function PayInstructions({ options, amount, say, testId = "pay-amount" }: {
   options: PaymentOptions; amount: number; say: Say; testId?: string;
 }) {
+  // Off unless NEXT_PUBLIC_QRIS_AMOUNT_IN_CODE is "true"; any problem falls back to the static image below.
+  const qrisDrawing = useQrisDrawing(options.payment_method === "bank_transfer" ? null : options.qris_version, amount);
   if (options.payment_method === "bank_transfer" && options.bank) {
     return (
       <>
@@ -135,16 +139,24 @@ export function PayInstructions({ options, amount, say, testId = "pay-amount" }:
   }
   return (
     <>
-      {/* eslint-disable-next-line @next/next/no-img-element -- served by the API, not a static asset */}
-      <img
-        alt="NextScholar QRIS code"
-        className="mx-auto block w-full max-w-[320px] rounded-[12px] border border-[#e4e1d8]"
-        src={`/api/v1/payments/qris-image?v=${options.qris_version ?? ""}`}
-      />
-      <ExactAmount amount={amount} say={say} testId={testId} typed />
+      {qrisDrawing ? (
+        <QrisSvg drawing={qrisDrawing} label={say("NextScholar QRIS code with the amount already filled in", "Kode QRIS NextScholar dengan jumlah sudah terisi")} />
+      ) : (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element -- served by the API, not a static asset */}
+          <img
+            alt="NextScholar QRIS code"
+            className="mx-auto block w-full max-w-[320px] rounded-[12px] border border-[#e4e1d8]"
+            src={`/api/v1/payments/qris-image?v=${options.qris_version ?? ""}`}
+          />
+        </>
+      )}
+      <ExactAmount amount={amount} say={say} testId={testId} typed={!qrisDrawing} />
       <ol className="m-0 flex list-decimal flex-col gap-1 pl-5 text-[15px] leading-[1.5]">
         <li>{say("Open your bank or e-wallet app and scan the code.", "Buka aplikasi bank atau e-wallet Anda dan pindai kodenya.")}</li>
-        <li>{say("Type the amount above, then pay.", "Ketik jumlah di atas, lalu bayar.")}</li>
+        {qrisDrawing
+          ? <li>{say("Check that your app shows the amount above, then pay. If it asks for an amount, type the amount above.", "Pastikan aplikasi Anda menampilkan jumlah di atas, lalu bayar. Jika diminta jumlah, ketik jumlah di atas.")}</li>
+          : <li>{say("Type the amount above, then pay.", "Ketik jumlah di atas, lalu bayar.")}</li>}
         <li>{say("Take a screenshot of the success screen. It should show the time and the transaction number.", "Ambil tangkapan layar bukti pembayaran. Harus terlihat waktu dan nomor transaksinya.")}</li>
       </ol>
       <p className={B.fine}>{say("We check it and open the plan within 1–2 days.", "Kami memeriksanya dan membuka paket Anda dalam 1–2 hari.")}</p>
