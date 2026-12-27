@@ -249,7 +249,8 @@
             "cm³",
             "cm3",
             "cm^3",
-            "cubic cm"
+            "cubic cm",
+            "ml"
           ],
           "required": false
         }
@@ -301,11 +302,11 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Two cubes of side 5 cm are joined face to face to make one long block, as in the diagram. Use the diagram to answer each part.\n(a) Find the volume of the block.\n(b) Find its total surface area.\n(c) How much less is the surface area of the block than the total surface area of the two separate cubes?\n"
+          "text": "Two cubes of side 6 cm are joined face to face to make one long block, as in the diagram. Use the diagram to answer each part.\n(a) Find the volume of the block.\n(b) Find its total surface area.\n(c) How much less is the surface area of the block than the total surface area of the two separate cubes?\n"
         },
         {
           "type": "asset_ref",
-          "asset_key": "g5-lesson-05-cubes"
+          "asset_key": "g5-lesson-05-joined-cubes"
         }
       ],
       "steps": [
@@ -318,7 +319,7 @@
             },
             {
               "type": "display_math",
-              "latex": "2 \\times 5 \\times 5 \\times 5 = 2 \\times 125 = 250 \\text{ cm}^3"
+              "latex": "2 \\times 6 \\times 6 \\times 6 = 2 \\times 216 = 432 \\text{ cm}^3"
             }
           ]
         },
@@ -331,7 +332,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "5 \\times 5 = 25"
+              "latex": "6 \\times 6 = 36"
             },
             {
               "type": "text",
@@ -339,7 +340,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "12 \\times 25 = 300"
+              "latex": "12 \\times 36 = 432"
             },
             {
               "type": "text",
@@ -347,7 +348,7 @@
             },
             {
               "type": "display_math",
-              "latex": "300 - 2 \\times 25 = 250 \\text{ cm}^2"
+              "latex": "432 - 2 \\times 36 = 360 \\text{ cm}^2"
             }
           ]
         },
@@ -360,7 +361,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "300 - 250 = 50"
+              "latex": "432 - 360 = 72"
             },
             {
               "type": "text",
@@ -369,7 +370,7 @@
           ]
         }
       ],
-      "verification_note": "Check (b) as one cuboid 10 cm by 5 cm by 5 cm: 2(50) + 2(50) + 2(25) = 100 + 100 + 50 = 250. Count the faces: 10 squares of 25 cm² show, and 10 × 25 = 250."
+      "verification_note": "Check (b) as one cuboid 12 cm by 6 cm by 6 cm: 2(72) + 2(72) + 2(36) = 144 + 144 + 72 = 360. Count the faces: 10 squares of 36 cm² show, and 10 × 36 = 360. The volume, 432 cm³, and the surface area, 360 cm², are different kinds of measure, so there is no reason for them to match."
     },
     {
       "stable_key": "g5-05-check-cubes",
@@ -535,7 +536,8 @@
             "cm³",
             "cm3",
             "cm^3",
-            "cubic cm"
+            "cubic cm",
+            "ml"
           ],
           "required": false
         }
@@ -705,7 +707,8 @@
             "cm³",
             "cm3",
             "cm^3",
-            "cubic cm"
+            "cubic cm",
+            "ml"
           ],
           "required": false
         }
@@ -962,11 +965,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Mistake 1: counting hidden faces in the surface area.\nWrong working: \"Two cubes joined: "
+          "text": "Mistake 1: counting hidden faces in the surface area.\nWrong working: \"Two cubes of side 6 cm joined: "
         },
         {
           "type": "inline_math",
-          "latex": "12 \\times 25 = 300"
+          "latex": "12 \\times 36 = 432"
         },
         {
           "type": "text",
@@ -1018,7 +1021,7 @@
         },
         {
           "type": "text",
-          "text": " cm³.\nHow to spot it: the hole's volume is in cm³, so it needs three lengths.\n\nMistake 7: using the rise in level for the whole tank.\nWrong working: \"The cuboid is 308 cm³, so the water rises 308 cm.\"\nWhy it is wrong: the water spreads over the base, so the rise is "
+          "text": " cm³.\nHow to spot it: the hole's volume is in cm³, so it needs three lengths.\n\nMistake 7: forgetting to divide by the base area.\nWrong working: \"The cuboid is 308 cm³, so the water rises 308 cm.\"\nWhy it is wrong: the water spreads over the base, so the rise is "
         },
         {
           "type": "inline_math",
@@ -1054,7 +1057,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Read the wording carefully:\n• \"Joined\", \"placed on\" or \"attached\" means add the volumes, and hide the touching faces.\n• \"Removed\", \"cut out\", \"drilled\" or \"a hole\" means take away the volume.\n• \"Total surface area\" means every face you could paint, including the inside of a hole.\n• \"Melted and recast\" means the volume stays the same.\n• \"The water level rises\" means the volume of the object, divided by the base area of the container.\n\nCheck your answer by hand:\n1. Volume: the composite solid must fit inside a cuboid round it.\n2. Surface area: look from the top, the front and the side, and count every face.\n3. A hole adds its inside walls and takes away its openings. A long, thin hole usually makes the surface area bigger.\n4. With "
+          "text": "Read the wording carefully:\n• \"Joined\", \"placed on\" or \"attached\" means add the volumes, and hide the touching faces.\n• \"Removed\", \"cut out\", \"drilled\" or \"a hole\" means take away the volume.\n• \"Total surface area\" means every face you could paint, including the inside of a hole.\n• \"Melted and recast\" means the volume stays the same.\n• \"The water level rises\": the rise = the volume of the object under the water ÷ the base area of the container.\n\nCheck your answer by hand:\n1. Volume: the composite solid must fit inside a cuboid round it.\n2. Surface area: look from the top, the front and the side, and count every face.\n3. A hole adds its inside walls and takes away its openings. A long, thin hole usually makes the surface area bigger.\n4. With "
         },
         {
           "type": "inline_math",
@@ -1168,7 +1171,7 @@
         },
         {
           "type": "text",
-          "text": " length).\n\nProblems: mass = volume × mass per cm³; recasting keeps the volume; the rise in a water level = volume of the object ÷ base area of the container.\n\nCheck: look from the top, the front and the side, and count faces. Keep the units right: cm³ for volume, cm² for area, g or kg for mass."
+          "text": " length).\n\nProblems: mass = volume × mass per cm³; recasting keeps the volume; the rise in a water level = the volume of the object under the water ÷ the base area of the container.\n\nCheck: look from the top, the front and the side, and count faces. Keep the units right: cm³ for volume, cm² for area, g or kg for mass."
         }
       ]
     }
@@ -1663,325 +1666,6 @@
       "sha256": "35b88613a53715368dd7369aa91967a186022401acbcc29153c316d3e78e5be8",
       "width": 600,
       "height": 440
-    },
-    {
-      "asset_key": "g5-lesson-05-cubes",
-      "kind": "geometry",
-      "format": "svg",
-      "path": "assets/g5-lesson-05-cubes-r4.svg",
-      "alt_text": "Two equal cubes of side 5 cm joined face to face to make one long block. The shared face is shaded, the four marked edges are equal, and hidden edges are dashed. Not drawn to scale.",
-      "generation_spec": {
-        "renderer": "nextscholar-sec1-mensuration-svg-v1",
-        "diagram_kind": "joined_solids",
-        "lesson_key": "g5-lesson-05",
-        "template": "two_cubes_joined",
-        "inputs": {
-          "side": {
-            "value": 5,
-            "unit": "cm"
-          }
-        },
-        "not_to_scale": true,
-        "dimensions": {
-          "side": {
-            "value": 5,
-            "unit": "cm"
-          }
-        },
-        "forbidden_visible_labels": [
-          "250",
-          "25",
-          "150",
-          "300"
-        ],
-        "unknowns": [],
-        "drawn_scale": 34.8609,
-        "depth_factor": 0.5,
-        "figures": [
-          {
-            "type": "joined_cubes",
-            "first": [
-              "P0",
-              "P1",
-              "Q1",
-              "Q0",
-              "R0",
-              "R1",
-              "S1",
-              "S0"
-            ],
-            "second": [
-              "P1",
-              "P2",
-              "Q2",
-              "Q1",
-              "R1",
-              "R2",
-              "S2",
-              "S1"
-            ],
-            "shared_face": "shared-face",
-            "segments": [
-              "P0R0",
-              "R0S0",
-              "R0R1",
-              "R1R2",
-              "P1R1",
-              "R1S1",
-              "P0P1",
-              "P1P2",
-              "Q0Q1",
-              "Q1Q2",
-              "P0Q0",
-              "P1Q1",
-              "P2Q2",
-              "Q0S0",
-              "Q1S1",
-              "Q2S2",
-              "S0S1",
-              "S1S2",
-              "P2R2",
-              "R2S2"
-            ]
-          }
-        ],
-        "measures": [
-          {
-            "segment": "P0P1",
-            "label": "5 cm",
-            "factor": 1.0,
-            "value": 5.0
-          }
-        ],
-        "captions": [
-          "Shaded: shared face"
-        ],
-        "shades": [
-          "right-face",
-          "top-face",
-          "front-face",
-          "shared-face"
-        ],
-        "equal_marks": [
-          {
-            "segments": [
-              "P0P1",
-              "P1P2",
-              "P0Q0",
-              "P2Q2"
-            ],
-            "ticks": 1
-          }
-        ],
-        "viewbox": [
-          600.0,
-          346.0
-        ],
-        "points": {
-          "P0": [
-            90.0,
-            254.29
-          ],
-          "P1": [
-            264.3,
-            254.29
-          ],
-          "P2": [
-            438.61,
-            254.29
-          ],
-          "Q0": [
-            90.0,
-            79.99
-          ],
-          "Q1": [
-            264.3,
-            79.99
-          ],
-          "Q2": [
-            438.61,
-            79.99
-          ],
-          "R0": [
-            161.39,
-            204.3
-          ],
-          "R1": [
-            335.7,
-            204.3
-          ],
-          "R2": [
-            510.0,
-            204.3
-          ],
-          "S0": [
-            161.39,
-            30.0
-          ],
-          "S1": [
-            335.7,
-            30.0
-          ],
-          "S2": [
-            510.0,
-            30.0
-          ]
-        },
-        "segments": [
-          {
-            "key": "P0R0",
-            "from": "P0",
-            "to": "R0",
-            "hidden": true,
-            "role": "edge"
-          },
-          {
-            "key": "R0S0",
-            "from": "R0",
-            "to": "S0",
-            "hidden": true,
-            "role": "edge"
-          },
-          {
-            "key": "R0R1",
-            "from": "R0",
-            "to": "R1",
-            "hidden": true,
-            "role": "edge"
-          },
-          {
-            "key": "R1R2",
-            "from": "R1",
-            "to": "R2",
-            "hidden": true,
-            "role": "edge"
-          },
-          {
-            "key": "P1R1",
-            "from": "P1",
-            "to": "R1",
-            "hidden": true,
-            "role": "edge"
-          },
-          {
-            "key": "R1S1",
-            "from": "R1",
-            "to": "S1",
-            "hidden": true,
-            "role": "edge"
-          },
-          {
-            "key": "P0P1",
-            "from": "P0",
-            "to": "P1",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "P1P2",
-            "from": "P1",
-            "to": "P2",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "Q0Q1",
-            "from": "Q0",
-            "to": "Q1",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "Q1Q2",
-            "from": "Q1",
-            "to": "Q2",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "P0Q0",
-            "from": "P0",
-            "to": "Q0",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "P1Q1",
-            "from": "P1",
-            "to": "Q1",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "P2Q2",
-            "from": "P2",
-            "to": "Q2",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "Q0S0",
-            "from": "Q0",
-            "to": "S0",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "Q1S1",
-            "from": "Q1",
-            "to": "S1",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "Q2S2",
-            "from": "Q2",
-            "to": "S2",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "S0S1",
-            "from": "S0",
-            "to": "S1",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "S1S2",
-            "from": "S1",
-            "to": "S2",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "P2R2",
-            "from": "P2",
-            "to": "R2",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "R2S2",
-            "from": "R2",
-            "to": "S2",
-            "hidden": false,
-            "role": "edge"
-          }
-        ],
-        "right_angles": [],
-        "labels": [
-          {
-            "text": "5 cm",
-            "target": "segment:P0P1"
-          }
-        ],
-        "relationships": [],
-        "min_phone_font_px": 13.13
-      },
-      "sha256": "31e10fd9b6a61af4e6af5cd371de91cfadd5df50225ad0601baf80165484460f",
-      "width": 600,
-      "height": 346
     },
     {
       "asset_key": "g5-lesson-05-tunnel",
@@ -2791,6 +2475,325 @@
       "sha256": "97ee49387d08aaedf16265bd6533ccabe9aea48103caa4a74165511681fdc1b6",
       "width": 600,
       "height": 438
+    },
+    {
+      "asset_key": "g5-lesson-05-joined-cubes",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g5-lesson-05-joined-cubes-r4.svg",
+      "alt_text": "Two equal cubes of side 6 cm joined face to face to make one long block. The shared face is shaded, the four marked edges are equal, and hidden edges are dashed. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-sec1-mensuration-svg-v1",
+        "diagram_kind": "joined_solids",
+        "lesson_key": "g5-lesson-05",
+        "template": "two_cubes_joined",
+        "inputs": {
+          "side": {
+            "value": 6,
+            "unit": "cm"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "side": {
+            "value": 6,
+            "unit": "cm"
+          }
+        },
+        "forbidden_visible_labels": [
+          "360",
+          "36",
+          "216",
+          "432"
+        ],
+        "unknowns": [],
+        "drawn_scale": 29.0508,
+        "depth_factor": 0.5,
+        "figures": [
+          {
+            "type": "joined_cubes",
+            "first": [
+              "P0",
+              "P1",
+              "Q1",
+              "Q0",
+              "R0",
+              "R1",
+              "S1",
+              "S0"
+            ],
+            "second": [
+              "P1",
+              "P2",
+              "Q2",
+              "Q1",
+              "R1",
+              "R2",
+              "S2",
+              "S1"
+            ],
+            "shared_face": "shared-face",
+            "segments": [
+              "P0R0",
+              "R0S0",
+              "R0R1",
+              "R1R2",
+              "P1R1",
+              "R1S1",
+              "P0P1",
+              "P1P2",
+              "Q0Q1",
+              "Q1Q2",
+              "P0Q0",
+              "P1Q1",
+              "P2Q2",
+              "Q0S0",
+              "Q1S1",
+              "Q2S2",
+              "S0S1",
+              "S1S2",
+              "P2R2",
+              "R2S2"
+            ]
+          }
+        ],
+        "measures": [
+          {
+            "segment": "P0P1",
+            "label": "6 cm",
+            "factor": 1.0,
+            "value": 6.0
+          }
+        ],
+        "captions": [
+          "Shaded: shared face"
+        ],
+        "shades": [
+          "right-face",
+          "top-face",
+          "front-face",
+          "shared-face"
+        ],
+        "equal_marks": [
+          {
+            "segments": [
+              "P0P1",
+              "P1P2",
+              "P0Q0",
+              "P2Q2"
+            ],
+            "ticks": 1
+          }
+        ],
+        "viewbox": [
+          600.0,
+          346.0
+        ],
+        "points": {
+          "P0": [
+            90.0,
+            254.29
+          ],
+          "P1": [
+            264.3,
+            254.29
+          ],
+          "P2": [
+            438.61,
+            254.29
+          ],
+          "Q0": [
+            90.0,
+            79.99
+          ],
+          "Q1": [
+            264.3,
+            79.99
+          ],
+          "Q2": [
+            438.61,
+            79.99
+          ],
+          "R0": [
+            161.39,
+            204.3
+          ],
+          "R1": [
+            335.7,
+            204.3
+          ],
+          "R2": [
+            510.0,
+            204.3
+          ],
+          "S0": [
+            161.39,
+            30.0
+          ],
+          "S1": [
+            335.7,
+            30.0
+          ],
+          "S2": [
+            510.0,
+            30.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "P0R0",
+            "from": "P0",
+            "to": "R0",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "R0S0",
+            "from": "R0",
+            "to": "S0",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "R0R1",
+            "from": "R0",
+            "to": "R1",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "R1R2",
+            "from": "R1",
+            "to": "R2",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "P1R1",
+            "from": "P1",
+            "to": "R1",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "R1S1",
+            "from": "R1",
+            "to": "S1",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "P0P1",
+            "from": "P0",
+            "to": "P1",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "P1P2",
+            "from": "P1",
+            "to": "P2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "Q0Q1",
+            "from": "Q0",
+            "to": "Q1",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "Q1Q2",
+            "from": "Q1",
+            "to": "Q2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "P0Q0",
+            "from": "P0",
+            "to": "Q0",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "P1Q1",
+            "from": "P1",
+            "to": "Q1",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "P2Q2",
+            "from": "P2",
+            "to": "Q2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "Q0S0",
+            "from": "Q0",
+            "to": "S0",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "Q1S1",
+            "from": "Q1",
+            "to": "S1",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "Q2S2",
+            "from": "Q2",
+            "to": "S2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "S0S1",
+            "from": "S0",
+            "to": "S1",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "S1S2",
+            "from": "S1",
+            "to": "S2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "P2R2",
+            "from": "P2",
+            "to": "R2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "R2S2",
+            "from": "R2",
+            "to": "S2",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "labels": [
+          {
+            "text": "6 cm",
+            "target": "segment:P0P1"
+          }
+        ],
+        "relationships": [],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "d95361adcd41089c3a10a09a5fe5419643198dacf665193f78c60119492ac8f9",
+      "width": 600,
+      "height": 346
     }
   ],
   "provenance": {
@@ -2799,6 +2802,6 @@
     "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026). Uses G5 Lessons 1 to 4 (areas, prisms and cylinders, unit conversion), N7 (linear equations) and π = 22/7 with radii 3.5 cm and 7 cm, so every answer is exact by hand. No Pythagoras. Four checked mensuration diagrams: a 5 cm by 4 cm by 3 cm block on a 9 cm by 7 cm by 4 cm cuboid (kept, drawn again), two 5 cm cubes joined (two_cubes_joined, new), a 10 cm by 6 cm by 8 cm cuboid with a 4 cm by 2 cm tunnel (cuboid_tunnel, new) and a 14 cm by 21 cm by 10 cm cuboid with a hole of radius 3.5 cm (cuboid_cylindrical_hole, new). The numbers differ from the practice pool questions. The check g5-55-recall keeps its stable key and question. Awaiting founder approval and Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026). Uses G5 Lessons 1 to 4 (areas, prisms and cylinders, unit conversion), N7 (linear equations) and π = 22/7 with radii 3.5 cm and 7 cm, so every answer is exact by hand. No Pythagoras. Four checked mensuration diagrams: a 5 cm by 4 cm by 3 cm block on a 9 cm by 7 cm by 4 cm cuboid (kept, drawn again), two 6 cm cubes joined (two_cubes_joined, new), a 10 cm by 6 cm by 8 cm cuboid with a 4 cm by 2 cm tunnel (cuboid_tunnel, new) and a 14 cm by 21 cm by 10 cm cuboid with a hole of radius 3.5 cm (cuboid_cylindrical_hole, new). The numbers differ from the practice pool questions. The check g5-55-recall keeps its stable key and question. Awaiting founder approval and Mathematics and editorial review."
   }
 }
