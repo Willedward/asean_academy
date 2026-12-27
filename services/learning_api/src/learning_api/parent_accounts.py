@@ -108,6 +108,9 @@ EXPORT_TABLES: dict[str, tuple[tuple[str, ...], str]] = {
     "guardian_deletion_requests": (("note", "status", "created_at", "closed_at"), "guardian_id = %(g)s"),
     # Plan and payment status. Payer contact details only when the requester is that payer.
     "payment_access_grants": (("tier", "starts_at", "ends_at", "revoked_at", "created_at"), ""),
+    # The child's own choices: starred bank questions and the study reminder setting.
+    "learner_saved_questions": (("question_key", "saved_at"), ""),
+    "study_reminders": (("enabled", "remind_at", "last_sent_on", "updated_at"), ""),
 }
 # Tables with a student_id that a download deliberately leaves out: request keys, link codes,
 # internal cost and job records, and admin-only rows. A new table must be put in one list or the other.
@@ -119,6 +122,8 @@ EXPORT_EXCLUDED = frozenset({
     "guardian_link_codes", "maths_mock_start_keys", "payment_requests", "payment_test_entitlements",
     "payment_test_orders", "tutor_route_decisions", "tutor_usage_daily", "tutor_usage_events",
     "tutor_usage_monthly", "tutor_usage_reservations",
+    # A browser's push keys (auth_secret) and a free lesson's token and claim-code hashes never leave.
+    "push_subscriptions", "guest_lesson_attempts",
 })
 EXPORT_EXCLUDED_PARTS = ("idempotency", "_keys", "rate_limit")
 
