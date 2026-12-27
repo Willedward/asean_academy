@@ -27,7 +27,42 @@ def cm(value):
     return {"value": value, "unit": "cm"}
 
 
+LESSON_FIGURE = {
+    "kind": "parallel_lines",
+    "title": "A bend between parallel lines",
+    "alt_text": (
+        "Two parallel lines AB and CD, shown with arrow marks. Point E lies between them. Angle "
+        "BAE is 38°, angle DCE is 47° and angle AEC is marked x."
+    ),
+    "points": {
+        "F": [-0.45, 1],
+        "A": [0.0, 1.0],
+        "B": [1.2924, 1],
+        "H": [-0.45, 0],
+        "C": [0.3507, 0.0],
+        "D": [1.2924, 0],
+        "E": [0.7424, 0.42],
+    },
+    "segments": [["F", "B"], ["H", "D"], ["A", "E"], ["C", "E"]],
+    "parallel": [{"segments": ["FB", "HD"], "position": 0.1}],
+    "angles": [
+        {"vertex": "A", "from": "B", "to": "E", "label": "38°", "degrees": 38, "radius": 70},
+        {"vertex": "C", "from": "D", "to": "E", "label": "47°", "degrees": 47, "radius": 38},
+        {"vertex": "E", "from": "A", "to": "C", "label": "x", "degrees": 85, "radius": 30,
+         "unknown": True},
+    ],
+    "relationships": [
+        {"type": "collinear", "points": ["F", "A", "B"]},
+        {"type": "collinear", "points": ["H", "C", "D"]},
+    ],
+    "vertex_labels": ["A", "B", "C", "D", "E"],
+    "max_width": 440,
+    "max_height": 320,
+}
+
+
 CASES = {
+    "lesson_figure": (LESSON_FIGURE, ["85"]),
     "lesson_angle_types": (
         {"angle_measures": {"acute": 60, "right": 90, "obtuse": 120, "reflex": 240}},
         [],
@@ -482,3 +517,55 @@ def test_angle_types_refuses_measures_of_the_wrong_type():
         pg.lesson_angle_types(
             {"angle_measures": {"acute": 60, "right": 90, "obtuse": 200, "reflex": 240}}
         )
+
+
+def test_lesson_figure_is_drawn_to_scale_without_a_scale_note():
+    diagram = pg.lesson_figure(LESSON_FIGURE)
+    assert "Not drawn to scale" not in diagram.svg
+    assert "Not drawn to scale" not in diagram.alt_text
+    assert diagram.generation_spec["not_to_scale"] is False
+    assert diagram.generation_spec["drawn_to_scale"] is True
+    assert round(angle_at(diagram.generation_spec, "E", "A", "C")) == 85
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        lambda inputs: inputs["angles"][0].update(degrees=40),
+        lambda inputs: inputs.update(equal=[{"segments": ["AE", "CE"]}]),
+        lambda inputs: inputs.update(parallel=[{"segments": ["FB", "AE"]}]),
+        lambda inputs: inputs.update(right_angles=[["E", "A", "C"]]),
+        lambda inputs: inputs.update(kind="circle"),
+    ],
+)
+def test_lesson_figure_refuses_a_figure_that_is_not_to_scale(change):
+    inputs = json.loads(json.dumps(LESSON_FIGURE))
+    change(inputs)
+    with pytest.raises(UnsupportedDiagram):
+        pg.lesson_figure(inputs)
+
+
+def test_lesson_figure_can_mark_a_second_pair_of_parallel_sides_with_two_chevrons(tmp_path):
+    inputs = {
+        "kind": "polygon",
+        "title": "Parallelogram ABCD",
+        "alt_text": (
+            "Parallelogram ABCD, a four-sided polygon. AB and DC are parallel, with one arrow "
+            "mark each, and AD and BC are parallel, with two arrow marks each."
+        ),
+        "points": {"A": [0, 0], "B": [2, 0], "C": [2.6, 1.2], "D": [0.6, 1.2]},
+        "segments": [["A", "B"], ["B", "C"], ["C", "D"], ["D", "A"]],
+        "parallel": [
+            {"segments": ["AB", "DC"], "position": 0.55},
+            {"segments": ["DA", "BC"], "position": 0.55, "chevrons": 2},
+        ],
+        "vertex_labels": ["A", "B", "C", "D"],
+    }
+    inputs["segments"][2] = ["D", "C"]
+    diagram = pg.lesson_figure(inputs)
+    marks = re.findall(r'<path[^>]*data-parallel-mark="(\w+)"[^>]*>', diagram.svg)
+    assert sorted(marks) == ["AB", "BC", "DA", "DC"]
+    found = re.findall(r'd="([^"]*)"[^>]*data-parallel-mark="(\w+)"', diagram.svg)
+    two = [d for d, key in found if key in ("DA", "BC")]
+    assert all(d.count("M") == 2 for d in two)
+    assert findings(tmp_path, diagram) == []

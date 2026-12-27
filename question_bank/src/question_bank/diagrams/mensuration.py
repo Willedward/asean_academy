@@ -892,10 +892,18 @@ def liquid_depth(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram
     height = q(inputs["height"])
     fraction = float(inputs["volume_fraction"])
     depth = height.value * fraction ** (1 / 3)
-    rx, height_px = 120.0, 300.0
+    # Opt-in for teaching diagrams: a stated radius draws the cone in its true proportion and
+    # labels r, and ``draw_true_depth`` puts the surface at the true depth. Questions leave both
+    # out, so the depth stays neutral and nothing about the answer is drawn.
+    radius = q(inputs["radius"]) if inputs.get("radius") else None
+    true_depth = bool(inputs.get("draw_true_depth"))
+    height_px = 300.0
+    rx = 120.0 if radius is None else _clamp(height_px * radius.value / height.value, 40, 200)
     ry = rx * ELLIPSE_RATIO
-    top = 46 + ry
-    canvas = _canvas(top + height_px + 90)
+    top = 46 + ry + (0 if radius is None else 56)
+    # A cone drawn in proportion with its true depth needs no "Not drawn to scale" note.
+    to_scale = radius is not None and true_depth
+    canvas = Canvas(height=round(top + height_px + 90)) if to_scale else _canvas(top + height_px + 90)
     cx = 270.0
     names = _cone(
         canvas,
@@ -904,11 +912,22 @@ def liquid_depth(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram
         rx,
         height_px,
         inverted=True,
-        show_radius=False,
+        show_radius=radius is not None,
         open_top=True,
         fill=FILL_ALT,
     )
-    level = 0.62  # neutral liquid level; the true depth is withheld
+    if radius is not None:
+        # The radius is the rim's right half; its dimension line sits above the open rim.
+        canvas.dimension(
+            labelled("r", radius),
+            "O",
+            "R",
+            normal=(0, -1),
+            offset=rx * ELLIPSE_RATIO + 16,
+            size=LABEL,
+        )
+    # neutral liquid level unless the true depth is asked for; the depth itself is never labelled
+    level = depth / height.value if true_depth else 0.62
     surface_y = top + height_px * (1 - level)
     lrx = rx * level
     canvas.point("W", (cx, surface_y))
@@ -979,14 +998,17 @@ def liquid_depth(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram
             {"type": "cone", "orientation": "vertex_down", "points": names, "liquid_surface": "W"}
         ],
     )
-    spec["drawn_to_scale"] = {"liquid_depth": False}
+    spec["drawn_to_scale"] = {"liquid_depth": true_depth}
+    fraction_text = str(inputs.get("volume_fraction_text") or _fraction_words(fraction))
+    scale_note = " The cone and the depth are drawn to scale." if to_scale else " Not drawn to scale."
+    radius_text = "" if radius is None else f", rim radius r = {radius.text}"
     return _done(
         canvas,
         title="Cone held vertex down with liquid",
         alt=(
-            f"Conical container held with its vertex pointing down, height h = {height.text}. "
-            f"Liquid fills {_fraction_words(fraction)} of the volume and forms a smaller cone at "
-            "the tip; its depth is marked but not given. Not drawn to scale."
+            f"Conical container held with its vertex pointing down, height h = {height.text}"
+            f"{radius_text}. Liquid fills {fraction_text} of the volume and forms a smaller cone "
+            f"at the tip; its depth is marked but not given.{scale_note}"
         ),
         spec=spec,
         findings=findings,

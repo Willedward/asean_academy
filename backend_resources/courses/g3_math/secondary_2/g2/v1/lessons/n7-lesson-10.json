@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-n7",
   "status": "draft",
@@ -16,7 +16,7 @@
   "stable_key": "n7-lesson-10",
   "position": 6,
   "title": "Formulating simultaneous equations from problems",
-  "summary": "Choose letters for two unknowns, turn two different facts from a story into a pair of linear equations, solve them, and check the answers in the story, including costs in rupiah, ages, perimeters, digits, marks, speeds and rates.",
+  "summary": "Choose letters for two unknowns, turn two different facts from a story into a pair of linear equations, solve them, and check the answers in the story, including costs in dollars, ages, perimeters, digits, marks, speeds and rates.",
   "outcomes": [
     "7.10"
   ],
@@ -122,7 +122,7 @@
         },
         {
           "type": "display_math",
-          "latex": "\\begin{array}{l|l} \\text{Words} & \\text{Equation} \\\\ \\hline \\text{\"altogether\", \"in total\", \"the sum\"} & x + y = 15 \\\\ \\text{\"6 more girls than boys\"} & g = b + 6 \\text{ or } g - b = 6 \\\\ \\text{\"twice as many cats as dogs\"} & c = 2d \\\\ \\text{\"the difference is 4\"} & x - y = 4 \\text{ (bigger minus smaller)} \\\\ \\text{\"costs Rp 5000 each\"} & \\text{cost} = 5000 \\times \\text{number} \\end{array}"
+          "latex": "\\begin{array}{l|l} \\text{Words} & \\text{Equation} \\\\ \\hline \\text{\"altogether\", \"in total\", \"the sum\"} & x + y = 15 \\\\ \\text{\"6 more girls than boys\"} & g = b + 6 \\text{ or } g - b = 6 \\\\ \\text{\"twice as many cats as dogs\"} & c = 2d \\\\ \\text{\"the difference is 4\"} & x - y = 4 \\text{ (bigger minus smaller)} \\\\ \\text{\"costs \\$5 each\"} & \\text{cost} = 5 \\times \\text{number} \\end{array}"
         },
         {
           "type": "text",
@@ -142,7 +142,7 @@
         },
         {
           "type": "text",
-          "text": "The table is for a stall that sells nasi at Rp 12000 and drinks at Rp 5000. A customer buys 15 items for Rp 124000. The Number column gives "
+          "text": "The table is for a stall that sells nasi at $5 and drinks at $2. A customer buys 15 items for $51. The Number column gives "
         },
         {
           "type": "inline_math",
@@ -154,23 +154,11 @@
         },
         {
           "type": "inline_math",
-          "latex": "12000x + 5000y = 124000"
+          "latex": "5x + 2y = 51"
         },
         {
           "type": "text",
-          "text": "."
-        },
-        {
-          "type": "text",
-          "text": "\n\nWhy work in thousands: every price is a whole number of thousands. Divide the cost equation by 1000 and it becomes "
-        },
-        {
-          "type": "inline_math",
-          "latex": "12x + 5y = 124"
-        },
-        {
-          "type": "text",
-          "text": ". The answers for "
+          "text": ".\n\nWhy multiply by the prices: each nasi costs $5, so "
         },
         {
           "type": "inline_math",
@@ -178,19 +166,15 @@
         },
         {
           "type": "text",
-          "text": " and "
+          "text": " nasi cost "
         },
         {
           "type": "inline_math",
-          "latex": "y"
+          "latex": "5x"
         },
         {
           "type": "text",
-          "text": " do not change, but the numbers are much easier to work with by hand."
-        },
-        {
-          "type": "text",
-          "text": "\n\nOther common patterns are ages (\"in 6 years\" adds 6 to every age), perimeters (the perimeter of a rectangle is "
+          "text": " dollars. Adding the numbers of items gives items, and adding the costs gives dollars; the two equations measure different things, so they are two different facts.\n\nOther common patterns are ages (\"in 6 years\" adds 6 to every age), perimeters (the perimeter of a rectangle is "
         },
         {
           "type": "inline_math",
@@ -517,11 +501,11 @@
       "stable_key": "n7-10-example-2",
       "position": 6,
       "type": "worked_example",
-      "title": "Example 2: cost problems in rupiah",
+      "title": "Example 2: cost problems in dollars",
       "prompt": [
         {
           "type": "text",
-          "text": "(a) A stall sells nasi at Rp 12000 each and drinks at Rp 5000 each. A customer buys 15 items and pays Rp 124000. How many of each did the customer buy?\n(b) 3 pens and 2 books cost Rp 41000. 2 pens and 5 books cost Rp 64000. Find the price of one pen and the price of one book."
+          "text": "(a) A stall sells nasi at $5 each and drinks at $2 each. A customer buys 15 items and pays $51. How many of each did the customer buy?\n(b) 3 pens and 2 books cost $24. 2 pens and 5 books cost $49. Find the price of one pen and the price of one book."
         }
       ],
       "steps": [
@@ -546,11 +530,11 @@
             },
             {
               "type": "text",
-              "text": " the number of drinks. Use the table in the section above. Work in thousands of rupiah."
+              "text": " the number of drinks. Use the table in the section above. Work in dollars."
             },
             {
               "type": "display_math",
-              "latex": "x + y = 15 \\qquad 12x + 5y = 124"
+              "latex": "x + y = 15 \\qquad 5x + 2y = 51"
             },
             {
               "type": "text",
@@ -558,11 +542,11 @@
             },
             {
               "type": "inline_math",
-              "latex": "12x"
+              "latex": "5x"
             },
             {
               "type": "text",
-              "text": ": each nasi costs 12 thousand, so "
+              "text": ": each nasi costs $5, so "
             },
             {
               "type": "inline_math",
@@ -574,11 +558,11 @@
             },
             {
               "type": "inline_math",
-              "latex": "12x"
+              "latex": "5x"
             },
             {
               "type": "text",
-              "text": " thousand."
+              "text": " dollars."
             }
           ]
         },
@@ -599,7 +583,7 @@
             },
             {
               "type": "display_math",
-              "latex": "12x + 5(15 - x) = 124 \\quad\\Rightarrow\\quad 12x + 75 - 5x = 124 \\quad\\Rightarrow\\quad 7x = 49 \\quad\\Rightarrow\\quad x = 7"
+              "latex": "5x + 2(15 - x) = 51 \\quad\\Rightarrow\\quad 5x + 30 - 2x = 51 \\quad\\Rightarrow\\quad 3x = 21 \\quad\\Rightarrow\\quad x = 7"
             },
             {
               "type": "text",
@@ -628,7 +612,7 @@
             },
             {
               "type": "text",
-              "text": " thousand rupiah and one book cost "
+              "text": " dollars and one book cost "
             },
             {
               "type": "inline_math",
@@ -636,11 +620,11 @@
             },
             {
               "type": "text",
-              "text": " thousand rupiah."
+              "text": " dollars."
             },
             {
               "type": "display_math",
-              "latex": "3p + 2b = 41 \\qquad 2p + 5b = 64"
+              "latex": "3p + 2b = 24 \\qquad 2p + 5b = 49"
             },
             {
               "type": "text",
@@ -665,7 +649,7 @@
             },
             {
               "type": "display_math",
-              "latex": "6p + 4b = 82 \\qquad 6p + 15b = 192"
+              "latex": "6p + 4b = 48 \\qquad 6p + 15b = 147"
             }
           ]
         },
@@ -686,7 +670,7 @@
             },
             {
               "type": "display_math",
-              "latex": "11b = 110 \\quad\\Rightarrow\\quad b = 10"
+              "latex": "11b = 99 \\quad\\Rightarrow\\quad b = 9"
             },
             {
               "type": "text",
@@ -694,7 +678,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "3p + 20 = 41"
+              "latex": "3p + 18 = 24"
             },
             {
               "type": "text",
@@ -702,7 +686,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "3p = 21"
+              "latex": "3p = 6"
             },
             {
               "type": "text",
@@ -710,45 +694,41 @@
             },
             {
               "type": "inline_math",
-              "latex": "p = 7"
+              "latex": "p = 2"
             },
             {
               "type": "text",
-              "text": ". A pen costs Rp 7000 and a book costs Rp 10000."
-            },
-            {
-              "type": "text",
-              "text": "\n\nWhy write \"Rp 7000\" at the end: we worked in thousands, so "
+              "text": ". A pen costs $2 and a book costs $9.\n\nWhy write \"$2\" at the end: "
             },
             {
               "type": "inline_math",
-              "latex": "p = 7"
+              "latex": "p = 2"
             },
             {
               "type": "text",
-              "text": " means 7 thousand rupiah. The answer must give the real price."
+              "text": " is only a number. The answer must give the price, with its unit."
             }
           ]
         }
       ],
-      "verification_note": "(a) 7 + 8 = 15 items; 7 × 12000 + 8 × 5000 = 84000 + 40000 = 124000 rupiah. (b) First trip: 3 × 7000 + 2 × 10000 = 21000 + 20000 = 41000. Second trip: 2 × 7000 + 5 × 10000 = 14000 + 50000 = 64000."
+      "verification_note": "(a) 7 + 8 = 15 items; 7 × 5 + 8 × 2 = 35 + 16 = 51 dollars. (b) First trip: 3 × 2 + 2 × 9 = 6 + 18 = 24. Second trip: 2 × 2 + 5 × 9 = 4 + 45 = 49."
     },
     {
       "stable_key": "n7-10-recall-price",
       "position": 7,
       "type": "active_recall",
-      "title": "Quick check: a price in rupiah",
+      "title": "Quick check: a price in dollars",
       "prompt": [
         {
           "type": "text",
-          "text": "2 kg of rice and 3 kg of sugar cost Rp 64000. 3 kg of rice and 2 kg of sugar cost Rp 66000. Find the price of 1 kg of sugar, in rupiah. Type the number with no dots, commas or spaces, for example 15000."
+          "text": "2 kg of rice and 3 kg of sugar cost $17. 3 kg of rice and 2 kg of sugar cost $18. Find the price of 1 kg of sugar, in dollars. Enter the number only."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "12000",
-        "canonical_latex": "12000",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -757,7 +737,7 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Work in thousands. Let rice cost "
+          "text": "Let rice cost "
         },
         {
           "type": "inline_math",
@@ -765,7 +745,7 @@
         },
         {
           "type": "text",
-          "text": " and sugar cost "
+          "text": " dollars and sugar cost "
         },
         {
           "type": "inline_math",
@@ -773,11 +753,11 @@
         },
         {
           "type": "text",
-          "text": " per kg: "
+          "text": " dollars per kg: "
         },
         {
           "type": "inline_math",
-          "latex": "2r + 3s = 64"
+          "latex": "2r + 3s = 17"
         },
         {
           "type": "text",
@@ -785,7 +765,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "3r + 2s = 66"
+          "latex": "3r + 2s = 18"
         },
         {
           "type": "text",
@@ -793,7 +773,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "5r + 5s = 130"
+          "latex": "5r + 5s = 35"
         },
         {
           "type": "text",
@@ -801,7 +781,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "r + s = 26"
+          "latex": "r + s = 7"
         },
         {
           "type": "text",
@@ -809,7 +789,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "r - s = 2"
+          "latex": "r - s = 1"
         },
         {
           "type": "text",
@@ -817,7 +797,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "r = 14"
+          "latex": "r = 4"
         },
         {
           "type": "text",
@@ -825,19 +805,35 @@
         },
         {
           "type": "inline_math",
-          "latex": "s = 12"
+          "latex": "s = 3"
         },
         {
           "type": "text",
-          "text": ". Sugar costs Rp 12000 per kg. Check: "
+          "text": ". Sugar costs $3 per kg. Check: "
         },
         {
           "type": "inline_math",
-          "latex": "2 \\times 14000 + 3 \\times 12000 = 28000 + 36000 = 64000"
+          "latex": "2 \\times 4 + 3 \\times 3 = 8 + 9 = 17"
         },
         {
           "type": "text",
-          "text": ". Type 12000, not 12.000: a dot is read as a decimal point. A common wrong answer is 14000, the price of rice."
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 4 + 2 \\times 3 = 12 + 6 = 18"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 4, the price of rice. Another is 7, which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r + s"
+        },
+        {
+          "type": "text",
+          "text": ", the price of 1 kg of each."
         }
       ]
     },
@@ -881,15 +877,11 @@
         },
         {
           "type": "text",
-          "text": ". It is the same fact, the same line, so it cannot find the answer. You need a different fact, such as the total cost.\nHow to spot it: if one equation is a multiple or a rearrangement of the other, look for another fact in the story."
-        },
-        {
-          "type": "text",
-          "text": "\n\nMistake 2: adding the prices instead of the costs.\nWrong working: \"nasi Rp 12000, drinks Rp 5000, total Rp 124000, so "
+          "text": ". It is the same fact, the same line, so it cannot find the answer. You need a different fact, such as the total cost.\nHow to spot it: if one equation is a multiple or a rearrangement of the other, look for another fact in the story.\n\nMistake 2: adding the prices instead of the costs.\nWrong working: \"nasi $5, drinks $2, total $51, so "
         },
         {
           "type": "inline_math",
-          "latex": "x + y = 124"
+          "latex": "x + y = 51"
         },
         {
           "type": "text",
@@ -913,23 +905,19 @@
         },
         {
           "type": "inline_math",
-          "latex": "12x"
+          "latex": "5x"
         },
         {
           "type": "text",
-          "text": " thousand, so the cost equation is "
+          "text": " dollars, so the cost equation is "
         },
         {
           "type": "inline_math",
-          "latex": "12x + 5y = 124"
+          "latex": "5x + 2y = 51"
         },
         {
           "type": "text",
-          "text": ".\nHow to spot it: say each side in words with units: \"number of items\" or \"thousands of rupiah\". Both sides must have the same units."
-        },
-        {
-          "type": "text",
-          "text": "\n\nMistake 3: writing \"more than\" the wrong way round.\nWrong working: \"6 more girls than boys, so "
+          "text": ".\nHow to spot it: say each side in words with units: \"number of items\" or \"dollars\". Both sides must have the same units.\n\nMistake 3: writing \"more than\" the wrong way round.\nWrong working: \"6 more girls than boys, so "
         },
         {
           "type": "inline_math",
@@ -945,19 +933,15 @@
         },
         {
           "type": "text",
-          "text": ".\nHow to spot it: test with small numbers. If there are 10 boys, there are 16 girls. Does your equation give that?"
-        },
-        {
-          "type": "text",
-          "text": "\n\nMistake 4: mixing units.\nWrong working: \""
+          "text": ".\nHow to spot it: test with small numbers. If there are 10 boys, there are 16 girls. Does your equation give that?\n\nMistake 4: mixing units.\nWrong working: \""
         },
         {
           "type": "inline_math",
-          "latex": "12x + 5y = 124000"
+          "latex": "5x + 2y = 5100"
         },
         {
           "type": "text",
-          "text": "\", with prices in thousands but the total in rupiah.\nWhy it is wrong: the prices 12 and 5 are in thousands, so the total must be in thousands too: 124.\nHow to spot it: write the unit next to the first equation, for example \"(thousands of rupiah)\", and use it for every number."
+          "text": "\", with the prices in dollars but the total in cents.\nWhy it is wrong: the prices 5 and 2 are in dollars, so the total must be in dollars too: 51.\nHow to spot it: write the unit next to the first equation, for example \"(dollars)\", and use it for every number."
         }
       ]
     },
@@ -1575,11 +1559,7 @@
         },
         {
           "type": "text",
-          "text": ".\nHow to spot it: make a table with a column for now and a column for later, as in Example 3. Every person moves by the same number of years."
-        },
-        {
-          "type": "text",
-          "text": "\n\nMistake 6: writing a two-digit number as "
+          "text": ".\nHow to spot it: make a table with a column for now and a column for later, as in Example 3. Every person moves by the same number of years.\n\nMistake 6: writing a two-digit number as "
         },
         {
           "type": "inline_math",
@@ -1659,11 +1639,7 @@
         },
         {
           "type": "text",
-          "text": "."
-        },
-        {
-          "type": "text",
-          "text": "\n\nMistake 7: using the whole perimeter for one length and one width.\nWrong working: \"Perimeter 50, so "
+          "text": ".\n\nMistake 7: using the whole perimeter for one length and one width.\nWrong working: \"Perimeter 50, so "
         },
         {
           "type": "inline_math",
@@ -1687,11 +1663,7 @@
         },
         {
           "type": "text",
-          "text": ".\nHow to spot it: at the end, work out the perimeter from your answers and compare."
-        },
-        {
-          "type": "text",
-          "text": "\n\nMistake 8: not answering the question that was asked.\nWrong working: \""
+          "text": ".\nHow to spot it: at the end, work out the perimeter from your answers and compare.\n\nMistake 8: not answering the question that was asked.\nWrong working: \""
         },
         {
           "type": "inline_math",
@@ -1699,7 +1671,15 @@
         },
         {
           "type": "text",
-          "text": "\", when the question asks for the price in rupiah, or asks for the number of drinks.\nWhy it is wrong: the letters are only tools. The answer must say what the question wants, with the right units, such as \"8 drinks\" or \"Rp 7000\".\nHow to spot it: read the last sentence of the question again before you write the answer. Also reject answers that cannot happen, such as a negative age or 2.5 people."
+          "text": "\", when the question asks for the number of drinks, or \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "p = 2"
+        },
+        {
+          "type": "text",
+          "text": "\" with no units when it asks for a price.\nWhy it is wrong: the letters are only tools. The answer must say what the question wants, with the right units, such as \"8 drinks\" or \"$2\".\nHow to spot it: read the last sentence of the question again before you write the answer. Also reject answers that cannot happen, such as a negative age or 2.5 people."
         }
       ]
     },
@@ -2146,15 +2126,7 @@
         },
         {
           "type": "text",
-          "text": " for children.\n• Write each equation on its own line, and say which fact it comes from, such as \"(number of tickets)\" or \"(total cost)\".\n• Work in thousands of rupiah when every price is a whole number of thousands. Change back at the end.\n• Finish with a sentence that answers the question, such as \"There are 19 girls\"."
-        },
-        {
-          "type": "text",
-          "text": "\n\nCheck your answer by hand:\n1. Put your answers back into the story, not only into your equations. Does each fact work?\n2. Do the answers make sense? Numbers of people and items are whole numbers that are not negative. Digits are from 0 to 9.\n3. Did you answer the question asked, such as the larger number, the price in rupiah or the age now?"
-        },
-        {
-          "type": "text",
-          "text": "\n\nTyping answers. Type one number only, without units. Type large numbers with no dots, commas or spaces, such as 12000. In Indonesia people often write 12.000, but here a dot is read as a decimal point, so 12.000 is read as 12. When a question asks for two values, type them with a comma and a space, such as 2, 4."
+          "text": " for children.\n• Write each equation on its own line, and say which fact it comes from, such as \"(number of tickets)\" or \"(total cost)\".\n• Keep every amount of money in the same unit, such as dollars, not a mix of dollars and cents.\n• Finish with a sentence that answers the question, such as \"There are 19 girls\".\n\nCheck your answer by hand:\n1. Put your answers back into the story, not only into your equations. Does each fact work?\n2. Do the answers make sense? Numbers of people and items are whole numbers that are not negative. Digits are from 0 to 9.\n3. Did you answer the question asked, such as the larger number, the price in dollars or the age now?\n\nTyping answers. Type one number only, without units. Type large numbers with no dots, commas or spaces, such as 12000. In Indonesia people often write 12.000, but here a dot is read as a decimal point, so 12.000 is read as 12. When a question asks for two values, type them with a comma and a space, such as 2, 4."
         }
       ]
     },
@@ -2290,11 +2262,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Two unknowns need two different facts. Each fact gives one equation. The same fact written twice does not help."
-        },
-        {
-          "type": "text",
-          "text": "\n\nDefine each letter with units: \"Let "
+          "text": "Two unknowns need two different facts. Each fact gives one equation. The same fact written twice does not help.\n\nDefine each letter with units: \"Let "
         },
         {
           "type": "inline_math",
@@ -2302,11 +2270,7 @@
         },
         {
           "type": "text",
-          "text": " be the number of ...\". Work in thousands of rupiah if it helps, and change back at the end."
-        },
-        {
-          "type": "text",
-          "text": "\n\nPatterns: total "
+          "text": " be the number of ...\". Keep every amount of money in the same unit, such as dollars.\n\nPatterns: total "
         },
         {
           "type": "inline_math",
@@ -2346,15 +2310,7 @@
         },
         {
           "type": "text",
-          "text": "."
-        },
-        {
-          "type": "text",
-          "text": "\n\nSolve by elimination or substitution. If an unknown speed or rate cannot be found, measure everything in its units, as in the queue problem."
-        },
-        {
-          "type": "text",
-          "text": "\n\nCheck in the story, reject impossible answers, and answer the question that was asked, with units."
+          "text": ".\n\nSolve by elimination or substitution. If an unknown speed or rate cannot be found, measure everything in its units, as in the queue problem.\n\nCheck in the story, reject impossible answers, and answer the question that was asked, with units."
         }
       ]
     }
@@ -2364,8 +2320,8 @@
       "asset_key": "n7-lesson-10-cost-table",
       "kind": "table",
       "format": "svg",
-      "path": "assets/n7-lesson-10-cost-table-r4.svg",
-      "alt_text": "A table with columns Number, Price and Cost, with money in rupiah. Row Nasi: x, 12000, 12000x. Row Drink: y, 5000, 5000y. Row Total: 15 items and a total cost of 124000.",
+      "path": "assets/n7-lesson-10-cost-table-r5.svg",
+      "alt_text": "A table with columns Number, Price in dollars and Cost in dollars. Row Nasi: x, 5, 5x. Row Drink: y, 2, 2y. Row Total: 15 items and a total cost of 51 dollars.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
         "diagram_kind": "data_table",
@@ -2374,8 +2330,8 @@
         "inputs": {
           "columns": [
             "Number",
-            "Price",
-            "Cost"
+            "Price ($)",
+            "Cost ($)"
           ],
           "rows": [
             "Nasi",
@@ -2385,23 +2341,23 @@
           "cells": [
             [
               "x",
-              "12000",
-              "12000x"
+              "5",
+              "5x"
             ],
             [
               "y",
-              "5000",
-              "5000y"
+              "2",
+              "2y"
             ],
             [
               "15",
               "",
-              "124000"
+              "51"
             ]
           ],
           "compact": true,
-          "title": "One row for each item, in rupiah",
-          "alt_text": "A table with columns Number, Price and Cost, with money in rupiah. Row Nasi: x, 12000, 12000x. Row Drink: y, 5000, 5000y. Row Total: 15 items and a total cost of 124000."
+          "title": "One row for each item, in dollars",
+          "alt_text": "A table with columns Number, Price in dollars and Cost in dollars. Row Nasi: x, 5, 5x. Row Drink: y, 2, 2y. Row Total: 15 items and a total cost of 51 dollars."
         },
         "viewbox": [
           720,
@@ -2421,7 +2377,7 @@
           {
             "key": "cell-0-1",
             "kind": "table-cell",
-            "value": "12000",
+            "value": "5",
             "tag": "text",
             "geometry": {
               "x": "428.75",
@@ -2431,7 +2387,7 @@
           {
             "key": "cell-0-2",
             "kind": "table-cell",
-            "value": "12000x",
+            "value": "5x",
             "tag": "text",
             "geometry": {
               "x": "566.25",
@@ -2451,7 +2407,7 @@
           {
             "key": "cell-1-1",
             "kind": "table-cell",
-            "value": "5000",
+            "value": "2",
             "tag": "text",
             "geometry": {
               "x": "428.75",
@@ -2461,7 +2417,7 @@
           {
             "key": "cell-1-2",
             "kind": "table-cell",
-            "value": "5000y",
+            "value": "2y",
             "tag": "text",
             "geometry": {
               "x": "566.25",
@@ -2491,7 +2447,7 @@
           {
             "key": "cell-2-2",
             "kind": "table-cell",
-            "value": "124000",
+            "value": "51",
             "tag": "text",
             "geometry": {
               "x": "566.25",
@@ -2503,7 +2459,7 @@
         "forbidden_visible_labels": [],
         "min_phone_font_px": 12.43
       },
-      "sha256": "d98b4058351f58f876f56da3839e3fb0b48d65080a8bf5c1053b0fd8cd1b865d",
+      "sha256": "e2632685caac5608f80c0f881b1c8403068b4527f98616c2cd9de9e7e52ba967",
       "width": 720,
       "height": 407
     },
@@ -2511,7 +2467,7 @@
       "asset_key": "n7-lesson-10-age-table",
       "kind": "table",
       "format": "svg",
-      "path": "assets/n7-lesson-10-age-table-r4.svg",
+      "path": "assets/n7-lesson-10-age-table-r5.svg",
       "alt_text": "A table of ages with columns Now and In 6 years. Row Rina: r and r + 6. Row Brother: b and b + 6.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",

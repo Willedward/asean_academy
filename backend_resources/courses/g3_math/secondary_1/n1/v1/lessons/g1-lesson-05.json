@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g1-lesson-05",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-g1",
   "position": 5,
   "status": "draft",
   "title": "Classifying special quadrilaterals by their properties",
-  "summary": "Classify quadrilaterals from sides, angles, diagonals and symmetry.",
+  "summary": "Name a quadrilateral from its sides, angles and diagonals, explain how the special quadrilaterals belong inside each other, and tell what must be true from what could be true.",
   "outcomes": [
     "1.5"
   ],
@@ -16,106 +16,517 @@
   ],
   "estimated_minutes": 55,
   "objectives": [
-    "Classify special quadrilaterals from their sides, angles and parallel sides.",
-    "Use diagonal and symmetry properties to distinguish related quadrilaterals.",
-    "Explain the hierarchy linking squares, rectangles, rhombi and parallelograms."
+    "Name the most special quadrilateral that fits given facts about its sides, angles and parallel sides, and give a reason.",
+    "Use the diagonals (equal, bisecting each other, meeting at 90°) to tell the parallelogram, rectangle, rhombus, square and kite apart.",
+    "Explain the family of quadrilaterals (every square is a rectangle and a rhombus, every rhombus and rectangle is a parallelogram), and decide whether a statement must be true or only could be true."
   ],
   "mastery_policy_key": "g1-default-v1",
   "sections": [
     {
-      "stable_key": "g1-15-method",
+      "stable_key": "g1-05-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "A hierarchy of quadrilaterals",
+      "title": "Key ideas: the special quadrilaterals",
       "blocks": [
         {
           "type": "text",
-          "text": "A square is both a rectangle and a rhombus. Rectangles and rhombi are parallelograms. A kite has two pairs of adjacent equal sides. A trapezium has exactly one pair of parallel sides (in American English it is called a trapezoid)."
-        },
-        {
-          "type": "display_math",
-          "latex": "\\text{square}=\\text{rectangle}\\cap\\text{rhombus}"
-        },
-        {
-          "type": "display_math",
-          "latex": "\\text{rectangle},\\ \\text{rhombus}\\subset\\text{parallelogram}"
-        }
-      ]
-    },
-    {
-      "stable_key": "g1-lesson-05-visual",
-      "position": 2,
-      "type": "explanation",
-      "title": "Read the diagram",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Quadrilaterals form a hierarchy: every square is also a rectangle, a rhombus and a parallelogram, and every rectangle and every rhombus is a parallelogram. The diagram shows a kite, which is not in this family: its single and double tick marks show two pairs of adjacent equal sides. In a parallelogram the equal sides are opposite each other instead, and in a rhombus all four sides are equal."
+          "text": "A quadrilateral is a polygon with four sides. Six special quadrilaterals have names. Each name has a short definition, and the other properties follow from it.\n• Parallelogram: both pairs of opposite sides are parallel.\n• Rectangle: a parallelogram with four right angles.\n• Rhombus: a parallelogram with four equal sides.\n• Square: a parallelogram with four equal sides and four right angles.\n• Trapezium: exactly one pair of parallel sides.\n• Kite: two pairs of equal sides, each pair next to each other. A rhombus fits this too, so a rhombus is a special kite.\nIn the kite below, the two sides with one tick are equal, and the two sides with two ticks are equal. Each equal pair meets at a corner.\n"
         },
         {
           "type": "asset_ref",
           "asset_key": "g1-lesson-05-diagram"
+        },
+        {
+          "type": "text",
+          "text": "In G1 Lesson 4 you met their properties: a parallelogram has opposite sides equal and opposite angles equal, and the angles next to each other add up to 180°.\nThis lesson is about the other direction. You are given some facts, and you decide which shape it must be."
         }
       ]
     },
     {
-      "stable_key": "g1-lesson-05-reasoning",
-      "position": 3,
+      "stable_key": "g1-05-family",
+      "position": 2,
       "type": "explanation",
-      "title": "Reasoning method",
+      "title": "The family of quadrilaterals",
       "blocks": [
         {
           "type": "text",
-          "text": "Classify a figure by the most specific set of guaranteed properties. Sides and angles often narrow the class first; diagonals then distinguish related shapes. Rectangle diagonals are equal and bisect each other. Rhombus diagonals are perpendicular and bisect each other. Square diagonals have both sets of properties."
+          "text": "Some shapes are special cases of others. A square has every property of a rectangle, so every square is a rectangle. It also has every property of a rhombus, so every square is a rhombus."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l} \\text{shape} & \\text{it is also a} \\\\ \\hline \\text{square} & \\text{rectangle, rhombus, parallelogram, kite} \\\\ \\text{rectangle} & \\text{parallelogram} \\\\ \\text{rhombus} & \\text{parallelogram, kite} \\\\ \\text{parallelogram} & \\text{(only itself)} \\\\ \\text{trapezium} & \\text{(only itself)} \\\\ \\text{kite} & \\text{(only itself)} \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Why a rhombus counts as a kite: its four equal sides make two pairs of equal sides next to each other. When all four sides are equal, we give the more special name, rhombus. So \"kite\" as an answer means a kite whose sides are not all equal.\nThe arrow goes one way only. Every square is a rectangle, but not every rectangle is a square: a rectangle 3 cm by 5 cm has unequal sides.\nA trapezium is never a parallelogram: it has exactly one pair of parallel sides, and a parallelogram has two.\n\nAlways give the most special name that fits. If a shape has four equal sides and four right angles, \"parallelogram\" is true, but \"square\" is the answer the question wants.\n\nWhich shapes have which properties:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|c|c|c|c|c|c} \\text{property} & \\text{parallelogram} & \\text{rectangle} & \\text{rhombus} & \\text{square} & \\text{trapezium} & \\text{kite} \\\\ \\hline \\text{two pairs of parallel sides} & \\checkmark & \\checkmark & \\checkmark & \\checkmark & & \\\\ \\text{four right angles} & & \\checkmark & & \\checkmark & & \\\\ \\text{four equal sides} & & & \\checkmark & \\checkmark & & \\\\ \\text{diagonals bisect each other} & \\checkmark & \\checkmark & \\checkmark & \\checkmark & & \\\\ \\text{diagonals equal} & & \\checkmark & & \\checkmark & & \\\\ \\text{diagonals meet at } 90^\\circ & & & \\checkmark & \\checkmark & & \\checkmark \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "A blank means \"not always\". A trapezium can have a right angle, for example, but it does not have to."
         }
       ]
     },
     {
-      "stable_key": "g1-15-example",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: classify from the diagonals",
-      "prompt": [
+      "stable_key": "g1-05-diagonals",
+      "position": 3,
+      "type": "explanation",
+      "title": "Telling shapes apart by their diagonals",
+      "blocks": [
         {
           "type": "text",
-          "text": "A parallelogram has equal diagonals that are not perpendicular. Classify it as specifically as possible."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The diagonals of every parallelogram bisect each other. A parallelogram whose diagonals are also equal is a rectangle."
-            }
-          ]
+          "text": "The diagonals of a quadrilateral "
         },
         {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "The diagonals are not perpendicular, so it is not a rhombus, and therefore not a square."
-            },
-            {
-              "type": "display_math",
-              "latex": "\\text{parallelogram}+\\text{equal diagonals}=\\text{rectangle}"
-            }
-          ]
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": " are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BD"
+        },
+        {
+          "type": "text",
+          "text": ". Let them meet at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ". \"Bisect each other\" means each diagonal cuts the other into two equal halves: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OA = OC"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OB = OD"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l} \\text{the diagonals} & \\text{the quadrilateral is a} \\\\ \\hline \\text{bisect each other} & \\text{parallelogram} \\\\ \\text{bisect each other and are equal} & \\text{rectangle} \\\\ \\text{bisect each other at } 90^\\circ & \\text{rhombus} \\\\ \\text{bisect each other, are equal and meet at } 90^\\circ & \\text{square} \\\\ \\text{meet at } 90^\\circ \\text{, and only one is bisected} & \\text{kite (not a rhombus)} \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Why each test works:\n• Bisect each other: turn the shape half a turn (180°) about "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ". Since "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OA = OC"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OB = OD"
+        },
+        {
+          "type": "text",
+          "text": ", the turn puts "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "D"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " lands exactly on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CD"
+        },
+        {
+          "type": "text",
+          "text": ", the wrong way round. A half turn makes every line parallel to where it started, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB \\parallel DC"
+        },
+        {
+          "type": "text",
+          "text": ". In the same way "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AD \\parallel BC"
+        },
+        {
+          "type": "text",
+          "text": ". It is a parallelogram.\n• Equal as well: now "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OA = OB = OC"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": " is the same distance from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": ". Triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AOB"
+        },
+        {
+          "type": "text",
+          "text": " is isosceles, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle OAB = \\angle OBA"
+        },
+        {
+          "type": "text",
+          "text": "; call it "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p"
+        },
+        {
+          "type": "text",
+          "text": ". Triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BOC"
+        },
+        {
+          "type": "text",
+          "text": " is isosceles, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle OBC = \\angle OCB"
+        },
+        {
+          "type": "text",
+          "text": "; call it "
+        },
+        {
+          "type": "inline_math",
+          "latex": "q"
+        },
+        {
+          "type": "text",
+          "text": ". In triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABC"
+        },
+        {
+          "type": "text",
+          "text": " the angles are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p + q"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "q"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2p + 2q = 180^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p + q = 90^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". That is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle ABC"
+        },
+        {
+          "type": "text",
+          "text": ". A parallelogram with one right angle has four right angles: a rectangle.\n• Meet at 90° and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BD"
+        },
+        {
+          "type": "text",
+          "text": " bisects "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC"
+        },
+        {
+          "type": "text",
+          "text": ": fold the shape along "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BD"
+        },
+        {
+          "type": "text",
+          "text": ". Since "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OA = OC"
+        },
+        {
+          "type": "text",
+          "text": " and both make 90° with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BD"
+        },
+        {
+          "type": "text",
+          "text": ", the fold puts "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " exactly on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BA = BC"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DA = DC"
+        },
+        {
+          "type": "text",
+          "text": ". That gives two pairs of equal sides next to each other: a kite. The fold also puts "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle ABD"
+        },
+        {
+          "type": "text",
+          "text": " on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle CBD"
+        },
+        {
+          "type": "text",
+          "text": ", so the diagonal "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BD"
+        },
+        {
+          "type": "text",
+          "text": " bisects the angles at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "D"
+        },
+        {
+          "type": "text",
+          "text": ". If the diagonals also bisect each other, all four sides are equal: a rhombus."
         }
-      ],
-      "verification_note": "A rectangle that is not a square fits every condition: its diagonals bisect each other and are equal, but they do not meet at 90°."
+      ]
     },
     {
-      "stable_key": "g1-lesson-05-example-2",
+      "stable_key": "g1-05-method",
+      "position": 4,
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Step 1. Mark what you are told on a sketch: parallel sides (arrows), equal sides (ticks), right angles (a small square), and equal parts of the diagonals.\nStep 2. Use only what is told or marked. Do not trust how a sketch looks. A diagram marked \"Not drawn to scale\" may look like a square when it is only a rectangle.\nStep 3. Count the pairs of parallel sides. Two pairs means a parallelogram or a special one. One pair means a trapezium. None means it may be a kite, or a shape with no special name.\nStep 4. If you have angles, use the tests from G1 Lesson 3. Two co-interior angles that add up to 180° show that two sides are parallel.\nStep 5. Go down the family as far as the facts allow. A parallelogram with a right angle is a rectangle. A parallelogram with two equal sides next to each other is a rhombus. A rectangle that is also a rhombus is a square.\nStep 6. Give the most special name, with a reason.\n\nExample: a parallelogram has one right angle. The angles next to it add up to 180° with it, so they are 90° too. The opposite angle equals it. All four angles are 90°, so it is a rectangle."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-05-example-1",
       "position": 5,
       "type": "worked_example",
-      "title": "Worked example: combine two properties",
+      "title": "Example 1 (basic): name the shape",
       "prompt": [
         {
           "type": "text",
-          "text": "A parallelogram has perpendicular diagonals and one right angle. Classify it as specifically as possible."
+          "text": "Name the most special quadrilateral with each set of facts. Give a reason.\n(a) Four equal sides, and one angle is 70°.\n(b) Exactly one pair of parallel sides.\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQ = PS"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "RQ = RS"
+        },
+        {
+          "type": "text",
+          "text": ", with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQ \\ne RQ"
+        },
+        {
+          "type": "text",
+          "text": ".\n(d) Both pairs of opposite sides are parallel, and one angle is 90°."
         }
       ],
       "steps": [
@@ -124,7 +535,7 @@
           "content": [
             {
               "type": "text",
-              "text": "One right angle in a parallelogram makes all four angles right angles, so it is a rectangle."
+              "text": "(a) A quadrilateral with four equal sides is always a parallelogram. Its diagonals are lines of symmetry (fold along one, and the equal sides fit on each other), so they bisect each other at 90°. So it is a rhombus. An angle of 70° is not a right angle, so it is not a square.\nAnswer: rhombus."
             }
           ]
         },
@@ -133,7 +544,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Perpendicular diagonals in a parallelogram make it a rhombus."
+              "text": "(b) Exactly one pair of parallel sides is the definition of a trapezium.\nAnswer: trapezium."
             }
           ]
         },
@@ -142,34 +553,87 @@
           "content": [
             {
               "type": "text",
-              "text": "A quadrilateral that is both a rectangle and a rhombus is a square."
+              "text": "(c) The equal sides "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PQ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PS"
+            },
+            {
+              "type": "text",
+              "text": " meet at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": ". The equal sides "
+            },
+            {
+              "type": "inline_math",
+              "latex": "RQ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "RS"
+            },
+            {
+              "type": "text",
+              "text": " meet at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "R"
+            },
+            {
+              "type": "text",
+              "text": ". Two pairs of equal sides next to each other make a kite. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PQ \\ne RQ"
+            },
+            {
+              "type": "text",
+              "text": ", so the sides are not all equal and it is not a rhombus.\nAnswer: kite."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) It is a parallelogram with one right angle. The angles next to that corner make 180° with it, so they are 90° too (int. ∠s). So all four angles are 90°.\nAnswer: rectangle. We cannot say square, because nothing tells us the sides are equal."
             }
           ]
         }
       ],
-      "verification_note": "A square satisfies every stated property: opposite sides parallel, four right angles and perpendicular diagonals that bisect each other."
-    },
-    {
-      "stable_key": "g1-lesson-05-pitfalls",
-      "position": 6,
-      "type": "explanation",
-      "title": "Common errors and checks",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Do not stop at a broad name when a more specific one is guaranteed. Equal diagonals alone do not prove a square, and perpendicular diagonals alone do not prove a square. Combine all given properties before classifying."
-        }
-      ]
+      "verification_note": "Check each answer against the definitions: a rhombus has four equal sides; a trapezium has exactly one pair of parallel sides; a kite has two pairs of equal sides next to each other; a rectangle is a parallelogram with four right angles. No answer needs a fact we were not given."
     },
     {
       "stable_key": "g1-15-recall",
-      "position": 7,
+      "position": 6,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: which shape must it be?",
       "prompt": [
         {
           "type": "text",
-          "text": "A parallelogram has perpendicular diagonals but no right angle. Which shape must it be? Enter 1 for rectangle, 2 for rhombus, 3 for square or 4 for kite."
+          "text": "A parallelogram has perpendicular diagonals, but none of its corner angles is 90°. Which shape must it be? Give the most special name. Enter 1 for rectangle, 2 for rhombus, 3 for square or 4 for kite. Type the number only."
         }
       ],
       "response": {
@@ -185,23 +649,1339 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Perpendicular diagonals make a parallelogram a rhombus. With no right angle it cannot be a rectangle or a square, so the answer is 2 (rhombus)."
+          "text": "The diagonals of a parallelogram bisect each other. If they also meet at 90°, folding along one diagonal shows that the sides next to each other are equal, so all four sides are equal: a rhombus. None of its corners is 90°, so it cannot be a rectangle or a square. So the answer is 2. A common wrong answer is 4, kite: a rhombus is a special kite, but rhombus is the more special name, and the question tells you it is a parallelogram. Another is 3, square, which needs a right angle."
         }
       ]
     },
     {
-      "stable_key": "g1-lesson-05-summary",
-      "position": 8,
-      "type": "summary",
-      "title": "Method checklist",
-      "blocks": [
+      "stable_key": "g1-05-example-2",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 2: read the diagonals",
+      "prompt": [
         {
           "type": "text",
-          "text": "Square = rectangle and rhombus; rectangles and rhombi are parallelograms. A kite has two pairs of adjacent equal sides, and a trapezium has exactly one pair of parallel sides."
+          "text": "Each diagram shows only the two diagonals of a quadrilateral. Name each quadrilateral, and say what else would make it a square. Use the diagrams to answer each part.\n(a) The crossing point cuts the two diagonals into four equal parts, all with the same tick mark. They cross at a slant.\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g1-lesson-05-equal-diagonals"
         },
         {
           "type": "text",
-          "text": "Classify with every given property, using sides and angles first and diagonals second, and give the most specific name that is guaranteed."
+          "text": "(b) The diagonals meet at a right angle. One diagonal is cut into two equal parts. The other is cut into two unequal parts.\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g1-lesson-05-kite-diagonals"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The four parts all have the same tick, so each diagonal is bisected: the diagonals bisect each other. That makes a parallelogram.\nThe two diagonals are also equal, because each is made of two of the equal parts. Equal diagonals that bisect each other make a rectangle.\nNo right angle is marked where they cross, so we cannot say square.\nAnswer: rectangle. It would be a square if the diagonals also met at 90°."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The diagonals meet at 90°, and one of them is bisected by the other. Folding along the diagonal that is not bisected puts one end of the bisected diagonal on the other end. So it has two pairs of equal sides next to each other.\nAnswer: kite, and not a rhombus, because only one diagonal is bisected. To be a square, both diagonals would need to be bisected and to be equal in length."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a) with the table: bisect each other and equal gives a rectangle, and meeting at 90° is the only extra fact a square needs. Check (b): a kite is the only shape in the table with diagonals at 90° where only one is bisected."
+    },
+    {
+      "stable_key": "g1-05-check-diagonals",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: diagonals that bisect each other",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The diagonals of a quadrilateral bisect each other. They are not equal, and they do not meet at 90°. Which shape is it? Enter 1 for rectangle, 2 for rhombus, 3 for square, 4 for kite or 5 for parallelogram. Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Diagonals that bisect each other make a parallelogram. Equal diagonals would make it a rectangle, and diagonals at 90° would make it a rhombus. It has neither, so it is just a parallelogram: 5. A common wrong answer is 1, rectangle, which needs equal diagonals. Another is 4, kite: the diagonals of a kite meet at 90°."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-05-example-3",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: name the shape from its angles",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The angles of quadrilateral "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": " are given in order round the shape. Name the shape, with a reason. Answer each part.\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle A = 90^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle B = 90^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle C = 60^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle D = 120^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle A = 70^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle B = 110^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle C = 70^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle D = 110^\\circ"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) First check the sum: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "90 + 90 + 60 + 120 = 360"
+            },
+            {
+              "type": "text",
+              "text": ". Good.\nLook at the sides two at a time, using co-interior angles (G1 Lesson 3).\n• Side "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle A + \\angle B = 180^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD \\parallel BC"
+            },
+            {
+              "type": "text",
+              "text": " (int. ∠s supp.).\n• Side "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle B + \\angle C = 150^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", not 180°, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": " is not parallel to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DC"
+            },
+            {
+              "type": "text",
+              "text": ".\nSo exactly one pair of sides is parallel.\nAnswer: trapezium. It has two right angles, but it is not a rectangle, since a rectangle needs four."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The sum is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "70 + 110 + 70 + 110 = 360"
+            },
+            {
+              "type": "text",
+              "text": ". Good.\n• "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle A + \\angle B = 180^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD \\parallel BC"
+            },
+            {
+              "type": "text",
+              "text": " (int. ∠s supp.).\n• "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle B + \\angle C = 180^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB \\parallel DC"
+            },
+            {
+              "type": "text",
+              "text": " (int. ∠s supp.).\nBoth pairs of opposite sides are parallel.\nAnswer: parallelogram. We know nothing about the sides, so we cannot say rhombus.\nWhy we cannot say rectangle: none of its angles is 90°."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check: in (b) the opposite angles are equal (70 and 70, 110 and 110), which every parallelogram must have. In (a) the opposite angles are not equal, which agrees with it not being a parallelogram."
+    },
+    {
+      "stable_key": "g1-05-check-rhombus",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: an angle of a rhombus",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": " is a rhombus. The diagonal "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BD"
+        },
+        {
+          "type": "text",
+          "text": " is drawn, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle ADB = 32^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle BAD"
+        },
+        {
+          "type": "text",
+          "text": ". Type the number of degrees only, for example 66."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "116",
+        "canonical_latex": "116^\\circ",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°",
+            "degrees",
+            "degree",
+            "deg"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "In a rhombus "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = AD"
+        },
+        {
+          "type": "text",
+          "text": ", so triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABD"
+        },
+        {
+          "type": "text",
+          "text": " is isosceles and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle ABD = \\angle ADB = 32^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " (base ∠s of isos. △). Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle BAD = 180^\\circ - 32^\\circ - 32^\\circ = 116^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " (∠ sum of △). Check: the angle next to it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle ADC = 2 \\times 32^\\circ = 64^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BD"
+        },
+        {
+          "type": "text",
+          "text": " bisects the angle at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "D"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "116 + 64 = 180"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 148, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180 - 32"
+        },
+        {
+          "type": "text",
+          "text": ". Another is 64, which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle ADC"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-05-must-could",
+      "position": 11,
+      "type": "explanation",
+      "title": "Must be true, or only could be true?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A statement about a shape must be true if it is true for every shape with that name. It could be true if it is true for some of them but not all.\nOne example that breaks a statement is enough to show it is not always true. This is a counter-example.\n• \"A rectangle has four equal sides.\" Could be true (a square), but not always: a rectangle 3 cm by 5 cm is a counter-example.\n• \"A rhombus has four equal sides.\" Must be true: it is the definition.\n• \"The diagonals of a kite are equal.\" Could be true, but not always: a long thin kite has one long diagonal and one short one.\nWhen a question asks \"must it be a square?\", look for a counter-example. If you can draw one, the answer is no."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-05-example-4",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 4: always true, or not?",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Is each statement always true? If not, give a counter-example. Answer each part.\n(a) Every square is a rhombus.\n(b) Every rhombus is a square.\n(c) The diagonals of a rectangle meet at 90°.\n(d) A kite with four equal sides is a rhombus.\n(e) A trapezium can have a right angle."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Always true. A square is a parallelogram with four equal sides, which is the definition of a rhombus."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Not always. A rhombus with angles 60°, 120°, 60° and 120° has four equal sides but no right angle, so it is not a square."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Not always. In a rectangle 2 cm by 8 cm, the diagonals cross at a narrow slant, not at 90°. Only a square, which is a special rectangle, has diagonals at 90°."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) Always true. A kite is symmetrical about one diagonal, which cuts the other diagonal in half at 90°. With four equal sides, the shape is symmetrical about the other diagonal too, so that one is cut in half as well. Diagonals that bisect each other at 90° make a rhombus.\n\n(e) True. Example 3(a) was a trapezium with two right angles."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check the two \"not always\" answers: each counter-example has the name in the statement (a rhombus, a rectangle) but fails the property. One counter-example is enough."
+    },
+    {
+      "stable_key": "g1-05-check-family",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: the family",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Of these five shapes, how many are always parallelograms: rectangle, rhombus, square, trapezium, kite? Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "A rectangle, a rhombus and a square all have two pairs of parallel sides, so they are always parallelograms. A trapezium has only one pair. A kite need not have any: one whose sides are not all equal has none. So the answer is 3. A common wrong answer is 2, which forgets that a square is a parallelogram. Another is 4, which counts the trapezium."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-05-example-5",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 5: diagonals with lengths",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The diagonals "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BD"
+        },
+        {
+          "type": "text",
+          "text": " of quadrilateral "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": " meet at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ". Name the shape, with a reason. Answer each part.\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OA = OC = 6"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OB = OD = 6"
+        },
+        {
+          "type": "text",
+          "text": " cm. The diagonals do not meet at 90°.\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OA = OC = 4"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OB = 2"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OD = 7"
+        },
+        {
+          "type": "text",
+          "text": " cm. The diagonals meet at 90°.\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OA = OC = 3"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OB = OD = 5"
+        },
+        {
+          "type": "text",
+          "text": " cm. The diagonals meet at 90°."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "OA = OC"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "OB = OD"
+            },
+            {
+              "type": "text",
+              "text": ", so the diagonals bisect each other. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC = 6 + 6 = 12"
+            },
+            {
+              "type": "text",
+              "text": " cm and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BD = 6 + 6 = 12"
+            },
+            {
+              "type": "text",
+              "text": " cm, so they are equal. Bisect each other and equal: a rectangle. Not at 90°, so not a square.\nAnswer: rectangle."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BD"
+            },
+            {
+              "type": "text",
+              "text": " cuts "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC"
+            },
+            {
+              "type": "text",
+              "text": " into two equal halves, at 90°. But "
+            },
+            {
+              "type": "inline_math",
+              "latex": "OB \\ne OD"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC"
+            },
+            {
+              "type": "text",
+              "text": " does not bisect "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BD"
+            },
+            {
+              "type": "text",
+              "text": ". Folding along "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BD"
+            },
+            {
+              "type": "text",
+              "text": " puts "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " on "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": ".\nAnswer: kite, with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BA = BC"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DA = DC"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The diagonals bisect each other and meet at 90°: a rhombus. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC = 6"
+            },
+            {
+              "type": "text",
+              "text": " cm and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BD = 10"
+            },
+            {
+              "type": "text",
+              "text": " cm are not equal, so it is not a square.\nAnswer: rhombus."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (b): the two equal sides of the kite meet at B and at D, the ends of the diagonal that is the fold line. Check (c): unequal diagonals rule out the square and the rectangle."
+    },
+    {
+      "stable_key": "g1-05-example-6",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): which parallelogram is it?",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": " is a parallelogram with the diagonal "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC"
+        },
+        {
+          "type": "text",
+          "text": " drawn, as in the diagram. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle BAC = (2x + 7)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle CAD = (3x - 9)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle ACD = (x + 23)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Explain why "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle ACD = \\angle BAC"
+        },
+        {
+          "type": "text",
+          "text": ", and find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Show that triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ACD"
+        },
+        {
+          "type": "text",
+          "text": " is isosceles.\n(c) Name the most special shape "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": " can be called, with a reason. Is it a square?\n(d) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle ABC"
+        },
+        {
+          "type": "text",
+          "text": ".\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g1-lesson-05-rhombus"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB \\parallel DC"
+            },
+            {
+              "type": "text",
+              "text": ", with the diagonal "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC"
+            },
+            {
+              "type": "text",
+              "text": " as a transversal. So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle ACD"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BAC"
+            },
+            {
+              "type": "text",
+              "text": " are alternate angles, and they are equal (alt. ∠s, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB \\parallel DC"
+            },
+            {
+              "type": "text",
+              "text": ")."
+            },
+            {
+              "type": "display_math",
+              "latex": "x + 23 = 2x + 7, \\qquad 23 - 7 = 2x - x, \\qquad x = 16"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 16"
+            },
+            {
+              "type": "text",
+              "text": " into each angle."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\angle BAC = 2(16) + 7 = 39^\\circ, \\qquad \\angle CAD = 3(16) - 9 = 39^\\circ, \\qquad \\angle ACD = 16 + 23 = 39^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "In triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ACD"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle CAD = \\angle ACD = 39^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". Two equal angles make the triangle isosceles, with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DA = DC"
+            },
+            {
+              "type": "text",
+              "text": ", the sides opposite the equal angles (G1 Lesson 4)."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) In a parallelogram, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB = DC"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD = BC"
+            },
+            {
+              "type": "text",
+              "text": ". Now "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DA = DC"
+            },
+            {
+              "type": "text",
+              "text": " too, so all four sides are equal.\nAnswer: a rhombus. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle DAB = 39^\\circ + 39^\\circ = 78^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " is not 90°, so it is not a square.\nWhy it fits: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC"
+            },
+            {
+              "type": "text",
+              "text": " cuts the angle at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " into two equal parts, 39° and 39°. The diagonals of a rhombus bisect its angles, and those of a parallelogram that is not a rhombus do not."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle ABC"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle DAB"
+            },
+            {
+              "type": "text",
+              "text": " are next to each other, so they add up to 180° (int. ∠s, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD \\parallel BC"
+            },
+            {
+              "type": "text",
+              "text": ")."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\angle ABC = 180^\\circ - 78^\\circ = 102^\\circ"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check: in triangle ACD, 39 + 39 + ∠ADC = 180 gives ∠ADC = 102°, which equals ∠ABC, as opposite angles of a parallelogram must. Angles of ABCD: 78 + 102 + 78 + 102 = 360. The diagram is drawn to scale, and AB and AD are the same length on it."
+    },
+    {
+      "stable_key": "g1-05-mistakes",
+      "position": 16,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: trusting the look of a sketch.\nWrong working: \"It looks like a square, so it is a square.\"\nWhy it is wrong: only marked facts count. A sketch that is not drawn to scale can make a rectangle look square.\nHow to spot it: find the mark (equal ticks, right-angle square) for every fact you use.\n\nMistake 2: giving a true name that is not the most special one.\nWrong working: \"Four equal sides and four right angles: a parallelogram.\"\nWhy it is wrong: it is true, but a square is the full answer.\nHow to spot it: after naming it, ask \"does it also fit the next shape down the family?\"\n\nMistake 3: reading the family backwards.\nWrong working: \"Every square is a rectangle, so every rectangle is a square.\"\nWhy it is wrong: a rectangle 3 cm by 5 cm is not a square.\nHow to spot it: try a counter-example before you say \"always\".\n\nMistake 4: calling a trapezium a parallelogram.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "AD \\parallel BC"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": " is a parallelogram.\"\nWhy it is wrong: one pair of parallel sides is not enough. Check the other pair too.\nHow to spot it: a parallelogram needs two pairs.\n\nMistake 5: mixing up the kite and the rhombus.\nWrong working: \"The diagonals meet at 90°, so it is a rhombus.\"\nWhy it is wrong: a kite's diagonals meet at 90° too. A rhombus also needs both diagonals bisected.\nHow to spot it: check both "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OA = OC"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OB = OD"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 6: thinking equal diagonals make a square.\nWrong working: \"The diagonals are equal and bisect each other, so it is a square.\"\nWhy it is wrong: that is a rectangle. A square also needs the diagonals at 90°.\nHow to spot it: look at the table. Each extra fact moves one step down the family.\n\nMistake 7: naming a shape from two equal angles.\nWrong working: \"Angles 90°, 90°, 60°, 120°: two equal angles, so it is a kite.\"\nWhy it is wrong: shape names come from sides and parallel lines, not from two equal angles. A kite's equal angles are opposite each other, and here the two 90° angles are next to each other. Use co-interior angles to test for parallel sides.\nHow to spot it: write the angles in order round the shape, and add each pair next to each other.\n\nMistake 8: thinking a rhombus has right angles.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": " is a rhombus, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle A = 90^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: a rhombus has right angles only when it is a square. A rhombus can have angles of 78° and 102°.\nHow to spot it: a right angle must be marked or given."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-05-exam-tips",
+      "position": 17,
+      "type": "explanation",
+      "title": "Exam tips: wording, typing and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Must be\" means for every shape of that name. \"Could be\" means for at least one.\n• \"Bisect each other\" means both diagonals are cut in half. \"One diagonal bisects the other at 90°\", with the other diagonal not bisected, means a kite that is not a rhombus.\n• \"Perpendicular\" means meeting at 90°.\n• \"The most special name\" means go as far down the family as the facts allow.\n• \"Give a reason\" means name the fact, for example \"diagonals bisect each other at 90°, so it is a rhombus\".\n\nCheck your answer by hand:\n1. Does your shape have every fact in the question? Go through them one by one.\n2. Does your answer need a fact that you were not given? If so, go one step back up the family.\n3. For angles, check the sum 360°, and test each pair of angles next to each other for 180°.\n4. For a \"not always\" answer, describe one counter-example.\n\nTyping answers. When a question gives numbered choices, type the number, for example 2, not the word. For an angle, type the number of degrees, for example 116. You may add the ° sign."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-05-check-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: the angles of a rhombus",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The diagonals of rhombus "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": " meet at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle OAB = (x + 14)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle OBA = (2x + 10)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle ABC"
+        },
+        {
+          "type": "text",
+          "text": ". Type the number of degrees only, for example 66."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "108",
+        "canonical_latex": "108^\\circ",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°",
+            "degrees",
+            "degree",
+            "deg"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The diagonals of a rhombus meet at 90°, so in triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AOB"
+        },
+        {
+          "type": "text",
+          "text": " the other two angles add up to 90°: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 14) + (2x + 10) = 90"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 24 = 90"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x = 66"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 22"
+        },
+        {
+          "type": "text",
+          "text": ". Then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle OBA = 2(22) + 10 = 54^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". The diagonal "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BD"
+        },
+        {
+          "type": "text",
+          "text": " bisects the angle at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle ABC = 2 \\times 54^\\circ = 108^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle OAB = 36^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle DAB = 72^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "72 + 108 = 180"
+        },
+        {
+          "type": "text",
+          "text": ", as angles next to each other must. A common wrong answer is 54, which is only half the angle. Another is 72, which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle DAB"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-05-summary",
+      "position": 19,
+      "type": "summary",
+      "title": "Summary: classifying quadrilaterals on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Definitions: parallelogram, two pairs of parallel sides; rectangle, a parallelogram with right angles; rhombus, a parallelogram with equal sides; square, both; trapezium, exactly one pair of parallel sides; kite, two pairs of equal sides next to each other.\n\nFamily: every square is a rectangle and a rhombus; every rectangle and every rhombus is a parallelogram. Not the other way round.\n\nDiagonals: bisect each other, parallelogram; and equal, rectangle; and at 90°, rhombus; all three, square; at 90° with only one bisected, kite (a rhombus is a special kite).\n\nAngles: angles next to each other that add up to 180° show a pair of parallel sides.\n\nMethod: use only facts that are given or marked, count the parallel pairs, go down the family as far as the facts allow, and give the most special name with a reason. To show \"not always\", give one counter-example."
         }
       ]
     }
@@ -211,7 +1991,7 @@
       "asset_key": "g1-lesson-05-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g1-lesson-05-quadrilateral-r4.svg",
+      "path": "assets/g1-lesson-05-quadrilateral-r5.svg",
       "alt_text": "A kite with its upper pair of adjacent equal sides marked with a single tick and its lower pair of adjacent equal sides marked with double ticks. No diagonals are drawn. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-plane-geometry-svg-v1",
@@ -310,14 +2090,645 @@
       "sha256": "54f1c271f0435c1e7b89963bb03f3d287f18808cb9e239ab918d82f7c46be40a",
       "width": 600,
       "height": 432
+    },
+    {
+      "asset_key": "g1-lesson-05-equal-diagonals",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g1-lesson-05-equal-diagonals-r5.svg",
+      "alt_text": "Only the diagonals of a quadrilateral are shown: two straight line segments crossing at a slant. Each of the four parts from the crossing point has the same tick mark, so the segments are equal and bisect each other. The sides are not drawn. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-plane-geometry-svg-v1",
+        "diagram_kind": "diagonals",
+        "lesson_key": "g1-lesson-05",
+        "template": "diagonals_equal_bisect",
+        "inputs": null,
+        "not_to_scale": true,
+        "dimensions": {
+          "diagonals": "equal, bisecting, not perpendicular"
+        },
+        "forbidden_visible_labels": [
+          "square",
+          "rectangle",
+          "rhombus",
+          "parallelogram",
+          "kite",
+          "trapezium"
+        ],
+        "unknowns": [],
+        "answer_kind": "classification_code",
+        "forbid_right_angle_marker": true,
+        "equal_marks": [
+          {
+            "segments": [
+              "AO",
+              "CO",
+              "BO",
+              "DO"
+            ],
+            "ticks": 1
+          }
+        ],
+        "viewbox": [
+          600.0,
+          355.0
+        ],
+        "points": {
+          "O": [
+            300.0,
+            178.55
+          ],
+          "A": [
+            115.0,
+            281.09
+          ],
+          "C": [
+            485.0,
+            76.0
+          ],
+          "B": [
+            115.0,
+            76.0
+          ],
+          "D": [
+            485.0,
+            281.09
+          ]
+        },
+        "segments": [
+          {
+            "key": "AO",
+            "from": "A",
+            "to": "O",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BO",
+            "from": "B",
+            "to": "O",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CO",
+            "from": "C",
+            "to": "O",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "DO",
+            "from": "D",
+            "to": "O",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "labels": [],
+        "relationships": [
+          {
+            "type": "collinear",
+            "points": [
+              "A",
+              "O",
+              "C"
+            ]
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "B",
+              "O",
+              "D"
+            ]
+          },
+          {
+            "type": "not_perpendicular",
+            "segments": [
+              "CO",
+              "DO"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "3764362d3c6d47632ddff37fae7b415ee31ac4a45081ce463360c856d50bba40",
+      "width": 600,
+      "height": 355
+    },
+    {
+      "asset_key": "g1-lesson-05-kite-diagonals",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g1-lesson-05-kite-diagonals-r5.svg",
+      "alt_text": "Only the diagonals of a quadrilateral are shown: two straight line segments crossing at a right angle, shown with a corner mark. The two parts of the horizontal segment have the same tick mark. The two parts of the vertical segment have different lengths. The sides are not drawn. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-plane-geometry-svg-v1",
+        "diagram_kind": "diagonals",
+        "lesson_key": "g1-lesson-05",
+        "template": "diagonals_perpendicular_one_bisected",
+        "inputs": null,
+        "not_to_scale": true,
+        "dimensions": {
+          "diagonals": "perpendicular, only one bisects the other"
+        },
+        "forbidden_visible_labels": [
+          "square",
+          "rectangle",
+          "rhombus",
+          "parallelogram",
+          "kite",
+          "trapezium"
+        ],
+        "unknowns": [],
+        "answer_kind": "classification_code",
+        "equal_marks": [
+          {
+            "segments": [
+              "BO",
+              "DO"
+            ],
+            "ticks": 1
+          }
+        ],
+        "viewbox": [
+          600.0,
+          420.0
+        ],
+        "points": {
+          "O": [
+            300.0,
+            169.0
+          ],
+          "A": [
+            300.0,
+            76.0
+          ],
+          "C": [
+            300.0,
+            346.0
+          ],
+          "B": [
+            183.0,
+            169.0
+          ],
+          "D": [
+            417.0,
+            169.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "AO",
+            "from": "A",
+            "to": "O",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BO",
+            "from": "B",
+            "to": "O",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CO",
+            "from": "C",
+            "to": "O",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "DO",
+            "from": "D",
+            "to": "O",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [
+          {
+            "vertex": "O",
+            "arms": [
+              "D",
+              "C"
+            ],
+            "marker_size": 20
+          }
+        ],
+        "labels": [],
+        "relationships": [
+          {
+            "type": "collinear",
+            "points": [
+              "A",
+              "O",
+              "C"
+            ]
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "B",
+              "O",
+              "D"
+            ]
+          },
+          {
+            "type": "perpendicular",
+            "segments": [
+              "AO",
+              "BO"
+            ]
+          },
+          {
+            "type": "midpoint",
+            "point": "O",
+            "of": [
+              "B",
+              "D"
+            ]
+          },
+          {
+            "type": "unequal_segments",
+            "segments": [
+              "AO",
+              "CO"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "4b06ae6faf8d39e45dba37fae520c82da97b0edf2ce8fafc63b6c05e2d16081b",
+      "width": 600,
+      "height": 420
+    },
+    {
+      "asset_key": "g1-lesson-05-rhombus",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g1-lesson-05-rhombus-r5.svg",
+      "alt_text": "Parallelogram ABCD, a four-sided polygon with AB at the bottom. AB and DC are parallel, with one arrow mark each, and AD and BC are parallel, with two arrow marks each. The diagonal AC is drawn. At A, angle BAC is marked (2x + 7)° and angle CAD is marked (3x − 9)°. At C, angle ACD is marked (x + 23)°.",
+      "generation_spec": {
+        "renderer": "nextscholar-plane-geometry-svg-v1",
+        "diagram_kind": "polygon",
+        "lesson_key": "g1-lesson-05",
+        "template": "lesson_figure",
+        "inputs": {
+          "kind": "polygon",
+          "title": "A parallelogram with a diagonal",
+          "alt_text": "Parallelogram ABCD, a four-sided polygon with AB at the bottom. AB and DC are parallel, with one arrow mark each, and AD and BC are parallel, with two arrow marks each. The diagonal AC is drawn. At A, angle BAC is marked (2x + 7)° and angle CAD is marked (3x − 9)°. At C, angle ACD is marked (x + 23)°.",
+          "points": {
+            "A": [
+              0.0,
+              0.0
+            ],
+            "B": [
+              1.0,
+              0.0
+            ],
+            "C": [
+              1.2079,
+              0.9781
+            ],
+            "D": [
+              0.2079,
+              0.9781
+            ]
+          },
+          "polygon": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "segments": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "B",
+              "C"
+            ],
+            [
+              "D",
+              "C"
+            ],
+            [
+              "A",
+              "D"
+            ],
+            {
+              "from": "A",
+              "to": "C",
+              "thin": true
+            }
+          ],
+          "parallel": [
+            {
+              "segments": [
+                "AB",
+                "DC"
+              ],
+              "position": 0.55
+            },
+            {
+              "segments": [
+                "AD",
+                "BC"
+              ],
+              "position": 0.55,
+              "chevrons": 2
+            }
+          ],
+          "angles": [
+            {
+              "key": "angle-1",
+              "vertex": "A",
+              "from": "B",
+              "to": "C",
+              "label": "(2x + 7)°",
+              "degrees": 39,
+              "radius": 110
+            },
+            {
+              "key": "angle-2",
+              "vertex": "A",
+              "from": "C",
+              "to": "D",
+              "label": "(3x − 9)°",
+              "degrees": 39,
+              "radius": 170
+            },
+            {
+              "key": "angle-3",
+              "vertex": "C",
+              "from": "A",
+              "to": "D",
+              "label": "(x + 23)°",
+              "degrees": 39,
+              "radius": 140
+            }
+          ],
+          "vertex_labels": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "max_width": 440,
+          "max_height": 300
+        },
+        "not_to_scale": false,
+        "dimensions": {
+          "points": {
+            "A": [
+              0.0,
+              0.0
+            ],
+            "B": [
+              1.0,
+              0.0
+            ],
+            "C": [
+              1.2079,
+              0.9781
+            ],
+            "D": [
+              0.2079,
+              0.9781
+            ]
+          }
+        },
+        "forbidden_visible_labels": [],
+        "unknowns": [],
+        "task": "teaching",
+        "drawn_to_scale": true,
+        "parallel_marks": [
+          {
+            "segments": [
+              "AB",
+              "DC"
+            ]
+          },
+          {
+            "segments": [
+              "AD",
+              "BC"
+            ]
+          }
+        ],
+        "viewbox": [
+          600.0,
+          388.0
+        ],
+        "points": {
+          "A": [
+            114.76,
+            348.0
+          ],
+          "B": [
+            421.48,
+            348.0
+          ],
+          "C": [
+            485.24,
+            48.0
+          ],
+          "D": [
+            178.52,
+            48.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BC",
+            "from": "B",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "DC",
+            "from": "D",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AD",
+            "from": "A",
+            "to": "D",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AC",
+            "from": "A",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "angles": [
+          {
+            "vertex": "A",
+            "arms": [
+              "B",
+              "C"
+            ],
+            "marker_key": "angle-1",
+            "drawn_degrees": 39.0,
+            "degrees": 39
+          },
+          {
+            "vertex": "A",
+            "arms": [
+              "C",
+              "D"
+            ],
+            "marker_key": "angle-2",
+            "drawn_degrees": 39.0,
+            "degrees": 39
+          },
+          {
+            "vertex": "C",
+            "arms": [
+              "A",
+              "D"
+            ],
+            "marker_key": "angle-3",
+            "drawn_degrees": 39.0,
+            "degrees": 39
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-1",
+            "center": [
+              114.76,
+              348.0
+            ],
+            "radius": 110.0,
+            "start_ray_point": [
+              421.48,
+              348.0
+            ],
+            "end_ray_point": [
+              485.24,
+              48.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-2",
+            "center": [
+              114.76,
+              348.0
+            ],
+            "radius": 170.0,
+            "start_ray_point": [
+              485.24,
+              48.0
+            ],
+            "end_ray_point": [
+              178.52,
+              48.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-3",
+            "center": [
+              485.24,
+              48.0
+            ],
+            "radius": 140.0,
+            "start_ray_point": [
+              114.76,
+              348.0
+            ],
+            "end_ray_point": [
+              178.52,
+              48.0
+            ],
+            "large_arc": 0,
+            "sweep": 1
+          }
+        ],
+        "labels": [
+          {
+            "text": "(2x + 7)°",
+            "target": "angle:angle-1"
+          },
+          {
+            "text": "(3x − 9)°",
+            "target": "angle:angle-2"
+          },
+          {
+            "text": "(x + 23)°",
+            "target": "angle:angle-3"
+          },
+          {
+            "text": "A",
+            "target": "point:A"
+          },
+          {
+            "text": "B",
+            "target": "point:B"
+          },
+          {
+            "text": "C",
+            "target": "point:C"
+          },
+          {
+            "text": "D",
+            "target": "point:D"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "parallel",
+            "segments": [
+              "AB",
+              "DC"
+            ]
+          },
+          {
+            "type": "parallel",
+            "segments": [
+              "AD",
+              "BC"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "db18fa5aaca15dc37b659509e23c4b646576c3b3ba8212a1a9fbc0c4be86d7df",
+      "width": 600,
+      "height": 388
     }
   ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-13T10:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-plane-geometry-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 5: full lesson notes rewritten to the pilot standard (December 2026). Uses N7 (linear equations) and G1 Lessons 2 to 4 (angle facts, parallel lines and the converse tests, triangles and the property table of the special quadrilaterals). The diagonal tests are proved by a half turn, by isosceles triangles and by folding, without congruent triangles (G1 Lesson 7 builds triangles) and without Pythagoras (Sec 2). Reasons are written in the short Singapore form. Four checked plane-geometry diagrams: a kite with its equal sides marked (kept, drawn again), equal diagonals that bisect each other (diagonals_equal_bisect, new), perpendicular diagonals with one bisected (diagonals_perpendicular_one_bisected, new) and a parallelogram with a diagonal and three angles in x (lesson_figure, new, drawn to scale). The check g1-15-recall keeps its stable key and question. Awaiting founder approval and Mathematics and editorial review."
   }
 }

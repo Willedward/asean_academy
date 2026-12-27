@@ -49,7 +49,12 @@ def test_integrated_secondary_1_n5_lessons_meet_the_depth_gate(repository_root):
         assert lesson.position == position
         assert lesson.outcomes == [f"5.{position}"]
         assert lesson_note_depth_shortfalls(lesson) == []
-        assert lesson.assets == []
+        # N5 lessons may carry only checked data-chart diagrams (n5-lesson-05: a growing pattern).
+        assert all(
+            asset.kind == "chart"
+            and (asset.generation_spec or {}).get("renderer") == "nextscholar-data-chart-svg-v1"
+            for asset in lesson.assets
+        )
 
 
 def test_unit_may_have_several_reserve_pools_but_one_checkpoint_pool():
@@ -164,7 +169,8 @@ def test_integrated_secondary_2_g5_lesson_meets_the_depth_and_asset_gates(reposi
     assert lesson.stable_key == "g5-lesson-06"
     assert lesson.outcomes == ["5.6"]
     assert lesson_note_depth_shortfalls(lesson) == []
-    assert len(lesson.assets) == 3
+    # Three teaching diagrams and three worked-example diagrams (rewritten notes, revision 5).
+    assert len(lesson.assets) == 6
     for asset in lesson.assets:
         asset_path = course_root / asset.path
         assert asset_path.is_file()
@@ -258,7 +264,9 @@ def test_integrated_secondary_2_s1_lessons_meet_the_depth_and_asset_gates(reposi
         assert lesson.position == position
         assert lesson.outcomes == [f"1.{position + 4}"]
         assert lesson_note_depth_shortfalls(lesson) == []
-        assert len(lesson.assets) == 1
+        # The rewritten s1 notes draw a chart for most worked examples.
+        expected = {"s1-lesson-05": 5, "s1-lesson-06": 4, "s1-lesson-07": 4, "s1-lesson-08": 2, "s1-lesson-09": 3, "s1-lesson-10": 3}.get(lesson.stable_key, 1)
+        assert len(lesson.assets) == expected
         for asset in lesson.assets:
             asset_path = course_root / asset.path
             assert asset_path.is_file()

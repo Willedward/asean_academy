@@ -369,7 +369,7 @@ def test_validated_geometry_assets_are_served_for_lessons_and_questions():
     )
     assert s1_lesson_response.status_code == 200
     assert s1_lesson_response.headers["content-type"].startswith("image/svg+xml")
-    assert b"Hours of sport in one week" in s1_lesson_response.content
+    assert b"Books read in June by 20 students" in s1_lesson_response.content
 
     question_response = get("/api/v1/content-assets/question/g2-l1-501/g2-l1-501-diagram")
     assert question_response.status_code == 200
