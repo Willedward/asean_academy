@@ -59,9 +59,20 @@ describe("useCheckpoint", () => {
     expect(api.submitAttempt).toHaveBeenCalledWith("cp-1", "c1", 1, { "1": "7" });
     await waitFor(() => expect(result.current.practice.question?.key).toBe("c2"));
     await act(async () => { await result.current.lock(["3"]); });
-    await waitFor(() => expect(result.current.outcome).toEqual({ state: "passed", lastPct: 100, passingPct: 70 }));
+    await waitFor(() => expect(result.current.outcome).toEqual({ state: "passed", lastPct: 100, passingPct: 70, sessionPassed: true }));
     expect(result.current.rows.map((r) => [r.key, r.right, r.outcome])).toEqual([["c1", true, "1.1"], ["c2", false, "1.2"]]);
     expect(api.revealHint).not.toHaveBeenCalled();
+  });
+
+  it("reopening an old failed try lists every question from the server and still says it was not passed", async () => {
+    const row = (position: number, key: string, status: "correct" | "incorrect") => ({ position, stable_key: key, title: `Question ${key}`, outcome_code: `1.${position}`, status, marks_awarded: status === "correct" ? 1 : 0, marks_available: 1, incorrect_attempts: status === "correct" ? 0 : 1, highest_hint_stage: 0, seconds: 12 });
+    const api = fakeApi("passed", {
+      getNextQuestion: vi.fn(async () => completed),
+      getPracticeSession: vi.fn(async () => ({ ...session({ status: "completed", resolved_count: 2, correct_count: 1 }), questions: [row(1, "c1", "incorrect"), row(2, "c2", "correct")] })),
+    } as Partial<CheckpointApi>);
+    const { result } = render(api);
+    await waitFor(() => expect(result.current.outcome).toMatchObject({ state: "passed", sessionPassed: false }));
+    expect(result.current.rows.map((r) => [r.position, r.key, r.right, r.outcome])).toEqual([[1, "c1", false, "1.1"], [2, "c2", true, "1.2"]]);
   });
 
   it("asks for an answer before locking in, and keeps a badly formatted one without counting it", async () => {

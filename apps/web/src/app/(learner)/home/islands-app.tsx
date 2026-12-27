@@ -94,7 +94,7 @@ export function LivingIslandsApp({
   gatMode: "live" | "preview" | null;
   english: { map: ApiEnglishCourseMap; progress: ApiEnglishProgress } | null;
   /** The subject the map opens on ("/home?subject=english"). */
-  openOn?: "maths" | "english";
+  openOn?: "maths" | "english" | "patterns";
   /** A shell page to open instead of the map ("/home?page=practise"). */
   openPage?: "plan" | "practise" | "me";
 }) {

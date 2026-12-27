@@ -238,7 +238,7 @@ function ProgMaths({ player, progress, readiness, fresh, act, goMap, mastery }: 
     <>
       <div className={SUM(fresh, cc)}>
         <PgStat eye="Lessons done" big={c.prof} of={`of ${c.total}`} bar={c.prof / c.total} />
-        <PgStat eye="Islands passed" big={c.mastered} of={`of ${c.cps}`} small="Pass the checkpoint to sail on" />
+        <PgStat eye="Islands passed" big={c.mastered} of={`of ${c.cps}`} small={c.mastered === 0 ? "Pass the checkpoint to sail on" : c.mastered >= c.cps ? "Every island passed" : "Pass the next checkpoint to sail on"} />
         <PgStat eye="Questions answered" big={c.res} small={c.res ? `${c.pct}% right in the end` : "None yet"} />
         <PgStat eye="To review" big={d.retryTotal} small={d.nextDue ? `Next review ${d.nextDue}` : "Nothing scheduled"} />
       </div>

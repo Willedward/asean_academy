@@ -36,7 +36,7 @@ export const dynamic = "force-dynamic";
 export default async function LivingIslandsPage({ searchParams }: PageProps<"/home">) {
   if (!livingIslandsUiEnabled()) notFound();
   const query = await searchParams;
-  const openOn = query.subject === "english" ? "english" : "maths";
+  const openOn = query.subject === "english" ? "english" : query.subject === "gat" ? "patterns" : "maths";
   /* "/home?page=practise": standalone screens (mocks, mixed islands) link back to a page of the shell */
   const openPage = typeof query.page === "string" && ["plan", "practise", "me"].includes(query.page) ? (query.page as "plan" | "practise" | "me") : undefined;
 

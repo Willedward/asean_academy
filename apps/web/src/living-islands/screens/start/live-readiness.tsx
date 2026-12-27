@@ -23,8 +23,12 @@ export interface LiveReadiness {
   setRun: (next: CheckRun) => void;
   submit: () => void;
   submitError: string | null;
-  /** A save that failed (the answer stays on screen; it is saved again on submit). */
+  /** A save that failed: the learner stays on that question with the answer on screen, and tapping again retries. */
   saveError: string | null;
+  /** A question's answer is on its way to the server. */
+  saving: boolean;
+  /** The X: saves the open question; resolves false when it could not be saved (saveError says why). */
+  saveOpen: () => Promise<boolean>;
 }
 
 export function LiveReadinessCheck({ live, stage, onClose, onStart }: {
@@ -36,6 +40,10 @@ export function LiveReadinessCheck({ live, stage, onClose, onStart }: {
   onStart?: (target: string) => void;
 }) {
   const { kind, run } = live;
+  const leave = (why: "later" | "leave" | "close") => {
+    if (why !== "leave") return onClose();
+    void live.saveOpen().then((ok) => { if (ok) onClose(); });
+  };
   let result = null;
   if (run.step === "result" && kind === "first" && run.first) {
     result = <FirstReport r={run.first} stage={stage} onStart={onStart} actions={<button className={tw.kb} type="button" onClick={onClose}>Back to my map</button>} />;
@@ -53,10 +61,11 @@ export function LiveReadinessCheck({ live, stage, onClose, onStart }: {
   return (
     <ObLayer study label={kind === "first" ? "Readiness check" : "Final readiness check"}>
       {live.saveError && run.step === "q" && (
-        <p role="status" className="absolute left-0 right-0 top-0 z-[70] bg-amber-100 px-4 py-1 text-center text-sm text-amber-950">{live.saveError}</p>
+        <p role="alert" className="absolute left-0 right-0 top-0 z-[70] bg-amber-100 px-4 py-1 text-center text-sm text-amber-950">{live.saveError}</p>
       )}
-      <CheckFlow kind={kind} run={run} setRun={live.setRun} stage={stage} onLeave={onClose} onScored={() => {}} result={result}
-        form={live.form} assets={live.assets} onSubmit={live.submit} serverMarked submitError={live.submitError} />
+      <CheckFlow kind={kind} run={run} setRun={live.setRun} stage={stage} onLeave={leave} onScored={() => {}} result={result}
+        form={live.form} assets={live.assets} onSubmit={live.submit} serverMarked submitError={live.submitError}
+        pill={live.saving ? "Saving" : live.saveError ? "Not saved" : "Saved"} unsaved={live.saveError ? run.n : null} />
     </ObLayer>
   );
 }
