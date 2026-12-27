@@ -15,6 +15,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import hmac
+import ipaddress
 import logging
 import secrets
 import threading
@@ -54,7 +55,11 @@ MAX_ATTEMPTS = 2
 CLAIM_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # No 0/O or 1/I: codes are read aloud and typed.
 CLAIM_LENGTH = 8
 
+# IP limits are keyed on the address for IPv4 and its /64 for IPv6, so rotating IPv6 addresses
+# does not get past them (security review L4). Starts also have one daily cap for everyone.
 POLICIES["try_lesson_start_ip"] = RateLimitPolicy("try_lesson_start_ip", 12, 60 * 60, "ip")
+POLICIES["try_lesson_start_global"] = RateLimitPolicy("try_lesson_start_global", 2000, 24 * 60 * 60, "global")
+POLICIES["try_lesson_read_ip"] = RateLimitPolicy("try_lesson_read_ip", 240, 10 * 60, "ip")
 POLICIES["try_lesson_answer_ip"] = RateLimitPolicy("try_lesson_answer_ip", 120, 10 * 60, "ip")
 POLICIES["try_lesson_answer_token"] = RateLimitPolicy("try_lesson_answer_token", 40, 24 * 60 * 60, "try-token")
 POLICIES["try_lesson_claim_ip"] = RateLimitPolicy("try_lesson_claim_ip", 30, 15 * 60, "ip")
@@ -703,8 +708,16 @@ def _limit(request: Request, policy_key: str, raw: str) -> None:
 
 
 def _address(request: Request) -> str:
+    """The visitor's address for IPv4, its /64 for IPv6 (one household can hold many IPv6 addresses)."""
     settings = request.app.state.settings
-    return client_ip(request, trust_proxy_headers=settings.trust_proxy_headers, proxy_secret=settings.abuse_hash_secret)
+    address = client_ip(request, trust_proxy_headers=settings.trust_proxy_headers, proxy_secret=settings.abuse_hash_secret)
+    try:
+        parsed = ipaddress.ip_address(address)
+    except ValueError:
+        return address
+    if parsed.version == 6:
+        return str(ipaddress.ip_network(f"{parsed}/64", strict=False))
+    return str(parsed)
 
 
 def _safe(call):
@@ -724,6 +737,7 @@ def start_try_lesson(body: TryLessonStartRequest, request: Request, response: Re
     service = _service(request)
     address = _address(request)
     _limit(request, "try_lesson_start_ip", address)
+    _limit(request, "try_lesson_start_global", "all")
     _private(response)
     settings = request.app.state.settings
     result = _safe(lambda: service.start(body.level, body.lang, opaque_subject(settings.abuse_hash_secret, "ip", address)))
@@ -735,6 +749,8 @@ def start_try_lesson(body: TryLessonStartRequest, request: Request, response: Re
             summary="Resume the visitor's free lesson")
 def get_try_lesson(request: Request, response: Response, token: TokenHeader = None) -> dict:
     service = _service(request)
+    # Public, and each read locks the attempt row, so it has its own IP limit (security review L3).
+    _limit(request, "try_lesson_read_ip", _address(request))
     _private(response)
     return _safe(lambda: service.state(token))
 

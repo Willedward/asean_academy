@@ -194,6 +194,43 @@ def test_rate_limits(tmp_path):
     assert statuses[-1] == 429 and statuses[0] == 200
 
 
+def test_reads_and_starts_are_limited_per_ipv6_network_and_overall(tmp_path, monkeypatch):
+    from dataclasses import replace
+
+    from learning_api.abuse import POLICIES
+
+    # Resuming is public, so it has its own IP limit (review L3).
+    monkeypatch.setitem(POLICIES, "try_lesson_read_ip", replace(POLICIES["try_lesson_read_ip"], limit=2))
+    app = _app(tmp_path, rate_limits_enabled=True)
+    token = _start(app, "sec3").json()["token"]
+    reads = [request(app, "GET", "/api/v1/try-lesson", headers={TOKEN_HEADER: token}).status_code
+             for _ in range(3)]
+    assert reads == [200, 200, 429]
+
+    # Every address in one IPv6 /64 shares the start limit (review L4).
+    app = _app(tmp_path, rate_limits_enabled=True, trust_proxy_headers=True)
+    codes = [
+        request(app, "POST", "/api/v1/try-lesson/start", json={"level": "sec3"},
+                headers={"x-forwarded-for": f"2001:db8:1:2::{n:x}"}).status_code
+        for n in range(1, 14)
+    ]
+    assert codes[:12] == [201] * 12 and codes[12] == 429
+    other = request(app, "POST", "/api/v1/try-lesson/start", json={"level": "sec3"},
+                    headers={"x-forwarded-for": "2001:db8:1:3::1"})
+    assert other.status_code == 201
+
+    # And one daily cap for everyone.
+    monkeypatch.setitem(POLICIES, "try_lesson_start_global",
+                        replace(POLICIES["try_lesson_start_global"], limit=2))
+    app = _app(tmp_path, rate_limits_enabled=True, trust_proxy_headers=True)
+    capped = [
+        request(app, "POST", "/api/v1/try-lesson/start", json={"level": "sec3"},
+                headers={"x-forwarded-for": f"198.51.100.{n}"}).status_code
+        for n in range(1, 4)
+    ]
+    assert capped == [201, 201, 429]
+
+
 def test_claim_adds_the_lesson_to_the_new_students_progress_once(tmp_path):
     app = _app(tmp_path)
     token = _start(app, "sec1", "id").json()["token"]
