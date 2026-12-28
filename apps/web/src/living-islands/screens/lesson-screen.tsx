@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 
 import type { Stage } from "../art/hornbill-art";
 import { Blocks } from "../components/blocks";
+import { isMistakesSection } from "@/lib/reading-layout";
 import { HornbillPortrait } from "../components/hornbills";
 import type { ContentBlock, Lesson, LessonSection } from "../content/types";
 import { checkAnswer, readsAs } from "../lib/answer-check";
@@ -78,7 +79,8 @@ const L = {
     tone === "ok" ? "border-[#17796f]" : tone === "practice" ? "" : "border-[#e4e1d8]", pad && "px-[22px] py-4"),
   h2: `m-0 ${TITLE_F} text-[22px]`,
   chip: (bg: string) => cx("inline-flex items-center gap-1.5 rounded-full px-2.5 py-[3px] text-[12px] font-extrabold text-[#0f3d40] [&_svg]:h-[14px] [&_svg]:w-[14px]", bg),
-  text: "text-[16px] leading-[1.6] max-w-[68ch]",
+  /** lesson text (28 Dec 2026 reading layout): about 70 characters a line, 1.7 line height */
+  text: "text-[16px] leading-[1.7] max-w-[70ch]",
   prompt: "rounded-[0.75rem] border-l-[3px] border-[#1b7f88] bg-[#fbfaf7] px-3.5 py-2.5",
 };
 /* phase 19: phone and tablet */
@@ -87,7 +89,7 @@ const LC = {
   strip: "flex flex-none flex-col gap-1.5 border-b border-[#e4e1d8] bg-[#fffaf0] px-3 pb-2 pt-2",
   stones: `-mx-3 flex gap-1.5 overflow-x-auto px-3 pb-1 [scrollbar-width:thin] ${SCROLL_HINT}`,
   stone: "flex min-h-[44px] flex-none cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-[#e4e1d8] bg-white py-1 pl-1 pr-3 text-left text-[13px] font-extrabold text-[#0f3d40] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#0f3d40]",
-  main: "flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-3 pb-10 pt-3 scroll-smooth motion-reduce:scroll-auto [&>*]:mx-auto [&>*]:w-full [&>*]:max-w-[760px]",
+  main: "flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-2.5 pb-10 pt-3 scroll-smooth motion-reduce:scroll-auto [&>*]:mx-auto [&>*]:w-full [&>*]:max-w-[760px]",
 };
 const QFB = "min-h-[22px] rounded-[12px] p-0 text-[14px] font-extrabold";
 const CHIP_BG: Record<string, string> = { worked_example: "bg-[#e6f0ef]", active_recall: "bg-[#fdf0d5]", summary: "bg-[#e5f2ee]" };
@@ -258,7 +260,7 @@ function LessonInner({ lesson, position, count, plannedTitle, islandLabel, stage
         <div className="flex items-center gap-2.5 rounded-[0.75rem] bg-[#e6f0ef] px-3 py-2.5">{!focus && <span className="h-11 w-11 flex-none overflow-hidden rounded-full bg-white [&_svg]:mx-auto [&_svg]:block"><HornbillPortrait stage={stage} size={42} mood={dn ? "happy" : "calm"} /></span>}<span className="text-[13px]" role="status">{tip}</span></div>
       </nav>}
 
-      <div className={compact ? LC.main : cx("absolute bottom-0 top-6 flex flex-col gap-4 overflow-y-auto pb-10 pl-0 pr-3 pt-0 scroll-smooth motion-reduce:scroll-auto", tutorS ? "left-6 right-[520px]" : "left-[336px] right-6")} ref={mainRef}>
+      <div className={compact ? LC.main : cx("absolute bottom-0 top-6 flex flex-col gap-6 overflow-y-auto pb-10 pl-0 pr-3 pt-0 scroll-smooth motion-reduce:scroll-auto", tutorS ? "left-6 right-[520px]" : "left-[336px] right-6")} ref={mainRef}>
         <header className="flex flex-col gap-1.5 px-1 pb-0 pt-1">
           {!compact && back}
           <span className={L.eye}>Lesson {position} of {count} · about {lesson.minutes} min{lesson.status !== "reviewed" && lesson.status !== "published" && (!live || live.showDraftPill) ? <> · <span className="rounded-[6px] bg-[#f3ead6] px-1.5 py-px normal-case tracking-[0] text-[#4e6667]">draft notes</span></> : null}</span>
@@ -278,16 +280,16 @@ function LessonInner({ lesson, position, count, plannedTitle, islandLabel, stage
         {lesson.sections.map((s) => {
           const ok = !!done[s.stable_key];
           return (
-            <section key={s.stable_key} className={cx(L.lcard(ok ? "ok" : "", !compact), compact && "px-4 py-3.5")} id={`ls-${s.stable_key}`}>
+            <section key={s.stable_key} className={cx(L.lcard(ok ? "ok" : "", !compact), compact && "px-3.5 py-3.5")} id={`ls-${s.stable_key}`}>
               <div className="flex items-center justify-between"><span className={L.chip(CHIP_BG[s.type] ?? "bg-[#f2e6c9]")}>{IC[s.type]}{label(s)}</span>{ok && <span className="text-[13px] font-black text-[#1b7f88]">Done <CheckIcon /></span>}</div>
               <h2 className={L.h2}>{s.title}</h2>
               {s.type === "worked_example" ? (() => {
                 const shown = steps[s.stable_key] ?? 1;
                 return (
                   <>
-                    <div className={L.prompt}><Blocks blocks={s.prompt} className={L.text} /></div>
+                    <div className={L.prompt}><Blocks blocks={s.prompt} className={L.text} lesson /></div>
                     <ol className="m-0 flex list-none flex-col gap-2 p-0">
-                      {s.steps.slice(0, shown).map((st, k) => <li key={k} className="flex animate-[li-pin_.3s_ease-out] items-start gap-2.5 rounded-[0.75rem] border border-[#e4e1d8] bg-white px-3 py-2 motion-reduce:animate-none"><span className="flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full bg-[#1b7f88] text-[13px] font-black text-white">{k + 1}</span><div className="min-w-0 flex-1"><Blocks blocks={st.content} className={L.text} /></div></li>)}
+                      {s.steps.slice(0, shown).map((st, k) => <li key={k} className="flex animate-[li-pin_.3s_ease-out] items-start gap-2.5 rounded-[0.75rem] border border-[#e4e1d8] bg-white px-3 py-2 motion-reduce:animate-none"><span className="flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full bg-[#1b7f88] text-[13px] font-black text-white">{k + 1}</span><div className="min-w-0 flex-1"><Blocks blocks={st.content} className={L.text} lesson /></div></li>)}
                     </ol>
                     {shown < s.steps.length
                       ? <button className={kb("s", false, "self-start")} type="button" onClick={() => setSteps((x) => ({ ...x, [s.stable_key]: shown + 1 }))}>Show step {shown + 1} of {s.steps.length}</button>
@@ -303,7 +305,7 @@ function LessonInner({ lesson, position, count, plannedTitle, islandLabel, stage
                 const setVal = (val: string) => setRecall((x) => ({ ...x, [s.stable_key]: { ...r, val, msg: undefined } }));
                 return (
                   <>
-                    <div className={L.prompt}><Blocks blocks={s.prompt} className={L.text} /></div>
+                    <div className={L.prompt}><Blocks blocks={s.prompt} className={L.text} lesson /></div>
                     {r.ok ? <div className="flex flex-wrap items-center gap-3"><div className={cx(QFB, "min-w-0 flex-1 border-l-[3px] border-[#17796f] pl-3 text-[#17796f]")}><Blocks blocks={s.feedback ?? r.feedback ?? []} /></div>{!live && <button className={P.ask} type="button" aria-pressed={tutor === s.stable_key} onClick={() => { if (planGate("tutor")) return; openTutor(s.stable_key); }}>{free ? <TutorLockLabel /> : "AI tutor"}</button>}</div> : (
                       <div className="flex flex-col gap-2">
                         <input className={cx("rounded-[0.75rem] border-[1.5px] bg-white px-3.5 py-2.5 text-[22px] font-extrabold tracking-[.02em] text-[#0f3d40] focus:border-[#1b7f88] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#f2a93b]", r.tries > 0 && !r.ok && !r.msg?.startsWith("Type") ? "border-[#b5462d]" : "border-[#d6d2c6]")} type="text" id={id} aria-invalid={(r.tries > 0 && !r.ok) || undefined} aria-describedby={`${id}-msg`} autoComplete="off" spellCheck={false} placeholder="Type your answer" aria-label="Your answer"
@@ -323,7 +325,7 @@ function LessonInner({ lesson, position, count, plannedTitle, islandLabel, stage
                 );
               })() : (
                 <>
-                  <Blocks blocks={s.blocks} className={L.text} />
+                  <Blocks blocks={s.blocks} className={L.text} lesson mistakes={isMistakesSection(s.title)} />
                   {ok
                     ? <button className={cx("cursor-pointer self-start px-0 py-0.5 text-[13px] font-extrabold text-[#4e6667] underline", compact && "min-h-[44px]")} type="button" onClick={() => notDone(s.stable_key)}>Mark as not done</button>
                     : <button className={kb("", false, "self-start")} type="button" onClick={() => got(s.stable_key)}>Got it</button>}

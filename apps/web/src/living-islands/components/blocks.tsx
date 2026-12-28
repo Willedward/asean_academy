@@ -1,5 +1,6 @@
 import { createContext, Fragment, lazy, Suspense, useContext } from "react";
 
+import { ReadingBlocks } from "@/components/reading-blocks";
 import type { ContentBlock } from "../content/types";
 import { tidyBlocks } from "../lib/maths-text";
 
@@ -11,6 +12,9 @@ import { tidyBlocks } from "../lib/maths-text";
  * F-050 (2 Dec 2026): KaTeX (about 262 kB raw) loads only when a run really has maths. A run of plain text is drawn
  * here as text (exactly what MathContent draws for text blocks), and a run with maths shows its plain text and LaTeX
  * source while MathContent arrives. In Next.js the import() is its own chunk; in the one-file preview it is inline.
+ * Reading layout (28 Dec 2026): lesson notes pass `lesson`, and are drawn as paragraphs of lines with bold labels
+ * (components/reading-blocks.tsx); `mistakes` adds one card per "Mistake N". Question text (practice, checkpoints,
+ * mocks, the tutor) does not pass `lesson` and is drawn exactly as before.
  * ---------------------------------------------------------------------------------------------- */
 
 export type AssetResolver = (key: string) => { src: string; alt: string } | null;
@@ -33,8 +37,38 @@ function PlainRun({ blocks }: { blocks: ContentBlock[] }) {
   ))}</>;
 }
 
-export function Blocks({ blocks, className }: { blocks: ContentBlock[] | undefined; className?: string }) {
-  const asset = useContext(AssetContext);
+/** One run of text and maths: KaTeX when it has maths (loaded on first use), else plain text. */
+function Run({ blocks }: { blocks: ContentBlock[] }) {
+  return blocks.some(isMaths) ? <Suspense fallback={<PlainRun blocks={blocks} />}><MathContent blocks={blocks} /></Suspense> : <PlainRun blocks={blocks} />;
+}
+
+function Diagram({ k }: { k: string }) {
+  const a = useContext(AssetContext)(k);
+  return a
+    ? <figure className={FIG}><img className="block h-auto max-h-[300px] w-full object-contain" alt={a.alt} src={a.src} /></figure>
+    : <span className={`${FIG} block text-[13px] text-[#4e6667]`}>Diagram: {k}</span>;
+}
+
+const renderRun = (r: ContentBlock[]) => {
+  const only = r.length === 1 ? r[0] : undefined;
+  return only?.type === "asset_ref" ? <Diagram k={only.asset_key} /> : <Run blocks={r} />;
+};
+
+export function Blocks({ blocks, className, lesson = false, mistakes = false }: {
+  blocks: ContentBlock[] | undefined;
+  className?: string;
+  /** lesson notes: the reading layout (paragraphs, bold labels) */
+  lesson?: boolean;
+  /** with `lesson`: a "Common mistakes" section, one card per mistake */
+  mistakes?: boolean;
+}) {
+  if (lesson) {
+    return (
+      <div className={`li-blocks li-reading ${className ?? ""}`}>
+        <ReadingBlocks blocks={tidyBlocks(blocks ?? [])} mistakes={mistakes} render={renderRun} />
+      </div>
+    );
+  }
   /* split at diagrams so each run of text and maths stays one MathContent */
   const runs: (ContentBlock[] | { key: string })[] = [];
   for (const b of tidyBlocks(blocks ?? [])) {
@@ -47,13 +81,7 @@ export function Blocks({ blocks, className }: { blocks: ContentBlock[] | undefin
   }
   return (
     <div className={`li-blocks whitespace-pre-line ${className ?? ""}`}>
-      {runs.map((r, i) => {
-        if (Array.isArray(r)) return <Fragment key={i}>{r.some(isMaths) ? <Suspense fallback={<PlainRun blocks={r} />}><MathContent blocks={r} /></Suspense> : <PlainRun blocks={r} />}</Fragment>;
-        const a = asset(r.key);
-        return a
-          ? <figure key={i} className={FIG}><img className="block h-auto max-h-[300px] w-full object-contain" alt={a.alt} src={a.src} /></figure>
-          : <span key={i} className={`${FIG} block text-[13px] text-[#4e6667]`}>Diagram: {r.key}</span>;
-      })}
+      {runs.map((r, i) => (Array.isArray(r) ? <Run key={i} blocks={r} /> : <Diagram key={i} k={r.key} />))}
     </div>
   );
 }
