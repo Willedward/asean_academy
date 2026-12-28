@@ -49,7 +49,10 @@ function Diagram({ k }: { k: string }) {
     : <span className={`${FIG} block text-[13px] text-[#4e6667]`}>Diagram: {k}</span>;
 }
 
-const renderRun = (r: ContentBlock[]) => (r.length === 1 && r[0]!.type === "asset_ref" ? <Diagram k={r[0]!.asset_key} /> : <Run blocks={r} />);
+const renderRun = (r: ContentBlock[]) => {
+  const only = r.length === 1 ? r[0] : undefined;
+  return only?.type === "asset_ref" ? <Diagram k={only.asset_key} /> : <Run blocks={r} />;
+};
 
 export function Blocks({ blocks, className, lesson = false, mistakes = false }: {
   blocks: ContentBlock[] | undefined;
