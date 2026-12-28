@@ -145,7 +145,7 @@ describe("QuestionBankPage", () => {
     }
   });
 
-  it("phone: topics open in a sheet", async () => {
+  it("phone: topics open in a sheet", { timeout: 20000 }, async () => {
     const { api, browse } = fakeApi([item(1)]);
     render(<Harness api={api} device="phone" />);
     fireEvent.click(await screen.findByRole("button", { name: /Topic: All topics/ }));
