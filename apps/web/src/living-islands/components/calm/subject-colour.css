@@ -1,0 +1,61 @@
+/* ------------------------------------------------------------------------------------------------
+ * Subject colours (bolder subjects round, 28 Dec 2026). Each subject's page gets its own soft colour instead of cream:
+ * Maths sea teal, English harbour coral, GAT amber. Cream stays for calm places (lessons, tests, mocks, "All").
+ *
+ * The steps come from Radix Colors v3 (https://github.com/radix-ui/colors, MIT licence:
+ * "Copyright (c) 2021-2022 Modulz, Copyright (c) 2022-Present WorkOS", as in the repo LICENSE file), which gives
+ * every step one job: 3 = page, 4 = tinted card and sky, 5 = sea, 6 = hairline, 11 = coloured text. The dark values
+ * are the matching dark scale. Teal for Maths, Tomato for English, Orange for GAT.
+ *
+ * How it switches on: a page root carries data-subj="maths" | "english" | "gat". The page layer that holds it
+ * (section[data-layer], or a data-calm section such as GAT) picks the colour up with :has(), so the whole page is painted, not just the content box.
+ * Cards that should be tinted carry data-tint. Text stays the app ink (#0f3d40), at least 4.5 to 1 on every step used.
+ * Unlayered, so it beats the Tailwind utilities (bg-[#fffaf0]) and the calm cream in look.css.
+ * ---------------------------------------------------------------------------------------------- */
+
+:is([data-subj="maths"], [data-ui="study"]:is([data-layer], [data-calm]):has([data-subj="maths"])) {
+  --s-page: #e0f8f3; --s-sky: #ccf3ea; --s-sea: #b8eae0; --s-sea2: #a1ded2; --s-line: #a1ded2; --s-acc: #12a594; --s-text: #00705f;
+}
+:is([data-subj="english"], [data-ui="study"]:is([data-layer], [data-calm]):has([data-subj="english"])) {
+  --s-page: #feebe7; --s-sky: #ffdcd3; --s-sea: #ffcdc2; --s-sea2: #fdbdaf; --s-line: #fdbdaf; --s-acc: #e54d2e; --s-text: #b02a10;
+}
+:is([data-subj="gat"], [data-ui="study"]:is([data-layer], [data-calm]):has([data-subj="gat"]), section[aria-label="GAT practice"]:has([data-subj="gat"])) {
+  --s-page: #ffefd6; --s-sky: #ffdfb5; --s-sea: #ffd19a; --s-sea2: #ffc182; --s-line: #ffc182; --s-acc: #f76b15; --s-text: #a33e00;
+}
+:root[data-theme=dark] :is([data-subj="maths"], [data-ui="study"]:is([data-layer], [data-calm]):has([data-subj="maths"])) {
+  --s-page: #0d2d2a; --s-sky: #023b37; --s-sea: #084843; --s-sea2: #145750; --s-line: #145750; --s-acc: #12a594; --s-text: #0bd8b6;
+}
+:root[data-theme=dark] :is([data-subj="english"], [data-ui="study"]:is([data-layer], [data-calm]):has([data-subj="english"])) {
+  --s-page: #2a1613; --s-sky: #391714; --s-sea: #4e1511; --s-sea2: #6e2920; --s-line: #6e2920; --s-acc: #e54d2e; --s-text: #ff977d;
+}
+:root[data-theme=dark] :is([data-subj="gat"], [data-ui="study"]:is([data-layer], [data-calm]):has([data-subj="gat"]), section[aria-label="GAT practice"]:has([data-subj="gat"])) {
+  --s-page: #2a1c0d; --s-sky: #331e0b; --s-sea: #462100; --s-sea2: #66350c; --s-line: #66350c; --s-acc: #f76b15; --s-text: #ffa057;
+}
+
+/* the page itself */
+[data-ui="study"]:is([data-layer], [data-calm]):has([data-subj]),
+[data-calm][data-subj],
+[data-subj][data-subj-page],
+section[aria-label="GAT practice"]:has([data-subj="gat"]) { background: var(--s-page); }
+
+/* hairlines inside a subject page take the subject's line colour (still 1px) */
+[data-subj] { --calm-line: var(--s-line); }
+[data-subj] [class*="border-[#e4e1d8]"]:not(button, a) { border-color: var(--s-line); }
+
+/* tinted cards: a few per page, so not every card is white */
+[data-subj] [data-tint] { background-color: var(--s-sky) !important; border-color: var(--s-line) !important; }
+[data-subj] [data-tint] [class*="bg-white"]:not(button, a) { background-color: rgb(255 255 255 / 0.7); }
+:root[data-theme=dark] [data-subj] [data-tint] [class*="bg-white"]:not(button, a) { background-color: rgb(0 0 0 / 0.18); }
+
+/* the full-width scene at the top of the page (components/calm/subject-scene.tsx SubjectHero) */
+.ns-hero-sky { background: linear-gradient(var(--s-sky), var(--s-page)); }
+.ns-hero-sea { background: var(--s-sea); }
+.ns-hero-sea::before {
+  /* a soft wave along the top of the sea (one 120 x 10 wave, repeated) */
+  content: ""; position: absolute; left: 0; right: 0; top: -9px; height: 10px; background: var(--s-sea);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cpath d='M0 10V6C20 6 25 1 45 1S70 6 90 6 110 3 120 6V10Z'/%3E%3C/svg%3E") 0 0 / 120px 10px repeat-x;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cpath d='M0 10V6C20 6 25 1 45 1S70 6 90 6 110 3 120 6V10Z'/%3E%3C/svg%3E") 0 0 / 120px 10px repeat-x;
+}
+.ns-hero .wave { animation: ns-scene-drift 9s ease-in-out infinite alternate; }
+@keyframes ns-scene-drift { to { transform: translateX(-14px); } }
+@media (prefers-reduced-motion: reduce) { .ns-hero .wave { animation: none; } }
