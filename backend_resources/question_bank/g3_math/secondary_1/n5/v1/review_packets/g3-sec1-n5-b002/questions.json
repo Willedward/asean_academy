@@ -324,7 +324,7 @@
     "difficulty": 1,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -506,9 +506,9 @@
       ],
       "created_at": "2026-10-12T09:00:00Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-14T15:32:28.320586Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -810,7 +810,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -989,9 +989,9 @@
       ],
       "created_at": "2026-10-12T09:00:00Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-14T15:32:28.320586Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -1007,7 +1007,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -1189,9 +1189,9 @@
       ],
       "created_at": "2026-10-12T09:00:00Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-14T15:32:28.320586Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -1313,7 +1313,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -1412,9 +1412,9 @@
       ],
       "created_at": "2026-10-12T09:00:00Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-14T15:32:28.320586Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -1430,7 +1430,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -1529,9 +1529,9 @@
       ],
       "created_at": "2026-10-12T09:00:00Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-14T15:32:28.320586Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -1629,7 +1629,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "n5-l2-012",
     "bank_key": "g3-sec1-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1640,7 +1640,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -1649,7 +1649,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A rectangular garden has length (x + 3) metres and width x metres. Write its perimeter in simplest form."
+            "text": "A rectangular garden has length (x + 3) metres and width x metres. Write an expression for its perimeter."
           }
         ],
         "marks": 2,
@@ -1658,15 +1658,15 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "4x+6",
-          "canonical_latex": "4x+6",
+          "canonical_expression": "2*(x+3)+2*x",
+          "canonical_latex": "2(x+3)+2x",
           "variables": [
             "x"
           ],
           "domain_constraints": [],
           "accepted_equivalents": [],
           "checker_config": {
-            "form": "simplified_fraction"
+            "form": "any"
           }
         },
         "hints": [
@@ -1684,11 +1684,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Start by writing: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2(x+3)+2x"
+                "text": "Add the lengths of all four sides: two lengths and two widths."
               }
             ]
           }
@@ -1698,8 +1694,12 @@
             "position": 1,
             "content": [
               {
+                "type": "text",
+                "text": "Add the four sides."
+              },
+              {
                 "type": "display_math",
-                "latex": "2(x+3)+2x"
+                "latex": "(x+3)+x+(x+3)+x"
               }
             ],
             "mark_type": "M",
@@ -1710,7 +1710,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "4x+6"
+                "latex": "2(x+3)+2x"
               }
             ],
             "mark_type": "A",
@@ -1778,7 +1778,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "4(4)+6"
+                "latex": "2(4+3)+2(4)"
               }
             ],
             "mark_type": "M",
@@ -1811,14 +1811,14 @@
       ],
       "created_at": "2026-10-12T09:00:00Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-14T15:32:28.320586Z",
-      "reviewed_by": "NextScholar content review",
+      "reviewed_at": null,
+      "reviewed_by": null,
       "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "n5-l4-007",
     "bank_key": "g3-sec1-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1829,7 +1829,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -1838,7 +1838,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Plan A charges S$18 plus S$0.08 per message. Plan B charges S$25 plus S$0.03 per message. Write, in simplest form, an expression in dollars for the cost of Plan A minus the cost of Plan B for m messages."
+            "text": "Plan A charges $18 plus $0.08 per message. Plan B charges $25 plus $0.03 per message. Write, in simplest form, an expression in dollars for the cost of Plan A minus the cost of Plan B for m messages."
           }
         ],
         "marks": 3,
@@ -2007,9 +2007,9 @@
       ],
       "created_at": "2026-10-12T09:00:00Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-14T15:32:28.320586Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -2891,7 +2891,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -3074,9 +3074,9 @@
       ],
       "created_at": "2026-10-12T09:00:00Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-14T15:32:28.320586Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -3092,7 +3092,7 @@
     "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -3275,9 +3275,9 @@
       ],
       "created_at": "2026-10-12T09:00:00Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-14T15:32:28.320586Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -3482,7 +3482,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -3672,9 +3672,9 @@
       ],
       "created_at": "2026-10-12T09:00:00Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-14T15:32:28.320586Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -3690,7 +3690,7 @@
     "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -3873,9 +3873,9 @@
       ],
       "created_at": "2026-10-12T09:00:00Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-14T15:32:28.320586Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -4080,7 +4080,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -4279,9 +4279,9 @@
       ],
       "created_at": "2026-10-12T09:00:00Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-14T15:32:28.320586Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -4297,7 +4297,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "published",
+    "status": "draft",
     "stem": [],
     "parts": [
       {
@@ -4520,9 +4520,9 @@
       ],
       "created_at": "2026-10-12T09:00:00Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": "2026-12-14T15:32:28.320586Z",
-      "reviewed_by": "NextScholar content review",
-      "review_notes": "Subject and editorial approvals are recorded in Content review."
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   }
 ]

@@ -1,7 +1,7 @@
 [
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n5-l5-006",
     "bank_key": "g3-sec1-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -102,7 +102,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find, in its simplest form, an expression for the total cost in cents of 5 pens and 4 notebooks."
+            "text": "Write an expression for the total cost in cents of 5 pens and 4 notebooks."
           }
         ],
         "marks": 2,
@@ -111,15 +111,15 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "17*x-80",
-          "canonical_latex": "17x-80",
+          "canonical_expression": "5*x+4*(3*x-20)",
+          "canonical_latex": "5x+4(3x-20)",
           "variables": [
             "x"
           ],
           "domain_constraints": [],
           "accepted_equivalents": [],
           "checker_config": {
-            "form": "expanded"
+            "form": "any"
           }
         },
         "hints": [
@@ -145,7 +145,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Expand the bracket, then collect like terms."
+                "text": "Put brackets around your answer to (a) before multiplying it by 4."
               }
             ]
           }
@@ -155,8 +155,24 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "5x+4(3x-20)=5x+12x-80"
+                "type": "text",
+                "text": "5 pens cost "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5x"
+              },
+              {
+                "type": "text",
+                "text": " cents and 4 notebooks cost "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4(3x-20)"
+              },
+              {
+                "type": "text",
+                "text": " cents."
               }
             ],
             "mark_type": "M",
@@ -167,7 +183,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "17x-80"
+                "latex": "5x+4(3x-20)"
               }
             ],
             "mark_type": "A",
@@ -237,7 +253,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "17(60)-80=940"
+                "latex": "5(60)+4(3(60)-20)=300+640=940"
               }
             ],
             "mark_type": "M",

@@ -154,6 +154,24 @@ this way, so ``,`` and ``.`` are interchangeable. Digits are never grouped: 400 
 written 400000, so ``400,000`` reads as 400 and ``48 400`` is a format error."""
 _GROUPED_DIGITS = re.compile(r"\d{1,3}(?:[, ]\d{3})+(?:[.,]\d+)?|\d{1,3}(?:\.\d{3}){2,}(?:,\d+)?")
 GROUPING_MESSAGE = "Write the number without spaces or commas between the digits, for example 400000."
+_SPACE_OR_COMMA_GROUPS = re.compile(r"(?P<whole>\d{1,3}(?:[, ]\d{3})+)(?P<decimals>[.,]\d+)?")
+_SINGLE_COMMA_GROUP = re.compile(r"(?<![\d.,])(?P<number>[1-9]\d{0,2},\d{3})(?![\d.,])")
+"""``12,000``: one comma before exactly three digits. It reads as the decimal 12.000, which stays
+right when that is the answer; when it is not, the learner probably grouped 12000."""
+
+
+def _grouping_message(number: str) -> str:
+    return f"Did you mean {number}? Type numbers without spaces or commas."
+
+
+def _ungrouped(text: str) -> str:
+    """The number a grouped numeral such as ``12 000`` or ``1.250.000,5`` was meant to be."""
+
+    if match := _SPACE_OR_COMMA_GROUPS.fullmatch(text):
+        whole = match["whole"].replace(",", "").replace(" ", "")
+        return whole + (match["decimals"] or "").replace(",", ".")
+    whole, _, decimals = text.partition(",")
+    return whole.replace(".", "") + (f".{decimals}" if decimals else "")
 
 
 @dataclass(frozen=True)
@@ -221,7 +239,7 @@ def _read_number(text: str, *, allow_percent: bool = True) -> _Number:
     if _DECIMAL_COMMA.fullmatch(cleaned):
         cleaned = cleaned.replace(",", ".")
     elif _GROUPED_DIGITS.fullmatch(cleaned):
-        raise AnswerFormatError(GROUPING_MESSAGE)
+        raise AnswerFormatError(_grouping_message(("-" if sign < 0 else "") + _ungrouped(cleaned)))
     number = _unsigned_number(cleaned)
     return _Number(sign * number.value * scale, number.digits)
 
@@ -380,7 +398,33 @@ def _learner_number(spec: NumericResponse, answer: str, units: tuple[str, ...]) 
         return _numeric_answer(answer, _ANY_UNIT)
 
 
+_VARIABLE_PREFIX = re.compile(r"(?P<letter>[A-Za-z]) ?= ?(?P<value>[^=]+)")
+"""``x = 6``: a single answer written as the value of one letter. Only the letter and ``=`` are
+dropped; anything else around the value is read exactly as before."""
+
+
+def _without_variable(answer: str, variables: list[str] | tuple[str, ...] = ()) -> str:
+    """Drop a leading ``x =`` when the letter is the question's variable, or any one letter
+    when the question declares none. Any other answer is returned unchanged."""
+
+    match = _VARIABLE_PREFIX.fullmatch(_normalise(answer))
+    if match is None:
+        return answer
+    letter = match["letter"]
+    if variables and letter not in variables and letter.lower() not in variables:
+        return answer
+    return match["value"]
+
+
 def _check_numeric(spec: NumericResponse, answer: str) -> bool:
+    answer = _without_variable(answer)
+    correct = _numeric_matches(spec, answer)
+    if not correct and (match := _SINGLE_COMMA_GROUP.search(_normalise(answer))):
+        raise AnswerFormatError(_grouping_message(match["number"].replace(",", "")))
+    return correct
+
+
+def _numeric_matches(spec: NumericResponse, answer: str) -> bool:
     units = _unit_spellings(spec)
     actual = _learner_number(spec, answer, units)
     expected = _configured(_numeric_answer, spec.canonical_answer, units).value
@@ -461,6 +505,15 @@ def _ordered_values(value: str) -> list[Fraction]:
     if separator not in cleaned:
         raise AnswerFormatError("Separate the ordered values with commas or inequality signs.")
     return [_fraction(item) for item in cleaned.split(separator)]
+
+
+_COMMA_BEFORE_DIGIT = re.compile(r"\d,\d")
+LIST_COMMA_MESSAGE = (
+    "A comma can also be a decimal point, so put a space after each comma between values, "
+    "for example (2, 4), and write decimals with a point, such as 0.5."
+)
+"""``2,4`` could be the pair 2 and 4 or the decimal 2.4. When splitting at every comma gives the
+wrong number of values, the learner is asked to write ``(2, 4)`` rather than being marked."""
 
 
 RELATION = re.compile(r"^\s*(.+?)\s*(<=|>=|<|>|=)\s*(.+?)\s*$")
@@ -1162,8 +1215,42 @@ def _read_exact(text: str) -> ExactValue:
     return _evaluate_exact(_parse_expression(text, frozenset(), exact=True))
 
 
+_EXACT_UNITS: tuple[str, ...] = tuple(
+    sorted(
+        {
+            spelling
+            for symbol, stem in (("mm", "millimet"), ("cm", "centimet"), ("m", "met"), ("km", "kilomet"))
+            for family in (_length(symbol, stem), _power(symbol, stem, 2), _power(symbol, stem, 3))
+            for spelling in family
+        },
+        key=len,
+        reverse=True,
+    )
+)
+"""Units that may follow an exact answer with pi, such as ``12\u03c0 cm\u00b2``. These answers are
+lengths, areas or volumes, so only those units are read; ``12\u03c0 kg`` and ``5\u221a2 cm`` are still
+format errors."""
+
+
+def _read_exact_with_unit(text: str) -> ExactValue:
+    try:
+        return _read_exact(text)
+    except AnswerFormatError:
+        cleaned = _normalise(text)
+        if "\u03c0" not in cleaned and "pi" not in cleaned.lower():
+            raise
+        for unit in _EXACT_UNITS:
+            match = re.fullmatch(rf"(.+?) ?{re.escape(unit)}", cleaned, re.IGNORECASE)
+            if match is not None:
+                try:
+                    return _read_exact(match.group(1))
+                except AnswerFormatError:
+                    continue
+        raise
+
+
 def _check_exact_surd(spec: AlgebraicResponse, answer: str) -> bool:
-    value = _read_exact(answer)
+    value = _read_exact_with_unit(_without_variable(answer, spec.variables))
     return any(
         _exact_equivalent(value, _configured(_read_exact, target))
         for target in (spec.canonical_expression, *spec.accepted_equivalents)
@@ -1541,6 +1628,8 @@ def _check_expression(spec: AlgebraicResponse, answer: str) -> bool:
             _configured(_fraction, str(value)) for value in json.loads(spec.canonical_expression)
         ]
         actual = _ordered_values(answer)
+        if len(actual) != len(expected) and _COMMA_BEFORE_DIGIT.search(_normalise(answer)):
+            raise AnswerFormatError(LIST_COMMA_MESSAGE)
         order = spec.checker_config["order"]
         correctly_ordered = actual == sorted(actual, reverse=order == "descending")
         return actual == expected and correctly_ordered
