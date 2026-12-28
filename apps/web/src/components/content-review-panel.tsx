@@ -410,7 +410,7 @@ export function ReviewerPreview({
     return (
       <article className="space-y-5 rounded-2xl border border-teal-200 bg-teal-50/40 p-5">
         <div>
-          <p className="m-0 text-sm font-semibold uppercase text-teal-700">
+          <p className="m-0 text-sm font-semibold text-teal-700">
             English reviewer preview · Difficulty {question.difficulty} ·
             Outcome {question.outcome_code} · {label(question.exposure_pool)}
           </p>
@@ -495,7 +495,7 @@ export function ReviewerPreview({
     const lesson = content as unknown as ReviewEnglishLesson;
     return (
       <article className="space-y-5 rounded-2xl border bg-slate-50 p-5">
-        <p className="m-0 text-sm font-semibold uppercase text-teal-700">
+        <p className="m-0 text-sm font-semibold text-teal-700">
           {lesson.lesson_code} · {lesson.outcome_code} ·{" "}
           {lesson.estimated_minutes} minutes
         </p>
@@ -506,7 +506,7 @@ export function ReviewerPreview({
             className="rounded-xl border bg-white p-4"
             key={section.position}
           >
-            <p className="m-0 text-xs font-semibold uppercase text-teal-700">
+            <p className="m-0 text-xs font-semibold text-teal-700">
               {section.position}. {label(section.section_type)}
             </p>
             <h4 className="font-bold">{section.title}</h4>
@@ -531,7 +531,7 @@ export function ReviewerPreview({
     return (
       <article className="space-y-5 rounded-2xl border border-teal-200 bg-teal-50/40 p-5">
         <div>
-          <p className="m-0 text-sm font-semibold uppercase text-teal-700">
+          <p className="m-0 text-sm font-semibold text-teal-700">
             {preview.content_kind === "english_checkpoint_form"
               ? `English checkpoint form · ${form.module_code}`
               : `English assessment form · ${label(form.form_type ?? "assessment")}`}{" "}
@@ -573,7 +573,7 @@ export function ReviewerPreview({
     const passage = content as unknown as ReviewEnglishPassage;
     return (
       <article className="space-y-4 rounded-2xl border bg-slate-50 p-5">
-        <p className="m-0 text-sm font-semibold uppercase text-teal-700">
+        <p className="m-0 text-sm font-semibold text-teal-700">
           English passage · {label(passage.text_type)} · revision{" "}
           {passage.revision}
         </p>
@@ -593,7 +593,7 @@ export function ReviewerPreview({
     return (
       <article className="space-y-5 rounded-2xl border border-teal-200 bg-teal-50/40 p-5">
         <div>
-          <p className="m-0 text-sm font-semibold uppercase text-teal-700">
+          <p className="m-0 text-sm font-semibold text-teal-700">
             Reviewer preview · Difficulty {question.difficulty} · Outcome{" "}
             {question.primary_outcome} · {question.total_marks} marks
           </p>
@@ -628,7 +628,7 @@ export function ReviewerPreview({
               />
             </div>
             <div className="rounded-xl border bg-white p-4">
-              <p className="m-0 text-xs font-semibold uppercase text-teal-700">
+              <p className="m-0 text-xs font-semibold text-teal-700">
                 Canonical answer
               </p>
               <code>{canonicalAnswer(part.response)}</code>
@@ -679,7 +679,7 @@ export function ReviewerPreview({
     return (
       <article className="space-y-5 rounded-2xl border border-amber-200 bg-amber-50/40 p-5">
         <div>
-          <p className="m-0 text-sm font-semibold uppercase text-amber-800">
+          <p className="m-0 text-sm font-semibold text-amber-800">
             AI tutor calibration grounding · {grounding.topic_code} · revision{" "}
             {grounding.revision}
           </p>
@@ -700,7 +700,7 @@ export function ReviewerPreview({
                   className="space-y-3 rounded-xl border bg-white p-4"
                   key={section.section_key}
                 >
-                  <p className="m-0 text-xs font-semibold uppercase text-teal-700">
+                  <p className="m-0 text-xs font-semibold text-teal-700">
                     {label(section.section_type)} · {section.section_key}
                   </p>
                   <h5 className="font-bold">{section.title}</h5>
@@ -754,7 +754,7 @@ export function ReviewerPreview({
             className="rounded-xl border bg-white p-4"
             key={String(section.stable_key)}
           >
-            <p className="text-xs font-semibold uppercase text-teal-700">
+            <p className="text-xs font-semibold text-teal-700">
               {label(String(section.type))}
             </p>
             <h4 className="font-bold">{String(section.title)}</h4>
@@ -804,7 +804,7 @@ export function ReviewerPreview({
   const course = content as unknown as ReviewCourse;
   return (
     <article className="space-y-4 rounded-2xl border bg-slate-50 p-5">
-      <p className="m-0 text-sm font-semibold uppercase text-teal-700">
+      <p className="m-0 text-sm font-semibold text-teal-700">
         {course.school_level.replaceAll("_", " ")} · {course.subject}
       </p>
       <h3 className="text-xl font-bold">{course.title}</h3>
@@ -996,7 +996,7 @@ function BulkReviewSession({
       className="space-y-5 rounded-2xl border-2 border-teal-200 bg-teal-50/50 p-5"
     >
       <div>
-        <p className="m-0 text-xs font-semibold uppercase text-teal-700">
+        <p className="m-0 text-xs font-semibold text-teal-700">
           {scope} review session
         </p>
         <h2 className="mt-1 text-xl font-bold" id="bulk-review-heading">
@@ -1840,7 +1840,7 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="m-0 text-xs font-semibold uppercase text-teal-700">
+                  <p className="m-0 text-xs font-semibold text-teal-700 first-letter:uppercase">
                     {item.content_kind} · {item.stable_key} · revision{" "}
                     {item.revision}
                     {item.batch_id ? ` · ${item.batch_id}` : ""}

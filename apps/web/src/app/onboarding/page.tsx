@@ -192,9 +192,11 @@ export default async function OnboardingPage({
   const addingCourse = currentLearner
     ? hasActiveEnrolment(currentLearner)
     : false;
-  if (addingCourse && !initialCode) redirect("/learn");
+  /* with Living Islands on, a learner who already has a course goes to the new home, not the old /learn page */
+  const learnerHome = livingIslandsUiEnabled() ? "/home" : "/learn";
+  if (addingCourse && !initialCode) redirect(learnerHome);
   const initialDisplayName = currentLearner?.profile.display_name ?? "";
-  const redirectTo = addingCourse ? "/learn" : livingIslandsUiEnabled() ? "/home/readiness" : "/diagnostics";
+  const redirectTo = addingCourse ? learnerHome : livingIslandsUiEnabled() ? "/home/readiness" : "/diagnostics";
 
   if (live) {
     return (

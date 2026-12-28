@@ -16,6 +16,7 @@ import { gatHomeFromApi, gatLiveHomeFromApi } from "@/living-islands/api/gat";
 
 import { pilotDay } from "../pilot-day";
 import { GatHomeApp } from "./gat-home-app";
+import { GatUnavailable } from "./gat-unavailable";
 import { onFreePlan, PlanLockedPage } from "@/components/payments/plan-locked";
 
 export const metadata: Metadata = { title: "GAT" };
@@ -29,11 +30,10 @@ export default async function GatHomePage() {
   // The free plan (paywall on only): this part of the course shows its lock, not an error.
   if (onFreePlan(learner.access)) return <PlanLockedPage feature="gat" />;
 
-  const mode = await learnerGatMode(session);
-  if (!mode) notFound();
-
   let home;
   try {
+    const mode = await learnerGatMode(session, { strict: true });
+    if (!mode) notFound();
     home =
       mode === "live"
         ? gatLiveHomeFromApi(
@@ -51,18 +51,8 @@ export default async function GatHomePage() {
   } catch (error) {
     if (!(error instanceof ServerLearningApiError)) throw error;
     if (error.status === 404) notFound();
-    return (
-      <main id="main-content" className="mx-auto max-w-xl p-8 text-center">
-        <h1 className="text-xl font-bold">We could not open the GAT tests</h1>
-        <p className="mt-2">
-          Your saved answers are safe.{" "}
-          <a className="underline" href="/home">
-            Back to the map
-          </a>
-        </p>
-        <p className="mt-2 text-sm">Reference: {error.requestId}</p>
-      </main>
-    );
+    // The request ID stays in the server logs; learners get a retry, not a code.
+    return <GatUnavailable retryHref="/home/gat" />;
   }
 
   return (

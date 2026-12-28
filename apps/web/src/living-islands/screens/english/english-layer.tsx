@@ -118,7 +118,7 @@ export function EnglishLayer({ start, progress, stage, track = "sec1", onClose, 
       );
     }
     return (
-      <div className={EC.harbour} role="dialog" aria-label={`${view.code} done`} data-li-learn>
+      <div className={EC.harbour} role="dialog" aria-label={`${view.code} done`} data-li-learn data-ui="study" data-calm>
         <div className="mx-auto box-border flex w-full max-w-[620px] flex-col items-center gap-3 px-3 pt-6 pb-6 text-center">
           <HornbillPortrait stage={stage} size={110} mood="happy" />
           <h1 className={`m-0 li-display text-[30px] leading-tight`}>{view.code} done</h1>

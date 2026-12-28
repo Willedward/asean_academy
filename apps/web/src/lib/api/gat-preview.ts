@@ -1,5 +1,5 @@
 import type { components } from "./schema";
-import { ApiRequestError, apiRequestError } from "./errors";
+import { ApiRequestError, apiRequestError, fetchOrOffline } from "./errors";
 
 export type GatSession = components["schemas"]["GatSession"];
 export type GatResult = components["schemas"]["GatResult"];
@@ -39,7 +39,7 @@ async function send<T>(
   body?: unknown,
   key?: string,
 ): Promise<T> {
-  const response = await fetch(`${base}/${path}`, {
+  const response = await fetchOrOffline(`${base}/${path}`, {
     method,
     cache: "no-store",
     headers: {

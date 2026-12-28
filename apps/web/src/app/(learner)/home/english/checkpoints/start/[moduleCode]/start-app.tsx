@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import { createEnglishCheckpointSession } from "@/lib/api/english";
 import { ApiRequestError } from "@/lib/api/errors";
+import { StartNotice } from "@/living-islands/components/start-notice";
 
 import { EnglishFrame } from "../../../english-frame";
 
@@ -55,19 +56,12 @@ function Start({ moduleCode }: { moduleCode: string }) {
     };
   }, [moduleCode, router]);
 
-  return error ? (
-    <div role="alert" className="p-8 text-center">
-      <p className="text-lg font-bold">{error}</p>
-      <a
-        className="underline"
-        href={`/home/english/${encodeURIComponent(moduleCode)}`}
-      >
-        Back to the stop
-      </a>
-    </div>
-  ) : (
-    <p role="status" className="p-8 text-center">
-      Getting your checkpoint ready
-    </p>
+  return (
+    <StartNotice
+      error={error}
+      backHref={`/home/english/${encodeURIComponent(moduleCode)}`}
+      backLabel="Back to the stop"
+      place="absolute inset-0"
+    />
   );
 }

@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date, datetime
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, field_validator
 
 from .contracts import ApiModel
 from .paid_access import AccessView
@@ -14,6 +14,16 @@ from .paid_access import AccessView
 class AcceptInvitationRequest(ApiModel):
     invitation_code: str = Field(min_length=16, max_length=300)
     display_name: str = Field(min_length=1, max_length=80)
+
+    @field_validator("display_name", mode="before")
+    @classmethod
+    def name_not_blank(cls, value: object) -> object:
+        # A name of only spaces would be stored as "" and break the profile check.
+        if isinstance(value, str):
+            value = value.strip()
+            if not value:
+                raise ValueError("Type your name.")
+        return value
 
 
 class ProfileResponse(ApiModel):

@@ -600,8 +600,13 @@ def english_route_review_selection(
         )
     )
     form_modules = [form.module_code for form in forms]
-    if len(forms) != 20 or any(form_modules.count(f"E{index}") != 2 for index in range(10)):
-        raise ValueError("The route reviewer packet requires two checkpoints for every E0–E9 module")
+    module_codes = [module.module_code for module in catalogue.modules]
+    if len(forms) != 2 * len(module_codes) or any(
+        form_modules.count(code) != 2 for code in module_codes
+    ):
+        raise ValueError(
+            "The route reviewer packet requires two checkpoints for every catalogue module"
+        )
 
     lesson_question_keys = {
         key for lesson in lessons for section in lesson.sections for key in section.question_keys

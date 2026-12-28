@@ -131,7 +131,9 @@ test("a learner works through a practice paper in the new UI: wrong, hint, right
 
   expect({ wrongDone, hintDone, solutionDone, resumeDone }).toEqual({ wrongDone: true, hintDone: true, solutionDone: true, resumeDone: true });
   /* the paper score, then back to the map */
-  await expect(page.getByText(/\d+ \/ \d+ marks/).first()).toBeVisible();
+  /* the session's own summary: "9 of 10 right", with the marks in the Accuracy tile (#854) */
+  await expect(page.getByRole("heading", { name: /^\d+ of \d+ right$/ })).toBeVisible();
+  await expect(page.getByText(/\d+ of \d+ marks/).first()).toBeVisible();
   await expect(page.getByText(/Review · (Tomorrow|In \d+ days)/).first()).toBeVisible();
   await page.screenshot({ path: "test-results/living-islands-practice.png" });
   await page.getByRole("button", { name: "Back to the island" }).click();

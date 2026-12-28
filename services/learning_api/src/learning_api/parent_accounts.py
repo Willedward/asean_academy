@@ -16,8 +16,10 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import Response
 from psycopg import sql
 from psycopg.rows import dict_row
-from pydantic import Field
+from psycopg.types.json import Jsonb
+from pydantic import Field, field_validator
 
+from .admin_repository import audit_event_type_exists
 from .contracts import ApiModel
 from .conventions import current_request_id
 from .db import connect
@@ -106,6 +108,9 @@ EXPORT_TABLES: dict[str, tuple[tuple[str, ...], str]] = {
     "guardian_deletion_requests": (("note", "status", "created_at", "closed_at"), "guardian_id = %(g)s"),
     # Plan and payment status. Payer contact details only when the requester is that payer.
     "payment_access_grants": (("tier", "starts_at", "ends_at", "revoked_at", "created_at"), ""),
+    # The child's own choices: starred bank questions and the study reminder setting.
+    "learner_saved_questions": (("question_key", "saved_at"), ""),
+    "study_reminders": (("enabled", "remind_at", "last_sent_on", "updated_at"), ""),
 }
 # Tables with a student_id that a download deliberately leaves out: request keys, link codes,
 # internal cost and job records, and admin-only rows. A new table must be put in one list or the other.
@@ -117,6 +122,8 @@ EXPORT_EXCLUDED = frozenset({
     "guardian_link_codes", "maths_mock_start_keys", "payment_requests", "payment_test_entitlements",
     "payment_test_orders", "tutor_route_decisions", "tutor_usage_daily", "tutor_usage_events",
     "tutor_usage_monthly", "tutor_usage_reservations",
+    # A browser's push keys (auth_secret) and a free lesson's token and claim-code hashes never leave.
+    "push_subscriptions", "guest_lesson_attempts",
 })
 EXPORT_EXCLUDED_PARTS = ("idempotency", "_keys", "rate_limit")
 
@@ -133,8 +140,17 @@ class LinkCodeResponse(ApiModel):
 
 
 class LinkRequest(ApiModel):
-    code: str = Field(min_length=8, max_length=20)
+    # No minimum length: a short code gets the same "wrong or expired" answer as any other bad code.
+    code: str = Field(min_length=1, max_length=40)
     display_name: str = Field(min_length=1, max_length=80)
+
+    @field_validator("display_name")
+    @classmethod
+    def tidy_name(cls, value: str) -> str:
+        name = " ".join(value.split())
+        if not name:  # Only spaces: refuse it here, before the database check fails with a 500.
+            raise ValueError("Type your name.")
+        return name
 
 
 class ChildProgress(ApiModel):
@@ -170,6 +186,23 @@ class ChildSummary(ApiModel):
 
 class ChildrenResponse(ApiModel):
     children: list[ChildSummary]
+    # Who is signed in, so the page can say so before a child's account tries to link (a shared family phone).
+    # Filled on the page's first load; other answers leave them as they are.
+    signed_in_email: str | None = None
+    can_link: bool = True
+
+
+class LinkedParent(ApiModel):
+    display_name: str | None
+    linked_at: datetime
+
+
+class ParentLinkStatus(ApiModel):
+    """For the child: when their unused code ends (codes are kept only as hashes, so not the code itself), and
+    which parents are linked."""
+
+    code_expires_at: datetime | None
+    parents: list[LinkedParent]
 
 
 class ConsentChange(ApiModel):
@@ -182,7 +215,8 @@ class DeletionRequestBody(ApiModel):
 
 class DeletionRequestRecord(ApiModel):
     request_id: UUID
-    student_id: UUID
+    # Null once the account is deleted; the request stays on record.
+    student_id: UUID | None
     student_email: str | None
     student_name: str | None
     guardian_email: str | None
@@ -200,7 +234,11 @@ class DeletionRequestClose(ApiModel):
 
 
 def _digest(code: str) -> str:
-    return hashlib.sha256(code.replace("-", "").strip().upper().encode()).hexdigest()
+    # Parents type codes with spaces, without dashes, or without the "NS-" start.
+    tidy = "".join(code.replace("-", "").split()).upper()
+    if len(tidy) == 8:
+        tidy = f"NS{tidy}"
+    return hashlib.sha256(tidy.encode()).hexdigest()
 
 
 def new_code() -> str:
@@ -251,10 +289,31 @@ class ParentRepository:
         row = connection.execute("select role::text as role from profiles where id = %s", (user_id,)).fetchone()
         return row["role"] if row else None
 
+    def account(self, learner) -> dict:
+        with self._connect() as connection:
+            role = self._role(connection, learner.learner_id)
+        return {"signed_in_email": learner.email, "can_link": role in (None, "guardian")}
+
+    def link_status(self, student_id: str) -> dict:
+        with self._connect() as connection:
+            code = connection.execute(
+                """select max(expires_at) as expires_at from guardian_link_codes
+                   where student_id = %s and used_at is null and expires_at > now()""",
+                (student_id,),
+            ).fetchone()
+            parents = connection.execute(
+                """select p.display_name, l.linked_at from guardian_links l left join profiles p on p.id = l.guardian_id
+                   where l.student_id = %s and l.unlinked_at is null order by l.linked_at""",
+                (student_id,),
+            ).fetchall()
+        return {"code_expires_at": code["expires_at"], "parents": parents}
+
     def create_code(self, student_id: str) -> dict:
         with self._connect() as connection:
             if self._role(connection, student_id) != "student":
                 raise ParentError("student_required", "Only a student account can share a parent code.", 403)
+            # One request at a time per child, so a double tap can't leave two live codes.
+            connection.execute("select pg_advisory_xact_lock(hashtextextended(%s, 0))", (f"parent-code:{student_id}",))
             connection.execute(
                 "update guardian_link_codes set expires_at = now() where student_id = %s and used_at is null "
                 "and expires_at > now()",
@@ -287,7 +346,7 @@ class ParentRepository:
             connection.execute(
                 """insert into profiles (id, email, role, display_name) values (%s, %s, 'guardian', %s)
                    on conflict (id) do update set display_name = excluded.display_name, updated_at = now()""",
-                (guardian.learner_id, guardian.email.strip().casefold(), " ".join(body.display_name.split())),
+                (guardian.learner_id, guardian.email.strip().casefold(), body.display_name),
             )
             connection.execute(
                 """insert into guardian_links (guardian_id, student_id) values (%s, %s)
@@ -298,10 +357,35 @@ class ParentRepository:
                 "update guardian_link_codes set used_at = now(), used_by = %s where id = %s",
                 (guardian.learner_id, row["id"]),
             )
-            # Learning data is required, so linking records it as agreed. Every other switch starts off.
-            if not self._consents(connection, str(row["student_id"]))["learning"]:
-                self._record(connection, str(row["student_id"]), guardian.learner_id, {"learning": True}, request_id)
+            # Learning data is required, so linking records it as agreed. Every other switch starts off,
+            # except the AI tutor when a parent already agreed to it on the pay form (see _paid_tutor_agreement).
+            student_id = str(row["student_id"])
+            if not self._consents(connection, student_id)["learning"]:
+                self._record(connection, student_id, guardian.learner_id, {"learning": True}, request_id)
+            if not self._has_choice(connection, student_id, "aiTutor") and self._paid_tutor_agreement(connection, student_id):
+                self._record(connection, student_id, guardian.learner_id, {"aiTutor": True}, request_id)
         return self.children(guardian.learner_id)
+
+    def _has_choice(self, connection, student_id: str, key: str) -> bool:
+        return connection.execute(
+            "select 1 from guardian_consent_events where student_id = %s and consent_key = %s limit 1",
+            (student_id, key),
+        ).fetchone() is not None
+
+    def _paid_tutor_agreement(self, connection, student_id: str) -> bool:
+        """True when a parent sent an approved payment for this child through the pay form and ticked the
+        AI tutor box on it (payment_requests.agreed_tutor). The tick is required only for the tutor tier, so a
+        practice-only payment without it does not count. Payments staff record by hand have created_by set and
+        no such box, so they don't count either. Without this, linking a parent turned the paid-for tutor off."""
+        return connection.execute(
+            """select 1 from payment_requests
+               where (student_id = %(s)s or (student_id is null and child_email =
+                      (select lower(btrim(email)) from profiles where id = %(s)s)))
+                 and status = 'approved' and created_by is null and submitted_at is not null
+                 and agreed_tutor
+               limit 1""",
+            {"s": student_id},
+        ).fetchone() is not None
 
     def _consents(self, connection, student_id: str) -> dict[str, bool]:
         rows = connection.execute(
@@ -459,14 +543,24 @@ class ParentRepository:
             ).fetchall()
         return {"requests": rows}
 
-    def close_request(self, request_id: UUID, status: str) -> None:
+    def close_request(self, request_id: UUID, status: str, administrator_id: str, audit_request_id: str) -> None:
         with self._connect() as connection:
-            if connection.execute(
-                "update guardian_deletion_requests set status = %s, closed_at = now() where id = %s and status = 'open' "
-                "returning id",
+            row = connection.execute(
+                # A closed request keeps only what shows it was handled: the note and the guardian link
+                # (and so the guardian's email) go (security review L7, 28 Dec 2026).
+                "update guardian_deletion_requests set status = %s, closed_at = now(), note = null, guardian_id = null "
+                "where id = %s and status = 'open' returning id, student_id",
                 (status, request_id),
-            ).fetchone() is None:
+            ).fetchone()
+            if row is None:
                 raise ParentError("deletion_request_not_found", "No open request with that id.", 404)
+            if audit_event_type_exists(connection, "deletion_request_closed"):
+                connection.execute(
+                    """insert into beta_audit_events (event_type, actor_user_id, target_user_id, request_id, metadata)
+                       values ('deletion_request_closed', %s, %s, %s, %s)""",
+                    (administrator_id, row["student_id"], audit_request_id,
+                     Jsonb({"deletion_request_id": str(row["id"]), "status": status})),
+                )
 
 
 router = APIRouter(prefix="/api/v1", tags=["parents"])
@@ -486,6 +580,12 @@ def _safe(call):
         raise HTTPException(exc.status, detail={"code": exc.code, "message": str(exc)}) from exc
 
 
+@router.get("/me/parent-link", operation_id="getParentLinkStatus", response_model=ParentLinkStatus,
+            summary="When this student's unused parent code ends, and which parents are linked")
+def parent_link_status(request: Request, learner: LearnerDependency) -> ParentLinkStatus:
+    return _safe(lambda: _repository(request).link_status(learner.learner_id))
+
+
 @router.post("/me/parent-link-code", operation_id="createParentLinkCode", response_model=LinkCodeResponse,
              summary="A one-time code, valid for 24 hours, that a parent enters to link to this student")
 def create_parent_link_code(request: Request, learner: LearnerDependency) -> LinkCodeResponse:
@@ -501,7 +601,8 @@ def link_parent(body: LinkRequest, request: Request, learner: LearnerDependency)
 @router.get("/parent/children", operation_id="listParentChildren", response_model=ChildrenResponse,
             summary="The signed-in parent's linked children, with progress and consent")
 def list_children(request: Request, learner: LearnerDependency) -> ChildrenResponse:
-    return _safe(lambda: _repository(request).children(learner.learner_id))
+    repository = _repository(request)
+    return _safe(lambda: {**repository.children(learner.learner_id), **repository.account(learner)})
 
 
 @router.put("/parent/children/{student_id}/consents", operation_id="setChildConsents", response_model=ChildrenResponse,
@@ -542,8 +643,8 @@ def list_deletion_requests(request: Request, administrator: AdminLearnerDependen
 def close_deletion_request(request_id: UUID, body: DeletionRequestClose, request: Request,
                            administrator: AdminLearnerDependency,
                            _rate_limit: AdminWriteRateLimitDependency) -> Response:
-    del administrator
-    _safe(lambda: _repository(request).close_request(request_id, body.status))
+    _safe(lambda: _repository(request).close_request(request_id, body.status, administrator.learner_id,
+                                                     current_request_id(request)))
     return Response(status_code=204)
 
 

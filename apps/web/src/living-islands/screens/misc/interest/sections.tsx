@@ -15,6 +15,7 @@ import { MapScreen, PaperScreen, ReportScreen } from "./mockups";
 import { CT, JoinButton, Label, QUIET, SeaLine, V, WRAP, accent } from "./calm-ui";
 import { GatPuzzle, HornbillFlag, ScreenCrop, Sticker } from "./stickers";
 import { HERO_CSS, useHeroMotion } from "./landing-motion";
+import { FREE_LESSON, useFreeLesson } from "./free-lesson";
 
 export type Lang = "en" | "id";
 export type T = (en: string, id: string) => string;
@@ -77,6 +78,7 @@ function PhoneTopStickers({ lang }: { lang: Lang }) {
 export function Hero({ t, lang, full, onJoin, onCheck }: { t: T; lang: Lang; full: boolean; onJoin: () => void; onCheck: () => void }) {
   const box = useRef<HTMLElement>(null);
   useHeroMotion(box);
+  const free = useFreeLesson();
   return (
     <section ref={box} className="ns-hero relative overflow-hidden bg-[#fffaf0] pt-4 text-[#0f3d40] in-[.in-desk]:pt-6" aria-labelledby="inHeroH">
       <style>{HERO_CSS}</style>
@@ -91,7 +93,7 @@ export function Hero({ t, lang, full, onJoin, onCheck }: { t: T; lang: Lang; ful
           <p className={`${CT.lead} max-w-[44ch] ${MUTED}`}>{t("Maths, English and GAT practice for Secondary 3 entry, made by ASEAN scholars at NUS, as a game your child wants to open.", "Latihan matematika, bahasa Inggris, dan GAT untuk masuk Secondary 3, buatan penerima Beasiswa ASEAN di NUS, dikemas seperti game, jadi anak Anda senang membukanya.")}</p>
           <div className="flex flex-col items-center gap-2 pt-1">
             <JoinButton onClick={onJoin}>{t("Join the list", "Daftar sekarang")}</JoinButton>
-            <button type="button" className={QUIET} onClick={onCheck}>{t("or try the free 15-minute maths check", "atau coba cek matematika gratis 15 menit")}</button>
+            <button type="button" className={QUIET} onClick={onCheck}>{free ? t(FREE_LESSON.quiet.en, FREE_LESSON.quiet.id) : t("or try the free 15-minute maths check", "atau coba cek matematika gratis 15 menit")}</button>
           </div>
           <p className={`${CT.small} m-0 max-w-[46ch] ${MUTED}`}>{t("Secondary 3 entry: for children now in SMP kelas 8 or 9, born 2 Jan 2011 to 1 Jan 2014. Secondary 1 entry is coming later.", "Masuk Secondary 3: untuk anak yang sekarang di SMP kelas 8 atau 9, lahir 2 Jan 2011 sampai 1 Jan 2014. Jalur Secondary 1 menyusul.")}</p>
         </div>
@@ -106,10 +108,12 @@ export function Hero({ t, lang, full, onJoin, onCheck }: { t: T; lang: Lang; ful
 }
 
 /* ---------------- how the early version works (used by sections-v4.tsx) ---------------- */
-export function stepItems(t: T, lang: Lang): [string, ReactNode][] {
+export function stepItems(t: T, lang: Lang, free = false): [string, ReactNode][] {
   return [
     [t("Join the list", "Gabung daftar tunggu"), t("Leave your WhatsApp number. The one-page checklist comes straight away.", "Tinggalkan nomor WhatsApp Anda. Daftar periksa satu halaman langsung dikirim.")],
-    [t("Try the free maths check", "Coba cek matematika gratis"), t("15 minutes, 12 questions, no account needed.", "15 menit, 12 soal, tanpa perlu akun.")],
+    free
+      ? [t(FREE_LESSON.button.en, FREE_LESSON.button.id), t(FREE_LESSON.stepLine.en, FREE_LESSON.stepLine.id)]
+      : [t("Try the free maths check", "Coba cek matematika gratis"), t("15 minutes, 12 questions, no account needed.", "15 menit, 12 soal, tanpa perlu akun.")],
     [t("Start on Island 1", "Mulai di Pulau 1"), <>{t("When the early version opens in ", "Saat versi awal dibuka pada ")}<V v={PH.month[lang]} />{t(", your child gets an invite.", ", anak Anda mendapat undangan.")}</>],
   ];
 }

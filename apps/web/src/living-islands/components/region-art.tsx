@@ -141,7 +141,7 @@ const EnglishArt = memo(function EnglishArt({ places }: { places: MapPlace[] }) 
       {places.map((p, k) => {
         if (p.kind === "module") {
           const i = places.filter((q, j) => q.kind === "module" && j < k).length, m = p.module, [x, y] = ENGLISH_STOP_ART[i]!.p;
-          const sub = m.soon ? "coming soon" : m.state === "done" ? "Learned" : m.state === "current" ? `lesson ${m.onLesson ?? 1} of ${m.lessons}` : `${m.lessons} lessons`;
+          const sub = m.soon ? "coming soon" : m.state === "done" ? "Learned" : m.state === "current" ? `lesson ${m.onLesson ?? 1} of ${m.lessons}` : `${m.lessons} lesson${m.lessons === 1 ? "" : "s"}`;
           return (
             <g key={m.code}>
               <g className={`li-isle${m.soon ? " is-lock" : ""}`} dangerouslySetInnerHTML={html(ENGLISH_STOP_BODY[i]!)} />

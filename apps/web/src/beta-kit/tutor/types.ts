@@ -27,7 +27,8 @@ export type TutorNotice =
   | { kind: "quota_low"; remaining: number; resetsAt: string }
   | { kind: "out_for_today"; resetsAt: string | null }
   | { kind: "offline"; requestId?: string }
-  | { kind: "rate_limited"; requestId?: string }
+  /** retryAfterSeconds: the server's wait, which is up to the whole 10 minute window, not "a few seconds". */
+  | { kind: "rate_limited"; requestId?: string; retryAfterSeconds?: number }
   | { kind: "session_expired" }
   | { kind: "closed" }
   | { kind: "unavailable_question" }

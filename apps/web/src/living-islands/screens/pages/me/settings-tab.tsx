@@ -15,6 +15,7 @@ import { leagueStore, useLeague, useLeagueAccess } from "../../league/league-sto
 import { accessLine, showsMe } from "../../league/league-rules";
 import { Avatar, NameSheet } from "../../league/league-screen";
 import { useLiveData } from "../../../api/live-data";
+import { ApiRequestError } from "@/lib/api/errors";
 
 const FLD = "flex flex-col gap-1 text-[13px] font-extrabold text-ns-ink";
 const FIELD = "rounded-[12px] border-2 border-[#e2d5b8] bg-white px-[10px] py-2 text-[15px] text-ns-ink";
@@ -53,13 +54,19 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
   const hornbill = useHornbillName();
   const [birdName, setBirdName] = useState(hornbill);
   const [saving, setSaving] = useState<"" | "saving" | "saved" | "error">("");
+  /* the server's reason when it refuses a name ("Use 1 to 24 letters and spaces only."): trying again would never work */
+  const [refused, setRefused] = useState<string | null>(null);
   const save = async (change: { hornbillName?: string; testMonth?: string }) => {
     if (!live) return;
     setSaving("saving");
-    try { await live.savePreferences(change); setSaving("saved"); } catch { setSaving("error"); }
+    setRefused(null);
+    try { await live.savePreferences(change); setSaving("saved"); } catch (e) {
+      setSaving("error");
+      if (e instanceof ApiRequestError && e.status === 422 && e.code.startsWith("hornbill_name_")) setRefused(e.message);
+    }
   };
   const setTest = (m: string) => { studentStore.setTestMonth(m); void save({ testMonth: m }); };
-  const savedLine = saving === "saving" ? "Saving..." : saving === "saved" ? "Saved." : saving === "error" ? "Could not save. Try again." : null;
+  const savedLine = saving === "saving" ? "Saving..." : saving === "saved" ? "Saved." : saving === "error" ? refused ?? "Could not save. Try again." : null;
   const [delOpen, setDelOpen] = useState(false);
   const parentState = useParentStore();
   const [delText, setDelText] = useState("");
@@ -162,27 +169,80 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
   );
 }
 
-/** A one-time code the student gives a parent, who enters it on the parent page to link. */
-function ParentCodeRow() {
-  const [code, setCode] = useState<{ code: string; expires_at: string } | null>(null);
+/** A one-time code the student gives a parent, who enters it on the parent page to link. The server keeps codes
+ * only as hashes, so this device remembers the code it was shown and shows it again while it is still the live one. */
+const CODE_KEY = "ns-parent-code";
+type ParentCode = { code: string; expires_at: string };
+type LinkStatus = { code_expires_at: string | null; parents: { display_name: string | null; linked_at: string }[] };
+
+const sameMoment = (a: string, b: string) => Math.abs(Date.parse(a) - Date.parse(b)) < 1000;
+const until = (iso: string) => new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
+
+function keptCode(): ParentCode | null {
+  try {
+    const kept = JSON.parse(window.localStorage.getItem(CODE_KEY) ?? "null") as ParentCode | null;
+    return kept && typeof kept.code === "string" && typeof kept.expires_at === "string" ? kept : null;
+  } catch { return null; }
+}
+
+export function ParentCodeRow() {
+  const [code, setCode] = useState<ParentCode | null>(null);
+  // A live code this device can't show (made on another device, or before this change): only its end time is known.
+  const [earlier, setEarlier] = useState<string | null>(null);
+  const [parents, setParents] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const sending = useRef(false);
+
+  useEffect(() => {
+    let gone = false;
+    fetch("/api/v1/me/parent-link", { cache: "no-store", headers: { Accept: "application/json" } })
+      .then((response) => (response.ok ? response.json() as Promise<LinkStatus> : null))
+      .then((status) => {
+        if (gone || !status) return;
+        setParents(status.parents.map((parent) => parent.display_name ?? "your parent"));
+        const kept = keptCode();
+        if (status.code_expires_at && kept && sameMoment(kept.expires_at, status.code_expires_at)) setCode(kept);
+        else {
+          if (kept) window.localStorage.removeItem(CODE_KEY);
+          setEarlier(status.code_expires_at);
+        }
+      })
+      .catch(() => {});
+    return () => { gone = true; };
+  }, []);
+
   const share = async () => {
+    // A double tap made two live codes; only one request at a time.
+    if (sending.current) return;
+    sending.current = true;
+    setBusy(true);
     setError(null);
     try {
       const response = await fetch("/api/v1/me/parent-link-code", { method: "POST", cache: "no-store", headers: { Accept: "application/json" } });
       if (!response.ok) throw new Error("No code right now. Try again in a moment.");
-      setCode(await response.json());
+      const made = await response.json() as ParentCode;
+      setCode(made);
+      setEarlier(null);
+      try { window.localStorage.setItem(CODE_KEY, JSON.stringify(made)); } catch { /* Private mode: shown until reload. */ }
     } catch (caught) { setError(caught instanceof Error ? caught.message : String(caught)); }
+    finally { sending.current = false; setBusy(false); }
   };
+  const linked = parents.length ? `Linked to ${parents.join(" and ")}. ` : "";
+  const replaces = code || earlier ? " A new code ends the one you have now." : "";
   return (
     <div className={REP}>
       <div>
         <b className="text-[15px] text-ns-ink">Your parent</b>
         <span className={small("text-[13px]", "block")}>
-          {code ? <>Ask your parent to open <b>/parent</b> on this site and enter <b className="tracking-wide">{code.code}</b>. It works once, for 24 hours.</> : error ?? "Share a code so your parent can see your progress."}
+          {error ?? (code
+            ? <>{linked}Ask your parent to open <b>{window.location.origin}/parent</b> and enter <b className="tracking-wide">{code.code}</b>. It works once, until {until(code.expires_at)}.{replaces}</>
+            : earlier
+              ? <>{linked}You made a code earlier that works until {until(earlier)}.{replaces}</>
+              : `${linked}Share a code so ${parents.length ? "another parent" : "your parent"} can see your progress.`)}
         </span>
       </div>
-      <button className={kb("g")} type="button" onClick={() => void share()}>{code ? "New code" : "Share a code"}</button>
+      <button className={kb("g")} type="button" disabled={busy} onClick={() => void share()}>{code || earlier ? "New code" : "Share a code"}</button>
     </div>
   );
 }

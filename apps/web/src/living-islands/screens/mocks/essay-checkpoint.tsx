@@ -33,8 +33,8 @@ import { useFocusLook } from "../../lib/look";
 
 export type EssayLevel = EssayTrack;
 export const ESSAY_MINUTES = 30;
-/** The sample feedback (demo) opens in the E9 ("Write Under Time") essay view. */
-const FEEDBACK_STOP = "E9";
+/** The sample feedback (demo) opens in the E6 ("Essay Writing") essay view. */
+const FEEDBACK_STOP = "E6";
 
 type View = "intro" | "choose" | "write" | "confirm" | "waiting" | "feedback";
 

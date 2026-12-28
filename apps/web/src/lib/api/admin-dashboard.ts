@@ -1,5 +1,5 @@
 import type { components } from "./schema";
-import { ApiRequestError, apiRequestError } from "./errors";
+import { ApiRequestError, apiRequestError, fetchOrOffline } from "./errors";
 
 export type Overview = components["schemas"]["AdminAnalyticsOverviewResponse"];
 export type Students = components["schemas"]["AdminStudentListResponse"];
@@ -76,7 +76,7 @@ export async function adminRequest<T>(
   body?: unknown,
   method = "POST",
 ): Promise<T> {
-  const response = await fetch(`/api/v1/admin/${path}`, {
+  const response = await fetchOrOffline(`/api/v1/admin/${path}`, {
     method: body === undefined ? "GET" : method,
     cache: "no-store",
     headers: {
@@ -86,6 +86,8 @@ export async function adminRequest<T>(
     },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
+  // Some staff actions answer 204 with no body when they succeed.
+  if (response.status === 204) return undefined as T;
   let data: unknown;
   try {
     data = await response.json();

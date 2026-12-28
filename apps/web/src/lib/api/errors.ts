@@ -39,3 +39,31 @@ export function apiRequestError(error: unknown, status: number): ApiRequestError
     detail?.details ?? null,
   );
 }
+
+export const OFFLINE_MESSAGE =
+  "No internet connection. Check your connection and try again.";
+
+/** The browser could not reach the app at all (offline, or the connection dropped). */
+export class OfflineError extends Error {
+  constructor() {
+    super(OFFLINE_MESSAGE);
+    this.name = "OfflineError";
+  }
+}
+
+/**
+ * fetch, but a dropped connection throws OfflineError with a plain message
+ * instead of the browser's own "Failed to fetch" / "Load failed".
+ */
+export async function fetchOrOffline(
+  input: RequestInfo | URL,
+  init?: RequestInit,
+): Promise<Response> {
+  try {
+    return await fetch(input, init);
+  } catch (caught) {
+    // Network failures are TypeErrors in every browser; aborts are DOMExceptions and pass through.
+    if (caught instanceof TypeError) throw new OfflineError();
+    throw caught;
+  }
+}

@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import json
 import os
+from datetime import datetime
 from uuid import uuid4
 
 import psycopg
 import pytest
 from test_admin import request
 
+from learning_api.account_deletion_repository import PostgresAccountDeletionRepository
 from learning_api.config import Settings
 from learning_api.dependencies import current_learner
 from learning_api.identity import AuthenticatedLearner
@@ -55,7 +57,11 @@ def test_parent_links_with_a_one_time_code(family):
     assert code.startswith("NS-") and code != first
     as_user("parent")
     assert _link(app, first).status_code == 404
-    linked = _link(app, code.lower().replace("-", ""))
+    # A short code gets the same plain answer as any other wrong code (glitch check 25 Dec).
+    short = _link(app, "abc")
+    assert short.status_code == 404 and short.json()["error"]["code"] == "link_code_invalid"
+    # Typed with spaces and without "NS-" still works.
+    linked = _link(app, " ".join(code[3:].lower().replace("-", "")[i : i + 4] for i in (0, 4)))
     assert linked.status_code == 200, linked.text
     (child,) = linked.json()["children"]
     assert child["display_name"] == "Dimas"
@@ -110,6 +116,54 @@ def test_consent_export_and_deletion_request(family):
     assert mine["note"] == "We are moving abroad." and mine["status"] == "open"
     assert request(app, "POST", f"/api/v1/admin/deletion-requests/{mine['request_id']}",
                    json={"status": "done"}).status_code == 204
+    with psycopg.connect(url) as connection:
+        audit = connection.execute(
+            """select actor_user_id, target_user_id, metadata from beta_audit_events
+               where event_type = 'deletion_request_closed' and metadata->>'deletion_request_id' = %s""",
+            (mine["request_id"],),
+        ).fetchall()
+    assert audit == [(users["staff"], child, {"deletion_request_id": mine["request_id"], "status": "done"})]
+    # Closing drops the note and the guardian link; the row still shows it was handled.
+    with psycopg.connect(url) as connection:
+        assert connection.execute(
+            "select note, guardian_id, status from guardian_deletion_requests where id = %s", (mine["request_id"],)
+        ).fetchone() == (None, None, "done")
+
+
+@pytest.mark.postgres
+def test_deleting_the_account_keeps_the_parents_request_marked_done(family):
+    app, users, as_user, url = family
+    as_user("child")
+    code = request(app, "POST", "/api/v1/me/parent-link-code").json()["code"]
+    as_user("parent")
+    _link(app, code)
+    child = users["child"]
+    note = f"Please delete {child}."
+    request(app, "POST", f"/api/v1/parent/children/{child}/deletion-request", json={"note": note})
+    with psycopg.connect(url) as connection:
+        request_id = connection.execute(
+            "select id from guardian_deletion_requests where student_id = %s and status = 'open'", (child,)
+        ).fetchone()[0]
+    repository = PostgresAccountDeletionRepository(url, "synthetic-erasure-secret-32-characters")
+    preview = repository.preview(child)
+    repository.execute(
+        AuthenticatedLearner(str(users["staff"]), "academic_admin"), child,
+        preview_token=preview["preview_token"], confirmation_email=preview["email"],
+        reason="The parent asked for deletion.", request_id="parent-asked",
+    )
+    # The request outlives the account, but keeps no note and no guardian link (no guardian email).
+    with psycopg.connect(url) as connection:
+        kept = connection.execute(
+            "select student_id, guardian_id, status, closed_at is not null, note from guardian_deletion_requests where id = %s",
+            (request_id,),
+        ).fetchall()
+    assert kept == [(None, None, "done", True, None)]
+    as_user("staff")
+    listed = request(app, "GET", "/api/v1/admin/deletion-requests").json()["requests"]
+    (closed,) = [item for item in listed if item["request_id"] == str(request_id)]
+    assert closed["student_id"] is None and closed["guardian_email"] is None and closed["note"] is None
+    assert closed["status"] == "done" and closed["student_email"] is None
+    assert note not in json.dumps(listed)
 
 
 def _tutor_code(app):
@@ -197,3 +251,56 @@ def test_every_student_table_has_an_export_decision(family):
                  if not any(part in table for part in EXPORT_EXCLUDED_PARTS)}
     assert not undecided, f"Add these to EXPORT_TABLES or EXPORT_EXCLUDED: {sorted(undecided)}"
     assert not set(EXPORT_TABLES) & EXPORT_EXCLUDED
+
+
+@pytest.mark.postgres
+def test_child_sees_the_live_code_and_linked_parents(family):
+    app, users, as_user, url = family
+    as_user("child")
+    assert request(app, "GET", "/api/v1/me/parent-link").json() == {"code_expires_at": None, "parents": []}
+    made = request(app, "POST", "/api/v1/me/parent-link-code").json()
+    status = request(app, "GET", "/api/v1/me/parent-link").json()
+    assert status["code_expires_at"] is not None and status["parents"] == []
+    seen, made_at = (datetime.fromisoformat(v.replace("Z", "+00:00")) for v in (status["code_expires_at"], made["expires_at"]))
+    assert abs((seen - made_at).total_seconds()) < 1  # The page matches it to the code it kept.
+    as_user("parent")
+    _link(app, made["code"], name="Ibu Rahma")
+    as_user("child")
+    status = request(app, "GET", "/api/v1/me/parent-link").json()
+    assert status["code_expires_at"] is None  # Used.
+    assert [p["display_name"] for p in status["parents"]] == ["Ibu Rahma"]
+
+
+@pytest.mark.postgres
+def test_two_codes_at_once_leave_one_live(family):
+    from concurrent.futures import ThreadPoolExecutor
+
+    app, users, as_user, url = family
+    as_user("child")
+    with ThreadPoolExecutor(4) as pool:
+        codes = list(pool.map(lambda _: request(app, "POST", "/api/v1/me/parent-link-code").status_code, range(4)))
+    assert codes == [200] * 4
+    with psycopg.connect(url) as connection:
+        live = connection.execute("""select count(*) from guardian_link_codes where student_id = %s
+                                     and used_at is null and expires_at > now()""", (users["child"],)).fetchone()[0]
+    assert live == 1
+
+
+@pytest.mark.postgres
+def test_parent_page_says_who_is_signed_in(family):
+    app, users, as_user, url = family
+    as_user("child")
+    mine = request(app, "GET", "/api/v1/parent/children").json()
+    assert mine["can_link"] is False and mine["signed_in_email"] == f"{users['child']}@example.test"
+    as_user("parent")
+    theirs = request(app, "GET", "/api/v1/parent/children").json()
+    assert theirs["can_link"] is True and theirs["children"] == []
+
+
+@pytest.mark.postgres
+def test_a_parent_name_of_spaces_is_refused(family):
+    app, users, as_user, url = family
+    as_user("child")
+    code = request(app, "POST", "/api/v1/me/parent-link-code").json()["code"]
+    as_user("parent")
+    assert _link(app, code, name="    ").status_code == 422

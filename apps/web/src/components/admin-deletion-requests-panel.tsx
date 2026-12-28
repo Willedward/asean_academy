@@ -43,7 +43,7 @@ export function AdminDeletionRequestsPanel() {
             {r.note ? <p className="m-0 mt-1 text-sm">“{r.note}”</p> : null}
             {r.status === "open" ? (
               <div className="mt-2 flex flex-wrap gap-2">
-                <a className="underline" href={`/admin/students/${r.student_id}`}>Open the student</a>
+                {r.student_id ? <a className="underline" href={`/admin/students/${r.student_id}`}>Open the student</a> : null}
                 <Button onClick={() => void close(r.request_id, "done")} type="button" variant="outline">Mark done</Button>
                 <Button onClick={() => void close(r.request_id, "declined")} type="button" variant="outline">Decline</Button>
               </div>

@@ -6,6 +6,8 @@ import {
   waitFor,
 } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
+import { OFFLINE_MESSAGE } from "@/lib/api/errors";
+
 import { GatPreview } from "./gat-preview";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
@@ -87,7 +89,8 @@ it("retries an ambiguous save with exactly the same key/body and blocks submissi
   vi.stubGlobal("fetch", fetcher);
   render(<GatPreview sessionId="session" />);
   fireEvent.click(await screen.findByRole("radio", { name: "B: Second" }));
-  expect(await screen.findByText("Offline")).toBeVisible();
+  // A dropped connection shows the plain offline message, not the browser's own text.
+  expect(await screen.findByText(OFFLINE_MESSAGE)).toBeVisible();
   expect(screen.getByRole("button", { name: "Finish test" })).toBeDisabled();
   fireEvent.click(screen.getByRole("button", { name: "Retry same save" }));
   await screen.findByText("Saved answers refreshed from the server.");
@@ -172,7 +175,7 @@ it("expired sessions disable edits but allow explicit submission and result reco
   ).toBeDisabled();
   fireEvent.click(screen.getByRole("button", { name: "Finish test" }));
   fireEvent.click(screen.getByRole("button", { name: "Confirm submission" }));
-  await screen.findByText("Connection lost");
+  await screen.findByText(OFFLINE_MESSAGE);
   fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
   expect(
     await screen.findByRole("heading", { name: "Synthetic test result" }),

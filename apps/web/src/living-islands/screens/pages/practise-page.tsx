@@ -19,6 +19,7 @@ import { nextBackLine, useTryAgainCounts } from "../../student-store";
 import { CheckIcon } from "../../components/icons";
 import { PAGE_TITLE, SectionLabel } from "../../components/calm/calm";
 import { useLiveData } from "../../api/live-data";
+import { SubjectHero, type SceneSubject } from "../../components/calm/subject-scene";
 
 /* ------------------------------------------------------------------------------------------------
  * Practise, by subject (prototype v24 pracInner / pickerInner, extended in v25.14 by psChips, psEnglish,
@@ -158,18 +159,24 @@ const CARD_DELAY = ["", "", "[animation-delay:40ms]", "[animation-delay:80ms]", 
 
 /* ---------------- small pieces ---------------- */
 
-function Title({ h, p }: { h: string; p: string }) {
-  if (useCompact()) return (
-    <div className="order-first! flex flex-col gap-1">
-      <h1 className={`${PAGE_TITLE} text-[30px]!`}>{h}</h1>
-      <p className={`m-0 text-[15px] ${MUTED}`}>{p}</p>
-    </div>
-  );
+/** New design item 1 (28 Dec 2026): `scene` adds the subject's drawn band (components/calm/subject-scene.tsx): above the
+ *  title on phone and tablet, in the free space top right on laptop. */
+function Title({ h, p, scene }: { h: string; p: string; scene?: SceneSubject }) {
+  /* bolder subjects (28 Dec 2026): the subject's scene runs the full width of the page, the title sits on its sky */
+  if (useCompact()) {
+    const t = (<><h1 className={`${PAGE_TITLE} text-[30px]!`}>{h}</h1><p className={`m-0 text-[15px] ${MUTED}`}>{p}</p></>);
+    return scene
+      ? <SubjectHero subject={scene} compact className="order-first! -mx-4 -mt-4" innerClassName="flex flex-col gap-1 px-4 pt-5">{t}</SubjectHero>
+      : <div className="order-first! flex flex-col gap-1">{t}</div>;
+  }
   return (
-    <div className="absolute left-10 top-[28px] flex w-[700px] flex-col gap-1">
-      <h1 className={`${PAGE_TITLE} text-[36px]!`}>{h}</h1>
-      <p className={`m-0 max-w-[60ch] whitespace-nowrap text-[16px] ${MUTED}`}>{p}</p>
-    </div>
+    <>
+      {scene && <SubjectHero subject={scene} className="absolute! inset-x-0 top-0 h-[126px]" artClassName="right-10" />}
+      <div className="absolute left-10 top-[20px] z-[1] flex w-[700px] flex-col gap-1">
+        <h1 className={`${PAGE_TITLE} text-[36px]!`}>{h}</h1>
+        <p className={`m-0 max-w-[60ch] whitespace-nowrap text-[16px] ${MUTED}`}>{p}</p>
+      </div>
+    </>
   );
 }
 
@@ -215,6 +222,7 @@ export function PractisePage(props: PageProps & { tab?: string }) {
 
 function PractiseLive({ props, gat }: { props: PageProps & { tab?: string }; gat: boolean }) {
   const options = [
+    { title: "Question bank", detail: "Browse every maths question by topic. Filter by difficulty, search, and save questions for later.", target: "question-bank" },
     { title: "Try again", detail: "Review questions due today, coming back later and cleared.", target: "review-list" },
     { title: "Readiness check", detail: "Take or revisit your Mathematics readiness check.", target: "readiness" },
     { title: "English check", detail: "Take or revisit your English readiness check.", target: "english-readiness" },
@@ -357,7 +365,7 @@ function PractiseSample(props: PageProps & { tab?: string }) {
     : subj === "all" ? toReview(due("all"))
     : !finishedLessons ? "" : mathsDue.length ? toReview(mathsDue.length) : "All caught up for today";
   const status = statusText ? (
-    <p className={compact ? `m-0 text-[15px] font-extrabold text-ns-ink` : "absolute right-10 top-[44px] m-0 max-w-[400px] text-right text-[16px] font-extrabold text-ns-ink"} data-due-line>{statusText}</p>
+    <p className={compact ? `m-0 text-[15px] font-extrabold text-ns-ink` : (subj === "maths" || subj === "english" || subj === "patterns" ? "absolute right-10 top-[142px] z-[2] " : "absolute right-10 top-[44px] ") + "m-0 max-w-[400px] text-right text-[16px] font-extrabold text-ns-ink"} data-due-line>{statusText}</p>
   ) : null;
 
   /* card boxes shared by the subject views (left column review, right column top and bottom, the tiles row) */
@@ -381,7 +389,7 @@ function PractiseSample(props: PageProps & { tab?: string }) {
     if (!finishedLessons) {
       return (
         <>
-          <Title h={PAGE_H} p={REVIEW_SUB} />
+          <Title h={PAGE_H} p={REVIEW_SUB} scene="maths" />
           <div className={`${CARD_BOX} ${P("absolute left-10 top-[190px] w-[620px]")} gap-2.5 px-5 py-4 ${cardIn(2)}`}>
             <h2 className={H2}>Nothing to practise yet</h2>
             <p className={SMALL}>Finish your first lessons on island 1 and they will show up here. Questions you get wrong will come back a few days later.</p>
@@ -395,7 +403,7 @@ function PractiseSample(props: PageProps & { tab?: string }) {
     const rcIsland = rc ? islands[rc.island] : undefined;
     return (
       <>
-        <Title h={PAGE_H} p={REVIEW_SUB} />
+        <Title h={PAGE_H} p={REVIEW_SUB} scene="maths" />
         <div className={prevCard}>
           {head(1, "Review", <>
             {rc ? <button className={`ml-auto min-h-11 cursor-pointer rounded-[12px] border-2 border-[#e2d5b8] bg-white px-3 py-1 ${compact ? "text-[14px]" : "text-[13px]"} font-extrabold text-ns-ink ${FOCUS}`} type="button" aria-expanded={showHow} onClick={() => setShowHow((v) => !v)}>How review works</button> : null}
@@ -424,7 +432,7 @@ function PractiseSample(props: PageProps & { tab?: string }) {
             </>
           )}
         </div>
-        <div className={`${mixCard} gap-2.5 px-5 py-4`} {...SEA}>
+        <div className={`${mixCard} gap-2.5 px-5 py-4`} {...SEA} data-tint="">
           {head(2, "Mixed review", mixedDone ? <span className={BADGE.ok}>Done · new set in 12 h</span> : <span className={BADGE.soft}>9 questions · 9 min</span>)}
           <p className={SMALL}>3 from your latest lesson and 6 from earlier ones across {compact ? (mix.length === 1 ? "your island" : "your islands") : mix.map((x) => short(x.i)).join(", ").replace(/, ([^,]*)$/, " and $1")}, weaker ones first, so older topics don&apos;t fade.</p>
           {/* T4-07: on the laptop the pills and the button share a row, so the button stays inside the card */}
@@ -546,7 +554,7 @@ function PractiseSample(props: PageProps & { tab?: string }) {
     const mixMods = [...done, cur].filter((k, i, a) => a.indexOf(k) === i);
     return (
       <>
-        <Title h={PAGE_H} p="English: words and sentence skills come back after a few days, so they stick." />
+        <Title h={PAGE_H} p="English: words and sentence skills come back after a few days, so they stick." scene="english" />
         <div className={prevCard}>
           {head(1, "Review", <span className={BADGE.due}>{toReview(ENGLISH_DUE_SAMPLE.length)}</span>)}
           <ul className={LIST}>
@@ -559,7 +567,7 @@ function PractiseSample(props: PageProps & { tab?: string }) {
             <button className={kb("g")} type="button" onClick={() => act("english-review-list")}>See the whole list</button>
           </div>
         </div>
-        <div className={`${mixCard} gap-2.5 px-5 py-4`} {...SEA}>
+        <div className={`${mixCard} gap-2.5 px-5 py-4`} {...SEA} data-tint="">
           {head(2, "Word chest", <span className={BADGE.soft}>{toReview(en.wordsDue)}</span>)}
           <p className={SMALL}>{en.wordsMet} words met. Words ready to review come back in new sentences, not as a list.</p>
           <div className={`flex ${compact ? "flex-wrap [&>span]:min-w-[70px] [&>button]:w-full" : ""} items-stretch gap-2 [&>span]:flex [&>span]:flex-1 [&>span]:flex-col [&>span]:items-center [&>span]:rounded-[12px] [&>span]:py-1 [&>span]:text-[13px] [&>span]:font-bold [&>span]:text-[#4e6667] [&_b]:font-[family-name:var(--font-display)] [&_b]:text-[22px] [&_b]:font-semibold [&_b]:leading-[1.1] [&_b]:text-ns-ink`}>
@@ -604,7 +612,7 @@ function PractiseSample(props: PageProps & { tab?: string }) {
     const todo = RULES.filter((r) => !drilled.has(r.id)).slice(0, 3);
     return (
       <>
-        <Title h={PAGE_H} p="GAT: five puzzles a day keeps the rules fresh. Drill a rule, or sit a timed mock." />
+        <Title h={PAGE_H} p="GAT: five puzzles a day keeps the rules fresh. Drill a rule, or sit a timed mock." scene="gat" />
         <GatReviewNote />
         <div className={prevCard}>
           {head(1, GAT_DAILY_NAME, d ? <span className={BADGE.ok}>Done · {got} of 5</span> : <span className={BADGE.soft}>5 puzzles</span>)}
@@ -617,7 +625,7 @@ function PractiseSample(props: PageProps & { tab?: string }) {
             <button className={kb("g")} type="button" onClick={() => act("gat-home")}>How the rules work</button>
           </div>
         </div>
-        <div className={`${mixCard} gap-1.5 px-5 py-3`} {...SEA}>
+        <div className={`${mixCard} gap-1.5 px-5 py-3`} {...SEA} data-tint="">
           {head(2, "Rules to drill", <span className={BADGE.soft}>{todo.length ? `${todo.length} suggested` : "All done"}</span>)}
           <ul className="m-0 flex list-none flex-col gap-1 p-0">
             {todo.length
@@ -726,12 +734,14 @@ function PractiseSample(props: PageProps & { tab?: string }) {
     </>
   );
 
+  /* bolder subjects (28 Dec 2026): the page takes the subject's colour (components/calm/subject-colour.css); All and Full mocks stay cream */
+  const subjKey = subj === "maths" ? "maths" : subj === "english" ? "english" : subj === "patterns" ? "gat" : undefined;
   const body = subj === "english" ? englishView() : subj === "patterns" ? gatView() : subj === "all" ? allView() : subj === "mocks" ? mocksView() : mathsView();
 
   if (compact) return (
     <PageFrame layer="pracL" label="Practise">
       <div className="absolute inset-0 overflow-y-auto overflow-x-hidden" ref={root}>
-        <div key={subj} className="@container mx-auto flex w-full max-w-[720px] flex-col gap-4 px-4 pt-4 pb-24">
+        <div key={subj} data-subj={subjKey} className="@container mx-auto flex w-full max-w-[720px] flex-col gap-4 px-4 pt-4 pb-24">
           {chips}
           {status}
           {/* phase 35: the note after a button is plain (no hornbill). 8 Nov 2026 (Impeccable): it opens in the page flow under the chips, so it never covers the title or a button; it folds away after a few seconds */}
@@ -748,7 +758,7 @@ function PractiseSample(props: PageProps & { tab?: string }) {
   return (
     <PageFrame layer="pracL" label="Practise">
       <div className="absolute inset-0" ref={root}>
-        <div key={subj} className="absolute inset-0">
+        <div key={subj} data-subj={subjKey} className="absolute inset-0">
           {status}
           {body}
           {chips}

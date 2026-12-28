@@ -187,11 +187,31 @@ describe("AdminInvitationsPanel", () => {
 
     render(<AdminInvitationsPanel api={api} />);
     fireEvent.click(await screen.findByRole("button", { name: "Revoke" }));
+    // Revoking can't be undone, so it asks first.
+    expect(api.revokeInvitation).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: /Yes, revoke/ }));
 
     await waitFor(() => {
       expect(api.revokeInvitation).toHaveBeenCalledWith(invitation.invitation_id);
       expect(api.listInvitations).toHaveBeenCalledTimes(2);
     });
+  });
+
+  it("keeps the invitation when staff step back from revoking", async () => {
+    const api = {
+      listInvitations: vi.fn(async () => ({ invitations: [invitation], total: 1 })),
+      getOperationsSummary: vi.fn(async () => summary),
+      listAuditEvents: vi.fn(async () => audit),
+      createInvitation: vi.fn(async () => created),
+      revokeInvitation: vi.fn(async () => ({ ...invitation, status: "revoked" as const })),
+    };
+
+    render(<AdminInvitationsPanel api={api} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Revoke" }));
+    fireEvent.click(screen.getByRole("button", { name: "Keep it" }));
+
+    expect(await screen.findByRole("button", { name: "Revoke" })).toBeTruthy();
+    expect(api.revokeInvitation).not.toHaveBeenCalled();
   });
 
   it("asks for a parent agreement for students, not for adults", async () => {

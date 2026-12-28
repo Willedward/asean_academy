@@ -18,10 +18,10 @@ const STAGE_NAME: Record<string, string> = { orientation: "Orientation", toolkit
 const CARD = "flex flex-col gap-2 rounded-[20px] border-[3px] border-b-[6px] border-ns-dark bg-[#fffaf0] px-4 py-4";
 
 /** The scrolling page all three screens sit on. */
-function Page({ label, children }: { label: string; children: ReactNode }) {
+function Page({ label, calm, children }: { label: string; calm?: boolean; children: ReactNode }) {
   const e = useE(), compact = useCompact();
   return (
-    <div className={e.harbour} role="region" aria-label={label} data-li-learn={compact || undefined}>
+    <div className={e.harbour} role="region" aria-label={label} data-li-learn={compact || undefined} data-ui={calm ? "study" : undefined} data-calm={calm || undefined}>
       <div className={compact ? "mx-auto box-border flex w-full max-w-[760px] flex-col gap-4 px-3 pb-8 pt-3" : "absolute inset-0 box-border flex flex-col gap-4 overflow-y-auto px-8 pb-8 pt-5"}>{children}</div>
     </div>
   );
@@ -39,7 +39,7 @@ export function EnglishModuleLive({ module: m, onBack, onLesson, checkpointHref 
   const next = m.lessons.find((l) => l.ready && !l.done);
   const done = m.lessons.filter((l) => l.done).length;
   return (
-    <Page label={`${m.code} ${m.title}`}>
+    <Page label={`${m.code} ${m.title}`} calm>
       <div className="flex flex-wrap items-center gap-3">
         <button type="button" className={GAME_BACK} onClick={onBack}>‹ Back to harbour</button>
         <span className={E.pill()}>{m.code}</span>
@@ -75,7 +75,7 @@ export function EnglishModuleLive({ module: m, onBack, onLesson, checkpointHref 
           {m.checkpoint && (
             <div className={CARD}>
               <b className={`${TITLE_FONT} text-[20px]`}>Checkpoint</b>
-              <span className={E.small}>{m.checkpoint.questions} questions, no hints. Pass mark {m.checkpoint.passMark}%.</span>
+              <span className={E.small}>{m.checkpoint.questions} {m.checkpoint.questions === 1 ? "question" : "questions"}, no hints. Pass mark {m.checkpoint.passMark}%.</span>
               {m.checkpoint.state === "passed" ? <b className="text-[#17796f]">Passed</b>
                 : m.checkpoint.state === "locked" ? <span className={E.small}>Opens when the lessons are learned.</span>
                 : <a className={kb("", true)} href={checkpointHref}>{m.checkpoint.state === "in_progress" ? "Continue the checkpoint" : "Take the checkpoint"}</a>}
@@ -350,7 +350,7 @@ export function EnglishPaperDone({ right, total, onLesson, onHarbour }: { right:
   return (
     <Page label="Practice finished">
       <div className={`${CARD} m-auto max-w-[520px] items-center px-8 py-8 text-center`}>
-        <h1 className={`m-0 ${TITLE_FONT} text-[28px]`}>Practice finished</h1>
+        <h1 className="m-0 li-display text-[28px] leading-tight">Practice finished</h1>
         <p className="m-0 text-[20px]">{right} of {total} right</p>
         <p className={E.small}>{right < total ? "Read the feedback again in the lesson, then have another go." : "Every question right."}</p>
         <div className="flex flex-wrap justify-center gap-2">
@@ -385,7 +385,7 @@ export function EnglishCheckpointDone({ passed, right, total, moduleCode, onHarb
   return (
     <Page label="Checkpoint result">
       <div className={`${CARD} m-auto max-w-[520px] items-center px-8 py-8 text-center`}>
-        <h1 className={`m-0 ${TITLE_FONT} text-[28px]`}>{passed ? "Checkpoint passed" : "Not passed yet"}</h1>
+        <h1 className="m-0 li-display text-[28px] leading-tight">{passed ? "Checkpoint passed" : "Not passed yet"}</h1>
         <p className="m-0 text-[20px]">{right} of {total} parts right</p>
         <p className={E.small}>{passed ? `${moduleCode} is done.` : "Your lessons stay learned. The next try has different questions."}</p>
         <div className="flex flex-wrap justify-center gap-2">
@@ -415,7 +415,7 @@ export function EnglishCheckIntro({ title, message, facts, canStart, busy, error
     <Page label={title}>
       <div><button type="button" className={GAME_BACK} onClick={onBack}>‹ Back to harbour</button></div>
       <div className={`${CARD} m-auto max-w-[620px] px-8 py-7`}>
-        <h1 className={`m-0 ${TITLE_FONT} text-[28px]`}>{title}</h1>
+        <h1 className="m-0 li-display text-[28px] leading-tight">{title}</h1>
         <p className="m-0 text-[17px] leading-[1.5]">{message}</p>
         {canStart && (
           <ul className="m-0 flex flex-col gap-1 pl-5 text-[16px]">
@@ -455,7 +455,7 @@ export function EnglishTestResult({ composition, name, right, total, pct, band, 
       {composition}
       <div className={`${CARD} items-center px-6 py-6 text-center`}>
         <span className={E.eye}>{name} finished</span>
-        <h1 className={`m-0 ${TITLE_FONT} text-[28px]`}>{right} of {total} parts right</h1>
+        <h1 className="m-0 li-display text-[28px] leading-tight">{right} of {total} parts right</h1>
         {pct !== null && <p className="m-0 text-[18px]">{Math.round(pct)}%{band ? ` · ${band[0]!.toUpperCase()}${band.slice(1)}` : ""}</p>}
         <p className={E.small}>This is a NextScholar skill profile, not an official ASEAN Scholarship score.</p>
       </div>

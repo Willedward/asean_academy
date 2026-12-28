@@ -301,4 +301,59 @@ describe("administrator dashboard", () => {
       ).toHaveLength(2),
     );
   });
+
+  it("does not ask a content admin's browser for readiness evidence it may not see", async () => {
+    const fetcher = vi.fn(async (url: string) =>
+      new Response(
+        JSON.stringify(
+          url.includes("gat-progress")
+            ? { learner_id: user.learner_id, available: true, draft_preview_only: true, purposes: [] }
+            : {
+                student: { ...user, attempts: 0, accuracy_percentage: 0, lessons_mastered: 0, retry_question_count: 0 },
+                lessons: [], difficulty_performance: [], english_lessons: [], english_checkpoints: [],
+              },
+        ),
+      ),
+    );
+    vi.stubGlobal("fetch", fetcher);
+    render(<StudentPanel learnerId={user.learner_id} />);
+    expect(
+      await screen.findByText("Only academic administrators can see readiness evidence."),
+    ).toBeInTheDocument();
+    expect(fetcher.mock.calls.some(([url]) => String(url).includes("diagnostics"))).toBe(false);
+    expect(screen.queryByRole("button", { name: "Retry" })).not.toBeInTheDocument();
+  });
+
+  it("says plainly when no student has the id, and shows nothing else", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        new Response(
+          JSON.stringify({ error: { code: "student_not_found", message: "The requested student was not found.", request_id: "r1" } }),
+          { status: 404 },
+        ),
+      ),
+    );
+    render(
+      <StudentPanel academic learnerId={user.learner_id}>
+        <p>AI tutor usage</p>
+      </StudentPanel>,
+    );
+    expect(await screen.findByText(/No student has this id/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Back to students" })).toHaveAttribute("href", "/admin/students");
+    expect(screen.queryByRole("button", { name: "Retry" })).not.toBeInTheDocument();
+    expect(screen.queryByText("AI tutor usage")).not.toBeInTheDocument();
+  });
+
+  it("shows a parent as a parent, with no role picker", async () => {
+    const parent = { ...user, learner_id: "00000000-0000-4000-8000-000000000009", email: "parent@example.test", role: "guardian" };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(JSON.stringify({ users: [parent], total: 1, limit: 25, offset: 0 }))),
+    );
+    render(<UsersPanel selfId="another-user" />);
+    expect(await screen.findByText(/Parent account/)).toBeInTheDocument();
+    expect(screen.queryByRole("combobox", { name: "Role for parent@example.test" })).not.toBeInTheDocument();
+  });
 });
+

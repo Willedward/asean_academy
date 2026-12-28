@@ -60,11 +60,14 @@ from .routers.maths_mocks import router as maths_mocks_router
 from .routers.practice import router as practice_router
 from .routers.progress import router as progress_router
 from .routers.progress_history import router as progress_history_router
+from .routers.question_bank_browse import router as question_bank_browse_router
 from .routers.question_reports import router as question_reports_router
 from .routers.review_queue import router as review_queue_router
 from .routers.tutor import admin_router as tutor_admin_router
 from .routers.tutor import router as tutor_router
 from .routers.tutor_evaluation import router as tutor_evaluation_router
+from .study_reminders import router as study_reminders_router
+from .try_lesson import router as try_lesson_router
 from .waitlist import router as waitlist_router
 
 LOGGER = logging.getLogger("learning_api")
@@ -79,6 +82,8 @@ def _protect_review_cache(request: Request, response) -> None:
         or path.startswith("/api/v1/gat/")
         or path.startswith("/api/v1/maths-mocks/")
         or path.startswith("/api/v1/test/gat")
+        or path.startswith("/api/v1/try-lesson")
+        or path.startswith("/api/v1/me/push-subscriptions")
         or path.startswith("/api/v1/test/engagement/")
         or path.startswith("/api/v1/test/essay-jobs/")
         or (
@@ -87,6 +92,33 @@ def _protect_review_cache(request: Request, response) -> None:
         )
     ):
         response.headers["Cache-Control"] = "private, no-store"
+
+
+VALIDATION_FALLBACK_MESSAGE = "The request did not match the API contract."
+
+
+def validation_message(errors) -> str:
+    """A reason a person can act on. Clients show this; the full list stays in details."""
+    for error in errors:
+        # Our own validators raise ValueError with a sentence written for people.
+        if error.get("type") == "value_error":
+            return str(error.get("msg", "")).removeprefix("Value error, ") or VALIDATION_FALLBACK_MESSAGE
+    for error in errors:
+        location = [part for part in error.get("loc", ()) if isinstance(part, str) and part != "body"]
+        if not location:
+            continue
+        label = location[-1].replace("_", " ")
+        kind = error.get("type", "")
+        limit = error.get("ctx") or {}
+        if kind == "missing" or (kind == "string_too_short" and limit.get("min_length") == 1):
+            return f"Fill in the {label}."
+        if kind == "string_too_short":
+            return f"The {label} is too short."
+        if kind == "string_too_long":
+            return f"The {label} is too long."
+        if kind == "string_pattern_mismatch":
+            return f"Check the {label}: it is not in the right format."
+    return VALIDATION_FALLBACK_MESSAGE
 
 
 def _error_response(
@@ -185,7 +217,9 @@ def create_app(
         allow_origins=list(settings.cors_origins),
         allow_credentials=True,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-        allow_headers=["Authorization", "Content-Type", "Idempotency-Key", "X-Request-ID"],
+        allow_headers=[
+            "Authorization", "Content-Type", "Idempotency-Key", "X-Request-ID", "X-Try-Lesson-Token"
+        ],
         expose_headers=[
             REQUEST_ID_HEADER,
             RELEASE_SHA_HEADER,
@@ -290,7 +324,7 @@ def create_app(
             request,
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             code="validation_error",
-            message="The request did not match the API contract.",
+            message=validation_message(exc.errors()),
             details={
                 "fields": [
                     {key: value for key, value in error.items() if key not in {"ctx", "url"}}
@@ -550,12 +584,15 @@ def create_app(
     application.include_router(practice_router)
     application.include_router(progress_router)
     application.include_router(progress_history_router)
+    application.include_router(question_bank_browse_router)
     application.include_router(question_reports_router)
     application.include_router(review_queue_router)
     application.include_router(tutor_router)
     application.include_router(tutor_admin_router)
     application.include_router(tutor_evaluation_router)
     application.include_router(waitlist_router)
+    application.include_router(try_lesson_router)
+    application.include_router(study_reminders_router)
     application.include_router(parent_router)
     application.include_router(payments_router)
     application.include_router(league_router)

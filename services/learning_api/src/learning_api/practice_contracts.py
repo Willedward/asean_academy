@@ -11,14 +11,16 @@ from question_bank.models import QUESTION_KEY_PATTERN
 
 from .contracts import ApiModel
 
-PracticeMode = Literal["guided_practice", "retry_review", "checkpoint"]
+# What createPracticeSession starts. Question bank sets start at /api/v1/question-bank/practice-sets.
+StartablePracticeMode = Literal["guided_practice", "retry_review", "checkpoint"]
+PracticeMode = Literal["guided_practice", "retry_review", "checkpoint", "question_bank"]
 PracticeStage = Literal["guided", "independent", "challenge", "checkpoint", "adaptive"]
 
 
 class CreatePracticeSessionRequest(ApiModel):
     lesson_key: str | None = Field(default=None, pattern=LESSON_KEY_PATTERN)
     unit_key: str | None = Field(default=None, pattern=r"^[a-z0-9-]+$")
-    mode: PracticeMode = "guided_practice"
+    mode: StartablePracticeMode = "guided_practice"
     question_count: int | None = Field(default=None, ge=1, le=20)
 
     @model_validator(mode="after")
@@ -41,6 +43,21 @@ class PracticeSessionResponse(ApiModel):
     development_drafts: bool
 
 
+class PracticeSessionQuestionResult(ApiModel):
+    """One resolved question of a session, for the result screen (no answers)."""
+
+    position: int
+    stable_key: str
+    title: str
+    outcome_code: str
+    status: Literal["correct", "incorrect", "gave_up"]
+    marks_awarded: int
+    marks_available: int
+    incorrect_attempts: int
+    highest_hint_stage: int
+    seconds: float
+
+
 class PracticeSessionSummary(ApiModel):
     session_id: str
     status: Literal["active", "completed"]
@@ -54,6 +71,10 @@ class PracticeSessionSummary(ApiModel):
     unit_key: str | None = None
     mode: PracticeMode
     development_drafts: bool
+    questions: list[PracticeSessionQuestionResult] = Field(
+        default_factory=list,
+        description="Resolved questions in paper order. Only GET /practice-sessions/{id} fills this.",
+    )
 
 
 class QuestionPartResponse(ApiModel):

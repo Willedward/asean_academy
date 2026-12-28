@@ -42,7 +42,7 @@ test("a timed GAT test keeps its deadline and answers across a reload, recovers,
   await expect(page.locator("[data-look]").first()).toBeVisible();
   await page.getByRole("tab", { name: /GAT/ }).click();
   /* a tap during the flight between subjects is dropped, so tap until the card shows */
-  const startMock = page.getByRole("button", { name: /Start a mock/ });
+  const startMock = page.getByRole("button", { name: "Open the timed tests" });
   await expect(async () => {
     await page.getByRole("button", { name: "Lighthouse: mock tests" }).click();
     await expect(startMock).toBeVisible({ timeout: 1500 });

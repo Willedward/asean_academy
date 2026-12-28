@@ -83,7 +83,7 @@ def test_opt_in_rejects_caller_supplied_identity_cohort_and_rewards(app):
 @pytest.mark.parametrize(
     "method,path,policy",
     [
-        ("GET", "progress", "practice_support"),
+        ("GET", "progress", "learner_page_read"),
         ("PUT", "opt-in", "learner_progress_write"),
     ],
 )
@@ -105,3 +105,18 @@ def test_preview_reads_and_preference_writes_are_rate_limited(
     blocked = request(app, method, f"{BASE}/{path}", "learner", json={"opted_in": True})
     assert blocked.status_code == 429 and int(blocked.headers["retry-after"]) > 0
     assert blocked.headers["cache-control"] == "private, no-store"
+
+
+def test_map_reads_do_not_use_up_the_practice_hint_budget(app, monkeypatch):
+    """Glitch check 25 Dec: about 30 map visits locked kids out of hints and mistake saves."""
+    monkeypatch.setitem(POLICIES, "practice_support", replace(POLICIES["practice_support"], limit=1))
+
+    class Repo:
+        def summary(self, _learner):
+            return {}
+
+    app.dependency_overrides[repository] = Repo
+    for _ in range(3):
+        assert request(app, "GET", f"{BASE}/progress", "learner").status_code != 429
+    limiter = app.state.rate_limiter
+    assert all(key[0] != "practice_support" for key in limiter._buckets)

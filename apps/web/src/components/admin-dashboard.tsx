@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { focusRing } from "@/beta-kit/components/ui";
 import { AdminAccountDeletion } from "@/components/admin-account-deletion";
+import { HeadlineTile, StatGroup } from "@/components/admin-ui";
 import {
   AdminBulkCourseMove,
   type BulkCourseMoveResult,
@@ -31,20 +32,30 @@ import {
   type Report,
 } from "@/lib/api/admin-dashboard";
 
-function useResource<T>(path: string) {
+/** Loads an admin resource. A null path loads nothing (the viewer may not see it). */
+function useResource<T>(path: string | null) {
   const [revision, setRevision] = useState(0);
   const key = path + ":" + revision;
-  const [state, setState] = useState<{ key: string; data?: T; error?: string }>(
-    { key: "" },
-  );
+  const [state, setState] = useState<{
+    key: string;
+    data?: T;
+    error?: string;
+    status?: number;
+  }>({ key: "" });
   useEffect(() => {
+    if (path === null) return;
     let active = true;
     void adminRequest<T>(path).then(
       (data) => {
         if (active) setState({ key, data });
       },
       (error: unknown) => {
-        if (active) setState({ key, error: message(error) });
+        if (active)
+          setState({
+            key,
+            error: message(error),
+            status: error instanceof ApiRequestError ? error.status : undefined,
+          });
       },
     );
     return () => {
@@ -54,6 +65,7 @@ function useResource<T>(path: string) {
   return {
     data: state.key === key ? state.data : undefined,
     error: state.key === key ? state.error : undefined,
+    status: state.key === key ? state.status : undefined,
     reload: () => setRevision((n) => n + 1),
   };
 }
@@ -187,16 +199,139 @@ function Search({ onSearch }: { onSearch: (value: string) => void }) {
     </form>
   );
 }
+function count(value: number) {
+  return value.toLocaleString("en-SG");
+}
+/* The overview's groups. A field the API adds later still shows, under "More". */
+const OVERVIEW_GROUPS: { title: string; rows: [keyof Overview, string][] }[] = [
+  {
+    title: "Students",
+    rows: [
+      ["total_students", "Students"],
+      ["active_enrolments", "Active enrolments"],
+      ["active_students_last_30_days", "Active in the last 30 days"],
+      ["students_with_retries", "With questions to try again"],
+    ],
+  },
+  {
+    title: "Practice",
+    rows: [
+      ["attempts", "Answers submitted"],
+      ["practice_sessions", "Practice sessions started"],
+      ["completed_practice_sessions", "Practice sessions finished"],
+      ["hint_reveals", "Hints opened"],
+      ["give_ups", "Give-ups"],
+    ],
+  },
+  {
+    title: "Lessons and checkpoints",
+    rows: [
+      ["lessons_started", "Lessons started"],
+      ["lessons_mastered", "Lessons mastered"],
+      ["checkpoint_attempts", "Checkpoint attempts"],
+      ["checkpoint_passes", "Checkpoints passed"],
+    ],
+  },
+  {
+    title: "Readiness checks",
+    rows: [
+      ["diagnostic_sessions_started", "Started"],
+      ["diagnostic_sessions_in_progress", "In progress"],
+      ["diagnostic_sessions_submitted", "Submitted"],
+      ["diagnostic_resets", "Reset by an administrator"],
+    ],
+  },
+  {
+    title: "Question reports",
+    rows: [
+      ["question_reports_total", "All reports"],
+      ["question_reports_resolved", "Resolved"],
+      ["question_reports_dismissed", "Dismissed"],
+    ],
+  },
+  {
+    title: "Service",
+    rows: [
+      [
+        "rate_limit_rejections_last_24_hours",
+        "Requests blocked by rate limits, last 24 hours",
+      ],
+    ],
+  },
+];
+const OVERVIEW_HEADLINES: (keyof Overview)[] = [
+  "active_students_last_7_days",
+  "overall_accuracy_percentage",
+  "correct_attempts",
+  "question_reports_open",
+  "question_reports_in_review",
+];
 export function OverviewPanel() {
   const { data, error, reload } = useResource<Overview>("analytics/overview");
   if (!data) return <State error={error} reload={reload} />;
+  const shown = new Set<string>([
+    ...OVERVIEW_HEADLINES,
+    ...OVERVIEW_GROUPS.flatMap((group) => group.rows.map(([key]) => key)),
+  ]);
+  const more = Object.entries(data).filter(([key]) => !shown.has(key));
   return (
     <div className="space-y-6">
-      <p>
-        Aggregate student activity. An attempt is one submitted answer; accuracy
-        is not a mastery score.
-      </p>
-      <Metrics values={data} />
+      <div className="grid gap-4 lg:grid-cols-3">
+        <HeadlineTile
+          label="Active this week"
+          note={`of ${count(data.total_students)} students, in the last 7 days`}
+          percentage={
+            data.total_students
+              ? (data.active_students_last_7_days / data.total_students) * 100
+              : 0
+          }
+          tone="sea"
+          value={count(data.active_students_last_7_days)}
+        />
+        <HeadlineTile
+          label="Accuracy"
+          note={
+            data.attempts
+              ? `${count(data.correct_attempts)} of ${count(data.attempts)} answers correct. This is not a mastery score.`
+              : "No answers submitted yet."
+          }
+          percentage={data.overall_accuracy_percentage}
+          value={data.attempts ? `${data.overall_accuracy_percentage}%` : "–"}
+        />
+        <HeadlineTile
+          label="Open question reports"
+          note={`${count(data.question_reports_in_review)} more in review`}
+          tone="dark"
+          value={count(data.question_reports_open)}
+        >
+          <Button asChild className="mt-auto self-start" variant="outline">
+            <Link className="no-underline" href="/admin/reports">
+              Open the reports inbox
+            </Link>
+          </Button>
+        </HeadlineTile>
+      </div>
+      <div className="grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {OVERVIEW_GROUPS.map((group) => (
+          <StatGroup
+            key={group.title}
+            rows={group.rows.map(([key, label]) => ({
+              label,
+              value: count(data[key]),
+            }))}
+            title={group.title}
+          />
+        ))}
+        {more.length ? (
+          <StatGroup
+            rows={more.map(([key, value]) => ({
+              label: pretty(key),
+              value: String(value),
+            }))}
+            title="More"
+          />
+        ) : null}
+      </div>
       <Button variant="outline" onClick={reload}>
         Refresh metrics
       </Button>
@@ -275,16 +410,29 @@ export function StudentsPanel() {
 export function StudentPanel({
   learnerId,
   academic = false,
+  children,
 }: {
   learnerId: string;
   academic?: boolean;
+  /** Shown after the student's details, only once the student is found. */
+  children?: React.ReactNode;
 }) {
-  const { data, error, reload } = useResource<StudentDetail>(
+  const { data, error, status, reload } = useResource<StudentDetail>(
     `students/${encodeURIComponent(learnerId)}`,
   );
+  // Readiness evidence is for academic administrators only; the API refuses anyone else.
   const diagnostics = useResource<Diagnostics>(
-    `students/${encodeURIComponent(learnerId)}/diagnostics`,
+    academic ? `students/${encodeURIComponent(learnerId)}/diagnostics` : null,
   );
+  if (status === 404)
+    return (
+      <div className="status-card" role="alert">
+        <p className="m-0">No student has this id. They may have been deleted.</p>
+        <Link className="text-teal-800 underline" href="/admin/students">
+          Back to students
+        </Link>
+      </div>
+    );
   if (!data) return <State error={error} reload={reload} />;
   return (
     <div className="space-y-5">
@@ -306,7 +454,9 @@ export function StudentPanel({
         }}
       />
       <h3 className="text-xl font-bold">Mathematics readiness evidence</h3>
-      {!diagnostics.data ? (
+      {!academic ? (
+        <p>Only academic administrators can see readiness evidence.</p>
+      ) : !diagnostics.data ? (
         <State error={diagnostics.error} reload={diagnostics.reload} />
       ) : !diagnostics.data.baseline && !diagnostics.data.endline ? (
         <p>No submitted diagnostic evidence yet.</p>
@@ -319,7 +469,7 @@ export function StudentPanel({
                 className="rounded-2xl border border-slate-200 bg-white p-5"
                 key={purpose}
               >
-                <p className="mb-1 text-sm font-bold uppercase tracking-wide text-teal-700">
+                <p className="mb-1 text-sm font-bold text-teal-700 first-letter:uppercase">
                   {purpose}
                 </p>
                 {result ? (
@@ -466,6 +616,7 @@ export function StudentPanel({
           studentEmail={data.student.email}
         />
       ) : null}
+      {children}
     </div>
   );
 }
@@ -599,6 +750,14 @@ function UserActions({
       setBusy(false);
     }
   }
+  // Parents link to a child themselves. Staff cannot give or change this role.
+  if (user.role === "guardian")
+    return (
+      <p className="text-sm text-slate-600">
+        Parent account. Parents link to their child themselves, so this role
+        can&apos;t be changed here.
+      </p>
+    );
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-2">
@@ -1000,7 +1159,7 @@ export function ReportsPanel() {
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="m-0 text-xs font-bold uppercase text-teal-700">
+                    <p className="m-0 text-xs font-bold text-teal-700">
                       {pretty(report.category)} · {report.question_key} r
                       {report.question_revision}
                     </p>
