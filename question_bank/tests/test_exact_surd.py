@@ -162,7 +162,6 @@ def test_accepted_equivalents_widen_the_answer():
         ("1/2π", checking.EXACT_AMBIGUOUS_DIVISION_MESSAGE),
         ("5/(√2-√2)", checking.DIVIDE_BY_ZERO_MESSAGE),
         ("5√(2", checking.BRACKET_MESSAGE),
-        ("x=5√2", checking.EXACT_MESSAGE),
         ("=5√2", checking.EQUALS_MESSAGE),
         (r"\frac{1}", checking.EXACT_MESSAGE),
         (r"\alpha", checking.EXACT_MESSAGE),
@@ -173,6 +172,10 @@ def test_unreadable_exact_answers_are_format_errors(answer, message):
     result = check_answer(exact(r"5\sqrt{2}"), answer)
 
     assert result == {"correct": False, "error": message}
+
+
+def test_a_letter_equals_before_an_exact_answer_is_read():
+    assert check_answer(exact(r"5\sqrt{2}"), "x=5√2") == {"correct": True, "error": None}
 
 
 def test_nested_roots_of_perfect_squares_are_still_numbers():
