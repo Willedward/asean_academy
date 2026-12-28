@@ -107,7 +107,7 @@ test.describe.serial("Sec 3-entry two-course track", () => {
       .getByLabel("Name shown in the academy")
       .fill(learner.displayName);
     await page.getByRole("button", { name: "Join the beta course" }).click();
-    await page.waitForURL(/\/(diagnostics|learn)$/);
+    await page.waitForURL(/\/(diagnostics|learn|home)$/);
     await page.reload();
     expect(await activeCourseKeys(page)).toEqual([
       "g3-sec1-math",

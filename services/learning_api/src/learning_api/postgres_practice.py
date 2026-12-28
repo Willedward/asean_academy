@@ -376,7 +376,48 @@ class PostgresPracticeEngine:
     def session_summary(self, session_id: str) -> dict:
         with self._connect() as connection:
             self._set_identity(connection)
-            return self._summary(connection, self._session(connection, session_id))
+            session = self._session(connection, session_id)
+            summary = self._summary(connection, session)
+            summary["questions"] = self._question_results(connection, session)
+            return summary
+
+    def _question_results(self, connection, session) -> list[dict]:
+        """Every resolved question of the session, so a result screen opened after a reload lists them all."""
+        rows = connection.execute(
+            """
+            select assigned.position, assigned.status::text as status,
+                   assigned.incorrect_attempts, assigned.highest_hint_stage,
+                   extract(epoch from (assigned.resolved_at - assigned.assigned_at))::float as seconds,
+                   questions.stable_key, versions.title, versions.total_marks,
+                   outcomes.code as outcome_code,
+                   coalesce((
+                       select max(attempts.marks_awarded) from attempts
+                       where attempts.session_question_id = assigned.id
+                   ), 0)::integer as marks_awarded
+            from session_questions assigned
+            join math_question_versions versions on versions.id = assigned.question_version_id
+            join math_questions questions on questions.id = versions.question_id
+            join syllabus_outcomes outcomes on outcomes.id = questions.primary_outcome_id
+            where assigned.practice_session_id = %s and assigned.status <> 'pending'
+            order by assigned.position
+            """,
+            (session["id"],),
+        ).fetchall()
+        return [
+            {
+                "position": row["position"],
+                "stable_key": row["stable_key"],
+                "title": row["title"],
+                "outcome_code": row["outcome_code"],
+                "status": row["status"],
+                "marks_awarded": row["marks_awarded"],
+                "marks_available": row["total_marks"],
+                "incorrect_attempts": row["incorrect_attempts"],
+                "highest_hint_stage": row["highest_hint_stage"],
+                "seconds": max(0.0, row["seconds"] or 0.0),
+            }
+            for row in rows
+        ]
 
     def _select(self, connection, session):
         assigned_rows = connection.execute(

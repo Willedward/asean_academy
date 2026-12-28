@@ -121,8 +121,11 @@ class PaymentError(Exception):
 
 def _whatsapp(value: str) -> str:
     number = re.sub(r"[\s\-()]", "", value)
+    # Most Indonesian parents type their number the local way, 0812...: that is +62812...
+    if re.fullmatch(r"08[0-9]+", number):
+        number = "+62" + number[1:]
     if not re.fullmatch(r"\+[1-9][0-9]{7,14}", number):
-        raise ValueError("Use the international format, for example +6281234567890.")
+        raise ValueError("Use a number like 081234567890 or +6281234567890.")
     return number
 
 
@@ -165,7 +168,10 @@ class ParentDetails(ChildEmailPair):
     @field_validator("parent_name")
     @classmethod
     def tidy_name(cls, value: str) -> str:
-        return " ".join(value.split())
+        name = " ".join(value.split())
+        if not name:  # Only spaces: refuse it here, before the database check fails with a 500.
+            raise ValueError("Type your name.")
+        return name
 
     @field_validator("parent_whatsapp")
     @classmethod
@@ -174,9 +180,9 @@ class ParentDetails(ChildEmailPair):
 
 
 class PaymentSubmission(ParentDetails):
-    # The two boxes of the parent agreement (privacy notice, and the AI tutor).
+    # The boxes of the parent agreement: the privacy notice, and the AI tutor (only for plans that include it).
     agreed_privacy: Literal[True]
-    agreed_tutor: Literal[True]
+    agreed_tutor: bool = False
     # Any receipt image is accepted for either method.
     payment_method: PaymentMethod = "qris"
     # The hold for the unique amount the page showed. Pages from before unique amounts send none.
@@ -305,6 +311,9 @@ class AdminPayment(ApiModel):
     submitted_at: datetime | None
     decided_at: datetime | None
     decided_by_email: str | None
+    # The latest approval, from the payment's admin history. A refund becomes the decision but keeps this.
+    approved_at: datetime | None
+    approved_by_email: str | None
     rejection_reason: str | None
     admin_note: str | None
     screenshot_count: int
@@ -547,7 +556,7 @@ SETTINGS_SELECT = """
 ADMIN_SELECT = """
     select r.*, p.display_name as student_name, p.id as account_id,
            (select u.reference from payment_requests u where u.id = r.upgrade_of) as upgrade_of_reference,
-           d.email as decided_by_email,
+           d.email as decided_by_email, approval.approved_at, approval.approved_by_email,
            g.starts_at as access_starts_at, g.ends_at as access_ends_at, g.revoked_at as access_revoked_at,
            i.use_count as invitation_uses, i.revoked_at as invitation_revoked_at,
            i.expires_at as invitation_expires_at,
@@ -564,6 +573,10 @@ ADMIN_SELECT = """
     left join lateral (select id, display_name from profiles
                        where lower(btrim(email)) = r.child_email and role = 'student' limit 1) p on true
     left join profiles d on d.id = r.decided_by
+    left join lateral (select e.created_at as approved_at, a.email as approved_by_email
+                       from payment_admin_events e left join profiles a on a.id = e.actor_id
+                       where e.payment_request_id = r.id and e.action in ('approve', 'mark_paid', 'manual_payment')
+                       order by e.id desc limit 1) approval on true
     left join payment_access_grants g on g.payment_request_id = r.id
     left join beta_invitations i on i.id = r.invitation_id
 """
@@ -649,6 +662,8 @@ class ManualPaymentRepository:
             ).fetchone()
             if plan is None:
                 raise PaymentError("plan_unavailable", "That plan is no longer available. Reload the page.", 409)
+            if plan["tier"] == "practice_tutor" and not body.agreed_tutor:
+                raise PaymentError("tutor_agreement_required", "Tick the box about the AI tutor first.", 422)
             connection.execute("select pg_advisory_xact_lock(hashtextextended(%s, 0))",
                                (f"payment-email:{body.child_email}",))
             pending = connection.execute(
@@ -667,13 +682,13 @@ class ManualPaymentRepository:
                 """insert into payment_requests (id, status_token_sha256, reference, child_email, parent_name,
                        parent_whatsapp, parent_email, birth_month, parent_agreed_on, parent_notice_version, plan_id,
                        plan_kind, plan_tier, plan_label, test_date, amount_idr, amount_code, payment_method,
-                       submitted_at)
-                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
+                       agreed_tutor, submitted_at)
+                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
                    returning id, reference""",
                 (payment_id, _digest(token), _reference(), body.child_email, body.parent_name, body.parent_whatsapp,
                  body.parent_email, f"{body.parent_agreement.birth_month}-01", body.parent_agreement.agreed_on,
                  PRIVACY_NOTICE_VERSION, plan["id"], plan["kind"], plan["tier"], plan["label"], plan["test_date"],
-                 amount, code, body.payment_method),
+                 amount, code, body.payment_method, body.agreed_tutor),
             ).fetchone()
             self._store_screenshot(connection, row["id"], body.screenshot.media_type, image)
         return {"status_token": token, "reference": row["reference"]}
@@ -935,6 +950,8 @@ class ManualPaymentRepository:
             "submitted_at": row["submitted_at"],
             "decided_at": row["decided_at"],
             "decided_by_email": row["decided_by_email"],
+            "approved_at": row["approved_at"],
+            "approved_by_email": row["approved_by_email"],
             "rejection_reason": row["rejection_reason"],
             "admin_note": row["admin_note"],
             "screenshot_count": row["screenshot_count"],
@@ -986,6 +1003,22 @@ class ManualPaymentRepository:
                values (%s, %s, %s, %s, %s, %s)""",
             (admin.learner_id, action, payment_id, plan_id, Jsonb(details or {}), request_id),
         )
+
+    @staticmethod
+    def _revoke_unused_invitation(connection, admin: AuthenticatedLearner, invitation_id, request_id: str,
+                                  reason: str) -> None:
+        """Revoke a payment's sign-up code that was never used, with the same audit line as a staff revoke."""
+        revoked = connection.execute(
+            """update beta_invitations set revoked_at = now()
+               where id = %s and use_count = 0 and revoked_at is null returning id""",
+            (invitation_id,),
+        ).fetchone()
+        if revoked is not None:
+            connection.execute(
+                """insert into beta_audit_events (event_type, actor_user_id, invitation_id, request_id, metadata)
+                   values ('invitation_revoked', %s, %s, %s, %s)""",
+                (admin.learner_id, invitation_id, request_id, Jsonb({"payment_action": reason})),
+            )
 
     @staticmethod
     def _student_for(connection, email: str):
@@ -1120,13 +1153,13 @@ class ManualPaymentRepository:
                 """insert into payment_requests (id, status_token_sha256, reference, child_email, parent_name,
                        parent_whatsapp, parent_email, birth_month, parent_agreed_on, parent_notice_version, plan_id,
                        plan_kind, plan_tier, plan_label, test_date, amount_idr, amount_code, payment_method,
-                       upgrade_of, submitted_at)
-                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
+                       upgrade_of, agreed_tutor, submitted_at)
+                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
                    returning id, reference""",
                 (payment_id, _digest(token), _reference(), root["child_email"], root["parent_name"],
                  root["parent_whatsapp"], root["parent_email"], root["birth_month"], root["parent_agreed_on"],
                  root["parent_notice_version"], plan["id"], plan["kind"], plan["tier"], plan["label"],
-                 plan["test_date"], amount, code, body.payment_method, root["id"]),
+                 plan["test_date"], amount, code, body.payment_method, root["id"], body.agreed_tutor),
             ).fetchone()
             self._store_screenshot(connection, row["id"], body.screenshot.media_type, image)
         return {"status_token": token, "reference": row["reference"]}
@@ -1295,10 +1328,7 @@ class ManualPaymentRepository:
             )
             # An unused sign-up code for a refunded payment must not let the child in.
             if row["invitation_id"]:
-                connection.execute(
-                    "update beta_invitations set revoked_at = coalesce(revoked_at, now()) where id = %s and use_count = 0",
-                    (row["invitation_id"],),
-                )
+                self._revoke_unused_invitation(connection, admin, row["invitation_id"], request_id, "refund")
             self._audit(connection, admin, "refund", request_id, payment_id=payment_id, details={"note": note})
             return self._admin_row(connection, payment_id)
 
@@ -1324,10 +1354,7 @@ class ManualPaymentRepository:
                 (email, student_id, payment_id),
             )
             if row["invitation_id"]:
-                connection.execute(
-                    "update beta_invitations set revoked_at = coalesce(revoked_at, now()) where id = %s and use_count = 0",
-                    (row["invitation_id"],),
-                )
+                self._revoke_unused_invitation(connection, admin, row["invitation_id"], request_id, "email_correct")
                 connection.execute("update payment_requests set invitation_id = null where id = %s", (payment_id,))
                 row = {**row, "invitation_id": None}
             if row["status"] == "approved" and student_id is None:
@@ -1525,6 +1552,14 @@ def _safe(call):
         raise HTTPException(exc.status, detail={"code": exc.code, "message": str(exc)}) from exc
 
 
+def _wait_words(seconds: int) -> str:
+    """How long a parent must wait, in words: "about 40 minutes", "about 3 hours"."""
+    minutes = max(1, -(-int(seconds) // 60))
+    if minutes < 90:
+        return "about 1 minute" if minutes == 1 else f"about {minutes} minutes"
+    return f"about {round(minutes / 60)} hours"
+
+
 def _limit(request: Request, policy_key: str, raw: str) -> None:
     settings = request.app.state.settings
     if not settings.rate_limits_enabled:
@@ -1535,7 +1570,8 @@ def _limit(request: Request, policy_key: str, raw: str) -> None:
         request_id=current_request_id(request), path=request.url.path,
     )
     if not decision.allowed:
-        raise HTTPException(429, detail={"code": "rate_limit_exceeded", "message": "Too many tries. Try again later."},
+        wait = _wait_words(decision.retry_after_seconds)
+        raise HTTPException(429, detail={"code": "rate_limit_exceeded", "message": f"Too many tries. Try again in {wait}."},
                             headers={"Retry-After": str(decision.retry_after_seconds)})
 
 

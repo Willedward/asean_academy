@@ -12,6 +12,7 @@ import { EnglishLoadError } from "../../english-error";
 import { EnglishFrame } from "../../english-frame";
 import { EssayDraftLive } from "./essay-draft-live";
 import { onFreePlan, PlanLockedPage } from "@/components/payments/plan-locked";
+import { RS } from "@/living-islands/components/route-shell-styles";
 
 export const metadata: Metadata = { title: "Essay draft" };
 export const dynamic = "force-dynamic";
@@ -36,7 +37,7 @@ export default async function EnglishEssayDraftPage({ params }: PageProps<"/home
     <EnglishFrame studentId={learner.profile.learner_id} today={learner.clock?.local_date ?? pilotDay()}>
       <div className="absolute inset-0 overflow-y-auto bg-[#fffaf0] p-5 text-[#0f3d40]">
         <div className="mx-auto max-w-[1060px]">
-          <Link href="/home/english/essays" className="mb-4 inline-block rounded-lg border border-[#0f3d40] px-4 py-2 font-bold">‹ Essay practice</Link>
+          <Link href="/home/english/essays" className={`${RS.back} mb-4`}>‹ Essay practice</Link>
           <EssayDraftLive draft={draft} />
         </div>
       </div>

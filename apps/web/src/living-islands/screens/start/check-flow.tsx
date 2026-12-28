@@ -82,9 +82,13 @@ export interface CheckFlowProps {
    *  API's rule), the marking step waits for the server instead of a timer, and a failed submit shows `submitError`. */
   serverMarked?: boolean;
   submitError?: string | null;
+  /** The word beside the question dots (the app: "Saving" / "Not saved" while a save is in flight or failed). */
+  pill?: string;
+  /** A question whose answer the server has not taken: its dot stays empty. */
+  unsaved?: number | null;
 }
 
-export function CheckFlow({ kind, run, setRun, stage, egg, dots, dotsOf = 4, onLeave, onScored, result, form, assets, onSubmit, serverMarked, submitError }: CheckFlowProps) {
+export function CheckFlow({ kind, run, setRun, stage, egg, dots, dotsOf = 4, onLeave, onScored, result, form, assets, onSubmit, serverMarked, submitError, pill = "Saved", unsaved = null }: CheckFlowProps) {
   const items = form.items, N = items.length, first = kind === "first", short = kind === "short";
   const name = short ? "Maths check" : first ? "Readiness check" : "Final readiness check";
 
@@ -164,7 +168,7 @@ export function CheckFlow({ kind, run, setRun, stage, egg, dots, dotsOf = 4, onL
       /* phone and tablet: the question fills the screen and scrolls; Back, Skip and Save sit in a bar at the bottom,
        * so the answer box stays usable above the on-screen keyboard */
       <div className="absolute inset-0 flex flex-col font-ns text-[16px] font-bold leading-[1.45]" role="dialog" aria-modal="true" aria-label={name}>
-        <QTop label={label} n={N} cur={run.n} done={run.ans.map(isAnswered)} pill="Saved" onClose={() => onLeave("leave")} />
+        <QTop label={label} n={N} cur={run.n} done={run.ans.map((a, i) => i !== unsaved && isAnswered(a))} pill={pill} onClose={() => onLeave("leave")} />
         <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden" id="qPaper">
           <div className="mx-auto flex w-full max-w-[680px] flex-col gap-3.5 px-4 pt-3 pb-6">
             <div className="flex items-center gap-2.5" role="status">
@@ -201,7 +205,7 @@ export function CheckFlow({ kind, run, setRun, stage, egg, dots, dotsOf = 4, onL
     );
     else body = (
       <div className="relative grid h-full grid-rows-[80px_1fr] font-ns text-[16px] font-bold leading-[1.45]" role="dialog" aria-modal="true" aria-label={name}>
-        <QTop label={label} n={N} cur={run.n} done={run.ans.map(isAnswered)} pill="Saved" onClose={() => onLeave("leave")} />
+        <QTop label={label} n={N} cur={run.n} done={run.ans.map((a, i) => i !== unsaved && isAnswered(a))} pill={pill} onClose={() => onLeave("leave")} />
         <div className="grid min-h-0 grid-cols-[230px_1fr] gap-[22px] overflow-hidden px-[34px] pb-0 pt-5">
           <Buddy stage={stage} text={say} egg={(first || short) && egg} />
           <div className={PAPER} id="qPaper">

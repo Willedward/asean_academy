@@ -17,6 +17,9 @@ export const WELCOME_STEPS = [
   { Icon: ChartColumn, title: "See how far you've come", text: "Open Me to see your progress. Open Help whenever you want to read how things work." },
 ] as const;
 
+/** The main button: plain gold, no dark outline or lip (the calm look, 25 Dec 2026). */
+const PLAIN_GOLD = `inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[14px] border-0 bg-[#f2a93b] px-5 py-[9px] text-[15px] font-bold text-ns-ink transition-colors hover:bg-[#e89a26] motion-reduce:transition-none ${GAME_FOCUS}`;
+
 export function WelcomeTour({ stage, onClose }: { stage: Stage; /** Finished or skipped: it doesn't come back. */ onClose: () => void }) {
   const [at, setAt] = useState(0);
   const next = useRef<HTMLButtonElement>(null);
@@ -40,7 +43,7 @@ export function WelcomeTour({ stage, onClose }: { stage: Stage; /** Finished or 
       </div>
       <div className="flex items-center justify-between gap-3">
         {at > 0 ? <button type="button" className={RS.quiet} onClick={() => setAt(at - 1)}>Back</button> : <span />}
-        <button ref={next} type="button" className={RS.primary} onClick={() => (last ? onClose() : setAt(at + 1))}>{last ? "Start learning" : "Next"}</button>
+        <button ref={next} type="button" className={PLAIN_GOLD} onClick={() => (last ? onClose() : setAt(at + 1))}>{last ? "Start learning" : "Next"}</button>
       </div>
     </Sheet>
   );

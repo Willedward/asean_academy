@@ -32,11 +32,9 @@ export const MODULES: Omit<EnglishModule, "state" | "onLesson">[] = [
   { code: "E3", title: "Banked cloze", lessons: 4, stage: "B" },
   { code: "E4", title: "Open cloze", lessons: 5, stage: "B" },
   { code: "E5", title: "Reading", lessons: 7, stage: "B" },
-  { code: "E6", title: "Prompt to plan", lessons: 5, stage: "C" },
-  { code: "E7", title: "Paragraphs", lessons: 5, stage: "C" },
+  { code: "E6", title: "Essay Writing", lessons: 8, stage: "C" },
   { code: "E8", title: "Essay language", lessons: 5, stage: "C" },
-  { code: "E9", title: "Forms and performance", lessons: 5, stage: "C" },
-]; // lesson counts from William's English catalogue (51 lessons, checked 2 Nov 2026)
+]; // lesson counts from William's English catalogue (44 lessons; E7 and E9 folded into Essay Writing, 25 Dec 2026)
 
 /** Rule islets in sailing order: the 8 GAT lessons (3 toolkit + 5 rule groups, study plan of 2 Nov 2026). */
 export const RULES: Omit<GatRule, "practised">[] = GAT_LESSONS.map((l) => ({ id: l.id, name: l.name, tag: l.tag, short: l.short }));

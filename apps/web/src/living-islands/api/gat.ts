@@ -44,13 +44,19 @@ export function gatMarkedFromApi(f: S["GatPracticeFeedback"] | null): GatPractic
   return f ? { choice: f.choice, correct: f.correct, right: f.correct_choice, explanation: f.explanation } : null;
 }
 
-export function gatLiveHomeFromApi(a: S["GatAvailability"], history: S["GatHistory"]): GatHomeView {
+/** A test still open on the server whose time ran out: it is marked when it is next opened, so it offers its result. */
+const timeUp = (s: { status: string; deadline_at: string }, now: number) => s.status === "in_progress" && Date.parse(s.deadline_at) <= now;
+
+export function gatLiveHomeFromApi(a: S["GatAvailability"], history: S["GatHistory"], now: number = Date.now()): GatHomeView {
   const open = history.sessions.find((s) => s.status === "in_progress");
+  const openTimeUp = !!open && timeUp(open, now);
   const next = a.next_set;
   return {
     synthetic: false,
     forms: open
-      ? [{ key: "next", title: open.title, questions: 0, minutes: 0, action: "Continue", note: "You have started this test. The clock is running." }]
+      ? [openTimeUp
+          ? { key: "next", title: open.title, questions: 0, minutes: 0, action: "See result", note: "The time for this test ran out. Your saved answers are marked." }
+          : { key: "next", title: open.title, questions: 0, minutes: 0, action: "Continue", note: "You have started this test. The clock is running." }]
       : next
         ? [{
             key: "next", title: next.title, questions: next.question_count, minutes: Math.round((next.duration_seconds ?? 0) / 60), action: "Start",
@@ -63,6 +69,7 @@ export function gatLiveHomeFromApi(a: S["GatAvailability"], history: S["GatHisto
       label: s.is_retake ? `${s.title} (retake)` : s.title,
       startedOn: day(s.started_at),
       score: s.result ? `${s.result.score} of ${s.result.max_score}` : null,
+      timeUp: timeUp(s, now),
     })),
   };
 }
@@ -106,13 +113,14 @@ export function gatResultFromApi(r: S["GatResult"]): GatResultView {
 const PURPOSE: Record<S["GatFormSummary"]["purpose"], string> = { practice: "Practice test", baseline: "First test", endline: "Final test" };
 
 /** `forms` and `progress` for the GAT page. The server allows one first and one final test, and one open practice. */
-export function gatHomeFromApi(forms: S["GatForms"], progress: S["GatProgress"]): GatHomeView {
+export function gatHomeFromApi(forms: S["GatForms"], progress: S["GatProgress"], now: number = Date.now()): GatHomeView {
   return {
     synthetic: true,
     practice: [],
     forms: forms.forms.map((f) => {
       const mine = progress.sessions.filter((s) => s.purpose === f.purpose);
-      const action = mine.some((s) => s.status === "in_progress") ? "Continue" : f.purpose !== "practice" && mine.length ? "See result" : "Start";
+      const running = mine.find((s) => s.status === "in_progress");
+      const action = running ? (timeUp(running, now) ? "See result" : "Continue") : f.purpose !== "practice" && mine.length ? "See result" : "Start";
       return { key: f.form_key, title: f.title, questions: f.question_count, minutes: Math.round(f.duration_seconds / 60), action };
     }),
     sessions: [...progress.sessions].sort((a, b) => b.started_at.localeCompare(a.started_at)).map((s) => ({
@@ -120,6 +128,7 @@ export function gatHomeFromApi(forms: S["GatForms"], progress: S["GatProgress"])
       label: PURPOSE[s.purpose],
       startedOn: day(s.started_at),
       score: s.result ? `${s.result.score} of ${s.result.max_score}` : null,
+      timeUp: timeUp(s, now),
     })),
   };
 }

@@ -55,7 +55,7 @@ export function EnglishModulePage({ code, done, current, passed, stage, track = 
   const allDone = m.lessons.every((l) => done.includes(l.position) || !englishLesson(l.stable_key));
   const waiting = essays.length;
   return (
-    <div className={compact ? EC.harbour : E.harbour} role="dialog" aria-label={`${m.module_code} ${m.title}`} data-li-learn={compact || undefined}>
+    <div className={compact ? EC.harbour : E.harbour} role="dialog" aria-label={`${m.module_code} ${m.title}`} data-li-learn={compact || undefined} data-ui="study" data-calm>
       <div className={compact ? "mx-auto box-border flex w-full max-w-[760px] flex-col gap-4 px-3 pb-6 pt-3" : "absolute inset-0 box-border grid grid-cols-[1fr_380px] gap-6 px-8 pt-5 pb-6"}>
         <div className="flex min-h-0 flex-col gap-3">
           <div className="flex flex-wrap items-center gap-3">

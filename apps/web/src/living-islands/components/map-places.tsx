@@ -6,6 +6,7 @@ import type { MapPlace, Rect } from "../types";
 import { KbButton } from "./region-cards";
 import { MODULE_NICKNAME } from "../lib/english-index";
 import { GatReviewNote } from "./gat-review-note";
+import { useLiveData } from "../api/live-data";
 
 /* ------------------------------------------------------------------------------------------------
  * The map's tap targets and what they open (prototype v25.28: rgPopInner, mhit, mtip, mbubble).
@@ -20,7 +21,7 @@ export function placeLabel(p: MapPlace): string {
       const i = p.island;
       if (i.state === "done") return `Island ${i.n} · ${i.title} · Learned`;
       if (i.state === "current") return `Island ${i.n} · ${i.title} · lesson ${(i.lessonsDone ?? 0) + 1} of ${i.lessons.length} next`;
-      return `Island ${i.n} · ${i.title} · ${i.lessons.length} lessons, locked`;
+      return `Island ${i.n} · ${i.title} · ${i.lessons.length} lesson${i.lessons.length === 1 ? "" : "s"}, locked`;
     }
     case "finale": return p.locked ? "Singapore harbour, locked" : "Singapore harbour";
     case "module": return `Module ${p.module.code}: ${p.module.title}${p.module.soon ? ", coming soon" : ""}`;
@@ -80,6 +81,9 @@ const small = "m-0 text-[13px] leading-[1.4] text-ns-muted";
 
 /** What a place's card says (also the phone map's bottom sheet, screens/phone-map.tsx). */
 export function PopupBody({ p, act }: { p: MapPlace; act: (target: string) => void }) {
+  /* in the app the Lighthouse opens the GAT tests the server has (shorter than the real paper for now), so it must
+     not promise a 60-minute, 100-question mock */
+  const live = useLiveData();
   switch (p.kind) {
     case "islet":
       return (
@@ -99,10 +103,12 @@ export function PopupBody({ p, act }: { p: MapPlace; act: (target: string) => vo
         <>
           <span className={eye}>Lighthouse</span>
           <h3 className={h3}>Mock tests</h3>
-          <p className={small}>Like the real paper: 100 questions in 60 minutes, 5 parts.</p>
+          <p className={small}>{live
+            ? "Timed tests with no hints, and results at the end. Recent candidates say the real paper is 100 questions in 60 minutes."
+            : "Like the real paper: 100 questions in 60 minutes, 5 parts."}</p>
           <GatReviewNote tag className="self-start" />
           <div className="flex flex-wrap gap-2">
-            <KbButton small onClick={() => act("gat-mock:2024")}>Start a mock · 60 min</KbButton>
+            <KbButton small onClick={() => act("gat-mock:2024")}>{live ? "Open the timed tests" : "Start a mock · 60 min"}</KbButton>
           </div>
         </>
       );
@@ -114,7 +120,7 @@ export function PopupBody({ p, act }: { p: MapPlace; act: (target: string) => vo
           <span className={eye}>{m.code} · Stage {m.stage}</span>
           <h3 className={h3}>{m.title}</h3>
           {MODULE_NICKNAME[m.code] && <span className="text-[13px] font-extrabold italic text-[#8f3b23]">“{MODULE_NICKNAME[m.code]}”</span>}
-          <p className={small}>{m.lessons} lessons{status}</p>
+          <p className={small}>{m.lessons} lesson{m.lessons === 1 ? "" : "s"}{status}</p>
           {!m.soon && (
             <div className="flex flex-wrap gap-2">
               <KbButton small onClick={() => act(`english-lesson:${m.code}`)}>{m.state === "current" ? "Continue" : m.state === "done" ? "Review" : "Open"}</KbButton>

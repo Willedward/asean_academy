@@ -43,8 +43,8 @@ TUTOR_GROUNDING_ROOT = Path("backend_resources/tutor_evaluations")
 ENGLISH_SPRINT_ROUTE_KEY = "english-sprint-route-v3b-review"
 ENGLISH_SPRINT_EXPECTED_COUNTS = {
     "english_lesson": 16,
-    "english_checkpoint_form": 20,
-    "english_question": 65,
+    "english_checkpoint_form": 16,
+    "english_question": 73,
     "english_passage": 20,
 }
 
@@ -1552,8 +1552,18 @@ def verify_release_workflow(connection, catalogue: CourseCatalogue, *, items=Non
     for item in catalogue_review_items(catalogue) if items is None else items:
         if item.source_status == "draft":
             continue
-        checked += 1
         serialized = _serialize_item(item, reviews, lifecycle)
+        # A retired item that never had a publication request was never released to students
+        # (for example the old E6/E7/E9 drafts the Essay Writing island replaced), so there is
+        # nothing to approve or withdraw. Maths questions have no lifecycle requests, so they keep
+        # the full check.
+        if (
+            item.source_status == "retired"
+            and item.kind != QUESTION_KIND
+            and serialized["lifecycle_request"] is None
+        ):
+            continue
+        checked += 1
         subject = _subject_dimension(item.kind)
         subject_review = serialized[f"{subject}_review"]
         if subject_review is None or subject_review["decision"] != "approved":

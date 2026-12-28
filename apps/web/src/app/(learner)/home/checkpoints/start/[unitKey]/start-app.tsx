@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 
 import { createCheckpointSession } from "@/lib/api/practice";
 import { checkpointStartError } from "@/living-islands/api/use-checkpoint";
+import { StartNotice } from "@/living-islands/components/start-notice";
 import { StudentSession } from "@/living-islands/lib/student-session";
 
 export function StartCheckpointApp({
@@ -43,22 +44,5 @@ function Start({ unitKey }: { unitKey: string }) {
     };
   }, [router, unitKey]);
 
-  return (
-    <main id="main-content" className="mx-auto max-w-xl p-8 text-center">
-      {error ? (
-        <>
-          <p role="alert" className="text-lg font-bold">
-            {error}
-          </p>
-          <p className="mt-3">
-            <a className="underline" href="/home">
-              Back to the map
-            </a>
-          </p>
-        </>
-      ) : (
-        <p role="status">Getting your checkpoint ready</p>
-      )}
-    </main>
-  );
+  return <StartNotice error={error} backHref="/home" backLabel="Back to the map" />;
 }

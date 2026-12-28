@@ -76,6 +76,18 @@ const eventLabels: Record<
   english_essay_feedback_released: "Essay feedback released",
   english_essay_feedback_suspended: "Essay feedback suspended",
   english_essay_consent_recorded: "Essay processing consent recorded",
+  deletion_request_closed: "Deletion request closed",
+  league_switch_changed: "League switch changed",
+  payment_approve: "Payment approved",
+  payment_reject: "Payment rejected",
+  payment_mark_paid: "Payment marked as paid",
+  payment_manual_payment: "Payment recorded by staff",
+  payment_refund: "Payment refunded",
+  payment_email_correct: "Payment child email corrected",
+  payment_plan_create: "Payment plan added",
+  payment_plan_update: "Payment plan changed",
+  payment_settings_update: "Payment settings changed",
+  payment_qris_upload: "QRIS image changed",
 };
 
 const SEC3_ENTRY_TRACK = "sec3-entry";
@@ -111,6 +123,7 @@ export function AdminInvitationsPanel({ api = defaultApi }: { api?: AdminApi }) 
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [revoking, setRevoking] = useState<string | null>(null);
+  const [confirmingRevoke, setConfirmingRevoke] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [participant, setParticipant] = useState<"student" | "adult">("student");
@@ -198,6 +211,7 @@ export function AdminInvitationsPanel({ api = defaultApi }: { api?: AdminApi }) 
   }
 
   async function revoke(invitationId: string) {
+    setConfirmingRevoke(null);
     setRevoking(invitationId);
     setError(null);
     try {
@@ -251,7 +265,7 @@ export function AdminInvitationsPanel({ api = defaultApi }: { api?: AdminApi }) 
 
       <section aria-label="Beta operations summary" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {summaryCards.map(({ label, value, icon: Icon }) => (
-          <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" key={label}>
+          <article className="rounded-2xl border border-slate-200 bg-white p-5" key={label}>
             <Icon aria-hidden="true" className="mb-3 size-5 text-teal-700" />
             <strong className="block text-3xl font-black">{loading ? "—" : String(value ?? 0)}</strong>
             <span className="text-sm text-slate-500">{label}</span>
@@ -260,12 +274,12 @@ export function AdminInvitationsPanel({ api = defaultApi }: { api?: AdminApi }) 
       </section>
 
       <section className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]" aria-labelledby="issue-invitation-title">
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="rounded-3xl border border-slate-200 bg-white p-6">
           <h2 className="mt-0 text-2xl font-extrabold" id="issue-invitation-title">Issue an invitation</h2>
           <form className="space-y-4" onSubmit={(event) => void submit(event)}>
             <div>
               <label className="mb-2 block text-sm font-bold" htmlFor="invitation-email">Student email</label>
-              <input className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100" id="invitation-email" name="email" placeholder="student@example.com" required type="email" />
+              <input className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100" id="invitation-email" maxLength={254} name="email" placeholder="student@example.com" required type="email" />
             </div>
             <div>
               <label className="mb-2 block text-sm font-bold" htmlFor="invitation-participant">Who is joining?</label>
@@ -327,7 +341,7 @@ export function AdminInvitationsPanel({ api = defaultApi }: { api?: AdminApi }) 
           </form>
         </div>
 
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="rounded-3xl border border-slate-200 bg-white p-6">
           <h2 className="mt-0 text-2xl font-extrabold">New invitation handoff</h2>
           {created ? (
             <div className="space-y-4">
@@ -351,7 +365,7 @@ export function AdminInvitationsPanel({ api = defaultApi }: { api?: AdminApi }) 
         </div>
       </section>
 
-      <section className="rounded-3xl border border-slate-200 bg-white shadow-sm" aria-labelledby="invitations-title">
+      <section className="rounded-3xl border border-slate-200 bg-white" aria-labelledby="invitations-title">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-6">
           <div><h2 className="m-0 text-2xl font-extrabold" id="invitations-title">Recent invitations</h2><p className="mb-0 mt-1 text-sm text-slate-500">Codes are deliberately excluded from this list.</p></div>
           <Button disabled={loading} onClick={() => void load()} type="button" variant="outline"><RefreshCw aria-hidden="true" className={`mr-2 size-4 ${loading ? "animate-spin" : ""}`} />Refresh</Button>
@@ -363,17 +377,22 @@ export function AdminInvitationsPanel({ api = defaultApi }: { api?: AdminApi }) 
           tabIndex={0}
         >
           <table className="w-full min-w-3xl border-collapse text-left text-sm">
-            <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr><th className="px-6 py-3">Student</th><th className="px-6 py-3">Course</th><th className="px-6 py-3">Joining as</th><th className="px-6 py-3">Status</th><th className="px-6 py-3">Usage</th><th className="px-6 py-3">Expires</th><th className="px-6 py-3"><span className="sr-only">Actions</span></th></tr></thead>
+            <thead className="bg-slate-50 text-xs font-semibold text-slate-500"><tr><th className="px-6 py-3">Student</th><th className="px-6 py-3">Course</th><th className="px-6 py-3">Joining as</th><th className="px-6 py-3">Status</th><th className="px-6 py-3">Usage</th><th className="px-6 py-3">Expires</th><th className="px-6 py-3"><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {invitations.map((invitation) => (
                 <tr className="border-t border-slate-100" key={invitation.invitation_id}>
-                  <td className="px-6 py-4 font-semibold">{invitation.email}</td>
+                  <td className="px-6 py-4 font-semibold [overflow-wrap:anywhere]">{invitation.email}</td>
                   <td className="px-6 py-4 text-slate-600">{invitationScope(invitation)}</td>
                   <td className="px-6 py-4 text-slate-600">{invitation.participant === "adult" ? "Adult" : invitation.parent_agreed_on ? `Student, parent agreed ${invitation.parent_agreed_on}` : "Student, no parent agreement"}</td>
                   <td className="px-6 py-4"><span className={`rounded-full px-2.5 py-1 text-xs font-bold capitalize ${statusClasses[invitation.status]}`}>{invitation.status}</span></td>
                   <td className="px-6 py-4 text-slate-600">{invitation.use_count}/{invitation.max_uses}</td>
                   <td className="px-6 py-4 text-slate-600">{formatDate(invitation.expires_at)}</td>
-                  <td className="px-6 py-4 text-right">{invitation.status === "active" ? <Button disabled={revoking === invitation.invitation_id} onClick={() => void revoke(invitation.invitation_id)} type="button" variant="outline">{revoking === invitation.invitation_id ? "Revoking…" : "Revoke"}</Button> : null}</td>
+                  <td className="px-6 py-4 text-right">{invitation.status !== "active" ? null : confirmingRevoke === invitation.invitation_id ? (
+                    <span className="inline-flex flex-wrap justify-end gap-2">
+                      <Button onClick={() => void revoke(invitation.invitation_id)} type="button">Yes, revoke. This can&apos;t be undone</Button>
+                      <Button onClick={() => setConfirmingRevoke(null)} type="button" variant="outline">Keep it</Button>
+                    </span>
+                  ) : <Button disabled={revoking === invitation.invitation_id} onClick={() => setConfirmingRevoke(invitation.invitation_id)} type="button" variant="outline">{revoking === invitation.invitation_id ? "Revoking…" : "Revoke"}</Button>}</td>
                 </tr>
               ))}
               {!loading && invitations.length === 0 ? <tr><td className="px-6 py-8 text-center text-slate-500" colSpan={7}>No invitations have been issued.</td></tr> : null}
@@ -382,7 +401,7 @@ export function AdminInvitationsPanel({ api = defaultApi }: { api?: AdminApi }) 
         </div>
       </section>
 
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm" aria-labelledby="audit-title">
+      <section className="rounded-3xl border border-slate-200 bg-white p-6" aria-labelledby="audit-title">
         <h2 className="mt-0 text-2xl font-extrabold" id="audit-title">Recent audit trail</h2>
         <ol className="m-0 grid list-none gap-3 p-0">
           {audit.map((event) => (

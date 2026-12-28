@@ -2,6 +2,9 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import ErrorPage from "./error";
 
+// next/font only runs inside Next; the test needs the class name only.
+vi.mock("./join/fonts", () => ({ fraunces: { variable: "" } }));
+
 afterEach(cleanup);
 
 it("offers manual retry and a route back without guessing the cause", () => {

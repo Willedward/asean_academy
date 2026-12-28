@@ -14,6 +14,12 @@ from .db import connect
 from .identity import AuthenticatedLearner
 
 
+def contains_pattern(search: str) -> str:
+    """An ilike pattern that finds the typed text anywhere. "%" and "_" are matched literally."""
+    escaped = search.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return f"%{escaped}%"
+
+
 class PostgresAdminAnalyticsRepository:
     def __init__(self, database_url: str):
         self.database_url = database_url
@@ -150,7 +156,7 @@ class PostgresAdminAnalyticsRepository:
             conditions.append(
                 "(profiles.email ilike %s or coalesce(profiles.display_name, '') ilike %s)"
             )
-            pattern = f"%{search.strip()}%"
+            pattern = contains_pattern(search.strip())
             parameters.extend([pattern, pattern])
         where = " and ".join(conditions)
         with self._connect() as connection:
@@ -474,7 +480,7 @@ class PostgresAdminAnalyticsRepository:
         }
 
     def list_users(self, *, search, limit, offset):
-        pattern = f"%{search or ''}%"
+        pattern = contains_pattern(search or "")
         with self._connect() as connection:
             users = connection.execute(
                 """

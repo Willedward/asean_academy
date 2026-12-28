@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { RenewalReminder } from "@/components/payments/renewal-reminder";
+import { AppNudges } from "@/components/phone-app/app-nudges";
+import { TryLessonAutoClaim } from "@/components/try-lesson/try-lesson-claim";
 import { requireEnrolledLearner } from "@/lib/auth/learner";
 import { activeCourseKeys } from "@/lib/auth/learner-state";
 import { getVerifiedSession } from "@/lib/auth/session";
 import { livingIslandsUiEnabled } from "@/lib/features/living-islands-ui";
+import { installAppEnabled, webPushEnabled } from "@/lib/features/phone-app";
+import { tryLessonEnabled } from "@/lib/features/try-lesson";
 import {
   getServerCourseMap,
   getServerEnglishCourseMap,
@@ -36,7 +40,7 @@ export const dynamic = "force-dynamic";
 export default async function LivingIslandsPage({ searchParams }: PageProps<"/home">) {
   if (!livingIslandsUiEnabled()) notFound();
   const query = await searchParams;
-  const openOn = query.subject === "english" ? "english" : "maths";
+  const openOn = query.subject === "english" ? "english" : query.subject === "gat" ? "patterns" : "maths";
   /* "/home?page=practise": standalone screens (mocks, mixed islands) link back to a page of the shell */
   const openPage = typeof query.page === "string" && ["plan", "practise", "me"].includes(query.page) ? (query.page as "plan" | "practise" | "me") : undefined;
 
@@ -105,7 +109,11 @@ export default async function LivingIslandsPage({ searchParams }: PageProps<"/ho
     if (result.error && !(result.error instanceof ServerLearningApiError))
       throw result.error;
     return (
-      <main id="main-content" className="mx-auto max-w-xl p-8 text-center">
+      <main
+        id="main-content"
+        className="mx-auto max-w-xl p-8 text-center"
+        data-request-id={result.error instanceof ServerLearningApiError ? result.error.requestId : undefined}
+      >
         <h1 className="text-xl font-bold">We could not load your map</h1>
         <p className="mt-2">
           Your progress is safe. Wait a moment, then{" "}
@@ -114,9 +122,6 @@ export default async function LivingIslandsPage({ searchParams }: PageProps<"/ho
           </a>
           .
         </p>
-        {result.error instanceof ServerLearningApiError && (
-          <p className="mt-2 text-sm">Reference: {result.error.requestId}</p>
-        )}
       </main>
     );
   }
@@ -124,6 +129,11 @@ export default async function LivingIslandsPage({ searchParams }: PageProps<"/ho
   return (
     <>
     <RenewalReminder access={learner.access} />
+    {/* A free lesson done before sign-up on this device is saved by itself (off unless the switch is on). */}
+    {tryLessonEnabled() ? <TryLessonAutoClaim /> : null}
+    {installAppEnabled() || webPushEnabled() ? (
+      <AppNudges install={installAppEnabled()} reminders={webPushEnabled()} />
+    ) : null}
     <LivingIslandsApp
       profile={learner.profile}
       access={learner.access ?? null}

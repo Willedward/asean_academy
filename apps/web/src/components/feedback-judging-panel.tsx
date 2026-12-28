@@ -144,7 +144,7 @@ function RunList({ list, onOpen }: { list: FeedbackRunList; onOpen: (id: string)
               You judged {group.judged_by_me_count} of {group.run_count}. {group.complete_count} fully judged.
             </Muted>
           </div>
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-ns-line">
@@ -370,7 +370,7 @@ function OtherJudgements({ run }: { run: FeedbackRun }) {
           {run.judgements.length} of {run.required_markers} markers have judged this run.
         </Muted>
       ) : null}
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b border-ns-line">

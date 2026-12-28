@@ -1,6 +1,6 @@
 /* ------------------------------------------------------------------------------------------------
  * The English course from the learning API (port slice 7a, 3 Dec 2026). Pure: no React, no fetching.
- * Modules are matched to the harbour stops by module_code (E0 to E9), never by position. The API never sends an
+ * Modules are matched to the harbour stops by module_code (E0 to E6 and E8), never by position. The API never sends an
  * answer: a question carries its prompt, options and passage, and the server marks it (audit F-02). Nothing here or
  * in the /home/english routes may import the bundled course (english-live.test.ts checks it).
  * ---------------------------------------------------------------------------------------------- */

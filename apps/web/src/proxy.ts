@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
+import { ADMIN_PATH_HEADER, isAdminPath } from "@/lib/auth/admin-path";
 import { newLearnerPath } from "@/lib/features/living-islands-ui";
 import { updateSession } from "@/lib/supabase/proxy";
 
@@ -32,6 +33,14 @@ export async function proxy(request: NextRequest) {
       status: 307,
       headers: { "Cache-Control": "no-store" },
     });
+  }
+  // Never trust the header from the browser; set it only for admin pages.
+  request.headers.delete(ADMIN_PATH_HEADER);
+  if (isAdminPath(request.nextUrl.pathname)) {
+    request.headers.set(
+      ADMIN_PATH_HEADER,
+      request.nextUrl.pathname + request.nextUrl.search,
+    );
   }
   return updateSession(request);
 }

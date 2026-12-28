@@ -40,6 +40,19 @@ function detailString(error: unknown, key: string): string | null {
   return typeof value === "string" ? value : null;
 }
 
+function detailNumber(error: unknown, key: string): number | null {
+  const details = (error as { details?: Record<string, unknown> | null }).details;
+  const value = details?.[key];
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+/** How long to wait after sending too fast, from the server's Retry-After seconds. */
+export function waitAgainText(seconds?: number): string {
+  if (!seconds || seconds < 60) return "Send again in a few seconds.";
+  const minutes = Math.ceil(seconds / 60);
+  return `Send again in about ${minutes} minute${minutes === 1 ? "" : "s"}.`;
+}
+
 export function errorAction(error: unknown): TutorErrorAction {
   if (!(error instanceof ApiRequestError)) {
     return { type: "notice", notice: { kind: "offline" } };
@@ -69,7 +82,10 @@ export function errorAction(error: unknown): TutorErrorAction {
       return { type: "notice", notice: { kind: "offline", requestId } };
   }
   if (error.status === 401) return { type: "sign_in" };
-  if (error.status === 429) return { type: "notice", notice: { kind: "rate_limited", requestId } };
+  if (error.status === 429) {
+    const wait = detailNumber(error, "retry_after_seconds");
+    return { type: "notice", notice: { kind: "rate_limited", requestId, ...(wait !== null ? { retryAfterSeconds: wait } : {}) } };
+  }
   if (error.status === 0 || error.status >= 500) return { type: "notice", notice: { kind: "offline", requestId } };
   return { type: "notice", notice: { kind: "error", message: error.message, requestId } };
 }

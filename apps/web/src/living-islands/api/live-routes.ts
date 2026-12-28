@@ -43,6 +43,7 @@ const TARGET_HREF: Record<string, string> = {
   readiness: "/home/readiness",
   "final-check": "/home/readiness",
   "question-reports": "/home/reports",
+  "question-bank": "/home/question-bank",
   "english-mocks": "/home/english/mocks",
   "english-essay": "/home/english/essays",
   "english-words": "/home/english/words",

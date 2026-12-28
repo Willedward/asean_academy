@@ -82,14 +82,14 @@ export function LockSheet({ reason, compact, onClose }: { reason: LockReason; co
   /* Sheet: focus starts on OK, Tab stays in the sheet, the app behind is inert, focus goes back to the locked button */
   return (
     <Sheet backdropClassName={`absolute inset-0 z-[120] flex bg-ns-dark/45 ${compact ? "items-end" : "items-center justify-center"}`} onClose={onClose} initialFocus={ok}
-      label={`${c.title}: part of the full plan`} dialogProps={{ "data-li-lock": reason }}
-      className={`flex flex-col gap-3 border-[3px] border-ns-dark bg-[#fffaf0] text-ns-ink ${compact ? "w-full rounded-t-[24px] border-b-0 px-4 pt-4 pb-[max(16px,env(safe-area-inset-bottom))]" : "w-[440px] rounded-[24px] border-b-[7px] px-6 py-5"}`}>
+      label={`${c.title}: part of the full plan`} dialogProps={{ "data-li-lock": reason, "data-ui": "study", "data-calm": "" }}
+      className={`flex flex-col gap-3 bg-white text-ns-ink shadow-[0_12px_32px_rgb(15_61_64/0.10)] ${compact ? "w-full rounded-t-[24px] px-4 pt-4 pb-[max(16px,env(safe-area-inset-bottom))]" : "w-[440px] rounded-[24px] px-6 py-5"}`}>
         <div className="flex items-center gap-3">
-          <span className="flex size-12 flex-none items-center justify-center rounded-full border-[3px] border-ns-dark bg-[#f2a93b] text-ns-ink"><LockIcon size={22} /></span>
+          <span className="flex size-12 flex-none items-center justify-center rounded-full bg-[#fdf0d5] text-ns-ink"><LockIcon size={22} /></span>
           <h2 className={`m-0 ${TITLE_FONT} text-[24px] font-semibold leading-tight`}>{c.title}</h2>
         </div>
         <p className="m-0 text-[15px] leading-snug text-[#4e6667]">{c.line}</p>
-        <div className="rounded-[16px] border-2 border-[#9bdccf] bg-white px-3 py-2.5">
+        <div className="rounded-[16px] bg-[#e6f0ef] px-3 py-2.5">
           <b className={`${TITLE_FONT} text-[18px] font-semibold leading-tight text-ns-ink`}>{YOURS_NOW.en}</b>
           <ul className="m-0 mt-1 flex list-none flex-col gap-0.5 p-0 text-[15px]">
             {FREE_FOR_YOU.map((f) => <li key={f} className="flex items-start gap-1.5"><span className="text-[#1b7f88]" aria-hidden="true"><CheckIcon /></span>{f}</li>)}

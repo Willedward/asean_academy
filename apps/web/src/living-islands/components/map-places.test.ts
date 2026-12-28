@@ -8,7 +8,7 @@ describe("map places", () => {
     const count = (s: "english" | "maths" | "patterns", k: string) => sampleMap.regions[s].places.filter((p) => p.kind === k).length;
     expect(count("maths", "island")).toBe(19);
     expect(count("maths", "finale")).toBe(1);
-    expect(count("english", "module")).toBe(10);
+    expect(count("english", "module")).toBe(8);
     expect(count("patterns", "islet")).toBe(8);
   });
 

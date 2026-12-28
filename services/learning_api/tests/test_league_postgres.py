@@ -85,10 +85,21 @@ def test_the_staff_switch_overrides_the_deploy_setting(context):  # noqa: F811
     assert read_league_switch(off).model_dump() == {"enabled": False, "source": "deploy_setting", "updated_at": None}
     assert read_league_switch(on).enabled is True
 
-    opened = write_league_switch(off, True, staff)
+    opened = write_league_switch(off, True, staff, "league-open")
     assert (opened.enabled, opened.source) == (True, "staff")
     assert opened.updated_at is not None
-    assert write_league_switch(on, False, staff).enabled is False  # Staff choice wins over the deploy setting.
+    assert write_league_switch(on, False, staff, "league-close").enabled is False  # Staff choice wins.
     with psycopg.connect(url) as connection:
         assert connection.execute("select updated_by::text from feature_switches").fetchone()[0] == staff
+    # Staff can hand the decision back to the deploy setting.
+    reset = write_league_switch(on, None, staff, "league-reset")
+    assert reset.model_dump() == {"enabled": True, "source": "deploy_setting", "updated_at": None}
+    with psycopg.connect(url) as connection:
+        changes = connection.execute(
+            """select request_id, metadata->'enabled', metadata->>'source' from beta_audit_events
+               where event_type = 'league_switch_changed' and actor_user_id = %s order by created_at""",
+            (staff,),
+        ).fetchall()
+        assert changes == [("league-open", True, "staff"), ("league-close", False, "staff"),
+                           ("league-reset", None, "deploy_setting")]
         connection.execute("delete from feature_switches")

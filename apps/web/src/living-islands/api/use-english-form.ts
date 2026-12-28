@@ -34,6 +34,28 @@ export const DIAGNOSTIC_API: EnglishFormApi<EnglishDiagnosticSessionResponse> = 
 
 const filled = (a: string | string[] | undefined) => (Array.isArray(a) ? a.length > 0 : !!a?.trim());
 
+/* Parts picked in a question that is not submitted yet stay on this device, so a refresh or "Leave and finish later"
+   keeps them (a 15-item vocabulary set is a lot to redo on a phone). The server still only keeps submitted answers. */
+type Draft = { question: string; answers: EnglishAnswers };
+const draftKey = (sessionId: string) => `nextscholar:english-test-draft:${sessionId}`;
+const questionId = (q: { stable_key: string; revision: number }) => `${q.stable_key}@${q.revision}`;
+function readDraft(sessionId: string, question: string): EnglishAnswers {
+  try {
+    const draft = JSON.parse(window.localStorage.getItem(draftKey(sessionId)) ?? "null") as Draft | null;
+    return draft?.question === question && draft.answers && typeof draft.answers === "object" ? draft.answers : {};
+  } catch {
+    return {};
+  }
+}
+function writeDraft(sessionId: string, draft: Draft | null) {
+  try {
+    if (draft && Object.keys(draft.answers).length) window.localStorage.setItem(draftKey(sessionId), JSON.stringify(draft));
+    else window.localStorage.removeItem(draftKey(sessionId));
+  } catch {
+    /* private mode or full storage: answers still work, they just aren't kept */
+  }
+}
+
 export function useEnglishForm<S>(sessionId: string, api: EnglishFormApi<S>) {
   const [current, setCurrent] = useState<FormTurn<S> | null>(null);
   const [answers, setAnswers] = useState<EnglishAnswers>({});
@@ -45,10 +67,12 @@ export function useEnglishForm<S>(sessionId: string, api: EnglishFormApi<S>) {
 
   const show = useCallback((turn: FormTurn<S>) => {
     setCurrent(turn);
-    setAnswers({});
+    const q = turn.status === "active" ? turn.question : undefined;
+    if (q) setAnswers(readDraft(sessionId, questionId(q)));
+    else { setAnswers({}); writeDraft(sessionId, null); }
     setSaved(false);
     setError(null);
-  }, []);
+  }, [sessionId]);
 
   const run = async (work: () => Promise<void>) => {
     if (running.current) return;
@@ -73,6 +97,10 @@ export function useEnglishForm<S>(sessionId: string, api: EnglishFormApi<S>) {
   }, [api, sessionId, show]);
 
   const question = current?.status === "active" ? current.question ?? null : null;
+  const draftFor = question ? questionId(question) : null;
+  useEffect(() => {
+    if (draftFor && !saved) writeDraft(sessionId, { question: draftFor, answers });
+  }, [answers, draftFor, saved, sessionId]);
   const ready = !saved && !!question && question.parts.every((p) => filled(answers[String(p.position)]));
 
   const answer = (position: number, value: string | string[]) => {
@@ -102,6 +130,7 @@ export function useEnglishForm<S>(sessionId: string, api: EnglishFormApi<S>) {
       return;
     }
     setSaved(true);
+    writeDraft(sessionId, null);
     await load("Your answer is saved, but the next question did not load.");
   });
 

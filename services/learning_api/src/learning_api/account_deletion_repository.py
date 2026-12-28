@@ -248,8 +248,12 @@ class PostgresAccountDeletionRepository:
             "payment_test_orders",
             "payment_test_entitlements",
             "learner_preferences",
+            "learner_saved_questions",
             "english_word_progress",
             "guardian_link_codes",
+            "guest_lesson_attempts",
+            "push_subscriptions",
+            "study_reminders",
             "guardian_links",
             "guardian_consent_events",
             "guardian_deletion_requests",
@@ -530,6 +534,21 @@ class PostgresAccountDeletionRepository:
             target_reference = self._reference("learner", str(learner_id))
             email_reference = self._reference("email", email)
             completed_at = datetime.now(UTC)
+            # A parent's open request is done once the account is gone. The request itself is kept;
+            # migration 91 clears its student reference instead of deleting it with the account, and
+            # closing it drops the note and the guardian link (security review L7).
+            closed_requests = 0
+            if connection.execute(
+                "select to_regclass('public.guardian_deletion_requests') as name"
+            ).fetchone()["name"]:
+                closed_requests = len(
+                    connection.execute(
+                        """update guardian_deletion_requests
+                           set status = 'done', closed_at = now(), note = null, guardian_id = null
+                           where student_id = %s and status = 'open' returning id""",
+                        (learner_id,),
+                    ).fetchall()
+                )
             connection.execute(
                 """
                 insert into account_deletion_records (
@@ -562,6 +581,7 @@ class PostgresAccountDeletionRepository:
                         {
                             "target_reference": target_reference,
                             "record_categories": sorted(counts),
+                            "deletion_requests_closed": closed_requests,
                         }
                     ),
                 ),

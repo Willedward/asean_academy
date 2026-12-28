@@ -14,16 +14,20 @@ from uuid import UUID
 
 import psycopg
 from fastapi import APIRouter, Depends, HTTPException, Request
+from psycopg.types.json import Jsonb
 from pydantic import Field
 
+from .admin_repository import audit_event_type_exists
 from .contracts import ApiModel
+from .conventions import current_request_id
 from .db import connect
 from .dependencies import (
+    AcademicAdminLearnerDependency,
     AdminLearnerDependency,
     AdminWriteRateLimitDependency,
     EnrolledLearnerDependency,
+    LearnerPageReadRateLimitDependency,
     LearnerProgressWriteRateLimitDependency,
-    PracticeSupportRateLimitDependency,
 )
 from .engagement_delivery import EngagementDeliveryRepository
 from .engagement_policy import EngagementPolicy, XpRule
@@ -176,14 +180,29 @@ def read_league_switch(settings) -> LeagueSwitch:
     return LeagueSwitch(enabled=row[0], source="staff", updated_at=row[1])
 
 
-def write_league_switch(settings, enabled: bool, administrator_id: UUID) -> LeagueSwitch:
-    with connect(settings.database_url) as connection:
+def _audit_switch(connection, administrator_id, request_id: str, change: dict) -> None:
+    if audit_event_type_exists(connection, "league_switch_changed"):
         connection.execute(
-            """insert into feature_switches (switch_key, enabled, updated_by) values ('league', %s, %s)
-               on conflict (switch_key) do update
-               set enabled = excluded.enabled, updated_by = excluded.updated_by, updated_at = clock_timestamp()""",
-            (enabled, administrator_id),
+            """insert into beta_audit_events (event_type, actor_user_id, request_id, metadata)
+               values ('league_switch_changed', %s, %s, %s)""",
+            (administrator_id, request_id, Jsonb(change)),
         )
+
+
+def write_league_switch(settings, enabled: bool | None, administrator_id: UUID, request_id: str) -> LeagueSwitch:
+    """Open or close the league. None hands the decision back to the deploy setting."""
+    with connect(settings.database_url) as connection:
+        if enabled is None:
+            connection.execute("delete from feature_switches where switch_key = 'league'")
+        else:
+            connection.execute(
+                """insert into feature_switches (switch_key, enabled, updated_by) values ('league', %s, %s)
+                   on conflict (switch_key) do update
+                   set enabled = excluded.enabled, updated_by = excluded.updated_by, updated_at = clock_timestamp()""",
+                (enabled, administrator_id),
+            )
+        _audit_switch(connection, administrator_id, request_id,
+                      {"switch": "league", "enabled": enabled, "source": "deploy_setting" if enabled is None else "staff"})
     return read_league_switch(settings)
 
 
@@ -236,7 +255,8 @@ def get_switch(request: Request, administrator: AdminLearnerDependency):
 def set_switch(
     body: LeagueSwitchUpdate,
     request: Request,
-    administrator: AdminLearnerDependency,
+    # A founder decision: academic admins only (security review L6).
+    administrator: AcademicAdminLearnerDependency,
     _limit: AdminWriteRateLimitDependency,
 ):
     settings = request.app.state.settings
@@ -246,9 +266,36 @@ def set_switch(
             detail={"code": "league_switch_unavailable", "message": "No database is configured."},
         )
     result = _admin_safe(
-        lambda: write_league_switch(settings, body.enabled, administrator.learner_id)
+        lambda: write_league_switch(
+            settings, body.enabled, administrator.learner_id, current_request_id(request)
+        )
     )
     LOGGER.info("league_switch_changed", extra={"enabled": body.enabled})
+    return result
+
+
+@admin_router.delete(
+    "",
+    response_model=LeagueSwitch,
+    operation_id="resetLeagueSwitch",
+    summary="Stop using the staff switch, so the deploy setting decides again",
+)
+def reset_switch(
+    request: Request,
+    # A founder decision: academic admins only (security review L6).
+    administrator: AcademicAdminLearnerDependency,
+    _limit: AdminWriteRateLimitDependency,
+):
+    settings = request.app.state.settings
+    if not settings.database_url:
+        raise HTTPException(
+            503,
+            detail={"code": "league_switch_unavailable", "message": "No database is configured."},
+        )
+    result = _admin_safe(
+        lambda: write_league_switch(settings, None, administrator.learner_id, current_request_id(request))
+    )
+    LOGGER.info("league_switch_reset")
     return result
 
 
@@ -285,7 +332,7 @@ def _safe(call):
     summary="The learner's own points, streak and league membership",
 )
 def progress(
-    learner: EnrolledLearnerDependency, repo: Repository, _limit: PracticeSupportRateLimitDependency
+    learner: EnrolledLearnerDependency, repo: Repository, _limit: LearnerPageReadRateLimitDependency
 ):
     return _safe(lambda: repo.summary(learner.learner_id))
 
@@ -312,6 +359,6 @@ def opt_in(
     summary="This week's table, only for learners who joined it",
 )
 def standings(
-    learner: EnrolledLearnerDependency, repo: Repository, _limit: PracticeSupportRateLimitDependency
+    learner: EnrolledLearnerDependency, repo: Repository, _limit: LearnerPageReadRateLimitDependency
 ):
     return _safe(lambda: repo.leaderboard(learner.learner_id, LEAGUE_KEY))

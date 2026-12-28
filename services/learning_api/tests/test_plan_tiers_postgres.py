@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 from uuid import uuid4
@@ -216,3 +217,20 @@ def test_an_upgrade_of_a_refunded_plan_cannot_be_approved(world):  # noqa: F811
     refused = request(app, "POST", f"/api/v1/admin/payments/{payment_id(url, made['status_token'])}/approve")
     assert refused.status_code == 409 and refused.json()["error"]["code"] == "upgrade_plan_ended"
     assert access(url, world["users"]["child"][0], now=datetime.now(UTC) + timedelta(minutes=1)).plan == "free"
+
+
+def test_only_tutor_plans_need_the_tutor_box(world):  # noqa: F811
+    app = world["app"]
+    plans = add_plans(app, world)
+    unticked = form(plans[("monthly", "practice_tutor")], world["child_email"], agreed_tutor=False)
+    refused = request(app, "POST", "/api/v1/payments", json=unticked)
+    assert refused.status_code == 422 and refused.json()["error"]["code"] == "tutor_agreement_required"
+    # Practice has no AI tutor, so a parent can pay for it without agreeing to the tutor.
+    token = submit(app, form(plans[("monthly", "practice")], world["child_email"], agreed_tutor=False))
+    assert status(app, token).json()["plan_tier"] == "practice"
+    # The tick is stored, so linking a parent later knows no tutor consent was given.
+    with psycopg.connect(world["url"]) as connection:
+        assert connection.execute(
+            "select agreed_tutor from payment_requests where status_token_sha256 = %s",
+            (hashlib.sha256(token.encode()).hexdigest(),),
+        ).fetchone()[0] is False

@@ -51,6 +51,15 @@ export function LivingIslandsLive({ live, learnerId, openOn = "maths", openPage 
   /* once, on the map. The shell is only drawn in the browser (StudentSession), so storage can be read here */
   const [welcome, setWelcome] = useState(() => !openPage && !introSeen(learnerId, "welcome"));
   const closeWelcome = useCallback(() => { markIntroSeen(learnerId, "welcome"); setWelcome(false); }, [learnerId]);
+  /* keep the open subject and page in the address, so a refresh comes back to them (glitch maths #14, GAT #14).
+     The server reads the same words: /home?subject=english|gat and /home?page=plan|practise|me */
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const word = subject === "patterns" ? "gat" : subject;
+    if (word === "maths") url.searchParams.delete("subject"); else url.searchParams.set("subject", word);
+    if (page.key === "plan" || page.key === "practise" || page.key === "me") url.searchParams.set("page", page.key); else url.searchParams.delete("page");
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url);
+  }, [subject, page.key]);
   const [liteOn, setLiteOn] = useState(false);
   const liteAuto = useMemo(() => deviceAsksForLite(), []);
   const sounds = useSoundsSetting();

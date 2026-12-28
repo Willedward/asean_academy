@@ -8,6 +8,7 @@ import {
   amountDigits,
   type BankDetails,
   formatDate,
+  normalizeWhatsapp,
   type PlanChoice,
   paymentCall,
   type PaymentOptions,
@@ -63,8 +64,9 @@ export const sayer = (lang: Lang): Say => (en, id) => (lang === "id" ? id : en);
 const HOLD_KEY = "ns-pay-hold:";
 
 /** The unique amount for a plan (or an upgrade to it). The browser keeps the hold so a reload shows the same amount. */
-export function useAmountHold(planId: string | null, upgradeToken?: string): { hold: AmountHold | null; error: string | null } {
+export function useAmountHold(planId: string | null, upgradeToken?: string): { hold: AmountHold | null; error: string | null; retry: () => void } {
   const [state, setState] = useState<{ key: string; hold: AmountHold | null; error: string | null } | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const key = planId ? `${HOLD_KEY}${upgradeToken ? "upgrade:" : ""}${planId}` : "";
   useEffect(() => {
     if (!planId) return;
@@ -80,8 +82,9 @@ export function useAmountHold(planId: string | null, upgradeToken?: string): { h
       (caught: unknown) => { if (!gone) setState({ key, hold: null, error: caught instanceof Error ? caught.message : String(caught) }); },
     );
     return () => { gone = true; };
-  }, [key, planId, upgradeToken]);
-  return state?.key === key ? { hold: state.hold, error: state.error } : { hold: null, error: null };
+  }, [key, planId, upgradeToken, attempt]);
+  const retry = () => { setState(null); setAttempt((n) => n + 1); };
+  return state?.key === key ? { hold: state.hold, error: state.error, retry } : { hold: null, error: null, retry };
 }
 
 /** The exact amount, code included, with its own Copy button. */
@@ -166,6 +169,7 @@ export function PayForm({ onSubmitted, choice, lang: initialLang = "en" }: {
   const [busy, setBusy] = useState(false);
   const [overseas, setOverseas] = useState(false);
   const [file, setFile] = useState<File | null>(null);
+  const [optionsTry, setOptionsTry] = useState(0);
 
   useEffect(() => {
     let gone = false;
@@ -178,10 +182,10 @@ export function PayForm({ onSubmitted, choice, lang: initialLang = "en" }: {
       (caught: unknown) => { if (!gone) setError(caught instanceof Error ? caught.message : String(caught)); },
     );
     return () => { gone = true; };
-  }, [wantTier, wantKind]);
+  }, [wantTier, wantKind, optionsTry]);
 
   const plan = options?.plans.find((item) => item.plan_id === planId) ?? null;
-  const { hold, error: holdError } = useAmountHold(options?.payments_open && plan ? plan.plan_id : null);
+  const { hold, error: holdError, retry: retryHold } = useAmountHold(options?.payments_open && plan ? plan.plan_id : null);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -190,6 +194,14 @@ export function PayForm({ onSubmitted, choice, lang: initialLang = "en" }: {
     const childEmail = String(form.get("child_email") ?? "").trim();
     if (childEmail.toLowerCase() !== String(form.get("child_email_confirm") ?? "").trim().toLowerCase()) {
       return setError("The two email addresses do not match.");
+    }
+    if (!String(form.get("parent_name") ?? "").trim()) return setError("Type your name.");
+    const whatsapp = normalizeWhatsapp(String(form.get("parent_whatsapp") ?? ""));
+    if (!whatsapp) {
+      return setError(say(
+        "Check your WhatsApp number. Type it like 081234567890 or +6281234567890.",
+        "Periksa nomor WhatsApp Anda. Tulis seperti 081234567890 atau +6281234567890.",
+      ));
     }
     if (!hold) return setError("Wait for the amount to pay to show, then try again.");
     if (!file?.size) return setError("Add the screenshot of your payment.");
@@ -203,7 +215,7 @@ export function PayForm({ onSubmitted, choice, lang: initialLang = "en" }: {
         child_email: childEmail,
         child_email_confirm: String(form.get("child_email_confirm") ?? ""),
         parent_name: String(form.get("parent_name") ?? ""),
-        parent_whatsapp: String(form.get("parent_whatsapp") ?? ""),
+        parent_whatsapp: whatsapp,
         parent_email: String(form.get("parent_email") ?? "").trim() || null,
         parent_agreement: { birth_month: String(form.get("birth_month") ?? ""), agreed_on: today() },
         agreed_privacy: form.get("agreed_privacy") === "on",
@@ -232,6 +244,11 @@ export function PayForm({ onSubmitted, choice, lang: initialLang = "en" }: {
       </div>
       <h1 className={B.h1}>Subscribe to NextScholar</h1>
       {error && <p className={B.err} role="alert">{error}</p>}
+      {!options && error && (
+        <button className={B.btnG} onClick={() => { setError(null); setOptionsTry((n) => n + 1); }} type="button">
+          {say("Try again", "Coba lagi")}
+        </button>
+      )}
       {!options && !error && <p role="status">Loading…</p>}
       {options && !options.payments_open && (
         <section className={B.card}>
@@ -277,6 +294,7 @@ export function PayForm({ onSubmitted, choice, lang: initialLang = "en" }: {
                   : say("2. Pay with QRIS", "2. Bayar dengan QRIS")}
               </h2>
               {holdError && <p className={B.err} role="alert">{holdError}</p>}
+              {holdError && <button className={B.btnG} onClick={retryHold} type="button">{say("Try again", "Coba lagi")}</button>}
               {!hold && !holdError && <p role="status">{say("Getting your amount…", "Menyiapkan jumlah pembayaran…")}</p>}
               {hold && <PayInstructions amount={hold.amount_idr} options={options} say={say} />}
               {hold && options.overseas_details ? (
@@ -300,7 +318,7 @@ export function PayForm({ onSubmitted, choice, lang: initialLang = "en" }: {
                   <input autoComplete="name" className={B.input} maxLength={80} name="parent_name" required />
                 </label>
                 <label className={B.fld}>Your WhatsApp number
-                  <input autoComplete="tel" className={B.input} inputMode="tel" maxLength={24} name="parent_whatsapp" placeholder="+6281234567890" required />
+                  <input autoComplete="tel" className={B.input} inputMode="tel" maxLength={24} name="parent_whatsapp" placeholder="081234567890" required />
                 </label>
                 <label className={B.fld}>Your email (optional, so we can email you when we check the payment)
                   <input autoCapitalize="none" autoComplete="email" className={B.input} inputMode="email" maxLength={320} name="parent_email" type="email" />
@@ -314,10 +332,13 @@ export function PayForm({ onSubmitted, choice, lang: initialLang = "en" }: {
                     <input className="mt-1 size-5 flex-none" name="agreed_privacy" required type="checkbox" />
                     <span>I have read the privacy notice, and I agree that my child may use the NextScholar beta and that NextScholar may use their data as described.</span>
                   </label>
-                  <label className="flex items-start gap-3 text-[15px] leading-[1.45]">
-                    <input className="mt-1 size-5 flex-none" name="agreed_tutor" required type="checkbox" />
-                    <span>I understand that the beta includes an AI tutor, that it can make mistakes, and that my child&apos;s messages to it are sent to Google (Gemini).</span>
-                  </label>
+                  {/* Only plans with the AI tutor ask about it (William, 3 Dec: the tutor needs no other parent consent). */}
+                  {plan?.tier === "practice_tutor" && (
+                    <label className="flex items-start gap-3 text-[15px] leading-[1.45]">
+                      <input className="mt-1 size-5 flex-none" name="agreed_tutor" required type="checkbox" />
+                      <span>I understand that the beta includes an AI tutor, that it can make mistakes, and that my child&apos;s messages to it are sent to Google (Gemini).</span>
+                    </label>
+                  )}
                   <p className={B.fine}>Students must be at least 12.</p>
                 </fieldset>
                 <label className={B.fld}>Screenshot or receipt of your payment (JPEG, PNG or WebP, up to 2 MB)

@@ -1,5 +1,5 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useEnglishPractice, type EnglishPracticeApi } from "./use-english-practice";
 
@@ -28,6 +28,24 @@ async function open(api: EnglishPracticeApi) {
 }
 
 describe("useEnglishPractice", () => {
+  beforeEach(() => { window.localStorage.clear(); });
+  it("after a refresh, shows the wrong answer's feedback and asks what went wrong again", async () => {
+    const r = await open(fake());
+    act(() => { r.current.answer(1, "a"); r.current.answer(2, "a"); });
+    await act(() => r.current.check());
+    /* a refresh: the server would now give q2, but the step for q1 is not done */
+    const api = fake();
+    const h = renderHook(() => useEnglishPractice("s1", api));
+    await waitFor(() => expect(h.result.current.verdict).not.toBeNull());
+    expect(api.next).not.toHaveBeenCalled();
+    expect(h.result.current).toMatchObject({ question: { stable_key: "q1" }, answers: { "1": "a", "2": "a" }, canContinue: false });
+    await act(() => h.result.current.classify("missed_clue"));
+    expect(api.classify).toHaveBeenCalledWith("at-1", "missed_clue");
+    expect(window.localStorage.getItem("nextscholar:english-practice-pending:s1")).toBeNull();
+    await act(() => h.result.current.next());
+    expect(h.result.current.question?.stable_key).toBe("q1");
+    expect(h.result.current.verdict).toBeNull();
+  });
   it("needs every part, sends the revision, and shows the server's verdict", async () => {
     const api = fake(), r = await open(api);
     act(() => r.current.answer(1, "a"));
