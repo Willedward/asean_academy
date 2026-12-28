@@ -21,16 +21,16 @@ const groups = () => robots().rules as { userAgent: string[] | string; allow?: s
 const group = (bot: string) => groups().find((rule) => [rule.userAgent].flat().includes(bot))!;
 
 describe("robots.txt and sitemap", () => {
-  it("keep every bot out and list nothing until indexing is switched on", () => {
+  it("behave like no robots.txt (allow everything, no sitemap) until indexing is switched on", () => {
     vi.stubEnv("SEO_ALLOW_INDEXING", "");
-    expect(robots()).toEqual({ rules: { userAgent: "*", disallow: "/" } });
+    expect(robots()).toEqual({ rules: { userAgent: "*", allow: "/" } });
     expect(sitemap()).toEqual([]);
   });
 
   it("stay off when the site address is missing, even with the switch on", () => {
     vi.stubEnv("SEO_ALLOW_INDEXING", "true");
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");
-    expect(robots().rules).toEqual({ userAgent: "*", disallow: "/" });
+    expect(robots().rules).toEqual({ userAgent: "*", allow: "/" });
   });
 
   it("let search and AI answer bots read public pages, never signed-in ones", () => {

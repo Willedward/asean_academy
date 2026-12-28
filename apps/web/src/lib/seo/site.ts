@@ -3,9 +3,10 @@
  * root layout's Google ownership tag.
  *
  * Everything here is OFF until SEO_ALLOW_INDEXING is "true" and NEXT_PUBLIC_SITE_URL names the
- * real address (for example https://nextscholar.id). Until then robots.txt asks every bot to stay
- * out, so the review site is not indexed under a temporary address. These values are read when the
- * site is built: redeploy after changing them.
+ * real address (for example https://nextscholar.id). Until then robots.txt allows everything, which
+ * is what bots did when the site had no robots.txt, and the sitemap is empty. So switching off
+ * changes nothing for search engines. These values are read when the site is built: redeploy after
+ * changing them.
  */
 
 /** Pages that are public and worth finding. Each one also exists in Bahasa Indonesia at ?lang=id. */

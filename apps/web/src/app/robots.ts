@@ -11,7 +11,8 @@ import {
 
 /* robots.txt. See src/lib/seo/site.ts for what each list means and how to switch it on. */
 export default function robots(): MetadataRoute.Robots {
-  if (!indexingAllowed()) return { rules: { userAgent: "*", disallow: "/" } };
+  // Off: the same as having no robots.txt (what the site did before), so merging this changes nothing for bots.
+  if (!indexingAllowed()) return { rules: { userAgent: "*", allow: "/" } };
   const site = siteUrl()!;
   const rules: Extract<MetadataRoute.Robots["rules"], unknown[]> = [
     { userAgent: [...ANSWER_BOTS], allow: "/", disallow: [...PRIVATE_PATHS] },
