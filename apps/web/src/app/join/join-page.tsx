@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 import type { WaitlistRequest, WaitlistResult } from "@/living-islands/api-types";
+import { turnstileToken } from "@/lib/turnstile";
 import { DeviceContext, useMeasuredDevice } from "@/living-islands/lib/viewport";
 import { InterestPage } from "@/living-islands/screens/misc/interest-page";
 import { FreeLessonContext } from "@/living-islands/screens/misc/interest/free-lesson";
@@ -13,13 +14,23 @@ import { FinalContext } from "@/living-islands/screens/misc/stage-layer";
 const FILL = `.li-landing [class~="w-[1280px]"][class~="h-[800px]"]{width:100%!important;height:100%!important}`;
 
 export async function sendSignUp(req: WaitlistRequest, source?: string): Promise<WaitlistResult> {
+  let botCheck: string | null = null;
+  try {
+    // Off (null) unless the site key is set; then the form waits for Cloudflare's token.
+    botCheck = await turnstileToken(req.lang);
+  } catch {
+    return { status: "error", reason: "invalid" };
+  }
   try {
     const response = await fetch("/api/v1/waitlist", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ ...req, ...(source ? { source } : {}) }),
+      body: JSON.stringify({ ...req, ...(source ? { source } : {}), ...(botCheck ? { turnstileToken: botCheck } : {}) }),
     });
-    if (!response.ok) return { status: "error", reason: response.status === 429 ? "rate-limited" : "server" };
+    if (!response.ok) {
+      if (response.status === 429) return { status: "error", reason: "rate-limited" };
+      return { status: "error", reason: response.status === 403 ? "invalid" : "server" };
+    }
     const body = (await response.json()) as { status?: string };
     return body.status === "joined" || body.status === "already" || body.status === "full"
       ? { status: body.status }

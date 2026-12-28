@@ -92,6 +92,10 @@ class Settings:
     rate_limits_enabled: bool = True
     # The public landing-page sign-up. Off until the page and its wording are approved.
     waitlist_enabled: bool = False
+    # Cloudflare Turnstile on the public forms. Off until the secret is set.
+    turnstile_secret_key: str | None = None
+    turnstile_timeout_seconds: int = 5
+    turnstile_when_down: str = "allow"
     waitlist_early_capacity: int = 30
     # The real league for enrolled learners. Off until the reward rules are approved (January).
     league_enabled: bool = False
@@ -307,6 +311,11 @@ class Settings:
             gat_test_preview_enabled=_boolean("ASEAN_ACADEMY_GAT_TEST_PREVIEW_ENABLED", False),
             rate_limits_enabled=_boolean("ASEAN_ACADEMY_RATE_LIMITS_ENABLED", True),
             waitlist_enabled=_boolean("ASEAN_ACADEMY_WAITLIST_ENABLED", False),
+            turnstile_secret_key=(
+                value if (value := os.getenv("ASEAN_ACADEMY_TURNSTILE_SECRET_KEY", "").strip()) else None
+            ),
+            turnstile_timeout_seconds=_positive_integer("ASEAN_ACADEMY_TURNSTILE_TIMEOUT_SECONDS", 5),
+            turnstile_when_down=os.getenv("ASEAN_ACADEMY_TURNSTILE_WHEN_DOWN", "allow").strip().lower() or "allow",
             waitlist_early_capacity=_positive_integer("ASEAN_ACADEMY_WAITLIST_EARLY_CAPACITY", 30),
             league_enabled=_boolean("ASEAN_ACADEMY_LEAGUE_ENABLED", False),
             paid_access_enabled=_boolean("ASEAN_ACADEMY_PAID_ACCESS_ENABLED", False),
@@ -583,6 +592,8 @@ class Settings:
             raise RuntimeError(
                 "ASEAN_ACADEMY_TUTOR_PROVIDER must be disabled, synthetic, gemini, or openai"
             )
+        if settings.turnstile_when_down not in {"allow", "block"}:
+            raise RuntimeError("ASEAN_ACADEMY_TURNSTILE_WHEN_DOWN must be allow or block")
         if settings.tutor_premium_provider not in {"gemini", "openai"}:
             raise RuntimeError(
                 "ASEAN_ACADEMY_TUTOR_PREMIUM_PROVIDER must be gemini or openai"
