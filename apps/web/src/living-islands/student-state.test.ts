@@ -30,8 +30,8 @@ const walk = (dir: string): string[] => readdirSync(dir).flatMap((n) => {
   return [p];
 });
 const src = walk(here).filter((p) => /\.(ts|tsx)$/.test(p) && !/\.test\.ts$/.test(p));
-/** Device settings, not about the student (sound on or off): exempt from the reset, still browser only. */
-const DEVICE_STORES = new Set(["soundsStore"]);
+/** Device settings, not about the student (sound on or off, phone buzz on or off): exempt from the reset, still browser only. */
+const DEVICE_STORES = new Set(["soundsStore", "hapticsStore"]);
 
 afterEach(() => {
   setServerModeForTests(null);

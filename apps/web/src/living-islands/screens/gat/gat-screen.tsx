@@ -16,6 +16,7 @@ import { GAME_BACK } from "../../components/game-ui";
 import { playSfx } from "../../lib/sfx";
 import { useFocusLook } from "../../lib/look";
 import { QuizProgress, type SegLook } from "../../components/calm-app/calm-ui";
+import { RollingNumber } from "../../components/rolling-number";
 
 /* ------------------------------------------------------------------------------------------------
  * GAT practice ("Patterns", prototype v24 patmod.js, the #patL layer). Puzzles come from lib/gatgen.ts.
@@ -231,10 +232,10 @@ function Bar({ st, stage, xp, act }: { st: GatState; stage: Stage; xp: number; a
               <button className={btn} type="button" onClick={() => act("end")}>Finish</button>
               <span className={`min-w-[72px] flex-none rounded-full border px-3 py-1 text-center text-[18px] font-extrabold tabular-nums ${st.left <= 300 ? "border-[#e0b65c] bg-[#fdf0d5] text-[#6b4a10]" : "border-[#e4e1d8] bg-white"}`} aria-label="Time left">{clock(st.left)}</span>
             </>
-          ) : st.mode !== "review" && st.xp > 0 ? <span className={CHIP_XP} title="XP this round" aria-label={`${st.xp.toLocaleString("en-US")} XP this round`}>+{st.xp.toLocaleString("en-US")} XP</span> : null}
+          ) : st.mode !== "review" && st.xp > 0 ? <span className={CHIP_XP} title="XP this round" aria-label={`${st.xp.toLocaleString("en-US")} XP this round`}><RollingNumber value={st.xp} prefix="+" /> XP</span> : null}
         </>
       ) : (
-        <>{!compact && <span className="flex-1" />}<span className={CHIP_XP}>{xp.toLocaleString("en-US")} XP</span></>
+        <>{!compact && <span className="flex-1" />}<span className={CHIP_XP}><RollingNumber value={xp} /> XP</span></>
       )}
     </div>
   );

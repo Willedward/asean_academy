@@ -10,6 +10,8 @@ import { celebrateStore, useCelebrateSetting } from "../../misc/celebrate-store"
 import { LiteContext } from "../../../lib/viewport";
 import { audioContext, soundsStore, useSoundsSetting } from "../../../lib/audio";
 import { playSfx } from "../../../lib/sfx";
+import { buzz, buzzNote, deviceBuzzSupport, hapticsStore, useHapticsSetting } from "../../../lib/haptics";
+import { useCompact } from "../../../components/compact";
 import { studentStore, useHornbillName, useTestMonth } from "../../../student-store";
 import { leagueStore, useLeague, useLeagueAccess } from "../../league/league-store";
 import { accessLine, showsMe } from "../../league/league-rules";
@@ -22,9 +24,10 @@ const INPUT = `${FIELD} font-bold read-only:bg-[#f6f1e4] read-only:text-[#4e6667
 const NOTE = "text-[13px] font-bold not-italic text-[#4e6667]";
 const REP = "flex items-center justify-between gap-[10px] border-t-2 border-dashed border-[#f1e4c6] pt-[10px]";
 
-type SwitchKey = "sounds" | "music" | "celebrate" | "reminder" | "league" | "pause";
+type SwitchKey = "sounds" | "buzz" | "music" | "celebrate" | "reminder" | "league" | "pause";
 const SWITCHES: { key: SwitchKey; label: string; sub: string }[] = [
   { key: "sounds", label: "Sounds", sub: "Soft sound effects: right answers, hints, finished lessons, level ups, badges, the hornbill and sailing. Off to start." },
+  { key: "buzz", label: "Phone buzz", sub: "A soft tap on a right answer and on level ups, badges and streaks. Never on a mistake." },
   { key: "music", label: "Music", sub: "Calm music on the map and islands only. Off to start." },
   { key: "celebrate", label: "Celebrations", sub: "Confetti and the hornbill dance. Turns off by itself if your device reduces motion." },
   { key: "reminder", label: "Streak reminder", sub: "One gentle message at 7 pm if you haven't practised." },
@@ -33,7 +36,7 @@ const SWITCHES: { key: SwitchKey; label: string; sub: string }[] = [
 ];
 
 export function SettingsTab({ player, act }: { player: Player; act: (target: string) => void }) {
-  const [sw0, setSw] = useState<Record<SwitchKey, boolean>>(() => ({ sounds: false, music: false, celebrate: true, reminder: true, league: false, pause: false }));
+  const [sw0, setSw] = useState<Record<Exclude<SwitchKey, "buzz">, boolean>>(() => ({ sounds: false, music: false, celebrate: true, reminder: true, league: false, pause: false }));
   /* Celebrations is the one switch that already does something (G30): it lives in celebrate-store */
   const celebrate = useCelebrateSetting();
   /* phase 22: "Show me in the league" lives in league-store; it is off (and can't be turned on) while the parent's
@@ -42,14 +45,20 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
   const [naming, setNaming] = useState(false);
   /* Sounds is shared with the Demo menu and the music button (lib/audio.ts soundsStore); turning it on plays "pop" */
   const sounds = useSoundsSetting();
-  const sw = { ...sw0, sounds, celebrate, league: showsMe(access, league.showMe) };
+  /* Phone buzz (lib/haptics.ts, trial 28 Dec): on to start where the phone can buzz; on a phone that can't (newer
+     iPhones, Firefox) it is off and greyed out with a short note saying why; on a laptop the row is left out (there
+     is nothing to switch, and the laptop card has no room to spare). Turning it on gives one tap you can feel. */
+  const buzzOn = useHapticsSetting(), buzzSupport = deviceBuzzSupport(), noBuzz = buzzSupport !== "yes";
+  const turnBuzz = () => { hapticsStore.set(!buzzOn); if (!buzzOn) buzz("light"); };
+  const sw = { ...sw0, sounds, buzz: buzzOn, celebrate, league: showsMe(access, league.showMe) };
   const turnSounds = () => { audioContext(); soundsStore.set(!sounds); if (!sounds) playSfx("pop"); };
-  const flip = (k: SwitchKey) => (k === "sounds" ? turnSounds() : k === "celebrate" ? celebrateStore.set(!celebrate) : k === "league" ? leagueStore.setShowMe(!sw.league) : setSw((o) => ({ ...o, [k]: !o[k] })));
+  const flip = (k: SwitchKey) => (k === "sounds" ? turnSounds() : k === "buzz" ? turnBuzz() : k === "celebrate" ? celebrateStore.set(!celebrate) : k === "league" ? leagueStore.setShowMe(!sw.league) : setSw((o) => ({ ...o, [k]: !o[k] })));
   const [name, setName] = useState(player.displayName);
   /* the test month lives with the student, so Plan, Try again and the parent's report count to the same day (QA T2-05) */
   const test = useTestMonth() || SELECTION_TEST;
   /* port slice 6: in the app the test month and the hornbill's name are saved on the server */
   const live = useLiveData();
+  const compact = useCompact();
   const hornbill = useHornbillName();
   const [birdName, setBirdName] = useState(hornbill);
   const [saving, setSaving] = useState<"" | "saving" | "saved" | "error">("");
@@ -97,17 +106,18 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
 
       <div className={card(live ? "left-[620px] top-[156px] h-[430px] w-[620px]" : "left-[620px] top-[156px] h-[618px] w-[620px]", { gap: "gap-[3px]" })}>
         <h2 className={h2()}>{live ? "Sound and motion" : "Game settings"}</h2>
-        {SWITCHES.filter((s) => !live || s.key === "sounds" || s.key === "celebrate").map((s) => {
+        {SWITCHES.filter((s) => (!live || s.key === "sounds" || s.key === "buzz" || s.key === "celebrate") && (s.key !== "buzz" || buzzSupport !== "no-desktop")).map((s) => {
           /* QA T2-27: Lite mode means no music, so the Music switch is off and can't be turned on */
           const liteMusic = s.key === "music" && lite.lite;
           const leagueOff = s.key === "league" && access !== "on";
-          const on = liteMusic ? false : sw[s.key];
+          const buzzOff = s.key === "buzz" && noBuzz;
+          const on = liteMusic || buzzOff ? false : sw[s.key];
           return (
             <div key={s.key} className="flex items-center justify-between gap-[14px] rounded-[16px] border-2 border-[#efe4cc] bg-white px-3 py-[5px]">
               {s.key === "league" && !leagueOff && <Avatar id={league.avatar} size={30} />}
-              <div className="flex min-w-0 flex-1 flex-col"><b className="text-[15px] text-ns-ink">{s.label}</b><span className={small("text-[13px]", "leading-[1.3]")}>{liteMusic ? "Off in Lite mode." : leagueOff ? accessLine(access) : s.key === "league" ? `As ${league.nickname}. Others see only that and your points.` : subOf(s)}</span></div>
+              <div className="flex min-w-0 flex-1 flex-col"><b className="text-[15px] text-ns-ink">{s.label}</b><span className={small("text-[13px]", "leading-[1.3]")}>{liteMusic ? "Off in Lite mode." : buzzOff ? buzzNote(buzzSupport) : leagueOff ? accessLine(access) : s.key === "league" ? `As ${league.nickname}. Others see only that and your points.` : subOf(s)}</span></div>
               {s.key === "league" && !leagueOff && <button type="button" className={kb("g", "sm", "flex-none")} onClick={() => setNaming(true)} aria-label="Change your league name">Change</button>}
-              <button type="button" role="switch" aria-checked={on} aria-label={s.label} disabled={liteMusic || leagueOff} onClick={() => flip(s.key)}
+              <button type="button" role="switch" aria-checked={on} aria-label={s.label} disabled={liteMusic || leagueOff || buzzOff} onClick={() => flip(s.key)}
                 className={`relative h-[30px] w-[52px] flex-none cursor-pointer rounded-full border-[3px] border-ns-dark p-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#0f3d40] disabled:cursor-not-allowed disabled:opacity-50 ${on ? "bg-[#2fb5a5]" : "bg-[#e8e3d6]"}`}>
                 <i className={`absolute left-[2px] top-[2px] h-5 w-5 rounded-full border-2 border-ns-dark bg-white [transition:transform_.18s] motion-reduce:[transition:none] ${on ? "[transform:translateX(22px)]" : ""}`} />
               </button>
@@ -137,6 +147,11 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
       </div>
 
       {naming && <NameSheet onClose={() => setNaming(false)} />}
+      {/* credits (GitHub picks trial, 28 Dec 2026): Hero Patterns artwork is CC BY 4.0, which asks for a visible credit */}
+      <p data-credits className={compact ? "order-last m-0 text-[13px] text-[#4e6667]" : "absolute left-10 top-[780px] m-0 text-[13px] leading-[16px] text-[#4e6667]"}>
+        Background patterns: Hero Patterns by Steve Schoger (<a className="underline underline-offset-2" href="https://heropatterns.com" target="_blank" rel="noopener noreferrer">heropatterns.com</a>),{" "}
+        <a className="underline underline-offset-2" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+      </p>
       <div className={card(live ? "left-[620px] top-[602px] h-[172px] w-[620px]" : `left-10 w-[560px] ${delOpen ? "top-[380px] z-[2] h-[394px]" : "top-[630px] h-[144px]"}`)}>
         <h2 className={h2()}>Leave</h2>
         <div>

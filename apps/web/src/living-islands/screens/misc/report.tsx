@@ -117,7 +117,7 @@ export function ReportSheet({ questionKey, questionTitle, revision = 1, onClose,
             </fieldset>
             <label className="flex flex-col gap-[5px] [&_span]:text-[14px] [&_span]:font-black">
               <span>What did you notice?</span>
-              <textarea className="min-h-[76px] resize-y rounded-[12px] border-2 border-[#e2d5b8] bg-white px-3 py-[10px] text-[15px] font-semibold text-[#0f3d40] focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-[#0f3d40]" ref={noteRef} maxLength={COMMENT_MAX} rows={3} placeholder="A sentence is enough. For example: I think the answer should be 12, because…" value={note} onChange={(e) => setNote(e.target.value)} />
+              <textarea className="min-h-[76px] resize-y rounded-[12px] border-2 border-[#e2d5b8] bg-white px-3 py-[10px] text-[16px] font-semibold text-[#0f3d40] focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-[#0f3d40]" ref={noteRef} maxLength={COMMENT_MAX} rows={3} placeholder="A sentence is enough. For example: I think the answer should be 12, because…" value={note} onChange={(e) => setNote(e.target.value)} />
               <em className="self-end text-[12px] not-italic text-[#4e6667]"><span>{note.length}</span> / {COMMENT_MAX}</em>
             </label>
             {err && <p className="m-0 rounded-[10px] bg-[#fff1ea] px-[10px] py-[6px] text-[14px] font-extrabold text-[#8a3418]" role="alert">{err}</p>}

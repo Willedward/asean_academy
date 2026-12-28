@@ -7,6 +7,7 @@ import { Lock } from "lucide-react";
 
 import { type Stage } from "../art/hornbill-art";
 import { Blocks } from "../components/blocks";
+import { RollingNumber } from "../components/rolling-number";
 import { HornbillPortrait } from "../components/hornbills";
 import { MathsKeys, acceptsExact, insertAtCaret } from "../components/maths-keys";
 import type { Question, QuestionPart } from "../content/types";
@@ -282,7 +283,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
       <span className={P.count} aria-label={`Question ${Math.min(at + 1, count)} of ${count}`}>{showResult ? count : at + 1} of {count}</span>
       <div className={P.roll(roll >= 3)} title="Answers right in a row">{roll >= 3 ? "On a roll!" : "In a row"}{[0, 1, 2, 3, 4].map((i) => <b key={i} className={P.rollDot(i < Math.min(roll, 5))} />)}</div>
       {/* live: XP comes from the engagement API (slice 11) */}
-      {!live && <span className={P.xp} title="XP"><span>{xp.toLocaleString("en-US")}</span> XP</span>}
+      {!live && <span className={P.xp} title="XP"><RollingNumber value={xp} /> XP</span>}
       {!showResult && !live && <button className={P.ask} type="button" aria-pressed={chat.open} onClick={() => { if (planGate("tutor")) return; setChat((c) => ({ ...c, open: !c.open })); }}>{free ? <TutorLockLabel /> : "AI tutor"}</button>}
       {/* live: the tutor opens after a first wrong try, on lesson practice and reviews only (the server checks this too) */}
       {tutorShown && <span className="relative flex-none">
@@ -315,7 +316,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
             <div className={P.paper("score")}>
               <div className={P.meta}><span className={P.pill()}>{pill}</span></div>
               {/* live: the whole paper's result comes from the session (a reload loses this sitting's per-question rows) */}
-              <h2 className={P.big}>{live?.summary ? `${live.summary.correct_count} of ${live.summary.question_count} right` : `${total} / ${max} marks`}</h2>
+              <h2 className={P.big}>{live?.summary ? `${live.summary.correct_count} of ${live.summary.question_count} right` : <><RollingNumber value={total} from={0} delay={400} /> / {max} marks</>}</h2>
               {/* Calm islands: three result tiles (questions, accuracy, time) and this week's islands */}
               <ResultTiles compact={compact} className="max-w-[560px]" tiles={[
                 { label: "Questions", value: String(count), note: live?.summary ? `${live.summary.correct_count} right, ${live.summary.gave_up_count} shown` : `${first} right first try` },

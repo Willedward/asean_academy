@@ -76,7 +76,7 @@ export function WordChest({ words, stage, onClose, onAction }: WordChestProps) {
             <label className={cx(compact ? "w-full" : "ml-auto w-[280px]", "flex items-center gap-2 rounded-[16px] border-2 border-b-4 border-[#e8dcc3] bg-white px-3 py-1.5 focus-within:border-[#e07a5f] focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-ns-ink")}>
               <svg viewBox="0 0 24 24" className="h-5 w-5 flex-none" fill="none" stroke="#4e6667" strokeWidth={2.6} strokeLinecap="round" aria-hidden><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 20 20" /></svg>
               <span className="sr-only">Search your words</span>
-              <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a word or meaning"
+              <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a word or meaning…"
                 className="w-full min-w-0 border-0 bg-transparent py-1 text-[16px] font-bold text-[#0f3d40] outline-none placeholder:text-[#9a9583]" />
             </label>
           </div>

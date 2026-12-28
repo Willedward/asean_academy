@@ -272,7 +272,7 @@ export function CheckFlow({ kind, run, setRun, stage, egg, dots, dotsOf = 4, onL
         </div>
       </ObCard>
     ) : (
-      <ObCard side="bird" stage={stage} say="Drumroll...">
+      <ObCard side="bird" stage={stage} say="Drumroll…">
         <span className={tw.eye}>Final readiness check</span>
         <h1 className={tw.h1}>Putting your two checks side by side</h1>
         <p className={tw.small}>Every answer goes through the same answer checker as before.</p>
