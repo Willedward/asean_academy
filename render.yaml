@@ -70,6 +70,12 @@ services:
         value: gemini-3.5-flash-lite
       - key: GEMINI_API_KEY
         sync: false
+      # Second safety check on tutor chats (OpenAI's free moderation endpoint). "off" until its key is set
+      # and the Bahasa test passes: see docs/plan/platform/TUTOR_MODERATION_2026_12_29.md.
+      - key: ASEAN_ACADEMY_TUTOR_MODERATION
+        value: "off"
+      - key: ASEAN_ACADEMY_TUTOR_MODERATION_OPENAI_API_KEY
+        sync: false
       - key: ASEAN_ACADEMY_TUTOR_GEMINI_INPUT_COST_PER_MILLION_MICROS_SGD
         value: "384000"
       - key: ASEAN_ACADEMY_TUTOR_GEMINI_OUTPUT_COST_PER_MILLION_MICROS_SGD

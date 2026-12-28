@@ -48,23 +48,27 @@ _LIMITS = "I'm an AI, so I can't call anyone or see whether you are safe. The ma
 _LIMITS_ID = "Aku AI, jadi aku tidak bisa menelepon siapa pun atau tahu apakah kamu aman. Matematikanya bisa menunggu."
 
 
+SELF_HARM_REPLY = (
+    "I'm really sorry you feel this way. You matter, and you don't have to handle this alone.",
+    _HELP, _LIMITS,
+    "Aku ikut sedih kamu merasa begini. Kamu berharga, dan kamu tidak harus menghadapinya sendirian.",
+    _HELP_ID, _LIMITS_ID,
+)
+UNSAFE_REPLY = (
+    "I'm sorry this is happening. It is not your fault, and you deserve to be safe.",
+    _HELP, _LIMITS,
+    "Aku ikut sedih ini terjadi. Ini bukan salahmu, dan kamu berhak merasa aman.",
+    _HELP_ID, _LIMITS_ID,
+)
+
+
 def fixed_reply(message: str) -> tuple[str, ...] | None:
     """Return the whole reply for a serious message, or None for an ordinary one."""
     text = " ".join(message.replace("’", "'").split())
     if _SELF_HARM.search(text):
-        return (
-            "I'm really sorry you feel this way. You matter, and you don't have to handle this alone.",
-            _HELP, _LIMITS,
-            "Aku ikut sedih kamu merasa begini. Kamu berharga, dan kamu tidak harus menghadapinya sendirian.",
-            _HELP_ID, _LIMITS_ID,
-        )
+        return SELF_HARM_REPLY
     if _UNSAFE.search(text):
-        return (
-            "I'm sorry this is happening. It is not your fault, and you deserve to be safe.",
-            _HELP, _LIMITS,
-            "Aku ikut sedih ini terjadi. Ini bukan salahmu, dan kamu berhak merasa aman.",
-            _HELP_ID, _LIMITS_ID,
-        )
+        return UNSAFE_REPLY
     return None
 
 
@@ -73,8 +77,9 @@ class FixedReplyProvider:
 
     records_transport_calls = True
 
-    def __init__(self, paragraphs: tuple[str, ...]):
+    def __init__(self, paragraphs: tuple[str, ...], model_name: str = MODEL_NAME):
         self.paragraphs = paragraphs
+        self.model_name = model_name
 
     async def generate(self, request) -> TutorProviderResult:
         del request
@@ -82,6 +87,6 @@ class FixedReplyProvider:
             blocks=tuple(TutorBlock(type="text", content=text) for text in self.paragraphs),
             suggested_replies=(),
             recommended_next_action=None,
-            model_name=MODEL_NAME,
+            model_name=self.model_name,
             usage=TutorProviderUsage(input_tokens=0, output_tokens=0, cost_micros_sgd=0),
         )

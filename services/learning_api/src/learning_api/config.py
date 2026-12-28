@@ -147,6 +147,12 @@ class Settings:
     tutor_openai_api_key: str | None = None
     tutor_openai_model: str = "gpt-4o-2024-11-20"
     tutor_provider_timeout_seconds: int = 20
+    # Second safety check on tutor chats, separate from the tutor's own AI. Off until set.
+    tutor_moderation: str = "off"
+    tutor_moderation_openai_api_key: str | None = None
+    tutor_moderation_model: str = "omni-moderation-latest"
+    tutor_moderation_timeout_seconds: int = 5
+    tutor_moderation_when_down: str = "block"
     tutor_provider_max_attempts: int = 2
     tutor_gemini_input_cost_per_million_micros_sgd: int = 0
     tutor_gemini_output_cost_per_million_micros_sgd: int = 0
@@ -413,6 +419,20 @@ class Settings:
             tutor_provider_timeout_seconds=_positive_integer(
                 "ASEAN_ACADEMY_TUTOR_PROVIDER_TIMEOUT_SECONDS", 20
             ),
+            tutor_moderation=os.getenv("ASEAN_ACADEMY_TUTOR_MODERATION", "off").strip().lower() or "off",
+            tutor_moderation_openai_api_key=(
+                value if (value := os.getenv("ASEAN_ACADEMY_TUTOR_MODERATION_OPENAI_API_KEY", "").strip())
+                else None
+            ),
+            tutor_moderation_model=os.getenv(
+                "ASEAN_ACADEMY_TUTOR_MODERATION_MODEL", "omni-moderation-latest"
+            ).strip(),
+            tutor_moderation_timeout_seconds=_positive_integer(
+                "ASEAN_ACADEMY_TUTOR_MODERATION_TIMEOUT_SECONDS", 5
+            ),
+            tutor_moderation_when_down=(
+                os.getenv("ASEAN_ACADEMY_TUTOR_MODERATION_WHEN_DOWN", "block").strip().lower() or "block"
+            ),
             tutor_provider_max_attempts=_positive_integer(
                 "ASEAN_ACADEMY_TUTOR_PROVIDER_MAX_ATTEMPTS", 2
             ),
@@ -583,6 +603,14 @@ class Settings:
             raise RuntimeError(
                 "ASEAN_ACADEMY_TUTOR_PROVIDER must be disabled, synthetic, gemini, or openai"
             )
+        if settings.tutor_moderation not in {"off", "openai"}:
+            raise RuntimeError("ASEAN_ACADEMY_TUTOR_MODERATION must be off or openai")
+        if settings.tutor_moderation == "openai" and not settings.tutor_moderation_openai_api_key:
+            raise RuntimeError(
+                "ASEAN_ACADEMY_TUTOR_MODERATION=openai needs ASEAN_ACADEMY_TUTOR_MODERATION_OPENAI_API_KEY"
+            )
+        if settings.tutor_moderation_when_down not in {"block", "allow"}:
+            raise RuntimeError("ASEAN_ACADEMY_TUTOR_MODERATION_WHEN_DOWN must be block or allow")
         if settings.tutor_premium_provider not in {"gemini", "openai"}:
             raise RuntimeError(
                 "ASEAN_ACADEMY_TUTOR_PREMIUM_PROVIDER must be gemini or openai"
