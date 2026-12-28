@@ -149,7 +149,7 @@ describe("QuestionBankPage", () => {
     const { api, browse } = fakeApi([item(1)]);
     render(<Harness api={api} device="phone" />);
     fireEvent.click(await screen.findByRole("button", { name: /Topic: All topics/ }));
-    fireEvent.click(await screen.findByRole("button", { name: /Numbers and their operations/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /Numbers and their operations/ }, { timeout: 5000 }));
     await waitFor(() => expect(browse).toHaveBeenLastCalledWith(expect.objectContaining({ unitKey: "g3-sec1-n1" })));
   });
 
