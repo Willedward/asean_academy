@@ -1,5 +1,6 @@
 "use client";
 
+import { SubjectHero } from "../../components/calm/subject-scene";
 import type { Stage } from "../../art/hornbill-art";
 import { HornbillPortrait } from "../../components/hornbills";
 import { GAT_DAILY_COUNT, GAT_DAILY_MINUTES, GAT_DAILY_NAME, GAT_LESSONS, GAT_MOCK_NAME, lessonById, lessonOfFamily, type GatLesson } from "../../lib/gat-curriculum";
@@ -50,17 +51,29 @@ export function Home({ st, practised, act }: { st: GatState; practised: Set<stri
   const { CARD, compact } = useGat();
   const lessonGrid = compact ? "grid grid-cols-1 gap-2 @min-[480px]:grid-cols-2 @min-[700px]:grid-cols-3" : "grid grid-cols-3 gap-[10px]";
   return (
-    <div className={compact ? "mx-auto box-border flex w-full max-w-[760px] flex-col gap-3 px-3 py-3" : "absolute inset-0 box-border grid grid-cols-[1fr_380px] grid-rows-[auto_1fr] gap-x-[26px] gap-y-[14px] px-10 pt-[22px] pb-5"}>
-      <div className={compact ? "flex flex-col items-start gap-2" : "col-span-full flex items-end gap-4"}>
-        <div className="flex flex-col gap-1">
-          <h1 className={`m-0 li-display ${compact ? "text-[28px]" : "text-[34px]"}`}>General Ability Test</h1>
-          <p className={`m-0 max-w-[78ch] text-[15px] ${MUTED}`}>First the toolkit (how to look at any puzzle), then five rule groups, hardest ones given the most time. Every puzzle is new, so practise as much as you like.</p>
-          {/* G31: the generated GAT puzzles are still being reviewed. One calm line, here only (8 Nov 2026) */}
-          <GatReviewNote />
-        </div>
-        {!compact && <span className="flex-1" />}
-        {nextUp ? <button className={kb()} type="button" onClick={() => act("lesson", undefined, nextUp.id)}>Next: {nextUp.name}</button> : null}
-      </div>
+    <div data-subj="gat" className={compact ? "mx-auto box-border flex w-full max-w-[760px] flex-col gap-3 px-3 py-3" : "absolute inset-0 box-border grid grid-cols-[1fr_380px] grid-rows-[auto_1fr] gap-x-[26px] gap-y-[14px] px-10 pt-[22px] pb-5"}>
+      {/* bolder subjects (28 Dec 2026): GAT's scene runs the full width at the top, the title on its sky, the drawing on its sea */}
+      {(() => {
+        const text = (
+          <div className={compact ? "flex flex-col gap-1" : "flex max-w-[560px] flex-col gap-1"}>
+            <h1 className={`m-0 li-display ${compact ? "text-[28px]" : "text-[34px]"}`}>General Ability Test</h1>
+            <p className={`m-0 max-w-[78ch] text-[15px] ${MUTED}`}>First the toolkit (how to look at any puzzle), then five rule groups, hardest ones given the most time. Every puzzle is new, so practise as much as you like.</p>
+            {/* G31: the generated GAT puzzles are still being reviewed. One calm line, here only (8 Nov 2026) */}
+            <GatReviewNote />
+          </div>
+        );
+        const next = nextUp ? <button className={kb()} type="button" onClick={() => act("lesson", undefined, nextUp.id)}>Next: {nextUp.name}</button> : null;
+        return compact ? (
+          <>
+            <SubjectHero subject="gat" compact className="-mx-3 -mt-3" innerClassName="px-3 pt-4">{text}</SubjectHero>
+            {next ? <div className="flex">{next}</div> : null}
+          </>
+        ) : (
+          <SubjectHero subject="gat" className="col-span-full -mx-10 -mt-[22px]" innerClassName="flex items-start gap-4 px-10 pt-[22px] pb-[46px]" artClassName="left-[600px]">
+            {text}<span className="flex-1" />{next ? <div className="self-center">{next}</div> : null}
+          </SubjectHero>
+        );
+      })()}
       <div className={`${CARD} ${compact ? "" : "overflow-y-auto overscroll-contain"}`}>
         <div className={compact ? "flex flex-wrap items-baseline justify-between gap-x-2" : "flex items-center justify-between"}><h2 className={H2}>Toolkit</h2><span className={SMALL}>Start here: how to look at any puzzle</span></div>
         <div className={lessonGrid}>{tool.map((l, i) => <LessonButton key={l.id} l={l} n={i + 1} done={practised.has(l.id)} act={act} />)}</div>
@@ -72,7 +85,7 @@ export function Home({ st, practised, act }: { st: GatState; practised: Set<stri
         </details>
       </div>
       <div className={compact ? "flex flex-col gap-[10px]" : "flex min-h-0 flex-col gap-[10px] overflow-y-auto overscroll-contain pr-1 pb-1"}>
-        <div className={`${CARD} flex-none`}>
+        <div className={`${CARD} flex-none`} data-tint="">
           <h2 className={H2}>{GAT_DAILY_NAME}</h2>
           <p className={SMALL}>{d.done ? (d.got >= 0 ? `Done today: ${d.got} of ${GAT_DAILY_COUNT}. New puzzles tomorrow.` : "Done today. New puzzles tomorrow.") : `${GAT_DAILY_COUNT} mixed puzzles from what you have learned, about ${GAT_DAILY_MINUTES} minutes. Keeps your streak.`}</p>
           <button className={kb(d.done ? "g" : "p", "md", "self-start")} type="button" onClick={() => act("daily")}>{d.done ? `Do ${GAT_DAILY_COUNT} more` : `Start · ${GAT_DAILY_MINUTES} min`}</button>
