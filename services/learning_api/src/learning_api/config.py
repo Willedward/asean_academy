@@ -95,6 +95,8 @@ class Settings:
     waitlist_early_capacity: int = 30
     # The real league for enrolled learners. Off until the reward rules are approved (January).
     league_enabled: bool = False
+    # The paywall. Off: learner access is unchanged. On: students need paid or free-beta access.
+    paid_access_enabled: bool = False
     # "Try a free lesson" on the landing page: one short lesson with no account. Off until approved.
     try_lesson_enabled: bool = False
     # Entry levels the free lesson offers. OPEN DECISION (25 Dec 2026): Sec 3 only until Sec 1 practice is
@@ -106,8 +108,6 @@ class Settings:
     vapid_private_key: str | None = None
     # A mailto: or https: contact the push services can reach (RFC 8292). Needed to send.
     vapid_subject: str | None = None
-    # The paywall. Off: learner access is unchanged. On: students need paid or free-beta access.
-    paid_access_enabled: bool = False
     abuse_hash_secret: str = "development-only-abuse-hash-secret"
     trust_proxy_headers: bool = False
     # Proxies in front of the API that append to X-Forwarded-For (Render's edge is one).
@@ -309,13 +309,13 @@ class Settings:
             waitlist_enabled=_boolean("ASEAN_ACADEMY_WAITLIST_ENABLED", False),
             waitlist_early_capacity=_positive_integer("ASEAN_ACADEMY_WAITLIST_EARLY_CAPACITY", 30),
             league_enabled=_boolean("ASEAN_ACADEMY_LEAGUE_ENABLED", False),
+            paid_access_enabled=_boolean("ASEAN_ACADEMY_PAID_ACCESS_ENABLED", False),
             try_lesson_enabled=_boolean("ASEAN_ACADEMY_TRY_LESSON_ENABLED", False),
             try_lesson_levels=_csv("ASEAN_ACADEMY_TRY_LESSON_LEVELS", "sec3"),
             web_push_enabled=_boolean("ASEAN_ACADEMY_WEB_PUSH_ENABLED", False),
             vapid_public_key=_optional_text("ASEAN_ACADEMY_VAPID_PUBLIC_KEY"),
             vapid_private_key=_optional_text("ASEAN_ACADEMY_VAPID_PRIVATE_KEY"),
             vapid_subject=_optional_text("ASEAN_ACADEMY_VAPID_SUBJECT"),
-            paid_access_enabled=_boolean("ASEAN_ACADEMY_PAID_ACCESS_ENABLED", False),
             abuse_hash_secret=os.getenv(
                 "ASEAN_ACADEMY_ABUSE_HASH_SECRET",
                 "development-only-abuse-hash-secret",
