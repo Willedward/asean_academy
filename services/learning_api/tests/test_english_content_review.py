@@ -60,20 +60,14 @@ def test_english_lessons_passages_and_questions_enter_admin_review(catalogue):
         ("english_lesson", "e6-lesson-03"),
         ("english_lesson", "e6-lesson-04"),
         ("english_lesson", "e6-lesson-05"),
-        ("english_lesson", "e7-lesson-01"),
-        ("english_lesson", "e7-lesson-02"),
-        ("english_lesson", "e7-lesson-03"),
-        ("english_lesson", "e7-lesson-04"),
-        ("english_lesson", "e7-lesson-05"),
+        ("english_lesson", "e6-lesson-06"),
+        ("english_lesson", "e6-lesson-07"),
+        ("english_lesson", "e6-lesson-08"),
         ("english_lesson", "e8-lesson-01"),
         ("english_lesson", "e8-lesson-02"),
         ("english_lesson", "e8-lesson-03"),
         ("english_lesson", "e8-lesson-04"),
         ("english_lesson", "e8-lesson-05"),
-        ("english_lesson", "e9-lesson-01"),
-        ("english_lesson", "e9-lesson-02"),
-        ("english_lesson", "e9-lesson-03"),
-        ("english_lesson", "e9-lesson-04"),
         ("english_passage", "english-passage-afternoon-broadcast"),
         ("english_passage", "english-passage-courtyard-rain-garden"),
         ("english_passage", "english-passage-neighbourhood-garden"),
@@ -333,21 +327,21 @@ def test_english_lessons_passages_and_questions_enter_admin_review(catalogue):
         item for item in english_items if item.stable_key == "ex-l1-002"
     )
     assert paragraph_purpose.batch_id == "english-ex-b006"
-    assert paragraph_purpose.unit_key == "english-e7"
+    assert paragraph_purpose.unit_key == "english-e6"
     develop_specifics = next(
         item for item in english_items if item.stable_key == "ex-l2-002"
     )
     assert develop_specifics.batch_id == "english-ex-b007"
-    assert develop_specifics.unit_key == "english-e7"
+    assert develop_specifics.unit_key == "english-e6"
     cohesion = next(item for item in english_items if item.stable_key == "ex-l3-002")
     assert cohesion.batch_id == "english-ex-b008"
-    assert cohesion.unit_key == "english-e7"
+    assert cohesion.unit_key == "english-e6"
     boundaries = next(item for item in english_items if item.stable_key == "ex-l4-002")
     assert boundaries.batch_id == "english-ex-b009"
-    assert boundaries.unit_key == "english-e7"
+    assert boundaries.unit_key == "english-e6"
     transfer = next(item for item in english_items if item.stable_key == "ex-l5-002")
     assert transfer.batch_id == "english-ex-b010"
-    assert transfer.unit_key == "english-e7"
+    assert transfer.unit_key == "english-e6"
     precise_vocabulary = next(
         item for item in english_items if item.stable_key == "ex-l1-003"
     )
@@ -373,28 +367,28 @@ def test_english_lessons_passages_and_questions_enter_admin_review(catalogue):
     assert error_log.unit_key == "english-e8"
     reflective = next(item for item in english_items if item.stable_key == "ex-l1-004")
     assert reflective.batch_id == "english-ex-b016"
-    assert reflective.unit_key == "english-e9"
+    assert reflective.unit_key == "english-e6"
     narrative = next(item for item in english_items if item.stable_key == "ex-l2-013")
     assert narrative.batch_id == "english-ex-b035"
-    assert narrative.unit_key == "english-e9"
+    assert narrative.unit_key == "english-e6"
     opinion = next(item for item in english_items if item.stable_key == "ex-l3-004")
     assert opinion.batch_id == "english-ex-b036"
-    assert opinion.unit_key == "english-e9"
+    assert opinion.unit_key == "english-e6"
     compression = next(
         item for item in english_items if item.stable_key == "ex-l4-007"
     )
     assert compression.batch_id == "english-ex-b037"
-    assert compression.unit_key == "english-e9"
+    assert compression.unit_key == "english-e6"
 
 
-def test_sprint_route_contains_the_exact_121_fingerprinted_review_records(
+def test_sprint_route_contains_the_exact_125_fingerprinted_review_records(
     catalogue, tmp_path
 ):
     items = catalogue_review_items(catalogue)
     route_key = "english-sprint-route-v3b-review"
     sprint = [item for item in items if route_key in item.route_keys]
 
-    assert len(sprint) == 121
+    assert len(sprint) == 125
     assert {
         kind: sum(item.kind == kind for item in sprint)
         for kind in {
@@ -405,8 +399,8 @@ def test_sprint_route_contains_the_exact_121_fingerprinted_review_records(
         }
     } == {
         "english_lesson": 16,
-        "english_checkpoint_form": 20,
-        "english_question": 65,
+        "english_checkpoint_form": 16,
+        "english_question": 73,
         "english_passage": 20,
     }
     checkpoint = next(
@@ -437,7 +431,7 @@ def test_sprint_route_contains_the_exact_121_fingerprinted_review_records(
         ),
     )
     assert preview["scope"] == "route"
-    assert len(preview["items"]) == 121
+    assert len(preview["items"]) == 125
 
     output = tmp_path / "sprint-review"
     export_english_route_reviewer_packet(
@@ -657,17 +651,17 @@ def test_sprint_release_manifest_fails_closed_until_every_revision_is_approved(
 
     assert manifest["status"] == "review_pending"
     assert not manifest["release_ready"]
-    assert manifest["expected_item_count"] == 121
+    assert manifest["expected_item_count"] == 125
     assert manifest["item_counts"] == {
         "english_lesson": 16,
-        "english_checkpoint_form": 20,
-        "english_question": 65,
+        "english_checkpoint_form": 16,
+        "english_question": 73,
         "english_passage": 20,
     }
     assert manifest["approved_revision_count"] == 0
     assert manifest["published_revision_count"] == 0
     assert manifest["publication_request_count"] == 0
-    assert manifest["blocked_item_count"] == 121
+    assert manifest["blocked_item_count"] == 125
     assert manifest["approved_revisions"] == []
     assert len(manifest["route_fingerprint"]) == 64
     assert len(manifest["release_manifest_sha256"]) == 64
@@ -717,8 +711,8 @@ def test_sprint_release_manifest_contains_only_dual_approved_revisions(catalogue
 
     assert manifest["status"] == "publication_pending"
     assert not manifest["release_ready"]
-    assert manifest["approved_revision_count"] == 121
-    assert len(manifest["approved_revisions"]) == 121
+    assert manifest["approved_revision_count"] == 125
+    assert len(manifest["approved_revisions"]) == 125
     assert all(
         row["english_review"]["decision"] == "approved"
         and row["editorial_review"]["decision"] == "approved"
@@ -764,9 +758,9 @@ def test_sprint_release_manifest_becomes_ready_only_after_publication(
 
     assert manifest["status"] == "ready"
     assert manifest["release_ready"]
-    assert manifest["approved_revision_count"] == 121
-    assert manifest["published_revision_count"] == 121
-    assert manifest["publication_request_count"] == 121
+    assert manifest["approved_revision_count"] == 125
+    assert manifest["published_revision_count"] == 125
+    assert manifest["publication_request_count"] == 125
     assert manifest["blocked_item_count"] == 0
     assert manifest["blockers"] == []
 

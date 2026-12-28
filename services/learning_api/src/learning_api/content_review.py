@@ -43,8 +43,8 @@ TUTOR_GROUNDING_ROOT = Path("backend_resources/tutor_evaluations")
 ENGLISH_SPRINT_ROUTE_KEY = "english-sprint-route-v3b-review"
 ENGLISH_SPRINT_EXPECTED_COUNTS = {
     "english_lesson": 16,
-    "english_checkpoint_form": 20,
-    "english_question": 65,
+    "english_checkpoint_form": 16,
+    "english_question": 73,
     "english_passage": 20,
 }
 
