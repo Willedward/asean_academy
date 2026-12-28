@@ -1,7 +1,7 @@
 [
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s1-l4-517",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -89,7 +89,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use the mid-value of each group to stand for every time in that group."
+                "text": "Use the midpoint of each group to stand for every time in that group."
               }
             ]
           },
@@ -98,7 +98,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Multiply each mid-value by its frequency, add, then divide by 20."
+                "text": "Multiply each midpoint by its frequency, add, then divide by 20."
               }
             ]
           }
@@ -109,7 +109,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Mid-values: 5, 15, 25 and 35."
+                "text": "Midpoints: 5, 15, 25 and 35."
               }
             ],
             "mark_type": "M",
@@ -168,7 +168,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "s1-l5-506",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -197,17 +197,17 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the median mark."
+            "text": "How many students scored 50 or more?"
           }
         ],
         "marks": 1,
-        "primary_outcome": "1.8",
+        "primary_outcome": "1.5",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "46",
-          "canonical_latex": "46",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -219,7 +219,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "With 13 marks in order, the median is the 7th mark."
+                "text": "Marks of 50 or more have a stem of 5 or 6."
               }
             ]
           },
@@ -228,7 +228,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Count along the leaves from the smallest."
+                "text": "Count the leaves in those two rows."
               }
             ]
           }
@@ -239,7 +239,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The 7th mark is 46."
+                "text": "Stem 5 has 3 leaves and stem 6 has 2 leaves: 3 + 2 = 5 students."
               }
             ],
             "mark_type": "B",
@@ -253,17 +253,17 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the modal mark."
+            "text": "What fraction of the students scored less than 40? Give your answer as a fraction."
           }
         ],
         "marks": 1,
-        "primary_outcome": "1.8",
+        "primary_outcome": "1.5",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "41",
-          "canonical_latex": "41",
+          "canonical_answer": "3/13",
+          "canonical_latex": "\\frac{3}{13}",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -275,7 +275,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The mode is the mark that occurs most often."
+                "text": "Marks less than 40 are in the row with stem 3."
               }
             ]
           },
@@ -284,7 +284,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Look for a repeated leaf in the same row."
+                "text": "There are 13 students altogether."
               }
             ]
           }
@@ -295,7 +295,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "41 appears twice, more than any other mark."
+                "text": "The marks below 40 are 32, 35 and 38, so the fraction is 3/13."
               }
             ],
             "mark_type": "B",
@@ -309,17 +309,17 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the mean mark."
+            "text": "The pass mark is 45. How many students passed?"
           }
         ],
         "marks": 2,
-        "primary_outcome": "1.8",
+        "primary_outcome": "1.5",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "47",
-          "canonical_latex": "47",
+          "canonical_answer": "7",
+          "canonical_latex": "7",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -331,7 +331,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Add all 13 marks."
+                "text": "In the row with stem 4, only leaves of 5 or more are 45 or more."
               }
             ]
           },
@@ -340,7 +340,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Divide the total by 13."
+                "text": "Add all the leaves in the rows with stems 5 and 6."
               }
             ]
           }
@@ -351,7 +351,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The 13 marks add up to 611."
+                "text": "The marks of 45 or more are 46, 49, 53, 54, 57, 60 and 65."
               }
             ],
             "mark_type": "M",
@@ -361,8 +361,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "611\\div13=47"
+                "type": "text",
+                "text": "That is 7 students."
               }
             ],
             "mark_type": "A",
@@ -433,7 +433,7 @@
         "asset_key": "s1-l5-506-diagram",
         "kind": "chart",
         "format": "svg",
-        "path": "assets/s1-l5-506-diagram-r2.svg",
+        "path": "assets/s1-l5-506-diagram-r3.svg",
         "alt_text": "Stem-and-leaf diagram. stem 3, leaves 2 5 8; stem 4, leaves 0 1 1 6 9; stem 5, leaves 3 4 7; stem 6, leaves 0 5. Key: 3|2 means 32.",
         "generation_spec": {
           "renderer": "nextscholar-data-chart-svg-v1",
