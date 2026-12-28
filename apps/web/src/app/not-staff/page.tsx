@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { requireVerifiedSession } from "@/lib/auth/session";
 
-export const metadata: Metadata = { title: "Staff only" };
+export const metadata: Metadata = { title: "Staff only", robots: { index: false, follow: false } };
 
 /** Where /admin sends a signed-in account that is not staff, so the person knows why. */
 export default async function NotStaffPage() {

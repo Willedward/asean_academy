@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import localFont from "next/font/local";
 
@@ -7,6 +8,9 @@ import { AdminShell } from "@/beta-kit/live/admin-shell";
 import { Button } from "@/components/ui/button";
 import { requireAdministrator } from "@/lib/auth/admin";
 import { betaLearningUiEnabled } from "@/lib/features/beta-learning-ui";
+
+/* Staff pages: never in search results. */
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 const fraunces = localFont({
   src: [
