@@ -58,10 +58,13 @@ Officials have already started enforcing it against large platforms. Ask the law
 > **The AI tutor.** When a student asks the tutor for help, we send their message, the maths question, their latest answer
 > and recent tutor messages to Google (Gemini), which writes the reply. We do not send their name or email.
 > Google (Gemini) does not use this to train its models. The tutor can make mistakes, so students should not share private
-> details with it. It is not a person, and nobody watches the chat live.
+> details with it. It is not a person, and nobody watches the chat live. Before a message reaches the tutor, and before a
+> reply is shown, an automatic safety check by OpenAI looks for harmful content. OpenAI does not keep these messages or use
+> them for training. The check can miss things, and it does not alert anyone.
 >
 > **Who can see it.** The student, and the NextScholar team members who need it to run the beta. The companies that host
-> our app and database also handle it for us. They are [confirmed list: Supabase, Render, Google sign-in, Google (Gemini)].
+> our app and database also handle it for us. They are [confirmed list: Supabase, Render, Google sign-in, Google (Gemini), OpenAI (tutor safety check), Cloudflare (a check on
+> our public forms that the visitor is a person, which sees the visitor's IP address and browser details)].
 >
 > **Where it is kept.** In Singapore. AI messages may be handled in [country].
 >
@@ -97,10 +100,13 @@ One of you should read this version aloud and correct anything that sounds unnat
 > **Tutor AI.** Saat siswa meminta bantuan tutor, kami mengirim pesannya, soal matematika, jawaban terakhirnya, dan pesan tutor
 > sebelumnya kepada Google (Gemini) yang menulis balasan. Kami tidak mengirim nama atau email siswa. Google (Gemini) tidak
 > memakainya untuk melatih model mereka. Tutor bisa salah, dan siswa sebaiknya tidak membagikan data pribadi kepadanya.
-> Tutor bukan manusia, dan tidak ada orang yang memantau percakapan secara langsung.
+> Tutor bukan manusia, dan tidak ada orang yang memantau percakapan secara langsung. Sebelum pesan sampai ke tutor, dan
+> sebelum balasan ditampilkan, pemeriksaan keamanan otomatis dari OpenAI mencari konten berbahaya. OpenAI tidak menyimpan
+> pesan ini dan tidak memakainya untuk pelatihan. Pemeriksaan ini bisa terlewat, dan tidak memberi tahu siapa pun.
 >
 > **Siapa yang dapat melihatnya.** Siswa, dan anggota tim NextScholar yang memerlukannya untuk menjalankan beta. Perusahaan
-> penyedia aplikasi dan basis data juga memprosesnya untuk kami, yaitu [daftar yang sudah dipastikan: Supabase, Render, login Google, Google (Gemini)].
+> penyedia aplikasi dan basis data juga memprosesnya untuk kami, yaitu [daftar yang sudah dipastikan: Supabase, Render, login Google, Google (Gemini), OpenAI (pemeriksaan keamanan tutor),
+> Cloudflare (pemeriksaan pada formulir publik bahwa pengunjung adalah manusia, yang melihat alamat IP dan data browser pengunjung)].
 >
 > **Di mana data disimpan.** Di Singapura. Pesan AI dapat diproses di [negara].
 >
