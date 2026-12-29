@@ -57,6 +57,12 @@ def tutor_code(app):
     return request(app, "POST", "/api/v1/tutor/sessions", json=TUTOR_SESSION).json()["error"]["code"]
 
 
+def lesson_chat_code(app):
+    """"Ask about this lesson" (made-up lesson key, so a reached tutor fails later, never with 201)."""
+    response = request(app, "POST", "/api/v1/tutor/lesson-sessions", json={"lesson_key": "no-such-lesson"})
+    return response.json()["error"]["code"]
+
+
 def test_plan_tier_is_kept_on_plans_payments_and_grants(world):  # noqa: F811
     app, url = world["app"], world["url"]
     plans = add_plans(app, world)
@@ -90,6 +96,8 @@ def test_gating_per_tier_with_the_paywall_on_and_nothing_with_it_off(world):  # 
     assert tutor_code(off) != "tutor_plan_required"
     assert request(off, "GET", "/api/v1/me").json()["access"] is None
     assert tutor_code(on) == "tutor_plan_required"
+    assert lesson_chat_code(on) == "tutor_plan_required"
+    assert lesson_chat_code(off) != "tutor_plan_required"
     assert request(on, "GET", "/api/v1/me").json()["access"]["plan"] == "free"
 
     # Practice: the course opens, the tutor does not.
@@ -98,6 +106,7 @@ def test_gating_per_tier_with_the_paywall_on_and_nothing_with_it_off(world):  # 
     assert request(on, "GET", "/api/v1/progress").status_code == 200
     assert request(on, "GET", "/api/v1/me").json()["access"]["plan"] == "practice"
     assert tutor_code(on) == "tutor_plan_required"
+    assert lesson_chat_code(on) == "tutor_plan_required"
     assert tutor_code(off) != "tutor_plan_required"  # Off: still nothing changes.
 
     learner = AuthenticatedLearner(str(child), "student", world["child_email"])
@@ -115,6 +124,7 @@ def test_gating_per_tier_with_the_paywall_on_and_nothing_with_it_off(world):  # 
     approve(staff_app, url, upgrade.json()["status_token"])
     assert request(on, "GET", "/api/v1/me").json()["access"]["plan"] == "practice_tutor"
     assert tutor_code(on) != "tutor_plan_required"
+    assert lesson_chat_code(on) != "tutor_plan_required"
     for feature in ("tutor", "lesson_chat", "essay_feedback"):
         assert plan_allows(SimpleNamespace(app=on, state=SimpleNamespace()), learner, feature)
 
