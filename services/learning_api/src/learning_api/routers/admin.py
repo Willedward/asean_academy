@@ -123,7 +123,7 @@ def _release_evidence(request: Request, repository) -> dict:
     response_model=EssayFeedbackReleaseEvidenceResponse,
     summary="Inspect privacy-safe evidence and blockers for live essay feedback",
 )
-async def english_essay_feedback_release_evidence(
+def english_essay_feedback_release_evidence(
     request: Request,
     administrator: AcademicAdminLearnerDependency,
     repository: EnglishEssayReleaseRepositoryDependency,
@@ -139,7 +139,7 @@ async def english_essay_feedback_release_evidence(
     status_code=status.HTTP_201_CREATED,
     summary="Record a privacy-safe offline calibration report",
 )
-async def record_english_essay_calibration_report(
+def record_english_essay_calibration_report(
     body: RecordCalibrationReportRequest,
     request: Request,
     administrator: AcademicAdminLearnerDependency,
@@ -160,7 +160,7 @@ async def record_english_essay_calibration_report(
     status_code=status.HTTP_201_CREATED,
     summary="Record an immutable privacy and safeguarding review",
 )
-async def record_english_essay_privacy_review(
+def record_english_essay_privacy_review(
     body: PrivacyReviewRequest,
     request: Request,
     administrator: AcademicAdminLearnerDependency,
@@ -181,7 +181,7 @@ async def record_english_essay_privacy_review(
     status_code=status.HTTP_201_CREATED,
     summary="Explicitly release or suspend live essay feedback",
 )
-async def record_english_essay_feedback_release_decision(
+def record_english_essay_feedback_release_decision(
     body: ReleaseDecisionRequest,
     request: Request,
     administrator: AcademicAdminLearnerDependency,
@@ -207,7 +207,7 @@ async def record_english_essay_feedback_release_decision(
     status_code=status.HTTP_201_CREATED,
     summary="Record opaque guardian consent or revocation evidence",
 )
-async def record_english_essay_processing_consent(
+def record_english_essay_processing_consent(
     learner_id: UUID,
     body: ConsentDecisionRequest,
     request: Request,
@@ -228,7 +228,7 @@ async def record_english_essay_processing_consent(
     response_model=InvitationListResponse,
     summary="List beta invitations for authorized administrators",
 )
-async def list_invitations(
+def list_invitations(
     administrator: AdminLearnerDependency,
     repository: BetaOperationsRepositoryDependency,
     invitation_status: Literal["active", "expired", "exhausted", "revoked"] | None = Query(
@@ -254,7 +254,7 @@ async def list_invitations(
     status_code=status.HTTP_201_CREATED,
     summary="Create a beta invitation and return its raw code once",
 )
-async def create_invitation(
+def create_invitation(
     body: CreateInvitationRequest,
     request: Request,
     administrator: AdminLearnerDependency,
@@ -284,7 +284,7 @@ async def create_invitation(
     response_model=InvitationResponse,
     summary="Idempotently revoke a beta invitation",
 )
-async def revoke_invitation(
+def revoke_invitation(
     invitation_id: UUID,
     request: Request,
     administrator: AdminLearnerDependency,
@@ -314,7 +314,7 @@ async def revoke_invitation(
     response_model=BetaOperationsSummaryResponse,
     summary="Get a privacy-minimal beta operations summary",
 )
-async def operations_summary(
+def operations_summary(
     administrator: AdminLearnerDependency,
     repository: BetaOperationsRepositoryDependency,
 ) -> BetaOperationsSummaryResponse:
@@ -328,7 +328,7 @@ async def operations_summary(
     response_model=DeploymentStatusResponse,
     summary="Inspect the active release and database as an academic administrator",
 )
-async def deployment_status(
+def deployment_status(
     request: Request,
     administrator: AcademicAdminLearnerDependency,
     repository: BetaOperationsRepositoryDependency,
@@ -358,7 +358,7 @@ async def deployment_status(
     response_model=AuditEventListResponse,
     summary="List recent immutable beta audit events",
 )
-async def audit_events(
+def audit_events(
     administrator: AdminLearnerDependency,
     repository: BetaOperationsRepositoryDependency,
     limit: int = Query(default=50, ge=1, le=200),
@@ -376,7 +376,7 @@ async def audit_events(
     response_model=AccountDeletionPreviewResponse,
     summary="Preview the exact learner records affected by account deletion",
 )
-async def preview_account_deletion(
+def preview_account_deletion(
     learner_id: UUID,
     administrator: AcademicAdminLearnerDependency,
     repository: AccountDeletionRepositoryDependency,
@@ -392,7 +392,7 @@ async def preview_account_deletion(
     response_model=AccountDeletionResponse,
     summary="Delete a learner after signed preview and exact email confirmation",
 )
-async def execute_account_deletion(
+def execute_account_deletion(
     learner_id: UUID,
     body: ExecuteAccountDeletionRequest,
     request: Request,

@@ -47,7 +47,7 @@ def _safe(call):
     response_model=InvitationAcceptanceResponse,
     summary="Accept a beta invitation and pin the learner to its course revision",
 )
-async def accept_invitation(
+def accept_invitation(
     body: AcceptInvitationRequest,
     request: Request,
     learner: LearnerDependency,

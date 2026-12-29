@@ -35,7 +35,7 @@ def _safe(call):
     response_model=WordsTodayResponse,
     summary="Today's new words and the words due for review, without answers",
 )
-async def words_today(service: EnglishWordsServiceDependency) -> WordsTodayResponse:
+def words_today(service: EnglishWordsServiceDependency) -> WordsTodayResponse:
     return _safe(service.today)
 
 
@@ -46,7 +46,7 @@ async def words_today(service: EnglishWordsServiceDependency) -> WordsTodayRespo
     response_model=WordAnswerResponse,
     summary="Mark one new-word check or review answer and move the word on its review ladder",
 )
-async def submit_word_answer(
+def submit_word_answer(
     body: SubmitWordAnswerRequest,
     service: EnglishWordsServiceDependency,
     _rate_limit: PracticeAttemptRateLimitDependency,

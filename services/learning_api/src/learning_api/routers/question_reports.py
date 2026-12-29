@@ -44,7 +44,7 @@ def _safe(call):
     response_model=QuestionReportResponse,
     status_code=status.HTTP_201_CREATED,
 )
-async def create_report(
+def create_report(
     body: CreateQuestionReportRequest,
     request: Request,
     learner: EnrolledLearnerDependency,
@@ -67,7 +67,7 @@ async def create_report(
     operation_id="listLearnerQuestionReports",
     response_model=QuestionReportListResponse,
 )
-async def learner_reports(
+def learner_reports(
     learner: EnrolledLearnerDependency,
     repository: QuestionReportRepositoryDependency,
 ) -> QuestionReportListResponse:
@@ -79,7 +79,7 @@ async def learner_reports(
     operation_id="getLearnerQuestionReport",
     response_model=QuestionReportResponse,
 )
-async def learner_report_detail(
+def learner_report_detail(
     report_id: UUID,
     learner: EnrolledLearnerDependency,
     repository: QuestionReportRepositoryDependency,
@@ -95,7 +95,7 @@ async def learner_report_detail(
     response_model=AdminQuestionReportListResponse,
     tags=["admin"],
 )
-async def admin_reports(
+def admin_reports(
     administrator: AdminLearnerDependency,
     repository: QuestionReportRepositoryDependency,
     report_status: Annotated[str | None, Query(alias="status")] = None,
@@ -114,7 +114,7 @@ async def admin_reports(
     response_model=AdminQuestionReportResponse,
     tags=["admin"],
 )
-async def admin_report_detail(
+def admin_report_detail(
     report_id: UUID,
     administrator: AdminLearnerDependency,
     repository: QuestionReportRepositoryDependency,
@@ -129,7 +129,7 @@ async def admin_report_detail(
     response_model=AdminQuestionReportResponse,
     tags=["admin"],
 )
-async def resolve_report(
+def resolve_report(
     report_id: UUID,
     body: ResolveQuestionReportRequest,
     request: Request,

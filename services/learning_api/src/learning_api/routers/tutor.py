@@ -9,7 +9,7 @@ from uuid import UUID
 from fastapi import APIRouter, HTTPException, Query, Request, status
 
 from ..config import REQUIRED_SCHEMA_REVISION
-from ..conventions import current_request_id
+from ..conventions import current_request_id, run_off_event_loop
 from ..dependencies import (
     AcademicAdminLearnerDependency,
     AdminLearnerDependency,
@@ -73,7 +73,7 @@ def _model_name(settings, provider: str) -> str:
     response_model=TutorSessionResponse,
     status_code=status.HTTP_201_CREATED,
 )
-async def create_session(
+def create_session(
     body: CreateTutorSessionRequest,
     service: TutorServiceDependency,
 ) -> TutorSessionResponse:
@@ -89,7 +89,7 @@ async def create_session(
     operation_id="getTutorSession",
     response_model=TutorSessionResponse,
 )
-async def get_session(
+def get_session(
     session_id: UUID,
     service: TutorServiceDependency,
 ) -> TutorSessionResponse:
@@ -101,7 +101,7 @@ async def get_session(
     operation_id="sendTutorMessage",
     response_model=TutorReplyResponse,
 )
-async def send_message(
+def send_message(
     session_id: UUID,
     body: SendTutorMessageRequest,
     request: Request,
@@ -109,9 +109,9 @@ async def send_message(
     _rate_limit: TutorMessageRateLimitDependency,
 ) -> TutorReplyResponse:
     try:
-        return await service.send_message(
+        return run_off_event_loop(service.send_message(
             str(session_id), body.message, request_id=current_request_id(request)
-        )
+        ))
     except TutorError as exc:
         raise HTTPException(
             status_code=exc.status,
@@ -124,7 +124,7 @@ async def send_message(
     operation_id="closeTutorSession",
     response_model=TutorSessionResponse,
 )
-async def close_session(
+def close_session(
     session_id: UUID,
     service: TutorServiceDependency,
 ) -> TutorSessionResponse:
@@ -136,7 +136,7 @@ async def close_session(
     operation_id="getAdminTutorUsage",
     response_model=TutorUsageAdminResponse,
 )
-async def tutor_usage(
+def tutor_usage(
     administrator: AdminLearnerDependency,
     repository: TutorRepositoryDependency,
     month: str = Query(pattern=r"^\d{4}-\d{2}$"),
@@ -150,7 +150,7 @@ async def tutor_usage(
     operation_id="getAdminTutorRoutingStatus",
     response_model=TutorRoutingStatusAdminResponse,
 )
-async def tutor_routing_status(
+def tutor_routing_status(
     request: Request,
     administrator: AcademicAdminLearnerDependency,
 ) -> TutorRoutingStatusAdminResponse:
@@ -189,7 +189,7 @@ async def tutor_routing_status(
     operation_id="listAdminTutorRoutingDecisions",
     response_model=TutorRouteDecisionListAdminResponse,
 )
-async def tutor_routing_decisions(
+def tutor_routing_decisions(
     administrator: AcademicAdminLearnerDependency,
     repository: TutorRepositoryDependency,
     month: str = Query(pattern=r"^\d{4}-\d{2}$"),

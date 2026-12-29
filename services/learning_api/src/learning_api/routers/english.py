@@ -89,7 +89,7 @@ def _safe(call):
     response_model=EnglishEssayPromptResponse,
     summary="Get the current learner-safe English essay prompt revision",
 )
-async def current_essay_prompt(
+def current_essay_prompt(
     service: EnglishEssayServiceDependency,
 ) -> EnglishEssayPromptResponse:
     return _safe(service.current_prompt)
@@ -103,7 +103,7 @@ async def current_essay_prompt(
     status_code=201,
     summary="Create or resume an owned essay draft pinned to the current prompt revision",
 )
-async def create_essay_draft(
+def create_essay_draft(
     body: CreateEnglishEssayDraftRequest,
     idempotency_key: IdempotencyHeader,
     service: EnglishEssayServiceDependency,
@@ -124,7 +124,7 @@ async def create_essay_draft(
     response_model=EnglishEssayDraftResponse,
     summary="Resume an owned mutable English essay draft",
 )
-async def essay_draft(
+def essay_draft(
     draft_id: UUID,
     service: EnglishEssayServiceDependency,
 ) -> EnglishEssayDraftResponse:
@@ -137,7 +137,7 @@ async def essay_draft(
     response_model=EnglishEssayDraftResponse,
     summary="Autosave an owned essay draft with optimistic concurrency",
 )
-async def update_essay_draft(
+def update_essay_draft(
     draft_id: UUID,
     body: UpdateEnglishEssayDraftRequest,
     service: EnglishEssayServiceDependency,
@@ -158,7 +158,7 @@ async def update_essay_draft(
     response_model=EnglishEssayPreSubmitResponse,
     summary="Run deterministic checks against one exact remotely saved draft revision",
 )
-async def pre_submit_essay_draft(
+def pre_submit_essay_draft(
     draft_id: UUID,
     body: PreSubmitEnglishEssayRequest,
     service: EnglishEssayServiceDependency,
@@ -179,7 +179,7 @@ async def pre_submit_essay_draft(
     status_code=201,
     summary="Create an immutable essay snapshot after explicit learner confirmation",
 )
-async def create_essay_submission(
+def create_essay_submission(
     body: CreateEnglishEssaySubmissionRequest,
     idempotency_key: IdempotencyHeader,
     service: EnglishEssayServiceDependency,
@@ -200,7 +200,7 @@ async def create_essay_submission(
     response_model=EnglishEssayLatestSubmissionResponse,
     summary="Get the latest immutable submission for an owned essay draft",
 )
-async def latest_essay_submission(
+def latest_essay_submission(
     draft_id: UUID,
     service: EnglishEssayServiceDependency,
 ) -> EnglishEssayLatestSubmissionResponse:
@@ -213,7 +213,7 @@ async def latest_essay_submission(
     response_model=EnglishEssayHistoryResponse,
     summary="Get owned immutable essay revisions and learner-safe feedback status",
 )
-async def essay_history(
+def essay_history(
     draft_id: UUID,
     service: EnglishEssayServiceDependency,
 ) -> EnglishEssayHistoryResponse:
@@ -226,7 +226,7 @@ async def essay_history(
     response_model=EnglishEssaySelfReviewWorkspaceResponse,
     summary="Get the pinned instructional rubric and learner self-review state",
 )
-async def essay_self_review_workspace(
+def essay_self_review_workspace(
     submission_id: UUID,
     service: EnglishEssayServiceDependency,
 ) -> EnglishEssaySelfReviewWorkspaceResponse:
@@ -240,7 +240,7 @@ async def essay_self_review_workspace(
     status_code=201,
     summary="Complete an immutable learner-authored review against the pinned rubric",
 )
-async def create_essay_self_review(
+def create_essay_self_review(
     submission_id: UUID,
     body: CreateEnglishEssaySelfReviewRequest,
     idempotency_key: IdempotencyHeader,
@@ -264,7 +264,7 @@ async def create_essay_self_review(
     status_code=202,
     summary="Queue deterministic fixture feedback without a live provider call",
 )
-async def create_essay_marking_job(
+def create_essay_marking_job(
     submission_id: UUID,
     background_tasks: BackgroundTasks,
     idempotency_key: IdempotencyHeader,
@@ -289,7 +289,7 @@ async def create_essay_marking_job(
     response_model=EnglishEssayMarkingWorkspaceResponse,
     summary="Get durable fixture-marking job and feedback state",
 )
-async def essay_marking_workspace(
+def essay_marking_workspace(
     submission_id: UUID,
     background_tasks: BackgroundTasks,
     service: EnglishEssayServiceDependency,
@@ -310,7 +310,7 @@ async def essay_marking_workspace(
     response_model=EnglishEssayFeedbackReportResponse,
     summary="Get learner-safe feedback pinned to an immutable essay submission",
 )
-async def essay_feedback_report(
+def essay_feedback_report(
     submission_id: UUID,
     service: EnglishEssayServiceDependency,
 ) -> EnglishEssayFeedbackReportResponse:
@@ -324,7 +324,7 @@ async def essay_feedback_report(
     status_code=201,
     summary="Record one immutable usefulness response for exact essay feedback",
 )
-async def create_essay_feedback_usefulness(
+def create_essay_feedback_usefulness(
     submission_id: UUID,
     body: CreateEnglishEssayUsefulnessRequest,
     idempotency_key: IdempotencyHeader,
@@ -349,7 +349,7 @@ async def create_essay_feedback_usefulness(
     response_model=EnglishEssayFeedbackAllowanceResponse,
     summary="Get the learner-safe live essay-feedback allowance state",
 )
-async def essay_feedback_allowance(
+def essay_feedback_allowance(
     service: EnglishEssayFeedbackAllowanceServiceDependency,
 ) -> EnglishEssayFeedbackAllowanceResponse:
     return _safe(service.current)
@@ -361,7 +361,7 @@ async def essay_feedback_allowance(
     response_model=EnglishCourseMapResponse,
     summary="Get the authenticated learner's English module map",
 )
-async def course_map(
+def course_map(
     service: EnglishLearningServiceDependency,
 ) -> EnglishCourseMapResponse:
     return _safe(service.course_map)
@@ -373,7 +373,7 @@ async def course_map(
     response_model=EnglishDiagnosticNextResponse,
     summary="Get the server-owned next English baseline or endline action",
 )
-async def next_diagnostic(
+def next_diagnostic(
     service: EnglishDiagnosticServiceDependency,
 ) -> EnglishDiagnosticNextResponse:
     return _safe(service.next)
@@ -386,7 +386,7 @@ async def next_diagnostic(
     status_code=201,
     summary="Start or resume the eligible protected English diagnostic",
 )
-async def create_diagnostic_session(
+def create_diagnostic_session(
     body: CreateEnglishDiagnosticSessionRequest,
     idempotency_key: IdempotencyHeader,
     service: EnglishDiagnosticServiceDependency,
@@ -406,7 +406,7 @@ async def create_diagnostic_session(
     response_model=EnglishMockListResponse,
     summary="Get the learner's available English full mocks",
 )
-async def list_mocks(service: EnglishDiagnosticServiceDependency) -> EnglishMockListResponse:
+def list_mocks(service: EnglishDiagnosticServiceDependency) -> EnglishMockListResponse:
     return _safe(service.mocks)
 
 
@@ -418,7 +418,7 @@ async def list_mocks(service: EnglishDiagnosticServiceDependency) -> EnglishMock
     status_code=201,
     summary="Start or resume an English full mock",
 )
-async def create_mock_session(
+def create_mock_session(
     body: CreateEnglishMockSessionRequest,
     idempotency_key: IdempotencyHeader,
     service: EnglishDiagnosticServiceDependency,
@@ -438,7 +438,7 @@ async def create_mock_session(
     response_model=EnglishDiagnosticSessionResponse,
     summary="Resume an owned protected English diagnostic",
 )
-async def diagnostic_session(
+def diagnostic_session(
     session_id: UUID,
     service: EnglishDiagnosticServiceDependency,
 ) -> EnglishDiagnosticSessionResponse:
@@ -451,7 +451,7 @@ async def diagnostic_session(
     response_model=EnglishDiagnosticNextQuestionResponse,
     summary="Get the next learner-safe English diagnostic question group",
 )
-async def next_diagnostic_question(
+def next_diagnostic_question(
     session_id: UUID,
     service: EnglishDiagnosticServiceDependency,
 ) -> EnglishDiagnosticNextQuestionResponse:
@@ -464,7 +464,7 @@ async def next_diagnostic_question(
     response_model=EnglishDiagnosticAttemptResponse,
     summary="Submit an English diagnostic group without early correctness feedback",
 )
-async def submit_diagnostic_attempt(
+def submit_diagnostic_attempt(
     body: SubmitEnglishDiagnosticAttemptRequest,
     idempotency_key: IdempotencyHeader,
     service: EnglishDiagnosticServiceDependency,
@@ -488,7 +488,7 @@ async def submit_diagnostic_attempt(
     response_model=EnglishDiagnosticSessionResponse,
     summary="Save or submit a timed English mock composition",
 )
-async def save_mock_composition(
+def save_mock_composition(
     session_id: UUID,
     body: EnglishCompositionSave,
     service: EnglishDiagnosticServiceDependency,
@@ -502,7 +502,7 @@ async def save_mock_composition(
     response_model=EnglishDiagnosticSessionResponse,
     summary="Get a completed English diagnostic skill profile",
 )
-async def diagnostic_result(
+def diagnostic_result(
     session_id: UUID,
     service: EnglishDiagnosticServiceDependency,
 ) -> EnglishDiagnosticSessionResponse:
@@ -516,7 +516,7 @@ async def diagnostic_result(
     response_model=EnglishLessonResponse,
     summary="Get one learner-safe English lesson revision",
 )
-async def lesson(
+def lesson(
     lesson_key: Annotated[str, Path(pattern=r"^e[0-9]+-lesson-[0-9]{2}$")],
     service: EnglishLearningServiceDependency,
 ) -> EnglishLessonResponse:
@@ -531,7 +531,7 @@ async def lesson(
     status_code=201,
     summary="Start or resume an idempotent English objective-practice session",
 )
-async def create_session(
+def create_session(
     body: CreateEnglishPracticeSessionRequest,
     idempotency_key: IdempotencyHeader,
     service: EnglishLearningServiceDependency,
@@ -554,7 +554,7 @@ async def create_session(
     status_code=201,
     summary="Start or resume an idempotent protected English module checkpoint",
 )
-async def create_checkpoint_session(
+def create_checkpoint_session(
     body: CreateEnglishCheckpointSessionRequest,
     idempotency_key: IdempotencyHeader,
     service: EnglishLearningServiceDependency,
@@ -574,7 +574,7 @@ async def create_checkpoint_session(
     response_model=EnglishCheckpointSessionResponse,
     summary="Resume an owned English module checkpoint",
 )
-async def checkpoint_session(
+def checkpoint_session(
     session_id: UUID,
     service: EnglishLearningServiceDependency,
 ) -> EnglishCheckpointSessionResponse:
@@ -587,7 +587,7 @@ async def checkpoint_session(
     response_model=EnglishCheckpointNextQuestionResponse,
     summary="Get the next learner-safe protected checkpoint question",
 )
-async def next_checkpoint_question(
+def next_checkpoint_question(
     session_id: UUID,
     service: EnglishLearningServiceDependency,
 ) -> EnglishCheckpointNextQuestionResponse:
@@ -600,7 +600,7 @@ async def next_checkpoint_question(
     response_model=EnglishCheckpointAttemptResponse,
     summary="Submit a protected English checkpoint response without early feedback",
 )
-async def submit_checkpoint_attempt(
+def submit_checkpoint_attempt(
     body: SubmitEnglishCheckpointAttemptRequest,
     idempotency_key: IdempotencyHeader,
     service: EnglishLearningServiceDependency,
@@ -623,7 +623,7 @@ async def submit_checkpoint_attempt(
     response_model=EnglishPracticeSessionResponse,
     summary="Resume an owned English objective-practice session",
 )
-async def session(
+def session(
     session_id: UUID,
     service: EnglishLearningServiceDependency,
 ) -> EnglishPracticeSessionResponse:
@@ -636,7 +636,7 @@ async def session(
     response_model=EnglishNextQuestionResponse,
     summary="Get the next learner-safe English question",
 )
-async def next_question(
+def next_question(
     session_id: UUID,
     service: EnglishLearningServiceDependency,
 ) -> EnglishNextQuestionResponse:
@@ -649,7 +649,7 @@ async def next_question(
     response_model=EnglishHintResponse,
     summary="Reveal the authored hint for the current English question",
 )
-async def hint(
+def hint(
     session_id: UUID,
     question_key: Annotated[str, Path(pattern=r"^(ev|eg|eb|eo|er|ex)-l[1-5]-[0-9]{3,4}$")],
     service: EnglishLearningServiceDependency,
@@ -664,7 +664,7 @@ async def hint(
     response_model=EnglishAttemptResponse,
     summary="Submit an English response for deterministic marking",
 )
-async def submit_attempt(
+def submit_attempt(
     body: SubmitEnglishAttemptRequest,
     idempotency_key: IdempotencyHeader,
     service: EnglishLearningServiceDependency,
@@ -687,7 +687,7 @@ async def submit_attempt(
     response_model=EnglishErrorClassificationResponse,
     summary="Record one immutable learner error category for an incorrect attempt",
 )
-async def classify_error(
+def classify_error(
     body: ClassifyEnglishErrorRequest,
     attempt_id: UUID,
     service: EnglishLearningServiceDependency,
@@ -702,7 +702,7 @@ async def classify_error(
     response_model=EnglishProgressResponse,
     summary="Get authenticated objective-English lesson progress and retry counts",
 )
-async def progress(
+def progress(
     service: EnglishLearningServiceDependency,
 ) -> EnglishProgressResponse:
     return _safe(service.progress)
