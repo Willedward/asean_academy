@@ -52,7 +52,10 @@ type Context = { params: Promise<{ path: string[] }> };
 
 // The API sees this server's address, so per-address limits need the learner's own.
 function setClientAddress(request: NextRequest, headers: Headers) {
-  const secret = process.env.ASEAN_ACADEMY_ABUSE_HASH_SECRET;
+  // Its own secret; the old shared one until ASEAN_ACADEMY_CLIENT_ADDRESS_SECRET is set.
+  const secret =
+    process.env.ASEAN_ACADEMY_CLIENT_ADDRESS_SECRET ||
+    process.env.ASEAN_ACADEMY_ABUSE_HASH_SECRET;
   const address = forwardedClientAddress(
     request.headers.get("x-forwarded-for"),
     Number(process.env.ASEAN_ACADEMY_TRUSTED_PROXY_HOPS ?? "1"),

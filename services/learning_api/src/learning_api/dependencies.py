@@ -998,6 +998,8 @@ def tutor_service(
         prompt_version=settings.tutor_prompt_version,
         moderator=getattr(request.app.state, "tutor_moderator", None) or moderator_for(settings),
         moderation_when_down=settings.tutor_moderation_when_down,
+        lesson_max_input_tokens=settings.tutor_lesson_max_input_tokens,
+        min_seconds_between_messages=settings.tutor_min_seconds_between_messages,
     )
 
 
@@ -1063,6 +1065,21 @@ def _tutor_prices(settings, provider_name: str) -> tuple[int, int]:
 TutorServiceDependency = Annotated[TutorService, Depends(tutor_service)]
 
 
+def lesson_chat_allowed(request: Request, learner: EnrolledLearnerDependency) -> None:
+    """"Ask about this lesson" is an AI feature: the free plan and the Practice plan do not include it."""
+    if not plan_allows(request, learner, "lesson_chat"):
+        raise HTTPException(
+            status_code=403,
+            detail={
+                "code": "tutor_plan_required",
+                "message": "Ask about this lesson comes with the Practice + AI Tutor plan. The lesson itself still works.",
+            },
+        )
+
+
+LessonChatAllowedDependency = Annotated[None, Depends(lesson_chat_allowed)]
+
+
 def rate_limiter(request: Request) -> RateLimiter:
     limiter = getattr(request.app.state, "rate_limiter", None)
     if limiter is None:
@@ -1093,7 +1110,7 @@ def _rate_limit_dependency(*policy_keys: str) -> Callable:
                 client_ip(
                     request,
                     trust_proxy_headers=settings.trust_proxy_headers,
-                    proxy_secret=settings.abuse_hash_secret,
+                    proxy_secret=settings.proxy_signature_secret,
                     trusted_proxy_hops=settings.trusted_proxy_hops,
                 )
                 if policy.subject_kind == "ip"
@@ -1196,4 +1213,8 @@ AdminWriteRateLimitDependency = Annotated[
 TutorMessageRateLimitDependency = Annotated[
     None,
     Depends(_rate_limit_dependency("tutor_message")),
+]
+ParentLinkRateLimitDependency = Annotated[
+    None,
+    Depends(_rate_limit_dependency("parent_link_guardian", "parent_link_ip")),
 ]

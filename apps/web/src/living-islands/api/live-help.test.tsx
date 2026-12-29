@@ -63,6 +63,24 @@ describe("LiveTutorPanel", () => {
   });
 });
 
+describe("Ask about this lesson", () => {
+  it("offers lesson starters and lesson wording", () => {
+    const tutor = view();
+    render(<LiveTutorPanel place="lesson" tutor={tutor} content={(b) => <TutorContent blocks={b} />} onClose={vi.fn()} />);
+    expect(screen.getByText(/Ask me about this lesson/)).toBeTruthy();
+    expect((screen.getByLabelText("Message the tutor") as HTMLTextAreaElement).placeholder).toBe("Ask about this lesson");
+    fireEvent.click(screen.getByRole("button", { name: "Give me another example" }));
+    expect(tutor.send).toHaveBeenCalledWith("Give me another example");
+  });
+  it("stops sending when strikes close the chat or pause the tutor", () => {
+    const closed = tutorNoticeText({ kind: "chat_closed_off_topic", resetsAt: null }, new Date(), "lesson");
+    expect(closed).toMatchObject({ title: "Let's get back to the lesson", blocksSending: true });
+    expect(closed.body).toContain("tomorrow");
+    expect(tutorNoticeText({ kind: "paused_off_topic", resetsAt: null })).toMatchObject({ blocksSending: true });
+    expect(tutorView(state({ notice: { kind: "closed" } }), undefined, "lesson").notice?.body).toContain("this lesson");
+  });
+});
+
 describe("LiveReportSheet", () => {
   const question = { key: "n1-l1-001", title: "Primes", revision: 2 };
   it("needs a category and a comment, and says sent only once it is saved", async () => {

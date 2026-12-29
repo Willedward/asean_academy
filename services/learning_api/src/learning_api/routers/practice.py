@@ -58,7 +58,7 @@ def _safe(call):
     status_code=201,
     summary="Start or replay an idempotent learner-owned practice session",
 )
-async def create_session(
+def create_session(
     body: CreatePracticeSessionRequest,
     idempotency_key: IdempotencyHeader,
     service: PracticeServiceDependency,
@@ -88,7 +88,7 @@ async def create_session(
     response_model=PracticeSessionSummary,
     summary="Resume an owned practice session",
 )
-async def get_session(
+def get_session(
     session_id: UUID,
     service: PracticeServiceDependency,
 ) -> PracticeSessionSummary:
@@ -101,7 +101,7 @@ async def get_session(
     response_model=NextQuestionResponse,
     summary="Get or assign the next question in an owned session",
 )
-async def next_question(
+def next_question(
     session_id: UUID,
     service: PracticeServiceDependency,
 ) -> NextQuestionResponse:
@@ -114,7 +114,7 @@ async def next_question(
     response_model=AttemptResponse,
     summary="Submit typed final answers for deterministic marking",
 )
-async def submit_attempt(
+def submit_attempt(
     body: SubmitAttemptRequest,
     idempotency_key: IdempotencyHeader,
     service: PracticeServiceDependency,
@@ -137,7 +137,7 @@ async def submit_attempt(
     response_model=HintResponse,
     summary="Reveal the next authored hint in an owned session",
 )
-async def reveal_hint(
+def reveal_hint(
     session_id: UUID,
     question_key: Annotated[str, Path(pattern=QUESTION_KEY_PATTERN)],
     stage: Annotated[int, Path(ge=1, le=2)],
@@ -159,7 +159,7 @@ async def reveal_hint(
     response_model=GiveUpResponse,
     summary="Unlock the authored solution after two incorrect attempts",
 )
-async def give_up(
+def give_up(
     session_id: UUID,
     question_key: Annotated[str, Path(pattern=QUESTION_KEY_PATTERN)],
     service: PracticeServiceDependency,

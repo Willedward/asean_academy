@@ -450,6 +450,8 @@ describe("PracticePlayer", () => {
     };
     const tutorSession: TutorSessionResponse = {
       session_id: "6b0f8d0e-1c2b-4d3e-9f40-5a6b7c8d9e0f",
+      anchor: "question",
+      off_topic_state: "open",
       practice_session_id: current.session.session_id,
       question_key: current.question!.stable_key,
       question_revision: current.question!.revision,

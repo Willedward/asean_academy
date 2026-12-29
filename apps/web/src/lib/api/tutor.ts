@@ -19,9 +19,18 @@ export type TutorBlock = Schemas["TutorBlock"];
 export type TutorAnswerLockState = Schemas["AnswerLockState"];
 export type TutorMode = NonNullable<TutorMessageResponse["mode"]>;
 export type CreateTutorSessionInput = Schemas["CreateTutorSessionRequest"];
+export type TutorOffTopicState = NonNullable<TutorReplyResponse["off_topic_state"]>;
 
-/** Messages must hold 1 to 1,200 visible characters (SendTutorMessageRequest). */
-export const TUTOR_MESSAGE_MAX_LENGTH = 1200;
+/** Messages must hold 1 to 1,500 visible characters (SendTutorMessageRequest). */
+export const TUTOR_MESSAGE_MAX_LENGTH = 1500;
+
+/** Lesson chats only: where the learner is on the lesson page. */
+export interface TutorLessonContext {
+  /** The part of the lesson the learner is reading. */
+  current_section_key?: string | null;
+  /** "Check yourself" parts whose answer the learner has already seen on the page. */
+  revealed_recall_section_keys?: string[];
+}
 
 /** ApiRequestError plus the envelope's `details` (for example `resets_at` on quota errors). */
 export class TutorApiError extends ApiRequestError {
@@ -103,6 +112,16 @@ export function createTutorSession(
   );
 }
 
+/** Starts or resumes the learner's chat about one lesson. Published lessons only, unless drafts are allowed. */
+export function createLessonTutorSession(
+  lessonKey: string,
+  accessToken?: string,
+): Promise<TutorSessionResponse> {
+  return run(() =>
+    createApiClient(accessToken).POST("/api/v1/tutor/lesson-sessions", { body: { lesson_key: lessonKey } }),
+  );
+}
+
 /** Restores the server-owned history, for example after a page refresh. */
 export function getTutorSession(
   sessionId: string,
@@ -124,6 +143,7 @@ export function sendTutorMessage(
   sessionId: string,
   message: string,
   accessToken?: string,
+  lesson?: TutorLessonContext,
 ): Promise<TutorReplyResponse> {
   const text = message.trim();
   if (!text || text.length > TUTOR_MESSAGE_MAX_LENGTH) {
@@ -138,7 +158,7 @@ export function sendTutorMessage(
   return run(() =>
     createApiClient(accessToken).POST("/api/v1/tutor/sessions/{session_id}/messages", {
       params: { path: { session_id: sessionId } },
-      body: { message: text },
+      body: lesson ? { message: text, ...lesson } : { message: text },
     }),
   );
 }

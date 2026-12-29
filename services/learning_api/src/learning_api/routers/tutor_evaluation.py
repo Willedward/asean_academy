@@ -7,8 +7,12 @@ from uuid import UUID
 from fastapi import APIRouter, HTTPException, Request, status
 
 from ..admin_repository import BetaOperationsError
-from ..conventions import current_request_id
-from ..dependencies import AdminLearnerDependency, BetaOperationsRepositoryDependency
+from ..conventions import current_request_id, run_off_event_loop
+from ..dependencies import (
+    AdminLearnerDependency,
+    AdminWriteRateLimitDependency,
+    BetaOperationsRepositoryDependency,
+)
 from ..tutor_evaluation_contracts import (
     TutorEvaluationConversationRequest,
     TutorEvaluationConversationTurnRequest,
@@ -61,6 +65,7 @@ def get_lab(
 async def check_connection(
     request: Request,
     administrator: AdminLearnerDependency,
+    _rate_limit: AdminWriteRateLimitDependency,
 ):
     del administrator
     try:
@@ -76,15 +81,16 @@ async def check_connection(
     operation_id="runTutorEvaluationCase",
     status_code=status.HTTP_201_CREATED,
 )
-async def run_case(
+def run_case(
     case_id: str,
     body: TutorEvaluationRunRequest,
     request: Request,
     administrator: AdminLearnerDependency,
     repository: BetaOperationsRepositoryDependency,
+    _rate_limit: AdminWriteRateLimitDependency,
 ):
     try:
-        return await execute_case(
+        return run_off_event_loop(execute_case(
             repository,
             request.app.state.course_catalogue,
             request.app.state.settings,
@@ -92,7 +98,7 @@ async def run_case(
             case_id,
             body.provider,
             current_request_id(request),
-        )
+        ))
     except BetaOperationsError as exc:
         raise HTTPException(
             status_code=exc.status, detail={"code": exc.code, "message": str(exc)}
@@ -160,15 +166,16 @@ def read_conversation(
     operation_id="createTutorEvaluationConversationTurn",
     status_code=status.HTTP_201_CREATED,
 )
-async def send_conversation_turn(
+def send_conversation_turn(
     conversation_id: UUID,
     body: TutorEvaluationConversationTurnRequest,
     request: Request,
     administrator: AdminLearnerDependency,
     repository: BetaOperationsRepositoryDependency,
+    _rate_limit: AdminWriteRateLimitDependency,
 ):
     try:
-        return await create_conversation_turn(
+        return run_off_event_loop(create_conversation_turn(
             repository,
             request.app.state.course_catalogue,
             request.app.state.settings,
@@ -176,7 +183,7 @@ async def send_conversation_turn(
             conversation_id,
             body.message,
             current_request_id(request),
-        )
+        ))
     except BetaOperationsError as exc:
         raise HTTPException(
             status_code=exc.status, detail={"code": exc.code, "message": str(exc)}

@@ -55,7 +55,7 @@ def _safe(call):
     response_model=DiagnosticNextResponse,
     summary="Get the server-owned next baseline or endline diagnostic action",
 )
-async def next_diagnostic(
+def next_diagnostic(
     learner: EnrolledLearnerDependency,
     repository: DiagnosticRepositoryDependency,
 ) -> DiagnosticNextResponse:
@@ -69,7 +69,7 @@ async def next_diagnostic(
     status_code=status.HTTP_201_CREATED,
     summary="Start or replay the eligible diagnostic session",
 )
-async def create_session(
+def create_session(
     body: CreateDiagnosticSessionRequest,
     idempotency_key: IdempotencyHeader,
     learner: EnrolledLearnerDependency,
@@ -91,7 +91,7 @@ async def create_session(
     response_model=DiagnosticSessionResponse,
     summary="Resume a learner-owned diagnostic with saved answers",
 )
-async def get_session(
+def get_session(
     session_id: UUID,
     learner: EnrolledLearnerDependency,
     repository: DiagnosticRepositoryDependency,
@@ -105,7 +105,7 @@ async def get_session(
     response_model=SaveDiagnosticResponse,
     summary="Autosave one diagnostic response without exposing correctness",
 )
-async def save_response(
+def save_response(
     session_id: UUID,
     position: int,
     body: SaveDiagnosticResponseRequest,
@@ -136,7 +136,7 @@ async def save_response(
     response_model=DiagnosticResultResponse,
     summary="Submit a complete diagnostic and create immutable score evidence",
 )
-async def submit_session(
+def submit_session(
     session_id: UUID,
     learner: EnrolledLearnerDependency,
     repository: DiagnosticRepositoryDependency,
@@ -160,7 +160,7 @@ async def submit_session(
     response_model=DiagnosticResultResponse,
     summary="Get submitted diagnostic outcome scores and readiness band",
 )
-async def get_result(
+def get_result(
     session_id: UUID,
     learner: EnrolledLearnerDependency,
     repository: DiagnosticRepositoryDependency,
@@ -175,7 +175,7 @@ async def get_result(
     tags=["admin"],
     summary="Compare one learner's baseline and endline score evidence",
 )
-async def admin_student_diagnostics(
+def admin_student_diagnostics(
     learner_id: UUID,
     administrator: AcademicAdminLearnerDependency,
     repository: DiagnosticRepositoryDependency,
@@ -191,7 +191,7 @@ async def admin_student_diagnostics(
     tags=["admin"],
     summary="Audit and reset one exceptional diagnostic attempt",
 )
-async def reset_diagnostic(
+def reset_diagnostic(
     learner_id: UUID,
     purpose: str,
     body: ResetDiagnosticRequest,

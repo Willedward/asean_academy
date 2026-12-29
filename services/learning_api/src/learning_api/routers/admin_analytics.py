@@ -47,7 +47,7 @@ router = APIRouter(prefix="/api/v1/admin", tags=["admin"])
     response_model=AdminStudentListResponse,
     summary="List privacy-limited learner progress summaries",
 )
-async def list_students(
+def list_students(
     administrator: AdminLearnerDependency,
     repository: AdminAnalyticsRepositoryDependency,
     search: str | None = Query(default=None, min_length=1, max_length=100),
@@ -66,7 +66,7 @@ async def list_students(
     response_model=AdminStudentDetailResponse,
     summary="Get one learner's progress without exposing submitted answers",
 )
-async def student_detail(
+def student_detail(
     learner_id: UUID,
     administrator: AdminLearnerDependency,
     repository: AdminAnalyticsRepositoryDependency,
@@ -81,7 +81,7 @@ async def student_detail(
     response_model=AdminAnalyticsOverviewResponse,
     summary="Get aggregate beta learning metrics",
 )
-async def analytics_overview(
+def analytics_overview(
     administrator: AdminLearnerDependency,
     repository: AdminAnalyticsRepositoryDependency,
 ) -> AdminAnalyticsOverviewResponse:
@@ -95,7 +95,7 @@ async def analytics_overview(
     response_model=AdminQuestionAnalyticsListResponse,
     summary="List aggregate question performance metrics",
 )
-async def question_analytics(
+def question_analytics(
     administrator: AdminLearnerDependency,
     repository: AdminAnalyticsRepositoryDependency,
     difficulty: int | None = Query(default=None, ge=1, le=5),
@@ -120,7 +120,7 @@ async def question_analytics(
     response_model=AdminUserRoleResponse,
     summary="Change a user role as an academic administrator",
 )
-async def update_user_role(
+def update_user_role(
     learner_id: UUID,
     body: UpdateUserRoleRequest,
     request: Request,
@@ -148,7 +148,7 @@ async def update_user_role(
 
 
 @router.get("/users", operation_id="listAdminUsers", response_model=AdminUserListResponse)
-async def list_users(administrator: AcademicAdminLearnerDependency,
+def list_users(administrator: AcademicAdminLearnerDependency,
                      repository: AdminAnalyticsRepositoryDependency,
                      search: str | None = Query(None, min_length=1, max_length=100),
                      limit: int = Query(25, ge=1, le=100), offset: int = Query(0, ge=0)):
@@ -156,14 +156,14 @@ async def list_users(administrator: AcademicAdminLearnerDependency,
 
 
 @router.get("/operations/content", operation_id="getContentStatus", response_model=ContentStatusResponse)
-async def content_status(request: Request, administrator: AcademicAdminLearnerDependency,
+def content_status(request: Request, administrator: AcademicAdminLearnerDependency,
                          repository: AdminAnalyticsRepositoryDependency):
     return verify_database_content(repository.database_url, request.app.state.course_catalogue)
 
 
 @router.get("/users/{learner_id}/curriculum-preview", operation_id="previewCurriculumMigration",
             response_model=CurriculumPreviewResponse)
-async def preview_curriculum(learner_id: UUID, request: Request,
+def preview_curriculum(learner_id: UUID, request: Request,
                              administrator: AcademicAdminLearnerDependency,
                              repository: AdminAnalyticsRepositoryDependency,
                              course_key: str = Query(min_length=1, max_length=80)):
@@ -179,7 +179,7 @@ async def preview_curriculum(learner_id: UUID, request: Request,
 
 @router.post("/users/{learner_id}/curriculum-migration", operation_id="migrateCurriculum",
              response_model=CurriculumMigrationResponse)
-async def migrate_curriculum(learner_id: UUID, body: CurriculumMigrationRequest, request: Request,
+def migrate_curriculum(learner_id: UUID, body: CurriculumMigrationRequest, request: Request,
                              administrator: AcademicAdminLearnerDependency,
                              repository: AdminAnalyticsRepositoryDependency,
                              _rate_limit: AdminWriteRateLimitDependency):
@@ -210,7 +210,7 @@ def bulk_migrate_curriculum(body: BulkCurriculumMigrationRequest, request: Reque
 @router.get("/gat/inventory", operation_id="getAdminGatInventory",
             response_model=AdminGatInventoryResponse,
             summary="Inspect draft GAT inventory counts without protected content")
-async def gat_inventory(administrator: AdminLearnerDependency,
+def gat_inventory(administrator: AdminLearnerDependency,
                         repository: AdminAnalyticsRepositoryDependency) -> AdminGatInventoryResponse:
     return _safe(repository.gat_inventory)
 
@@ -218,6 +218,6 @@ async def gat_inventory(administrator: AdminLearnerDependency,
 @router.get("/students/{learner_id}/gat-progress", operation_id="getAdminGatProgress",
             response_model=AdminGatProgressResponse,
             summary="Inspect GAT session activity without learner responses or protected forms")
-async def gat_progress(learner_id: UUID, administrator: AdminLearnerDependency,
+def gat_progress(learner_id: UUID, administrator: AdminLearnerDependency,
                        repository: AdminAnalyticsRepositoryDependency) -> AdminGatProgressResponse:
     return _safe(lambda: repository.gat_progress(learner_id))

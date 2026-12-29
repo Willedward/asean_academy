@@ -36,6 +36,8 @@ const SESSION = "6b0f8d0e-1c2b-4d3e-9f40-5a6b7c8d9e0f";
 function sessionResponse(overrides: Partial<TutorSessionResponse> = {}): TutorSessionResponse {
   return {
     session_id: SESSION,
+    anchor: "question",
+    off_topic_state: "open",
     practice_session_id: PRACTICE,
     question_key: "n1-l1-02",
     question_revision: 1,
@@ -53,6 +55,7 @@ function reply(overrides: Partial<TutorReplyResponse> = {}): TutorReplyResponse 
   return {
     session_id: SESSION,
     response_type: "tutor_reply",
+    off_topic_state: "open",
     message: {
       id: "c8a7d3b2-0000-4000-8000-000000000001",
       role: "assistant",

@@ -135,6 +135,13 @@ describe("learning API proxy", () => {
     expect(headers.get("x-academy-client-address-signature")).toBe(
       "2122bc91ce2ddbe6a40a41de2babfb9bb875f51ac727e452281448662dca27f5",
     );
+
+    // The separate client-address secret wins over the old shared one once set.
+    vi.stubEnv("ASEAN_ACADEMY_ABUSE_HASH_SECRET", "other-secret");
+    vi.stubEnv("ASEAN_ACADEMY_CLIENT_ADDRESS_SECRET", "test-secret");
+    expect((await send()).get("x-academy-client-address-signature")).toBe(
+      "2122bc91ce2ddbe6a40a41de2babfb9bb875f51ac727e452281448662dca27f5",
+    );
   });
 
   it("ignores client-supplied leading X-Forwarded-For entries", () => {

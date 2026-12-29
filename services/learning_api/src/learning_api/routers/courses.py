@@ -39,7 +39,7 @@ def _safe(call):
     response_model=CourseRegistryResponse,
     summary="List the complete Secondary 1–2 Mathematics course registry",
 )
-async def courses(
+def courses(
     request: Request,
     _learner: LearnerDependency,
 ) -> CourseRegistryResponse:
@@ -52,7 +52,7 @@ async def courses(
     response_model=CourseMapResponse,
     summary="Get the authenticated learner's safe course map",
 )
-async def course_map(
+def course_map(
     request: Request,
     course_key: Annotated[str, Path(pattern=r"^[a-z0-9-]+$")],
     progress: ProgressServiceDependency,
@@ -68,7 +68,7 @@ async def course_map(
     response_model=LessonResponse,
     summary="Get an authenticated learner-safe lesson revision",
 )
-async def lesson(
+def lesson(
     request: Request,
     lesson_key: Annotated[str, Path(pattern=r"^[a-z0-9-]+$")],
     progress: ProgressServiceDependency,

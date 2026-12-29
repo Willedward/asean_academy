@@ -147,3 +147,54 @@ def test_settings_refuse_openai_without_its_key(monkeypatch):
     monkeypatch.delenv("ASEAN_ACADEMY_TUTOR_MODERATION_OPENAI_API_KEY", raising=False)
     with pytest.raises(RuntimeError, match="MODERATION_OPENAI_API_KEY"):
         Settings.from_environment()
+
+
+# ---- "Ask about this lesson" goes through the same check ----
+
+def _lesson_send(moderator, message, provider=None):
+    from test_tutor_scope import LabelProvider, lesson_app, send, start_lesson
+
+    app, _ = lesson_app(provider or LabelProvider())
+    app.state.tutor_moderator = moderator
+    session_id = start_lesson(app).json()["session_id"]
+    return send(app, session_id, message)
+
+
+def test_lesson_chat_checks_the_childs_message_and_the_reply():
+    moderator = FakeModerator()
+    response = _lesson_send(moderator, "Why do we divide by the HCF?")
+    assert response.status_code == 200, response.text
+    assert moderator.seen[0] == ("Why do we divide by the HCF?",)
+    assert len(moderator.seen) == 2
+
+
+def test_lesson_chat_flagged_message_never_reaches_the_ai():
+    class Unreachable:
+        async def generate(self, request):
+            raise AssertionError("The AI company was contacted")
+
+    moderator = FakeModerator(flag=lambda text: ("self-harm/intent",) if "sedih" in text else ())
+    response = _lesson_send(moderator, "aku sedih banget, capek semua", provider=Unreachable())
+    assert response.status_code == 200, response.text
+    assert "You matter" in _text(response)
+    assert response.json()["message"]["scope"] == "unsafe"
+
+
+def test_lesson_chat_flagged_reply_is_hidden():
+    from test_tutor_scope import LabelProvider
+
+    moderator = FakeModerator(flag=lambda text: ("violence",) if "first step" in text else ())
+    response = _lesson_send(moderator, "Why do we divide by the HCF?", provider=LabelProvider(text="Look at the first step."))
+    assert response.status_code == 200, response.text
+    assert "I've hidden it" in _text(response)
+    assert response.json()["message"]["safety_outcome"] == "provider_fallback"
+
+
+def test_lesson_chat_off_topic_reply_is_fixed_text_and_not_checked_again():
+    from test_tutor_scope import LabelProvider
+
+    moderator = FakeModerator()
+    response = _lesson_send(moderator, "Who won the football?", provider=LabelProvider(scope="not_maths"))
+    assert response.status_code == 200, response.text
+    assert response.json()["message"]["safety_outcome"] in {"off_topic_redirected", "precheck_redirected"}
+    assert len(moderator.seen) == 1

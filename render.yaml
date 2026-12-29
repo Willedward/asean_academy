@@ -125,6 +125,12 @@ services:
         value: "true"
       - key: ASEAN_ACADEMY_ABUSE_HASH_SECRET
         generateValue: true
+      # Separate secrets for the address signature (same value on the web service) and for
+      # payment links and invitation codes (API only). Unset: the abuse hash secret above.
+      - key: ASEAN_ACADEMY_CLIENT_ADDRESS_SECRET
+        sync: false
+      - key: ASEAN_ACADEMY_PAYMENT_TOKEN_SECRET
+        sync: false
       - key: ASEAN_ACADEMY_DATABASE_URL
         sync: false
       - key: SUPABASE_URL
@@ -194,6 +200,10 @@ services:
         value: "false"
       - key: ASEAN_ACADEMY_WEB_PUSH_ENABLED
         value: "false"
+      # Signs the learner's address for the API. Set it to the API's value; once it is set on
+      # both services, the web service no longer needs ASEAN_ACADEMY_ABUSE_HASH_SECRET below.
+      - key: ASEAN_ACADEMY_CLIENT_ADDRESS_SECRET
+        sync: false
       - key: ASEAN_ACADEMY_ABUSE_HASH_SECRET
         fromService:
           type: web

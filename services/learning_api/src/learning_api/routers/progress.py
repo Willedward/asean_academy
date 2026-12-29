@@ -46,7 +46,7 @@ def _safe(call):
     response_model=LessonProgressResponse,
     summary="Idempotently start a lesson for the authenticated learner",
 )
-async def start_lesson(
+def start_lesson(
     lesson_key: Annotated[str, Path(pattern=LESSON_KEY_PATTERN)],
     service: ProgressServiceDependency,
     _rate_limit: LearnerProgressWriteRateLimitDependency,
@@ -61,7 +61,7 @@ async def start_lesson(
     response_model=LessonSectionProgressResponse,
     summary="Get explicit section completion for the current lesson revision",
 )
-async def lesson_section_progress(
+def lesson_section_progress(
     lesson_key: Annotated[str, Path(pattern=LESSON_KEY_PATTERN)],
     service: ProgressServiceDependency,
 ) -> LessonSectionProgressResponse:
@@ -75,7 +75,7 @@ async def lesson_section_progress(
     response_model=LessonSectionProgressResponse,
     summary="Explicitly mark a lesson note section complete or incomplete",
 )
-async def set_lesson_section_completion(
+def set_lesson_section_completion(
     body: SetLessonSectionCompletionRequest,
     lesson_key: Annotated[str, Path(pattern=LESSON_KEY_PATTERN)],
     section_key: Annotated[str, Path(pattern=r"^[a-z0-9-]+$")],
@@ -98,7 +98,7 @@ async def set_lesson_section_completion(
     response_model=ActiveRecallAttemptResponse,
     summary="Check an authored lesson recall answer without exposing its answer key",
 )
-async def check_lesson_active_recall(
+def check_lesson_active_recall(
     body: ActiveRecallAttemptRequest,
     lesson_key: Annotated[str, Path(pattern=LESSON_KEY_PATTERN)],
     section_key: Annotated[str, Path(pattern=r"^[a-z0-9-]+$")],
@@ -120,7 +120,7 @@ async def check_lesson_active_recall(
     response_model=ProgressResponse,
     summary="Get authenticated learner progress across the learner's enrolled courses",
 )
-async def progress(service: ProgressServiceDependency) -> ProgressResponse:
+def progress(service: ProgressServiceDependency) -> ProgressResponse:
     return _safe(service.progress)
 
 
