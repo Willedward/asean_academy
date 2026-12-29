@@ -24,7 +24,7 @@ import {
   ServerLearningApiError,
 } from "@/lib/server/learning-api";
 
-export const metadata: Metadata = { title: "Activate access" };
+export const metadata: Metadata = { title: "Activate access", robots: { index: false, follow: false } };
 
 function EstablishedUnavailable() {
   return (

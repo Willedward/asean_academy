@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { JoinPage } from "./join-page";
 import { joinProps, landingPageEnabled } from "./landing";
 
-export const metadata: Metadata = { title: "Join the NextScholar list" };
+/* The same page as the home page, so search engines are pointed at "/" instead of listing both. */
+export const metadata: Metadata = { title: "Join the NextScholar list", alternates: { canonical: "/" } };
 
 /* The public landing page with the waiting list. Off until the founders approve its wording and price. */
 export default async function Join({

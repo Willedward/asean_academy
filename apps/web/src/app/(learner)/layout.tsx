@@ -1,7 +1,11 @@
+import type { Metadata } from "next";
 import localFont from "next/font/local";
 
 import { SignedInPageGuard } from "@/components/signed-in-page-guard";
 import { getVerifiedSession } from "@/lib/auth/session";
+
+/* Signed-in pages: never in search results (robots.txt also asks bots to stay out). */
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 const figtree = localFont({
   src: "../../beta-kit/fonts/Figtree-latin-wght.woff2",

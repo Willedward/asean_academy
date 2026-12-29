@@ -171,6 +171,15 @@ services:
       # Cloudflare Turnstile site key (public). Set together with the API's secret, never alone.
       - key: NEXT_PUBLIC_TURNSTILE_SITE_KEY
         sync: false
+      # Search engines and AI answer bots. "false" behaves like having no robots.txt (allow all, empty sitemap). Set "true" only on
+      # the real domain, with NEXT_PUBLIC_SITE_URL set to it. Training bots stay blocked unless SEO_ALLOW_AI_TRAINING is "true".
+      - key: SEO_ALLOW_INDEXING
+        value: "false"
+      - key: SEO_ALLOW_AI_TRAINING
+        value: "false"
+      # Google Search Console ownership code (HTML tag method). Not secret, but set it in the dashboard.
+      - key: GOOGLE_SITE_VERIFICATION
+        sync: false
       # "default" opens the new learner design everywhere. "false" brings the old pages back.
       - key: ASEAN_ACADEMY_LIVING_ISLANDS_UI
         value: default
