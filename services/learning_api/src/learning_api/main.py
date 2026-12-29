@@ -179,9 +179,10 @@ def create_app(
             "Versioned course and practice API. Lesson bodies remain draft placeholders "
             "until reviewed content and video assets are supplied."
         ),
-        docs_url="/docs" if settings.environment != "production" else None,
+        # The route map, admin routes included, is only public when docs are turned on.
+        docs_url="/docs" if settings.api_docs_enabled else None,
         redoc_url=None,
-        openapi_url="/openapi.json" if settings.environment != "production" else None,
+        openapi_url="/openapi.json" if settings.api_docs_enabled else None,
         responses={
             400: {"model": ErrorEnvelope},
             401: {"model": ErrorEnvelope},

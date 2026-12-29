@@ -113,6 +113,12 @@ class Settings:
     # A mailto: or https: contact the push services can reach (RFC 8292). Needed to send.
     vapid_subject: str | None = None
     abuse_hash_secret: str = "development-only-abuse-hash-secret"
+    # Signs the learner's address between the web proxy and this API. Unset: abuse_hash_secret.
+    client_address_secret: str | None = None
+    # Derives payment status links and invitation codes. Unset: abuse_hash_secret.
+    payment_token_secret: str | None = None
+    # /docs and /openapi.json. Off unless turned on; development turns it on by default.
+    api_docs_enabled: bool = False
     trust_proxy_headers: bool = False
     # Proxies in front of the API that append to X-Forwarded-For (Render's edge is one).
     trusted_proxy_hops: int = 1
@@ -202,6 +208,16 @@ class Settings:
     # The pilot's calendar for learners without an engagement account. Proposed value,
     # not yet confirmed by William; set ASEAN_ACADEMY_LEARNER_TIMEZONE to change it.
     learner_timezone: str = DEFAULT_LEARNER_TIMEZONE
+
+    @property
+    def proxy_signature_secret(self) -> str:
+        """The secret the web proxy signs client addresses with (shared with the web service)."""
+        return self.client_address_secret or self.abuse_hash_secret
+
+    @property
+    def payment_link_secret(self) -> str:
+        """The secret payment status links and invitation codes are derived from (API only)."""
+        return self.payment_token_secret or self.abuse_hash_secret
 
     @classmethod
     def from_environment(cls) -> Settings:
@@ -335,6 +351,9 @@ class Settings:
                 "ASEAN_ACADEMY_ABUSE_HASH_SECRET",
                 "development-only-abuse-hash-secret",
             ).strip(),
+            client_address_secret=_optional_text("ASEAN_ACADEMY_CLIENT_ADDRESS_SECRET"),
+            payment_token_secret=_optional_text("ASEAN_ACADEMY_PAYMENT_TOKEN_SECRET"),
+            api_docs_enabled=_boolean("ASEAN_ACADEMY_API_DOCS_ENABLED", environment == "development"),
             trust_proxy_headers=_boolean("ASEAN_ACADEMY_TRUST_PROXY_HEADERS", False),
             trusted_proxy_hops=_positive_integer("ASEAN_ACADEMY_TRUSTED_PROXY_HOPS", 1),
             payment_hold_requires_sign_in=_boolean("ASEAN_ACADEMY_PAYMENT_HOLD_REQUIRES_SIGN_IN", False),
@@ -565,6 +584,12 @@ class Settings:
             raise RuntimeError(
                 "ASEAN_ACADEMY_ABUSE_HASH_SECRET must be set in preview and production"
             )
+        for name, value in (
+            ("ASEAN_ACADEMY_CLIENT_ADDRESS_SECRET", settings.client_address_secret),
+            ("ASEAN_ACADEMY_PAYMENT_TOKEN_SECRET", settings.payment_token_secret),
+        ):
+            if value is not None and len(value) < 32:
+                raise RuntimeError(f"{name} must contain at least 32 characters")
         if settings.database_url and settings.development_learner_id:
             try:
                 UUID(settings.development_learner_id)

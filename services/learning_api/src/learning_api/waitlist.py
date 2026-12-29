@@ -131,7 +131,7 @@ def join_waitlist(body: WaitlistRequest, request: Request) -> WaitlistResult:
     address = client_ip(
         request,
         trust_proxy_headers=settings.trust_proxy_headers,
-        proxy_secret=settings.abuse_hash_secret,
+        proxy_secret=settings.proxy_signature_secret,
         trusted_proxy_hops=settings.trusted_proxy_hops,
     )
     _limit(request, "waitlist_ip", address)

@@ -21,7 +21,7 @@ def main(argv=None) -> int:
     settings = Settings.from_environment()
     if not settings.database_url:
         parser.error("The API database is not configured")
-    repository = ManualPaymentRepository(settings.database_url, settings.abuse_hash_secret, settings.learner_timezone)
+    repository = ManualPaymentRepository(settings.database_url, settings.payment_link_secret, settings.learner_timezone)
     try:
         print(json.dumps(repository.purge()))
     except Exception as error:  # Never print the database address.

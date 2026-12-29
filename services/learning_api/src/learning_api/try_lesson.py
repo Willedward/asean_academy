@@ -710,7 +710,7 @@ def _limit(request: Request, policy_key: str, raw: str) -> None:
 def _address(request: Request) -> str:
     """The visitor's address for IPv4, its /64 for IPv6 (one household can hold many IPv6 addresses)."""
     settings = request.app.state.settings
-    address = client_ip(request, trust_proxy_headers=settings.trust_proxy_headers, proxy_secret=settings.abuse_hash_secret)
+    address = client_ip(request, trust_proxy_headers=settings.trust_proxy_headers, proxy_secret=settings.proxy_signature_secret)
     try:
         parsed = ipaddress.ip_address(address)
     except ValueError:

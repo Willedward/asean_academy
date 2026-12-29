@@ -1529,7 +1529,7 @@ def _repository(request: Request) -> ManualPaymentRepository:
     settings = request.app.state.settings
     if not settings.database_url:
         raise HTTPException(503, detail={"code": "payments_unavailable", "message": "Payments are unavailable."})
-    return ManualPaymentRepository(settings.database_url, settings.abuse_hash_secret, settings.learner_timezone)
+    return ManualPaymentRepository(settings.database_url, settings.payment_link_secret, settings.learner_timezone)
 
 
 def _email_after_commit(request: Request, tasks: BackgroundTasks, decide, kind: EmailKind) -> dict:
@@ -1583,7 +1583,7 @@ def _address(request: Request) -> str:
     return client_ip(
         request,
         trust_proxy_headers=settings.trust_proxy_headers,
-        proxy_secret=settings.abuse_hash_secret,
+        proxy_secret=settings.proxy_signature_secret,
         trusted_proxy_hops=settings.trusted_proxy_hops,
     )
 
