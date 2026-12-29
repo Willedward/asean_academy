@@ -2,6 +2,7 @@
 
 import { type FormEvent, useEffect, useState } from "react";
 
+import { turnstileFailedText, turnstileToken } from "@/lib/turnstile";
 import { B, Logo } from "@/living-islands/screens/signup/signup-parts";
 import {
   type AmountHold,
@@ -210,6 +211,12 @@ export function PayForm({ onSubmitted, choice, lang: initialLang = "en" }: {
     try {
       const screenshot = await readImage(file);
       if (typeof screenshot === "string") throw new Error(screenshot);
+      let botCheck: string | null = null;
+      try {
+        botCheck = await turnstileToken(lang);
+      } catch {
+        throw new Error(turnstileFailedText(lang));
+      }
       const result = await paymentCall<SubmissionResult>("payments", {
         plan_id: plan.plan_id,
         child_email: childEmail,
@@ -224,6 +231,7 @@ export function PayForm({ onSubmitted, choice, lang: initialLang = "en" }: {
         amount_hold_token: hold.hold_token,
         screenshot,
         website: String(form.get("website") ?? ""),
+        ...(botCheck ? { turnstile_token: botCheck } : {}),
       });
       if (onSubmitted) onSubmitted(result);
       else window.location.assign(statusLink(result.status_token));

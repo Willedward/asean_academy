@@ -15867,6 +15867,18 @@
           "screenshot": {
             "$ref": "#/components/schemas/ImageUpload"
           },
+          "turnstile_token": {
+            "anyOf": [
+              {
+                "maxLength": 2048,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Turnstile Token"
+          },
           "website": {
             "default": "",
             "maxLength": 200,
@@ -21968,6 +21980,18 @@
             "title": "Token",
             "type": "string"
           },
+          "turnstile_token": {
+            "anyOf": [
+              {
+                "maxLength": 2048,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Turnstile Token"
+          },
           "website": {
             "default": "",
             "maxLength": 200,
@@ -22245,6 +22269,18 @@
               }
             ],
             "title": "Source"
+          },
+          "turnstileToken": {
+            "anyOf": [
+              {
+                "maxLength": 2048,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Turnstiletoken"
           },
           "website": {
             "default": "",
