@@ -27,6 +27,7 @@ from .dependencies import (
     AdminLearnerDependency,
     AdminWriteRateLimitDependency,
     LearnerDependency,
+    ParentLinkRateLimitDependency,
 )
 from .guardian_consent import parent_turned_off  # noqa: F401 - shared with the tutor check
 from .paid_access import AccessSource, access_for
@@ -594,7 +595,8 @@ def create_parent_link_code(request: Request, learner: LearnerDependency) -> Lin
 
 @router.post("/parent/links", operation_id="linkParentToChild", response_model=ChildrenResponse,
              summary="Link the signed-in parent to a child with the child's code")
-def link_parent(body: LinkRequest, request: Request, learner: LearnerDependency) -> ChildrenResponse:
+def link_parent(body: LinkRequest, request: Request, learner: LearnerDependency,
+                _rate_limit: ParentLinkRateLimitDependency) -> ChildrenResponse:
     return _safe(lambda: _repository(request).link(learner, body, current_request_id(request)))
 
 

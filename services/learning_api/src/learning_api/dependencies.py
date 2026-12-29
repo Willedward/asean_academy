@@ -1197,3 +1197,7 @@ TutorMessageRateLimitDependency = Annotated[
     None,
     Depends(_rate_limit_dependency("tutor_message")),
 ]
+ParentLinkRateLimitDependency = Annotated[
+    None,
+    Depends(_rate_limit_dependency("parent_link_guardian", "parent_link_ip")),
+]
